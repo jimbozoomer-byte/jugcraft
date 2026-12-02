@@ -75,7 +75,7 @@ Summer pack. Do not point current players at that pack or change its old version
 Use the direct GitHub channel promotion described above and in the
 [in-game updater guide](features/direct-player-updater.md). The earlier linked
 Server Project procedure is superseded; do not submit that draft for review.
-During staging, verify a fresh import, a join on the test server and an in-place update.
+Before a wider launch, verify a fresh import and an in-place update during staging.
 Preserve the previous payload and matching world backup for rollback.
 
 ### Routine updates preserve the live world
