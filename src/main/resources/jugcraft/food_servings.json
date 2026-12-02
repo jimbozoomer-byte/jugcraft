@@ -4882,5 +4882,17 @@
       5.65,
       13.28
     ]
+  },
+  {
+    "id": "jugcraft:peppermint_pinwheel",
+    "shape": "SERVING",
+    "bounds": [
+      4.5,
+      0,
+      4.5,
+      11.5,
+      1.25,
+      11.5
+    ]
   }
 ]
