@@ -14,6 +14,7 @@ from pathlib import Path
 
 from PIL import Image
 
+from generated_resource_compare import tag_ids
 from party import PARTY_LANG
 import drones
 from materials import (MOD, METALS, MINERALS, ROCKS, ITEMS, FEATURES, COMPONENTS, PART_UNITS, CIRCUITS, WASHED_ORES,
@@ -17185,7 +17186,7 @@ def check_thanksgiving_decor():
         err("JugcraftAgriculture.java must call registerThanksgivingDecor()")
     body = main[main.find("private static void registerThanksgivingDecor()"):]
     body = body[:body.find("\n\t}\n")]
-    tags = {kind: set((load(DATA / "minecraft" / "tags" / "block" / "mineable" / f"{kind}.json") or {}).get("values", []))
+    tags = {kind: tag_ids((load(DATA / "minecraft" / "tags" / "block" / "mineable" / f"{kind}.json") or {}).get("values", []))
             for kind in ("axe", "pickaxe")}
     for block, spec in td.PROPS.items():
         kind = spec["kind"]
