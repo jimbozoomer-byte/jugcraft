@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:pink_wool",
+    "minecraft:purple_dye",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "jugcraft:coquette_hatbox_gifts",
+    "count": 1
+  }
+}

@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"building","fabric:load_conditions":[{"condition":"jugcraft:feature_enabled","feature":"town"}],"pattern":["IIN"," II","  I"],"key":{"I":"minecraft:iron_nugget","N":"jugcraft:riveted_iron_plating"},"result":{"id":"jugcraft:riveted_knee_brace","count":2}}

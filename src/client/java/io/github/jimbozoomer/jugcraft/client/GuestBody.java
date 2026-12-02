@@ -33,11 +33,11 @@ import org.jspecify.annotations.Nullable;
 public final class GuestBody {
 	/** Clearly adult fictional guests drawn with slim arms (tools/guest_skins.py SLIM). None of the held guests, no real person. */
 	public static final Set<String> SLIM = Set.of("makima", "himeno", "misato_katsuragi", "tifa_lockhart", "yorha_2b", "chun_li",
-			"ada_wong", "lara_croft", "kafka", "miyabi", "nicole_demara", "frieren");
+			"ada_wong", "lara_croft", "kafka", "miyabi", "nicole_demara", "frieren", "sumire");
 	/** Guests whose gown or robe flares at the hip (tools/guest_skins.py FLARE): clothing, never a held guest. */
 	public static final Set<String> FLARE = Set.of("frieren");
 	/** Head accessories (closed boxes sampling the skin's reserved 8x8 islands), by guest ({@link #addHeadParts}). */
-	public static final Set<String> EARS = Set.of("tokai_teio", "agnes_tachyon", "gold_ship", "oguri_cap", "special_week", "miyabi");
+	public static final Set<String> EARS = Set.of("tokai_teio", "agnes_tachyon", "gold_ship", "oguri_cap", "special_week", "miyabi", "sumire");
 	public static final Set<String> HORNS = Set.of("power", "zero_two");
 	public static final Set<String> ELF_EARS = Set.of("frieren");
 	public static final Set<String> MAGE_HAT = Set.of("megumin");

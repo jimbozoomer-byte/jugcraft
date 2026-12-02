@@ -198,6 +198,14 @@ tasks.named("deleteGameTestRunDir", Delete) {
 	delete(layout.buildDirectory.dir("run/gameTest"))
 }
 
+// Windows HotSpot 25 can fault in a worker's JIT stack probe during client resource loading.
+if (JavaVersion.current() == JavaVersion.VERSION_25 && System.getProperty("os.name").startsWith("Windows") &&
+		(System.getProperty("java.vm.name") =~ /HotSpot|OpenJDK/)) {
+	tasks.matching { it.name in ["runClient", "runClientGameTest"] }.configureEach {
+		jvmArgs "-XX:+UnlockDiagnosticVMOptions", "-XX:+AlwaysPreTouchStacks"
+	}
+}
+
 // Match the Complete pack in development and disposable test worlds. Never replace
 // an owner's existing settings; defaultconfigs seeds missing native config files.
 tasks.matching { it.name in ["runClient", "runServer", "runGameTest", "runClientGameTest"] }.configureEach {

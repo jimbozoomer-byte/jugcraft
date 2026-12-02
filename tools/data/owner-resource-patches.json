@@ -95353,7 +95353,7 @@
             },
             {
               "type": "minecraft:single",
-              "resource": "jugcraft:entity/jimtafacts/robots/fluidCarrier"
+              "resource": "jugcraft:entity/jimtafacts/robots/fluid_carrier"
             },
             {
               "type": "minecraft:single",
@@ -95365,7 +95365,7 @@
             },
             {
               "type": "minecraft:single",
-              "resource": "jugcraft:entity/jimtafacts/robots/leaveCutter"
+              "resource": "jugcraft:entity/jimtafacts/robots/leafcutter"
             },
             {
               "type": "minecraft:single",
@@ -130481,7 +130481,7 @@
             },
             {
               "type": "minecraft:single",
-              "resource": "jugcraft:entity/jimtafacts/robots/fluidCarrier"
+              "resource": "jugcraft:entity/jimtafacts/robots/fluid_carrier"
             },
             {
               "type": "minecraft:single",
@@ -130493,7 +130493,7 @@
             },
             {
               "type": "minecraft:single",
-              "resource": "jugcraft:entity/jimtafacts/robots/leaveCutter"
+              "resource": "jugcraft:entity/jimtafacts/robots/leafcutter"
             },
             {
               "type": "minecraft:single",
@@ -165455,6 +165455,137 @@
             "jugcraft:ars_additions_stabilized_warp_index",
             "jugcraft:jugtania_goddess_charm",
             "jugcraft:jugtania_diva_charm"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "data/minecraft/tags/block/mineable/axe.json",
+      "phase": "final",
+      "provenance": "Candy Cavity entries from the supplied jims caves/data/minecraft/tags/blocks/mineable/axe.json, adapted to registered Jugcraft IDs.",
+      "changes": [
+        {
+          "op": "append_values",
+          "path": [
+            "values"
+          ],
+          "before": [],
+          "after": [
+            "jugcraft:cavern_cookie_block",
+            "jugcraft:cavern_wafer_cookie_block",
+            "jugcraft:cavern_wafer_cookie_stairs",
+            "jugcraft:cavern_wafer_cookie_slab",
+            "jugcraft:cavern_wafer_cookie_wall",
+            "jugcraft:cavern_licoroot",
+            "jugcraft:diagonal_cavern_wafer_cookie_wall"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "data/minecraft/tags/block/mineable/hoe.json",
+      "phase": "final",
+      "provenance": "Candy Cavity entries from the supplied jims caves/data/minecraft/tags/blocks/mineable/hoe.json, adapted to registered Jugcraft IDs.",
+      "changes": [
+        {
+          "op": "append_values",
+          "path": [
+            "values"
+          ],
+          "before": [],
+          "after": [
+            "jugcraft:cavern_gummy_ring_red",
+            "jugcraft:cavern_gummy_ring_green",
+            "jugcraft:cavern_gummy_ring_yellow",
+            "jugcraft:cavern_gummy_ring_blue",
+            "jugcraft:cavern_gummy_ring_pink",
+            "jugcraft:cavern_sweet_puff",
+            "jugcraft:cavern_sprinkles",
+            "jugcraft:cavern_block_of_frosting",
+            "jugcraft:cavern_block_of_vanilla_frosting",
+            "jugcraft:cavern_block_of_chocolate_frosting",
+            "jugcraft:cavern_licoroot_vine",
+            "jugcraft:cavern_licoroot_sprout",
+            "jugcraft:cavern_giant_sweetberry",
+            "jugcraft:cavern_lollipop_bunch",
+            "jugcraft:cavern_sundrop"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "data/minecraft/tags/block/mineable/shovel.json",
+      "phase": "final",
+      "provenance": "Candy Cavity entries from the supplied jims caves/data/minecraft/tags/blocks/mineable/shovel.json, adapted to registered Jugcraft IDs.",
+      "changes": [
+        {
+          "op": "append_values",
+          "path": [
+            "values"
+          ],
+          "before": [],
+          "after": [
+            "jugcraft:cavern_block_of_chocolate",
+            "jugcraft:cavern_block_of_frosted_chocolate",
+            "jugcraft:cavern_cake_layer",
+            "jugcraft:cavern_dough_block",
+            "jugcraft:cavern_vanilla_ice_cream",
+            "jugcraft:cavern_chocolate_ice_cream",
+            "jugcraft:cavern_sweetberry_ice_cream",
+            "jugcraft:cavern_gingerbread_block",
+            "jugcraft:cavern_gingerbread_stairs",
+            "jugcraft:cavern_gingerbread_slab",
+            "jugcraft:cavern_gingerbread_wall",
+            "jugcraft:cavern_gingerbread_door",
+            "jugcraft:cavern_gingerbread_bricks",
+            "jugcraft:cavern_gingerbread_brick_wall",
+            "jugcraft:cavern_gingerbread_brick_stairs",
+            "jugcraft:cavern_gingerbread_brick_slab",
+            "jugcraft:cavern_gingerbarrel",
+            "jugcraft:cavern_frosted_gingerbread_block",
+            "jugcraft:cavern_frosted_gingerbread_stairs",
+            "jugcraft:cavern_frosted_gingerbread_slab",
+            "jugcraft:cavern_frosted_gingerbread_wall",
+            "jugcraft:cavern_frosted_gingerbread_door",
+            "jugcraft:cavern_frosted_gingerbread_bricks",
+            "jugcraft:cavern_frosted_gingerbread_brick_wall",
+            "jugcraft:cavern_frosted_gingerbread_brick_stairs",
+            "jugcraft:cavern_frosted_gingerbread_brick_slab",
+            "jugcraft:cavern_confection_oven",
+            "jugcraft:diagonal_cavern_frosted_gingerbread_brick_wall",
+            "jugcraft:diagonal_cavern_frosted_gingerbread_wall",
+            "jugcraft:diagonal_cavern_gingerbread_brick_wall",
+            "jugcraft:diagonal_cavern_gingerbread_wall"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "data/minecraft/tags/block/mineable/pickaxe.json",
+      "phase": "final",
+      "provenance": "Candy Cavity entries from the supplied jims caves/data/minecraft/tags/blocks/mineable/pickaxe.json, adapted to registered Jugcraft IDs.",
+      "changes": [
+        {
+          "op": "append_values",
+          "path": [
+            "values"
+          ],
+          "before": [],
+          "after": [
+            "jugcraft:cavern_small_peppermint",
+            "jugcraft:cavern_large_peppermint",
+            "jugcraft:cavern_block_of_polished_chocolate",
+            "jugcraft:cavern_block_of_chiseled_chocolate",
+            "jugcraft:cavern_candy_cane",
+            "jugcraft:cavern_candy_cane_block",
+            "jugcraft:cavern_chiseled_candy_cane_block",
+            "jugcraft:cavern_stripped_candy_cane_block",
+            "jugcraft:cavern_candy_cane_pole",
+            "jugcraft:cavern_stripped_candy_cane_pole",
+            "#jugcraft:cavern_rock_candies",
+            "jugcraft:cavern_sugar_glass",
+            "jugcraft:cavern_frostmint",
+            "jugcraft:boiled_sweet_window"
           ]
         }
       ]

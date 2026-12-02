@@ -25,6 +25,7 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.*;
 import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.*;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -81,6 +82,7 @@ public final class AlchemyArtifacts {
             var key=ResourceKey.create(Registries.ITEM,Jugcraft.id(id));
             var properties=new Item.Properties().setId(key).stacksTo(1).rarity(Rarity.RARE).component(MODE,0);
             if(miner(id)) properties.pickaxe(DarkMatter.MATERIAL,0,-2.8F);
+            if(id.equals("destruction_catalyst")) properties.component(DataComponents.UNBREAKABLE, Unit.INSTANCE);
             ITEMS.put(id,Registry.register(BuiltInRegistries.ITEM,key,new Artifact(properties,id)));
         }
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(e->ITEMS.values().forEach(e::accept));

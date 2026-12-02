@@ -101,6 +101,7 @@ public final class GuestPersonality {
 		fiction("kafka", Temperament.CALM, Humour.TEASING, List.of(Interest.MUSIC), "makima");
 		fiction("miyabi", Temperament.STOIC, Humour.DEADPAN, List.of(Interest.TRAINING), "yorha_2b", "nicole_demara");
 		fiction("nicole_demara", Temperament.SCHEMING, Humour.BOASTFUL, List.of(Interest.BARGAINS), "miyabi", "kafka");
+		fiction("sumire", Temperament.CALM, Humour.TEASING, List.of(Interest.MAGIC, Interest.FOOD), "miyabi");
 		for (Map.Entry<String, Profile> entry : PROFILES.entrySet()) {
 			GuestRoster.Guest guest = GuestRoster.get(entry.getKey());
 			if (guest == null || guest.pending() || guest.origin() != GuestRoster.Origin.FICTIONAL) {

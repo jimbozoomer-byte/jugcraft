@@ -91,3 +91,9 @@ The sifter's iron and tin nuggets are the one metal output, but a cobblestone ge
 ### November 18 balance decision
 
 The owner confirmed that the existing production routes are intentional. The audit checks all 109 previously shipped profitable recipe conversions against their exact input costs and maximum returns. It separately checks the three 400-tick tree-grower recipes: oak and dark oak have a 10% chance of one apple, and jungle has a 10% chance of one cocoa bean. The General Store pays one Jug for 32 apples or 64 cocoa beans. New routes, changed returns, faster processing or higher buybacks require review. Direct sales of tablet-formable supplies remain disabled.
+
+### November 30 verification of the wood-recipe budget
+
+OpenAI Codex (GPT-6) compared the 19 sawmill log recipes named in the November 14 economy audit with the current full mod package. Each takes one 32-essence log and 100 ticks. Each returns six planks at eight essence apiece and has a 50% chance to return one sawdust worth one essence. That gives an expected return of 48.5 and a maximum of 49, within the November 18 approved budget for this powered machine.
+
+All 19 recipe IDs matched. All three `TransmutationOutputConversionTests` passed against the packaged resources, including the full list of 109 approved gains. The audit required no recipe or price edits.

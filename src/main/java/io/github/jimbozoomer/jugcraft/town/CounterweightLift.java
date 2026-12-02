@@ -33,6 +33,9 @@ public final class CounterweightLift extends Block {
     private CounterweightLift(Properties properties) { super(properties); }
 
     static void register() {
+        var gear = ResourceKey.create(Registries.BLOCK, Jugcraft.id("deepstead_winding_gear"));
+        Registry.register(BuiltInRegistries.BLOCK, gear, new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK)
+                .noOcclusion().noLootTable().setId(gear)));
         var id = Jugcraft.id("counterweight_lift");
         var blockKey = ResourceKey.create(Registries.BLOCK,id);
         BLOCK = Registry.register(BuiltInRegistries.BLOCK,blockKey,new CounterweightLift(
@@ -42,6 +45,7 @@ public final class CounterweightLift extends Block {
             new Item.Properties().useBlockDescriptionPrefix().setId(itemKey)
                 .component(net.minecraft.core.component.DataComponents.LORE,
                     new net.minecraft.world.item.component.ItemLore(java.util.List.of(CONTROLS)))));
+        LiftDirectory.register();
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS)
             .register(output->output.accept(item));
     }
@@ -55,40 +59,58 @@ public final class CounterweightLift extends Block {
 
     @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,
             Player player, BlockHitResult hit) {
-        if (player instanceof ServerPlayer rider) ride(rider, pos, rider.isShiftKeyDown());
+        if (player instanceof ServerPlayer rider) LiftDirectory.open(rider,pos);
         return InteractionResult.SUCCESS;
     }
 
     public static boolean ride(ServerPlayer player, BlockPos start, boolean down) {
-        ServerLevel level = player.level();
-        if (!level.getBlockState(start).is(BLOCK) || player.isSpectator() || player.isPassenger() || !player.isAlive()
-                || !player.blockPosition().equals(start.above()) || Math.abs(player.getY()-start.getY()-1) > .125)
-            return tell(player,"Stand on the lift. Use it to go up, or sneak and use it to go down.");
-        for (int distance=1; distance<=MAX_SPAN; distance++) {
-            var next = start.above(down ? -distance : distance);
-            if (level.isOutsideBuildHeight(next)) break;
-            var state = level.getBlockState(next);
-            if (state.is(BLOCK)) {
-                var feet = next.above();
-                var room = ApartmentRentals.at(level,feet);
-                if (!LandRegistry.mayBuild(player,level,next) || room!=null && !room.active(player.getUUID(),System.currentTimeMillis()))
-                    return tell(player,"That landing is private.");
-                Vec3 at = Vec3.atBottomCenterOf(feet);
-                var box = player.getBoundingBox().move(at.subtract(player.position()));
-                if (!level.getBlockState(feet).isAir() || !level.getBlockState(feet.above()).isAir()
-                        || !level.getWorldBorder().isWithinBounds(box) || !level.noCollision(player,box)
-                        || !level.getEntities(player,box,e->e.isAlive() && !e.isSpectator() && e.isPickable()).isEmpty())
-                    return tell(player,"The landing is occupied or blocked.");
-                if (!player.teleportTo(level,at.x,at.y,at.z,Set.of(),player.getYRot(),player.getXRot(),true)) return false;
-                player.setDeltaMovement(Vec3.ZERO);
-                player.resetFallDistance();
-                level.playSound(null,start,SoundEvents.CHAIN_PLACE,SoundSource.BLOCKS,.65F,.75F);
-                level.playSound(null,next,SoundEvents.PISTON_EXTEND,SoundSource.BLOCKS,.45F,1.4F);
-                return true;
-            }
-            if (!state.isAir()) return tell(player,"The counterweight shaft is obstructed.");
+        if(!atControls(player,start)) return tell(player,"Stand on this lift to choose a floor.");
+        var nearby=stops(player.level(),start,down);
+        if(nearby.isEmpty()) return tell(player,down ? "There is no reachable stop below." : "There is no reachable stop above.");
+        return rideTo(player,start,nearby.getFirst());
+    }
+
+    static boolean atControls(ServerPlayer p,BlockPos start) {
+        return p.isAlive() && !p.isSpectator() && !p.isPassenger() && p.blockPosition().equals(start.above())
+                && Math.abs(p.getY()-start.getY()-1)<.125 && p.level().getBlockState(start).is(BLOCK);
+    }
+
+    static java.util.List<BlockPos> stops(ServerLevel level,BlockPos start,boolean down) {
+        var result=new java.util.ArrayList<BlockPos>();
+        if(!level.hasChunkAt(start)) return result;
+        int gap=0;
+        int span=DeepsteadSquareLift.station(level,start)==null?MAX_SPAN:54;
+        for(int i=1;i<=256 && gap<span && result.size()<16;i++) {
+            var next=start.above(down?-i:i);
+            if(level.isOutsideBuildHeight(next)) break;
+            var state=level.getBlockState(next);
+            if(state.is(BLOCK)) { result.add(next); gap=0; }
+            else if(state.isAir()) gap++;
+            else break;
         }
-        return tell(player,down ? "This is the lowest stop." : "This is the highest stop.");
+        return result;
+    }
+
+    static boolean rideTo(ServerPlayer player,BlockPos start,BlockPos next) {
+        var level=player.level();
+        if(!atControls(player,start)) return tell(player,"Stand on this lift to choose a floor.");
+        if(!stops(level,start,next.getY()<start.getY()).contains(next)) return tell(player,"The selected stop is no longer reachable.");
+        var feet=next.above();
+        var room=ApartmentRentals.at(level,feet);
+        if(!LandRegistry.mayBuild(player,level,next) || room!=null && room.deniesEntry(player.getUUID(),System.currentTimeMillis()))
+            return tell(player,"That landing is private.");
+        Vec3 at=Vec3.atBottomCenterOf(feet);
+        var box=player.getBoundingBox().move(at.subtract(player.position()));
+        if(!level.getBlockState(feet).isAir() || !level.getBlockState(feet.above()).isAir()
+                || !level.getWorldBorder().isWithinBounds(box) || !level.noCollision(player,box)
+                || !level.getEntities(player,box,e->e.isAlive() && !e.isSpectator() && e.isPickable()).isEmpty())
+            return tell(player,"The landing is occupied or blocked.");
+        if(!player.teleportTo(level,at.x,at.y,at.z,Set.of(),player.getYRot(),player.getXRot(),true)) return false;
+        player.setDeltaMovement(Vec3.ZERO);
+        player.resetFallDistance();
+        level.playSound(null,start,SoundEvents.CHAIN_PLACE,SoundSource.BLOCKS,.65F,.75F);
+        level.playSound(null,next,SoundEvents.PISTON_EXTEND,SoundSource.BLOCKS,.45F,1.4F);
+        return true;
     }
 
     private static boolean tell(ServerPlayer player,String text) {

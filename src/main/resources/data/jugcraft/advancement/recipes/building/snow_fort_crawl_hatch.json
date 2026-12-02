@@ -1,0 +1,1 @@
+{"parent":"minecraft:recipes/root","criteria":{"found":{"trigger":"minecraft:inventory_changed","conditions":{"items":[{"items":"minecraft:spruce_slab"}]}}},"rewards":{"recipes":["jugcraft:snow_fort_crawl_hatch"]}}

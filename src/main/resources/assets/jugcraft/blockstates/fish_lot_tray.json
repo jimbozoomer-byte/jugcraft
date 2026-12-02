@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"jugcraft:block/fish_lot_tray"},"facing=east":{"model":"jugcraft:block/fish_lot_tray","y":90},"facing=south":{"model":"jugcraft:block/fish_lot_tray","y":180},"facing=west":{"model":"jugcraft:block/fish_lot_tray","y":270}}}

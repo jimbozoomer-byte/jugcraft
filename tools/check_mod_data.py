@@ -8688,12 +8688,15 @@ def check_decor14(java):
         err(f"CostumeLayer doesn't know the motions {sorted(set(decor14_data.MOTIONS) - motions)}")
     if (ASSETS / "equipment" / "ghost_sheet.json").exists():
         err("ghost_sheet: omit the flat equipment asset; GhostSheetLayer draws it")
+    from winter_wardrobe import COSTUMES as winter_costumes
+    from winter_costumes import DETAILS as winter_hat_details
+    all_outfits = ag.OUTFITS | {key: {} for key in (*winter_costumes, *winter_hat_details)}
     costumes = load(ASSETS / "costumes.json") or {}
-    if set(costumes) != set(ag.OUTFITS):
+    if set(costumes) != set(all_outfits):
         err("costumes.json doesn't hold exactly the outfits")
     tags = {tag: set((load(DATA / "jugcraft" / "tags" / "item" / f"{tag.split(':')[1]}.json") or {}).get("values", []))
             for tag in (ag.COSTUME_TAG, ag.COSTUME_HAT_TAG)}
-    for name, info in ag.OUTFITS.items():
+    for name, info in all_outfits.items():
         entry = costumes.get(name, {})
         width, height = entry.get("size", [0, 0])
         for key in ("texture", "glow") if info.get("glow") else ("texture",):
@@ -8707,6 +8710,10 @@ def check_decor14(java):
                 u, v, w, h, d = b[6:11]
                 if u + 2 * (d + w) > width or v + d + h > height:
                     err(f"{name}: a box's faces run off its texture")
+        if name in winter_hat_details:
+            if not (ASSETS / "equipment" / f"{name}.json").is_file():
+                err(f"{name}: missing base hat equipment layer")
+            continue
         if (ASSETS / "equipment" / f"{name}.json").exists():
             err(f"{name}: omit the flat equipment asset; CostumeLayer draws it and an empty layer map is invalid")
         for tag, values in tags.items():

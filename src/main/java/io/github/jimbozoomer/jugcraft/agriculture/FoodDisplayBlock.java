@@ -103,8 +103,11 @@ public class FoodDisplayBlock extends Block implements EntityBlock, ShowcaseBloc
 	@Override
 	protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand,
 			BlockHitResult hit) {
-		return level.getBlockEntity(pos) instanceof ShowcaseBlockEntity shown ? shown.use(place(state, pos, hit.getLocation()), stack, player, hand, this)
-				: InteractionResult.PASS;
+		if (!(level.getBlockEntity(pos) instanceof ShowcaseBlockEntity shown)) return InteractionResult.PASS;
+		if (display == FoodDisplay.PLATE && CookiePlateBlock.canStart(stack, shown)) {
+			return CookiePlateBlock.start(state, level, pos, shown, stack, player, hand, hit);
+		}
+		return shown.use(place(state, pos, hit.getLocation()), stack, player, hand, this);
 	}
 
 	@Override

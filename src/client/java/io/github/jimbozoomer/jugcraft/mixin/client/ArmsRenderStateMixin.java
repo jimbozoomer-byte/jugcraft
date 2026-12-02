@@ -3,6 +3,7 @@ package io.github.jimbozoomer.jugcraft.mixin.client;
 import io.github.jimbozoomer.jugcraft.client.arms.ArmsMotion;
 import io.github.jimbozoomer.jugcraft.client.arms.FlailHeads;
 import io.github.jimbozoomer.jugcraft.client.guns.GunPose;
+import io.github.jimbozoomer.jugcraft.client.SnowRiderPose;
 import net.minecraft.client.renderer.entity.state.ArmedEntityRenderState;
 import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.world.entity.LivingEntity;
@@ -23,6 +24,7 @@ public abstract class ArmsRenderStateMixin {
 	@Inject(method = "extractArmedEntityRenderState", at = @At("TAIL"))
 	private static void jugcraft$extractArmsPose(LivingEntity entity, ArmedEntityRenderState state, ItemModelResolver resolver,
 			float partialTick, CallbackInfo info) {
+		SnowRiderPose.extract(entity, state, partialTick);
 		ArmsMotion.extract(entity, state, partialTick);
         io.github.jimbozoomer.jugcraft.client.OwnerFlutePose.extract(entity,state,partialTick);
 		FlailHeads.extract(entity, state, resolver, partialTick);

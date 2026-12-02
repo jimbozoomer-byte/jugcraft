@@ -39,10 +39,11 @@ public class SeasonalBiomeGameTests {
 	static final List<String> SEASONAL = List.of("landscape_seasonal_forest", "landscape_maple_woods", "landscape_pumpkin_patch",
 			"landscape_birch_taiga", "landscape_wetland", "landscape_prairie", "landscape_temperate_highlands");
 	/** Mild landscape biomes: seasons, no winter snow. */
-	static final List<String> MILD = List.of("landscape_mediterranean_forest", "landscape_lavender_field", "landscape_redwood_forest");
+	static final List<String> MILD = List.of("landscape_mediterranean_forest", "landscape_lavender_field", "landscape_redwood_forest",
+			"landscape_ominous_woods", "landscape_origin_valley");
 	/** Neither: one of each other kind, the caverns and the lairs' and pocket dimensions' biomes. */
 	static final List<String> NONE = List.of("landscape_wintry_forest", "landscape_tropics", "landscape_desert_canyon",
-			"landscape_skylands_autumn", "landscape_mystic_grove", "landscape_ominous_woods", "landscape_dune_beach",
+			"landscape_skylands_autumn", "landscape_mystic_grove", "landscape_wintry_origin_valley", "landscape_dune_beach",
 			"landscape_warm_river", "landscape_white_cliffs", "landscape_volcano", "cave/landscape_deep_caves",
 			"landscape_erupting_inferno", "landscape_end_wilds", "cavern_candy_cavity", "hollow_acre", "moonlit_ring", "lantern_fen",
 			"nouveau_jar");
@@ -74,6 +75,11 @@ public class SeasonalBiomeGameTests {
 					path + " has seasons");
 			helper.assertTrue(!holder.is(JugcraftSeasons.HAS_WINTER_SNOW), path + " gets winter snow");
 		}
+        for (var ocean : List.of(Biomes.FROZEN_OCEAN, Biomes.DEEP_FROZEN_OCEAN)) {
+            var holder = biomes.getOrThrow(ocean);
+            helper.assertTrue(!holder.is(JugcraftSeasons.HAS_SEASONS) && !holder.is(JugcraftSeasons.HAS_WINTER_SNOW),
+                    ocean + " must retain vanilla precipitation outside the December event");
+        }
 		// Across the registry: a seasonal biome rains (not snow all year, not dry) and is not tropical; winter snow
 		// falls only where it rains.
 		BlockPos at = helper.absolutePos(BlockPos.ZERO);

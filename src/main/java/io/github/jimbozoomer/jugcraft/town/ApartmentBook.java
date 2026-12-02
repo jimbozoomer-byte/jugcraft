@@ -24,11 +24,13 @@ public final class ApartmentBook {
     public static final class Room {
         final String id;
         final BlockPos lo, hi;
-        final int price;
+        int price;
         final boolean generated;
         UUID tenant;
         long until;
         boolean packing;
+        boolean locked;
+        String tenantName="";
         final Map<BlockPos, String> furniture = new HashMap<>();
 
         static final Codec<Room> CODEC = RecordCodecBuilder.create(i -> i.group(
@@ -41,14 +43,22 @@ public final class ApartmentBook {
             Codec.LONG.optionalFieldOf("until", 0L).forGetter(r -> r.until),
             Piece.CODEC.listOf().optionalFieldOf("furniture", List.of()).forGetter(r -> r.furniture.entrySet().stream()
                 .map(e -> new Piece(e.getKey(), e.getValue())).toList()),
-            Codec.BOOL.optionalFieldOf("packing",false).forGetter(r->r.packing)).apply(i,
-                (id, lo, hi, weekly, generated, tenant, until, pieces, packing) ->
-                    new Room(id, lo, hi, generated ? cityWeeklyRent(lo, hi) : weekly, generated,
-                        tenant, until, pieces, packing)));
+            Codec.BOOL.optionalFieldOf("packing",false).forGetter(r->r.packing),
+            Codec.BOOL.optionalFieldOf("locked",false).forGetter(r->r.locked),
+            Codec.STRING.optionalFieldOf("tenant_name","").forGetter(r->r.tenantName)).apply(i,
+                (id, lo, hi, weekly, generated, tenant, until, pieces, packing, locked, name) -> {
+                    var room=new Room(id,lo,hi,generated?cityWeeklyRent(id,lo,hi):weekly,generated,tenant,until,pieces,packing);
+                    room.locked=locked; room.tenantName=name;
+                    return room;
+                }));
 
-        static int cityWeeklyRent(BlockPos lo, BlockPos hi) {
+        static int cityWeeklyRent(String id, BlockPos lo, BlockPos hi) {
+            if (id.startsWith("inner_")) {
+                if (id.endsWith("_penthouse")) return 1200;
+                return id.endsWith("_suite") ? 750 : 500;
+            }
             long floorArea = (hi.getX() - (long)lo.getX() + 1) * (hi.getZ() - (long)lo.getZ() + 1);
-            return floorArea >= 190 ? 250 : 200;
+            return floorArea >= 190 ? 350 : 200;
         }
 
         Room(String id, BlockPos lo, BlockPos hi, int price, boolean generated, Optional<UUID> tenant, long until, List<Piece> pieces, boolean packing) {
@@ -87,8 +97,9 @@ public final class ApartmentBook {
             return dx*dx + dy*dy + dz*dz <= 25;
         }
         boolean active(UUID player, long now) { return player.equals(tenant) && until > now; }
+        boolean deniesEntry(UUID player,long now) { return locked && tenant!=null && until>now && !tenant.equals(player); }
         boolean sameDefinition(Room other) {
-            return generated && other.generated && id.equals(other.id) && lo.equals(other.lo) && hi.equals(other.hi) && price == other.price;
+            return generated && other.generated && id.equals(other.id) && lo.equals(other.lo) && hi.equals(other.hi);
         }
     }
 
@@ -99,6 +110,19 @@ public final class ApartmentBook {
             if (!canAdd(room)) throw new IllegalArgumentException("Overlapping or duplicate apartment " + room.id);
             add(room);
         }
+        pricePenthouses();
+    }
+    /** The flat prototype and terraced courts have different numbers of storeys.
+     * In each court the widest rear suite on its actual last residential floor is the penthouse. */
+    void pricePenthouses() {
+        var best = new HashMap<String, Room>();
+        for (var room : rooms.values()) {
+            if (!room.generated || !room.id.matches("west_[1-3]_[1-9][0-9]*L2")) continue;
+            String court = room.id.substring(0, 6);
+            room.price = Room.cityWeeklyRent(room.id, room.lo, room.hi);
+            best.merge(court, room, (a,b) -> a.lo.getY() > b.lo.getY() ? a : b);
+        }
+        best.values().forEach(room -> room.price = 600);
     }
     Collection<Room> rooms() { return Collections.unmodifiableCollection(rooms.values()); }
     Room named(String id) { return rooms.get(id); }
@@ -135,6 +159,7 @@ public final class ApartmentBook {
         if (renew && room.until > now + WEEK) return "You already have more than a week remaining.";
         if (!wallet.take(player, room.price)) return "Rent costs " + room.price + " Jugs. Your balance is too low.";
         room.until = (renew ? Math.max(now,room.until) : now) + WEEK;
+        if (!renew) { room.locked=false; room.tenantName=""; }
         room.tenant = player;
         wallet.setDirty();
         return null;

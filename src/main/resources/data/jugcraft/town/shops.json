@@ -1,5 +1,170 @@
 {
   "shops": {
+    "western_tailor": {
+      "name": "Winter Needlework",
+      "sells": [
+        {
+          "item": "jugcraft:snowstar_sweater",
+          "count": 1,
+          "price": 18
+        },
+        {
+          "item": "jugcraft:fir_bough_sweater",
+          "count": 1,
+          "price": 18
+        },
+        {
+          "item": "jugcraft:cable_knit_sweater",
+          "count": 1,
+          "price": 18
+        },
+        {
+          "item": "jugcraft:argyle_sweater",
+          "count": 1,
+          "price": 18
+        },
+        {
+          "item": "jugcraft:candy_stripe_sweater",
+          "count": 1,
+          "price": 18
+        },
+        {
+          "item": "jugcraft:snowflake_sweater",
+          "count": 1,
+          "price": 18
+        },
+        {
+          "item": "jugcraft:hearth_plaid_sweater",
+          "count": 1,
+          "price": 18
+        },
+        {
+          "item": "jugcraft:holly_sweater",
+          "count": 1,
+          "price": 18
+        },
+        {
+          "item": "jugcraft:herringbone_sweater",
+          "count": 1,
+          "price": 18
+        },
+        {
+          "item": "jugcraft:nordic_wave_sweater",
+          "count": 1,
+          "price": 18
+        },
+        {
+          "item": "jugcraft:black_watch_cap",
+          "count": 1,
+          "price": 12
+        },
+        {
+          "item": "jugcraft:brown_cable_cap",
+          "count": 1,
+          "price": 12
+        },
+        {
+          "item": "jugcraft:cranberry_pom_hat",
+          "count": 1,
+          "price": 12
+        },
+        {
+          "item": "jugcraft:cream_fur_cap",
+          "count": 1,
+          "price": 12
+        },
+        {
+          "item": "jugcraft:black_peacoat",
+          "count": 1,
+          "price": 32
+        },
+        {
+          "item": "jugcraft:brown_duffle_coat",
+          "count": 1,
+          "price": 32
+        },
+        {
+          "item": "jugcraft:spruce_travel_coat",
+          "count": 1,
+          "price": 32
+        },
+        {
+          "item": "jugcraft:fur_lined_parka",
+          "count": 1,
+          "price": 32
+        },
+        {
+          "item": "jugcraft:black_snow_boots",
+          "count": 1,
+          "price": 14
+        },
+        {
+          "item": "jugcraft:brown_snow_boots",
+          "count": 1,
+          "price": 14
+        },
+        {
+          "item": "jugcraft:black_snow_pants",
+          "count": 1,
+          "price": 16
+        },
+        {
+          "item": "jugcraft:white_snow_pants",
+          "count": 1,
+          "price": 16
+        },
+        {
+          "item": "jugcraft:candy_cane_scarf",
+          "count": 1,
+          "price": 12
+        },
+        {
+          "item": "jugcraft:nutcracker_costume",
+          "count": 1,
+          "price": 38
+        },
+        {
+          "item": "jugcraft:snowman_costume",
+          "count": 1,
+          "price": 38
+        }
+      ],
+      "buys": [],
+      "hours": [
+        1000,
+        12000
+      ]
+    },
+    "square_haberdasher": {
+      "name": "The Ribbon Stall",
+      "sells": [
+        {
+          "item": "jugcraft:candy_cane_scarf",
+          "count": 1,
+          "price": 12
+        },
+        {
+          "item": "jugcraft:nutcracker_costume",
+          "count": 1,
+          "price": 38
+        },
+        {
+          "item": "jugcraft:snowman_costume",
+          "count": 1,
+          "price": 38
+        },
+        {
+          "item": "jugcraft:santa_outfit",
+          "count": 1,
+          "price": 38
+        }
+      ],
+      "buys": [],
+      "hours": [
+        1000,
+        12000
+      ]
+    },
     "deepstead_stonewright": {
       "name": "Stonewright's Hall",
       "sells": [

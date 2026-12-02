@@ -90,7 +90,8 @@ public final class Witchlights {
 			return InteractionResult.TRY_WITH_EMPTY_HAND;
 		}
 		if (!level.isClientSide()) {
-			if (!level.mayInteract(player, pos)) {
+			if (!level.mayInteract(player, pos) || state.getBlock() instanceof TallWitchlightPostBlock post
+					&& !post.mayChangeWhole(level, post.masterPos(pos, state), state.getValue(StreetLampBlock.FACING), player)) {
 				return InteractionResult.FAIL;
 			}
 			setLamp(level, pos, state.setValue(COLOUR, colour));
@@ -103,7 +104,9 @@ public final class Witchlights {
 
 	/** Sets the lamp's state, on both halves of a lamp-post. */
 	static void setLamp(Level level, BlockPos pos, BlockState changed) {
-		if (changed.getBlock() instanceof WitchlightLampPostBlock) {
+		if (changed.getBlock() instanceof TallWitchlightPostBlock post) {
+			post.setLamp(level, pos, changed);
+		} else if (changed.getBlock() instanceof WitchlightLampPostBlock) {
 			WitchlightLampPostBlock.setPost(level, pos, changed);
 		} else {
 			level.setBlock(pos, changed, net.minecraft.world.level.block.Block.UPDATE_ALL);

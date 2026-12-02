@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"equipment","pattern":["S L","W W","PPP"],"key":{"S":"minecraft:string","L":"minecraft:leather","W":"minecraft:red_wool","P":"minecraft:spruce_slab"},"result":{"id":"jugcraft:wooden_toboggan","count":1}}

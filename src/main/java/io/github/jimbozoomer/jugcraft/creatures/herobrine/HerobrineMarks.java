@@ -8,6 +8,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.jimbozoomer.jugcraft.Jugcraft;
 import io.github.jimbozoomer.jugcraft.config.JugcraftConfig;
 import io.github.jimbozoomer.jugcraft.finance.LandRegistry;
+import io.github.jimbozoomer.jugcraft.season.JugcraftSeasons;
 import io.github.jimbozoomer.jugcraft.town.Town;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -298,7 +299,7 @@ public final class HerobrineMarks extends SavedData {
 	 * "YOU TOOK THE LONG WAY". The player's trail moves to 1 only once it is finished. Returns the mark's id, or null.
 	 */
 	public static @Nullable String beginTrail(ServerLevel level, BlockPos where, ServerPlayer player, RandomSource random) {
-		List<String> text = HerobrineMarkPlans.MESSAGES.getFirst();
+		List<String> text = JugcraftSeasons.grinchActive() ? GrinchLandmarks.FIRST_CLUE : HerobrineMarkPlans.MESSAGES.getFirst();
 		String id = leave(level, where, player, false, random, HerobrineMarkPlans.Type.GROVE, text);
 		if (id == null) {
 			id = leave(level, where, player, false, random, HerobrineMarkPlans.Type.SHRINE, text);
@@ -369,7 +370,8 @@ public final class HerobrineMarks extends SavedData {
 		String[] compass = {"EAST", "SOUTH-EAST", "SOUTH", "SOUTH-WEST", "WEST", "NORTH-WEST", "NORTH", "NORTH-EAST"};
 		int index = Math.floorMod((int) Math.round(Math.atan2(dz, dx) / (Math.PI / 4.0)), 8);
 		int distance = (int) Math.round(Math.sqrt((double) dx * dx + (double) dz * dz));
-		return List.of("THE WATER", "REMEMBERS", compass[index], distance + " BLOCKS");
+		return JugcraftSeasons.grinchActive() ? List.of("FOLLOW THE", "RUNNERS", compass[index], distance + " BLOCKS")
+				: List.of("THE WATER", "REMEMBERS", compass[index], distance + " BLOCKS");
 	}
 
 	/**
@@ -383,8 +385,10 @@ public final class HerobrineMarks extends SavedData {
 		if (JOBS.size() >= MAX_JOBS || !level.hasChunkAt(where)) {
 			return null;
 		}
+		boolean grinch = JugcraftSeasons.grinchActive();
+		List<List<String>> messages = grinch ? GrinchLandmarks.MESSAGES : HerobrineMarkPlans.MESSAGES;
 		List<String> message = text != null ? text : company ? HerobrineMarkPlans.BROUGHT_SOMEONE
-				: HerobrineMarkPlans.MESSAGES.get(random.nextInt(HerobrineMarkPlans.MESSAGES.size()));
+				: messages.get(random.nextInt(messages.size()));
 		BlockPos toward = player.blockPosition();
 		List<HerobrineMarkPlans.Type> kinds = new ArrayList<>();
 		if (only != null) {
@@ -409,7 +413,8 @@ public final class HerobrineMarks extends SavedData {
 		}
 		Direction away = HerobrineMarkPlans.toward(toward, where);
 		int tries = 0;
-		for (HerobrineMarkPlans.Type kind : kinds) {
+		for (HerobrineMarkPlans.Type original : kinds) {
+			HerobrineMarkPlans.Type kind = grinch ? GrinchLandmarks.smallKind(original) : original;
 			boolean wide = kind == HerobrineMarkPlans.Type.GROVE || kind == HerobrineMarkPlans.Type.TUNNEL
 					|| kind == HerobrineMarkPlans.Type.PYRAMID || kind == HerobrineMarkPlans.Type.UNDERGROUND
 					|| kind == HerobrineMarkPlans.Type.UNDERWATER || kind == HerobrineMarkPlans.Type.SKY_ISLAND
@@ -430,6 +435,8 @@ public final class HerobrineMarks extends SavedData {
 					case UNDERWATER -> HerobrineDepths.find(level, feet, true);
 					case SKY_ISLAND -> HerobrineSkyIslands.find(level, feet);
 					case SURFACE_RUIN -> HerobrineSurfacePlans.find(level, feet);
+					case CROOKED_RIBBON_TREE, STOLEN_PRESENT_CHIMNEY, SLEIGH_STASH ->
+							HerobrineSurfacePlans.plan(level, feet, kind.name().toLowerCase(Locale.ROOT), toward, false, kind, text);
 				};
 				if (plan != null) {
 					return start(level, plan);
@@ -459,6 +466,9 @@ public final class HerobrineMarks extends SavedData {
 	public static @Nullable String start(ServerLevel level, HerobrineMarkPlans.Plan plan) {
 		if (JOBS.size() >= MAX_JOBS) {
 			return null;
+		}
+		if (JugcraftSeasons.grinchActive()) {
+			plan = GrinchLandmarks.decorate(plan);
 		}
 		HerobrineMarks marks = get(level.getServer());
 		String id = newId(marks);
@@ -831,7 +841,7 @@ public final class HerobrineMarks extends SavedData {
 				Integer top = HerobrineSkyIslands.lowestTop(level, site.getX(), site.getZ(), kind);
 				plan = top == null ? null : HerobrineSkyIslands.plan(level, new BlockPos(site.getX(), top + 8, site.getZ()), kind);
 			} else if (HerobrineSurfacePlans.VARIANTS.contains(kind)) {
-				plan = HerobrineSurfacePlans.plan(level, site, kind);
+				plan = HerobrineSurfacePlans.plan(level, site, JugcraftSeasons.grinchActive() ? GrinchLandmarks.surfaceVariant(kind) : kind);
 			} else {
 				plan = HerobrineDepths.plan(level, site, kind);
 			}

@@ -2,6 +2,125 @@
 
 Local development on `feature/western-city-expansion-nov16`, based on `09f1c933c4be2f92d53aeef4ac7d4f0c1e2cf4a1`. The November 17 waterfront plan supersedes the earlier architectural prototypes below. Live placement requires a fresh site review and separate owner maintenance approval.
 
+## Lantern Hill
+
+The new downhill course starts beside the sledwright's workshop above the western terraces and returns by rope tow from the mime park. [Riding, course records and site installation](lantern-hill.md)
+
+## Western trade counters
+
+With the waterfront and public works open, run `/jugcraft town expansion businesses` to survey the shop interiors. Use `/jugcraft town expansion businesses apply` to fit them. The plan has 136 fitting cells and 164 protected clearance or support cells. Five residents staff the furnished premises. The existing tailor remains in the upper court. At the Exchange, right-click the counter under a striped awning to use that stall directly.
+
+| Counter | What a player can do |
+| --- | --- |
+| Ragna, Furniture Showroom (1115, 67, 520) | Take home an oak table, four matching chairs and a lantern for 240 Jugs, or a dark-oak reading corner for 320. The 450-Jug bay window and 650-Jug covered arcade kits supply measured quantities of timber, masonry, glass or lighting. Each order arrives in its own reusable box. |
+| Mara, Portrait Studio (1133, 67, 553) | Commission a framed likeness for 480 Jugs or an iron-armoured statue for 1,250. A 3,800-Jug patron commission includes a gilded statue, a luminous framed likeness, quartz plinth blocks and a pair of Victorian opal lamps. Portraits and statues carry the commissioning player's skin profile. |
+| Agnes, Exchange Clerk | Rent the green Pine, red Crimson or Blue stall for seven real days at 200 Jugs. Each player can hold one lease. Choose a tenant's stall to buy an item or bid on a lot. Tenants can price the stack in their hand per item or auction the entire stack for three Exchange days. The auction posting fee is 30 Jugs. The Exchange retains the listing if a lease expires. Its collection box returns unsold goods. |
+| Halvor, Post and Repair | Post a held stack to a known player, including someone offline, for 25 Jugs. Choose the name from the address book and collect addressed parcels free, including outside the winter market season. The repair desk quotes 30 Jugs plus up to 120 according to wear. It repairs the original item with its enchantments, name and components. |
+| Siv, Saddler | Choose forest or oxblood leather barding for 180 Jugs or a trail saddle for 220. Lead an injured horse to the counter and select its name for a 65-Jug grooming and full heal. A healthy or privately owned mount cannot be charged to another visitor. |
+| Edda, Winter Needlework | Speak normally to shop the winter wardrobe. Sneak and speak to choose a fitted heather or lagoon coat for a tame wolf at 160 Jugs. |
+| Exchange public works fund | Pledge up to 100 Jugs per visit toward four reading lamps (1,000 Jugs) or two hitching rails with yard lights (750). Withdraw your contribution before work starts. Once funded, select completion at the desk to recheck every reserved cell. An obstruction keeps the installation from starting. If an installation was interrupted, the same action resumes it. |
+
+Operators can survey each funded site with `/jugcraft town expansion readinglights` or `/jugcraft town expansion stablerails`. The matching `rollback` restores that site, after which the business interiors can also be rolled back. Completed player funding stays spent. If an operator elects to furnish a site for free, outstanding partial pledges must be withdrawn first.
+
+OpenAI Codex implemented these counters locally. The focused Fabric server tests exercised editable auction quotes, escrow and lease expiry, release, postage, private collection, component-preserving repairs, owner-only grooming, dyed outfits and project funding across a wallet reload. The outdoor installation tests exercised application, refusal after a player edit and rollback of each of the three new plans.
+
+The rendered `WesternTradeWalkthrough` opens a disposable copy of the furnished waterfront specified by `JUGCRAFT_WESTERN_BUSINESS_SAVE`. In survival, the visitor rented the Pine stall from Agnes, opened its counter and auctioned three emeralds. The Exchange received the exact stack and opening bid. The wallet paid 200 Jugs rent and one 30-Jug posting fee. [Exchange counter](../images/western-gardens/exchange-counter.png) · [Auction quote](../images/western-gardens/auction-quote.png)
+
+The same survival visitor bought Ragna's dining nook for 240 Jugs and Mara's cameo for 480. The furniture box contained one oak table, four matching chairs and one lantern. The portrait carried the buyer's UUID. Replaying either purchase button issued zero additional items or charges. A separate survival placement test hung the cameo on an east-facing wall and equipped the gallery statue with its commissioned head and armour. [Furniture showroom](../images/western-gardens/furniture-showroom.png) · [Portrait studio](../images/western-gardens/portrait-studio.png)
+
+## Western raid approaches
+
+Once the two coastal walks are installed, a city raid can assemble on dry sand at either landing. The gathering check covers the entire party's footprint, headroom and airship clearance. It requires loaded chunks and rejects water, occupied blocks, claims and protected regions. A waterfront awaiting its coastal walks uses the other available city approaches.
+
+Infantry follow the boardwalk to the Customs House and climb the stairs to **1097, 67, 496**. The wide siege walker covers its landing from the sand. A walker already on either paved quay can reach the open forecourt at **1075, 65, 496**. A local dedicated Minecraft server exercised all six marches on a copy of the furnished harbour. The landing checks also exercised a slope, an obstruction, water and a claimed corner. The repeatable fixture is `WesternRaidWalkthrough`.
+
+## Workshop rentals and manufacturing commissions, proposed design
+
+Use the reserved Undercity craft bays. A visitor selects a supported recipe and sees the batch size, their own eligible ingredients, tool durability, energy cost, Jug fee, and destination collection slot before accepting. Renting a workstation gives temporary access to its physical machine and the recipes the player already knows. A manufacturing commission uses a curated public catalog and returns only the specified output.
+
+One active order per visitor and one active job per machine keep the queue comprehensible. Confirming a job copies the exact chosen stacks and tool into a persistent order, reserves the fee in the same ledger, and assigns an immutable owner and job ID. Staff can see the queue. Only its owner can cancel or collect. Waiting jobs cancel for a full refund, including original stack components. Before the first paid processing step, cancellation terms appear in the quote. After work starts, return all unused inputs and the tool with only its recorded wear. Settle only completed batches and consumed energy, then release the balance.
+
+Persist each state transition and the energy/tool counters. A restart resumes a job from its last committed step. A unique delivery record moves completed outputs to the owner’s collection box, with full inventories and offline owners deferring collection. Removing or rolling back a workshop routes paid output and remaining escrow to that same owner. Before enabling payments, test duplicate confirmation, concurrent users, loss of power, insufficient ingredients, tool breakage, cancellation during each state, reload during settlement, multiple collection attempts and a full inventory.
+
+## Western terraces, customs clock and park
+
+Two formerly sloped garden bands step down in six-block landings with retaining walls, walks, planting and clipped evergreens. The broad routes between levels remain open. The six public shop buildings have enclosed gables, window bays, timber framing and entrance canopies. Twenty five-block Victorian standards light the central avenue. Two enamel-and-brass hour dials face out from the existing Customs House belfry. The hands show a fixed time.
+
+At the foot of the stairs, two short banks of seats face the park's circular timber stage. The Park Mime performs a silent wall, rope and bow routine there. The public works retrofit uses the original shipping plan's cell order and requires the expected block states. On an installed waterfront, survey with `/jugcraft town expansion publicworks` and apply with `/jugcraft town expansion publicworks apply`. The guarded grove and harbour extensions below can then be surveyed independently.
+
+### Grove and coastal walks
+
+* `/jugcraft town expansion grove` surveys the original tree pocket. Its `apply` action thins matching oak canopy and dresses a short path. The original furnished timber and masonry structure and its chest remain accessible.
+* `/jugcraft town expansion boardwalks` surveys two spruce promenades with dark-oak edging, driven piles, bollards and lanterns. They join the north and south ends of the existing quay and follow the outer walls to two natural sand landings. The north landing has steps. The routes were surveyed for town origin (1296, 114, 400).
+* Each command's `apply` and `rollback` actions check the full survey, including bearing and clearance cells where present, before altering the world. All affected chunks must be loaded. A different block, claim or protected site stops the operation. A block entity or occupant in a changed cell also stops it. The first conflict is reported with its position. When interrupted, repeat the recorded operation or roll back an interrupted installation. Restore the streets before the gardens, then the gardens before the grove. Restore all installed outdoor revisions before rolling back the district.
+
+`tools/western_city_frontages.py` derives the planted terraces, six shop exteriors, park and clock meshes from the packed waterfront. `tools/western_city_outdoors.py --regions PATH` reproduces the separate additions from the archived November 18 region files. It compares exact states to that survey and keeps the original waterfront and its rollback data addressable. OpenAI Codex implemented and tested these public works locally.
+
+### Customs House case and coastal landing lights
+
+At **1067, 76, 496** on the harbour face, the five-block Customs House dial now sits in a projecting tuff cornice and drip sill. Two fluted jambs, four brass corner bosses and a raised brass bezel catch the light as you walk past. The matching town-facing dial uses the same pieces. Both keep the engraved chapter ring, blued hands and fixed time. The case is built into the existing tile models, so previously installed dials gain it when the client loads these resources.
+
+Start the north walk at **1060, 65, 450**. Follow the outer wall, then take the three-wide steps down to the sand at **1094, 64, 427**. The south walk begins at **1060, 65, 549** and meets the sand at deck level at **1128, 65, 594**. Six lanterns on existing bollards close the dark intervals along the two walks. A separate lamp stands at the timber edge of each landing, clear of the walking line.
+
+On a furnished waterfront with public works installed, survey and install the original boardwalks, then fit the lighting. A previously installed boardwalk can take the lighting directly.
+
+```text
+/jugcraft town expansion boardwalks
+/jugcraft town expansion boardwalks apply
+/jugcraft town expansion quaylights
+/jugcraft town expansion quaylights apply
+```
+
+The lighting survey checks ten edits and eight supports against the original boardwalk. The original installation hash and rollback journal are preserved. Use `/jugcraft town expansion quaylights rollback` before rolling back the boardwalks. OpenAI Codex (GPT-6) modeled the case and fitted the lamps to the copied November waterfront.
+
+On a disposable copy of the furnished waterfront, a Minecraft survival player walked from each quay junction onto natural sand and back with auto-jump disabled. Both centrelines measured at least block light 5. The north stair changes walking height by half a block at a time. The south landing stays level. The local client also verified the dependency on the original boardwalk, rollback and reinstallation of the lights, and the landing beacon after reopening the save. The two packaged-resource tests cover the before-images, lighting positions, all clock rotations and all 25 model tiles.
+
+[Customs House from the quay](../images/western-gardens/customs-clock.png) · [Clock from the waterside market](../images/western-gardens/customs-clock-market.png) · [North beach steps](../images/western-gardens/north-beach.png) · [South landing at dusk](../images/western-gardens/south-beach.png)
+
+### Western garden walk and mime bandstand
+
+Start on the lower shop street at **1145, 67, 509**. The three-block-wide stone stairs climb east across two planted banks, from the waterfront at Y66 through the middle court at Y84 to the upper court at Y102. Lanterns on carved tuff piers mark the retaining walls. Glazed dormers break up the long roof slopes. Paved approaches and projecting awnings serve the furniture shop, portrait studio, exchange, post office and tailor. The stable uses a timber hood with an open approach.
+
+At the foot of the hill, a short timber walk on piles leads past an enclosed flower garden to the Park Mime at **1135, 68, 533**. Two seating banks face the open-sided bandstand. Waxed green copper covers the roof, and lanterns beneath it light the performer. The walk skirts the original cellar and its chest at **1134, 65, 515**.
+
+On a waterfront with the public works installed, survey and apply the grove first, then survey and apply the gardens:
+
+```text
+/jugcraft town expansion grove
+/jugcraft town expansion grove apply
+/jugcraft town expansion gardens
+/jugcraft town expansion gardens apply
+```
+
+The garden plan checks 1,600 changed blocks and 245 clearance cells. A changed or occupied site reports its coordinates. To undo the garden walk, use `/jugcraft town expansion gardens rollback`. This restores the earlier grove, terraces and shopfronts. Coastal boardwalks use their own survey. To regenerate the garden resource from the original November 18 region files, run `python tools/western_city_gardens.py --regions PATH`.
+
+OpenAI Codex (GPT-6) verified the renovation in Minecraft on a disposable copy of the furnished waterfront. The player walked both stair flights without jumping, crossed the timber walk, and spoke to the Park Mime. The original cellar chest retained its contents. The gardens survived rollback, reinstallation and reopening the world. Three focused server tests also passed, covering the public works, mime interaction and protection of later edits during installation and rollback.
+
+[Terrace overview](../images/western-gardens/terraces.png) · [Stairs at player height](../images/western-gardens/stairs.png) · [Exchange exterior](../images/western-gardens/shopfronts.png) · [Park and bandstand](../images/western-gardens/garden.png) · [Mime greeting](../images/western-gardens/mime.png)
+
+### Western street and entrance audit
+
+The November 27 audit follows public paving from the western avenue to 32 exterior destinations. Before the repairs, five of those destinations had no continuous paved route with standing clearance: the middle and upper lobbies, the exchange, the tailor and the stable yard. Other destinations could be reached by a detour even though their front paths ended at a railing or blank wall.
+
+[Street audit map](../images/western-gardens/street-audit.png)
+
+| Where to inspect (overworld X, Y, Z at walking height) | What changed |
+| --- | --- |
+| Brick Court **1128, 67, 465** · Fountain Court **1181, 85, 462** · upper lobby **1236, 103, 482** | The front walks reach the actual paired lobby doors. Both halves of the upper cross street now run around the apartment to the entrance court. The middle route passes around the fountain. |
+| Furniture **1115, 67, 502** · Exchange **1182, 85, 502** · tailor **1237, 103, 502** | Three openings through the avenue railing align with the three doors. Masonry end piers frame each crossing. The parallel shop lane picks up both terrace stair landings. |
+| North vault stair **1137, 67, 468** · south vault stair **1109, 67, 548** · mime park approach **1129, 67, 505** | The northern approach wraps around the stair pavilion to its open face. The park has its own avenue crossing, and the lower service lane loops past the furniture shop to the southern stair street and portrait studio. |
+| Exchange bypass **1200, 85, 534** · post office **1182, 85, 550** | Follow the east side of the Exchange to the three market stalls and post office. The old stone strips at the front windows give way to lawn beyond the crosswalks. |
+| Stable yard **1232, 103, 541** | The interrupted southern street turns in front of the stable bay and rejoins the lane around the tailor. Seating, planting and lamps finish the three courts. Two former street ends in the lower court now have seats. |
+| Quay promenade **1057, 65, 496** | Contrasting stone bands mark the clock arcade, the four harbour doorways and the lighthouse mole. The route check also covers both gates, the bridge to Old Town, the fish market, all three finger piers and both coastal walk junctions. |
+
+With the gardens installed, use `/jugcraft town expansion streets` to survey, then `/jugcraft town expansion streets apply`. The street plan checks 1,958 edits and 1,472 clearance cells before changing a block. Use `/jugcraft town expansion streets rollback` to restore the garden-era layout. The apartment lobby, tailor and coastal boardwalk overlays have no overlapping change or clearance cells with the street plan.
+
+In a disposable copy of the furnished waterfront, a survival player walked from the avenue to the three lobbies and the furniture shop, exchange and tailor, then followed the bypass to the post office. The local server restored the original railing on rollback, reinstalled the streets, and verified all 3,430 cells after reopening the save. The three focused public-works tests passed.
+
+[Exchange crossing in Minecraft](../images/western-gardens/street-crossing.png) · [Market lane and post office](../images/western-gardens/market-lane.png)
+
+OpenAI Codex (GPT-6) implemented the routes. Run `python tools/western_city_streets.py` to regenerate the street resource and check that public paving connects each listed destination to the western avenue. The audit uses the western addition and its gate approaches as its boundary.
+
 ## November 17 waterfront, Deepstead and apartments
 
 ### Old Town and district residents

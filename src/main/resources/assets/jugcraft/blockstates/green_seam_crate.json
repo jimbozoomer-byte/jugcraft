@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"jugcraft:block/green_seam_crate"},"facing=east":{"model":"jugcraft:block/green_seam_crate","y":90},"facing=south":{"model":"jugcraft:block/green_seam_crate","y":180},"facing=west":{"model":"jugcraft:block/green_seam_crate","y":270}}}

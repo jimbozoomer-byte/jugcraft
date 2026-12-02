@@ -1,0 +1,56 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jugcraft:coquette_lace_tree_skirt"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jugcraft:coquette_bottlebrush_tree",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "jugcraft:coquette_lace_tree_skirt",
+            "state": {
+              "center": "tree"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spruce_log",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "jugcraft:coquette_lace_tree_skirt",
+            "state": {
+              "center": "trunk"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "random_sequence": "jugcraft:blocks/coquette_lace_tree_skirt"
+}

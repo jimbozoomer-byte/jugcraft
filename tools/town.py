@@ -821,6 +821,8 @@ def export(town, path=OUT):
         "map_boards": town.map_boards,
         "decor": town_decor.data(),
     }
+    from tailor_shop import add_to_blueprint
+    add_to_blueprint(data)
     path.parent.mkdir(parents=True, exist_ok=True)
     shops = {"shops": town_shops.data(),
              "economy": {"welcome": town_shops.WELCOME_JUGS, "max_balance": town_shops.MAX_BALANCE,

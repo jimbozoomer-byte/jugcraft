@@ -39,6 +39,10 @@ public class NouveauWorkshopBlock extends BaseEntityBlock {
     @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level l,BlockState s,BlockEntityType<T> t){return l.isClientSide()?null:createTickerHelper(t,NouveauWorkshops.ENTITY,NouveauWorkshop::tick);}
     @Override public void setPlacedBy(Level l,BlockPos p,BlockState s,@Nullable LivingEntity who,ItemStack item){super.setPlacedBy(l,p,s,who,item);if(who instanceof ServerPlayer player&&l.getBlockEntity(p) instanceof NouveauWorkshop be){be.placedBy(player);var name=item.get(net.minecraft.core.component.DataComponents.CUSTOM_NAME);if(name!=null)be.customName(name.getString());}}
     @Override protected InteractionResult useItemOn(ItemStack stack,BlockState s,Level l,BlockPos pos,Player player,InteractionHand hand,BlockHitResult hit){
+        // In 26.3 only TRY_WITH_EMPTY_HAND dispatches useWithoutItem. Never pick up
+        // with an empty off hand on the trailing packet from a main-hand insertion.
+        if (stack.isEmpty()) return hand == InteractionHand.MAIN_HAND
+                ? InteractionResult.TRY_WITH_EMPTY_HAND : InteractionResult.PASS;
         if(stack.getItem() instanceof io.github.jimbozoomer.jugcraft.nouveau.additions.ArsAdditionCharms.Charm||stack.getItem() instanceof io.github.jimbozoomer.jugcraft.nouveau.additions.ArsMemoryCrystal||stack.getItem() instanceof io.github.jimbozoomer.jugcraft.nouveau.additions.ArsHaversack)return InteractionResult.PASS;
         if(l.getBlockEntity(pos) instanceof NouveauWorkshop jar&&jar.kind().equals("mob_jar")&&player instanceof ServerPlayer p){var result=NouveauContainment.interact(p,jar,hand);if(result!=InteractionResult.PASS)return result;}
         if(l.getBlockEntity(pos) instanceof NouveauWorkshop be&&be.kind().equals("potion_jar"))return player instanceof ServerPlayer p?NouveauAlchemy.interact(p,be,hand):InteractionResult.SUCCESS;
@@ -51,8 +55,9 @@ public class NouveauWorkshopBlock extends BaseEntityBlock {
     @Override protected int getAnalogOutputSignal(BlockState s,Level l,BlockPos pos,Direction side){if(!(l.getBlockEntity(pos) instanceof NouveauWorkshop be))return 0;return be.kind().equals("potion_jar")?(be.doses()==0?0:1+be.doses()*14/100):(be.ley()==0?0:1+(int)(be.ley()*14/be.capacity()));}
     @Override protected InteractionResult useWithoutItem(BlockState s,Level l,BlockPos p,Player player,BlockHitResult hit){
         if(player instanceof ServerPlayer server&&l.getBlockEntity(p) instanceof NouveauWorkshop be){
-            if(!be.mayUse(server)||!RateGate.allow(server,"nouveau_workshop_open",4))return InteractionResult.FAIL;
+            if(!be.mayUse(server))return InteractionResult.FAIL;
             var interaction=NouveauWorkshopInteractions.use(server,be,InteractionHand.MAIN_HAND);if(interaction!=InteractionResult.PASS)return interaction;
+            if(!RateGate.allow(server,"nouveau_workshop_open",4))return InteractionResult.FAIL;
             if(be.kind().equals("scryers_crystal"))return NouveauScrying.open(server,GlobalPos.of(l.dimension(),p))?InteractionResult.SUCCESS:InteractionResult.FAIL;
             if(be.kind().equals("scryers_oculus")){NouveauScrying.oculus(server,be);return InteractionResult.SUCCESS;}
             if(be.kind().equals("planarium")&&player.isShiftKeyDown())return NouveauPlanarium.enter(server,be)?InteractionResult.SUCCESS:InteractionResult.FAIL;

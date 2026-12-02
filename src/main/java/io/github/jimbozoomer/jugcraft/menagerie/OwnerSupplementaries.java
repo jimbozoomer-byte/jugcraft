@@ -14,6 +14,7 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.*;
 import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.level.block.state.properties.*;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** Supplied Supplementaries household mechanics; remaining families are tracked separately. */
 public final class OwnerSupplementaries {
@@ -25,6 +26,7 @@ public final class OwnerSupplementaries {
     private OwnerSupplementaries(){}
     public static void register(){
         for(String name:List.of("pignata_hit","pignata_burst","globe_spin","bellows_blow","bellows_retract","soap_wash","awning_bounce","confetti_popper","block_rotate","wrench_rotate","wrench_fail","wrench_hit","cannon_fire","bubble_blow","bubble_pop","bubble_place","slingshot_charge","slingshot_shoot","bomb_explode","heave_ho","plunderer_idle","plunderer_hurt","plunderer_death","plunderer_celebrate")){var id=Jugcraft.id("supps_"+name);SOUNDS.put(name,Registry.register(BuiltInRegistries.SOUND_EVENT,id,net.minecraft.sounds.SoundEvent.createVariableRangeEvent(id)));}
+        Map<JsonArray, VoxelShape> candleOutlines = new HashMap<>();
         for(var entry:OwnerBackpacks.source("newest_supps.json").getAsJsonObject("blocks").entrySet()){
             String name=entry.getKey();var d=entry.getValue().getAsJsonObject();var key=ResourceKey.create(Registries.BLOCK,Jugcraft.id("supps_"+name));
             boolean wood=d.get("wood").getAsBoolean();var props=BlockBehaviour.Properties.ofFullCopy(wood?Blocks.OAK_PLANKS:Blocks.STONE).setId(key);String kind=d.get("kind").getAsString(),function=d.has("function")?d.get("function").getAsString():"";if(Set.of("mob_head","spring_arm","way_sign","hidden_bricks","bubble","rope_bunting").contains(function))props.dynamicShape();
@@ -43,7 +45,7 @@ public final class OwnerSupplementaries {
                 case "barnacles"->new OwnerBarnacles(props.noCollision().strength(.4F).sound(SoundType.CORAL_BLOCK));
                 case "cannonball"->new OwnerCannonPile(props.noOcclusion());
                 case "potted_flax"->new FlowerPotBlock(BLOCKS.get("flax"),props.noCollision().instabreak());
-                case "candle_holder"->new OwnerCandleHolder(props.lightLevel(CandleBlock.LIGHT_EMISSION),d);
+                case "candle_holder"->new OwnerCandleHolder(props.lightLevel(CandleBlock.LIGHT_EMISSION), d, candleOutlines);
                 case "metal_gate"->new OwnerMetalGate(props.sound(SoundType.METAL),name.equals("gold_gate"));
                 case "supps"->HouseholdBlock.create(props,d);
                 case "bunting"->HouseholdBlock.create(props.noCollision().instabreak().sound(SoundType.WOOL),d);

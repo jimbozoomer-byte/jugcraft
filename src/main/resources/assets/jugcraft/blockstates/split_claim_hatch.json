@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"jugcraft:block/split_claim_hatch"},"facing=east":{"model":"jugcraft:block/split_claim_hatch","y":90},"facing=south":{"model":"jugcraft:block/split_claim_hatch","y":180},"facing=west":{"model":"jugcraft:block/split_claim_hatch","y":270}}}

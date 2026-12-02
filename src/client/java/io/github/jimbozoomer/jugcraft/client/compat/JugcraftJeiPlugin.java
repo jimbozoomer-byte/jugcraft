@@ -94,18 +94,20 @@ public class JugcraftJeiPlugin implements IModPlugin {
 
 	private List<Machine> machines() {
 		if (machines == null) {
-			machines = load();
+			machines = loadMachines(readCatalog());
 		}
 		return machines;
 	}
 
 	@Override
 	public void registerCategories(IRecipeCategoryRegistration registration) {
-		machines = load(); // Fresh on every JEI reload, so recipes and categories use the same types.
-		fluidMachines = loadFluidMachines();
+		// Keep the decoded tree local so the next JEI reload observes the active resource pack.
+		JsonObject catalog = readCatalog();
+		machines = loadMachines(catalog);
+		fluidMachines = loadFluidMachines(catalog);
 		bucketVolume = registration.getJeiHelpers().getPlatformFluidHelper().bucketVolume();
 		IGuiHelper gui = registration.getJeiHelpers().getGuiHelper();
-		processingStations = JugcraftJeiStations.load();
+		processingStations = JugcraftJeiStations.load(catalog);
 		for (var station : processingStations) registration.addRecipeCategories(new JugcraftJeiStations.Category(gui, station));
 		for (Machine machine : machines) {
 			registration.addRecipeCategories(new MachineCategory(gui, machine));
@@ -113,11 +115,11 @@ public class JugcraftJeiPlugin implements IModPlugin {
 		for (FluidMachine machine : fluidMachines) {
 			registration.addRecipeCategories(new FluidMachineCategory(gui, machine));
 		}
-		bench = loadBench();
+		bench = loadBench(catalog);
 		if (bench != null) {
 			registration.addRecipeCategories(new BenchCategory(gui, bench));
 		}
-		stations = loadStations();
+		stations = loadStations(catalog);
 		for (Bench station : stations) {
 			registration.addRecipeCategories(new BenchCategory(gui, station));
 		}
@@ -140,11 +142,12 @@ public class JugcraftJeiPlugin implements IModPlugin {
 		for (Bench station : stations) {
 			registration.addRecipes(station.type(), station.recipes());
 		}
-		addAlchemyInfo(registration);
+		JsonObject catalog = readCatalog();
+		addAlchemyInfo(registration, catalog);
 		// Roadmap step 19: rings are forged at the Artificer's Bench, their properties rolled once on the server.
 		registration.addIngredientInfo(item("jugcraft:resonant_ring"), Component.translatable("jei.jugcraft.artifice.ring"));
-		addAcquisitionInfo(registration);
-		addCompostInfo(registration);
+		addAcquisitionInfo(registration, catalog);
+		addCompostInfo(registration, catalog);
 	}
 
 	@Override
@@ -169,14 +172,24 @@ public class JugcraftJeiPlugin implements IModPlugin {
 		}
 	}
 
-	private static List<Machine> load() {
-		List<Machine> result = new ArrayList<>();
+	static @Nullable JsonObject readCatalog() {
 		Optional<Resource> resource = Minecraft.getInstance().getResourceManager().getResource(DATA);
-		if (resource.isEmpty()) {
+		if (resource.isEmpty()) return null;
+		try (Reader reader = resource.get().openAsReader()) {
+			return JsonParser.parseReader(reader).getAsJsonObject();
+		} catch (Exception e) {
+			Jugcraft.LOGGER.warn("Could not read Jugcraft's JEI recipe catalog", e);
+			return null;
+		}
+	}
+
+	private static List<Machine> loadMachines(@Nullable JsonObject root) {
+		List<Machine> result = new ArrayList<>();
+		if (root == null) {
 			return result;
 		}
-		try (Reader reader = resource.get().openAsReader()) {
-			for (JsonElement element : JsonParser.parseReader(reader).getAsJsonObject().getAsJsonArray("machines")) {
+		try {
+			for (JsonElement element : root.getAsJsonArray("machines")) {
 				JsonObject machine = element.getAsJsonObject();
 				Item block = BuiltInRegistries.ITEM.getValue(Identifier.parse(machine.get("block").getAsString()));
 				IRecipeType<ViewRecipe> type = IRecipeType.create(Jugcraft.id(machine.get("type").getAsString()), ViewRecipe.class);
@@ -192,14 +205,12 @@ public class JugcraftJeiPlugin implements IModPlugin {
 		return result;
 	}
 
-	private static List<FluidMachine> loadFluidMachines() {
+	private static List<FluidMachine> loadFluidMachines(@Nullable JsonObject root) {
 		List<FluidMachine> result = new ArrayList<>();
-		Optional<Resource> resource = Minecraft.getInstance().getResourceManager().getResource(DATA);
-		if (resource.isEmpty()) {
+		if (root == null) {
 			return result;
 		}
-		try (Reader reader = resource.get().openAsReader()) {
-			JsonObject root = JsonParser.parseReader(reader).getAsJsonObject();
+		try {
 			if (!root.has("fluid_machines")) {
 				return result;
 			}
@@ -236,13 +247,11 @@ public class JugcraftJeiPlugin implements IModPlugin {
 	}
 
 	/** The Lampwright's Bench workings that use items (channelling Focus has no item to show). */
-	private static @Nullable Bench loadBench() {
-		Optional<Resource> resource = Minecraft.getInstance().getResourceManager().getResource(DATA);
-		if (resource.isEmpty()) {
+	private static @Nullable Bench loadBench(@Nullable JsonObject root) {
+		if (root == null) {
 			return null;
 		}
-		try (Reader reader = resource.get().openAsReader()) {
-			JsonObject root = JsonParser.parseReader(reader).getAsJsonObject();
+		try {
 			if (!root.has("concordance")) {
 				return null;
 			}
@@ -271,14 +280,12 @@ public class JugcraftJeiPlugin implements IModPlugin {
 	 * Further Concordance stations in the bench's format: {"block", "type", "recipes": [{"kind", "in", "out", "value"}]}.
 	 * Rituals that make an item appear here (what to offer and what it makes); research and secrets never do.
 	 */
-	private static List<Bench> loadStations() {
-		Optional<Resource> resource = Minecraft.getInstance().getResourceManager().getResource(DATA);
+	private static List<Bench> loadStations(@Nullable JsonObject root) {
 		List<Bench> out = new ArrayList<>();
-		if (resource.isEmpty()) {
+		if (root == null) {
 			return out;
 		}
-		try (Reader reader = resource.get().openAsReader()) {
-			JsonObject root = JsonParser.parseReader(reader).getAsJsonObject();
+		try {
 			if (!root.has("concordance_stations")) {
 				return out;
 			}
@@ -309,13 +316,11 @@ public class JugcraftJeiPlugin implements IModPlugin {
 	 * Alchemy (recipe_view.json "alchemy_ingredients"): each ingredient's properties as an information page. These are
 	 * public data, like a recipe's inputs; formulas and outcomes are never shown.
 	 */
-	private static void addAlchemyInfo(IRecipeRegistration registration) {
-		Optional<Resource> resource = Minecraft.getInstance().getResourceManager().getResource(DATA);
-		if (resource.isEmpty()) {
+	private static void addAlchemyInfo(IRecipeRegistration registration, @Nullable JsonObject root) {
+		if (root == null) {
 			return;
 		}
-		try (Reader reader = resource.get().openAsReader()) {
-			JsonObject root = JsonParser.parseReader(reader).getAsJsonObject();
+		try {
 			if (!root.has("alchemy_ingredients")) {
 				return;
 			}
@@ -335,13 +340,11 @@ public class JugcraftJeiPlugin implements IModPlugin {
 	 * tools/acquisition.py): an information page each, as no recipe shows them. The pages state the default data's
 	 * chances and offerings, and say so: a server's data pack that changes them is not seen here.
 	 */
-	private static void addAcquisitionInfo(IRecipeRegistration registration) {
-		Optional<Resource> resource = Minecraft.getInstance().getResourceManager().getResource(DATA);
-		if (resource.isEmpty()) {
+	private static void addAcquisitionInfo(IRecipeRegistration registration, @Nullable JsonObject root) {
+		if (root == null) {
 			return;
 		}
-		try (Reader reader = resource.get().openAsReader()) {
-			JsonObject root = JsonParser.parseReader(reader).getAsJsonObject();
+		try {
 			if (!root.has("acquisition_info")) {
 				return;
 			}
@@ -363,13 +366,11 @@ public class JugcraftJeiPlugin implements IModPlugin {
 	 * compost_view; Concordance Chunk C, C-07, C-P57): an information page for each item of its tags, worth the highest tag it
 	 * is in, as Garden.mulch reads it. The tags are the client's, synced from the server; the worths are the default data's.
 	 */
-	private static void addCompostInfo(IRecipeRegistration registration) {
-		Optional<Resource> resource = Minecraft.getInstance().getResourceManager().getResource(DATA);
-		if (resource.isEmpty()) {
+	private static void addCompostInfo(IRecipeRegistration registration, @Nullable JsonObject root) {
+		if (root == null) {
 			return;
 		}
-		try (Reader reader = resource.get().openAsReader()) {
-			JsonObject root = JsonParser.parseReader(reader).getAsJsonObject();
+		try {
 			if (!root.has("garden_compost")) {
 				return;
 			}

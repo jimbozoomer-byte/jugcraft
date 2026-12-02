@@ -1622,6 +1622,20 @@ def main():
     walnut_furniture.write_all()
     import pharmacy_item_art
     pharmacy_item_art.generate_textures()
+    import cottage_textures
+    cottage_textures.draw_all(save)
+    import santa_cookie_art
+    import santa_milk_art
+    santa_cookie_art.draw_all(save)
+    santa_milk_art.draw_all(save)
+    import cookie_plate_art
+    import christmas_candy_bowl
+    cookie_plate_art.draw_all(save)
+    christmas_candy_bowl.draw_all(save)
+    import coquette_decor
+    coquette_decor.textures(TEX.parent)
+    import christmas_guard_art
+    christmas_guard_art.textures(TEX.parent)
 
 
 def fluorite_assets(assets):

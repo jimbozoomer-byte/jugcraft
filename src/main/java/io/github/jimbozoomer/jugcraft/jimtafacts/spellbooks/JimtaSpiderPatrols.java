@@ -3,6 +3,7 @@ package io.github.jimbozoomer.jugcraft.jimtafacts.spellbooks;
 import io.github.jimbozoomer.jugcraft.Jugcraft;
 import io.github.jimbozoomer.jugcraft.finance.LandRegistry;
 import io.github.jimbozoomer.jugcraft.town.Town;
+import io.github.jimbozoomer.jugcraft.world.SurfaceHostiles;
 import java.util.*;
 import net.fabricmc.fabric.api.event.lifecycle.v1.*;
 import net.minecraft.core.BlockPos;
@@ -38,6 +39,9 @@ public final class JimtaSpiderPatrols {
             at=level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,at);
             if(!level.getBiome(at).is(HABITAT)||Town.isInside(level,at)||LandRegistry.isClaimed(level,at)||level.getBrightness(LightLayer.BLOCK,at)>8||!Monster.checkMobSpawnRules(JimtaEncounterCreatures.ICE_SPIDER,level,EntitySpawnReason.PATROL,at,level.getRandom()))continue;
             var spider=JimtaEncounterCreatures.ICE_SPIDER.create(level,EntitySpawnReason.PATROL);if(spider==null)continue;spider.setPos(Vec3.atBottomCenterOf(at));if(!level.noCollision(spider)||level.containsAnyLiquid(spider.getBoundingBox()))continue;
+            // A patrol needs its intended target within range as well as a permitted surface spawn.
+            if (target.distanceToSqr(spider) > SurfaceHostiles.PLAYER_RADIUS * SurfaceHostiles.PLAYER_RADIUS
+                    || !SurfaceHostiles.allows(level, at, JimtaEncounterCreatures.ICE_SPIDER)) return;
             spider.setTarget(target);spider.emerge();if(level.addFreshEntity(spider)){level.playSound(null,at,JimtaEncounterCreatures.SOUNDS.get("ice_spider_howl"),SoundSource.HOSTILE,4,1);return;}
         }
     }

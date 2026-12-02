@@ -119,6 +119,17 @@ final class MarchGoal extends Goal {
             return;
         }
         RaidEngagement engagement = engagement();
+        if (mob.level() instanceof net.minecraft.server.level.ServerLevel level
+                && WesternRaidRoute.nearShore(origin,mob.blockPosition())
+                && io.github.jimbozoomer.jugcraft.town.WesternDistrict.coastalWalksInstalled(level,origin)) {
+            if (engagement != null && engagement.failedApproaches().contains(WesternRaidRoute.APPROACH)) {
+                finish();
+                return;
+            }
+            lastApproach = approach = WesternRaidRoute.approach(origin);
+            route.addAll(WesternRaidRoute.route(origin,mob.position(),mob.getBbHeight()>4));
+            return;
+        }
         approach = CityRaidApproach.choose(origin, mob.position(), engagement != null ? engagement.failedApproaches() : java.util.Set.<Integer>of());
         if (approach == null) {
             finish();
@@ -198,7 +209,7 @@ final class MarchGoal extends Goal {
 		if (to == null) {
             arrived = true;
             mob.getNavigation().stop();
-            if (lastLeg) hold();
+            if (lastLeg || approach != null && approach.index()==WesternRaidRoute.APPROACH && mob.getBbHeight()>4) hold();
 			return;
 		}
 		Vec3 here = mob.position();
@@ -213,7 +224,7 @@ final class MarchGoal extends Goal {
             stalls = 0;
             if (route.isEmpty()) gaveUp();
             return;
-        } else if (stalls >= SIDESTEP_AFTER && flat > 1.0e-3) {
+        } else if (stalls >= SIDESTEP_AFTER && flat > 1.0e-3 && !western()) {
             // Step aside, left then right of the line, to get round what is in the way.
             double side = stalls % 2 == 0 ? SIDESTEP : -SIDESTEP;
             int sx = (int) Math.floor(here.x - delta.z / flat * side), sz = (int) Math.floor(here.z + delta.x / flat * side);
@@ -234,10 +245,13 @@ final class MarchGoal extends Goal {
         if (!mob.level().isLoaded(stepPos)) return;
         // Heightmaps point at gatehouse roofs. Prefer the road beneath them.
         int y = to.getY();
-        if (!mob.level().getBlockState(stepPos).getCollisionShape(mob.level(), stepPos).isEmpty()
-                || !mob.level().getBlockState(stepPos.below()).isSolid())
+        if (!western() && (!mob.level().getBlockState(stepPos).getCollisionShape(mob.level(), stepPos).isEmpty()
+                || !mob.level().getBlockState(stepPos.below()).isSolid()))
             y = mob.level().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
-        var path = mob.getNavigation().createPath(new BlockPos(x, y, z), 0);
+        // Wide hulls use the corner of their 3x3 footprint as their pathfinding node.
+        var destination=new BlockPos(x,y,z);
+        if (western() && mob.getBbWidth()>2) destination=destination.offset(-1,0,-1);
+        var path = mob.getNavigation().createPath(destination, 0);
         // Outside the protected city route, a partial path brings siege troops
         // to the enclosing wall so their ladder goal can operate. Stopping at
         // the gathering point prevents them from ever reaching that wall.
@@ -246,6 +260,10 @@ final class MarchGoal extends Goal {
 	}
 
     @Override public void stop() { mob.getNavigation().stop(); }
+
+    private boolean western() {
+        return lastApproach!=null && lastApproach.index()==WesternRaidRoute.APPROACH && cityApproach;
+    }
 
     /** Whether it has given up marching for good and holds where it is. */
     boolean holding() { return holding; }

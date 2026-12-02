@@ -1,0 +1,1 @@
+{"parent":"minecraft:recipes/root","criteria":{"material":{"trigger":"minecraft:inventory_changed","conditions":{"items":[{"items":"minecraft:bamboo"}]}}},"rewards":{"recipes":["jugcraft:lantern_hill_slalom_flag"]}}

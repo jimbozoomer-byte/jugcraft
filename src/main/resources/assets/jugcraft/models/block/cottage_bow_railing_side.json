@@ -1,0 +1,143 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "jugcraft:block/cottage_iron",
+    "iron": "jugcraft:block/cottage_iron",
+    "brushed_brass": "jugcraft:block/cottage_brushed_brass",
+    "bow_railing": "jugcraft:block/cottage_bow_railing"
+  },
+  "elements": [
+    {
+      "from": [
+        7.2,
+        3,
+        0
+      ],
+      "to": [
+        8.8,
+        4.3,
+        6.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "from": [
+        7.05,
+        11.5,
+        0
+      ],
+      "to": [
+        8.95,
+        12.8,
+        6.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "from": [
+        7.65,
+        4.3,
+        0
+      ],
+      "to": [
+        8.35,
+        11.5,
+        6.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bow_railing",
+          "uv": [
+            12,
+            0,
+            13,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#bow_railing",
+          "uv": [
+            12,
+            0,
+            13,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#bow_railing",
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#bow_railing",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#bow_railing",
+          "uv": [
+            12,
+            0,
+            13,
+            1
+          ]
+        },
+        "down": {
+          "texture": "#bow_railing",
+          "uv": [
+            12,
+            0,
+            13,
+            1
+          ]
+        }
+      }
+    }
+  ]
+}

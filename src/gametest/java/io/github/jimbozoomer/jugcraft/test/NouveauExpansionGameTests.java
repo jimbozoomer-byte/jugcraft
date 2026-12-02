@@ -4,6 +4,11 @@ import io.github.jimbozoomer.jugcraft.nouveau.*;
 import io.github.jimbozoomer.jugcraft.concordance.RateGate;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.*;
@@ -17,6 +22,58 @@ import java.util.*;
 public final class NouveauExpansionGameTests {
     private static ServerPlayer player(GameTestHelper h){var p=h.makeMockServerPlayerInLevel();p.setGameMode(GameType.SURVIVAL);p.snapTo(h.absoluteVec(new Vec3(2.5,1,2.5)));RateGate.forget(p.getUUID());return p;}
     private static StorageLectern lectern(GameTestHelper h,ServerPlayer p,BlockPos at){h.setBlock(at,JugNouveau.LECTERN);var b=(StorageLectern)h.getLevel().getBlockEntity(h.absolutePos(at));b.placedBy(p);return b;}
+    @GameTest(maxTicks=40)
+    public void emptyHandWithdrawsTheDisplayedWorkshopStack(GameTestHelper h) {
+        var owner = TestPlayers.survivor(h);
+        var other = TestPlayers.survivor(h);
+        owner.snapTo(h.absoluteVec(new Vec3(2.5, 1, 2.5)));
+        other.snapTo(owner.position());
+        var at = new BlockPos(1, 1, 1);
+        var hit = new BlockHitResult(h.absoluteVec(new Vec3(1.5, 2, 1.5)), Direction.UP, h.absolutePos(at), false);
+        for (String name : List.of("scribes_table", "arcane_pedestal", "arcane_platform", "enchanting_apparatus",
+                "enchanting_wixie_cauldron", "imbuement_chamber", "ritual_brazier", "mob_jar")) {
+            var b = station(h, owner, name, at);
+            var product = new ItemStack(Items.PAPER, 3);
+            product.set(DataComponents.CUSTOM_NAME, Component.literal("Inscribed specimen"));
+            b.setItem(NouveauWorkshop.OUTPUT, product.copy());
+            b.setItem(NouveauWorkshop.OUTPUT + 3, new ItemStack(Items.EMERALD));
+            var main = InteractionHand.MAIN_HAND;
+            other.setItemInHand(main, ItemStack.EMPTY);
+            other.gameMode.useItemOn(other, h.getLevel(), ItemStack.EMPTY, main, hit);
+            h.assertTrue(other.getMainHandItem().isEmpty() && b.getItem(NouveauWorkshop.OUTPUT).getCount() == 3,
+                    name + " refused an unrelated player");
+            owner.setItemInHand(main, ItemStack.EMPTY);
+            owner.gameMode.useItemOn(owner, h.getLevel(), ItemStack.EMPTY, main, hit);
+            h.assertTrue(ItemStack.matches(owner.getMainHandItem(), product) && b.getItem(NouveauWorkshop.OUTPUT).isEmpty(),
+                    name + " returned the complete displayed output with its original components");
+            h.assertTrue(b.displayedItemSlot() == NouveauWorkshop.OUTPUT + 3, name + " exposes the next queued output");
+            owner.setItemInHand(main, ItemStack.EMPTY);
+            owner.gameMode.useItemOn(owner, h.getLevel(), ItemStack.EMPTY, main, hit);
+            h.assertTrue(owner.getMainHandItem().is(Items.EMERALD) && b.displayedItemSlot() == -1,
+                    name + " returns the next queued output without breaking the station");
+        }
+        var table = station(h, owner, "scribes_table", at);
+        var input = new ItemStack(Items.BOOK);
+        table.setItem(0, input.copy());
+        table.setItem(NouveauWorkshop.OUTPUT, new ItemStack(Items.PAPER, 2));
+        owner.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        owner.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
+        owner.gameMode.useItemOn(owner, h.getLevel(), ItemStack.EMPTY, InteractionHand.OFF_HAND, hit);
+        h.assertTrue(table.getItem(0).is(Items.BOOK) && owner.getOffhandItem().isEmpty(),
+                "A trailing empty off-hand click cannot remove a newly placed item");
+        owner.gameMode.useItemOn(owner, h.getLevel(), ItemStack.EMPTY, InteractionHand.MAIN_HAND, hit);
+        h.assertTrue(ItemStack.matches(owner.getMainHandItem(), input) && table.getItem(0).isEmpty()
+                        && table.getItem(NouveauWorkshop.OUTPUT).getCount() == 2,
+                "The visible input takes precedence over the hidden output");
+        owner.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        owner.gameMode.useItemOn(owner, h.getLevel(), ItemStack.EMPTY, InteractionHand.MAIN_HAND, hit);
+        RateGate.forget(owner.getUUID());
+        owner.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        owner.gameMode.useItemOn(owner, h.getLevel(), ItemStack.EMPTY, InteractionHand.MAIN_HAND, hit);
+        h.assertTrue(owner.containerMenu instanceof NouveauWorkshopMenu, "The empty station opens its ordinary inventory");
+        h.succeed();
+    }
+
     @GameTest(maxTicks=20)
     public void allContentFamiliesHaveNativeObjects(GameTestHelper h){
         for(var entry:NouveauCatalog.BLOCK_ENTRIES.values())h.assertTrue(NouveauCatalog.BLOCKS.get(entry.source())!=null,"Missing native block: "+entry.source());

@@ -1,0 +1,1 @@
+{"parent":"minecraft:block/block","textures":{"lacquer":"jugcraft:block/reindeer_livery/lacquer","rug":"jugcraft:block/reindeer_livery/rug","rug_field":"jugcraft:block/reindeer_livery/rug_field","particle":"#rug"},"elements":[{"from":[8,0.04,8],"to":[16,1,16],"faces":{"up":{"texture":"#rug_field","uv":[8,8,16,16]},"down":{"texture":"#lacquer","cullface":"down"}}}]}

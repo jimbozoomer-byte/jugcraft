@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "pattern": [
+    "CQ",
+    "QC"
+  ],
+  "key": {
+    "C": "minecraft:calcite",
+    "Q": "minecraft:quartz"
+  },
+  "result": {
+    "id": "jugcraft:cottage_pearl_mosaic",
+    "count": 4
+  }
+}

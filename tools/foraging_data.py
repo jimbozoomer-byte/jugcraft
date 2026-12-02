@@ -10,6 +10,8 @@ from agriculture import FORAGING
 from decor_data import MOD, rid, flat_item, self_drop
 
 TEXT = {
+    "item.jugcraft.mushroom_rake": "Mushroom Rake",
+    "item.jugcraft.mushroom_rake.hint": "Use on a mushroom with your main hand to clear a 10×10 patch",
     "item.jugcraft.foraging_basket.hint": "Holds mushrooms, berries, nuts and wild fruit. Pick mushrooms with it in hand to fill it",
     "message.jugcraft.fairy_ring.blessed": "You dance in the fairy ring under the full moon. You feel lucky",
 }
@@ -24,6 +26,7 @@ def assets(root, write, lang):
         write(root / "items" / f"{mushroom}.json", {"model": {"type": "minecraft:model", "model": rid(f"item/{mushroom}")}})
         lang[f"block.{MOD}.{mushroom}"] = info["display"]
     flat_item(root, write, FORAGING["basket"])
+    write(root / "items" / "mushroom_rake.json", {"model": {"type": "minecraft:model", "model": rid("newest/wilds/item/sand_rake")}})
     lang[f"item.{MOD}.{FORAGING['basket']}"] = FORAGING["basket_display"]
     lang.update(TEXT)
 
@@ -34,6 +37,10 @@ def loot(out, write):
 
 
 def tags(tags):
+    for entry in ("#jugcraft:wild_mushrooms", "jugcraft:brown_mushroom_colony", "jugcraft:red_mushroom_colony",
+                  "#jugcraft:jugtania_shimmering_mushrooms"):
+        tags.add("block", "jugcraft:rakeable_mushrooms", entry)
+    tags.add("block", "minecraft:washed_away_by_fluids", "#jugcraft:rakeable_mushrooms")
     for mushroom in FORAGING["mushrooms"]:
         tags.add("item", "jugcraft:wild_mushrooms", rid(mushroom))
         tags.add("block", "jugcraft:wild_mushrooms", rid(mushroom))

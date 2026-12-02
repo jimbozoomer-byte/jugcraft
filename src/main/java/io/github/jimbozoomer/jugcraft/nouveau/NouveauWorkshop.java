@@ -39,7 +39,12 @@ public final class NouveauWorkshop extends BlockEntity implements WorldlyContain
     @Override public net.minecraft.nbt.CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider lookup){
         // Nearby clients need the visible specimen and display slots, not the full storage network.
         var out=TagValueOutput.createWithContext(net.minecraft.util.ProblemReporter.DISCARDING,lookup);
-        var display=NonNullList.withSize(SLOTS,ItemStack.EMPTY);display.set(0,items.get(0).copy());display.set(9,items.get(9).copy());ContainerHelper.saveAllItems(out,display);
+        var display = NonNullList.withSize(SLOTS, ItemStack.EMPTY);
+        display.set(0, items.get(0).copy());
+        display.set(OUTPUT, items.get(OUTPUT).copy());
+        int shown = displayedItemSlot();
+        if (shown > OUTPUT) display.set(shown, items.get(shown).copy());
+        ContainerHelper.saveAllItems(out, display);
         out.putLong("ley",ley());out.putString("custom_name",customName);out.putInt("doses",doses);out.store("potion",net.minecraft.world.item.alchemy.PotionContents.CODEC,potion);
         if(captured!=null)out.store("captured",net.minecraft.world.item.component.CustomData.CODEC,captured);
         if(!preview.isEmpty())out.store("preview",NouveauPlanarium.Mini.CODEC.listOf(),preview);return out.buildResult();
@@ -103,6 +108,25 @@ public final class NouveauWorkshop extends BlockEntity implements WorldlyContain
     public NouveauWorkshop(BlockPos p,BlockState s){super(NouveauWorkshops.ENTITY,p,s);}
     public NouveauCatalog.Entry entry(){return ((NouveauWorkshopBlock)getBlockState().getBlock()).entry;}
     public String kind(){return entry().source();}
+
+    /** Slot of the physical item drawn on the block, or -1 if its display is empty. */
+    public int displayedItemSlot() {
+        return switch (kind()) {
+            case "arcane_pedestal", "arcane_platform", "enchanting_apparatus", "enchanting_wixie_cauldron",
+                    "imbuement_chamber", "scribes_table", "ritual_brazier", "mob_jar" -> {
+                if (!getItem(0).isEmpty()) yield 0;
+                yield firstOutputSlot();
+            }
+            default -> -1;
+        };
+    }
+    private int firstOutputSlot() {
+        for (int i = OUTPUT; i < OUTPUT_END; i++) {
+            if (!items.get(i).isEmpty()) return i;
+        }
+        return -1;
+    }
+
     public @Nullable UUID owner(){return owner;}
     public void placedBy(ServerPlayer player){owner=player.getUUID();setChanged();}
     public boolean belongs(UUID who){return owner!=null&&(owner.equals(who)||JugcraftParties.sameParty(owner,who));}

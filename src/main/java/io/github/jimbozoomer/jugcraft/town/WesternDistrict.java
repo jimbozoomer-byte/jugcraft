@@ -1,5 +1,6 @@
 package io.github.jimbozoomer.jugcraft.town;
 
+import io.github.jimbozoomer.jugcraft.town.WesternOutdoorWorks.Site;
 import com.google.gson.Gson;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -15,6 +16,7 @@ import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -34,6 +36,15 @@ public final class WesternDistrict {
         long origin; int cursor; boolean started, waterfront;
         String guildHash="";
         boolean openingGuilds;
+        String boardwalks="", quaylights="", grove="", gardens="", streets="", businesses="", readinglights="", stablerails="", lanternhill="";
+        String revision(Site site) {
+            return switch(site) { case BOARDWALKS -> boardwalks; case QUAYLIGHTS -> quaylights; case GROVE -> grove; case GARDENS -> gardens; case STREETS -> streets; case BUSINESSES -> businesses; case READINGLIGHTS -> readinglights; case STABLERAILS -> stablerails; case LANTERNHILL -> lanternhill; };
+        }
+        void revision(Site site,String state) {
+            switch(site) { case BOARDWALKS -> boardwalks=state; case QUAYLIGHTS -> quaylights=state; case GROVE -> grove=state; case GARDENS -> gardens=state; case STREETS -> streets=state; case BUSINESSES -> businesses=state; case READINGLIGHTS -> readinglights=state; case STABLERAILS -> stablerails=state; case LANTERNHILL -> lanternhill=state; }
+        }
+        String publicHash="";
+        boolean openingPublic;
         int[] bounds;
     }
     private static final class Job {
@@ -68,9 +79,39 @@ public final class WesternDistrict {
     public static Progress progress(ServerLevel level) {
         var j=job(level); return new Progress(j.record.phase,j.running,j.record.cursor,j.record.token,j.record.note);
     }
+    public static boolean waterfrontInstalled(ServerLevel level, BlockPos origin) {
+        var j=job(level);
+        return j.record.waterfront && "installed".equals(j.record.phase) && origin.equals(j.origin());
+    }
+    public static boolean coastalWalksInstalled(ServerLevel level, BlockPos origin) {
+        return waterfrontInstalled(level,origin)
+                && ("installed/"+Site.BOARDWALKS.plan().hash).equals(job(level).record.boardwalks);
+    }
+    /** Running sled events only interpret local gates after this site is completely installed. */
+    public static BlockPos lanternHillOrigin(ServerLevel level) {
+        if (level!=level.getServer().overworld()) return null;
+        var j=job(level);
+        return j.record.waterfront && "installed".equals(j.record.phase) && activeRevision(j.record.lanternhill)
+                && j.record.lanternhill.equals("installed/"+Site.LANTERNHILL.plan().hash) ? j.origin() : null;
+    }
     static String populatedInstallation(ServerLevel level) {
         var j=job(level);
         return j.record.waterfront && "installed".equals(j.record.phase)?j.record.token:null;
+    }
+    static boolean publicWorksOpen(ServerLevel level) {
+        var record=job(level).record;
+        return record.waterfront && "installed".equals(record.phase) && !record.openingPublic
+                && WesternPublicWorks.get().hash.equals(record.publicHash);
+    }
+    static boolean businessesOpen(ServerLevel level) {
+        return publicWorksOpen(level) && ("installed/"+Site.BUSINESSES.plan().hash).equals(job(level).record.businesses);
+    }
+    static boolean civicStarted(ServerLevel level,Site site) {
+        return activeRevision(job(level).record.revision(site));
+    }
+    static boolean finishCivic(ServerPlayer player,Site site) {
+        if (site!=Site.READINGLIGHTS && site!=Site.STABLERAILS) return false;
+        return outdoors(player.createCommandSourceStack(),site,"apply")==1;
     }
     static boolean guildShopsOpen(ServerLevel level) {
         var record=job(level).record;
@@ -96,6 +137,17 @@ public final class WesternDistrict {
             .then(Commands.literal("pause").executes(c->operate(c.getSource(),"pause","")))
             .then(Commands.literal("guildshops").executes(c->guildShops(c.getSource(),false))
                 .then(Commands.literal("apply").executes(c->guildShops(c.getSource(),true))))
+            .then(outdoorCommand(Site.BOARDWALKS))
+            .then(outdoorCommand(Site.QUAYLIGHTS))
+            .then(outdoorCommand(Site.GROVE))
+            .then(outdoorCommand(Site.GARDENS))
+            .then(outdoorCommand(Site.STREETS))
+            .then(outdoorCommand(Site.LANTERNHILL))
+            .then(outdoorCommand(Site.BUSINESSES))
+            .then(outdoorCommand(Site.READINGLIGHTS))
+            .then(outdoorCommand(Site.STABLERAILS))
+            .then(Commands.literal("publicworks").executes(c->publicWorks(c.getSource(),false))
+                .then(Commands.literal("apply").executes(c->publicWorks(c.getSource(),true))))
             .then(Commands.literal("apply").then(Commands.argument("surveyHash",StringArgumentType.word())
                 .executes(c->operate(c.getSource(),"apply",StringArgumentType.getString(c,"surveyHash")))))
             .then(Commands.literal("resume").then(Commands.argument("surveyHash",StringArgumentType.word())
@@ -103,6 +155,90 @@ public final class WesternDistrict {
             .then(Commands.literal("rollback").then(Commands.argument("surveyHash",StringArgumentType.word())
                 .executes(c->operate(c.getSource(),"rollback",StringArgumentType.getString(c,"surveyHash")))));
     }
+    private static LiteralArgumentBuilder<CommandSourceStack> outdoorCommand(Site site) {
+        return Commands.literal(site.command).executes(c->outdoors(c.getSource(),site,"survey"))
+                .then(Commands.literal("apply").executes(c->outdoors(c.getSource(),site,"apply")))
+                .then(Commands.literal("rollback").executes(c->outdoors(c.getSource(),site,"rollback")));
+    }
+
+    private static int outdoors(CommandSourceStack source,Site site,String action) {
+        var j=job(source.getServer().overworld());
+        if(j.running || !publicWorksOpen(j.level) || j.record.openingGuilds) return fail(source,"Finish installing the western public works first.");
+        if ((site==Site.READINGLIGHTS || site==Site.STABLERAILS) && !businessesOpen(j.level))
+            return fail(source,"Install the western business interiors first.");
+        if (site==Site.BUSINESSES && action.equals("rollback") && (activeRevision(j.record.readinglights) || activeRevision(j.record.stablerails)))
+            return fail(source,"Restore the civic lighting and hitching rails first.");
+        if(site==Site.QUAYLIGHTS && !("installed/"+Site.BOARDWALKS.plan().hash).equals(j.record.boardwalks))
+            return fail(source,"Install the surveyed coastal boardwalks before fitting their lamps.");
+        if(site==Site.BOARDWALKS && activeRevision(j.record.quaylights) && !action.equals("apply"))
+            return fail(source,"Survey the quay lights or roll them back before inspecting the original boardwalks.");
+        if(site==Site.LANTERNHILL && !("installed/"+Site.STREETS.plan().hash).equals(j.record.streets))
+            return fail(source,"Finish connecting the western streets before opening Lantern Hill.");
+        if(site==Site.STREETS && activeRevision(j.record.lanternhill) && !action.equals("apply"))
+            return fail(source,"Restore Lantern Hill before surveying or rolling back the streets.");
+        if(site==Site.STREETS && !("installed/"+Site.GARDENS.plan().hash).equals(j.record.gardens))
+            return fail(source,"Finish installing the western gardens before connecting the streets.");
+        if(site==Site.GARDENS && activeRevision(j.record.streets) && !action.equals("apply"))
+            return fail(source,"The western streets cover part of the gardens. Survey the streets or roll them back first.");
+        if(site==Site.GARDENS && !("installed/"+Site.GROVE.plan().hash).equals(j.record.grove))
+            return fail(source,"Finish the grove conversion before installing the western gardens.");
+        if(site==Site.GROVE && activeRevision(j.record.gardens)) {
+            if(action.equals("rollback")) return fail(source,"Restore the western gardens before rolling back the grove.");
+            if(action.equals("survey")) return fail(source,"The western gardens cover part of the grove. Survey the gardens or roll them back to inspect the original grove.");
+        }
+        var plan=site.plan();
+        if(!plan.origin.equals(j.origin())) return fail(source,"This shoreline and park survey belongs to a different town origin.");
+        String state=j.record.revision(site);
+        String name=site.command;
+        boolean installed=("installed/"+plan.hash).equals(state);
+        boolean applying=("applying/"+plan.hash).equals(state);
+        boolean restoring=("restoring/"+plan.hash).equals(state);
+        boolean empty=state==null || state.isEmpty();
+        if(!empty && !installed && !applying && !restoring) return fail(source,"Restore the matching "+name+" revision.");
+        boolean rollback=action.equals("rollback");
+        WesternTradeBook.Works funded = switch(site) {
+            case READINGLIGHTS -> WesternTradeBook.Works.LIGHTS;
+            case STABLERAILS -> WesternTradeBook.Works.RAILS;
+            default -> null;
+        };
+        var wallet = funded == null ? null : Jugs.data(j.level.getServer());
+        if (funded != null && installed) wallet.business.built(wallet,funded);
+        if (funded != null && !rollback && action.equals("apply") && wallet.business.funding(funded)>0
+                && wallet.business.funding(funded)<funded.goal)
+            return fail(source,"This project has open player pledges. Finish funding it or withdraw the pledges first.");
+        if(rollback && empty) return fail(source,"No "+name+" installation to roll back.");
+        if(!rollback && restoring && !action.equals("survey")) return fail(source,"Finish the pending rollback.");
+        if(!rollback && installed && !action.equals("survey")) {
+            source.sendSuccess(()->Component.literal(name+" already installed."),false);
+            return 1;
+        }
+        String intent=(rollback?"restoring/":"applying/")+plan.hash;
+        boolean began=false;
+        try {
+            String problem=plan.check(j.level,j.origin(),rollback || installed || restoring,applying || restoring);
+            if(problem!=null)return fail(source,problem);
+            if(action.equals("survey")) {
+                source.sendSuccess(()->Component.literal(name+" survey passed. "+plan.cells.size()+" cells checked. "
+                        +(installed?"Installed.":restoring?"Resume rollback.":"Use /jugcraft town expansion "+name+" apply.")),false);
+                return 1;
+            }
+            began=true;
+            j.record.revision(site,intent);
+            j.save();
+            plan.write(j.level,j.origin(),rollback);
+            if(!j.level.getServer().saveEverything(true,true,true)) throw new IllegalStateException("World save did not complete.");
+            String done=rollback?"":"installed/"+plan.hash;
+            j.record.revision(site,done);
+            j.save();
+            if (funded != null && !rollback) wallet.business.built(wallet,funded);
+            source.sendSuccess(()->Component.literal(name+(rollback?" restored.":" installed.")),false);
+            return 1;
+        } catch(Exception e) {
+            if(began) {j.record.revision(site,intent);}
+            return fail(source,"Outdoor work paused. Retry the same operation. "+e.getMessage());
+        }
+    }
+
     private static int status(CommandSourceStack source) {
         var j=job(source.getServer().overworld());
         source.sendSuccess(()->Component.literal("Western district: "+j.record.phase+"; "+(j.running?"working":"idle")
@@ -122,11 +258,12 @@ public final class WesternDistrict {
         try {
             boolean guilds=waterfront && includeGuildShops;
             j.plan=guilds?WesternDistrictPlan.waterfrontWithShops():plan(waterfront); j.source=source;
+            if (guilds) j.plan=j.plan.withChanges(WesternPublicWorks.get().changes);
             var problem=siteProblem(j.level,origin,j.plan,true);
             if(problem!=null) return fail(source,problem);
             j.record=new Record(); j.record.hash=j.plan.hash; j.record.token=UUID.randomUUID().toString(); j.record.origin=origin.asLong(); j.record.phase="surveying";
             j.record.bounds=j.plan.bounds.clone(); j.record.waterfront=waterfront;
-            if(guilds) j.record.guildHash=DeepsteadShopPlan.get().hash;
+            if(guilds) { j.record.guildHash=DeepsteadShopPlan.get().hash; j.record.publicHash=WesternPublicWorks.get().hash; }
             j.before=new BlockState[j.plan.size()]; j.scan=0; j.save(); j.running=true;
             j.say("Survey started. No world blocks will change. Review this whole site, including unclaimed owner builds, before approving the resulting hash."); return 1;
         } catch(Exception e) { return fail(source,"Survey refused: "+e.getMessage()); }
@@ -141,6 +278,11 @@ public final class WesternDistrict {
                     return fail(source,"Guild shop revision differs from this installation. Restore its matching build.");
                 j.plan=WesternDistrictPlan.waterfrontWithShops();
             } else j.plan=plan(j.record.waterfront);
+            if (j.record.openingPublic) return fail(source,"Finish publicworks apply before resuming or restoring this district.");
+            if (!j.record.publicHash.isEmpty()) {
+                if (!WesternPublicWorks.get().hash.equals(j.record.publicHash)) return fail(source,"Public works revision differs from the installation.");
+                j.plan=j.plan.withChanges(WesternPublicWorks.get().changes);
+            }
             if(!j.record.token.equals(hash) || !j.plan.hash.equals(j.record.hash) || !j.origin().equals(Town.origin(j.level)))
                 return fail(source,"Plan hash or saved town origin differs. Refusing stale approval.");
             if(j.record.phase.equals("installed") && !action.equals("rollback")) {
@@ -152,6 +294,9 @@ public final class WesternDistrict {
                 return fail(source,"A completed, conflict-free survey is required first.");
             if(action.equals("apply") && !j.record.phase.equals("ready")) return fail(source,"Use resume for an interrupted operation.");
             boolean restoring=action.equals("rollback") || j.record.phase.equals("rolling_back");
+            if(restoring && DeepsteadSquareLift.present(j.level)) return fail(source,"Remove the Town Square lift with /jugcraft town minelift remove before restoring the western district.");
+            if(restoring && (activeRevision(j.record.lanternhill) || activeRevision(j.record.quaylights) || activeRevision(j.record.boardwalks) || activeRevision(j.record.grove) || activeRevision(j.record.gardens) || activeRevision(j.record.streets) || activeRevision(j.record.businesses) || activeRevision(j.record.readinglights) || activeRevision(j.record.stablerails)))
+                return fail(source,"Roll back funded works, business interiors, streets, gardens, grove, quay lights and boardwalks before restoring the district.");
             String problem=siteProblem(j.level,j.origin(),j.plan,!j.record.started,restoring?j.record.token:null); if(problem!=null) return fail(source,problem);
             j.before=WesternDistrictJournal.read(j.root.resolve("before.dat.gz"),j.record.hash,j.origin(),j.plan.size()).before();
             // Chunks may have reached disk later than our cursor before a process crash.
@@ -176,41 +321,60 @@ public final class WesternDistrict {
     }
     /** Add the two guilds to a completed older mine without surveying or rewriting the city. */
     private static int guildShops(CommandSourceStack source,boolean apply) {
+        return retrofit(source,apply,false);
+    }
+    private static int publicWorks(CommandSourceStack source,boolean apply) {
+        return retrofit(source,apply,true);
+    }
+    private static int retrofit(CommandSourceStack source,boolean apply,boolean publicWorks) {
         var j=job(source.getServer().overworld());
         if(j.running || !j.record.waterfront || !"installed".equals(j.record.phase))
             return fail(source,"A completed waterfront installation is required.");
-        var delta=DeepsteadShopPlan.get();
+        var changes=publicWorks?WesternPublicWorks.get().changes:DeepsteadShopPlan.get().changes;
+        String revision=publicWorks?WesternPublicWorks.get().hash:DeepsteadShopPlan.get().hash;
+        String recorded=publicWorks?j.record.publicHash:j.record.guildHash;
+        String command=publicWorks?"publicworks":"guildshops";
+        boolean resuming=publicWorks?j.record.openingPublic:j.record.openingGuilds;
+        if (publicWorks?j.record.openingGuilds:j.record.openingPublic) return fail(source,"Finish the pending city revision first.");
         if(!j.origin().equals(Town.origin(j.level)) || !WesternDistrictPlan.waterfront().hash.equals(j.record.hash))
             return fail(source,"The recorded town origin or waterfront layout has changed.");
-        if(j.record.guildHash!=null && !j.record.guildHash.isEmpty() && !delta.hash.equals(j.record.guildHash))
-            return fail(source,"This town has a different guild shop revision.");
-        if(guildShopsOpen(j.level)) {
-            source.sendSuccess(()->Component.literal("Stonewright's Hall and the Copper Kettle are open."),false);
+        if(recorded!=null && !recorded.isEmpty() && !revision.equals(recorded))
+            return fail(source,"This town has a different "+command+" revision.");
+        if(revision.equals(recorded) && !resuming) {
+            source.sendSuccess(()->Component.literal(command+" is installed."),false);
             return 1;
         }
-        var revised=WesternDistrictPlan.waterfrontWithShops();
-        for(var change:delta.changes) {
+        List<ApartmentBook.Room> cleared;
+        try { cleared=publicWorks?ApartmentLobbies.cleared(j.level,j.origin(),true):List.of(); }
+        catch(IllegalStateException e) { return fail(source,e.getMessage()); }
+        var revised=(!publicWorks || !j.record.guildHash.isEmpty())?WesternDistrictPlan.waterfrontWithShops():WesternDistrictPlan.waterfront();
+        if (publicWorks || !j.record.publicHash.isEmpty()) revised=revised.withChanges(WesternPublicWorks.get().changes);
+        for(var change:changes) {
             var pos=j.origin().offset(change.local());
-            String problem=protectedProblem(j.level,pos);
+            var vacant=ApartmentRentals.at(j.level,pos);
+            boolean clearedCell=vacant!=null && cleared.contains(vacant);
+            String problem=protectedProblem(j.level,pos,clearedCell);
             if(problem!=null) return fail(source,problem);
             var actual=j.level.getBlockState(pos);
-            if(j.record.openingGuilds && actual==change.replacement()) continue;
+            if(publicWorks && vacant!=null && !clearedCell) return fail(source,"Rental designation at "+pos.toShortString()+". Its lease and belongings were preserved.");
+            if(resuming && actual==change.replacement()) continue;
             if(actual!=change.previous() || j.level.getBlockEntity(pos)!=null)
                 return fail(source,"Shop footprint has a later edit at "+pos.toShortString()+". The edit was preserved.");
             if(!change.replacement().getCollisionShape(j.level,pos).isEmpty() &&
-                    !j.level.getEntities((net.minecraft.world.entity.Entity)null,new AABB(pos),e->!e.isSpectator()).isEmpty())
+                    !j.level.getEntities((net.minecraft.world.entity.Entity)null,new AABB(pos),e->!e.isSpectator()
+                            && !(publicWorks && DistrictResidents.managerSeat(j.level,e,pos,change.replacement()))).isEmpty())
                 return fail(source,"The shop footprint is occupied at "+pos.toShortString()+".");
         }
         if(!apply) {
-            source.sendSuccess(()->Component.literal("Both sites are clear ("+delta.changes.size()
-                +" blocks). Use /jugcraft town expansion guildshops apply to open the shops."),false);
+            source.sendSuccess(()->Component.literal("Survey passed for "+changes.size()+" blocks. Use /jugcraft town expansion "+command+" apply."),false);
             return 1;
         }
         try {
-            j.record.guildHash=delta.hash;
-            j.record.openingGuilds=true;
+            if(publicWorks) { j.record.publicHash=revision; j.record.openingPublic=true; }
+            else { j.record.guildHash=revision; j.record.openingGuilds=true; }
             j.save();
-            for(var change:delta.changes) {
+            ApartmentLobbies.retire(j.level,cleared);
+            for(var change:changes) {
                 var pos=j.origin().offset(change.local());
                 if(j.level.getBlockState(pos)!=change.replacement()) {
                     TownBuilder.set(j.level,pos,change.replacement());
@@ -221,14 +385,14 @@ public final class WesternDistrict {
             if(!j.level.getServer().saveEverything(true,true,true))
                 throw new IllegalStateException("World save did not complete");
             j.plan=revised;
-            j.record.openingGuilds=false;
+            if(publicWorks) j.record.openingPublic=false; else j.record.openingGuilds=false;
             j.save();
         } catch(Exception e) {
-            j.record.openingGuilds=true;
-            return fail(source,"Guild shop installation paused. Retry guildshops apply. "+e.getMessage());
+            if(publicWorks) j.record.openingPublic=true; else j.record.openingGuilds=true;
+            return fail(source,"Installation paused. Retry "+command+" apply. "+e.getMessage());
         }
         DistrictResidents.maintain(j.level);
-        source.sendSuccess(()->Component.literal("Stonewright's Hall and the Copper Kettle are open."),false);
+        source.sendSuccess(()->Component.literal(command+" installed."),false);
         return 1;
     }
     /** Only generic terrain can be excavated, and even that still needs site review. */
@@ -238,10 +402,13 @@ public final class WesternDistrict {
             || s.is(Blocks.GRASS_BLOCK) || s.is(Blocks.DIRT) || s.is(Blocks.GRAVEL) || s.is(Blocks.SNOW) || s.is(Blocks.SNOW_BLOCK)
             || s.is(Blocks.SHORT_GRASS) || s.is(Blocks.TALL_GRASS) || s.is(Blocks.FERN) || s.is(Blocks.LARGE_FERN);
     }
-    private static String protectedProblem(ServerLevel level,BlockPos p) {
+    static String protectedProblem(ServerLevel level,BlockPos p) {
+        return protectedProblem(level,p,false);
+    }
+    private static String protectedProblem(ServerLevel level,BlockPos p,boolean clearedLobby) {
         if(level.getChunkSource().getChunkNow(p.getX()>>4,p.getZ()>>4)==null) return "Chunk unloaded at "+p.toShortString();
         if(LandRegistry.isClaimed(level,p) || OperatorRegions.protects(level,p) || TownUpgrades.preservedDecor(level,p)
-                || ApartmentRentals.customAt(level,p)) return "Protected/player land at "+p.toShortString();
+                || !clearedLobby && ApartmentRentals.customAt(level,p)) return "Protected/player land at "+p.toShortString();
         return null;
     }
     private static String siteProblem(ServerLevel level,BlockPos origin,WesternDistrictPlan plan,boolean terrain) {
@@ -374,25 +541,37 @@ public final class WesternDistrict {
             }
         }
     }
-    private static boolean pristineFixture(ServerLevel level,BlockPos p,BlockState state) {
+    static boolean pristineFixture(ServerLevel level,BlockPos p,BlockState state) {
         if(!(state.getBlock() instanceof net.minecraft.world.level.block.EntityBlock block)) return false;
         var actual=level.getBlockEntity(p);
         var empty=block.newBlockEntity(p,state);
         return empty!=null && actual!=null && actual.getType()==empty.getType()
             && actual.saveWithoutMetadata(level.registryAccess()).equals(empty.saveWithoutMetadata(level.registryAccess()));
     }
+    private static boolean activeRevision(String state) { return state!=null && !state.isEmpty(); }
+
     public static boolean protects(ServerLevel level,BlockPos p) {
         if(level!=level.getServer().overworld()) return false;
         var j=job(level);
         if(!j.record.started || j.record.phase.equals("rolled_back")) return false;
         var plan=plan(j.record.waterfront);
+        long local=p.subtract(j.origin()).asLong();
+        if(activeRevision(j.record.lanternhill) && Site.LANTERNHILL.plan().occupied.contains(local)
+                || activeRevision(j.record.businesses) && Site.BUSINESSES.plan().occupied.contains(local)
+                || activeRevision(j.record.readinglights) && Site.READINGLIGHTS.plan().occupied.contains(local)
+                || activeRevision(j.record.stablerails) && Site.STABLERAILS.plan().occupied.contains(local)
+                || activeRevision(j.record.quaylights) && Site.QUAYLIGHTS.plan().occupied.contains(local)
+                || activeRevision(j.record.streets) && Site.STREETS.plan().occupied.contains(local)
+                || activeRevision(j.record.gardens) && Site.GARDENS.plan().occupied.contains(local)
+                || activeRevision(j.record.grove) && Site.GROVE.plan().occupied.contains(local)
+                || activeRevision(j.record.boardwalks) && Site.BOARDWALKS.plan().occupied.contains(local)) return true;
         if(plan.hash.equals(j.record.hash)) return plan.contains(j.origin(),p);
         // A later mod version must not silently move or drop an installed district's
         // protection. Retain its recorded envelope until its matching build is restored.
         int[] b=j.record.bounds;
         if(b==null || b.length!=6) throw new IllegalStateException("Installed district has no saved protection envelope; restore its matching build and journal");
-        BlockPos local=p.subtract(j.origin());
-        return local.getX()>=b[0] && local.getX()<=b[3] && local.getY()>=b[1] && local.getY()<=b[4]+4
-            && local.getZ()>=b[2] && local.getZ()<=b[5];
+        BlockPos relative=p.subtract(j.origin());
+        return relative.getX()>=b[0] && relative.getX()<=b[3] && relative.getY()>=b[1] && relative.getY()<=b[4]+4
+            && relative.getZ()>=b[2] && relative.getZ()<=b[5];
     }
 }

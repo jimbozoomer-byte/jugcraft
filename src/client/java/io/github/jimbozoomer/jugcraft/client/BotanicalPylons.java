@@ -1,7 +1,6 @@
 package io.github.jimbozoomer.jugcraft.client;
 import java.lang.Math;
 
-import com.google.gson.JsonParser;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.mojang.serialization.*;
@@ -26,10 +25,12 @@ final class BotanicalPylons {
         net.fabricmc.fabric.api.resource.v1.ResourceLoader.get(net.minecraft.server.packs.PackType.CLIENT_RESOURCES).registerReloadListener(Jugcraft.id("botanical_models"),(net.minecraft.server.packs.resources.ResourceManagerReloadListener)r->generation++);
     }
     private ModelPart model(String variant){var manager=Minecraft.getInstance().getResourceManager();if(manager!=resourceManager||seenGeneration!=generation){models.clear();resourceManager=manager;seenGeneration=generation;}return models.computeIfAbsent(variant,key->{
-        String name=switch(key){case "gaia"->"GaiaPylonModel";case "natura"->"NaturaPylonModel";default->"ManaPylonModel";};
-        try(var reader=Minecraft.getInstance().getResourceManager().getResourceOrThrow(Jugcraft.id("newest_jugtania_models/"+name+".json")).openAsReader()){
-            return RecoveredWildlifeModel.bake(JsonParser.parseReader(reader).getAsJsonObject());
-        }catch(java.io.IOException e){throw new IllegalStateException("Missing original pylon geometry "+name,e);}
+        String name = switch (key) {
+            case "gaia" -> "gaia_pylon_model";
+            case "natura" -> "natura_pylon_model";
+            default -> "mana_pylon_model";
+        };
+        return BotanicalGeometry.bake(manager, name);
     });}
     void draw(String variant,float ticks,boolean held,PoseStack pose,SubmitNodeCollector collector,int light,int overlay,int outline){
         var root=model(variant);var texture=Jugcraft.id("textures/newest/jugtania/model/pylon_"+variant+".png");

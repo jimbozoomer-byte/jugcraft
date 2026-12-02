@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"misc","pattern":["ICI","RMR","PPP"],"key":{"I":"minecraft:iron_ingot","C":"minecraft:iron_chain","R":"minecraft:redstone","M":"minecraft:minecart","P":"#minecraft:planks"},"result":{"id":"jugcraft:tow_drive_wheel","count":1}}

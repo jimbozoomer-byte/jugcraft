@@ -144,6 +144,7 @@ def loot(out, write):
 
 def tags(tags):
     tags.add("block", "minecraft:mineable/pickaxe", rid(CANDY["kettle"]))
+    tags.add("item", "c:foods/candy", "#jugcraft:christmas_bowl_candies")
     for candy in CANDY["candies"]:
         tags.add("item", "c:foods/candy", rid(candy))
     for flavour, info in CANDY["flavours"].items():

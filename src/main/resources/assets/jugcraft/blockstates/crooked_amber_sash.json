@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"jugcraft:block/crooked_amber_sash"},"facing=east":{"model":"jugcraft:block/crooked_amber_sash","y":90},"facing=south":{"model":"jugcraft:block/crooked_amber_sash","y":180},"facing=west":{"model":"jugcraft:block/crooked_amber_sash","y":270}}}

@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"jugcraft:block/parrot_perch"},"facing=east":{"model":"jugcraft:block/parrot_perch","y":90},"facing=south":{"model":"jugcraft:block/parrot_perch","y":180},"facing=west":{"model":"jugcraft:block/parrot_perch","y":270}}}

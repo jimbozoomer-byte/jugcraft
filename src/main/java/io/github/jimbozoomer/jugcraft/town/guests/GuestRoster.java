@@ -89,6 +89,7 @@ public final class GuestRoster {
 			fiction("miyabi", "Hoshimi Miyabi", "Zenless Zone Zero", ""),
 			pending("remielle", "Remielle", Origin.FICTIONAL, "Pending: identity and reference unknown."),
 			fiction("nicole_demara", "Nicole Demara", "Zenless Zone Zero", ""),
+			fiction("sumire", "Sumire", "Jugcraft", "A 28-year-old fox goddess who keeps the ember shrine and its lamps."),
 			pending("guest_unnamed", "Unnamed guest", Origin.FICTIONAL, "Pending: an additional guest the owner has not named."),
 			pending("jakeey_kpop", "Jakeey's K-pop picks", Origin.REAL_PERSON, "Pending: Jakeey's choices are unknown."));
 

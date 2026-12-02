@@ -57,6 +57,14 @@ public final class NouveauWorkshopInteractions {
             if(held.getCount()==before){p.sendOverlayMessage(Component.literal("The Imbuement Chamber's inputs are full"));return InteractionResult.FAIL;}
             b.setChanged();return InteractionResult.SUCCESS;
         }
+        if (held.isEmpty()) {
+            int slot = b.displayedItemSlot();
+            if (slot >= 0) {
+                if (p.isShiftKeyDown()) return InteractionResult.PASS;
+                p.setItemInHand(hand, b.removeItem(slot, b.getItem(slot).getCount()));
+                return InteractionResult.SUCCESS;
+            }
+        }
         if(Set.of("arcane_pedestal","arcane_platform","scribes_table","alteration_table","spell_prism","basic_spell_turret","spell_turret","rotating_spell_turret","timer_spell_turret").contains(kind)){
             if(held.isEmpty()&&!b.getItem(0).isEmpty()){p.setItemInHand(hand,b.removeItem(0,b.getItem(0).getCount()));return InteractionResult.SUCCESS;}
             if(!held.isEmpty()&&b.getItem(0).isEmpty()){b.setItem(0,held.split(1));return InteractionResult.SUCCESS;}

@@ -1,5 +1,95 @@
 # Jugcraft TODO
 
+## December 1 — Christmas update backlog
+
+- [x] **The Grinch visits from December 1 through January 15, inclusive.** Give Herobrine a Grinch appearance and a seasonal set of builds, such as a crooked ribbon tree, a chimney full of stolen presents and sleigh tracks ending at a hidden gift stash. Use Herobrine’s existing encounter timing, stalking, targeting, placement protections and undo history. Check the November 30 / December 1 and January 15 / 16 transitions on the server calendar. [Herobrine encounters](features/herobrine-scheduling.md#annual-grinch-visit)
+- [x] **Build the 15-piece Christmas cottage set first.** Use blush and cranberry reds, ivory lace and warm brass, with details that read from across the street. The numbered building column below is the proposed set. Check joins on a two-story shopfront with a roof corner, a window and a porch. [Shopfront and building notes](features/winter-building-kits.md#christmas-cottage-building-set)
+- [x] **Leave milk and cookies out for Santa.** Craft a glass of milk and a plate of three cookies. Place them separately or together on one table block. [Crafting and in-game photos](features/winter-building-kits.md#milk-and-cookies-for-santa)
+- [x] **Mix cookies on plates and fill bowls with Christmas candy.** Serve three vanilla cookies or arrange eight varieties by hand. Make peppermint pinwheels and put candy canes and mixed sweets in existing bowls. [Serving and crafting](features/winter-building-kits.md#cookie-assortments-and-christmas-candy-bowls)
+- [x] **Make the 20 coquette Christmas decorations.** All 20 decorations in the table are craftable. Hang ornaments on branches, dress a tree with lace, or furnish a mantel and tea table. [Illustrated catalog, recipes and in-game photos](features/winter-building-kits.md#coquette-christmas-decorations)
+- [x] **Craftable Gingerbread Man and Toy Soldier guards.** Place a figurine to set its 15-block patrol and defense radius. Both have 80 hearts and heal three hearts per second in combat. Both defeated successive nights of zombies, resumed patrol and kept their original posts after a dedicated-server restart. [Crafting grids and guard photos](features/winter-building-kits.md#christmas-patrol-guards)
+- [ ] **Give every player a chance to see Santa fly past.** Use the [Headless Horseman sighting pattern](features/horseman-sightings.md) with separate Santa visit tracking. Start the sleigh within view of the player, sweep across their skyline and disappear into the distance after **15–20 seconds**. Let nearby players witness the same sleigh. Approach with directional sleigh bells, play one audible **“Ho ho ho!”** at the closest pass, then fade the bells as he flies away. Test solo and with two players on the same street.
+- [ ] **Giant Nutcracker Soldier Iron Golem.** Give a mobile Iron Golem the height and bearing of a giant painted nutcracker, with a tall shako, square jaw, lacquered red coat and brass shoulders. Keep its village defense, heavy walk and arm-swing attack recognizable. Jugcraft already has a gatehouse nutcracker decoration and a wearable costume. This one should walk out to defend the village.
+- [ ] **Redesign the in-game update notice.** Show the target version and the next action clearly. Keep this instruction prominent on the initial notice and beside **Apply & quit** while the player can still read it: **“After Minecraft closes, wait about 30 seconds before pressing Play in Modrinth.”** Repeat it as the game closes. Check both the automatic title-screen offer and the manually opened Updates screen at compact GUI scale. [Existing updater flow](features/direct-player-updater.md)
+
+The two columns are independent collections. Names are proposed designs.
+
+| # | Christmas cottage building blocks (15) | Coquette Christmas decorations (20) |
+| ---: | --- | --- |
+| 1 | Blush beadboard wall | Oversized velvet tree bow |
+| 2 | Winter rose wallpaper | Swag of pearls and tiny bows |
+| 3 | Ivory wainscot with a brass chair rail | Ballet-slipper stocking |
+| 4 | Ribbon plaster frieze | Pink bottlebrush mantel tree |
+| 5 | Rose-and-cream checkerboard tile | Lace-edged tree skirt |
+| 6 | Mother-of-pearl mosaic floor | Cluster of rosebud baubles |
+| 7 | Bow-inlay parquet | Sugar-plum fairy tree topper |
+| 8 | Cranberry scalloped roof shingles | Velvet ribbon wreath |
+| 9 | Matching shingle roof stairs | Porcelain swan with a holly collar |
+| 10 | Matching shingle roof slab | Glass-slipper snow globe |
+| 11 | Ivory lace fascia for roof edges | Ribbon-spool music box |
+| 12 | Fluted cream porch column | Pair of brass bow candlesticks |
+| 13 | Bow-pattern wrought-iron balcony rail | Rose teacup candle |
+| 14 | Rose-glass casement window | Heart-locket tree ornament |
+| 15 | Carved ribbon-panel cottage door | Stack of satin hatbox gifts |
+| 16 | | Ribbon-tied mistletoe sprig |
+| 17 | | Cranberry velvet table runner |
+| 18 | | Brass angel chimes |
+| 19 | | Tiered peppermint bonbon tray |
+| 20 | | Bow-backed fireside cushion |
+
+## December 1 — Player-reported repairs and surface difficulty
+
+- [x] Correct the Glacial Hunter and Frostbitten model pivots, restore candy-family mining tool assignments, and give chiseled candy cane full-block selection and collision.
+- [x] Return displayed Jug Nouveau workshop items on empty-hand use and keep the Destruction Catalyst intact through essence depletion.
+- [x] Reduce hostile mob damage across the Overworld surface and keep the area around world spawn quieter for everyone. [Balance, controls and local verification](features/surface-encounters-and-december-repairs.md).
+
+## November 30 — Winter building kits
+
+- [x] Furnish a two-stall reindeer livery with antler gates, engraved nameplates, feed bins, harness hooks and a woven driver's rug.
+- [x] Add a reusable snow-brick mould, fort walls, rounded corners, battlements and a player-sized crawl tunnel with an entry hatch.
+- [x] Add gingerbread storefront panels, piped icing, boiled-sweet windows, chocolate roofing and a peppermint door handle. [Placement and in-game views](features/winter-building-kits.md)
+
+## November 29 — Lantern Hill sledding
+
+- [x] Build the sledwright’s workshop and three craftable rides. Test the red runner’s tight turns, the two-seat toboggan’s momentum and the standing kicksled’s individual strokes.
+- [x] Fit the lantern course to the western terraces. Ride both branches, ring the park-side finish bell and check the six-slot timing board after reopening the world.
+- [x] Build the goblin rope tow. Pull all three sleds uphill, test early release and the emergency stop, and return the driver to the summit. [Location, riding controls and in-game views](features/lantern-hill.md)
+
+## November 22 — after the guest lineup
+
+The performance release spread the original 32 guests through town. Continue with the owner's fox goddess, then the following city and winter work in order. Check off an implementation after exercising its player-facing path. Track release separately.
+
+- [x] Add Sumire, an original 28-year-old nine-tailed fox shrine keeper. Review the fitted wrap, long violet hair, amber eyes, ears and tail fan in Minecraft. Keep the ordinary guest placement and crowd controls.
+- [x] Match the Witchlight street post to the large five-block peppermint standard. Carry that height and arm reach forward to new street posts. Provide non-holiday Victorian designs with the same silhouette.
+- [x] Fix runaway daylight mushroom spread, let water wash up the introduced mushrooms, and add a one-click tool for a 10×10 patch that leaves other blocks intact.
+- [x] The 31-block post-Thanksgiving city-square fir and the separate 3×3×5 public gift tree are already implemented. See the November 18 entry.
+- [x] Add the white shaggy riding mount from reference 1 with curved dark horns, gold tufts, woven red saddle and multicolored tassels. The local Minecraft client bonded, saddled, rode and dismounted the [Highland Yak](features/highland-yak.md).
+- [x] Fit the three western apartment courts with staffed public lobbies, utilities and paired entrance doors. Set weekly rents to 200 / 350 / 600 Jugs and limit each player to one lease. [Western walkthrough and screenshots](features/city-apartment-lobbies.md#november-27-western-waterfront-walkthrough)
+- [x] Walk the main-circle South Square Inn renovation in a copied city. Verified Sigrid's public desk, all three apartment previews at 500 / 750 / 1,200 Jugs per week, lift visits to floors 4–6 and penthouse renewal after reopening the world. [Walkthrough and screenshots](features/city-apartment-lobbies.md#south-square-inn-walkthrough)
+- [x] Terrace the western descent from reference 2, finish the six public shop exteriors, and convert the grove in reference 3 into a public park with a performing mime. [Local walkthrough, coordinates and installation](features/western-city-and-undercity.md#western-garden-walk-and-mime-bandstand)
+- [x] Refine the Customs House clock surround and verify both outer-wall boardwalks all the way to sand and back in a copied harbour. [Clock, landings and installation](features/western-city-and-undercity.md#customs-house-case-and-coastal-landing-lights)
+- [x] Keep seasonal foliage colorful and healthy, including maples.
+- [x] Implement the approved [Companion Journal](features/pet-inventory-nov2.md#companion-journal--november-22) with a dense portrait roster, model stage, four illustrated orders, name and species search, Pets and Mounts tabs, deployment filters and three saved favorite slots. The in-game fixture exercises searching, filtering, pinning and reopening the journal.
+- [x] Fix flicker on the tops of villagers' heads and green hands on affected skins. [Minecraft skin and headwear review](features/town-npcs-and-wayfinding.md#november-22-resident-skin-repair)
+- [x] Furnish a fancy western tailor. Edda stocks ten patterned sweaters, four wool hats, four coats, black and brown snow boots, black and white snow pants, and fur clothing. [Winter Needlework catalog](features/winter-needlework.md)
+- [x] Stock the tailor and the main-square Ribbon Stall with the candy-cane scarf and wearable nutcracker and snowman costumes. Thea also sells Santa's outfit at the stall. [Purchase and equipment checks](features/winter-needlework.md#art-and-validation)
+- [x] Start snowy Overworld weather everywhere on December 1.
+- [x] Build the olive dieselpunk snowbike with front and rear treads and the red-and-black snowmobile with twin front skis and a rear track. Both are craftable and drivable. [Crafting and controls](features/winter-snow-vehicles.md)
+- [x] Add a floor chooser with apartment occupancy and tenant locks. Connect Town Square to Deepstead with a 3×3 passenger lift. [Survival round trip and station views](features/city-apartment-lobbies.md#town-square-to-deepstead)
+
+## November 22 — Christmas decorations and frosted windows
+
+Use the owner's original designs in the seven screenshots below as the visual references. [November 28 craftable collection and Minecraft review](features/winter-market.md#november-28-street-and-counter-collection)
+
+- [x] Make the Christmas toy train display. The green-and-gold locomotive pulls its coaches, coal and tree wagons around the pale rails on a 3×2 mat. The snow-roofed candy house is a separate shelf decoration. [Original design](images/christmas-decor-2026-11-22/01-toy-train.png) · [In Minecraft](images/winter-collection-nov22.jpg)
+- [x] Make the decorated evergreen with a large gold star, bright lights and red, gold, blue, purple and white ornaments among the branches. The bench-side fir fills five blocks of height with ribbon-wrapped gifts at its base. [Decorated tree and gifts](images/christmas-decor-2026-11-22/02-decorated-christmas-tree.png) · [Street-scale review](images/yuletide-market/parcel-fir-scale.png)
+- [x] Make the wooden bench with a seated gingerbread figure, white icing trim and red bow tie. Match the surrounding top-hatted snowman with its red scarf, striped candy canes, light-strung evergreen border and lantern-topped posts. [Gingerbread bench and street decorations](images/christmas-decor-2026-11-22/03-gingerbread-bench.png)
+- [x] Make the Christmas street lamp with a warm square lantern, a red bow beneath its black frame and a spiral of evergreen and coloured bulbs around the post. [Garland-wrapped street lamp](images/christmas-decor-2026-11-22/04-garland-street-lamp.png)
+- [x] Make the red Christmas mailbox with gold edging and a dark inset face on its narrow red-and-white candy-cane post. [Mailbox close-up](images/christmas-decor-2026-11-22/05-candy-cane-postbox.png)
+- [x] Make the hanging evergreen garland in shallow swags with red berries and warm white lights. Match the way adjoining swags dress a long wooden counter. [Evergreen garland](images/christmas-decor-2026-11-22/06-evergreen-garland.png)
+- [x] Make the tabletop decorations, including the small tiered tree with coloured ornaments and a yellow topper, the tall white candle in its copper-coloured holder, and the gingerbread cookies. Match the green wreaths with red bows on the wooden panels, the red table runner and the ribboned parcels. [Tabletop tree, candle and wreaths](images/christmas-decor-2026-11-22/07-tabletop-christmas-decor.png)
+- [x] Add frosted clear glass, oak windows and Abbey glass with matching connecting panes. Corner crystals and rime along the edges leave the view through the glass visible. [Recipes and materials](features/winter-market.md#november-22-winter-windows)
+
 ## November 19 — town guest models first
 
 - [x] Finish the individual models for all 32 available named town guests. Use the approved first eight and Himeno as the visual reference. Preserve the imported body geometry, original clothed Reze and painted midriffs for cropped outfits. [Characters and review record](audits/jze-guest-appearances.md)
@@ -10,16 +100,19 @@
 
 - [x] Author a local quay market, the 3×3×5 public gift tree, both peppermint lamps, snowdrifts, piles and solid eave icicles. See the [first collection and seven Christmas batches](features/winter-market.md).
 - [x] Build the Icelandic changing-room and poolside furniture packages. Park the other Iceland ideas below while the furniture gets its first player review.
-- [ ] Preview the market on a copy of the harbour, survey existing player builds and select an installation site before changing the seasonal town layout. Provide for gifts left under the tree at season's end.
+- [x] Preview the market at the candidate north mole site on the copied harbour. The approach meets the existing quay, all three stalls open from the aisle, and the harbour fir keeps parcels across reopening. [Site, operator survey and Minecraft view](features/winter-market.md#north-mole-market-site)
+- [x] Survey the live harbour save before changing the waterfront. The proposed north mole overlaps the existing market. Keep the working quay, counters and gift fir in place. [November 28 saved-world survey](features/winter-market.md#november-28-live-harbour-survey).
 - [x] Give the quay three staffed, craftable counters and a private parcel service for online and returning players.
-- [ ] Continue with evergreen garlands, waterfront lights, hearth furniture, large street pieces and harbour snow details.
+- [x] Added the cranberry bead chain, harbour window star, hearth candle pyramid, two-block gatehouse nutcracker and snow-capped bollard. [Crafting and Minecraft gallery](features/winter-market.md#snowbound-harbour-crafts)
 
 ## November 17 — goblin settlements, elves, Christmas and Iceland
 
-- [ ] Review the Holidayworks bulb models and preserve player decorations when choosing the live market site.
-- [ ] **Create a goblin NPC people with inhabited settlements and world structures.** Start with a riveter, a salvage trader and a pilot who work different shifts at a ground settlement. The small, medium and large goblin camp templates and the goblin relics already in the repository give explorers a history to discover. Prototype an optional floating steampunk air station with a balloon envelope, copper boilers, docking arms and a freight lift. A windsock and signal mast at the ground settlement could lead players to it. A first job could be carrying a replacement pressure gauge up to the pilot and riding the lift back down with the first crate.
-- [ ] **Explore elves as year-round neighbors.** Compare two prototypes before choosing a direction. Woodland bridgewrights could grow crossings between old trees and trade grafts. Coastal elven star-readers could tend an observatory and chart sailing routes for the harbour. Give each candidate a home, a working NPC and one errand players would seek out again. The existing Clockwork Elf dimension has its own backlog entry.
-- [ ] **Develop a keepsake collection for the owner's Iceland trip.** Pick a memory, landmark or photo from the trip for the first postcard and its in-game counterpart. The ideas below are candidates for selection. Use the existing Icelandic horse and hot-spring terrain where they fit. Generate any new natural sites in future chunks of the current world using its spawn-relative climate bands.
+- [x] Placed and toggled all 21 Holidayworks bulb styles in Minecraft. Corrected nine template strands and retained the occupied live market. [Bulb review](features/winter-market.md#snowbound-harbour-crafts) · [Live site survey](features/winter-market.md#november-28-live-harbour-survey)
+- [x] Built inhabited goblin freight yards with a riveter, salvage trader and pilot. The balloon variant adds a floating station, two lift stops and a freight delivery. [Jobs, locations and Minecraft views](features/frontier-neighbors.md#goblin-freight)
+- [x] Build Scrapwater’s missing-cargo counter and its eight placeable props beneath the west quay stair. [Counter and Minecraft views](features/frontier-neighbors.md#missing-cargo-counter)
+- [x] Repair the missing-cargo counter’s timber supports and dress the freight run from the fish auction to the pilots’ hall. All six sets are craftable, with 36 designs and seven builder variants. [Freight route and builder sets](features/frontier-neighbors.md#freight-route-and-builder-sets)
+- [x] Built and compared the woodland bridgewright lodge and coastal star observatory. Both have a resident and a repeatable errand. Both remain available for local play review before choosing which elves to introduce to the world. [Comparison and placement commands](features/frontier-neighbors.md#elven-settlement-studies)
+- [x] **Icelandic hot-spring furniture packages.** Furnish a changing room and spring-fed outdoor pool with the two craftable kits. The slatted bench, cloak rail, dipper pail and gated overflow work in game. The owner selected furniture for this collection. [Contents and playtest](features/winter-market.md).
 
 | Iceland idea | What players could do |
 | --- | --- |
@@ -30,11 +123,10 @@
 | Black-sand headlands | Place occasional basalt-column sea arches and a small, tide-worn boathouse along cold coasts. Leave a navigable gap under the arch for players to sail through. |
 | Puffin colonies | Watch puffins nest in cliff-top burrows, dive from ledges and return with fish. A field-journal sketch could reward observing a dive and a landing. |
 | Icelandic horse post | Ride the existing breed between trail huts, stamp a route card at each stop and earn a patterned blanket for finishing the route. |
-| A souvenir for the harbour | Collect illustrated postcards at the huts, write a message on the back and display them in apartment frames. Use an owner-chosen view for the first card so the collection commemorates this particular trip. |
 
 ## November 16 — city expansion first, then the selected Jug sinks
 
-Owner priority is to build the district first, then fit the businesses individually. The local waterfront layout adds a working rental market, Deepstead under the original town and West Gate Harbour. Live-site acceptance and guard/raid integration remain open. [Implementation, commands and evidence](features/western-city-and-undercity.md).
+Owner priority is to build the district first, then fit the businesses individually. The local waterfront layout adds a working rental market, Deepstead under the original town and West Gate Harbour. The original waterfront was installed on November 19. The later coastal raid routes and service counters passed their local walkthroughs on November 28. [Implementation, commands and evidence](features/western-city-and-undercity.md).
 
 - [x] **Second walled quarter (November 17).** The revised local design encloses the western courts in a separate curtain with two gatehouses and fourteen round towers. A five-block-wide crossing links the facing gates across open ground. The north wall clears the existing wheat field and buried masonry. Use this ring for the terraced migration. [Design and validation](features/western-city-and-undercity.md).
 - [x] Build the local architectural prototype: 48 furnished rooms across three five-storey buildings, six service shells, market pitches, a rotunda/gallery and two underground stair routes. Geometry and normal-walking checks pass. The flat prototype's complete rendered installation/rollback/reopen lifecycle passed; the furnished architectural views have also been reviewed locally.
@@ -42,7 +134,7 @@ Owner priority is to build the district first, then fit the businesses individua
 - [x] Validate the flat prototype's local installer: persistent before-images, full revalidation, later-edit refusal, pause/resume/rollback, save/reopen and public doors. The rendered lifecycle passed and restored every authored cell; this does not make the flat layout suitable for the live basin.
 - [x] Build the separate terraced architectural review: three courts at Y66/84/102, a stair avenue, 48 rooms, two lower undercity entrances and known-build exclusion pockets. All walking/exclusion checks pass; it is a test-only alternative pending visual/site acceptance and a water-safe installation plan. Moved both underground wings north and adjusted the stair entry/supports around existing mine blocks; the latest copied-world audit finds no affected stairs, doors, torches or containers. A disposable copied-terrain review preserves container payloads. The reference aquifer check exposed 41 openings; the candidate now closes them with a full underground shell, and the final copied-terrain run remains dry after scheduled fluid updates. All 18 geometry/reader checks and four focused server checks pass. Fresh ownership/tunnel/fluid review and the terraced migration remain required. Excluding known blocks alone is insufficient.
 
-- [ ] **First: survey and expand the existing server city westward from its west gate.** Preserve the old city, church slot machines, player buildings, inventories, claims and existing NPC identities. Build the connecting avenue, terrain transitions, new perimeter and district protection through an explicit expansion migration; do not regenerate the city or resize its existing blueprint.
+- [x] **Expand the existing server city westward from its west gate.** The live increment finished all 1,662,582 surveyed cells on November 19 and retained its before-image. The saved-state check confirmed the old town and the underwater chest. Later public-works revisions have their own installation status. [Western district](features/western-city-and-undercity.md).
 - [x] **Taller apartments:** build six-, seven- and eight-storey houses with 72 rentable interiors and shared roof terraces in the new quarter. Existing occupied buildings require an individual retrofit survey.
 - [x] **Deepstead:** extend the underground district beneath the original town. Link three circular tiers, nine workshops, the central watchtower and the lower waterworks to the bridge between the two city gates.
 - [x] **West Gate Harbour:** connect the western gate to the water with a quay, three piers, harbour light, customs clock, waterfront shops, market and two moored display ships.
@@ -50,29 +142,29 @@ Owner priority is to build the district first, then fit the businesses individua
 - [x] Add a modest upper storey to four original-city properties, with compact craftable counterweight lifts and individually surveyed retrofits.
 - [x] Staff the original streets, western courts and docks with human guards. Add three apartment managers, dwarven residents, two guild shops and a three-tier watch in Deepstead.
 - [x] Build Stonewright’s Hall and the Copper Kettle in Deepstead, each with a resident dwarf and ten shop-exclusive products. Add an in-place upgrade for previously installed waterfronts. [Stock and operator commands](features/western-city-and-undercity.md).
-- [ ] Before live application, review the current terrain, ownership and inhabited areas and prepare the site's loaded chunks. Raid routing through the new district needs a separate pass. Live maintenance requires separate restart confirmation and a full 30-second warning.
+- [x] The November 19 installation completed the original site preparation. The November 28 read-only harbour survey found occupied market stalls. On the furnished copy, infantry reached Customs from both beaches, walkers held each landing and walkers on both paved quays reached the forecourt. [Coastal raid routes](features/western-city-and-undercity.md#western-raid-approaches) · [Live harbour occupancy](features/winter-market.md#november-28-live-harbour-survey). Survey current conditions again before future live construction.
 
 After the city shell is ready, implement these selected features individually in this proposed order:
 
 1. [x] Apartment rentals (idea 3): weekly Jug leases, tenant-owned furniture and an operator tool for custom interiors. Include lease and belongings recovery checks in local acceptance.
-2. [ ] Furniture showroom (1), then decorative building kits (11).
-3. [ ] Player market-stall leases (4), then auction-house fees (5).
-4. [ ] Postal service (6), then equipment refurbishment (10).
-5. [ ] Horse tack boutique (14), then stable services (15).
-6. [ ] Pet cosmetics (16), then tailor/wardrobe shop (17).
-7. [ ] Personal statues and portraits (13), then expensive prestige purchases (25).
-8. [ ] Community town improvement projects (12), using explicitly reserved upgrade sites.
-9. [ ] **Design further before implementation:** public workshop rentals (8) and commissioned manufacturing (9). Define ingredient custody, energy/tool costs, queue ownership, cancellation and delivery before enabling payments; do not grant permanent advanced recipes or free inputs just by renting a station.
+2. [x] Ragna sells two furnished room sets, a bay-window kit and a covered-arcade kit. [Furniture showroom](features/western-city-and-undercity.md#western-trade-counters)
+3. [x] Player market-stall leases (4), then auction-house fees (5).
+4. [x] Postal service (6), then equipment refurbishment (10).
+5. [x] Horse tack boutique (14), then stable services (15).
+6. [x] Pet cosmetics (16), then tailor/wardrobe shop (17).
+7. [x] Mara makes framed player portraits, armoured statues and gilded patron commissions. [Portrait studio](features/western-city-and-undercity.md#western-trade-counters)
+8. [x] Community town improvement projects (12), using explicitly reserved upgrade sites.
+9. [x] Designed workshop rentals and commissioned manufacturing. The proposal covers ingredient custody, processing costs, queue ownership, cancellation, recovery and delivery. Payment and manufacturing remain at the design stage. [Workshop design](features/western-city-and-undercity.md#workshop-rentals-and-manufacturing-commissions-proposed-design)
 
 The owner accepts the tree-farm-to-shop apple/cocoa routes as ordinary farming income. Do not remove broad building/sapling support solely to eliminate those routes. Money sinks, rather than punitive restrictions on normal farming, are the selected direction. Other numerical essence findings remain separately documented; do not silently describe their audit as passing. No charges for basic pet recall/recovery or protected-death belongings are approved here.
 
-- [ ] **Owner correction Nov15 — current live world climate bands:** deploy the prepared migration for future Overworld generation around the saved spawn-city origin (X1296/Z400), preserving all generated chunks/builds. Disposable old-save reopen/new-terrain validation passed; combine with the November 16 release, re-read the stopped server's metadata, and obtain restart confirmation with the 30-second warning. This replaces the earlier new-world-only rollout assumption. See [migration evidence](features/existing-world-climate.md).
+- [x] **Existing-world climate migration.** Live release 20261118.2 uses the saved origin X1296/Z400 for new Overworld terrain. The maintenance record confirms runtime boundary checks and retention of generated chunks.
 
-- [ ] **November 16 release integration:** finish combined resource/runtime validation and the decorative-transmutation economy decision, then merge the 32 integrated PRs through the existing squash policy. PR #612 remains held for its separate compatibility/helper/audio review. Prepare matching client/server artifacts, obtain maintenance confirmation and a fresh backup, deploy the server, then promote client updates. [Current evidence and blockers](features/nov16-combined-release.md).
+- [x] **November 16 combined release.** The integrated batch reached main through squash PR #614 (7cc0e31b47). Both server and client received 20261118.1. The owner approved the intentional conversion routes and the merge override. PR #612 was held separately.
 
 ## November 15 — spawn-relative Overworld climate bands (local implementation and migration validated)
 
-- [ ] **Add north/south climate bands anchored to the world spawn and spawn city's location.** Owner request recorded by OpenAI Codex; implementation brief sent to the existing Claude coordinator with four workstreams (core selection, runtime integration, editor, independent tests), with local integration/review owned by Codex. All four deliveries are integrated locally. The 29 focused server tests and three combined client suites pass, including dense generation, real exported data, independent profiles and save/reopen checks. The new-world opt-in is complete; the separate existing-world migration is now validated locally and queued for the combined release, rather than automatically changing the live save. [Work record and acceptance](features/spawn-relative-climate.md). Distances are approximate north/south offsets from that origin, not distance from world coordinates 0,0 or radial distance. Bands extend east/west.
+- [x] **North/south climate bands anchored to spawn.** Local tests covered independent profiles, generated terrain and reopening saves. Live checks on release 20261118.2 confirmed the bands around X1296/Z400. [Original acceptance](features/spawn-relative-climate.md).
 
 | Location relative to spawn/city | Requested biome mix |
 | --- | --- |
@@ -84,12 +176,12 @@ The owner accepts the tree-farm-to-shop apple/cocoa routes as ordinary farming i
 
 Implementation planning: resolve and persist the exact spawn/city climate origin (north is decreasing Z, south increasing Z), choose compatible vanilla/custom biome pools and transition widths, and account for appropriate oceans/rivers and seasonal behavior. Reuse the [World Designer](WORLD_DESIGNER.md) model/serialized generation framework where applicable. Plan how this applies to newly generated terrain and existing explored regions while preserving the spawn city, player builds and claims; do not silently regenerate existing chunks.
 
-Dispatch status: all four workers resumed and delivered. Codex integrated the combined 18-patch series locally, verified its hashes, corrected the pinned-game API and registry lifecycle, and added an actual-export regression fixture. Combined Minecraft validation passed; nothing has been pushed or applied to the live world. Codex also fixed inherited history-dependent biome ties only for opted-in climate sources.
+Dispatch status: all four workers resumed and delivered. Codex integrated the combined 18-patch series locally, verified its hashes, corrected the pinned-game API and registry lifecycle, and added an actual-export regression fixture. Combined Minecraft validation passed locally before the 20261118.2 live climate migration. Codex also fixed inherited history-dependent biome ties only for opted-in climate sources.
 
 - [x] New World Designer climate opt-in: editor controls/overview/export, frozen authored origin, compatible surface pools, caves/paint preservation, codec lifecycle, consistent base lookup and combined runtime checks. See the feature ledger for exact evidence and limits.
-- [x] Prepare and validate existing server-world climate migration: inspected the actual saved spawn/city anchor and tested the narrow saved-generator edit with preserved biome samples and two reopenings. [Evidence and rollback limits](features/existing-world-climate.md). Live installation remains the release task above; no live chunks or builds have been changed.
-- [ ] Climate season follow-up: map seasonal foliage for `landscape_ominous_woods` and `landscape_origin_valley`; retain documented vanilla frozen-ocean precipitation behavior unless deliberately redesigned.
-- [ ] Existing worldgen follow-up: fix `supps_ocean_barnacles` attempting writes into far chunks. The dense climate audit also reproduced these warnings in its unbanded control; investigate feature bounds separately.
+- [x] Prepare and validate existing server-world climate migration: inspected the actual saved spawn/city anchor and tested the narrow saved-generator edit with preserved biome samples and two reopenings. [Evidence and rollback limits](features/existing-world-climate.md). Release 20261118.2 subsequently installed the migration for newly generated terrain.
+- [x] Added Ominous Woods and Origin Valley to seasonal grass and foliage. Server tests verified both colour memberships and that frozen oceans keep their existing seasonal tag settings. [Seasons](features/seasons.md)
+- [x] Fixed the ocean and shoreline barnacle generation boundary. Two fresh-world comparisons on seed `7291351` eliminated the far-chunk diagnostics and reproduced all 367 sampled barnacle positions and attachment states. [Fix and reproduction steps](features/barnacle-generation-bounds.md).
 
 ## November 14 — Thanksgiving batch 2: feast side dishes (local, Claude Code)
 
@@ -111,7 +203,7 @@ Dispatch status: all four workers resumed and delivered. Codex integrated the co
 
 - [x] Claude E: unified encyclopedia tech/magic route maps, per-step guidance and live recipe links. Server routes and rendered navigation/minimum-GUI checks pass; equipment stays usable without research gates.
 - [x] Claude F: close the demonstrated essence-to-Jug General Store loop by refusing formable supplies. Combined economy regressions pass; convenience-only outputs are preserved.
-- [ ] Economy follow-up: reconcile the 19 documented older wood-recipe gains against a deliberate shared budget. Selected mineral-sand/component/pharmacy consumers and mossy-oak inputs are reconciled locally; unrelated generated price changes were not adopted. [November 14 evidence](features/thanksgiving-expansion-nov14.md).
+- [x] Verified the 19 sawmill log recipes documented in the November economy audit against the approved shared budget. Each consumes 32 essence worth of logs and returns at most 49 essence in planks and sawdust. The full packaged catalogue passed the existing conversion regressions. [Balance decision and verification](features/convenience-transmutation.md#november-30-verification-of-the-wood-recipe-budget).
 - [x] Claude G plus Codex repairs: guard line-of-sight repositioning, intentional raid approaches, bounded recovery and holding without random wandering. Selected raid and full-city scenarios pass; owner builds/claims remain protected.
 - [x] Claude H: opt-in reproducible benchmark tooling and mock-player isolation fixes. Isolation/runtime cleanup checks pass.
 - [ ] Run and record the performance baselines; benchmark tooling alone is not a measured performance result. Separate observer-client validation also remains.

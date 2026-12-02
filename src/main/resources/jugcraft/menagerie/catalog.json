@@ -4305,6 +4305,36 @@
         "leather": "menagerie/mount/model/entity/armor/direwolf_armor_leather",
         "other": "menagerie/mount/model/entity/armor/direwolf_armor_other"
       }
+    },
+    {
+      "source": "highland_yak",
+      "id": "mount_highland_yak",
+      "name": "Highland Yak",
+      "shape": "yak",
+      "movement": "land",
+      "habitat": "mountain",
+      "mood": "neutral",
+      "width": 1.6,
+      "height": 2.35,
+      "health": 44,
+      "feed": "minecraft:wheat",
+      "mount": true,
+      "model": "mount_highland_yak",
+      "variants": [
+        {
+          "name": "silver",
+          "texture": "menagerie/mount/model/entity/highland_yak",
+          "babyTexture": "menagerie/mount/model/entity/highland_yak",
+          "babyModel": "mount_highland_yak_calf",
+          "weight": 1
+        }
+      ],
+      "clips": [
+        "animation.mount.idle",
+        "animation.mount.walk",
+        "animation.mount.sit"
+      ],
+      "armorTextures": {}
     }
   ],
   "items": {
@@ -4942,6 +4972,11 @@
       "name": "Whistle",
       "kind": "item",
       "source": "whistle"
+    },
+    "mount_highland_yak_spawn_egg": {
+      "name": "Highland Yak Spawn Egg",
+      "kind": "spawn",
+      "species": "mount_highland_yak"
     }
   },
   "blocks": {

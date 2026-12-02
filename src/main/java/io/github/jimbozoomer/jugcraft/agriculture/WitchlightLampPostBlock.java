@@ -5,6 +5,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -27,6 +28,21 @@ public class WitchlightLampPostBlock extends TallDecorationBlock implements Enti
 	public WitchlightLampPostBlock(Properties properties) {
 		super(properties, Block.box(6.0, 0.0, 6.0, 10.0, 16.0, 10.0), Block.box(3.0, 0.0, 3.0, 13.0, 15.0, 13.0));
 		registerDefaultState(defaultBlockState().setValue(Witchlights.LIT, false).setValue(Witchlights.COLOUR, Witchlights.Colour.PURPLE));
+	}
+
+	/** Old saves retain both original states and drop or pick the same item used for new posts. */
+	@Override
+	public Item asItem() {
+		return JugcraftAgriculture.item(JugcraftAgriculture.WITCHLIGHT_POST);
+	}
+
+	@Override
+	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+		if (!player.isShiftKeyDown() || !player.getMainHandItem().isEmpty() || !player.getOffhandItem().isEmpty()) {
+			return InteractionResult.PASS;
+		}
+		var tall = (TallWitchlightPostBlock) JugcraftAgriculture.block(TallWitchlightPostBlock.ID);
+		return tall.upgrade(level, pos, state, player);
 	}
 
 	/** The lantern's light, on the upper half only. */

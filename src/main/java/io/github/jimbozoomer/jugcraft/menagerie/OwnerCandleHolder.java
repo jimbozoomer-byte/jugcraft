@@ -1,4 +1,5 @@
 package io.github.jimbozoomer.jugcraft.menagerie;
+import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import java.util.*;
 import net.minecraft.core.*;
@@ -18,13 +19,33 @@ final class OwnerCandleHolder extends CandleBlock {
     static final EnumProperty<AttachFace> FACE=BlockStateProperties.ATTACH_FACE;
     static final EnumProperty<Direction> FACING=BlockStateProperties.HORIZONTAL_FACING;
     private final Map<BlockState,VoxelShape> shapes=new IdentityHashMap<>();
-    OwnerCandleHolder(Properties p,JsonObject definition){super(p);registerDefaultState(defaultBlockState().setValue(FACE,AttachFace.FLOOR).setValue(FACING,Direction.NORTH));
-        for(var state:stateDefinition.getPossibleStates()){
-            VoxelShape shape=Shapes.empty();for(var entry:definition.getAsJsonObject("shapes").entrySet()){
-                boolean match=true;for(String pair:entry.getKey().split(",")){if(pair.isEmpty())continue;var kv=pair.split("=");if(!HouseholdBlock.value(state,kv[0]).equals(kv[1])){match=false;break;}}
-                if(match)for(var element:entry.getValue().getAsJsonArray()){var a=element.getAsJsonArray();shape=Shapes.or(shape,Block.box(a.get(0).getAsDouble(),a.get(1).getAsDouble(),a.get(2).getAsDouble(),a.get(3).getAsDouble(),a.get(4).getAsDouble(),a.get(5).getAsDouble()));}
-            }shapes.put(state,shape);
+    OwnerCandleHolder(Properties properties, JsonObject definition, Map<JsonArray, VoxelShape> compiled) {
+        super(properties);
+        registerDefaultState(defaultBlockState().setValue(FACE, AttachFace.FLOOR).setValue(FACING, Direction.NORTH));
+        var byState = new IdentityHashMap<BlockState, JsonArray>();
+        for (var state : stateDefinition.getPossibleStates()) byState.put(state, new JsonArray());
+        // Overlapping rules contribute boxes in declaration order. Match selectors once per rule.
+        for (var entry : definition.getAsJsonObject("shapes").entrySet()) {
+            var boxes = entry.getValue().getAsJsonArray();
+            var matching = new ArrayList<>(stateDefinition.getPossibleStates());
+            for (String condition : entry.getKey().split(",")) {
+                if (condition.isEmpty()) continue;
+                var pair = condition.split("=", 2);
+                matching.removeIf(state -> !HouseholdBlock.value(state, pair[0]).equals(pair[1]));
+            }
+            for (var state : matching) byState.get(state).addAll(boxes);
         }
+        byState.forEach((state, boxes) -> shapes.put(state, compiled.computeIfAbsent(boxes, OwnerCandleHolder::compile)));
+    }
+
+    private static VoxelShape compile(JsonArray boxes) {
+        VoxelShape shape = Shapes.empty();
+        for (var element : boxes) {
+            var box = element.getAsJsonArray();
+            shape = Shapes.or(shape, Block.box(box.get(0).getAsDouble(), box.get(1).getAsDouble(),
+                    box.get(2).getAsDouble(), box.get(3).getAsDouble(), box.get(4).getAsDouble(), box.get(5).getAsDouble()));
+        }
+        return shape;
     }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){super.createBlockStateDefinition(b);b.add(FACE,FACING);}
     @Override protected VoxelShape getShape(BlockState s,BlockGetter l,BlockPos p,CollisionContext c){return shapes.getOrDefault(s,Shapes.block());}

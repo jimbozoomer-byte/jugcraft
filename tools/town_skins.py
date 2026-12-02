@@ -109,7 +109,7 @@ def lighter(c, f=1.2):
     return tuple(min(255, int(v * f)) for v in c)
 
 
-def person(seed, outfit, clean=False):
+def person(seed, outfit, clean=False, bare_hands=False):
     """A townsperson: skin, face and hair from the seed, then the outfit (a function drawing the clothes). A clean
     person (the townsfolk) is drawn without noise, its hair in neat strands."""
     s = Skin(seed, clean)
@@ -154,6 +154,10 @@ def person(seed, outfit, clean=False):
         s.dot("head", "front", 3, 6, (150, 80, 70))
         s.dot("head", "front", 4, 6, (150, 80, 70))
     outfit(s, rng, skin, hair)
+    if bare_hands:
+        # Classic player UVs put the palm on the bottom face and the knuckles on the last two rows.
+        for arm in ("right_arm", "left_arm"):
+            s.fill(arm, skin, rows=(10, 12), noise=0, folds=False)
     return s
 
 
@@ -317,7 +321,26 @@ def combine(*fns):
     return draw
 
 
+def park_mime(s, rng, skin, hair):
+    ink=(40,43,53); cream=(238,232,212); red=(162,51,57)
+    tunic(cream,(54,56,62))(s,rng,skin,hair)
+    for part in ("body","right_arm","left_arm"):
+        for row in (2,4,6,8):
+            s.fill(part,ink,rows=(row,row+1))
+    for arm in ("right_arm","left_arm"):
+        s.fill(arm,cream,rows=(9,12))
+        s.fill(arm,red,rows=(9,10))
+    s.fill("jacket",red,rows=(9,10))
+    s.fill("hat",ink,rows=(0,3))
+    s.fill("head",cream,sides=["front"],rows=(2,8))
+    for i in (2,5):
+        s.dot("head","front",i,3,ink);s.dot("head","front",i,4,ink)
+    s.dot("head","front",5,5,ink)
+    for i in (3,4):s.dot("head","front",i,6,red)
+
+
 SKINS = {
+    "park_mime": (76, park_mime),
     "guard_blue": (11, combine(guard((40, 70, 150)))),
     "guard_red": (12, combine(guard((150, 40, 40)))),
     "shopkeeper_green": (21, combine(with_apron(tunic((60, 110, 70), (90, 70, 50)), (215, 205, 180)), hat("cap", (90, 60, 35)))),
@@ -340,6 +363,7 @@ SKINS = {
 
 # Which skins each role wears (the layout spreads them).
 ROLE_SKINS = {
+    "park_mime": ["park_mime"],
     "guard": ["guard_blue", "guard_red"],
     "shopkeeper": ["shopkeeper_green", "shopkeeper_brown", "shopkeeper_blue"],
     "vendor": ["shopkeeper_brown", "townsfolk_4", "townsfolk_3"],
@@ -354,7 +378,7 @@ ROLE_SKINS = {
 def write():
     OUT.mkdir(parents=True, exist_ok=True)
     for name, (seed, outfit) in SKINS.items():
-        person(seed, outfit, clean=True).save(OUT / f"{name}.png")
+        person(seed, outfit, clean=True, bare_hands=name != "park_mime").save(OUT / f"{name}.png")
     return list(SKINS)
 
 

@@ -57,7 +57,7 @@ public class ChimeraFinialBlock extends HorizontalDirectionalBlock {
 	/** The weather falling on the block at {@code pos}: rain or snow on it from an open sky, and thunder. */
 	public static Weather weather(Level level, BlockPos pos) {
 		return weather(level.isRaining(), level.isThundering(), level.canSeeSky(pos.above()),
-				level.getBiome(pos).value().getPrecipitationAt(pos, level.getSeaLevel()));
+				level.precipitationAt(pos.above()));
 	}
 
 	/**

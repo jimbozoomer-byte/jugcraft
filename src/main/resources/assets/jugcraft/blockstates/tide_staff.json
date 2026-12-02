@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"jugcraft:block/tide_staff"},"facing=east":{"model":"jugcraft:block/tide_staff","y":90},"facing=south":{"model":"jugcraft:block/tide_staff","y":180},"facing=west":{"model":"jugcraft:block/tide_staff","y":270}}}

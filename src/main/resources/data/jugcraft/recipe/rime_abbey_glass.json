@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "jugcraft:abbey_glass",
+    "minecraft:snowball"
+  ],
+  "result": {
+    "id": "jugcraft:rime_abbey_glass"
+  }
+}

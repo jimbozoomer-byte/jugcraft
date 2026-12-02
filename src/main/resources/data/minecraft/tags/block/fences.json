@@ -166,6 +166,10 @@
     "jugcraft:jugtania_livingwood_fence",
     "jugcraft:forbidden_fungyss_fence",
     "jugcraft:forbidden_aurum_fence",
-    "jugcraft:forbidden_edelwood_fence"
+    "jugcraft:forbidden_edelwood_fence",
+    {
+      "id": "jugcraft:cottage_bow_railing",
+      "required": false
+    }
   ]
 }

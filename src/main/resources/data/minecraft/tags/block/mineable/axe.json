@@ -2577,6 +2577,71 @@
     "jugcraft:forbidden_potted_growing_edelwood",
     "jugcraft:wilds_painted_acacia",
     "jugcraft:wilds_painted_acacia_slab",
-    "jugcraft:wilds_clawed_log"
+    "jugcraft:wilds_clawed_log",
+    "jugcraft:salvage_tun",
+    "jugcraft:split_claim_hatch",
+    "jugcraft:hanging_key_sign",
+    "jugcraft:claim_tag_rail",
+    "jugcraft:green_seam_crate",
+    "jugcraft:rope_bound_pile_sleeve",
+    "jugcraft:bottle_pigeonholes",
+    "jugcraft:crooked_amber_sash",
+    "jugcraft:fish_lot_tray",
+    "jugcraft:forwarding_box",
+    "jugcraft:hanging_bottle_sign",
+    "jugcraft:hanging_spool_sign",
+    "jugcraft:hanging_wrench_sign",
+    "jugcraft:header_keg",
+    "jugcraft:hull_rib_bar_front",
+    "jugcraft:mess_table",
+    "jugcraft:open_ballast_bin",
+    "jugcraft:parrot_perch",
+    "jugcraft:salt_worn_hull_boards",
+    "jugcraft:salt_worn_hull_slab",
+    "jugcraft:salt_worn_hull_stairs",
+    "jugcraft:tide_staff",
+    "jugcraft:weighted_chart_table",
+    "jugcraft:sounding_ledger",
+    "jugcraft:snow_brick_mould",
+    "jugcraft:snow_fort_crawl_hatch",
+    "jugcraft:antler_stall_gate",
+    "jugcraft:reindeer_feed_bin",
+    "jugcraft:stable_harness_hook",
+    "jugcraft:embossed_biscuit_panel",
+    "jugcraft:cavern_cookie_block",
+    "jugcraft:cavern_wafer_cookie_block",
+    "jugcraft:cavern_wafer_cookie_stairs",
+    "jugcraft:cavern_wafer_cookie_slab",
+    "jugcraft:cavern_wafer_cookie_wall",
+    "jugcraft:cavern_licoroot",
+    "jugcraft:diagonal_cavern_wafer_cookie_wall",
+    {
+      "id": "jugcraft:cottage_blush_beadboard",
+      "required": false
+    },
+    {
+      "id": "jugcraft:cottage_winter_rose_wallpaper",
+      "required": false
+    },
+    {
+      "id": "jugcraft:cottage_ivory_wainscot",
+      "required": false
+    },
+    {
+      "id": "jugcraft:cottage_bow_parquet",
+      "required": false
+    },
+    {
+      "id": "jugcraft:cottage_lace_fascia",
+      "required": false
+    },
+    {
+      "id": "jugcraft:cottage_fluted_column",
+      "required": false
+    },
+    {
+      "id": "jugcraft:cottage_ribbon_door",
+      "required": false
+    }
   ]
 }

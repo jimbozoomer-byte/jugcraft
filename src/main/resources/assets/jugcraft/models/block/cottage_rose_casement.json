@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "jugcraft:block/cottage_rose_casement",
+    "end": "jugcraft:block/cottage_ivory_enamel"
+  }
+}

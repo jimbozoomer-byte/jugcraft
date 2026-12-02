@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"building","fabric:load_conditions":[{"condition":"jugcraft:feature_enabled","feature":"town"}],"pattern":["PPP","GBG","PIP"],"key":{"P":"#minecraft:planks","G":"minecraft:glow_lichen","B":"minecraft:lime_dye","I":"minecraft:iron_nugget"},"result":{"id":"jugcraft:green_seam_crate","count":1}}

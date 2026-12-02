@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"jugcraft:block/snatch_block_hook"},"facing=east":{"model":"jugcraft:block/snatch_block_hook","y":90},"facing=south":{"model":"jugcraft:block/snatch_block_hook","y":180},"facing=west":{"model":"jugcraft:block/snatch_block_hook","y":270}}}

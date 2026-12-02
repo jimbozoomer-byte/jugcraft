@@ -50,7 +50,8 @@ public final class GuestAppearances {
 			Map.entry("lara_croft", "guest_lara_croft"),
 			Map.entry("kafka", "guest_kafka"),
 			Map.entry("miyabi", "guest_miyabi"),
-			Map.entry("nicole_demara", "guest_nicole_demara"));
+			Map.entry("nicole_demara", "guest_nicole_demara"),
+			Map.entry("sumire", "guest_sumire"));
 
 	// Historical assignment order: do not derive this from the mutable current roster.
 	private static final List<String> LEGACY_ORDER = List.of(

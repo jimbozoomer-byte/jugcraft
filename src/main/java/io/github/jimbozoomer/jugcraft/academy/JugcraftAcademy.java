@@ -6,8 +6,16 @@ import io.github.jimbozoomer.jugcraft.concordance.RateGate;
 import io.github.jimbozoomer.jugcraft.concordance.Saved;
 import io.github.jimbozoomer.jugcraft.concordance.journal.Journal;
 import io.github.jimbozoomer.jugcraft.concordance.journal.JournalPayload;
+import java.util.IdentityHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.WeakHashMap;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
+import net.fabricmc.fabric.api.entity.event.v1.ServerEntityLevelChangeEvents;
+import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.core.Registry;
@@ -15,7 +23,9 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -27,6 +37,7 @@ public final class JugcraftAcademy {
 	public static BlockEntityType<AcademyWardBlockEntity> WARD_ENTITY;
 	public static AttachmentType<Boolean> VISITED;
 	public static AttachmentType<Boolean> COURTYARD_LORE;
+	private static final Map<ServerGamePacketListenerImpl, AcademyClimatePayload> SENT_CLIMATE = new WeakHashMap<>();
 	private JugcraftAcademy() {}
 	public static boolean active() {
 		return !"off".equalsIgnoreCase(io.github.jimbozoomer.jugcraft.config.JugcraftConfig.textOption("academy.active"));
@@ -49,15 +60,36 @@ public final class JugcraftAcademy {
 			if (p.getAttachedOrElse(COURTYARD_LORE, false)) out.line(Component.translatable("academy.jugcraft.lore"));
 		});
 		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.clientboundPlay().register(AcademyClimatePayload.TYPE, AcademyClimatePayload.CODEC);
-		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(server -> {
-			if (server.getTickCount() % 40 != 0) return;
-			for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-				if (ServerPlayNetworking.canSend(player, AcademyClimatePayload.TYPE)) {
-					ServerPlayNetworking.send(player, new AcademyClimatePayload(player.level().dimension().identifier().toString(),
-							active() ? AcademyRegions.get(player.level()).nearby(player) : java.util.List.of()));
-				}
-			}
+		// The client clears its sites when its level is replaced. This also catches a round
+		// trip through a portal between pulses where the next dimension and list look identical.
+		ServerEntityLevelChangeEvents.AFTER_PLAYER_CHANGE_LEVEL.register((player, from, to) -> SENT_CLIMATE.remove(player.connection));
+		ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, player, alive) -> SENT_CLIMATE.remove(player.connection));
+		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> SENT_CLIMATE.remove(handler));
+		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> SENT_CLIMATE.remove(handler));
+		ServerTickEvents.END_SERVER_TICK.register(server -> {
+			if (server.getTickCount() % 40 == 0) syncClimate(server.getPlayerList().getPlayers());
 		});
+	}
+
+	static void syncClimate(List<ServerPlayer> players) {
+		if (players.isEmpty()) return;
+		boolean enabled = active();
+		Map<ServerLevel, AcademyRegions> regions = new IdentityHashMap<>();
+		for (ServerPlayer player : players) {
+			if (!ServerPlayNetworking.canSend(player, AcademyClimatePayload.TYPE)) {
+				SENT_CLIMATE.remove(player.connection);
+				continue;
+			}
+			ServerLevel level = player.level();
+			List<AcademySite> sites = enabled
+					? regions.computeIfAbsent(level, AcademyRegions::validated).nearby(player.blockPosition()) : List.of();
+			String dimension = level.dimension().identifier().toString();
+			AcademyClimatePayload previous = SENT_CLIMATE.get(player.connection);
+			if (previous != null && previous.dimension().equals(dimension) && previous.sites().equals(sites)) continue;
+			AcademyClimatePayload payload = new AcademyClimatePayload(dimension, sites);
+			ServerPlayNetworking.send(player, payload);
+			SENT_CLIMATE.put(player.connection, payload);
+		}
 	}
 
 	/** Consultation opens the existing read-only journal; benches still enforce all research and payment. */

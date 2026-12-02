@@ -5,6 +5,9 @@ import io.github.jimbozoomer.jugcraft.menagerie.*;
 import java.util.*;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
@@ -12,7 +15,7 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSeriali
 public final class CandyCavityGameTests {
     @GameTest(maxTicks=20)
     public void candyTerrainAndTreePillarsAreSolidUprightBlocks(GameTestHelper h) {
-        for(String id:List.of("cake_layer","block_of_chocolate","licoroot","candy_cane_block","stripped_candy_cane_block")) {
+        for(String id:List.of("cake_layer","block_of_chocolate","licoroot","candy_cane_block","chiseled_candy_cane_block","stripped_candy_cane_block")) {
             var state=Menagerie.BLOCKS.get("cavern_"+id).defaultBlockState();var at=h.absolutePos(new BlockPos(1,1,1));
             h.assertTrue(state.isCollisionShapeFullBlock(h.getLevel(),at),"Full-block collision, not furniture slab: "+id);
             h.assertTrue(state.isSolidRender(),"Opaque cubes cull internal terrain faces: "+id);
@@ -20,6 +23,29 @@ public final class CandyCavityGameTests {
         }
         h.succeed();
     }
+    @GameTest(maxTicks=20)
+    public void candyMaterialsRespondToTheirMiningTools(GameTestHelper h) {
+        var samples = Map.of(
+                Items.IRON_SHOVEL, List.of("cavern_gingerbread_bricks", "cavern_frosted_gingerbread_brick_wall",
+                        "cavern_block_of_chocolate", "diagonal_cavern_frosted_gingerbread_brick_wall",
+                        "diagonal_cavern_frosted_gingerbread_wall", "diagonal_cavern_gingerbread_brick_wall",
+                        "diagonal_cavern_gingerbread_wall"),
+                Items.IRON_HOE, List.of("cavern_block_of_frosting", "cavern_block_of_chocolate_frosting",
+                        "cavern_block_of_vanilla_frosting"),
+                Items.IRON_PICKAXE, List.of("cavern_chiseled_candy_cane_block", "cavern_candy_cane_pole",
+                        "cavern_rock_candy_red", "boiled_sweet_window", "holidayworks_red_candy_cane_slim"),
+                Items.IRON_AXE, List.of("cavern_wafer_cookie_block", "cavern_wafer_cookie_slab",
+                        "diagonal_cavern_wafer_cookie_wall", "embossed_biscuit_panel"));
+        samples.forEach((tool, names) -> {
+            for (var name : names) {
+                var state = BuiltInRegistries.BLOCK.getValue(Jugcraft.id(name)).defaultBlockState();
+                var handSpeed = ItemStack.EMPTY.getDestroySpeed(state);
+                h.assertTrue(new ItemStack(tool).getDestroySpeed(state) > handSpeed, name + " should break faster with " + tool);
+            }
+        });
+        h.succeed();
+    }
+
     @GameTest(maxTicks=20)
     public void cakeTerracesAndSodaRiversHaveContinuousSupportedFloors(GameTestHelper h) {
         for(long seed:new long[]{1,42,-571019}) {

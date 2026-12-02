@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"building","fabric:load_conditions":[{"condition":"jugcraft:feature_enabled","feature":"agriculture"}],"pattern":["GCL"," I ","CIC"],"key":{"I":"minecraft:iron_ingot","C":"minecraft:copper_ingot","L":"minecraft:lantern","G":"minecraft:glass_pane"},"result":{"id":"jugcraft:victorian_gas_lamp_post","count":1}}

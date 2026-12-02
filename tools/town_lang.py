@@ -257,7 +257,8 @@ def lang():
     for theme, name in THEME_NAMES.items():
         out[f"theme.jugcraft.{theme}"] = name
     import deepstead_shop_goods as guild
-    for shop, name in (SHOP_NAMES | guild.SHOPS).items():
+    from winter_wardrobe import SHOPS as tailoring
+    for shop, name in (SHOP_NAMES | guild.SHOPS | tailoring).items():
         out[f"shop.jugcraft.{shop}"] = name
     for role, themes in LINES.items():
         for theme, lines in themes.items():
@@ -282,7 +283,7 @@ def lang():
     out.update({
         "block.jugcraft.counterweight_lift": "Counterweight Lift",
         "entity.jugcraft.deepstead_dwarf": "Deepstead Dwarf",
-        "hint.jugcraft.counterweight_lift": "Stand on the platform. Use with an empty hand to rise; sneak and use to descend.",
+        "hint.jugcraft.counterweight_lift": "Stand on the platform and use it with an empty hand to choose a floor.",
         "message.jugcraft.deepstead.guard.0": "Mind the bridge rails. I can chase a zombie off this landing, but I can't teach it to fly.",
         "message.jugcraft.deepstead.guard.1": "This gallery is my watch. Follow the copper trim back to the tower if you need the way up.",
         "message.jugcraft.deepstead.guard.2": "No toll on the bridge. The outfitter takes Jugs; the watch takes its turn.",

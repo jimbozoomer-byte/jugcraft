@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"building","fabric:load_conditions":[{"condition":"jugcraft:feature_enabled","feature":"agriculture"}],"pattern":["CCC","PPP"],"key":{"C":"jugcraft:gingerbread_cookie","P":"minecraft:oak_slab"},"result":{"id":"jugcraft:embossed_biscuit_panel","count":6}}

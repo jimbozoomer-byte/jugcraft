@@ -1,0 +1,1 @@
+{"parent":"minecraft:recipes/root","fabric:load_conditions":[{"condition":"jugcraft:feature_enabled","feature":"town"}],"criteria":{"sign":{"trigger":"minecraft:inventory_changed","conditions":{"items":[{"items":"#jugcraft:scrapwater_trade_signs"}]}}},"rewards":{"recipes":["jugcraft:reface_hanging_wrench_sign"]}}

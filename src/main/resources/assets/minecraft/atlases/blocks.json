@@ -2279,7 +2279,7 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "jugcraft:entity/jimtafacts/robots/fluidCarrier"
+      "resource": "jugcraft:entity/jimtafacts/robots/fluid_carrier"
     },
     {
       "type": "minecraft:single",
@@ -2291,7 +2291,7 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "jugcraft:entity/jimtafacts/robots/leaveCutter"
+      "resource": "jugcraft:entity/jimtafacts/robots/leafcutter"
     },
     {
       "type": "minecraft:single",

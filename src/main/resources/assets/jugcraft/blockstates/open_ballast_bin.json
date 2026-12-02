@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"jugcraft:block/open_ballast_bin"},"facing=east":{"model":"jugcraft:block/open_ballast_bin","y":90},"facing=south":{"model":"jugcraft:block/open_ballast_bin","y":180},"facing=west":{"model":"jugcraft:block/open_ballast_bin","y":270}}}
