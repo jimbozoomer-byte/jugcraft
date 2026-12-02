@@ -4,6 +4,7 @@ import random
 from pathlib import Path
 from PIL import Image, ImageDraw
 import connected_driver_rug
+from model_writer import finish_elements
 
 ROOT = Path(__file__).resolve().parents[1] / "src/main/resources"
 ASSETS = ROOT / "assets/jugcraft"
@@ -83,6 +84,7 @@ def box(x0,y0,z0,x1,y1,z1,tex):
 
 
 def model(name, parts, particle="timber"):
+    finish_elements(parts)
     mats = {face["texture"][1:] for part in parts for face in part["faces"].values()} | {particle}
     textures = {m: "jugcraft:" + KIT + "/" + m for m in sorted(mats)}
     textures["particle"] = "#" + particle

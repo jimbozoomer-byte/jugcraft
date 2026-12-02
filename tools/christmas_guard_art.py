@@ -296,9 +296,9 @@ def portrait(name):
     for _,corners,color in sorted(packets,key=lambda p:-p[0]):
         draw.polygon([(round((x-(x0+x1)/2)*size+64),round((y-(y0+y1)/2)*size+78)) for x,y,_ in corners],fill=color)
     crop=up.crop(up.getbbox())
-    target=Image.new("RGBA",(32,32))
-    crop.thumbnail((30,31),Image.Resampling.NEAREST)
-    target.paste(crop,((32-crop.width)//2,32-crop.height))
+    target=Image.new("RGBA",(16,16))
+    crop.thumbnail((15,16),Image.Resampling.NEAREST)
+    target.paste(crop,((16-crop.width)//2,16-crop.height))
     return target
 
 

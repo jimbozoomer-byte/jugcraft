@@ -4,6 +4,7 @@ import math
 import random
 from pathlib import Path
 from PIL import Image, ImageDraw
+from diagonal_connections import diagonal_parts, pane_arm
 
 RES = Path(__file__).resolve().parents[1] / "src/main/resources"
 ART = RES / "assets/jugcraft"
@@ -129,7 +130,10 @@ def bake(name, ingredients):
             if angle:
                 model["y"] = angle
             parts.append({"when": {direction: connected}, "apply": model})
-    write_json(ART / f"blockstates/{pane}.json", {"multipart": parts})
+    arm = "jugcraft:block/diagonal/" + pane
+    write_json(ART / f"models/block/diagonal/{pane}.json",
+               {"parent": block + "_pane_side", "elements": pane_arm()})
+    write_json(ART / f"blockstates/{pane}.json", {"multipart": parts + diagonal_parts(arm)})
 
     for piece in (name, pane):
         write_json(DATA / f"loot_table/blocks/{piece}.json", {

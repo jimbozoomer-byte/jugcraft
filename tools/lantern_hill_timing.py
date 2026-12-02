@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 from PIL import Image, ImageDraw
+from model_writer import fit_uvs
 
 ROOT = Path(__file__).resolve().parents[1] / "src/main/resources"
 ART = ROOT / "assets/jugcraft"
@@ -44,6 +45,7 @@ def element(a, b, material, front=False):
 
 
 def model(name, parts):
+    fit_uvs(parts)
     textures = {"wood": "minecraft:block/spruce_planks", "iron": "minecraft:block/iron_block",
                 "dark": "minecraft:block/stripped_dark_oak_log", "red": "minecraft:block/red_concrete",
                 "cream": "minecraft:block/sandstone_top", "brass": "minecraft:block/cut_copper",

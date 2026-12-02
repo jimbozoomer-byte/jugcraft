@@ -5,7 +5,8 @@ from pathlib import Path
 from PIL import Image, ImageColor
 
 import geo_preview
-from winter_vehicles import Vehicle, write_json
+from winter_vehicles import Vehicle, inventory_sprite, write_json
+from model_writer import finish_elements
 
 ROOT = Path(__file__).resolve().parents[1]
 ART = ROOT / "src/main/resources/assets/jugcraft"
@@ -176,6 +177,7 @@ def shelf_model(sled):
         box("brass",[2.8,3.6,4.7],[13.2,4.7,6])
         for x in (2.6,10.5):
             box("leather",[x,3.5,4.5],[x+2.9,4.9,6.1])
+    finish_elements(boxes)
     return {"textures":{"atlas":"jugcraft:item/"+sled.name+"_shelf","particle":"jugcraft:item/"+sled.name+"_shelf"},
             "elements":boxes,"gui_light":"side"}
 
@@ -195,8 +197,6 @@ def generate(sled, pattern, ingredients):
     texture_map.save(ART/"textures/entity"/(name+".png"),optimize=True)
     texture_map.save(ART/"textures/item"/(name+"_shelf.png"),optimize=True)
     frame = geo_preview.render(geo, texture_map, yaw=-54,pitch=22,size=(420,320),scale=126,centre=(0,.38,0))
-    icon = frame.crop(frame.getbbox())
-    icon.thumbnail((30,29),Image.Resampling.LANCZOS)
     # Riders lift the near hand to a T handle while the overhead line pulls the sled.
     # Keep the retracted assembly out of the folded item and independent of the flexible bow.
     hip_y, seat_z = {"red_runner_sled":(5.76,1.12), "wooden_toboggan":(4.16,-5.12),
@@ -210,8 +210,7 @@ def generate(sled, pattern, ingredients):
     entity_geo["bones"]=list(sled.bones.values())
     entity_geo["description"].update(visible_bounds_height=5.0, visible_bounds_offset=[0,2.35,0])
     write_json(ART/"geckolib/models/entity"/(name+".geo.json"),geo)
-    inv = Image.new("RGBA",(32,32))
-    inv.alpha_composite(icon,((32-icon.width)//2,(32-icon.height)//2))
+    inv = inventory_sprite(frame)
     inv.save(ART/"textures/item"/(name+".png"),optimize=True)
     def model(suffix=""):
         return {"type":"minecraft:model","model":"jugcraft:item/"+name+suffix}

@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 from cottage_textures import draw_all
+from diagonal_connections import diagonal_parts, turned
 from model_writer import FACING_Y, element, finish_elements
 from tower import stairs_blockstate
 
@@ -126,7 +127,12 @@ def models(write, assets):
     display_model=custom(materials,railing_post()+railing_side())
     display_model["display"]={"gui":{"rotation":[30,-125,0],"scale":[0.95,0.95,0.95]}}
     model("bow_railing_inventory",display_model)
-    state("bow_railing",{"multipart":pieces}, MODEL+"bow_railing_inventory")
+    arm = "jugcraft:block/diagonal/cottage_bow_railing"
+    side = railing_side()
+    finish_elements(side)
+    write(assets/"models/block/diagonal/cottage_bow_railing.json",
+          {"parent":MODEL+"bow_railing_side","elements":turned(side)})
+    state("bow_railing",{"multipart":pieces + diagonal_parts(arm)}, MODEL+"bow_railing_inventory")
 
     model("rose_casement",{"parent":"minecraft:block/cube_column",
                             "textures":{"side":MODEL+"rose_casement","end":MODEL+"ivory_enamel"}})

@@ -441,6 +441,8 @@ def write_street_fir():
     for part,elements in enumerate(parts):
         model_name = display+"_"+str(part)
         model = material_mesh(elements,name)
+        if mw.open_faces(model["elements"]):
+            mw.finish_closed(model["elements"])
         if not model["elements"]:
             raise ValueError(f"Empty tree cell {part}")
         write(ASSETS/f"models/block/{model_name}.json",model)
@@ -451,7 +453,9 @@ def write_street_fir():
     def item_point(point):
         return ((point[0]-24)/2.5+8,point[1]/2.5,(point[2]-24)/2.5+8)
     icon = [(item_point(lo),item_point(hi),paint) for lo,hi,paint in mesh]
-    write(ASSETS/f"models/item/{name}.json",inventory_model(name,icon,((0,0,0),(0,1,0))))
+    miniature = inventory_model(name,icon,((0,0,0),(0,1,0)))
+    mw.finish_elements(miniature["elements"])
+    write(ASSETS/f"models/item/{name}.json",miniature)
 
 
 if __name__=="__main__":

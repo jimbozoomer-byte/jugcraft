@@ -37,7 +37,9 @@ class WinterVehicleModelTests(unittest.TestCase):
                 with Image.open(design.ASSETS / f"textures/entity/{vehicle.name}.png") as sheet:
                     self.assertEqual(sheet.tobytes(), design.paint(vehicle.used).tobytes())
                 with Image.open(design.ASSETS / f"textures/item/{vehicle.name}_kit.png") as kit:
-                    self.assertEqual(kit.size, (32, 32))
+                    self.assertEqual(kit.size, (16, 16))
+                    render = design.view(vehicle, design.paint(vehicle.used), -58, 12, (153, 91))
+                    self.assertEqual(kit.convert("RGBA").tobytes(), design.inventory_sprite(render).tobytes())
                     self.assertGreater(kit.getchannel("A").histogram()[255], 70)
 
     def test_every_track_shoe_travels_to_the_next_shoe_without_a_loop_jump(self):

@@ -9,6 +9,7 @@ from PIL import Image, ImageDraw
 
 from asset_png import save_rgba
 from town_voxels import S
+from model_writer import finish_elements
 from western_city_terraces import PRESERVE, street_height
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -292,6 +293,8 @@ def clock_assets():
             metal.putpixel((px,py),(190+grain-patina,146+grain,77+grain+patina))
     save_rgba(metal,ASSETS/"textures/block/customs_clock_brass.png")
     def write(path,data):
+        if "elements" in data:
+            finish_elements(data["elements"])
         path.parent.mkdir(parents=True,exist_ok=True)
         path.write_text(json.dumps(data,separators=(",",":"))+"\n",encoding="utf8")
     variants={}

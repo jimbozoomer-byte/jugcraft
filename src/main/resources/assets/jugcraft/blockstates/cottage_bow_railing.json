@@ -39,6 +39,41 @@
         "model": "jugcraft:block/cottage_bow_railing_side",
         "y": 270
       }
+    },
+    {
+      "apply": {
+        "model": "jugcraft:block/diagonal/cottage_bow_railing"
+      },
+      "when": {
+        "north_east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jugcraft:block/diagonal/cottage_bow_railing",
+        "y": 90
+      },
+      "when": {
+        "south_east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jugcraft:block/diagonal/cottage_bow_railing",
+        "y": 180
+      },
+      "when": {
+        "south_west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jugcraft:block/diagonal/cottage_bow_railing",
+        "y": 270
+      },
+      "when": {
+        "north_west": "true"
+      }
     }
   ]
 }

@@ -76,7 +76,9 @@ def generate(model, box, save):
             faces = textile["faces"]
             faces["up"] = {"texture":"#rug_" + kind, "uv":[x0,z0,x1,z1]}
             faces["down"]["cullface"] = "down"
-            exposed = set()
+            # Internal quarter seams can be exposed on a standalone model. The
+            # reverse-wound face in the adjacent quarter stays inside the weave.
+            exposed = {"east" if west else "west", "south" if north else "north"}
             if exposed_x:
                 exposed.add("west" if west else "east")
             if exposed_z:
@@ -86,9 +88,9 @@ def generate(model, box, save):
                     del faces[side]
             parts = [textile]
             if exposed_z:
-                z = 0 if north else 15.3
+                z = 0 if north else 15.45
                 for x in range(x0+1, x1, 2):
-                    tassel = box(x-.48,0,z,x+.48,.45,z+.7,"ivory")
+                    tassel = box(x-.48,0,z,x+.48,.45,round(z+.55,2),"ivory")
                     tassel["faces"]["down"]["cullface"] = "down"
                     parts.append(tassel)
             model(f"rug_{quarter}_{kind}", parts, "rug")

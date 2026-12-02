@@ -237,7 +237,7 @@ def draw_all(save):
     tiles["ribbon_door_bottom"]=leaf.crop((0,32,32,64))
     for name,image in tiles.items():
         save(image,"block","cottage_"+name)
-    icon=Image.new("RGBA",(32,32))
-    icon.paste(leaf.resize((14,28),Image.Resampling.NEAREST),(9,2))
+    icon=Image.new("RGBA",(16,16))
+    icon.paste(leaf.resize((8,16),Image.Resampling.NEAREST),(4,0))
     save(icon,"item","cottage_ribbon_door")
 

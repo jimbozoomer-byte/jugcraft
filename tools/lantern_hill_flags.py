@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 from PIL import Image
+from model_writer import fit_uvs
 
 ROOT = Path(__file__).resolve().parents[1] / "src/main/resources"
 ASSETS = ROOT / "assets/jugcraft"
@@ -90,6 +91,7 @@ def rope():
                 # Short, touching sections describe the slope and the brass-flecked twist.
                 pieces.append(box([6.5,y,14-2*i],[9.5,y+2.3,16-2*i],"tar"))
                 pieces.append(box([6.2+(i%3)*.6,y+.95,14-2*i],[7.1+(i%3)*.6,y+2.5,16-2*i],"hemp"))
+            fit_uvs(pieces)
             write(ASSETS/f"models/{DIR}/rope_{suffix}.json",{
                 "parent":"minecraft:block/block","textures":{"particle":"#tar","tar":"minecraft:block/dark_oak_log",
                 "hemp":"minecraft:block/stripped_spruce_log"},"elements":pieces})

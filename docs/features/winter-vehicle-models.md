@@ -9,7 +9,7 @@ OpenAI Codex (GPT-6) authored both rigs, the illustrated kit items, their textur
 | Tracked Snowbike | Two independent tread loops, fork and shock sleeves, two barred headlamps, finned motor, perforated rear subframe, brown saddle and olive petrol tank | Centerline at Y 14, Z +2.75 | 35.90 pixels |
 | Twin-Ski Snowmobile | Two swept skis and open tip loops, blue front coils, red and graphite hood, slit headlamps, stepped seat, alloy tunnel and one rear tread loop | Centerline at Y 13, Z +3.25 | 42.99 pixels |
 
-One block is 16 model pixels. The model origin is at ground level and the nose points toward negative Z. Both machines use the GeckoLib entity model, texture and animation directories under their registered IDs. Each has a transparent 32×32 kit image rendered from its model.
+One block is 16 model pixels. The model origin is at ground level and the nose points toward negative Z. Both machines use the GeckoLib entity model, texture and animation directories under their registered IDs. Each has a transparent 16×16 kit icon rendered from its model at the native hotbar size.
 
 The occupied idle has a slight engine vibration. Under power, each grouser travels around its own wheels and reaches the next shoe's rest position at the loop boundary. Playback follows signed road speed, with a separate reverse loop and a capped visual cadence at speed. The sprockets turn by one spoke spacing per shoe. Traveling backward reverses both the belt and hubs.
 

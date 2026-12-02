@@ -2,6 +2,7 @@
 from pathlib import Path
 from math import atan2, cos, hypot, pi, sin
 import json
+from model_writer import finish_elements
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[1] / 'src/main/resources'
@@ -100,6 +101,7 @@ def cube(low, high, texture, faces=None, rotation=None):
 
 
 def model(name, elements, overrides=None):
+    finish_elements(elements)
     palette = {'particle': 'jugcraft:block/' + TONES['iron']}
     palette.update({k: 'jugcraft:block/'+v for k,v in TONES.items()})
     palette.update({k: 'jugcraft:block/goblin_tow/'+v for k,v in (overrides or {}).items()})

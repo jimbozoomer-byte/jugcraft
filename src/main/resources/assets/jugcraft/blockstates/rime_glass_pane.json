@@ -72,6 +72,41 @@
         "model": "jugcraft:block/rime_glass_pane_noside",
         "y": 270
       }
+    },
+    {
+      "apply": {
+        "model": "jugcraft:block/diagonal/rime_glass_pane"
+      },
+      "when": {
+        "north_east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jugcraft:block/diagonal/rime_glass_pane",
+        "y": 90
+      },
+      "when": {
+        "south_east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jugcraft:block/diagonal/rime_glass_pane",
+        "y": 180
+      },
+      "when": {
+        "south_west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jugcraft:block/diagonal/rime_glass_pane",
+        "y": 270
+      },
+      "when": {
+        "north_west": "true"
+      }
     }
   ]
 }

@@ -561,6 +561,18 @@ def view(vehicle, tex, yaw, pitch, size, phase=0):
     return canvas
 
 
+def inventory_sprite(render):
+    """Fit the whole vehicle on a native item grid and give slim runners a crisp silhouette."""
+    icon = render.crop(render.getbbox())
+    icon.thumbnail((16, 15), Image.Resampling.LANCZOS)
+    silhouette = icon.getchannel("A").point(lambda a: 255 if a >= 80 else 0)
+    colors = icon.convert("RGB").quantize(16, dither=Image.Dither.NONE).convert("RGBA")
+    colors.putalpha(silhouette)
+    canvas = Image.new("RGBA", (16, 16))
+    canvas.alpha_composite(colors, ((16-icon.width)//2, (16-icon.height)//2))
+    return canvas
+
+
 def bake(vehicle, atlas):
     name=vehicle.name
     geo,anim=vehicle.files()
@@ -569,11 +581,7 @@ def bake(vehicle, atlas):
     tex=ASSETS/f"textures/entity/{name}.png"
     tex.parent.mkdir(parents=True,exist_ok=True)
     atlas.save(tex,optimize=True)
-    icon=view(vehicle,atlas,-58,12,(153,91))
-    icon=icon.crop(icon.getbbox())
-    icon.thumbnail((30,28),Image.Resampling.LANCZOS)
-    image=Image.new("RGBA",(32,32))
-    image.alpha_composite(icon,((32-icon.width)//2,(32-icon.height)//2))
+    image=inventory_sprite(view(vehicle,atlas,-58,12,(153,91)))
     path=ASSETS/f"textures/item/{name}_kit.png"
     path.parent.mkdir(parents=True,exist_ok=True)
     image.save(path,optimize=True)

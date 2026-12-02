@@ -5,6 +5,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 from asset_png import save_rgba
+from model_writer import finish_elements
 
 ROOT = Path(__file__).resolve().parents[1] / "src/main/resources"
 ASSETS = ROOT / "assets/jugcraft"
@@ -251,18 +252,25 @@ def tracked_rectangles(ix,iz):
     return rectangles
 
 
-def mini_element(b,cx,cz,angle):
-    # Item JSON rotates only in 22.5-degree steps. Bake quarter turns into the boxes, then rotate any remainder.
-    deg=round(math.degrees(angle)/22.5)*22.5
-    quarter=round(deg/90)*90
-    remaining=deg-quarter
-    sin,cos=round(math.sin(math.radians(quarter))),round(math.cos(math.radians(quarter)))
-    x,y,z,X,Y,Z,m=b
-    corners=[(cx+(a-8)*cos-(c-8)*sin,cz+(a-8)*sin+(c-8)*cos) for a in (x,X) for c in (z,Z)]
-    el=element(box(min(a for a,c in corners)/3,(y+1.32)/3,8/3+min(c for a,c in corners)/3,
-                   max(a for a,c in corners)/3,(Y+1.32)/3,8/3+max(c for a,c in corners)/3,m))
-    if remaining:el["rotation"]={"axis":"y","angle":-remaining,"origin":[round(cx/3,5),0,round((8+cz)/3,5)]}
-    return el
+def inventory_car(boxes, cx, cz, angle):
+    # The turn can use one model rotation after quarter turns are baked into the boxes.
+    degrees = round(math.degrees(angle) / 22.5) * 22.5
+    quarter = round(degrees / 90) * 90
+    sine = round(math.sin(math.radians(quarter)))
+    cosine = round(math.cos(math.radians(quarter)))
+    parts = []
+    for x, y, z, X, Y, Z, paint in boxes:
+        # Leave wheel and carriage clearance on the tight inner curve of the static display.
+        corners = [(cx - 16 + (a-8)*.92*cosine - (c-8)*sine,
+                    cz - 8 + (a-8)*.92*sine + (c-8)*cosine)
+                   for a in (x,X) for c in (z,Z)]
+        xs, zs = zip(*corners)
+        parts.append(element(box(min(xs), y+1.32-16, min(zs), max(xs), Y+1.32-16, max(zs), paint)))
+    finish_elements(parts)
+    if degrees != quarter:
+        for part in parts:
+            part["rotation"] = {"axis":"y", "angle":quarter-degrees, "origin":[round(cx-16,5),0,round(cz-8,5)]}
+    return parts
 
 
 def drops(name,master=False):
@@ -276,7 +284,9 @@ def generate():
     textures()
     all_cars=[carriage(n) for n in CARS]
     for name,boxes in zip(CARS,all_cars):
-        write(ASSETS/f"models/block/christmas_railway/{name}.json",model([element(b) for b in boxes]))
+        parts = [element(b) for b in boxes]
+        finish_elements(parts)
+        write(ASSETS/f"models/block/christmas_railway/{name}.json",model(parts))
     variants={}
     inventory=[]
     for iz in range(2):
@@ -288,20 +298,27 @@ def generate():
                 small=dict(el)
                 for key in ("from","to"):
                     x,y,z=el[key]
-                    small[key]=[round((ix*16+x)/3,5),round(y/3,5),round((8+iz*16+z)/3,5)]
+                    small[key]=[ix*16+x-16,y-16,iz*16+z-8]
                 inventory.append(small)
             res=f"block/christmas_railway/track_{part}"
             write(ASSETS/f"models/{res}.json",model(elements))
             for rot,face in enumerate(("north","east","south","west")):
                 variants[f"facing={face},part={part}"]={"model":"jugcraft:"+res,"y":90*rot}
     write(ASSETS/f"blockstates/{TRAIN}.json",{"variants":variants})
+    # Keep the mesh at world precision. Apply the miniature scale in its display transforms.
+    finish_elements(inventory)
     for idx,offset in zip(CONSIST,GAPS):
         cx,cz,angle=position(STRAIGHT+TURN+10-offset)
-        inventory.extend(mini_element(b,cx,cz,angle) for b in all_cars[idx])
+        inventory.extend(inventory_car(all_cars[idx],cx,cz,angle))
     item=model(inventory)
-    item["display"]={"gui":{"rotation":[29,221,0],"translation":[0,2,0],"scale":[1.03,1.03,1.03]}}
+    item["display"]={context:{"scale":[1/3]*3} for context in
+                     ("ground","fixed","head","on_shelf","firstperson_righthand","firstperson_lefthand",
+                      "thirdperson_righthand","thirdperson_lefthand")}
+    item["display"]["gui"]={"rotation":[29,221,0],"translation":[0,2,0],"scale":[1.03/3]*3}
     write(ASSETS/f"models/item/{TRAIN}.json",item)
-    house=model([element(b) for b in cottage()]);write(ASSETS/f"models/block/{HOUSE}.json",house)
+    cottage_parts = [element(b) for b in cottage()]
+    finish_elements(cottage_parts)
+    write(ASSETS/f"models/block/{HOUSE}.json",model(cottage_parts))
     write(ASSETS/f"models/item/{HOUSE}.json",{"parent":"jugcraft:block/"+HOUSE,
           "display":{"gui":{"rotation":[24,209,0],"scale":[.9,.9,.9]}}})
     write(ASSETS/f"blockstates/{HOUSE}.json",{"variants":{f"facing={face}":{"model":"jugcraft:block/"+HOUSE,"y":i*90}
