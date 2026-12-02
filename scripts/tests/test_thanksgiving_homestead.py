@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 
+from generated_resource_compare import tag_ids
 import thanksgiving_homestead as th  # noqa: E402
 
 RES = ROOT / "src" / "main" / "resources"
@@ -238,7 +239,7 @@ class HomesteadResources(unittest.TestCase):
             self.assertEqual(lang.get(key), name)
 
     def test_shared_data_entries(self):
-        tags = {tool: set(load(DATA / "minecraft" / "tags" / "block" / "mineable" / f"{tool}.json")["values"]) for tool in ("axe", "pickaxe")}
+        tags = {tool: tag_ids(load(DATA / "minecraft" / "tags" / "block" / "mineable" / f"{tool}.json")["values"]) for tool in ("axe", "pickaxe")}
         for block in th.PROPS:
             tool = "pickaxe" if block in th.PICKAXE else "axe"
             self.assertIn(f"jugcraft:{block}", tags[tool], f"mineable/{tool} must list {block}")
