@@ -2235,6 +2235,11 @@
     },
     {
       "type": "minecraft:single",
+      "resource": "jugcraft:item/peppermint_pinwheel",
+      "sprite": "jugcraft:block/food_serving_material/jugcraft/peppermint_pinwheel"
+    },
+    {
+      "type": "minecraft:single",
       "resource": "minecraft:entity/chest/normal"
     },
     {

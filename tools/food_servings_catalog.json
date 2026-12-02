@@ -2847,5 +2847,12 @@
     "source_model": "jugcraft:block/guild_kitchen/glowroot_steep",
     "source_texture": "jugcraft:block/guild/teal",
     "native_geometry": true
+  },
+  {
+    "id": "jugcraft:peppermint_pinwheel",
+    "family": "pinwheel",
+    "source_model": "jugcraft:item/peppermint_pinwheel",
+    "source_texture": "jugcraft:item/peppermint_pinwheel",
+    "native_geometry": false
   }
 ]
