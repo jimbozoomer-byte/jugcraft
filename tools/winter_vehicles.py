@@ -99,7 +99,11 @@ class Vehicle:
         dx, dy, dz = (q-p for p, q in zip(a, b))
         length = math.dist(a, b)
         angle = math.degrees(math.asin(dy / length))
-        yaw = math.degrees(math.atan2(dx, dz))
+        # Both signs of a half-turn point the rod the same way. Tiny helix
+        # rounding differences must not flip its serialized Euler angle.
+        yaw = round(math.degrees(math.atan2(dx, dz)), 4)
+        if yaw == -180:
+            yaw = 180.0
         self.box(bone, mat, [(p+q)/2 for p,q in zip(a,b)], (w, h or w, length), (angle, yaw, 0))
 
     def wheel(self, parent, key, z, y, radius, width, spokes=6):
@@ -143,6 +147,11 @@ class Vehicle:
         pitch = length / number
         def at(distance):
             distance %= length
+            # A shoe landing on the loop seam takes the first edge's tangent.
+            # The computed circumference can put that point a few ULPs below
+            # length on one platform and exactly at zero on another.
+            if length - distance < 1e-7:
+                distance = 0.0
             for (az,ay),(bz,by),span in edges:
                 if distance <= span+1e-7:
                     f = distance/span

@@ -155,7 +155,7 @@ def publish(block, variants, item_model, pattern, ingredients, count, unlock):
     write(DATA/'advancement/recipes/misc'/f'{block}.json',{'parent':'minecraft:recipes/root','criteria':{'stock':{
         'trigger':'minecraft:inventory_changed','conditions':{'items':[{'items':unlock}]}}},'rewards':{'recipes':[ident]}})
     write(DATA/'loot_table/blocks'/f'{block}.json',{'type':'minecraft:block','pools':[{'rolls':1,'entries':[
-        {'type':'minecraft:item','name':ident}],'conditions':[{'condition':'minecraft:survives_explosion'}]}]})
+        {'type':'minecraft:item','name':ident}],'condition':{'type':'minecraft:survives_explosion'}}]})
 
 
 def turns(name, state=''):

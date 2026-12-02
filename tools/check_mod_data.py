@@ -224,10 +224,20 @@ def texture(ref):
         # Animated textures are a vertical strip of square frames of 16x16, 32x32, 48x48 or 64x64 with an .mcmeta beside
         # them.
         width, height = img.size
-        if ref in {"jugcraft:block/peppermint_boulevard_lamp", "jugcraft:block/peppermint_boulevard_lamp_off"}:
+        if ref in {"jugcraft:block/peppermint_boulevard_lamp", "jugcraft:block/peppermint_boulevard_lamp_off",
+                   "jugcraft:block/garland_boulevard_lamp"}:
             # The five-block lamp packs 989 rectangles with mipmap gutters (17,110 texels); 128 squared only fits 16,384.
             if animated or img.size != (256, 256):
                 err(f"Texture {ref} must be a static 256x256 packed boulevard lamp atlas")
+            return
+        # These are UV sheets for authored meshes, with the dimensions used by their generators.
+        if ref == "jugcraft:block/goblin_ironworks/fleet_07":
+            if animated or img.size != (32, 16):
+                err(f"Texture {ref} must be the crawler's static 32x16 fleet number plate")
+            return
+        if ref in {f"jugcraft:item/{sled}_shelf" for sled in civic_registry.SLEDS}:
+            if animated or img.size != (512, 256):
+                err(f"Texture {ref} must match the sled shelf model's static 512x256 UV sheet")
             return
         if not animated and max(img.size) <= 1024 and jimtafacts_catalog.original_texture(png):
             return  # Supplied rectangular face atlases retain their original pixels and mapped UVs.
@@ -518,7 +528,7 @@ def household_tag_items(ref):
 def item_units(ref):
     """Returns {metal: units} for an item or tag reference."""
     import vehicle_bays
-    if ref in {'#jugcraft:supps_blackboard_white', '#jugcraft:supps_straw'}:
+    if ref in {'#jugcraft:supps_blackboard_white', '#jugcraft:supps_straw', '#jugcraft:scrapwater_trade_signs'}:
         # A slot consumes one real member, never every optional compatibility
         # entry. Each metal must be present in every choice; comparing only total
         # mass could mistake a gold alternative for a source of iron.
@@ -688,7 +698,7 @@ def check_recipes(registered):
         # Owner household families register unconditionally, unlike the older
         # switch-gated industrial recipes; do not require a nonexistent toggle.
         ribbits_output = RIBBITS_WOOD_RECIPE_OUTPUTS.get(name)
-        always_on = name.startswith(('supps_', 'amends_')) or (
+        always_on = name in civic_registry.YEAR_ROUND_ITEMS or name.startswith(('supps_', 'amends_')) or (
             ribbits_output in registered and recipe.get('result', {}).get('id') == f'{MOD}:{ribbits_output}') or name in {
             'chess_table', 'checkers_table', 'giant_turkey_feast',
             'pilgrim_coat_costume', 'pilgrim_dress_costume', 'harvest_dinner_roll',
@@ -920,6 +930,16 @@ def check_fluid_recipes(registered):
 DIAGONAL_WALLS = {dg.DIAGONAL_WALL.format(name) for _, name in dg.all_walls()}
 
 
+@cache
+def wilds_boss_entities():
+    # These native bosses register explicit entity keys instead of spawn-egg items.
+    keys = set()
+    for name in ("WildWroughtnaut", "WildFrostmaw", "WildSculptor", "WildUmvuthi"):
+        java = (JAVA_ROOT / "wilds" / (name + ".java")).read_text(encoding="utf-8")
+        keys.update(re.findall(r'ResourceKey\.create\(Registries\.ENTITY_TYPE,\s*Jugcraft\.id\("(wilds_[a-z_]+)"\)\)', java))
+    return keys
+
+
 def check_tags():
     import vehicle_bays
     import starter_workshop
@@ -1010,7 +1030,10 @@ def check_tags():
         if registry == 'item': known.update(metal + '_storage_crate_upgrade' for metal, _ in storage_crates.TIERS[1:])
         if registry in {'item', 'block'}: known.update(vehicle_bays.BLOCKS)
         if registry in {'item','block'}:known.update(menagerie.entries())
-        if registry == 'entity_type':known.update(menagerie.entities())
+        if registry == 'entity_type':
+            known.update(menagerie.entities())
+            known.update(civic_registry.SNOW_VEHICLES)
+            known.update(wilds_boss_entities())
         if registry == 'mob_effect':known.add('wildlife_antivenom')
         if registry == 'painting_variant':known.add('wildlife_bear_necessities')
         if registry == 'block': known.update(e['id'] for e in nouveau_content.CATALOG['blocks'].values())
@@ -23258,7 +23281,7 @@ def check_ecology(co, root, lang, registered, research):
     if (load(ASSETS / "recipe_view.json") or {}).get("garden_compost") != ec.compost_view():
         err("recipe_view.json garden_compost is not tools/concordance_ecology.py's compost_view(): run tools/generate_material_data.py")
     jei = java("JugcraftJeiPlugin.java", CLIENT_JAVA_ROOT / "compat")
-    if '"garden_compost"' not in jei or '"jei.jugcraft.garden.compost"' not in jei or "addCompostInfo(registration);" not in jei:
+    if '"garden_compost"' not in jei or '"jei.jugcraft.garden.compost"' not in jei or "addCompostInfo(registration, catalog);" not in jei:
         err("JugcraftJeiPlugin: shows recipe_view.json's garden_compost as the Mulch Maw's information pages (C-07, C-P57)")
     for key in (f"jei.{MOD}.garden.compost", f"tooltip.{MOD}.concordance.jade.as_it_grew",
                 f"encyclopedia.{MOD}.inspect.garden.habitat", f"encyclopedia.{MOD}.inspect.garden.here"):

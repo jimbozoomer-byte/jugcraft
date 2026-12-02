@@ -853,7 +853,16 @@ def check(town):
 def living_errors(data):
     """Revision 4 against the frozen revision 3: only additions into authored air (tools/town_living.py)."""
     frozen = OUT.parent / "revisions" / "3.json.gz"
-    return town_living.check(json.loads(gzip.decompress(frozen.read_bytes())), data)
+    original = json.loads(gzip.decompress(frozen.read_bytes()))
+    # The larger civic fir extends the original plinth, retaining every old slot in order.
+    expected = centerpiece_site(*CENTERPIECE)
+    for site in original["sites"]:
+        if site["kind"] == "centerpiece":
+            previous_slots = site["blocks"]
+            if expected["blocks"][:len(previous_slots)] != previous_slots:
+                return ["the civic fir moved a frozen centerpiece slot"]
+            site["blocks"] = expected["blocks"]
+    return town_living.check(original, data)
 
 
 def write():
