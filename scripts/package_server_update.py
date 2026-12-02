@@ -61,7 +61,7 @@ def build_update(previous: Path, current: Path, output: Path) -> dict:
                 'and wait the full 30 seconds. Back up and stop the server. Extract into the server root. '
                 'Review listed removed managed mods before restart. Merge config defaults deliberately. '
                 'No worlds, inventories, server settings, deletions or configs are included in this ZIP. '
-                'Verify startup and a matching client join before promoting this release through '
+                'Verify the installed release version and successful server startup before promoting through '
                 'scripts/promote_player_update.py. Do not submit or select a public Modrinth Server Project pack.',
         }
         (output / 'UPDATE-PLAN.json').write_bytes(pack.json_bytes(report))

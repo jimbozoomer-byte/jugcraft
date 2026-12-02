@@ -39,10 +39,9 @@ features. Track the pending batch in [TODO](TODO.md).
 Build the client pack, update manifest and changed-files server bundle from the
 same reviewed source commit and release version. Test the combined batch before
 rollout. At rollout, back up and update the server first, preserving world and
-configuration files, then verify startup and a client join. Only then promote
-that release's candidate manifest. This is one coordinated release, with the
-server ready before clients are prompted; it is not an atomic simultaneous
-deployment across independent player computers. If server verification fails,
+configuration files. Verify the installed release version and check the console
+for successful startup. Then promote that release's candidate manifest so players
+receive the update after the server is ready. If server verification fails,
 restore the server backup and leave the player channel unchanged.
 
 ## Initial deployment and superseded linked-project setup (21 October 2026)
@@ -76,7 +75,7 @@ Summer pack. Do not point current players at that pack or change its old version
 Use the direct GitHub channel promotion described above and in the
 [in-game updater guide](features/direct-player-updater.md). The earlier linked
 Server Project procedure is superseded; do not submit that draft for review.
-Verify a fresh import, a join and an in-place update before a wider launch.
+During staging, verify a fresh import, a join on the test server and an in-place update.
 Preserve the previous payload and matching world backup for rollback.
 
 ### Routine updates preserve the live world
