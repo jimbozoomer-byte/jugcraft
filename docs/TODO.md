@@ -1,5 +1,9 @@
 # Jugcraft TODO
 
+## December 2 — Player-reported bugs
+
+- [ ] **Ice brick wall mining.** Players report that a pickaxe speeds up mining a diagonal ice brick wall, while the straight wall has no preferred tool. Add the straight wall (`jugcraft:ecology_ice_brick_wall`) to the appropriate pickaxe mining tag. In Survival, compare both orientations with an empty hand and the same pickaxe to verify both get the pickaxe speed bonus.
+
 ## December 1 — Christmas update backlog
 
 - [x] **The Grinch visits from December 1 through January 15, inclusive.** Give Herobrine a Grinch appearance and a seasonal set of builds, such as a crooked ribbon tree, a chimney full of stolen presents and sleigh tracks ending at a hidden gift stash. Use Herobrine’s existing encounter timing, stalking, targeting, placement protections and undo history. Check the November 30 / December 1 and January 15 / 16 transitions on the server calendar. [Herobrine encounters](features/herobrine-scheduling.md#annual-grinch-visit)
