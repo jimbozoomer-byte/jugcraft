@@ -230,7 +230,8 @@ def clock_case(tile):
         relief(left, 2.5, left+3, 77, 1.5, "stonework")
         relief(left+.8, 5, left+2, 75, 2.2, "bronze", 1.5)
         for top in (3, 73):
-            relief(left, top, left+3, top+2, 2.8, "gilt", 1.5)
+            # Set the brass cap inside its stone jamb at the outer edge of the tiled dial.
+            relief(left+.2, top, left+2.8, top+2, 2.8, "gilt", 1.5)
 
     # One continuous proud bezel. Clip horizontal runs at tile boundaries;
     # only the metal rim stands off the surface of the enamel.
