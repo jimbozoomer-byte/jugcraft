@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "WCW",
+    "RSG",
+    " W "
+  ],
+  "key": {
+    "W": "minecraft:wheat",
+    "C": "minecraft:cocoa_beans",
+    "R": "minecraft:red_dye",
+    "S": "minecraft:sugar",
+    "G": "minecraft:green_dye"
+  },
+  "result": {
+    "id": "peepo_companion:gingerbread_man_costume",
+    "count": 1
+  }
+}

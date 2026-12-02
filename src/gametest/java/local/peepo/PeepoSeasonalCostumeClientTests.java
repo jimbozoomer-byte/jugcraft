@@ -23,7 +23,9 @@ public final class PeepoSeasonalCostumeClientTests implements FabricClientGameTe
             var state=new PeepoState();state.jughead=true;
             for(var type:CompanionUniforms.Type.values()){
                 state.uniform=type;model.setupAnim(state);
-                boolean hidden=type==CompanionUniforms.Type.PILGRIM || type==CompanionUniforms.Type.FEATHERED_REGALIA;
+                boolean hidden=type==CompanionUniforms.Type.PILGRIM || type==CompanionUniforms.Type.FEATHERED_REGALIA
+                    || type==CompanionUniforms.Type.WORKSHOP_ELF || type==CompanionUniforms.Type.SANTA
+                    || type==CompanionUniforms.Type.SNOWMAN || type==CompanionUniforms.Type.GINGERBREAD_MAN;
                 check(model.root().getChild("head").getChild("jughead_jug").visible==!hidden,"jug and child bump visibility for "+type);
                 check(model.root().getChild("jughead_shorts").visible==!hidden,"shorts hidden only for full seasonal costumes");
             }
@@ -41,7 +43,8 @@ public final class PeepoSeasonalCostumeClientTests implements FabricClientGameTe
             server.runOnServer(s->{for(var p:BlockPos.betweenClosed(base.offset(-6,-1,-6),base.offset(6,-1,6)))s.overworld().setBlock(p,Blocks.SMOOTH_QUARTZ.defaultBlockState(),2);});
             context.getInput().pressKey(o->o.keyToggleGui);
             try{
-                for(var type:new CompanionUniforms.Type[]{CompanionUniforms.Type.PILGRIM,CompanionUniforms.Type.FEATHERED_REGALIA})for(boolean jug:new boolean[]{false,true}){
+                for(var type:new CompanionUniforms.Type[]{CompanionUniforms.Type.PILGRIM,CompanionUniforms.Type.FEATHERED_REGALIA,CompanionUniforms.Type.WORKSHOP_ELF,CompanionUniforms.Type.SANTA,
+                    CompanionUniforms.Type.SNOWMAN,CompanionUniforms.Type.GINGERBREAD_MAN})for(boolean jug:new boolean[]{false,true}){
                     server.runOnServer(s->{
                         if(npc!=null)npc.discard();
                         npc=(jug?PeepoMod.JUGHEAD:PeepoMod.PEEPO).create(s.overworld(),EntitySpawnReason.COMMAND);

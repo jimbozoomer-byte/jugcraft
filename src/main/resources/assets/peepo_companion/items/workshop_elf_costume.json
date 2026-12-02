@@ -1,0 +1,24 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "peepo_companion:item/workshop_elf_costume",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 2318915
+      },
+      {
+        "type": "minecraft:constant",
+        "value": 11413819
+      },
+      {
+        "type": "minecraft:constant",
+        "value": 14988878
+      },
+      {
+        "type": "minecraft:constant",
+        "value": 3157298
+      }
+    ]
+  }
+}
