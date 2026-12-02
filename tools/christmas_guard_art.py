@@ -246,7 +246,7 @@ def build(name):
         cursor+=uw+1
         row=max(row,uh)
         images[tuple(cube["uv"])]=face_images
-    model={"textureSize":list(atlas.size),"parts":list(m.parts.values())}
+    model={"textureSize":list(atlas.size),"parts":list(m.parts.values()),"actions":{}}
     return model,atlas,images
 
 

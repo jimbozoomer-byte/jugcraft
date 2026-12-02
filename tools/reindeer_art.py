@@ -91,7 +91,7 @@ def make_geometry():
             ])
     mesh_path = ASSETS / "wildlife_models/reindeer.json"
     mesh_path.parent.mkdir(parents=True,exist_ok=True)
-    mesh_path.write_text(json.dumps(dict(textureSize=[128,128],parts=PARTS),separators=(",",":"))+"\n")
+    mesh_path.write_text(json.dumps(dict(textureSize=[128,128],parts=PARTS,actions={}),separators=(",",":"))+"\n")
 
 
 def source(name):
