@@ -548,12 +548,16 @@ def write_json(path, value):
     path.write_text(json.dumps(value, separators=(",",":"))+"\n",encoding="utf-8")
 
 
-def view(vehicle, tex, yaw, pitch, size, phase=0):
+def render_vehicle(vehicle, tex, yaw, pitch, size, phase=0):
     geo, anim=vehicle.files()
     scale=size[0]*.38
     oversize=(size[0]*2, size[1]*2)
-    frame=geo_preview.render(geo, tex, geo_preview.pose(anim,["drive"],phase), yaw=yaw,pitch=pitch,
-                             size=oversize,scale=scale,centre=(0,.54,0))
+    return geo_preview.render(geo, tex, geo_preview.pose(anim,["drive"],phase), yaw=yaw,pitch=pitch,
+                              size=oversize,scale=scale,centre=(0,.54,0))
+
+
+def view(vehicle, tex, yaw, pitch, size, phase=0):
+    frame = render_vehicle(vehicle, tex, yaw, pitch, size, phase)
     frame=frame.crop(frame.getbbox())
     frame.thumbnail((size[0]-8,size[1]-10),Image.Resampling.LANCZOS)
     canvas=Image.new("RGBA",size)
@@ -561,15 +565,41 @@ def view(vehicle, tex, yaw, pitch, size, phase=0):
     return canvas
 
 
+# Shared palette for painted wood, vehicle enamel, steel and track rubber at hotbar scale.
+ICON_TONES = tuple(bytes.fromhex(color) for color in (
+    "1b2021", "2a2e30", "3e4444", "5d6667", "899293", "bdc4c2",
+    "26392e", "394434", "48513e", "59634e", "738067", "9ca58a",
+    "493237", "651e27", "8c2830", "b34138", "cf684d", "a05c4f",
+    "513b31", "66452f", "805635", "a07044", "bc8d59", "d7ac74", "e9d6a8"))
+
+
 def inventory_sprite(render):
-    """Fit the whole vehicle on a native item grid and give slim runners a crisp silhouette."""
-    icon = render.crop(render.getbbox())
-    icon.thumbnail((16, 15), Image.Resampling.LANCZOS)
-    silhouette = icon.getchannel("A").point(lambda a: 255 if a >= 80 else 0)
-    colors = icon.convert("RGB").quantize(16, dither=Image.Dither.NONE).convert("RGBA")
-    colors.putalpha(silhouette)
+    """Sample the original render with integer coverage and a fixed pixel-art palette."""
+    image = render.crop(render.getbbox())
+    width, height = image.size
+    if width * 15 >= height * 16:
+        w, h = 16, max(1, (height*16 + width//2)//width)
+    else:
+        w, h = max(1, (width*15 + height//2)//height), 15
     canvas = Image.new("RGBA", (16, 16))
-    canvas.alpha_composite(colors, ((16-icon.width)//2, (16-icon.height)//2))
+    pixels = image.load()
+    for y in range(h):
+        y0, y1 = y*height//h, (y+1)*height//h
+        for x in range(w):
+            x0, x1 = x*width//w, (x+1)*width//w
+            red = green = blue = alpha = 0
+            for row in range(y0,y1):
+                for col in range(x0,x1):
+                    r,g,b,a = pixels[col,row]
+                    red += r*a
+                    green += g*a
+                    blue += b*a
+                    alpha += a
+            if alpha < 80 * (x1-x0) * (y1-y0):
+                continue
+            rgb = (red//alpha, green//alpha, blue//alpha)
+            tone = min(ICON_TONES, key=lambda c: sum((a-b)**2 for a,b in zip(c,rgb)))
+            canvas.putpixel(((16-w)//2+x,(16-h)//2+y), (*tone,255))
     return canvas
 
 
@@ -581,7 +611,7 @@ def bake(vehicle, atlas):
     tex=ASSETS/f"textures/entity/{name}.png"
     tex.parent.mkdir(parents=True,exist_ok=True)
     atlas.save(tex,optimize=True)
-    image=inventory_sprite(view(vehicle,atlas,-58,12,(153,91)))
+    image=inventory_sprite(render_vehicle(vehicle,atlas,-58,12,(153,91)))
     path=ASSETS/f"textures/item/{name}_kit.png"
     path.parent.mkdir(parents=True,exist_ok=True)
     image.save(path,optimize=True)
