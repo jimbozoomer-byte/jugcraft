@@ -38,7 +38,8 @@ public final class TownState extends SavedData {
             Codec.BOOL.optionalFieldOf("original_upper_floors",false).forGetter(s -> s.newUpperFloors),
             Codec.BOOL.optionalFieldOf("original_jetty_floors",false).forGetter(s -> s.newJettyFloors),
             Codec.STRING.listOf().optionalFieldOf("retrofitted_roofs",List.of()).forGetter(s -> List.copyOf(s.retrofittedRoofs)),
-            Codec.unboundedMap(Codec.STRING,UpperRoofMove.CODEC).optionalFieldOf("pending_roof_moves",Map.of()).forGetter(s -> s.pendingRoofs))
+            Codec.unboundedMap(Codec.STRING,UpperRoofMove.CODEC).optionalFieldOf("pending_roof_moves",Map.of()).forGetter(s -> s.pendingRoofs),
+            Codec.intRange(0,3).optionalFieldOf("south_square_apartments",0).forGetter(s -> s.apartmentPhase))
 			.apply(i, TownState::new));
 	static final SavedDataType<TownState> TYPE = new SavedDataType<>(Jugcraft.id("town"), TownState::new, CODEC, null);
 
@@ -53,6 +54,7 @@ public final class TownState extends SavedData {
 	private int townMap;
     private boolean newUpperFloors;
     private boolean newJettyFloors;
+    int apartmentPhase;
     boolean newJettyFloors() { return newJettyFloors; }
     private final Set<String> retrofittedRoofs = new HashSet<>();
     private final Map<String,UpperRoofMove> pendingRoofs = new HashMap<>();
@@ -65,12 +67,13 @@ public final class TownState extends SavedData {
 	public void setTownMap(int id) { townMap = id; setDirty(); }
 
 	TownState() {
-		this(Optional.empty(), List.of(), List.of(), Map.of(), List.of(), "", 0L, false, -1,false,false,List.of(),Map.of());
+		this(Optional.empty(), List.of(), List.of(), Map.of(), List.of(), "", 0L, false, -1,false,false,List.of(),Map.of(),0);
 	}
 
 	TownState(Optional<BlockPos> origin, List<Long> built, List<String> siteThemes, Map<String, UUID> townsfolk,
 			List<UUID> welcomed, String theme, long themeSince, boolean styxDistrict, int townMap,
-            boolean newUpperFloors, boolean newJettyFloors, List<String> retrofittedRoofs, Map<String,UpperRoofMove> pendingRoofs) {
+            boolean newUpperFloors, boolean newJettyFloors, List<String> retrofittedRoofs, Map<String,UpperRoofMove> pendingRoofs, int apartmentPhase) {
+        this.apartmentPhase=apartmentPhase;
 		this.newUpperFloors = newUpperFloors;
         this.newJettyFloors = newJettyFloors;
         this.retrofittedRoofs.addAll(retrofittedRoofs);
@@ -120,6 +123,7 @@ public final class TownState extends SavedData {
 		townMap = -1;
         newUpperFloors = true;
         newJettyFloors = true;
+        apartmentPhase=InnerApartments.NEW;
         retrofittedRoofs.clear();
         pendingRoofs.clear();
 		this.styxDistrict = styxDistrict;
@@ -135,6 +139,7 @@ public final class TownState extends SavedData {
 		townMap = -1;
         newUpperFloors = false;
         newJettyFloors = false;
+        apartmentPhase=0;
         retrofittedRoofs.clear();
         pendingRoofs.clear();
 		styxDistrict = false;

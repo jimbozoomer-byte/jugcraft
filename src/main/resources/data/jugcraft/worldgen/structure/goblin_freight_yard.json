@@ -1,0 +1,7 @@
+{
+  "biomes": "#jugcraft:has_structure/goblin_freight_yard",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "type": "jugcraft:goblin_coastal_harbor",
+  "terrain_adaptation": "none"
+}

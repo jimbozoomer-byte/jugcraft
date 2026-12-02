@@ -43,3 +43,7 @@ Always obtain the owner's explicit confirmation before stopping or restarting th
 ## Named guest models
 
 For new waifus, named guest portraits and guest wardrobes, start with [Authoring Jugcraft town guests](docs/GUEST_MODELING.md). It points to the owner's portable modeling kit, the approved Minecraft lineup, original Blender inputs and reference index.
+
+## Street lamp posts
+
+Use the five-block Peppermint Boulevard Lamp and its seven occupied cells as the standard height, crook shape and pedestrian clearance for future lamp posts. Reuse StreetLampBlock.Boulevard and the boulevard frame in tools/peppermint_lamps.py. See [the street lamp feature record](docs/features/street-lamps.md).

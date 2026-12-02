@@ -18,6 +18,8 @@ from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 import zipfile
 
+from verify_winter_canopies import verify_winter_canopies
+
 ROOT = Path(__file__).resolve().parents[1]
 LOCK = ROOT / "distribution/frameworks.lock.json"
 DOWNLOAD_HOSTS = {"cdn.modrinth.com", "github.com", "raw.githubusercontent.com", "gitlab.com"}
@@ -174,6 +176,7 @@ def inspect_jugcraft_jar(jar: Path, lock: dict) -> dict:
                             n in ('io/github/jimbozoomer/jugcraft/update/UpdateApplier.class',
                                   'io/github/jimbozoomer/jugcraft/update/UpdateApplier$StartupLease.class')
                             for n in helper.namelist()), 'Unexpected code in bundled updater helper')
+        verify_winter_canopies(archive)
     return metadata
 
 

@@ -1,0 +1,1 @@
+{"type":"minecraft:block","pools":[{"rolls":1,"condition":{"type":"minecraft:survives_explosion"},"entries":[{"type":"minecraft:item","name":"jugcraft:patch_pane_lantern"}]}],"random_sequence":"jugcraft:blocks/patch_pane_lantern"}

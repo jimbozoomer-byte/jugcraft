@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"building","fabric:load_conditions":[{"condition":"jugcraft:feature_enabled","feature":"town"}],"pattern":["WSW","P P"],"key":{"W":"#minecraft:wool","S":"minecraft:string","P":"minecraft:stick"},"result":{"id":"jugcraft:spliced_sailcloth_awning","count":2}}

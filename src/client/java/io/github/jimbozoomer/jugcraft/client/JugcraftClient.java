@@ -8,6 +8,7 @@ import io.github.jimbozoomer.jugcraft.agriculture.JugcraftAgriculture;
 import io.github.jimbozoomer.jugcraft.agriculture.OpenCarvingPayload;
 import io.github.jimbozoomer.jugcraft.agriculture.OpenEpitaphPayload;
 import io.github.jimbozoomer.jugcraft.agriculture.QuernBlockEntity;
+import io.github.jimbozoomer.jugcraft.agriculture.Reindeer;
 import io.github.jimbozoomer.jugcraft.agriculture.SpookyBurstPayload;
 import io.github.jimbozoomer.jugcraft.client.arms.ArmsMotion;
 import io.github.jimbozoomer.jugcraft.client.arms.FlailHeads;
@@ -51,6 +52,10 @@ import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 public final class JugcraftClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
+		ApartmentTourScreen.register();
+		SnowVehicleRenderer.register();
+		HillSledRenderer.register();
+		LanternHillBoardScreen.register();
 		if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("iris")) {
 			io.github.jimbozoomer.jugcraft.client.compat.GeckoIrisCompat.register();
 		}
@@ -367,6 +372,12 @@ public final class JugcraftClient implements ClientModInitializer {
 		BlockEntityRendererRegistry.register(JugcraftAgriculture.CRASHED_WITCH_ENTITY, CrashedWitchRenderer::new);
 		BlockEntityRendererRegistry.register(JugcraftAgriculture.CANDY_CHUTE_ENTITY, CandyChuteRenderer::new);
 		BlockEntityRendererRegistry.register(JugcraftAgriculture.CANDY_CORN_DISPENSER_ENTITY, CandyCornDispenserRenderer::new);
+		ChristmasRailwayRenderer.register();
+		StallNameplateRenderer.register();
+		EntityRendererRegistry.register(Reindeer.TYPE, ReindeerRenderer::new);
+		ChristmasGuardRenderer.register();
+		ConnectedRugModel.register();
+		GingerbreadJoins.register();
 		BlockEntityRendererRegistry.register(JugcraftAgriculture.ROCKING_CHAIR_ENTITY, RockingChairRenderer::new);
 		BlockEntityRendererRegistry.register(JugcraftAgriculture.LURKING_EYES_ENTITY, LurkingEyesRenderer::new);
 		BlockEntityRendererRegistry.register(JugcraftAgriculture.SILHOUETTE_WINDOW_ENTITY, SilhouetteWindowRenderer::new);

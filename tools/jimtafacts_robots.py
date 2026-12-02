@@ -61,8 +61,10 @@ def generate(shared=True):
   manifest.append({'source':source.relative_to(ROOT).as_posix(),'runtime':dest.relative_to(ROOT).as_posix(),'sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'changes':'None; source bytes retained.'})
  copy(ROB/'models/robot.json',RES/'assets/jugcraft/models/item/jimtafacts/robot_geometry.json')
  def robot(id,skin):
-  copy(ROB/f'textures/entities/robot_{skin}.png',RES/f'assets/jugcraft/textures/entity/jimtafacts/robots/{skin}.png')
-  dump(RES/f'assets/jugcraft/models/item/{id}.json',{'parent':'jugcraft:item/jimtafacts/robot_geometry','textures':{'all':'jugcraft:entity/jimtafacts/robots/'+skin,'particle':'#all'},
+  # The owner's skin filenames retain their source spelling. Resource IDs must be lowercase.
+  runtime_skin = {'leaveCutter': 'leafcutter', 'fluidCarrier': 'fluid_carrier'}.get(skin, skin)
+  copy(ROB/f'textures/entities/robot_{skin}.png',RES/f'assets/jugcraft/textures/entity/jimtafacts/robots/{runtime_skin}.png')
+  dump(RES/f'assets/jugcraft/models/item/{id}.json',{'parent':'jugcraft:item/jimtafacts/robot_geometry','textures':{'all':'jugcraft:entity/jimtafacts/robots/'+runtime_skin,'particle':'#all'},
        'display':{'gui':{'rotation':[30,225,0],'scale':[1.2,1.2,1.2]},'ground':{'translation':[0,3,0],'scale':[.8,.8,.8]},'fixed':{'rotation':[0,180,0]}}})
   dump(RES/f'assets/jugcraft/items/{id}.json',{'model':{'type':'minecraft:model','model':'jugcraft:item/'+id}})
  def flat(id,texture,source):

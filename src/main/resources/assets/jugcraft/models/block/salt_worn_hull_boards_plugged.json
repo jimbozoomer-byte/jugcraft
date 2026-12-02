@@ -1,0 +1,1 @@
+{"parent":"minecraft:block/cube","textures":{"north":"jugcraft:block/scrapwater_quay/plug","east":"jugcraft:block/scrapwater_quay/hull","south":"jugcraft:block/scrapwater_quay/hull","west":"jugcraft:block/scrapwater_quay/hull","up":"jugcraft:block/scrapwater_quay/deck","down":"jugcraft:block/scrapwater_quay/deck","particle":"jugcraft:block/scrapwater_quay/hull"}}

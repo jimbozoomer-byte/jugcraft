@@ -56,14 +56,14 @@ def berry_item(tree):
 
 
 def textures():
-    from wood_style import paint_leaves, cypress_bare, BARK, pal
+    from wood_style import paint_leaves, winter_leaves, BARK, pal
     out = {}
     for tree, (green, gold) in PALETTES.items():
         seed = SEEDS[tree]
         bark = BARK["fruitwood"][0] if tree == "rowan" else pal("3d3832", "554e46", "6e655b", "898075", "a59a8b")
         looks = {"": paint_leaves(pal(*green), "leaves", seed, gap_threshold=.18 if tree == "rowan" else .04),
-                 "_gold": paint_leaves(pal(*gold), "leaves", seed, gap_threshold=.18 if tree == "rowan" else .04),
-                 "_bare": cypress_bare(seed, bark)}
+                 "_gold": paint_leaves(pal(*gold), "leaves", seed, gap_threshold=.18 if tree == "rowan" else .04)}
+        looks["_bare"] = winter_leaves(tree + "_leaves", looks[""], pal(*green))
         for suffix, image in looks.items():
             name = tree + "_leaves" + suffix
             out[("block", name)] = image

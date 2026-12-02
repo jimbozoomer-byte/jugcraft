@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "pattern": [
+    "GG",
+    "BB"
+  ],
+  "key": {
+    "B": "minecraft:birch_planks",
+    "G": "minecraft:gold_nugget"
+  },
+  "result": {
+    "id": "jugcraft:cottage_ivory_wainscot",
+    "count": 4
+  }
+}

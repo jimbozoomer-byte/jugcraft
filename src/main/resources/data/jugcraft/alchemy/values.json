@@ -147,6 +147,11 @@
       "denominator": 1,
       "source": "fallback (balance pending)"
     },
+    "jugcraft:aged_green_corrugated_sheet": {
+      "numerator": 7171,
+      "denominator": 96,
+      "source": "recipe jugcraft:aged_green_corrugated_sheet"
+    },
     "jugcraft:aged_maple_planks": {
       "numerator": 8,
       "denominator": 1,
@@ -641,6 +646,11 @@
       "numerator": 65,
       "denominator": 1,
       "source": "local decorative accounting"
+    },
+    "jugcraft:antler_stall_gate": {
+      "numerator": 1345,
+      "denominator": 4,
+      "source": "recipe jugcraft:antler_stall_gate"
     },
     "jugcraft:apothecary_shelf": {
       "numerator": 15,
@@ -1512,6 +1522,11 @@
       "denominator": 1,
       "source": "fallback (balance pending)"
     },
+    "jugcraft:argyle_sweater": {
+      "numerator": 1,
+      "denominator": 1,
+      "source": "fallback (balance pending)"
+    },
     "jugcraft:armor_module": {
       "numerator": 17664,
       "denominator": 1,
@@ -1971,6 +1986,11 @@
       "numerator": 4489,
       "denominator": 1,
       "source": "recipe jugcraft:assayers_scale"
+    },
+    "jugcraft:assorted_cookie_plate": {
+      "numerator": 1,
+      "denominator": 1,
+      "source": "fallback (balance pending)"
     },
     "jugcraft:aster": {
       "numerator": 16,
@@ -3937,6 +3957,11 @@
       "denominator": 4,
       "source": "recipe jugcraft:beware_doormat"
     },
+    "jugcraft:bilge_pump_outlet": {
+      "numerator": 2432,
+      "denominator": 9,
+      "source": "recipe jugcraft:bilge_pump_outlet"
+    },
     "jugcraft:bio_generator": {
       "numerator": 97543,
       "denominator": 16,
@@ -4037,6 +4062,11 @@
       "denominator": 48,
       "source": "recipe jugcraft:black_light"
     },
+    "jugcraft:black_peacoat": {
+      "numerator": 1,
+      "denominator": 1,
+      "source": "fallback (balance pending)"
+    },
     "jugcraft:black_pillar_candle": {
       "numerator": 32,
       "denominator": 1,
@@ -4051,6 +4081,21 @@
       "numerator": 16,
       "denominator": 1,
       "source": "local decorative accounting"
+    },
+    "jugcraft:black_snow_boots": {
+      "numerator": 1,
+      "denominator": 1,
+      "source": "fallback (balance pending)"
+    },
+    "jugcraft:black_snow_pants": {
+      "numerator": 1,
+      "denominator": 1,
+      "source": "fallback (balance pending)"
+    },
+    "jugcraft:black_watch_cap": {
+      "numerator": 1,
+      "denominator": 1,
+      "source": "fallback (balance pending)"
     },
     "jugcraft:blackjack_table": {
       "numerator": 4268,
@@ -4232,6 +4277,11 @@
       "denominator": 1,
       "source": "recipe jugcraft:pot_cooking/boiled_corn"
     },
+    "jugcraft:boiled_sweet_window": {
+      "numerator": 667,
+      "denominator": 32,
+      "source": "recipe jugcraft:boiled_sweet_window"
+    },
     "jugcraft:bonding_charm": {
       "numerator": 2108,
       "denominator": 1,
@@ -4412,6 +4462,11 @@
       "denominator": 4,
       "source": "recipe jugcraft:bottle_gourd_seeds"
     },
+    "jugcraft:bottle_pigeonholes": {
+      "numerator": 201,
+      "denominator": 4,
+      "source": "recipe jugcraft:bottle_pigeonholes"
+    },
     "jugcraft:bowl_of_gleaming_salad": {
       "numerator": 1,
       "denominator": 1,
@@ -4511,6 +4566,11 @@
       "numerator": 128,
       "denominator": 1,
       "source": "local decorative accounting"
+    },
+    "jugcraft:brass_stall_nameplate": {
+      "numerator": 2642,
+      "denominator": 9,
+      "source": "recipe jugcraft:brass_stall_nameplate"
     },
     "jugcraft:brass_wrench": {
       "numerator": 512,
@@ -5667,10 +5727,25 @@
       "denominator": 2,
       "source": "recipe jugcraft:brown_alchemical_bag"
     },
+    "jugcraft:brown_cable_cap": {
+      "numerator": 1,
+      "denominator": 1,
+      "source": "fallback (balance pending)"
+    },
+    "jugcraft:brown_duffle_coat": {
+      "numerator": 1,
+      "denominator": 1,
+      "source": "fallback (balance pending)"
+    },
     "jugcraft:brown_plastic": {
       "numerator": 9,
       "denominator": 32,
       "source": "recipe jugcraft:brown_plastic"
+    },
+    "jugcraft:brown_snow_boots": {
+      "numerator": 1,
+      "denominator": 1,
+      "source": "fallback (balance pending)"
     },
     "jugcraft:bubbling_cauldron": {
       "numerator": 2304,
@@ -5812,6 +5887,11 @@
       "denominator": 3,
       "source": "local decorative accounting"
     },
+    "jugcraft:cable_knit_sweater": {
+      "numerator": 1,
+      "denominator": 1,
+      "source": "fallback (balance pending)"
+    },
     "jugcraft:cable_tray": {
       "numerator": 320,
       "denominator": 3,
@@ -5912,6 +5992,21 @@
       "denominator": 1,
       "source": "recipe jugcraft:candy_cache"
     },
+    "jugcraft:candy_cane_hedgerow": {
+      "numerator": 2569,
+      "denominator": 8,
+      "source": "recipe jugcraft:candy_cane_hedgerow"
+    },
+    "jugcraft:candy_cane_postbox": {
+      "numerator": 820,
+      "denominator": 1,
+      "source": "recipe jugcraft:candy_cane_postbox"
+    },
+    "jugcraft:candy_cane_scarf": {
+      "numerator": 1,
+      "denominator": 1,
+      "source": "fallback (balance pending)"
+    },
     "jugcraft:candy_chute": {
       "numerator": 33,
       "denominator": 2,
@@ -5931,6 +6026,11 @@
       "numerator": 7171,
       "denominator": 8,
       "source": "recipe jugcraft:candy_kettle"
+    },
+    "jugcraft:candy_stripe_sweater": {
+      "numerator": 1,
+      "denominator": 1,
+      "source": "fallback (balance pending)"
     },
     "jugcraft:candy_tray": {
       "numerator": 1280,
@@ -15622,6 +15722,11 @@
       "denominator": 1,
       "source": "local fluid accounting"
     },
+    "jugcraft:chocolate_chip_cookie_plate": {
+      "numerator": 4737,
+      "denominator": 64,
+      "source": "recipe jugcraft:chocolate_chip_cookie_plate"
+    },
     "jugcraft:chocolate_milkshake": {
       "numerator": 247,
       "denominator": 3,
@@ -15637,6 +15742,21 @@
       "denominator": 1,
       "source": "fallback (balance pending)"
     },
+    "jugcraft:chocolate_roof_slab": {
+      "numerator": 20,
+      "denominator": 1,
+      "source": "recipe jugcraft:chocolate_roof_slab"
+    },
+    "jugcraft:chocolate_roof_stairs": {
+      "numerator": 60,
+      "denominator": 1,
+      "source": "recipe jugcraft:chocolate_roof_stairs"
+    },
+    "jugcraft:chocolate_roof_tiles": {
+      "numerator": 40,
+      "denominator": 1,
+      "source": "recipe jugcraft:chocolate_roof_tiles"
+    },
     "jugcraft:chompa_costume": {
       "numerator": 105,
       "denominator": 1,
@@ -15646,6 +15766,11 @@
       "numerator": 808,
       "denominator": 1,
       "source": "recipe jugcraft:chopping_block"
+    },
+    "jugcraft:christmas_toy_railway": {
+      "numerator": 39593,
+      "denominator": 18,
+      "source": "recipe jugcraft:christmas_toy_railway"
     },
     "jugcraft:chromite": {
       "numerator": 448,
@@ -15761,6 +15886,11 @@
       "numerator": 1,
       "denominator": 1,
       "source": "fallback (balance pending)"
+    },
+    "jugcraft:claim_tag_rail": {
+      "numerator": 1444,
+      "denominator": 9,
+      "source": "recipe jugcraft:claim_tag_rail"
     },
     "jugcraft:classic_corn_dog": {
       "numerator": 1,
@@ -16462,6 +16592,11 @@
       "denominator": 9,
       "source": "recipe jugcraft:copper_chafing_dish"
     },
+    "jugcraft:copper_chamberstick": {
+      "numerator": 17921,
+      "denominator": 36,
+      "source": "recipe jugcraft:copper_chamberstick"
+    },
     "jugcraft:copper_deposit": {
       "numerator": 1,
       "denominator": 1,
@@ -16506,6 +16641,106 @@
       "numerator": 128,
       "denominator": 3,
       "source": "recipe jugcraft:starter_workshop/copper_wire"
+    },
+    "jugcraft:coquette_angel_chimes": {
+      "numerator": 4400,
+      "denominator": 9,
+      "source": "recipe jugcraft:coquette_angel_chimes"
+    },
+    "jugcraft:coquette_ballet_stocking": {
+      "numerator": 121,
+      "denominator": 2,
+      "source": "recipe jugcraft:coquette_ballet_stocking"
+    },
+    "jugcraft:coquette_bonbon_tray": {
+      "numerator": 159209,
+      "denominator": 576,
+      "source": "recipe jugcraft:coquette_bonbon_tray"
+    },
+    "jugcraft:coquette_bottlebrush_tree": {
+      "numerator": 321,
+      "denominator": 4,
+      "source": "recipe jugcraft:coquette_bottlebrush_tree"
+    },
+    "jugcraft:coquette_bow_candlesticks": {
+      "numerator": 625,
+      "denominator": 4,
+      "source": "recipe jugcraft:coquette_bow_candlesticks"
+    },
+    "jugcraft:coquette_fairy_topper": {
+      "numerator": 11081,
+      "denominator": 36,
+      "source": "recipe jugcraft:coquette_fairy_topper"
+    },
+    "jugcraft:coquette_fireside_cushion": {
+      "numerator": 156,
+      "denominator": 1,
+      "source": "recipe jugcraft:coquette_fireside_cushion"
+    },
+    "jugcraft:coquette_hatbox_gifts": {
+      "numerator": 257,
+      "denominator": 4,
+      "source": "recipe jugcraft:coquette_hatbox_gifts"
+    },
+    "jugcraft:coquette_heart_locket": {
+      "numerator": 69289,
+      "denominator": 288,
+      "source": "recipe jugcraft:coquette_heart_locket"
+    },
+    "jugcraft:coquette_lace_tree_skirt": {
+      "numerator": 92,
+      "denominator": 1,
+      "source": "recipe jugcraft:coquette_lace_tree_skirt"
+    },
+    "jugcraft:coquette_mistletoe": {
+      "numerator": 27,
+      "denominator": 2,
+      "source": "recipe jugcraft:coquette_mistletoe"
+    },
+    "jugcraft:coquette_pearl_swag": {
+      "numerator": 62,
+      "denominator": 1,
+      "source": "recipe jugcraft:coquette_pearl_swag"
+    },
+    "jugcraft:coquette_porcelain_swan": {
+      "numerator": 81,
+      "denominator": 1,
+      "source": "recipe jugcraft:coquette_porcelain_swan"
+    },
+    "jugcraft:coquette_ribbon_music_box": {
+      "numerator": 577,
+      "denominator": 4,
+      "source": "recipe jugcraft:coquette_ribbon_music_box"
+    },
+    "jugcraft:coquette_rosebud_baubles": {
+      "numerator": 1,
+      "denominator": 1,
+      "source": "fallback (balance pending)"
+    },
+    "jugcraft:coquette_slipper_globe": {
+      "numerator": 69,
+      "denominator": 2,
+      "source": "recipe jugcraft:coquette_slipper_globe"
+    },
+    "jugcraft:coquette_teacup_candle": {
+      "numerator": 9281,
+      "denominator": 36,
+      "source": "recipe jugcraft:coquette_teacup_candle"
+    },
+    "jugcraft:coquette_velvet_runner": {
+      "numerator": 9785,
+      "denominator": 36,
+      "source": "recipe jugcraft:coquette_velvet_runner"
+    },
+    "jugcraft:coquette_velvet_tree_bow": {
+      "numerator": 241,
+      "denominator": 4,
+      "source": "recipe jugcraft:coquette_velvet_tree_bow"
+    },
+    "jugcraft:coquette_velvet_wreath": {
+      "numerator": 77,
+      "denominator": 1,
+      "source": "recipe jugcraft:coquette_velvet_wreath"
     },
     "jugcraft:corelance": {
       "numerator": 1,
@@ -16641,6 +16876,81 @@
       "numerator": 168,
       "denominator": 1,
       "source": "recipe jugcraft:costume_trunk"
+    },
+    "jugcraft:cottage_blush_beadboard": {
+      "numerator": 33,
+      "denominator": 8,
+      "source": "recipe jugcraft:cottage_blush_beadboard"
+    },
+    "jugcraft:cottage_bow_parquet": {
+      "numerator": 1204,
+      "denominator": 27,
+      "source": "recipe jugcraft:cottage_bow_parquet"
+    },
+    "jugcraft:cottage_bow_railing": {
+      "numerator": 1024,
+      "denominator": 9,
+      "source": "recipe jugcraft:cottage_bow_railing"
+    },
+    "jugcraft:cottage_checkerboard_tile": {
+      "numerator": 3073,
+      "denominator": 64,
+      "source": "recipe jugcraft:cottage_checkerboard_tile"
+    },
+    "jugcraft:cottage_cranberry_shingles": {
+      "numerator": 129,
+      "denominator": 8,
+      "source": "recipe jugcraft:cottage_cranberry_shingles"
+    },
+    "jugcraft:cottage_cranberry_slab": {
+      "numerator": 129,
+      "denominator": 16,
+      "source": "recipe jugcraft:cottage_cranberry_slab"
+    },
+    "jugcraft:cottage_cranberry_stairs": {
+      "numerator": 387,
+      "denominator": 16,
+      "source": "recipe jugcraft:cottage_cranberry_stairs"
+    },
+    "jugcraft:cottage_fluted_column": {
+      "numerator": 320,
+      "denominator": 3,
+      "source": "recipe jugcraft:cottage_fluted_column"
+    },
+    "jugcraft:cottage_ivory_wainscot": {
+      "numerator": 1060,
+      "denominator": 9,
+      "source": "recipe jugcraft:cottage_ivory_wainscot"
+    },
+    "jugcraft:cottage_lace_fascia": {
+      "numerator": 6,
+      "denominator": 1,
+      "source": "recipe jugcraft:cottage_lace_fascia"
+    },
+    "jugcraft:cottage_pearl_mosaic": {
+      "numerator": 144,
+      "denominator": 1,
+      "source": "recipe jugcraft:cottage_pearl_mosaic"
+    },
+    "jugcraft:cottage_ribbon_door": {
+      "numerator": 2408,
+      "denominator": 27,
+      "source": "recipe jugcraft:cottage_ribbon_door"
+    },
+    "jugcraft:cottage_ribbon_frieze": {
+      "numerator": 5833,
+      "denominator": 108,
+      "source": "recipe jugcraft:cottage_ribbon_frieze"
+    },
+    "jugcraft:cottage_rose_casement": {
+      "numerator": 81,
+      "denominator": 16,
+      "source": "recipe jugcraft:cottage_rose_casement"
+    },
+    "jugcraft:cottage_winter_rose_wallpaper": {
+      "numerator": 1,
+      "denominator": 1,
+      "source": "fallback (balance pending)"
     },
     "jugcraft:cotton": {
       "numerator": 1,
@@ -18137,12 +18447,22 @@
       "denominator": 1,
       "source": "fallback (balance pending)"
     },
+    "jugcraft:cranberry_bead_chain": {
+      "numerator": 18,
+      "denominator": 1,
+      "source": "recipe jugcraft:cranberry_bead_chain"
+    },
     "jugcraft:cranberry_pie": {
       "numerator": 1,
       "denominator": 1,
       "source": "fallback (balance pending)"
     },
     "jugcraft:cranberry_pie_slice": {
+      "numerator": 1,
+      "denominator": 1,
+      "source": "fallback (balance pending)"
+    },
+    "jugcraft:cranberry_pom_hat": {
       "numerator": 1,
       "denominator": 1,
       "source": "fallback (balance pending)"
@@ -18167,12 +18487,22 @@
       "denominator": 4,
       "source": "recipe jugcraft:crashed_witch"
     },
+    "jugcraft:crawler_tread_rack": {
+      "numerator": 8632,
+      "denominator": 9,
+      "source": "recipe jugcraft:crawler_tread_rack"
+    },
     "jugcraft:crawling_hand": {
       "numerator": 176,
       "denominator": 1,
       "source": "recipe jugcraft:crawling_hand"
     },
     "jugcraft:cream_caramel": {
+      "numerator": 1,
+      "denominator": 1,
+      "source": "fallback (balance pending)"
+    },
+    "jugcraft:cream_fur_cap": {
       "numerator": 1,
       "denominator": 1,
       "source": "fallback (balance pending)"
@@ -18231,6 +18561,11 @@
       "numerator": 1,
       "denominator": 1,
       "source": "fallback (balance pending)"
+    },
+    "jugcraft:crooked_amber_sash": {
+      "numerator": 4579,
+      "denominator": 512,
+      "source": "recipe jugcraft:crooked_amber_sash"
     },
     "jugcraft:crop_harvester": {
       "numerator": 7969,
@@ -21722,6 +22057,11 @@
       "denominator": 1,
       "source": "fallback (balance pending)"
     },
+    "jugcraft:embossed_biscuit_panel": {
+      "numerator": 199,
+      "denominator": 24,
+      "source": "recipe jugcraft:embossed_biscuit_panel"
+    },
     "jugcraft:emerald_phantom_mask": {
       "numerator": 1,
       "denominator": 1,
@@ -21866,6 +22206,11 @@
       "numerator": 32,
       "denominator": 1,
       "source": "reference tag minecraft:logs"
+    },
+    "jugcraft:evergreen_light_swag": {
+      "numerator": 142,
+      "denominator": 1,
+      "source": "recipe jugcraft:evergreen_light_swag"
     },
     "jugcraft:evertide_amulet": {
       "numerator": 1,
@@ -23677,6 +24022,11 @@
       "denominator": 1,
       "source": "recipe jugcraft:ceramics_film_extrusion_die"
     },
+    "jugcraft:fir_bough_sweater": {
+      "numerator": 1,
+      "denominator": 1,
+      "source": "fallback (balance pending)"
+    },
     "jugcraft:fir_fence": {
       "numerator": 40,
       "denominator": 3,
@@ -23782,10 +24132,20 @@
       "denominator": 1,
       "source": "fallback (balance pending)"
     },
+    "jugcraft:fish_lot_tray": {
+      "numerator": 89,
+      "denominator": 1,
+      "source": "recipe jugcraft:fish_lot_tray"
+    },
     "jugcraft:fish_stew": {
       "numerator": 1,
       "denominator": 1,
       "source": "fallback (balance pending)"
+    },
+    "jugcraft:fishing_float_curtain": {
+      "numerator": 4707,
+      "denominator": 256,
+      "source": "recipe jugcraft:fishing_float_curtain"
     },
     "jugcraft:fitting_mold": {
       "numerator": 642,
@@ -25287,6 +25647,11 @@
       "denominator": 4,
       "source": "recipe jugcraft:fortune_teller_table"
     },
+    "jugcraft:forwarding_box": {
+      "numerator": 3641,
+      "denominator": 36,
+      "source": "recipe jugcraft:forwarding_box"
+    },
     "jugcraft:fowler": {
       "numerator": 1036,
       "denominator": 1,
@@ -25326,6 +25691,21 @@
       "numerator": 17413,
       "denominator": 1,
       "source": "recipe jugcraft:freeholder_rifle"
+    },
+    "jugcraft:freight_stencil_plate": {
+      "numerator": 328,
+      "denominator": 9,
+      "source": "recipe jugcraft:freight_stencil_plate"
+    },
+    "jugcraft:freight_stencil_plate_cog": {
+      "numerator": 640,
+      "denominator": 9,
+      "source": "recipe jugcraft:freight_stencil_plate_cog"
+    },
+    "jugcraft:freight_stencil_plate_fish": {
+      "numerator": 448,
+      "denominator": 9,
+      "source": "recipe jugcraft:freight_stencil_plate_fish"
     },
     "jugcraft:fridge": {
       "numerator": 1289,
@@ -25458,6 +25838,11 @@
       "source": "recipe jugcraft:fume_hood"
     },
     "jugcraft:funeral_lily": {
+      "numerator": 1,
+      "denominator": 1,
+      "source": "fallback (balance pending)"
+    },
+    "jugcraft:fur_lined_parka": {
       "numerator": 1,
       "denominator": 1,
       "source": "fallback (balance pending)"
@@ -29412,6 +29797,11 @@
       "denominator": 1,
       "source": "recipe jugcraft:gargoyle_sentinel"
     },
+    "jugcraft:garland_boulevard_lamp": {
+      "numerator": 7754,
+      "denominator": 9,
+      "source": "recipe jugcraft:garland_boulevard_lamp"
+    },
     "jugcraft:garlic": {
       "numerator": 1,
       "denominator": 1,
@@ -29506,6 +29896,11 @@
       "numerator": 10682,
       "denominator": 9,
       "source": "local fluid accounting"
+    },
+    "jugcraft:gatehouse_nutcracker": {
+      "numerator": 5140,
+      "denominator": 9,
+      "source": "recipe jugcraft:gatehouse_nutcracker"
     },
     "jugcraft:geiger_counter": {
       "numerator": 13827,
@@ -29732,10 +30127,20 @@
       "denominator": 1,
       "source": "fallback (balance pending)"
     },
+    "jugcraft:gingerbread_bench": {
+      "numerator": 667,
+      "denominator": 12,
+      "source": "recipe jugcraft:gingerbread_bench"
+    },
     "jugcraft:gingerbread_cookie": {
       "numerator": 151,
       "denominator": 12,
       "source": "recipe jugcraft:gingerbread_cookie"
+    },
+    "jugcraft:gingerbread_man_guard": {
+      "numerator": 7373,
+      "denominator": 12,
+      "source": "recipe jugcraft:gingerbread_man_guard"
     },
     "jugcraft:glacier_maul": {
       "numerator": 1,
@@ -29841,6 +30246,21 @@
       "numerator": 2,
       "denominator": 1,
       "source": "local chemistry/output/container accounting"
+    },
+    "jugcraft:goblin_heavy_recovery_crawler": {
+      "numerator": 419345,
+      "denominator": 144,
+      "source": "recipe jugcraft:goblin_heavy_recovery_crawler"
+    },
+    "jugcraft:goblin_pressure_gauge": {
+      "numerator": 1,
+      "denominator": 1,
+      "source": "fallback (balance pending)"
+    },
+    "jugcraft:goblin_salvage_crawler": {
+      "numerator": 74587,
+      "denominator": 48,
+      "source": "recipe jugcraft:goblin_salvage_crawler"
     },
     "jugcraft:gold_dust": {
       "numerator": 2048,
@@ -30042,6 +30462,11 @@
       "denominator": 1,
       "source": "recipe jugcraft:green_salad"
     },
+    "jugcraft:green_seam_crate": {
+      "numerator": 3049,
+      "denominator": 36,
+      "source": "recipe jugcraft:green_seam_crate"
+    },
     "jugcraft:grenade": {
       "numerator": 10633,
       "denominator": 36,
@@ -30066,6 +30491,11 @@
       "numerator": 497,
       "denominator": 4,
       "source": "recipe jugcraft:grimoire_stand"
+    },
+    "jugcraft:groomed_snow_slab": {
+      "numerator": 2,
+      "denominator": 1,
+      "source": "recipe jugcraft:groomed_snow_slab"
     },
     "jugcraft:ground_phosphate": {
       "numerator": 8,
@@ -30507,6 +30937,11 @@
       "denominator": 3,
       "source": "recipe jugcraft:hangar_pad"
     },
+    "jugcraft:hanging_bottle_sign": {
+      "numerator": 2123,
+      "denominator": 3,
+      "source": "recipe jugcraft:hanging_bottle_sign"
+    },
     "jugcraft:hanging_crock_rack": {
       "numerator": 58,
       "denominator": 1,
@@ -30517,15 +30952,35 @@
       "denominator": 8,
       "source": "recipe jugcraft:hanging_ghost"
     },
+    "jugcraft:hanging_key_sign": {
+      "numerator": 2504,
+      "denominator": 3,
+      "source": "recipe jugcraft:hanging_key_sign"
+    },
+    "jugcraft:hanging_spool_sign": {
+      "numerator": 2156,
+      "denominator": 3,
+      "source": "recipe jugcraft:hanging_spool_sign"
+    },
     "jugcraft:hanging_witchlight": {
       "numerator": 155945,
       "denominator": 288,
       "source": "recipe jugcraft:hanging_witchlight"
     },
+    "jugcraft:hanging_wrench_sign": {
+      "numerator": 2888,
+      "denominator": 3,
+      "source": "recipe jugcraft:hanging_wrench_sign"
+    },
     "jugcraft:harbour_gift_fir": {
       "numerator": 3506,
       "denominator": 9,
       "source": "recipe jugcraft:harbour_gift_fir"
+    },
+    "jugcraft:harbour_window_star": {
+      "numerator": 967547,
+      "denominator": 1152,
+      "source": "recipe jugcraft:harbour_window_star"
     },
     "jugcraft:hard_candy": {
       "numerator": 1,
@@ -30672,6 +31127,11 @@
       "denominator": 1,
       "source": "fallback (balance pending)"
     },
+    "jugcraft:hawser_coil": {
+      "numerator": 385,
+      "denominator": 8,
+      "source": "recipe jugcraft:hawser_coil"
+    },
     "jugcraft:hawthorn_leaves": {
       "numerator": 1,
       "denominator": 1,
@@ -30757,15 +31217,30 @@
       "denominator": 48,
       "source": "recipe jugcraft:rocket_assembly/he_rocket"
     },
+    "jugcraft:header_keg": {
+      "numerator": 2384,
+      "denominator": 9,
+      "source": "recipe jugcraft:header_keg"
+    },
     "jugcraft:hearth_ash": {
       "numerator": 1,
       "denominator": 1,
       "source": "fallback (balance pending)"
     },
+    "jugcraft:hearth_candle_pyramid": {
+      "numerator": 5401,
+      "denominator": 18,
+      "source": "recipe jugcraft:hearth_candle_pyramid"
+    },
     "jugcraft:hearth_oven": {
       "numerator": 120,
       "denominator": 1,
       "source": "recipe jugcraft:hearth_oven"
+    },
+    "jugcraft:hearth_plaid_sweater": {
+      "numerator": 1,
+      "denominator": 1,
+      "source": "fallback (balance pending)"
     },
     "jugcraft:hearthstone": {
       "numerator": 33572,
@@ -30996,6 +31471,11 @@
       "numerator": 3397,
       "denominator": 1,
       "source": "recipe jugcraft:hermit_rifle"
+    },
+    "jugcraft:herringbone_sweater": {
+      "numerator": 1,
+      "denominator": 1,
+      "source": "fallback (balance pending)"
     },
     "jugcraft:hessian_sabre": {
       "numerator": 1,
@@ -32821,6 +33301,11 @@
       "numerator": 12,
       "denominator": 1,
       "source": "recipe jugcraft:holly_stairs"
+    },
+    "jugcraft:holly_sweater": {
+      "numerator": 1,
+      "denominator": 1,
+      "source": "fallback (balance pending)"
     },
     "jugcraft:holly_wood": {
       "numerator": 32,
@@ -36987,6 +37472,11 @@
       "denominator": 1,
       "source": "recipe jugcraft:howling_totem_from_alpha_pelt"
     },
+    "jugcraft:hull_rib_bar_front": {
+      "numerator": 1763,
+      "denominator": 24,
+      "source": "recipe jugcraft:hull_rib_bar_front"
+    },
     "jugcraft:hunting_spear": {
       "numerator": 24,
       "denominator": 1,
@@ -37326,6 +37816,11 @@
       "numerator": 1,
       "denominator": 1,
       "source": "fallback (balance pending)"
+    },
+    "jugcraft:iced_gingerbread_plate": {
+      "numerator": 63,
+      "denominator": 2,
+      "source": "recipe jugcraft:iced_gingerbread_plate"
     },
     "jugcraft:icelandic_horse_spawn_egg": {
       "numerator": 1,
@@ -49607,6 +50102,11 @@
       "denominator": 9,
       "source": "recipe jugcraft:key_blank"
     },
+    "jugcraft:kiln_red_corrugated_sheet": {
+      "numerator": 7171,
+      "denominator": 96,
+      "source": "recipe jugcraft:kiln_red_corrugated_sheet"
+    },
     "jugcraft:kiln_seal": {
       "numerator": 2434,
       "denominator": 1,
@@ -52512,6 +53012,26 @@
       "denominator": 576,
       "source": "recipe jugcraft:landship"
     },
+    "jugcraft:lantern_hedge_post": {
+      "numerator": 2285,
+      "denominator": 9,
+      "source": "recipe jugcraft:lantern_hedge_post"
+    },
+    "jugcraft:lantern_hill_record_board": {
+      "numerator": 38,
+      "denominator": 1,
+      "source": "recipe jugcraft:lantern_hill_record_board"
+    },
+    "jugcraft:lantern_hill_slalom_flag": {
+      "numerator": 56,
+      "denominator": 1,
+      "source": "recipe jugcraft:lantern_hill_slalom_flag"
+    },
+    "jugcraft:lantern_hill_start_gate": {
+      "numerator": 953,
+      "denominator": 18,
+      "source": "recipe jugcraft:lantern_hill_start_gate"
+    },
     "jugcraft:lantern_lens": {
       "numerator": 11,
       "denominator": 8,
@@ -54327,6 +54847,11 @@
       "denominator": 1,
       "source": "fallback (balance pending)"
     },
+    "jugcraft:mess_table": {
+      "numerator": 1280,
+      "denominator": 9,
+      "source": "recipe jugcraft:mess_table"
+    },
     "jugcraft:metal_press": {
       "numerator": 117085,
       "denominator": 12,
@@ -54702,6 +55227,11 @@
       "denominator": 1,
       "source": "fallback (balance pending)"
     },
+    "jugcraft:mount_highland_yak_spawn_egg": {
+      "numerator": 1,
+      "denominator": 1,
+      "source": "fallback (balance pending)"
+    },
     "jugcraft:mount_moth_spawn_egg": {
       "numerator": 1,
       "denominator": 1,
@@ -54791,6 +55321,11 @@
       "numerator": 40,
       "denominator": 1,
       "source": "recipe jugcraft:pot_cooking/mushroom_barley_soup"
+    },
+    "jugcraft:mushroom_rake": {
+      "numerator": 20,
+      "denominator": 1,
+      "source": "recipe jugcraft:mushroom_rake"
     },
     "jugcraft:mushroom_rice": {
       "numerator": 1207,
@@ -55106,6 +55641,11 @@
       "numerator": 207,
       "denominator": 2,
       "source": "recipe jugcraft:pot_cooking/noodle_soup"
+    },
+    "jugcraft:nordic_wave_sweater": {
+      "numerator": 1,
+      "denominator": 1,
+      "source": "fallback (balance pending)"
     },
     "jugcraft:nouveau_abjuration_essence": {
       "numerator": 1,
@@ -57217,6 +57757,11 @@
       "denominator": 9,
       "source": "local decorative accounting"
     },
+    "jugcraft:nutcracker_costume": {
+      "numerator": 1,
+      "denominator": 1,
+      "source": "fallback (balance pending)"
+    },
     "jugcraft:nutrient_solution_bucket": {
       "numerator": 1539,
       "denominator": 2,
@@ -57406,6 +57951,11 @@
       "numerator": 1,
       "denominator": 1,
       "source": "fallback (balance pending)"
+    },
+    "jugcraft:open_ballast_bin": {
+      "numerator": 800,
+      "denominator": 1,
+      "source": "recipe jugcraft:open_ballast_bin"
     },
     "jugcraft:open_grave": {
       "numerator": 559,
@@ -58122,6 +58672,11 @@
       "denominator": 1,
       "source": "recipe jugcraft:parley_revolver"
     },
+    "jugcraft:parrot_perch": {
+      "numerator": 562,
+      "denominator": 9,
+      "source": "recipe jugcraft:parrot_perch"
+    },
     "jugcraft:parsley": {
       "numerator": 1,
       "denominator": 1,
@@ -58151,6 +58706,11 @@
       "numerator": 40,
       "denominator": 1,
       "source": "recipe jugcraft:pastry_dough"
+    },
+    "jugcraft:patch_pane_lantern": {
+      "numerator": 666619,
+      "denominator": 1152,
+      "source": "recipe jugcraft:patch_pane_lantern"
     },
     "jugcraft:patchwork_carbine": {
       "numerator": 909,
@@ -59867,10 +60427,20 @@
       "denominator": 18,
       "source": "recipe jugcraft:peppermint_boulevard_lamp"
     },
+    "jugcraft:peppermint_door_handle": {
+      "numerator": 19,
+      "denominator": 24,
+      "source": "recipe jugcraft:peppermint_door_handle"
+    },
     "jugcraft:peppermint_lane_lamp": {
       "numerator": 11179,
       "denominator": 18,
       "source": "recipe jugcraft:peppermint_lane_lamp"
+    },
+    "jugcraft:peppermint_pinwheel": {
+      "numerator": 5,
+      "denominator": 12,
+      "source": "recipe jugcraft:peppermint_pinwheel"
     },
     "jugcraft:perception_substrate": {
       "numerator": 101,
@@ -60241,6 +60811,11 @@
       "numerator": 9,
       "denominator": 32,
       "source": "recipe jugcraft:pink_plastic"
+    },
+    "jugcraft:piped_icing_corner": {
+      "numerator": 163,
+      "denominator": 48,
+      "source": "recipe jugcraft:piped_icing_corner"
     },
     "jugcraft:piston_hammer": {
       "numerator": 1,
@@ -61642,6 +62217,16 @@
       "denominator": 1,
       "source": "fallback (balance pending)"
     },
+    "jugcraft:rag_hammock": {
+      "numerator": 88,
+      "denominator": 1,
+      "source": "recipe jugcraft:rag_hammock"
+    },
+    "jugcraft:rag_signal_pennants": {
+      "numerator": 33,
+      "denominator": 1,
+      "source": "recipe jugcraft:rag_signal_pennants"
+    },
     "jugcraft:raid_horn": {
       "numerator": 195,
       "denominator": 1,
@@ -62062,6 +62647,16 @@
       "denominator": 12,
       "source": "recipe jugcraft:pot_cooking/red_bean_mooncake"
     },
+    "jugcraft:red_bow_panel_wreath": {
+      "numerator": 53,
+      "denominator": 1,
+      "source": "recipe jugcraft:red_bow_panel_wreath"
+    },
+    "jugcraft:red_drivers_rug": {
+      "numerator": 177,
+      "denominator": 4,
+      "source": "recipe jugcraft:red_drivers_rug"
+    },
     "jugcraft:red_iron_plate": {
       "numerator": 8193,
       "denominator": 32,
@@ -62191,6 +62786,11 @@
       "numerator": 9,
       "denominator": 32,
       "source": "recipe jugcraft:red_plastic"
+    },
+    "jugcraft:red_runner_sled": {
+      "numerator": 2145,
+      "denominator": 4,
+      "source": "recipe jugcraft:red_runner_sled"
     },
     "jugcraft:red_velvet_cake": {
       "numerator": 1,
@@ -62333,6 +62933,16 @@
       "source": "fallback (balance pending)"
     },
     "jugcraft:rehydration_salts_formula_plate": {
+      "numerator": 1,
+      "denominator": 1,
+      "source": "fallback (balance pending)"
+    },
+    "jugcraft:reindeer_feed_bin": {
+      "numerator": 764,
+      "denominator": 9,
+      "source": "recipe jugcraft:reindeer_feed_bin"
+    },
+    "jugcraft:reindeer_spawn_egg": {
       "numerator": 1,
       "denominator": 1,
       "source": "fallback (balance pending)"
@@ -62562,6 +63172,16 @@
       "denominator": 1,
       "source": "fallback (balance pending)"
     },
+    "jugcraft:ribboned_parcel_stack": {
+      "numerator": 73,
+      "denominator": 2,
+      "source": "recipe jugcraft:ribboned_parcel_stack"
+    },
+    "jugcraft:ribboned_table_fir": {
+      "numerator": 5545,
+      "denominator": 18,
+      "source": "recipe jugcraft:ribboned_table_fir"
+    },
     "jugcraft:ribcage_bookcase": {
       "numerator": 880,
       "denominator": 1,
@@ -62602,6 +63222,36 @@
       "denominator": 9,
       "source": "recipe jugcraft:rifle_round"
     },
+    "jugcraft:rime_abbey_glass": {
+      "numerator": 9,
+      "denominator": 4,
+      "source": "recipe jugcraft:rime_abbey_glass"
+    },
+    "jugcraft:rime_abbey_glass_pane": {
+      "numerator": 27,
+      "denominator": 32,
+      "source": "recipe jugcraft:rime_abbey_glass_pane"
+    },
+    "jugcraft:rime_glass": {
+      "numerator": 2,
+      "denominator": 1,
+      "source": "recipe jugcraft:rime_glass"
+    },
+    "jugcraft:rime_glass_pane": {
+      "numerator": 3,
+      "denominator": 4,
+      "source": "recipe jugcraft:rime_glass_pane"
+    },
+    "jugcraft:rime_oak_window": {
+      "numerator": 26,
+      "denominator": 1,
+      "source": "recipe jugcraft:rime_oak_window"
+    },
+    "jugcraft:rime_oak_window_pane": {
+      "numerator": 39,
+      "denominator": 4,
+      "source": "recipe jugcraft:rime_oak_window_pane"
+    },
     "jugcraft:rimeclaw": {
       "numerator": 1,
       "denominator": 1,
@@ -62616,6 +63266,11 @@
       "numerator": 623,
       "denominator": 2,
       "source": "recipe jugcraft:rising_zombie"
+    },
+    "jugcraft:rivet_bucking_bench": {
+      "numerator": 8536,
+      "denominator": 9,
+      "source": "recipe jugcraft:rivet_bucking_bench"
     },
     "jugcraft:riveted_band_block": {
       "numerator": 2560,
@@ -62636,6 +63291,16 @@
       "numerator": 90121,
       "denominator": 192,
       "source": "recipe jugcraft:riveted_black_plate_stairs"
+    },
+    "jugcraft:riveted_iron_plating": {
+      "numerator": 992,
+      "denominator": 9,
+      "source": "recipe jugcraft:riveted_iron_plating"
+    },
+    "jugcraft:riveted_knee_brace": {
+      "numerator": 1136,
+      "denominator": 9,
+      "source": "recipe jugcraft:riveted_knee_brace"
     },
     "jugcraft:riveted_rust_plate": {
       "numerator": 2368,
@@ -62826,6 +63491,11 @@
       "numerator": 1,
       "denominator": 1,
       "source": "fallback (balance pending)"
+    },
+    "jugcraft:rope_bound_pile_sleeve": {
+      "numerator": 40,
+      "denominator": 1,
+      "source": "recipe jugcraft:rope_bound_pile_sleeve"
     },
     "jugcraft:rosemary": {
       "numerator": 1,
@@ -63127,6 +63797,11 @@
       "denominator": 1,
       "source": "reference tag minecraft:saplings"
     },
+    "jugcraft:sailcloth_privacy_screen": {
+      "numerator": 120,
+      "denominator": 1,
+      "source": "recipe jugcraft:sailcloth_privacy_screen"
+    },
     "jugcraft:salamander_charm": {
       "numerator": 1,
       "denominator": 1,
@@ -63182,10 +63857,30 @@
       "denominator": 1,
       "source": "fallback (balance pending)"
     },
+    "jugcraft:salt_worn_hull_boards": {
+      "numerator": 136,
+      "denominator": 9,
+      "source": "recipe jugcraft:salt_worn_hull_boards"
+    },
+    "jugcraft:salt_worn_hull_slab": {
+      "numerator": 68,
+      "denominator": 9,
+      "source": "recipe jugcraft:salt_worn_hull_slab"
+    },
+    "jugcraft:salt_worn_hull_stairs": {
+      "numerator": 68,
+      "denominator": 3,
+      "source": "recipe jugcraft:salt_worn_hull_stairs"
+    },
     "jugcraft:saltcap_skewers": {
       "numerator": 1,
       "denominator": 1,
       "source": "fallback (balance pending)"
+    },
+    "jugcraft:salvage_tun": {
+      "numerator": 1104,
+      "denominator": 1,
+      "source": "recipe jugcraft:salvage_tun"
     },
     "jugcraft:salvaged_coil": {
       "numerator": 1,
@@ -63221,6 +63916,21 @@
       "numerator": 21,
       "denominator": 2,
       "source": "recipe jugcraft:sandbags_stairs"
+    },
+    "jugcraft:santa_cookie_plate": {
+      "numerator": 17347,
+      "denominator": 192,
+      "source": "recipe jugcraft:santa_cookie_plate"
+    },
+    "jugcraft:santa_milk_glass": {
+      "numerator": 1,
+      "denominator": 1,
+      "source": "fallback (balance pending)"
+    },
+    "jugcraft:santa_outfit": {
+      "numerator": 1,
+      "denominator": 1,
+      "source": "fallback (balance pending)"
     },
     "jugcraft:sapper_revolver": {
       "numerator": 397,
@@ -63287,6 +63997,11 @@
       "denominator": 1,
       "source": "recipe jugcraft:scarecrow_hat"
     },
+    "jugcraft:scrap_flashing": {
+      "numerator": 808,
+      "denominator": 9,
+      "source": "recipe jugcraft:scrap_flashing"
+    },
     "jugcraft:scratch_card_copper": {
       "numerator": 1,
       "denominator": 1,
@@ -63343,6 +64058,11 @@
       "source": "fallback (balance pending)"
     },
     "jugcraft:sea_oats": {
+      "numerator": 1,
+      "denominator": 1,
+      "source": "fallback (balance pending)"
+    },
+    "jugcraft:sealed_airfreight_crate": {
       "numerator": 1,
       "denominator": 1,
       "source": "fallback (balance pending)"
@@ -64322,6 +65042,51 @@
       "denominator": 1,
       "source": "recipe jugcraft:smoked_ham"
     },
+    "jugcraft:snatch_block_hook": {
+      "numerator": 2816,
+      "denominator": 3,
+      "source": "recipe jugcraft:snatch_block_hook"
+    },
+    "jugcraft:snow_brick_mould": {
+      "numerator": 28,
+      "denominator": 1,
+      "source": "recipe jugcraft:snow_brick_mould"
+    },
+    "jugcraft:snow_capped_bollard": {
+      "numerator": 769,
+      "denominator": 18,
+      "source": "recipe jugcraft:snow_capped_bollard"
+    },
+    "jugcraft:snow_fort_battlement": {
+      "numerator": 4,
+      "denominator": 1,
+      "source": "recipe jugcraft:snow_fort_battlement"
+    },
+    "jugcraft:snow_fort_corner": {
+      "numerator": 8,
+      "denominator": 3,
+      "source": "recipe jugcraft:snow_fort_corner"
+    },
+    "jugcraft:snow_fort_crawl_hatch": {
+      "numerator": 7,
+      "denominator": 1,
+      "source": "recipe jugcraft:snow_fort_crawl_hatch"
+    },
+    "jugcraft:snow_fort_tunnel": {
+      "numerator": 5,
+      "denominator": 1,
+      "source": "recipe jugcraft:snow_fort_tunnel"
+    },
+    "jugcraft:snow_fort_wall": {
+      "numerator": 8,
+      "denominator": 3,
+      "source": "recipe jugcraft:snow_fort_wall"
+    },
+    "jugcraft:snow_roofed_candy_house": {
+      "numerator": 59,
+      "denominator": 3,
+      "source": "recipe jugcraft:snow_roofed_candy_house"
+    },
     "jugcraft:snow_werewolf_pelt": {
       "numerator": 1,
       "denominator": 1,
@@ -64337,6 +65102,16 @@
       "denominator": 1,
       "source": "reference tag minecraft:small_flowers"
     },
+    "jugcraft:snowflake_sweater": {
+      "numerator": 1,
+      "denominator": 1,
+      "source": "fallback (balance pending)"
+    },
+    "jugcraft:snowman_costume": {
+      "numerator": 1,
+      "denominator": 1,
+      "source": "fallback (balance pending)"
+    },
     "jugcraft:snowpetal_cherry_leaves": {
       "numerator": 1,
       "denominator": 1,
@@ -64348,6 +65123,11 @@
       "source": "reference tag minecraft:saplings"
     },
     "jugcraft:snowpetals": {
+      "numerator": 1,
+      "denominator": 1,
+      "source": "fallback (balance pending)"
+    },
+    "jugcraft:snowstar_sweater": {
       "numerator": 1,
       "denominator": 1,
       "source": "fallback (balance pending)"
@@ -64426,6 +65206,11 @@
       "numerator": 1,
       "denominator": 1,
       "source": "fallback (balance pending)"
+    },
+    "jugcraft:sounding_ledger": {
+      "numerator": 321,
+      "denominator": 4,
+      "source": "recipe jugcraft:sounding_ledger"
     },
     "jugcraft:space_kook_spawn_egg": {
       "numerator": 1,
@@ -64592,6 +65377,21 @@
       "denominator": 72,
       "source": "recipe jugcraft:spirit_mirror"
     },
+    "jugcraft:spliced_fluke_anchor": {
+      "numerator": 15619,
+      "denominator": 12,
+      "source": "recipe jugcraft:spliced_fluke_anchor"
+    },
+    "jugcraft:spliced_sailcloth_awning": {
+      "numerator": 58,
+      "denominator": 1,
+      "source": "recipe jugcraft:spliced_sailcloth_awning"
+    },
+    "jugcraft:split_claim_hatch": {
+      "numerator": 904,
+      "denominator": 9,
+      "source": "recipe jugcraft:split_claim_hatch"
+    },
     "jugcraft:spodumene": {
       "numerator": 80,
       "denominator": 1,
@@ -64637,6 +65437,11 @@
       "denominator": 1,
       "source": "recipe jugcraft:spruce_cabinet"
     },
+    "jugcraft:spruce_travel_coat": {
+      "numerator": 1,
+      "denominator": 1,
+      "source": "fallback (balance pending)"
+    },
     "jugcraft:spun_cobweb": {
       "numerator": 30,
       "denominator": 1,
@@ -64681,6 +65486,11 @@
       "numerator": 4,
       "denominator": 1,
       "source": "local decorative accounting"
+    },
+    "jugcraft:stable_harness_hook": {
+      "numerator": 130,
+      "denominator": 1,
+      "source": "recipe jugcraft:stable_harness_hook"
     },
     "jugcraft:stainless_fitting": {
       "numerator": 2176,
@@ -65927,6 +66737,11 @@
       "denominator": 1,
       "source": "recipe jugcraft:newest/stairworks/warped_terrace_stairs"
     },
+    "jugcraft:standing_kicksled": {
+      "numerator": 532,
+      "denominator": 1,
+      "source": "recipe jugcraft:standing_kicksled"
+    },
     "jugcraft:star_pinata": {
       "numerator": 129,
       "denominator": 4,
@@ -65936,6 +66751,11 @@
       "numerator": 1,
       "denominator": 1,
       "source": "fallback (balance pending)"
+    },
+    "jugcraft:starlight_parcel_fir": {
+      "numerator": 2490,
+      "denominator": 1,
+      "source": "recipe jugcraft:starlight_parcel_fir"
     },
     "jugcraft:station_battery": {
       "numerator": 8704,
@@ -71422,6 +72242,11 @@
       "denominator": 96,
       "source": "recipe jugcraft:switchgear_lineup"
     },
+    "jugcraft:swivel_spyglass": {
+      "numerator": 3865,
+      "denominator": 9,
+      "source": "recipe jugcraft:swivel_spyglass"
+    },
     "jugcraft:synthesis_converter": {
       "numerator": 265745,
       "denominator": 72,
@@ -71631,6 +72456,11 @@
       "numerator": 1,
       "denominator": 1,
       "source": "fallback (balance pending)"
+    },
+    "jugcraft:tarred_tow_rope": {
+      "numerator": 145,
+      "denominator": 32,
+      "source": "recipe jugcraft:tarred_tow_rope"
     },
     "jugcraft:tatami": {
       "numerator": 4,
@@ -71842,10 +72672,20 @@
       "denominator": 8,
       "source": "recipe jugcraft:ticket_booth"
     },
+    "jugcraft:tide_staff": {
+      "numerator": 737,
+      "denominator": 54,
+      "source": "recipe jugcraft:tide_staff"
+    },
     "jugcraft:tidebreaker": {
       "numerator": 1,
       "denominator": 1,
       "source": "fallback (balance pending)"
+    },
+    "jugcraft:tied_provision_sacks": {
+      "numerator": 72,
+      "denominator": 1,
+      "source": "recipe jugcraft:tied_provision_sacks"
     },
     "jugcraft:tilt_rotor_nacelle": {
       "numerator": 80251,
@@ -72077,6 +72917,11 @@
       "denominator": 9,
       "source": "recipe jugcraft:tool_rack"
     },
+    "jugcraft:top_hat_snowman": {
+      "numerator": 340,
+      "denominator": 1,
+      "source": "recipe jugcraft:top_hat_snowman"
+    },
     "jugcraft:tortilla": {
       "numerator": 2,
       "denominator": 3,
@@ -72097,10 +72942,40 @@
       "denominator": 1,
       "source": "recipe jugcraft:toss_ring"
     },
+    "jugcraft:tow_drive_wheel": {
+      "numerator": 20312,
+      "denominator": 9,
+      "source": "recipe jugcraft:tow_drive_wheel"
+    },
+    "jugcraft:tow_handle": {
+      "numerator": 667,
+      "denominator": 9,
+      "source": "recipe jugcraft:tow_handle"
+    },
+    "jugcraft:tow_stop_lever": {
+      "numerator": 1087,
+      "denominator": 12,
+      "source": "recipe jugcraft:tow_stop_lever"
+    },
+    "jugcraft:tow_summit_handle": {
+      "numerator": 3623,
+      "denominator": 12,
+      "source": "recipe jugcraft:tow_summit_handle"
+    },
     "jugcraft:town_commission_board": {
       "numerator": 296,
       "denominator": 3,
       "source": "recipe jugcraft:town_commission_board"
+    },
+    "jugcraft:toy_soldier_guard": {
+      "numerator": 8240,
+      "denominator": 9,
+      "source": "recipe jugcraft:toy_soldier_guard"
+    },
+    "jugcraft:tracked_snowbike_kit": {
+      "numerator": 8355,
+      "denominator": 4,
+      "source": "recipe jugcraft:tracked_snowbike_kit"
     },
     "jugcraft:training_screen": {
       "numerator": 44591,
@@ -73662,6 +74537,11 @@
       "denominator": 32,
       "source": "recipe jugcraft:newest/twigworks/yellow_silt_shingles"
     },
+    "jugcraft:twin_ski_snowmobile_kit": {
+      "numerator": 4193,
+      "denominator": 2,
+      "source": "recipe jugcraft:twin_ski_snowmobile_kit"
+    },
     "jugcraft:twined_pack_basket": {
       "numerator": 87,
       "denominator": 1,
@@ -73881,6 +74761,16 @@
       "numerator": 1,
       "denominator": 1,
       "source": "fallback (balance pending)"
+    },
+    "jugcraft:victorian_gas_lamp_post": {
+      "numerator": 81571,
+      "denominator": 72,
+      "source": "recipe jugcraft:victorian_gas_lamp_post"
+    },
+    "jugcraft:victorian_opal_lamp_post": {
+      "numerator": 326473,
+      "denominator": 288,
+      "source": "recipe jugcraft:victorian_opal_lamp_post"
     },
     "jugcraft:vinyl_floor": {
       "numerator": 1,
@@ -74192,6 +75082,11 @@
       "denominator": 1,
       "source": "recipe jugcraft:web_drape"
     },
+    "jugcraft:weighted_chart_table": {
+      "numerator": 11968,
+      "denominator": 9,
+      "source": "recipe jugcraft:weighted_chart_table"
+    },
     "jugcraft:weighted_stock": {
       "numerator": 272,
       "denominator": 1,
@@ -74271,6 +75166,11 @@
       "numerator": 1,
       "denominator": 4,
       "source": "recipe jugcraft:white_pumpkin_seeds"
+    },
+    "jugcraft:white_snow_pants": {
+      "numerator": 1,
+      "denominator": 1,
+      "source": "fallback (balance pending)"
     },
     "jugcraft:whiteboard": {
       "numerator": 640,
@@ -77532,6 +78432,11 @@
       "denominator": 4,
       "source": "recipe jugcraft:wooden_stock"
     },
+    "jugcraft:wooden_toboggan": {
+      "numerator": 481,
+      "denominator": 4,
+      "source": "recipe jugcraft:wooden_toboggan"
+    },
     "jugcraft:woodland_hunting_bow": {
       "numerator": 177,
       "denominator": 4,
@@ -77556,6 +78461,11 @@
       "numerator": 516,
       "denominator": 1,
       "source": "recipe jugcraft:starter_workshop/workshop_hammer"
+    },
+    "jugcraft:woven_yuletide_runner": {
+      "numerator": 481,
+      "denominator": 12,
+      "source": "recipe jugcraft:woven_yuletide_runner"
     },
     "jugcraft:wrought_iron_lattice": {
       "numerator": 1537,

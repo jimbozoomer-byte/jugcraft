@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"building","pattern":[" WR"," PF"," PP"],"key":{"W":"minecraft:white_dye","R":"minecraft:red_dye","F":"minecraft:iron_nugget","P":"minecraft:spruce_planks"},"result":{"id":"jugcraft:lantern_hill_start_gate","count":1}}

@@ -7,6 +7,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
@@ -21,6 +22,12 @@ public class CandyCacheBlock extends CandyBowlBlock {
 
 	public CandyCacheBlock(Properties properties) {
 		super(properties);
+	}
+
+	@Override
+	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+		// Nothing inside the hidden stump is visible.
+		builder.add(FACING, FILL);
 	}
 
 	@Override

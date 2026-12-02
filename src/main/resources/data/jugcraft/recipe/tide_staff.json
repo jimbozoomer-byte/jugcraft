@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"building","fabric:load_conditions":[{"condition":"jugcraft:feature_enabled","feature":"town"}],"pattern":["PW","PN","PW"],"key":{"P":"minecraft:stick","W":"minecraft:white_dye","N":"minecraft:iron_nugget"},"result":{"id":"jugcraft:tide_staff","count":3}}

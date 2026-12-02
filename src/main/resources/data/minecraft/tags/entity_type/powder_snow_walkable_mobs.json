@@ -1,6 +1,11 @@
 {
   "replace": false,
   "values": [
-    "jugcraft:icelandic_horse"
+    "jugcraft:icelandic_horse",
+    "jugcraft:tracked_snowbike",
+    "jugcraft:twin_ski_snowmobile",
+    "jugcraft:red_runner_sled",
+    "jugcraft:wooden_toboggan",
+    "jugcraft:standing_kicksled"
   ]
 }

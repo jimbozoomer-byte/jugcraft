@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"jugcraft:block/fishing_float_curtain"},"facing=east":{"model":"jugcraft:block/fishing_float_curtain","y":90},"facing=south":{"model":"jugcraft:block/fishing_float_curtain","y":180},"facing=west":{"model":"jugcraft:block/fishing_float_curtain","y":270}}}

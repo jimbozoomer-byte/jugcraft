@@ -1,0 +1,1 @@
+{"type":"minecraft:block","pools":[{"rolls":1,"condition":{"type":"minecraft:survives_explosion"},"entries":[{"type":"minecraft:item","name":"jugcraft:embossed_biscuit_panel"}]}],"random_sequence":"jugcraft:blocks/embossed_biscuit_panel"}

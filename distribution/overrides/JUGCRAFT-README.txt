@@ -24,6 +24,17 @@ The minimap is off by default on new installs; the fullscreen map still works.
 You can re-enable the minimap in Diorama settings. Existing choices are preserved.
 Diorama and Resourcify are not needed on dedicated servers.
 
+Windows client troubleshooting (Java 25 HotSpot)
+If the game closes with 0xC0000005 while opening, reloading resources, or exiting,
+open this Jugcraft instance's Settings > Java and memory > Java arguments. Append
+both options to the existing arguments, save, and relaunch the instance.
+
+-XX:+UnlockDiagnosticVMOptions -XX:+AlwaysPreTouchStacks
+
+This prepares each Java thread's stack pages at startup. The full client was
+tested with a 5120 MiB heap, Sodium and JEI, including two in-world resource
+reloads. The stack pages use native memory in addition to the Java heap.
+
 Use a launcher/server installer that honors the pack's client/server file flags.
 Client-only libraries are not required on a dedicated server. Opening the website
 alone or copying the standalone Jugcraft JAR does not download dependencies.

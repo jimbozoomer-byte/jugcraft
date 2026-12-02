@@ -235,6 +235,61 @@ public class TownGameTests {
 		helper.succeed();
 	}
 
+    @GameTest
+    public void winterNeedleworkSellsWearableClothes(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var player = helper.makeMockServerPlayerInLevel();
+        player.setGameMode(GameType.SURVIVAL);
+        var server = level.getServer();
+        var offered = new java.util.HashSet<String>();
+        var tailor = TownShops.get().shop("western_tailor");
+        var stall = TownShops.get().shop("square_haberdasher");
+        helper.assertTrue(tailor.sells().size() == 25 && stall.sells().size() == 4, "Both catalogs are stocked");
+        for (var shop : java.util.List.of(tailor, stall)) {
+            var customer = helper.makeMockServerPlayerInLevel();
+            customer.setGameMode(GameType.SURVIVAL);
+            var home = helper.absolutePos(new BlockPos(2, 2, 2));
+            var keeper = new Townsfolk(io.github.jimbozoomer.jugcraft.town.JugcraftTown.TOWNSFOLK, level) {
+                @Override protected long scheduleTime() { return 6000; }
+            };
+            keeper.setUp(new TownData.Spot(-1, "shopkeeper", shop.id(), "Test tailor", "shopkeeper_brown", home), home);
+            keeper.snapTo(Vec3.atBottomCenterOf(home));
+            level.addFreshEntity(keeper);
+            customer.snapTo(Vec3.atBottomCenterOf(home.south()));
+            keeper.talkTo(customer, InteractionHand.MAIN_HAND);
+            helper.assertTrue(customer.containerMenu instanceof ShopMenu, "Talking to the seller opens " + shop.id());
+            var menu = (ShopMenu) customer.containerMenu;
+            helper.assertTrue(menu.shop().id().equals(shop.id()) && menu.sales().equals(shop.sells()), "Whole catalog is accessible");
+            var last = menu.sales().getLast();
+            Jugs.add(server, customer.getUUID(), last.price());
+            helper.assertTrue(menu.clickMenuButton(customer, menu.sales().size()-1) && customer.getInventory().countItem(last.itemType()) == 1
+                    && Jugs.balance(server, customer.getUUID()) == 0, "Buy the last page's garment through the merchant");
+            customer.closeContainer();
+            keeper.discard();
+            for (var offer : shop.sells()) {
+                offered.add(offer.item());
+                player.getInventory().clearContent();
+                long before = Jugs.balance(server, player.getUUID());
+                Jugs.add(server, player.getUUID(), offer.price());
+                helper.assertTrue(ShopMenu.buy(player, offer), "Buy " + offer.item());
+                var stack = player.getMainHandItem();
+                helper.assertTrue(stack.is(offer.itemType()) && stack.getCount() == 1
+                        && Jugs.balance(server, player.getUUID()) == before, "One garment at its listed price");
+                var wearable = stack.get(DataComponents.EQUIPPABLE);
+                helper.assertTrue(wearable != null && wearable.assetId().isPresent(), "Binds a worn asset for " + offer.item());
+                player.setItemSlot(wearable.slot(), ItemStack.EMPTY);
+                player.gameMode.useItem(player, level, stack, InteractionHand.MAIN_HAND);
+                helper.assertTrue(player.getItemBySlot(wearable.slot()).is(offer.itemType()), "Wear " + offer.item() + " by use");
+            }
+        }
+        helper.assertTrue(offered.size() == 26, "26 distinct wearable products");
+        var spot = TownData.get().spots.stream().filter(s -> "square_haberdasher".equals(s.shop())).findFirst().orElseThrow();
+        var town = TownData.get();
+        helper.assertTrue(town.state(town.index(spot.pos().getX(), spot.pos().getY(), spot.pos().getZ()+1)).is(Blocks.LOOM),
+                "The square merchant faces the tailoring counter");
+        helper.succeed();
+    }
+
 	@GameTest
 	public void shopTradesCheckEverything(GameTestHelper helper) {
 		ServerPlayer player = helper.makeMockServerPlayerInLevel();
@@ -533,6 +588,7 @@ public class TownGameTests {
 				// The town stays as built once its chunks tick: no water spreading from the fountain or wells, no blocks
 				// falling or leaves decaying (decor sites aside). Only air and fluid are compared, since random ticks may
 				// rightly change other states (grass under a block, a crop's age).
+				io.github.jimbozoomer.jugcraft.town.ApartmentGameTests.addOpenGalleryExpectations(level, upperFloors);
 				String drift = drift(level, data, origin, chunks, sites, upperFloors);
 				// The townsfolk are in the world, each the one the town recorded for its place.
 				List<Townsfolk> people = recordedTownsfolk(level, state, places);

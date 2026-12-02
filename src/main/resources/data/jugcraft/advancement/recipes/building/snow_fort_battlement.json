@@ -1,0 +1,1 @@
+{"parent":"minecraft:recipes/root","criteria":{"found":{"trigger":"minecraft:inventory_changed","conditions":{"items":[{"items":"jugcraft:snow_fort_wall"}]}}},"rewards":{"recipes":["jugcraft:snow_fort_battlement"]}}

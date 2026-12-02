@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:pink_wool",
+    "minecraft:leather",
+    "minecraft:white_dye",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "jugcraft:coquette_ballet_stocking",
+    "count": 1
+  }
+}

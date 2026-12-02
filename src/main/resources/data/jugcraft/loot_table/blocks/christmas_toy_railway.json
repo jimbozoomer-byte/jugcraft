@@ -1,0 +1,1 @@
+{"type":"minecraft:block","pools":[{"rolls":1,"condition":{"type":"minecraft:all_of","terms":[{"type":"minecraft:survives_explosion"},{"type":"minecraft:match_block","blocks":"jugcraft:christmas_toy_railway","state":{"part":"0"}}]},"entries":[{"type":"minecraft:item","name":"jugcraft:christmas_toy_railway"}]}],"random_sequence":"jugcraft:blocks/christmas_toy_railway"}

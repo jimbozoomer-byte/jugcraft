@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "jugcraft:block/cottage_fluted_column"
+    },
+    "axis=x": {
+      "model": "jugcraft:block/cottage_fluted_column",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "jugcraft:block/cottage_fluted_column",
+      "x": 90
+    }
+  }
+}

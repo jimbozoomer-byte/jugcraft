@@ -34,6 +34,7 @@ final class ApartmentCommands {
 
     static void register() {
         ApartmentReclaim.register();
+        ApartmentTours.register();
         CommandRegistrationCallback.EVENT.register((dispatcher,r,e)->{
             var cmd=Commands.literal("apartment").executes(c -> list(c.getSource().getPlayerOrException(), 1));
             cmd.then(Commands.literal("list").executes(c -> list(c.getSource().getPlayerOrException(), 1))
@@ -43,7 +44,7 @@ final class ApartmentCommands {
             cmd.then(Commands.literal("desk").executes(c->desk(c.getSource().getPlayerOrException(),1))
                 .then(Commands.argument("page",IntegerArgumentType.integer(1)).executes(c->
                     desk(c.getSource().getPlayerOrException(),IntegerArgumentType.getInteger(c,"page")))));
-            for (var action:List.of("info","rent","renew","leave","remove","packout")) {
+            for (var action:List.of("info","rent","renew","leave","remove","packout","lock","unlock")) {
                 var sub=Commands.literal(action);
                 if (action.equals("remove") || action.equals("packout")) sub.requires(ServerUtilities::op);
                 sub.then(Commands.argument("room",StringArgumentType.word()).suggests((c,b)->{
@@ -75,10 +76,13 @@ final class ApartmentCommands {
             return InteractionResult.SUCCESS;
         });
         UseBlockCallback.EVENT.register(phase,(p,l,h,hit)->{
+            if(p instanceof ServerPlayer visitor && ApartmentPrivacy.lockedDoor(visitor,hit.getBlockPos()))
+                return InteractionResult.FAIL;
             if (!tool(p.getItemInHand(h))) return InteractionResult.PASS;
             if (p instanceof ServerPlayer sp && ServerUtilities.op(sp.createCommandSourceStack())) select(sp,hit.getBlockPos(),true);
             return InteractionResult.SUCCESS;
         });
+        ApartmentPrivacy.register();
         ServerTickEvents.END_SERVER_TICK.register(s->{
             if (s.overworld().getGameTime()%20!=0) return;
             for (var p:s.getPlayerList().getPlayers()) {
@@ -126,8 +130,8 @@ final class ApartmentCommands {
         var selection=selections.get(p.getUUID());
         if (p.level().dimension()!=Level.OVERWORLD || selection==null || selection.first==null || selection.second==null)
             return tell(p,"Select both interior corners in the Overworld first.",false);
-        if (!id.matches("[a-zA-Z0-9_-]{1,48}") || id.toLowerCase(Locale.ROOT).startsWith("west_"))
-            return tell(p,"Use a short unique apartment name. west_ is reserved for the western district.",false);
+        if (!id.matches("[a-zA-Z0-9_-]{1,48}") || id.toLowerCase(Locale.ROOT).matches("(west|inner)_.*"))
+            return tell(p,"Choose a short unique name outside the reserved west_ and inner_ city prefixes.",false);
         var a=selection.first; var b=selection.second;
         var lo=new BlockPos(Math.min(a.getX(),b.getX()),Math.min(a.getY(),b.getY()),Math.min(a.getZ(),b.getZ()));
         var hi=new BlockPos(Math.max(a.getX(),b.getX()),Math.max(a.getY(),b.getY()),Math.max(a.getZ(),b.getZ()));
@@ -136,6 +140,7 @@ final class ApartmentCommands {
             return tell(p,"Choose an interior up to 64 × 32 × 64 and 16,384 blocks in volume, inside the world border.",false);
         var data=ApartmentRentals.data(p.level()); var book=data.apartments;
         var room=new ApartmentBook.Room(id,lo,hi,price,false);
+        if (ApartmentLobbies.reserved(p.level(),room)) return tell(p,"This floor is a public apartment lobby.",false);
         if (book.rooms().stream().filter(r -> !r.generated).count()>=ApartmentBook.MAX_CUSTOM || !book.canAdd(room))
             return tell(p,"Overlapping interior, existing name, or the custom apartment limit was reached.",false);
         for (long key:ApartmentBook.chunksFor(room))
@@ -152,7 +157,8 @@ final class ApartmentCommands {
         return room.id+" · "+room.price+" Jugs/week · "+status;
     }
     private static int list(ServerPlayer p, int requestedPage) {
-        var rooms = ApartmentRentals.data(p.level()).apartments.rooms();
+        var rooms = ApartmentRentals.data(p.level()).apartments.rooms().stream().filter(r ->
+            !ApartmentLobbies.reserved(p.level(),r) || p.getUUID().equals(r.tenant)).toList();
         listingPage(rooms, p.blockPosition(), p.getUUID(), System.currentTimeMillis(), requestedPage).forEach(p::sendSystemMessage);
         return 1;
     }
@@ -164,8 +170,9 @@ final class ApartmentCommands {
     static int desk(ServerPlayer player,int page) {
         var manager=DistrictResidents.managerNear(player);
         if(manager==null) return tell(player,"Speak to an apartment manager in a court lobby.",false);
+        if (ApartmentTours.open(player,manager,null,(int)Math.min((page-1L)*ROOMS_PER_PAGE,Integer.MAX_VALUE))) return 1;
         var rooms=ApartmentRentals.data(player.level()).apartments.rooms().stream()
-            .filter(r->servedBy(manager,r)).toList();
+            .filter(r->servedBy(manager,r) && !ApartmentLobbies.reserved(player.level(),r)).toList();
         long now=System.currentTimeMillis();
         long available=rooms.stream().filter(r->r.available(now)).count();
         player.sendSystemMessage(Component.literal(manager.name()+" · "+available+" of "+rooms.size()+
@@ -174,8 +181,9 @@ final class ApartmentCommands {
         return 1;
     }
 
-    private static boolean servedBy(DistrictResidents.Post manager,ApartmentBook.Room room) {
-        return manager!=null && room.generated && room.id.startsWith("west_"+manager.variant()+"_");
+    static boolean servedBy(DistrictResidents.Post manager,ApartmentBook.Room room) {
+        return manager!=null && room.generated && room.id.startsWith(
+                manager.original() ? "inner_"+manager.variant()+"_" : "west_"+manager.variant()+"_");
     }
 
     private static List<Component> listingPage(Collection<ApartmentBook.Room> rooms, BlockPos position, UUID viewer,
@@ -259,7 +267,12 @@ final class ApartmentCommands {
                     && !ApartmentRentals.key(p.level().getBlockState(e.getKey())).equals(e.getValue()))) data.setDirty();
         }
         if (action.equals("info")) {
-            String operation=room.available(now)?"rent":p.getUUID().equals(room.tenant)?"renew":null;
+            String operation=ApartmentLobbies.reserved(p.level(),room)?null:room.available(now)?"rent":p.getUUID().equals(room.tenant)?"renew":null;
+            if (operation!=null && !room.packing) {
+                var manager=DistrictResidents.managerNear(p);
+                if ((servedBy(manager,room) || room.near(p.blockPosition()))
+                        && ApartmentTours.open(p,servedBy(manager,room)?manager:null,room,0)) return 1;
+            }
             var message=Component.literal(describe(room,p.getUUID(),now)+" · Overworld "+room.lo.toShortString()
                 +". Furnish free interior space with chairs, tables, cabinets, carpet, bookshelves or lamps. Your own barrel is private. Only items you place may be removed.");
             if (operation!=null) message.append(Component.literal(" ["+(operation.equals("rent")?"Rent":"Renew")+" for "+room.price+" Jugs]")
@@ -276,20 +289,37 @@ final class ApartmentCommands {
         }
         if (room.packing) return tell(p,"Staff are packing this apartment. Use /apartment reclaim near it once finished.",false);
         if (p.isSpectator() || !p.isAlive()) return tell(p,"Leave spectator mode and respawn to manage a lease.",false);
+        if(action.equals("lock") || action.equals("unlock")) {
+            if(!room.active(p.getUUID(),now)) return tell(p,"Only the current tenant can change this lock.",false);
+            room.locked=action.equals("lock"); data.setDirty();
+            return tell(p,room.id+(room.locked?" is locked.":" is unlocked."),true);
+        }
         if (action.equals("leave")) {
             if (!p.getUUID().equals(room.tenant)) return tell(p,"You do not rent this room.",false);
             if (!room.furniture.isEmpty()) return tell(p,"Pack your "+room.furniture.size()+" remaining furnishings first. You can retrieve them after expiry.",false);
-            room.tenant=null; room.until=0L; data.setDirty();
+            room.tenant=null; room.until=0L; room.locked=false; room.tenantName=""; data.setDirty();
             return tell(p,"Moved out of "+room.id+". Unused time is surrendered.",true);
         }
-        if (action.equals("rent") && (p.level().dimension()!=Level.OVERWORLD ||
-                !room.near(p.blockPosition()) && !servedBy(DistrictResidents.managerNear(p),room)))
-            return tell(p,"Visit this apartment or its court manager to rent it. Overworld "+room.lo.toShortString()+".",false);
-        if (room.generated && !WesternDistrict.progress(p.level().getServer().overworld()).phase().equals("installed"))
-            return tell(p,"Apartment rentals are paused while the district is being installed or restored.",false);
-        var problem=data.apartments.pay(data,room,p.getUUID(),action.equals("renew"),now);
-        if (problem!=null) return tell(p,problem,false);
+        var error=payLease(p,room,action.equals("renew"),now);
+        if (error!=null) return tell(p,error,false);
         return tell(p,"Paid "+room.price+" Jugs. "+describe(room,p.getUUID(),now)+". Use /apartment renew "+room.id+" to extend.",true);
     }
-}
 
+    static String payLease(ServerPlayer p,ApartmentBook.Room room,boolean renew,long now) {
+        if (p.isSpectator() || !p.isAlive()) return "Leave spectator mode and respawn to manage a lease.";
+        if (ApartmentLobbies.reserved(p.level().getServer().overworld(),room))
+            return "This floor is reserved for the public lobby. Existing paid time and furniture retrieval are preserved.";
+        if (!renew && (p.level().dimension()!=Level.OVERWORLD ||
+                !room.near(p.blockPosition()) && !servedBy(DistrictResidents.managerNear(p),room)))
+            return "Visit this apartment or its court manager to rent it. Overworld "+room.lo.toShortString()+".";
+        if (room.generated && room.id.startsWith("west_") && !WesternDistrict.progress(p.level().getServer().overworld()).phase().equals("installed"))
+            return "Apartment rentals are paused while the district is being installed or restored.";
+        if (room.generated && room.id.startsWith("inner_") && TownState.get(p.level().getServer().overworld()).apartmentPhase!=InnerApartments.OPEN)
+            return "South Square Inn rentals will open when the apartment installation finishes.";
+        var data=ApartmentRentals.data(p.level());
+        var problem=data.apartments.pay(data,room,p.getUUID(),renew,now);
+        if (problem!=null) return problem;
+        room.tenantName=p.getGameProfile().name(); data.setDirty();
+        return null;
+    }
+}

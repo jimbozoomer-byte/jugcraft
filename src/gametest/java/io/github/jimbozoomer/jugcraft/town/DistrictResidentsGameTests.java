@@ -33,12 +33,16 @@ public final class DistrictResidentsGameTests {
         var state=TownState.get(level);
         DistrictResidents.maintain(level);
         DistrictResidents.maintain(level);
-        for(var p:DistrictResidents.POSTS) if(!p.original() && (p.id()<=19 || WesternDistrict.guildShopsOpen(level))) {
+        for(var p:DistrictResidents.POSTS) if(!p.original() && DistrictResidents.available(level,p) && (p.guild()==null || WesternDistrict.guildShopsOpen(level))) {
             var id=DistrictResidents.identity(p,origin,token);
             if(!(level.getEntity(id) instanceof Townsfolk npc) || !id.equals(state.townsperson(p.rosterKey())) ||
                     !DistrictResidents.belongsToInstallation(npc,origin,token))
                 throw new AssertionError("Missing installed resident "+p.name()+" at "+origin.offset(p.local()));
-            if(!DistrictResidents.canStand(level,origin.offset(p.local().offset(p.patrol()))))
+            var post=origin.offset(p.local());
+            if(p.job()==DistrictResidents.Job.MANAGER && level.getBlockState(post).getBlock() instanceof local.peepo.CompanionStool) {
+                if(!(npc.getVehicle() instanceof io.github.jimbozoomer.jugcraft.agriculture.Seat))
+                    throw new AssertionError("Manager is not seated at "+post);
+            } else if(!DistrictResidents.canStand(level,origin.offset(p.local().offset(p.patrol()))))
                 throw new AssertionError("Blocked post or patrol destination for "+p.name());
         }
         var manager=(Townsfolk)level.getEntity(DistrictResidents.identity(DistrictResidents.post(8),origin,token));

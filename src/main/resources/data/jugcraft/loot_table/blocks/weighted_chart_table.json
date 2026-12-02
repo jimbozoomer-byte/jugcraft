@@ -1,0 +1,1 @@
+{"type":"minecraft:block","pools":[{"rolls":1,"condition":{"type":"minecraft:survives_explosion"},"entries":[{"type":"minecraft:item","name":"jugcraft:weighted_chart_table"}]}],"random_sequence":"jugcraft:blocks/weighted_chart_table"}

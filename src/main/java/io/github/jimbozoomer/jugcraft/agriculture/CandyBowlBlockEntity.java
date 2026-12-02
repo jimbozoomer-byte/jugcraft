@@ -50,6 +50,7 @@ public class CandyBowlBlockEntity extends BlockEntity {
 	private @Nullable UUID owner;
 	private long groupsNight = Long.MIN_VALUE;
 	private int groups;
+	private boolean refreshDisplayOnLoad;
 
 	public CandyBowlBlockEntity(BlockPos pos, BlockState state) {
 		super(JugcraftAgriculture.CANDY_BOWL_ENTITY, pos, state);
@@ -155,6 +156,10 @@ public class CandyBowlBlockEntity extends BlockEntity {
 	}
 
 	void serverTick(ServerLevel level) {
+		if (refreshDisplayOnLoad) {
+			refreshDisplayOnLoad = false;
+			updateDisplay();
+		}
 		if (Math.floorMod(level.getGameTime() + worldPosition.asLong(), TrickOrTreaters.CHECK_TICKS) == 0) {
 			TrickOrTreaters.maybeVisit(level, worldPosition, this);
 		}
@@ -181,11 +186,18 @@ public class CandyBowlBlockEntity extends BlockEntity {
 
 	private void changed() {
 		setChanged();
+		updateDisplay();
+	}
+
+	private void updateDisplay() {
 		if (level != null && !level.isClientSide()) {
 			BlockState state = getBlockState();
-			int fill = fillLevel();
-			if (state.getValue(CandyBowlBlock.FILL) != fill) {
-				level.setBlock(worldPosition, state.setValue(CandyBowlBlock.FILL, fill), Block.UPDATE_ALL);
+			BlockState next = state.setValue(CandyBowlBlock.FILL, fillLevel());
+			if (state.hasProperty(CandyBowlBlock.SWEETS)) {
+				next = next.setValue(CandyBowlBlock.SWEETS, ChristmasBowlCandy.visibleKinds(treats));
+			}
+			if (next != state) {
+				level.setBlock(worldPosition, next, Block.UPDATE_ALL);
 			}
 		}
 	}
@@ -203,6 +215,7 @@ public class CandyBowlBlockEntity extends BlockEntity {
 	@Override
 	protected void loadAdditional(ValueInput input) {
 		super.loadAdditional(input);
+		refreshDisplayOnLoad = true;
 		treats.clear();
 		input.read("treats", ItemStack.CODEC.listOf()).ifPresent(list -> {
 			int room = CAPACITY;

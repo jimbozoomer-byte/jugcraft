@@ -30,6 +30,9 @@ BIOMES = [
 ] + [f"jugcraft:{name}" for name, info in __import__("biomes").BIOMES.items() if info["seasons"]] + [
     f"jugcraft:{name}" for name in landscape_kinds.SEASONS]
 
+# Two temperate landscapes retain their distinctive summer palette and existing precipitation.
+COLOR_ONLY = ["jugcraft:landscape_ominous_woods", "jugcraft:landscape_origin_valley"]
+
 TAG = "jugcraft:has_seasons"
 
 # Jugcraft biomes with mild winters ("winter_snow": False in tools/biomes.py, MILD in tools/landscape_kinds.py) keep
@@ -37,6 +40,8 @@ TAG = "jugcraft:has_seasons"
 WINTER_SNOW = [biome for biome in BIOMES
                if __import__("biomes").BIOMES.get(biome.removeprefix("jugcraft:"), {}).get("winter_snow", True)
                and biome.removeprefix("jugcraft:") not in landscape_kinds.MILD] + ["minecraft:pale_garden"]
+
+BIOMES = BIOMES + COLOR_ONLY
 
 WINTER_SNOW_TAG = "jugcraft:has_winter_snow"
 

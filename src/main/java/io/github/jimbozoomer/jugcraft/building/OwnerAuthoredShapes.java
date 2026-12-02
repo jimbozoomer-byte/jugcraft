@@ -10,7 +10,7 @@ import net.minecraft.world.phys.shapes.*;
 final class OwnerAuthoredShapes {
     private final Map<BlockState, VoxelShape> states = new HashMap<>();
     OwnerAuthoredShapes(Block block, JsonObject variants) {
-        Map<JsonArray, VoxelShape> compiled = new HashMap<>();
+        AuthoredBoxShapes compiled = AuthoredBoxShapes.forBlock();
         for (BlockState state : block.getStateDefinition().getPossibleStates()) {
             VoxelShape shape = Shapes.empty(); int matches = 0;
             for (var entry : variants.entrySet()) {
@@ -23,23 +23,12 @@ final class OwnerAuthoredShapes {
                             || !state.getValue(property).equals(property.getValue(bits[1]).orElseThrow())) { match = false; break; }
                 }
                 if (!match) continue;
-                VoxelShape part = compiled.computeIfAbsent(entry.getValue().getAsJsonArray(), OwnerAuthoredShapes::compile);
+                VoxelShape part = compiled.get(entry.getValue().getAsJsonArray());
                 shape = matches++ == 0 ? part : Shapes.joinUnoptimized(shape, part, BooleanOp.OR);
             }
             if (matches == 0) throw new IllegalStateException("No supplied architectural shape for " + state);
             states.put(state, matches == 1 ? shape : shape.optimize());
         }
-    }
-    private static VoxelShape compile(JsonArray boxes) {
-        VoxelShape shape = Shapes.empty();
-        for (JsonElement element : boxes) {
-            JsonArray box = element.getAsJsonArray();
-            shape = Shapes.joinUnoptimized(shape, Block.box(box.get(0).getAsDouble(), box.get(1).getAsDouble(), box.get(2).getAsDouble(),
-                box.get(3).getAsDouble(), box.get(4).getAsDouble(), box.get(5).getAsDouble()), BooleanOp.OR);
-        }
-        // Optimize once, not after every mesh cuboid. Manual/connection states
-        // sharing a supplied mesh also share the immutable compiled shape.
-        return shape.optimize();
     }
     VoxelShape get(BlockState state) { return states.getOrDefault(state, Shapes.block()); }
 }

@@ -59,14 +59,31 @@ public final class BotanicalEquipment {
                 }
             }finally{CLEARING.remove(p.getUUID());}
         });
-        // InventoryTick only covers equipped slots on this platform. Scan each carried stack once.
-        ServerTickEvents.END_SERVER_TICK.register(server->{for(var p:server.getPlayerList().getPlayers()){
-            if(!p.isAlive()||p.isSpectator())continue;BotanicalManaItems.tick(p);BotanicalArmor.tick(p);
-            for(int i=0;i<p.getInventory().getContainerSize();i++){
-                var s=p.getInventory().getItem(i);BotanicalHalos.tick(p,s);BotanicalUtilityItems.tick(p,s);BotanicalBlackHole.tick(p,s);
-                if(s.getDamageValue()>0&&s.getItem() instanceof ManaGear gear&&gear.manaCost()>0&&pay(p,gear.manaCost()*2))s.setDamageValue(s.getDamageValue()-1);
+        ServerTickEvents.END_SERVER_TICK.register(server -> server.getPlayerList().getPlayers().forEach(BotanicalEquipment::tickCarried));
+    }
+
+    static void tickCarried(ServerPlayer player) {
+        if (!player.isAlive() || player.isSpectator()) return;
+        boolean halfSecond = player.tickCount % 10 == 0;
+        boolean second = player.tickCount % 20 == 0;
+        if (halfSecond) {
+            BotanicalManaItems.tick(player);
+            BotanicalArmor.tick(player);
+        }
+        // InventoryTick only covers equipped slots. Damaged mana gear also repairs in the pack every tick.
+        var inventory = player.getInventory();
+        for (int i = 0; i < inventory.getContainerSize(); i++) {
+            var stack = inventory.getItem(i);
+            if (stack.isEmpty()) continue;
+            if (second) {
+                BotanicalHalos.tick(player, stack);
+                BotanicalUtilityItems.tick(player, stack);
             }
-        }});
+            if (halfSecond) BotanicalBlackHole.tick(player, stack);
+            if (stack.getItem() instanceof ManaGear gear && stack.getDamageValue() > 0 && gear.manaCost() > 0 && pay(player, gear.manaCost() * 2)) {
+                stack.setDamageValue(stack.getDamageValue() - 1);
+            }
+        }
     }
     private static InteractionResult plant(UseOnContext context,boolean torch){
         if(!(context.getPlayer() instanceof ServerPlayer player))return InteractionResult.PASS;

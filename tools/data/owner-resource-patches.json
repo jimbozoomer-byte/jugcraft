@@ -95353,7 +95353,7 @@
             },
             {
               "type": "minecraft:single",
-              "resource": "jugcraft:entity/jimtafacts/robots/fluidCarrier"
+              "resource": "jugcraft:entity/jimtafacts/robots/fluid_carrier"
             },
             {
               "type": "minecraft:single",
@@ -95365,7 +95365,7 @@
             },
             {
               "type": "minecraft:single",
-              "resource": "jugcraft:entity/jimtafacts/robots/leaveCutter"
+              "resource": "jugcraft:entity/jimtafacts/robots/leafcutter"
             },
             {
               "type": "minecraft:single",
@@ -130481,7 +130481,7 @@
             },
             {
               "type": "minecraft:single",
-              "resource": "jugcraft:entity/jimtafacts/robots/fluidCarrier"
+              "resource": "jugcraft:entity/jimtafacts/robots/fluid_carrier"
             },
             {
               "type": "minecraft:single",
@@ -130493,7 +130493,7 @@
             },
             {
               "type": "minecraft:single",
-              "resource": "jugcraft:entity/jimtafacts/robots/leaveCutter"
+              "resource": "jugcraft:entity/jimtafacts/robots/leafcutter"
             },
             {
               "type": "minecraft:single",
@@ -165455,6 +165455,416 @@
             "jugcraft:ars_additions_stabilized_warp_index",
             "jugcraft:jugtania_goddess_charm",
             "jugcraft:jugtania_diva_charm"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "data/c/tags/block/glass_blocks.json",
+      "phase": "final",
+      "provenance": "Authored Scrapwater, frosted windows and winter building kits. Keep their material memberships after the shared tag writers.",
+      "changes": [
+        {
+          "op": "append_values",
+          "path": [
+            "values"
+          ],
+          "before": [],
+          "after": [
+            "jugcraft:rime_glass",
+            "jugcraft:rime_oak_window",
+            "jugcraft:rime_abbey_glass"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "data/minecraft/tags/block/fence_gates.json",
+      "phase": "final",
+      "provenance": "Authored Scrapwater, frosted windows and winter building kits. Keep their material memberships after the shared tag writers.",
+      "changes": [
+        {
+          "op": "append_values",
+          "path": [
+            "values"
+          ],
+          "before": [],
+          "after": [
+            "jugcraft:antler_stall_gate"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "data/minecraft/tags/block/impermeable.json",
+      "phase": "final",
+      "provenance": "Authored Scrapwater, frosted windows and winter building kits. Keep their material memberships after the shared tag writers.",
+      "changes": [
+        {
+          "op": "append_values",
+          "path": [
+            "values"
+          ],
+          "before": [],
+          "after": [
+            "jugcraft:rime_glass",
+            "jugcraft:rime_oak_window",
+            "jugcraft:rime_abbey_glass"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "data/minecraft/tags/block/mineable/axe.json",
+      "phase": "final",
+      "provenance": "Authored Scrapwater, frosted windows and winter building kits. Keep their material memberships after the shared tag writers.",
+      "changes": [
+        {
+          "op": "append_values",
+          "path": [
+            "values"
+          ],
+          "before": [],
+          "after": [
+            "jugcraft:salvage_tun",
+            "jugcraft:split_claim_hatch",
+            "jugcraft:hanging_key_sign",
+            "jugcraft:claim_tag_rail",
+            "jugcraft:green_seam_crate",
+            "jugcraft:rope_bound_pile_sleeve",
+            "jugcraft:bottle_pigeonholes",
+            "jugcraft:crooked_amber_sash",
+            "jugcraft:fish_lot_tray",
+            "jugcraft:forwarding_box",
+            "jugcraft:hanging_bottle_sign",
+            "jugcraft:hanging_spool_sign",
+            "jugcraft:hanging_wrench_sign",
+            "jugcraft:header_keg",
+            "jugcraft:hull_rib_bar_front",
+            "jugcraft:mess_table",
+            "jugcraft:open_ballast_bin",
+            "jugcraft:parrot_perch",
+            "jugcraft:salt_worn_hull_boards",
+            "jugcraft:salt_worn_hull_slab",
+            "jugcraft:salt_worn_hull_stairs",
+            "jugcraft:tide_staff",
+            "jugcraft:weighted_chart_table",
+            "jugcraft:sounding_ledger",
+            "jugcraft:snow_brick_mould",
+            "jugcraft:snow_fort_crawl_hatch",
+            "jugcraft:antler_stall_gate",
+            "jugcraft:reindeer_feed_bin",
+            "jugcraft:stable_harness_hook",
+            "jugcraft:embossed_biscuit_panel"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "data/minecraft/tags/block/mineable/pickaxe.json",
+      "phase": "final",
+      "provenance": "Authored Scrapwater, frosted windows and winter building kits. Keep their material memberships after the shared tag writers.",
+      "changes": [
+        {
+          "op": "append_values",
+          "path": [
+            "values"
+          ],
+          "before": [],
+          "after": [
+            "jugcraft:kiln_red_corrugated_sheet",
+            "jugcraft:aged_green_corrugated_sheet",
+            "jugcraft:riveted_iron_plating",
+            "jugcraft:goblin_salvage_crawler",
+            "jugcraft:goblin_heavy_recovery_crawler",
+            "jugcraft:patch_pane_lantern",
+            "jugcraft:riveted_knee_brace",
+            "jugcraft:bilge_pump_outlet",
+            "jugcraft:crawler_tread_rack",
+            "jugcraft:freight_stencil_plate",
+            "jugcraft:freight_stencil_plate_cog",
+            "jugcraft:freight_stencil_plate_fish",
+            "jugcraft:rivet_bucking_bench",
+            "jugcraft:scrap_flashing",
+            "jugcraft:snatch_block_hook",
+            "jugcraft:spliced_fluke_anchor",
+            "jugcraft:swivel_spyglass",
+            "jugcraft:brass_stall_nameplate",
+            "jugcraft:chocolate_roof_tiles",
+            "jugcraft:chocolate_roof_slab",
+            "jugcraft:chocolate_roof_stairs",
+            "jugcraft:piped_icing_corner",
+            "jugcraft:peppermint_door_handle"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "data/minecraft/tags/block/mineable/shovel.json",
+      "phase": "final",
+      "provenance": "Authored Scrapwater, frosted windows and winter building kits. Keep their material memberships after the shared tag writers.",
+      "changes": [
+        {
+          "op": "append_values",
+          "path": [
+            "values"
+          ],
+          "before": [],
+          "after": [
+            "jugcraft:snow_fort_wall",
+            "jugcraft:snow_fort_corner",
+            "jugcraft:snow_fort_tunnel",
+            "jugcraft:snow_fort_battlement"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "data/minecraft/tags/block/slabs.json",
+      "phase": "final",
+      "provenance": "Authored Scrapwater, frosted windows and winter building kits. Keep their material memberships after the shared tag writers.",
+      "changes": [
+        {
+          "op": "append_values",
+          "path": [
+            "values"
+          ],
+          "before": [],
+          "after": [
+            "jugcraft:chocolate_roof_slab"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "data/minecraft/tags/block/stairs.json",
+      "phase": "final",
+      "provenance": "Authored Scrapwater, frosted windows and winter building kits. Keep their material memberships after the shared tag writers.",
+      "changes": [
+        {
+          "op": "append_values",
+          "path": [
+            "values"
+          ],
+          "before": [],
+          "after": [
+            "jugcraft:chocolate_roof_stairs"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "data/minecraft/tags/block/wooden_trapdoors.json",
+      "phase": "final",
+      "provenance": "Authored Scrapwater, frosted windows and winter building kits. Keep their material memberships after the shared tag writers.",
+      "changes": [
+        {
+          "op": "append_values",
+          "path": [
+            "values"
+          ],
+          "before": [],
+          "after": [
+            "jugcraft:snow_fort_crawl_hatch"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "data/minecraft/tags/item/fence_gates.json",
+      "phase": "final",
+      "provenance": "Authored Scrapwater, frosted windows and winter building kits. Keep their material memberships after the shared tag writers.",
+      "changes": [
+        {
+          "op": "append_values",
+          "path": [
+            "values"
+          ],
+          "before": [],
+          "after": [
+            "jugcraft:antler_stall_gate"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "data/minecraft/tags/item/slabs.json",
+      "phase": "final",
+      "provenance": "Authored Scrapwater, frosted windows and winter building kits. Keep their material memberships after the shared tag writers.",
+      "changes": [
+        {
+          "op": "append_values",
+          "path": [
+            "values"
+          ],
+          "before": [],
+          "after": [
+            "jugcraft:chocolate_roof_slab"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "data/minecraft/tags/item/stairs.json",
+      "phase": "final",
+      "provenance": "Authored Scrapwater, frosted windows and winter building kits. Keep their material memberships after the shared tag writers.",
+      "changes": [
+        {
+          "op": "append_values",
+          "path": [
+            "values"
+          ],
+          "before": [],
+          "after": [
+            "jugcraft:chocolate_roof_stairs"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "data/minecraft/tags/item/wooden_trapdoors.json",
+      "phase": "final",
+      "provenance": "Authored Scrapwater, frosted windows and winter building kits. Keep their material memberships after the shared tag writers.",
+      "changes": [
+        {
+          "op": "append_values",
+          "path": [
+            "values"
+          ],
+          "before": [],
+          "after": [
+            "jugcraft:snow_fort_crawl_hatch"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "data/minecraft/tags/block/mineable/axe.json",
+      "phase": "final",
+      "provenance": "Candy Cavity entries from the supplied jims caves/data/minecraft/tags/blocks/mineable/axe.json, adapted to registered Jugcraft IDs.",
+      "changes": [
+        {
+          "op": "append_values",
+          "path": [
+            "values"
+          ],
+          "before": [],
+          "after": [
+            "jugcraft:cavern_cookie_block",
+            "jugcraft:cavern_wafer_cookie_block",
+            "jugcraft:cavern_wafer_cookie_stairs",
+            "jugcraft:cavern_wafer_cookie_slab",
+            "jugcraft:cavern_wafer_cookie_wall",
+            "jugcraft:cavern_licoroot",
+            "jugcraft:diagonal_cavern_wafer_cookie_wall"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "data/minecraft/tags/block/mineable/hoe.json",
+      "phase": "final",
+      "provenance": "Candy Cavity entries from the supplied jims caves/data/minecraft/tags/blocks/mineable/hoe.json, adapted to registered Jugcraft IDs.",
+      "changes": [
+        {
+          "op": "append_values",
+          "path": [
+            "values"
+          ],
+          "before": [],
+          "after": [
+            "jugcraft:cavern_gummy_ring_red",
+            "jugcraft:cavern_gummy_ring_green",
+            "jugcraft:cavern_gummy_ring_yellow",
+            "jugcraft:cavern_gummy_ring_blue",
+            "jugcraft:cavern_gummy_ring_pink",
+            "jugcraft:cavern_sweet_puff",
+            "jugcraft:cavern_sprinkles",
+            "jugcraft:cavern_block_of_frosting",
+            "jugcraft:cavern_block_of_vanilla_frosting",
+            "jugcraft:cavern_block_of_chocolate_frosting",
+            "jugcraft:cavern_licoroot_vine",
+            "jugcraft:cavern_licoroot_sprout",
+            "jugcraft:cavern_giant_sweetberry",
+            "jugcraft:cavern_lollipop_bunch",
+            "jugcraft:cavern_sundrop"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "data/minecraft/tags/block/mineable/shovel.json",
+      "phase": "final",
+      "provenance": "Candy Cavity entries from the supplied jims caves/data/minecraft/tags/blocks/mineable/shovel.json, adapted to registered Jugcraft IDs.",
+      "changes": [
+        {
+          "op": "append_values",
+          "path": [
+            "values"
+          ],
+          "before": [],
+          "after": [
+            "jugcraft:cavern_block_of_chocolate",
+            "jugcraft:cavern_block_of_frosted_chocolate",
+            "jugcraft:cavern_cake_layer",
+            "jugcraft:cavern_dough_block",
+            "jugcraft:cavern_vanilla_ice_cream",
+            "jugcraft:cavern_chocolate_ice_cream",
+            "jugcraft:cavern_sweetberry_ice_cream",
+            "jugcraft:cavern_gingerbread_block",
+            "jugcraft:cavern_gingerbread_stairs",
+            "jugcraft:cavern_gingerbread_slab",
+            "jugcraft:cavern_gingerbread_wall",
+            "jugcraft:cavern_gingerbread_door",
+            "jugcraft:cavern_gingerbread_bricks",
+            "jugcraft:cavern_gingerbread_brick_wall",
+            "jugcraft:cavern_gingerbread_brick_stairs",
+            "jugcraft:cavern_gingerbread_brick_slab",
+            "jugcraft:cavern_gingerbarrel",
+            "jugcraft:cavern_frosted_gingerbread_block",
+            "jugcraft:cavern_frosted_gingerbread_stairs",
+            "jugcraft:cavern_frosted_gingerbread_slab",
+            "jugcraft:cavern_frosted_gingerbread_wall",
+            "jugcraft:cavern_frosted_gingerbread_door",
+            "jugcraft:cavern_frosted_gingerbread_bricks",
+            "jugcraft:cavern_frosted_gingerbread_brick_wall",
+            "jugcraft:cavern_frosted_gingerbread_brick_stairs",
+            "jugcraft:cavern_frosted_gingerbread_brick_slab",
+            "jugcraft:cavern_confection_oven",
+            "jugcraft:diagonal_cavern_frosted_gingerbread_brick_wall",
+            "jugcraft:diagonal_cavern_frosted_gingerbread_wall",
+            "jugcraft:diagonal_cavern_gingerbread_brick_wall",
+            "jugcraft:diagonal_cavern_gingerbread_wall"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "data/minecraft/tags/block/mineable/pickaxe.json",
+      "phase": "final",
+      "provenance": "Candy Cavity entries from the supplied jims caves/data/minecraft/tags/blocks/mineable/pickaxe.json, adapted to registered Jugcraft IDs.",
+      "changes": [
+        {
+          "op": "append_values",
+          "path": [
+            "values"
+          ],
+          "before": [],
+          "after": [
+            "jugcraft:cavern_small_peppermint",
+            "jugcraft:cavern_large_peppermint",
+            "jugcraft:cavern_block_of_polished_chocolate",
+            "jugcraft:cavern_block_of_chiseled_chocolate",
+            "jugcraft:cavern_candy_cane",
+            "jugcraft:cavern_candy_cane_block",
+            "jugcraft:cavern_chiseled_candy_cane_block",
+            "jugcraft:cavern_stripped_candy_cane_block",
+            "jugcraft:cavern_candy_cane_pole",
+            "jugcraft:cavern_stripped_candy_cane_pole",
+            "#jugcraft:cavern_rock_candies",
+            "jugcraft:cavern_sugar_glass",
+            "jugcraft:cavern_frostmint",
+            "jugcraft:boiled_sweet_window"
           ]
         }
       ]

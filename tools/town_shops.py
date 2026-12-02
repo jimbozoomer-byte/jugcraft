@@ -21,11 +21,13 @@ white wool (32 for 1) let daylight collectors mint Jugs the same way, at 2,048 a
 import json
 from pathlib import Path
 import deepstead_shop_goods as guild
+import winter_wardrobe as tailoring
 
 # The server-owned convenience catalogue: the items transmutation may form (concordance/assay/TabletOutputs.java).
 TABLET_OUTPUTS = Path(__file__).resolve().parents[1] / "src/main/resources/data/jugcraft/tags/item/tablet_outputs.json"
 
 SHOPS = {
+    **{key: {"name": name, "sells": tailoring.offers(key), "buys": []} for key,name in tailoring.SHOPS.items()},
     **{shop: {"name": guild.SHOPS[shop], "sells": [["jugcraft:"+key, count, price] for key,count,price,_,_ in stock], "buys": []}
        for shop,stock in guild.STOCK.items()},
     "deepstead_lampwright": {

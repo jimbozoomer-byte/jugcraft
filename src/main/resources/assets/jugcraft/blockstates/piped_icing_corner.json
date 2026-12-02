@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"jugcraft:block/piped_icing_corner"},"facing=east":{"model":"jugcraft:block/piped_icing_corner","y":90},"facing=south":{"model":"jugcraft:block/piped_icing_corner","y":180},"facing=west":{"model":"jugcraft:block/piped_icing_corner","y":270}}}

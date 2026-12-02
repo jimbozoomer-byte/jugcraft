@@ -92,3 +92,13 @@ Owner request, 3 November 2026: make the pet inventory feel like a polished Mine
   - the panel fitting a 640 × 480 window;
   - screenshots at each step.
 - Still to run: compilation, these client tests, and a human look at the screenshots, at GUI scales 2–4.
+
+## Companion Journal — November 22
+
+Open **Pets** from inventory or use `/pets`. The left page lists owned companions with their model, name, species and level. The selected model stands in a pine clearing on the right. Its four illustrated order buttons change Follow, Stay, Defend and Passive. Peepo keeps its existing Orders menu. Health, bond and deployment status appear alongside the model, with Deploy or Recall in the footer.
+
+Use **Pet journal** or **Mounts** to browse the collection. Search by name or species. The status button cycles through All states, Deployed, Stabled and Recovering. Search and filters apply to the whole collection, including companions beyond the current page. Arrows beside the page count move through long lists.
+
+**Pin** places the selected companion into one of three shared favorite slots. Select a pinned companion to open its entry, even when it lives on another page or tab. The journal clears filters when jumping to a favorite. **Unpin** frees that slot. The world saves the pins with the player's owned companions.
+
+Arrow keys move through rows, Enter deploys or recalls, and 1–4 issue orders. While typing a search, Enter returns focus to the journal. R refreshes the collection. The same controls fit a 320×240 GUI.

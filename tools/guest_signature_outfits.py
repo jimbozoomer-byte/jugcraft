@@ -6,11 +6,15 @@ from guest_photo_outfits import paint_midriff
 from guest_portrait_models import TAU
 from guest_skins import rgb
 
-GUESTS=("frieren","rem","megumin","zero_two","rin_ishtar","miyabi","nicole_demara")
-SHOES=dict(zip(GUESTS,("604c46","36303c","63473c","785057","4c3641","353d49","514254")))
+import guest_fox_goddess as fox
+
+GUESTS=("frieren","rem","megumin","zero_two","rin_ishtar","miyabi","nicole_demara","sumire")
+SHOES=dict(zip(GUESTS,("604c46","36303c","63473c","785057","4c3641","353d49","514254","513244")))
 
 
 def paint(atlas,guest,dyes,skin,boxes):
+    if guest == "sumire":
+        return fox.paint(atlas, dyes, skin, boxes)
     shell,lining,lower,trim,accent=[np.array(rgb(x)) for x in dyes]
     for region,(ox,oy,width,height) in boxes.items():
         row,col=np.mgrid[:height,:width]
@@ -167,9 +171,11 @@ def accessories(g,rig,parts,ring,hp,hair_front,crown):
             rig.sweep("headwear","skin",path,.67,.35,guide=(0,1,0),steps=12,shape=lambda t:1.02-.98*t)
             rig.cord("headwear","gold",[hp(s*4.80,-2.78,-2.44),hp(s*4.80,-1.94,-2.44)],.085)
             rig.orb("headwear","jewel",hp(s*4.80,-1.65,-2.44),(.26,.39,.22))
-    if g in ("miyabi","zero_two"):
+    if g == "sumire":
+        fox.accessories(rig, parts, ring, hp, hair_front)
+    if g in ("miyabi","zero_two","sumire"):
         for s in (-1,1):
-            tall=g=="miyabi"
+            tall=g!="zero_two"
             extent=3.75 if tall else 1.72
             base=hp(s*(2.39 if tall else 1.68),crown+.76,-.26 if tall else -1.63)
             def ear(x,y,z,si,co,i):

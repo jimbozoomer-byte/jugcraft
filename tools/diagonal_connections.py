@@ -66,6 +66,7 @@ JUGCRAFT_WALLS += sorted(OWNER_WALLS | NEWEST_CONNECTIONS["wall"])
 from jimtafacts_network_decor import FAMILIES as JIMTA_WALL_FAMILIES
 JUGCRAFT_WALLS += ['jimta_' + stem + '_wall' for stem, _ in JIMTA_WALL_FAMILIES]
 JUGCRAFT_PANES = [f"wildlife_{color}_froglass_pane" for color in ["azure", "crimson", "verdant"]]
+JUGCRAFT_PANES += ["rime_glass_pane", "rime_oak_window_pane", "rime_abbey_glass_pane"]
 JUGCRAFT_PANES += sorted(NEWEST_CONNECTIONS["pane"] | NEWEST_CONNECTIONS["bars"])
 # The block each wall becomes while it joins diagonally.
 DIAGONAL_WALL = "diagonal_{}"
@@ -79,7 +80,7 @@ def all_walls():
 def jugcraft_fences():
     """Jugcraft's own fences: every wood set's and the wrought-iron cemetery fence."""
     import agriculture
-    return [f"{wood}_fence" for wood in agriculture.WOOD_SETS] + [agriculture.CEMETERY_FENCE["fence"], "nouveau_archwood_fence", "jimta_iron_fence"] + sorted(OWNER_FENCES | NEWEST_CONNECTIONS["fence"])
+    return [f"{wood}_fence" for wood in agriculture.WOOD_SETS] + [agriculture.CEMETERY_FENCE["fence"], "nouveau_archwood_fence", "jimta_iron_fence", "cottage_bow_railing"] + sorted(OWNER_FENCES | NEWEST_CONNECTIONS["fence"])
 
 
 def blocks():

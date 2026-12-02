@@ -6,6 +6,7 @@ of the crook, the lamp frames and their backs. The item uses the same complete s
 """
 from collections import defaultdict
 from math import atan2, pi, hypot
+from functools import cache
 from pathlib import Path
 import json
 
@@ -18,8 +19,10 @@ DATA = ROOT / "data/jugcraft"
 NAMES = ("peppermint_lane_lamp", "peppermint_boulevard_lamp")
 DIRECTIONS = {"north": (0, 0, -1), "south": (0, 0, 1), "west": (-1, 0, 0),
               "east": (1, 0, 0), "up": (0, 1, 0), "down": (0, -1, 0)}
-BRASS = Image.open(ASSETS / "textures/block/deepstead_hammered_brass.png").convert("RGB")
-CANE = Image.open(ASSETS / "textures/menagerie/cavern/block/candy_cane_block.png").convert("RGB")
+@cache
+def enamel_sources():
+    return (Image.open(ASSETS / "textures/block/deepstead_hammered_brass.png").convert("RGB"),
+            Image.open(ASSETS / "textures/menagerie/cavern/block/candy_cane_block.png").convert("RGB"))
 
 
 def write(path, value):
@@ -27,7 +30,7 @@ def write(path, value):
     path.write_text(json.dumps(value, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf8")
 
 
-def lamp_voxels(tall):
+def lamp_voxels(tall, bare_frame=False):
     voxels = {}
 
     def box(x0, y0, z0, x1, y1, z1, material):
@@ -83,6 +86,9 @@ def lamp_voxels(tall):
         x = 24 + dx*(foot-3) - (1 if dx < 0 else 0)
         z = 8 + dz*(foot-3) - (1 if dz < 0 else 0)
         box(x, 2, z, x+1, 4, z+1, "brass")
+
+    if bare_frame:
+        return voxels
 
     # A square-link suspension supports stepped lantern eaves. The front and back
     # leadwork on the boulevard lantern make a matching diamond in the amber glass.
@@ -154,9 +160,10 @@ def lamp_voxels(tall):
 
 def pigment(mat, x, y, z, face, lit):
     u, v = (x + z, 15 - y) if face not in ("up", "down") else (x, z)
-    source = CANE.getpixel((u % 16, v % 16))
+    brass, cane = enamel_sources()
+    source = cane.getpixel((u % 16, v % 16))
     if mat == "brass":
-        return BRASS.getpixel((u % 16, v % 16))
+        return brass.getpixel((u % 16, v % 16))
     # Sparse glaze highlights pick up the supplied candy cane palette. Darken its
     # candy pinks to lacquer red and warm the white where the enamel turns away.
     grain = (source[1] * 2 + source[0] + source[2]) // 4
@@ -182,14 +189,14 @@ def uv_key(side, p):
             "west": (x,z,15-y), "up": (y,x,z), "down": (y,x,15-z)}[side]
 
 
-def rectangles(voxels):
+def rectangles(voxels, group_material=False):
     planes = defaultdict(dict)
     for (x,y,z), material in voxels.items():
         cell = (x//16,y//16)
         for name, (dx,dy,dz) in DIRECTIONS.items():
             if (x+dx,y+dy,z+dz) not in voxels:
                 depth,u,v = uv_key(name, (x,y,z))
-                planes[cell,name,depth,material=="glass"][u,v] = (x,y,z)
+                planes[cell,name,depth,material if group_material else material=="glass"][u,v] = (x,y,z)
     faces = []
     for (cell, side, depth, glow), plane in sorted(planes.items()):
         while plane:

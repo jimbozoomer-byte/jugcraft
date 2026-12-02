@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "RHS",
+    "IMI",
+    "BCB"
+  ],
+  "key": {
+    "R": "minecraft:red_dye",
+    "H": "minecraft:iron_bars",
+    "S": "minecraft:saddle",
+    "I": "minecraft:iron_ingot",
+    "M": "minecraft:furnace_minecart",
+    "B": "minecraft:spruce_slab",
+    "C": "minecraft:leather"
+  },
+  "result": {
+    "id": "jugcraft:twin_ski_snowmobile_kit",
+    "count": 1
+  }
+}

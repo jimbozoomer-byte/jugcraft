@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " HS",
+    "IME",
+    "BIB"
+  ],
+  "key": {
+    "H": "minecraft:iron_bars",
+    "S": "minecraft:saddle",
+    "I": "minecraft:iron_ingot",
+    "M": "minecraft:furnace_minecart",
+    "E": "minecraft:green_dye",
+    "B": "minecraft:leather"
+  },
+  "result": {
+    "id": "jugcraft:tracked_snowbike_kit",
+    "count": 1
+  }
+}

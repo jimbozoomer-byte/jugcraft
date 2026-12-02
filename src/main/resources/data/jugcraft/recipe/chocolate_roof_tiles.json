@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"building","fabric:load_conditions":[{"condition":"jugcraft:feature_enabled","feature":"agriculture"}],"pattern":["CC","BB"],"key":{"C":"minecraft:cocoa_beans","B":"minecraft:brick"},"result":{"id":"jugcraft:chocolate_roof_tiles","count":4}}

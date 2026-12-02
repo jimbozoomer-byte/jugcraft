@@ -91,7 +91,7 @@ public final class NaturalCollections {
                 // These supplied cube models inherit their geometry from vanilla parents.
                 // The furniture importer has no explicit boxes for them, so its fallback
                 // is a two-pixel slab. Use native solid pillars and preserve saved axis IDs.
-                default->group.equals("cavern")&&Set.of("cake_layer","block_of_chocolate","licoroot","candy_cane_block","stripped_candy_cane_block").contains(n)
+                default->group.equals("cavern")&&Set.of("cake_layer","block_of_chocolate","licoroot","candy_cane_block","chiseled_candy_cane_block","stripped_candy_cane_block").contains(n)
                         ?new RotatedPillarBlock(p):HouseholdBlock.create(p.noOcclusion(),d.getAsJsonObject("definition"));
             };
             Registry.register(BuiltInRegistries.BLOCK,key,b);Menagerie.BLOCKS.put(id,b);

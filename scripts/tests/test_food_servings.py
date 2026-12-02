@@ -9,7 +9,7 @@ class FoodServingAssets(unittest.TestCase):
   manifest=json.loads((f.RES/'jugcraft/food_servings.json').read_text())
   from deepstead_shop_goods import FOODS
   guild={'jugcraft:'+key for key in FOODS}
-  self.assertEqual(len(rows),401+len(guild));self.assertEqual(len({r['id'] for r in rows}),len(rows))
+  self.assertEqual(len(rows),402+len(guild));self.assertEqual(len({r['id'] for r in rows}),len(rows))
   self.assertEqual({r['id'] for r in rows if r['id'] in guild and r.get('native_geometry')},guild)
   self.assertEqual({r['id'] for r in rows},{r['id'] for r in manifest})
   atlas=json.loads((f.RES/'assets/minecraft/atlases/blocks.json').read_text())['sources']
@@ -34,5 +34,5 @@ class FoodServingAssets(unittest.TestCase):
     self.assertEqual(json.loads((f.RES/'data/jugcraft/loot_table/blocks'/f'{path}.json').read_text())['pools'],[])
  def test_reviewed_food_families(self):
   rows={r['id'].split(':')[1]:r['family'] for r in json.loads((ROOT/'tools/food_servings_catalog.json').read_text())}
-  for name,family in [('chocolate_pie_slice','slice'),('jimta_eternal_steak','meat'),('toasted_marshmallow','candy'),('aquatic_sushi','sushi'),('pancakes','pancake')]:self.assertEqual(rows[name],family)
+  for name,family in [('chocolate_pie_slice','slice'),('jimta_eternal_steak','meat'),('toasted_marshmallow','candy'),('aquatic_sushi','sushi'),('pancakes','pancake'),('peppermint_pinwheel','pinwheel')]:self.assertEqual(rows[name],family)
 if __name__=='__main__':unittest.main()

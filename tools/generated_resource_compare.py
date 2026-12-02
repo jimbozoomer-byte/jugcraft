@@ -18,3 +18,8 @@ def matches(path, expected):
     # artwork. Still compare every RGBA pixel, including transparent pixels.
     with Image.open(path) as saved, Image.open(BytesIO(expected)) as generated:
         return saved.size == generated.size and saved.convert('RGBA').tobytes() == generated.convert('RGBA').tobytes()
+
+
+def tag_ids(values):
+    """Read direct tag members in either their string or object form."""
+    return {value if isinstance(value, str) else value["id"] for value in values}

@@ -1,0 +1,139 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "jugcraft:block/cottage_iron",
+    "iron": "jugcraft:block/cottage_iron",
+    "brushed_brass": "jugcraft:block/cottage_brushed_brass",
+    "bow_railing": "jugcraft:block/cottage_bow_railing"
+  },
+  "elements": [
+    {
+      "from": [
+        6.4,
+        0,
+        6.4
+      ],
+      "to": [
+        9.6,
+        12.8,
+        9.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        12.8,
+        6
+      ],
+      "to": [
+        10,
+        13.8,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#brushed_brass"
+        },
+        "south": {
+          "texture": "#brushed_brass"
+        },
+        "east": {
+          "texture": "#brushed_brass"
+        },
+        "west": {
+          "texture": "#brushed_brass"
+        },
+        "up": {
+          "texture": "#brushed_brass"
+        },
+        "down": {
+          "texture": "#brushed_brass"
+        }
+      }
+    },
+    {
+      "from": [
+        6.4,
+        13.8,
+        6.4
+      ],
+      "to": [
+        9.6,
+        15,
+        9.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        15,
+        7
+      ],
+      "to": [
+        9,
+        16,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#brushed_brass"
+        },
+        "south": {
+          "texture": "#brushed_brass"
+        },
+        "east": {
+          "texture": "#brushed_brass"
+        },
+        "west": {
+          "texture": "#brushed_brass"
+        },
+        "up": {
+          "texture": "#brushed_brass"
+        },
+        "down": {
+          "texture": "#brushed_brass"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"building","fabric:load_conditions":[{"condition":"jugcraft:feature_enabled","feature":"town"}],"pattern":[" C ","IMI","RMI"],"key":{"C":"minecraft:iron_chain","I":"minecraft:iron_ingot","M":"jugcraft:riveted_iron_plating","R":"minecraft:red_dye"},"result":{"id":"jugcraft:spliced_fluke_anchor","count":1}}

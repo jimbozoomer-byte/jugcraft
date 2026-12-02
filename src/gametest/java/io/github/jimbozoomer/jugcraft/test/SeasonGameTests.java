@@ -147,6 +147,8 @@ public class SeasonGameTests {
 		equal(helper, SeasonPalette.colour(SeasonCalendar.Mode.SUMMER.day, foliage, true, 10, 20), foliage, "summer foliage");
 		equal(helper, SeasonPalette.colour(SeasonCalendar.Mode.SUMMER.day, grass, false, 10, 20), grass, "summer grass");
 		int autumn = SeasonPalette.colour(SeasonCalendar.Mode.AUTUMN.day, foliage, true, 10, 20);
+		int winter = SeasonPalette.colour(SeasonCalendar.Mode.WINTER.day, foliage, true, 10, 20);
+		helper.assertTrue((winter >> 8 & 255) > (winter >> 16 & 255) && winter != foliage, "Winter foliage keeps a distinct green tint");
 		helper.assertTrue((autumn >>> 24) == 0xFF, "Autumn lost the tint's alpha");
 		helper.assertTrue((autumn >> 16 & 0xFF) > (foliage >> 16 & 0xFF) + 40, "Autumn leaves are not redder: " + Integer.toHexString(autumn));
 		helper.assertTrue(SeasonPalette.colour(SeasonCalendar.Mode.WINTER.day, grass, false, 10, 20) != grass, "Winter grass is vanilla");
@@ -236,6 +238,10 @@ public class SeasonGameTests {
 				"Snow outside June to August in the south");
 		helper.assertTrue(us.withSnow(true).snowOn(LocalDate.of(2028, 2, 29)), "No snow on 29 February in the north");
 		helper.assertTrue(!us.snowOn(LocalDate.of(2027, 1, 10)), "Snow while seasons.snow is off");
+		helper.assertTrue(!us.globalWinterOn(LocalDate.of(2026, 11, 30))
+				&& us.globalWinterOn(LocalDate.of(2026, 12, 1)) && south.globalWinterOn(LocalDate.of(2026, 12, 1))
+				&& us.globalWinterOn(LocalDate.of(2028, 2, 29)) && !us.globalWinterOn(LocalDate.of(2028, 3, 1)),
+				"Overworld snowfall follows December 1 through the last day of February");
 		// A preview date drives the season and the events.
 		SeasonCalendar.Settings preview = us.withMode(SeasonCalendar.Mode.WINTER).withFixedDate(MonthDay.of(11, 26));
 		equal(helper, preview.dayOn(LocalDate.of(2026, 6, 1)), 330, "preview day");
@@ -278,9 +284,12 @@ public class SeasonGameTests {
 	@GameTest
 	public void winterSnowLiesAndMeltsInSpring(GameTestHelper helper) {
 		MinecraftServer server = helper.getLevel().getServer();
+		float oldRain = helper.getLevel().getRainLevel(1);
 		try {
+			helper.getLevel().setRainLevel(1);
 			snowLiesAndMelts(helper, server);
 		} finally {
+			helper.getLevel().setRainLevel(oldRain);
 			JugcraftSeasons.serverStarted(server);
 		}
 		helper.succeed();
@@ -288,45 +297,48 @@ public class SeasonGameTests {
 
 	private static void snowLiesAndMelts(GameTestHelper helper, MinecraftServer server) {
 		ServerLevel level = helper.getLevel();
+		// Exercise outdoor weather above the GameTest structure enclosure.
 		// A biome lookup blends the 4x4x4 biome cells around the block (vanilla's BiomeManager), reaching up to 5 blocks
-		// away, so the plains reach 5 blocks past every block this test reads (x 1 to 7, y 1 to 2, z 1). With only the
+		// away, so the plains reach 5 blocks past every block this test reads (x 1 to 7, y 11 to 12, z 1). With only the
 		// test's own blocks filled, lookups near its edge could see the natural biome of wherever the test was placed.
-		BlockPos low = helper.absolutePos(new BlockPos(-4, -4, -4));
-		BlockPos high = helper.absolutePos(new BlockPos(12, 7, 6));
+		BlockPos low = helper.absolutePos(new BlockPos(-4, 6, -4));
+		BlockPos high = helper.absolutePos(new BlockPos(12, 17, 6));
 		server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), String.format(Locale.ROOT,
 				"fillbiome %d %d %d %d %d %d minecraft:plains", low.getX(), low.getY(), low.getZ(), high.getX(), high.getY(), high.getZ()));
 		for (int x = 1; x <= 7; x++) {
-			for (int y = 1; y <= 2; y++) {
+			for (int y = 11; y <= 12; y++) {
 				BlockPos read = helper.absolutePos(new BlockPos(x, y, 1));
 				helper.assertTrue(level.getBiome(read).is(Biomes.PLAINS), "fillbiome did not make " + read + " plains: "
 						+ level.getBiome(read).getRegisteredName());
 			}
 		}
 		for (int x = 0; x <= 8; x++) {
-			helper.setBlock(new BlockPos(x, 1, 1), Blocks.STONE);
+			helper.setBlock(new BlockPos(x, 11, 1), Blocks.STONE);
 		}
-		helper.setBlock(new BlockPos(3, 1, 1), Blocks.FARMLAND);
-		helper.setBlock(new BlockPos(5, 2, 1), Blocks.SNOW);
-		helper.setBlock(new BlockPos(7, 1, 1), Blocks.WATER);
-		BlockPos open = helper.absolutePos(new BlockPos(1, 2, 1));
-		Biome plains = level.getBiome(open).value();
+		helper.setBlock(new BlockPos(3, 11, 1), Blocks.FARMLAND);
+		helper.setBlock(new BlockPos(5, 12, 1), Blocks.SNOW);
+		helper.setBlock(new BlockPos(7, 11, 1), Blocks.WATER);
+		BlockPos open = helper.absolutePos(new BlockPos(1, 12, 1));
 
 		JugcraftSeasons.setMode(server, SeasonCalendar.Mode.WINTER);
 		JugcraftSeasons.setSnow(server, true);
-		helper.assertTrue(plains.getPrecipitationAt(open, level.getSeaLevel()) == Biome.Precipitation.SNOW, "Winter rain does not fall as snow");
+		helper.assertTrue(level.precipitationAt(open) == Biome.Precipitation.SNOW,
+				"Expected snow at " + open + ", got " + level.precipitationAt(open) + ", sky=" + level.canSeeSky(open)
+						+ ", rain=" + level.isRaining() + ", surface=" + level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, open.getX(), open.getZ())
+						+ ", winter=" + SeasonState.serverGlobalWinter());
 		helper.assertTrue(SeasonalSnow.snowAt(level, open, 2), "No first layer of seasonal snow");
 		helper.assertTrue(SeasonalSnow.snowAt(level, open, 2), "No second layer of seasonal snow");
 		helper.assertTrue(!SeasonalSnow.snowAt(level, open, 2), "A third layer past the depth of 2");
 		helper.assertTrue(level.getBlockState(open).is(SeasonalSnow.BLOCK) && level.getBlockState(open).getValue(SnowLayerBlock.LAYERS) == 2,
 				"Not two layers of seasonal snow: " + level.getBlockState(open));
-		helper.assertTrue(!SeasonalSnow.snowAt(level, helper.absolutePos(new BlockPos(3, 2, 1)), 2), "Snow on farmland");
-		helper.assertTrue(!SeasonalSnow.snowAt(level, helper.absolutePos(new BlockPos(5, 2, 1)), 2), "Seasonal snow over vanilla snow");
-		helper.assertBlockPresent(Blocks.SNOW, new BlockPos(5, 2, 1));
-		helper.assertTrue(!SeasonalSnow.snowAt(level, helper.absolutePos(new BlockPos(7, 2, 1)), 2), "Snow on water");
-		helper.assertBlockPresent(Blocks.WATER, new BlockPos(7, 1, 1));
+		helper.assertTrue(!SeasonalSnow.snowAt(level, helper.absolutePos(new BlockPos(3, 12, 1)), 2), "Snow on farmland");
+		helper.assertTrue(!SeasonalSnow.snowAt(level, helper.absolutePos(new BlockPos(5, 12, 1)), 2), "Seasonal snow over vanilla snow");
+		helper.assertBlockPresent(Blocks.SNOW, new BlockPos(5, 12, 1));
+		helper.assertTrue(!SeasonalSnow.snowAt(level, helper.absolutePos(new BlockPos(7, 12, 1)), 2), "Snow on water");
+		helper.assertBlockPresent(Blocks.WATER, new BlockPos(7, 11, 1));
 		// Grass under the season's snow lives through winter (vanilla kills grass under anything that shuts out its
 		// light but one layer of vanilla snow): it stays grass, snowy, through random ticks.
-		BlockPos lawn = helper.absolutePos(new BlockPos(6, 1, 1));
+		BlockPos lawn = helper.absolutePos(new BlockPos(6, 11, 1));
 		level.setBlockAndUpdate(lawn, Blocks.GRASS_BLOCK.defaultBlockState());
 		helper.assertTrue(SeasonalSnow.snowAt(level, lawn.above(), 2) && SeasonalSnow.snowAt(level, lawn.above(), 2), "No snow on the grass");
 		for (int tick = 0; tick < 4; tick++) {
@@ -337,15 +349,32 @@ public class SeasonGameTests {
 
 		// Spring: the season's snow melts a layer per random tick; vanilla snow stays.
 		JugcraftSeasons.setMode(server, SeasonCalendar.Mode.SPRING);
-		helper.assertTrue(plains.getPrecipitationAt(open, level.getSeaLevel()) == Biome.Precipitation.RAIN, "Spring rain still falls as snow");
+		helper.assertTrue(level.precipitationAt(open.above()) == Biome.Precipitation.RAIN, "Spring rain still falls as snow");
 		level.getBlockState(open).randomTick(level, open, level.getRandom());
 		helper.assertTrue(level.getBlockState(open).is(SeasonalSnow.BLOCK) && level.getBlockState(open).getValue(SnowLayerBlock.LAYERS) == 1,
 				"Not one layer left after a spring tick: " + level.getBlockState(open));
 		level.getBlockState(open).randomTick(level, open, level.getRandom());
-		helper.assertBlockNotPresent(SeasonalSnow.BLOCK, new BlockPos(1, 2, 1));
-		BlockPos vanillaSnow = helper.absolutePos(new BlockPos(5, 2, 1));
+		helper.assertBlockNotPresent(SeasonalSnow.BLOCK, new BlockPos(1, 12, 1));
+		BlockPos vanillaSnow = helper.absolutePos(new BlockPos(5, 12, 1));
 		level.getBlockState(vanillaSnow).randomTick(level, vanillaSnow, level.getRandom());
-		helper.assertBlockPresent(Blocks.SNOW, new BlockPos(5, 2, 1));
+		helper.assertBlockPresent(Blocks.SNOW, new BlockPos(5, 12, 1));
+		server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), String.format(Locale.ROOT,
+				"fillbiome %d %d %d %d %d %d minecraft:desert", low.getX(), low.getY(), low.getZ(), high.getX(), high.getY(), high.getZ()));
+		JugcraftSeasons.setFixedDate(server, MonthDay.of(12, 1));
+		JugcraftSeasons.setSnow(server, false);
+		helper.assertTrue(level.getBiome(open).is(Biomes.DESERT) && level.precipitationAt(open) == Biome.Precipitation.SNOW,
+				"A desert sees the winter storm even with ground cover off");
+		helper.assertTrue(!SeasonalSnow.snowAt(level, open, 2), "Snow cover stays optional");
+		helper.assertTrue(SeasonState.precipitation(server.getLevel(net.minecraft.world.level.Level.NETHER), level.getBiome(open).value(), Biome.Precipitation.NONE)
+				== Biome.Precipitation.NONE, "An Overworld biome used in another dimension keeps its normal weather");
+		JugcraftSeasons.setSnow(server, true);
+		helper.setBlock(new BlockPos(1, 14, 1), Blocks.GLASS);
+		helper.assertTrue(level.precipitationAt(open) == Biome.Precipitation.NONE && !SeasonalSnow.snowAt(level, open, 2), "A roof shelters the floor");
+		helper.setBlock(new BlockPos(1, 14, 1), Blocks.AIR);
+		helper.assertTrue(SeasonalSnow.snowAt(level, open, 2) && SeasonalSnow.snowAt(level, open.above(), 2)
+				&& !SeasonalSnow.snowAt(level, open.above(), 2) && level.getBlockState(open.above()).isAir(), "Depth cap applies above a seasonal layer");
+		level.setRainLevel(0);
+		helper.assertTrue(level.precipitationAt(open.above()) == Biome.Precipitation.NONE, "Clear winter weather stays clear");
 	}
 
 	private static void equal(GameTestHelper helper, Object actual, Object expected, String what) {

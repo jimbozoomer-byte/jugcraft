@@ -85,13 +85,16 @@ From the boil, each stage lasts between 30 ticks (thread, soft ball, firm ball) 
 | **Jack o'Lantern Mushroom** (an orange cluster) | spooky biomes, forests | not food; it glows (light 9) |
 
 2. They grow on soil: grass, dirt, coarse or rooted dirt, podzol, mycelium and moss (the block tag `jugcraft:mushroom_soil`), not on stone or sand.
-3. **They spread in the shade.** One random tick in 25, a mushroom with fewer than five wild mushrooms (of any kind) within four blocks puts out another nearby (two blocks across, a block up or down), where the light is below 13. Under trees a patch fills in; in the open it doesn't.
+3. **They spread in the shade.** Once per 100 random ticks on average, a mushroom with fewer than five nearby wild mushrooms of any kind can grow another within two blocks horizontally and one vertically. Both locations need light below 13, measured with full skylight even at night.
 4. **Bone meal** makes it spread at once, in any light, still up to five.
 5. Picked, each drops itself; they go in a composter.
+6. **Clear a patch with a Mushroom Rake.** Craft three flints across the top row with a stick in each of the two center squares below. With the rake in your main hand, right-click a mushroom to clear a 10×10 patch, reaching one block up or down. It costs one of its 131 uses per successful sweep. It picks the five wild varieties, brown and red farm colonies, and unpotted shimmering mushrooms. Each plant drops its ordinary harvest. Water can also wash away these plants.
+
+The rake uses the owner's existing sand rake item model and texture from the 29 October Wilds collection. The resource reference preserves the supplied art.
 
 ### Fairy rings
 1. **A fairy ring** is eight or more wild mushrooms in a circle between 2.5 and 3.6 blocks from a centre (a block up or down counts), of any kinds.
-2. **Mushrooms sprout rings under a full moon.** On a full-moon night, one random tick in 40 a wild mushroom plants a ring of its own kind: a circle of radius three that it stands on. A mushroom goes wherever the ground takes one. Nothing sprouts where a ring already stands, and a mushroom with eight or more wild mushrooms (itself included) within eight blocks of it sprouts none: a ring sprouts only from open ground, so the mushrooms of a ring, or of a crowded patch, never sprout another. (Before 29 October 2026 that second rule was missing, and each full moon rings sprouted rings until the mushrooms covered the ground.) Anyone can plant a ring by hand too.
+2. **Mushrooms sprout rings under a full moon.** On a full-moon night, a shaded wild mushroom has one chance in 400 per random tick to sprout its kind around a circle of radius three. Each new mushroom needs the same shade and soil as ordinary spread. A source with eight wild mushrooms within eight blocks, including itself, cannot sprout a ring. Anyone can plant a ring by hand.
 3. **Stand in its centre on a full-moon night** (in the Overworld) and you are blessed, once a night: Luck II for five minutes, a chime, a shimmer round the ring, "You dance in the fairy ring under the full moon. You feel lucky", and the advancement **Away with the Fairies**. Luck improves fishing and loot from chests.
 
 ### The Foraging Basket
@@ -290,9 +293,9 @@ Día de Muertos, the Day of the Dead, is a living tradition, above all of Mexico
 - **Autumn foraging:**
   - Costs: the basket is five sugar cane and a stick. A dish is one mushroom (Forager's Stew three and a potato). Bone meal, once a try.
   - Units: random ticks (vanilla's random tick speed); blocks; ticks for Luck (6,000, five minutes).
-  - Spreading: one random tick in 25, at most five of a kind within four blocks, only below light 13 (bone meal in any light). A shady patch fills in over a few in-game days; it never covers a forest.
+  - Natural spread averages one attempt per 100 random ticks, with a local cap of five across all wild species. The source and target need light below 13. Bone meal can grow a mushroom in any light.
   - Worldgen: each mushroom's patch is placed once in 16 chunks of its biomes, 12 tries over a 9 by 9 area, on soil only.
-  - Fairy rings: one random tick in 40 on a full-moon night (one night in eight). The blessing is once a night a player, Luck II for five minutes.
+  - A wild mushroom has a 1-in-400 chance per random tick to sprout a fairy ring on a full-moon night (one night in eight). The blessing gives a player Luck II for five minutes once that night.
   - The food values sit with vanilla's cooked foods (a baked potato is 5, the stew is a mushroom stew and more).
   - Mushrooms only multiply in place, a few at a time, and nothing converts them into more of anything. No loop.
 - **Bat House:**
@@ -758,3 +761,5 @@ Not run: a two-client dedicated-server playtest, and any play by hand. A welcome
 - The ofrenda doesn't know the date: it welcomes spirits on any night of the year, not only on 1 and 2 November. Nothing seasonal gates it.
 - An ofrenda holds six offerings; hoppers don't fill it. Its welcome reaches only restless spirits, which rise from graves; it doesn't raise any.
 - There is no photograph item, so a painting or a player's head stands in for a picture of the person remembered.
+
+November 22 local validation used OpenAI Codex (GPT-6). All eight focused foraging GameTests passed on a Fabric server, including daylight and shaded spread, water washing, protected blocks, harvest drops and mushroom-rake wear.

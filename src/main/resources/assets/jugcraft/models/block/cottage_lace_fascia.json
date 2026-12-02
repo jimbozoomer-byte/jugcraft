@@ -1,0 +1,143 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "jugcraft:block/cottage_ivory_enamel",
+    "ivory_enamel": "jugcraft:block/cottage_ivory_enamel",
+    "brushed_brass": "jugcraft:block/cottage_brushed_brass",
+    "lace_fascia": "jugcraft:block/cottage_lace_fascia"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        14,
+        13
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ivory_enamel"
+        },
+        "south": {
+          "texture": "#ivory_enamel"
+        },
+        "east": {
+          "texture": "#ivory_enamel"
+        },
+        "west": {
+          "texture": "#ivory_enamel"
+        },
+        "up": {
+          "texture": "#ivory_enamel"
+        },
+        "down": {
+          "texture": "#ivory_enamel"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        13.5,
+        13.6
+      ],
+      "to": [
+        16,
+        14,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#brushed_brass"
+        },
+        "south": {
+          "texture": "#brushed_brass"
+        },
+        "east": {
+          "texture": "#brushed_brass"
+        },
+        "west": {
+          "texture": "#brushed_brass"
+        },
+        "up": {
+          "texture": "#brushed_brass"
+        },
+        "down": {
+          "texture": "#brushed_brass"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        10,
+        14.2
+      ],
+      "to": [
+        16,
+        13.5,
+        15.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lace_fascia",
+          "uv": [
+            0,
+            1.5,
+            16,
+            6
+          ]
+        },
+        "south": {
+          "texture": "#lace_fascia",
+          "uv": [
+            0,
+            1.5,
+            16,
+            6
+          ]
+        },
+        "east": {
+          "texture": "#lace_fascia",
+          "uv": [
+            6,
+            7,
+            7,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#lace_fascia",
+          "uv": [
+            6,
+            7,
+            7,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#lace_fascia",
+          "uv": [
+            6,
+            7,
+            7,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#lace_fascia",
+          "uv": [
+            6,
+            7,
+            7,
+            8
+          ]
+        }
+      }
+    }
+  ]
+}

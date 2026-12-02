@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "pattern": [
+    "BGB",
+    "GRG",
+    "BGB"
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "B": "minecraft:stick",
+    "R": "minecraft:pink_dye"
+  },
+  "result": {
+    "id": "jugcraft:cottage_rose_casement",
+    "count": 4
+  }
+}

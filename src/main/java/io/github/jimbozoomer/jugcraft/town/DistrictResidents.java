@@ -18,10 +18,10 @@ import net.minecraft.world.level.ChunkPos;
 
 /** Permanent posts. Numbered identities are saved independently of the old blueprint's indexed townsfolk. */
 public final class DistrictResidents {
-    enum Job { OLD_WATCH, WATCH, MANAGER, MINER, MERCHANT, DWARF_WATCH }
+    enum Job { OLD_WATCH, WATCH, MANAGER, MINER, MERCHANT, DWARF_WATCH, MIME, TAILOR, BUSINESS }
     record Post(int id, Job job, String name, int variant, BlockPos local, BlockPos patrol, String guild) {
         int rosterKey() { return -1000-id; }
-        boolean original() { return job==Job.OLD_WATCH; }
+        boolean original() { return job==Job.OLD_WATCH || id==22; }
     }
     private static Post post(int id, Job job, String name, int variant, int x,int y,int z) {
         return new Post(id,job,name,variant,new BlockPos(x,y,z),BlockPos.ZERO,null);
@@ -53,9 +53,21 @@ public final class DistrictResidents {
         patrol(18,Job.DWARF_WATCH,"Market Watch · Inga",1,62,-67,86,10,0),
         patrol(19,Job.DWARF_WATCH,"Waterworks Watch · Dagr",2,110,-81,86,4,0),
         guild(20,"Dagna · Guild Stonewright",2,"stonewright",DeepsteadWares.STONEWRIGHT),
-        guild(21,"Bruni · Copper Kettle Keeper",1,"copper_kettle",DeepsteadWares.COPPER_KETTLE));
+        guild(21,"Bruni · Copper Kettle Keeper",1,"copper_kettle",DeepsteadWares.COPPER_KETTLE),
+        post(22,Job.MANAGER,"Sigrid · South Square Manager",1,90,1,118),
+        post(23,Job.MIME,"Park Mime",0,-161,-46,133),
+        post(24,Job.TAILOR,"Edda · Winter Needlework",0,-59,-11,127),
+        post(25,Job.BUSINESS,"Agnes · Exchange Clerk",0,-114,-29,119),
+        post(26,Job.BUSINESS,"Halvor · Post and Repair",1,-114,-29,158),
+        post(27,Job.BUSINESS,"Siv · Saddler",2,-65,-11,152),
+        post(28,Job.BUSINESS,"Ragna · Furniture Showroom",3,-181,-47,120),
+        post(29,Job.BUSINESS,"Mara · Portrait Studio",4,-163,-47,153));
 
     private DistrictResidents() {}
+    static boolean available(ServerLevel level,Post p) {
+        if(p.job==Job.BUSINESS) return WesternDistrict.businessesOpen(level);
+        return (p.job!=Job.MIME && p.job!=Job.TAILOR) || WesternDistrict.publicWorksOpen(level);
+    }
     static Post post(int id) {
         return id>0 && id<=POSTS.size()?POSTS.get(id-1):null;
     }
@@ -76,25 +88,34 @@ public final class DistrictResidents {
         var state=TownState.get(level);
         var origin=state.origin();
         if(origin==null) return;
+        InnerApartments.buildNew(level,state);
         var installation=WesternDistrict.populatedInstallation(level);
         for(var p:POSTS) {
             var at=origin.offset(p.local);
             if(!level.isPositionEntityTicking(at)) continue;
             if(p.original() ? !state.built(ChunkPos.containing(at).pack()) : installation==null) continue;
+            if(!available(level,p)) continue;
+            if(p.id==22 && state.apartmentPhase!=InnerApartments.OPEN) continue;
             if(p.guild!=null && !WesternDistrict.guildShopsOpen(level)) continue;
             UUID id=identity(p,origin,installation);
-            if(id.equals(state.townsperson(p.rosterKey()))) continue; // Includes residents in unloaded chunks.
+            if(id.equals(state.townsperson(p.rosterKey()))) {
+                if(p.job==Job.MANAGER && level.getEntity(id) instanceof Townsfolk manager) sitManager(level,manager,at);
+                continue; // Includes residents in unloaded chunks.
+            }
             if(level.getEntity(id) instanceof Townsfolk existing && existing.civicPost==p.id) {
                 state.setTownsperson(p.rosterKey(),id);
-            } else if(canStand(level,at)) {
+            } else if(canStand(level,at) || p.job==Job.MANAGER && managerChair(level.getBlockState(at))) {
                 var person=create(level,p,at);
                 if(person==null) continue;
                 person.setUUID(id);
                 person.civicPost=p.id;
-                person.snapTo(at.getX()+0.5,at.getY(),at.getZ()+0.5,p.job==Job.MERCHANT?180:0,0);
+                person.snapTo(at.getX()+0.5,at.getY()+(managerChair(level.getBlockState(at))?.5:0),at.getZ()+0.5,p.job==Job.MERCHANT?180:0,0);
                 if(level.noCollision(person) && level.getEntities(person,person.getBoundingBox(),
                         e->e instanceof net.minecraft.world.entity.LivingEntity && !e.isSpectator()).isEmpty()
-                        && level.addFreshEntity(person)) state.setTownsperson(p.rosterKey(),id);
+                        && level.addFreshEntity(person)) {
+                    state.setTownsperson(p.rosterKey(),id);
+                    if(p.job==Job.MANAGER) sitManager(level,person,at);
+                }
             }
         }
     }
@@ -104,7 +125,24 @@ public final class DistrictResidents {
             && level.getBlockState(at.above()).getCollisionShape(level,at.above()).isEmpty()
             && level.getFluidState(at).isEmpty() && level.getFluidState(at.above()).isEmpty();
     }
-    private static Townsfolk create(ServerLevel level,Post p,BlockPos at) {
+    private static boolean managerChair(net.minecraft.world.level.block.state.BlockState state) {
+        return state.getBlock() instanceof local.peepo.CompanionStool;
+    }
+    private static void sitManager(ServerLevel level,Townsfolk manager,BlockPos at) {
+        if(!manager.isPassenger() && manager.distanceToSqr(at.getX()+.5,at.getY()+.5,at.getZ()+.5)<4
+                && managerChair(level.getBlockState(at))) {
+            manager.setYRot(manager.civicPost==22?90:0);
+            io.github.jimbozoomer.jugcraft.agriculture.Seat.sitLiving(level,at,level.getBlockState(at),manager);
+        }
+    }
+    static boolean managerSeat(ServerLevel level,Entity entity,BlockPos pos,net.minecraft.world.level.block.state.BlockState replacement) {
+        if(!managerChair(replacement) || !(entity instanceof Townsfolk person)) return false;
+        var p=post(person.civicPost);
+        var origin=TownState.get(level).origin();
+        return origin!=null && p!=null && p.job==Job.MANAGER && origin.offset(p.local).equals(pos)
+                && identity(p,origin,WesternDistrict.populatedInstallation(level)).equals(person.getUUID());
+    }
+    static Townsfolk create(ServerLevel level,Post p,BlockPos at) {
         if(p.job==Job.MINER || p.job==Job.MERCHANT || p.job==Job.DWARF_WATCH) {
             var dwarf=DeepsteadDwarf.TYPE.create(level,EntitySpawnReason.STRUCTURE);
             if(dwarf!=null) dwarf.configure(switch(p.job) {
@@ -115,6 +153,19 @@ public final class DistrictResidents {
         }
         var human=JugcraftTown.TOWNSFOLK.create(level,EntitySpawnReason.STRUCTURE);
         if(human!=null) {
+            if(p.job==Job.BUSINESS) {
+                String skin=switch(p.variant){case 0 -> "banker"; case 1 -> "shopkeeper_blue"; case 2 -> "shopkeeper_brown"; case 3 -> "innkeeper"; default -> "baker";};
+                human.setUp(new TownData.Spot(-1,"western_business",null,p.name,skin,p.local),at);
+                return human;
+            }
+            if(p.job==Job.TAILOR) {
+                human.setUp(new TownData.Spot(-1,"shopkeeper","western_tailor",p.name,"shopkeeper_blue",p.local),at);
+                return human;
+            }
+            if(p.job==Job.MIME) {
+                human.setUp(new TownData.Spot(-1,"park_mime",null,p.name,"park_mime",p.local),at);
+                return human;
+            }
             boolean manager=p.job==Job.MANAGER;
             String skin=manager ? switch(p.variant){case 1 -> "banker"; case 2 -> "innkeeper"; default -> "baker";} :
                 p.variant==0?"guard_blue":"guard_red";
@@ -124,6 +175,8 @@ public final class DistrictResidents {
         return human;
     }
     static boolean belongsToInstallation(Entity e,BlockPos origin,String token) {
+        if(e instanceof io.github.jimbozoomer.jugcraft.agriculture.Seat seat && seat.getFirstPassenger() instanceof Townsfolk sitter)
+            return belongsToInstallation(sitter,origin,token);
         if(!(e instanceof Townsfolk person)) return false;
         var p=post(person.civicPost);
         return p!=null && !p.original() && identity(p,origin,token).equals(e.getUUID());
@@ -144,7 +197,7 @@ public final class DistrictResidents {
         var origin=TownState.get(level).origin();
         String token=p.original()?"":WesternDistrict.populatedInstallation(level);
         if(level==level.getServer().overworld() && origin!=null && token!=null && identity(p,origin,token).equals(person.getUUID())) {
-            if(p.guild==null || WesternDistrict.guildShopsOpen(level)) return false;
+            if((p.guild==null || WesternDistrict.guildShopsOpen(level)) && available(level,p)) return false;
             TownState.get(level).removeTownsperson(p.rosterKey(),person.getUUID());
         }
         person.discard();
@@ -159,8 +212,9 @@ public final class DistrictResidents {
         var level=player.level();
         var origin=TownState.get(level).origin();
         var token=WesternDistrict.populatedInstallation(level);
-        if(origin==null || token==null) return null;
-        for(var p:POSTS) if(p.job==Job.MANAGER && level.getEntity(identity(p,origin,token)) instanceof Townsfolk m
+        if(origin==null) return null;
+        for(var p:POSTS) if(p.job==Job.MANAGER && (p.original()?TownState.get(level).apartmentPhase==InnerApartments.OPEN:token!=null)
+                && level.getEntity(identity(p,origin,token)) instanceof Townsfolk m
                 && m.civicPost==p.id && m.isAlive() && m.distanceToSqr(player)<=25 && player.hasLineOfSight(m)) return p;
         return null;
     }

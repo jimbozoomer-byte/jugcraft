@@ -74,3 +74,9 @@ Full daily routines and work animations remain TODO items.
 
 No two-client session or owner-controlled walkthrough has been performed for this slice.
 Modrinth import has not been performed. No source or artifact was pushed to main.
+
+## November 22 resident skin repair
+
+The eighteen ordinary town skins give each resident exposed fingertips and palms matching their face. Twelve shipped skins had coat, tunic or robe colours over some or all of their hands. The festival bonnet now clears the underlying town hat by 0.35 model pixels at the crown. Its side panels meet the back edge to edge. The tall hat brim also clears the crown. OpenAI Codex (GPT-6) regenerated the skins from the editable player-UV generator.
+
+The Minecraft 26.3 client test captured four residents in ordinary clothes facing the camera and their holiday headwear from above. The green tunic, blue tunic, apron and guard sleeves all ended at exposed hands, and both bonnet and brim rendered with a continuous top.

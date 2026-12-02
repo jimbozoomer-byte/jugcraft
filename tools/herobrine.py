@@ -68,6 +68,7 @@ WILD_MESSAGES = {
 
 def write_all(lang):
     lang[f"entity.{MOD}.{ENTITY}"] = NAME
+    lang[f"entity.{MOD}.grinch"] = "The Grinch"
     lang[f"commands.{MOD}.herobrine.status.on"] = "Herobrine's haunting is on: %s encounters under way, %s players online"
     lang[f"commands.{MOD}.herobrine.status.off"] = "Herobrine's haunting is off (herobrine.haunting=off)"
     lang[f"commands.{MOD}.herobrine.status.no_schedule"] = \
@@ -94,3 +95,7 @@ def eyes_texture():
 
 def draw_all(save):
     save(eyes_texture(), "entity", f"{ENTITY}_eyes")
+    from grinch_art import textures
+    coat, amber_eyes = textures()
+    save(coat, "entity", "herobrine_grinch")
+    save(amber_eyes, "entity", "herobrine_grinch_eyes")

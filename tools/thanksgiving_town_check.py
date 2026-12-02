@@ -19,7 +19,7 @@ import re
 from pathlib import Path
 
 import thanksgiving_town as tt
-from generated_resource_compare import matches
+from generated_resource_compare import matches, tag_ids
 
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "src" / "main" / "resources"
@@ -95,7 +95,7 @@ def problems(check_java=True, check_generated=True):
         if f'Jugcraft.id("{tag}")' not in planter or "stack.is(HARVEST)" not in planter:
             out.append(f"PlanterBlock must take #{tt.PLANTER_HARVEST['tag']} besides small flowers (HARVEST in plantable)")
     lang = _load(ASSETS / "lang" / "en_us.json") or {}
-    tags = {kind: set((_load(DATA / "minecraft" / "tags" / "block" / "mineable" / f"{kind}.json") or {}).get("values", []))
+    tags = {kind: tag_ids((_load(DATA / "minecraft" / "tags" / "block" / "mineable" / f"{kind}.json") or {}).get("values", []))
             for kind in ("axe", "pickaxe")}
     for block, spec in tt.PROPS.items():
         if lang.get(f"block.{MOD}.{block}") != spec["display"]:

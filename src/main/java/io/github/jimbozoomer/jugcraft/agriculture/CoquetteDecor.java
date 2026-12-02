@@ -1,0 +1,302 @@
+package io.github.jimbozoomer.jugcraft.agriculture;
+
+import io.github.jimbozoomer.jugcraft.Jugcraft;
+import java.util.Locale;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.util.RandomSource;
+import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.SupportType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jspecify.annotations.Nullable;
+
+final class CoquetteDecor {
+    private CoquetteDecor() {}
+
+    enum Mount { WALL, BRANCH, SURFACE }
+
+    static void register() {
+        var wool = Blocks.WOOL.pink();
+        var wood = Blocks.SPRUCE_PLANKS;
+        piece("velvet_tree_bow", wool, Mount.WALL, 1, 1, 10, 15, 15, 16);
+        piece("pearl_swag", wool, Mount.WALL, 0, 0, 10, 16, 14, 16);
+        piece("ballet_stocking", wool, Mount.WALL, 1, 1, 10, 14, 16, 16);
+        piece("bottlebrush_tree", wood, Mount.SURFACE, 3, 0, 3, 13, 15, 13);
+        ChristmasFurnishings.register("coquette_lace_tree_skirt", wool, Skirt::new);
+        piece("rosebud_baubles", Blocks.GLASS, Mount.BRANCH, 2, 1, 5, 15, 16, 12);
+        piece("fairy_topper", wool, Mount.SURFACE, 1, 0, 6, 15, 15, 10);
+        piece("velvet_wreath", wool, Mount.WALL, 1, 1, 10, 15, 16, 16);
+        piece("porcelain_swan", Blocks.CLAY, Mount.SURFACE, 2, 0, 5, 14, 9, 11);
+        piece("slipper_globe", Blocks.GLASS, Mount.SURFACE, 3, 0, 3, 13, 11, 13);
+        ChristmasFurnishings.register("coquette_ribbon_music_box", wood, MusicBox::new);
+        candle("bow_candlesticks", Blocks.CLAY, SoundType.LANTERN, 2.8, 0, 4.5, 12.9, 11.5, 11.6);
+        candle("teacup_candle", Blocks.CLAY, SoundType.DECORATED_POT, 2, 0, 3, 14, 7, 13);
+        piece("heart_locket", Blocks.CLAY, Mount.BRANCH, 2, 2, 5, 14, 16, 11);
+        piece("hatbox_gifts", wool, Mount.SURFACE, 2.6, 0, 3.4, 14.7, 11.2, 13.6);
+        piece("mistletoe", wool, Mount.BRANCH, 1, 0, 5, 16, 16, 11);
+        ChristmasFurnishings.register("coquette_velvet_runner", wool, Runner::new);
+        ChristmasFurnishings.register("coquette_angel_chimes", Blocks.CLAY, Chimes::new);
+        piece("bonbon_tray", Blocks.CLAY, Mount.SURFACE, 1.8, 0, 2.5, 14.2, 9, 13.5);
+        piece("fireside_cushion", wool, Mount.SURFACE, 1.3, 0, 2.6, 14.7, 4.5, 13.7);
+    }
+
+    private static void piece(String name, Block material, Mount mount, double... bounds) {
+        ChristmasFurnishings.register("coquette_" + name, material,
+                p -> new Piece(mount == Mount.SURFACE ? p : p.noCollision(), mount, bounds));
+    }
+
+    private static void candle(String name, Block material, SoundType sound, double... bounds) {
+        ChristmasFurnishings.register("coquette_" + name, material,
+                p -> new Wick(p.sound(sound).lightLevel(CandleCenterpieceBlock::light), bounds));
+    }
+
+    static class Piece extends FacingDecorationBlock {
+        private final Mount mount;
+
+        Piece(Properties properties, Mount mount, double... bounds) {
+            super(properties, bounds);
+            this.mount = mount;
+        }
+
+        private Direction support(BlockState state) {
+            return switch (mount) {
+                case WALL -> state.getValue(FACING).getOpposite();
+                case BRANCH -> Direction.UP;
+                case SURFACE -> Direction.DOWN;
+            };
+        }
+
+        @Override protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+            Direction toward = support(state);
+            BlockPos anchor = pos.relative(toward);
+            BlockState backing = level.getBlockState(anchor);
+            return backing.is(BlockTags.LEAVES) || backing.isFaceSturdy(level, anchor, toward.getOpposite(), SupportType.CENTER);
+        }
+
+        @Override public @Nullable BlockState getStateForPlacement(BlockPlaceContext ctx) {
+            var state = super.getStateForPlacement(ctx);
+            if (mount == Mount.WALL) {
+                Direction clicked = ctx.getClickedFace();
+                if (clicked.getAxis().isHorizontal()) {
+                    var direct = defaultBlockState().setValue(FACING, clicked);
+                    if (direct.canSurvive(ctx.getLevel(), ctx.getClickedPos())) return direct;
+                }
+                for (Direction dir : ctx.getNearestLookingDirections()) {
+                    if (!dir.getAxis().isHorizontal()) continue;
+                    var candidate = defaultBlockState().setValue(FACING, dir.getOpposite());
+                    if (candidate.canSurvive(ctx.getLevel(), ctx.getClickedPos())) return candidate;
+                }
+                return null;
+            }
+            return state != null && state.canSurvive(ctx.getLevel(), ctx.getClickedPos()) ? state : null;
+        }
+
+        @Override protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks,
+                BlockPos pos, Direction side, BlockPos neighborPos, BlockState neighbor, RandomSource random) {
+            if (side == support(state) && !state.canSurvive(level, pos)) return Blocks.AIR.defaultBlockState();
+            return super.updateShape(state, level, ticks, pos, side, neighborPos, neighbor, random);
+        }
+    }
+
+    private static final class Wick extends Piece {
+        Wick(Properties props, double[] bounds) {
+            super(props, Mount.SURFACE, bounds);
+            registerDefaultState(defaultBlockState().setValue(BlockStateProperties.LIT, false));
+        }
+
+        @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+            super.createBlockStateDefinition(builder);
+            builder.add(BlockStateProperties.LIT);
+        }
+
+        @Override protected InteractionResult useItemOn(ItemStack held, BlockState state, Level level, BlockPos pos,
+                Player player, InteractionHand hand, BlockHitResult hit) {
+            if (!player.mayBuild()) return InteractionResult.PASS;
+            var result = CandleLighting.light(held, state, level, pos, player, hand, BlockStateProperties.LIT);
+            return !held.isEmpty() && result == InteractionResult.TRY_WITH_EMPTY_HAND ? InteractionResult.PASS : result;
+        }
+
+        @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+            if (!player.mayBuild() || !player.getMainHandItem().isEmpty()) return InteractionResult.PASS;
+            return CandleLighting.snuff(state, level, pos, player, BlockStateProperties.LIT);
+        }
+    }
+
+    private static final class Runner extends Piece {
+        static final BooleanProperty FRONT = BooleanProperty.create("front");
+        static final BooleanProperty BACK = BooleanProperty.create("back");
+
+        Runner(Properties props) {
+            super(props, Mount.SURFACE, 1, 0, 0, 15, .5, 16);
+            registerDefaultState(defaultBlockState().setValue(FRONT, false).setValue(BACK, false));
+        }
+
+        private BlockState join(BlockState state, BlockState adjacent, Direction facing, Direction toward) {
+            boolean joins = adjacent.is(this) && adjacent.getValue(FACING).getAxis() == facing.getAxis();
+            return state.setValue(toward == facing ? FRONT : BACK, joins);
+        }
+
+        @Override public @Nullable BlockState getStateForPlacement(BlockPlaceContext ctx) {
+            BlockState state = super.getStateForPlacement(ctx);
+            if (state == null) return null;
+            Direction facing = state.getValue(FACING);
+            for (var d : new Direction[]{facing, facing.getOpposite()}) {
+                state = join(state, ctx.getLevel().getBlockState(ctx.getClickedPos().relative(d)), facing, d);
+            }
+            return state;
+        }
+
+        @Override protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks,
+                BlockPos pos, Direction side, BlockPos neighborPos, BlockState neighbor, RandomSource random) {
+            Direction facing = state.getValue(FACING);
+            if (side.getAxis() == facing.getAxis()) return join(state, neighbor, facing, side);
+            return super.updateShape(state, level, ticks, pos, side, neighborPos, neighbor, random);
+        }
+
+        @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+            super.createBlockStateDefinition(builder);
+            builder.add(FRONT, BACK);
+        }
+    }
+
+    enum Center implements StringRepresentable {
+        EMPTY, TREE, TRUNK;
+        @Override public String getSerializedName() { return name().toLowerCase(Locale.ROOT); }
+    }
+
+    private static final class Skirt extends Piece {
+        static final EnumProperty<Center> CENTER = EnumProperty.create("center", Center.class);
+        private static final VoxelShape TRUNK = Shapes.or(Block.box(0, 0, 0, 16, .5, 16), Block.box(1, 0, 1, 15, 16, 15));
+        private static final VoxelShape TREE = Shapes.or(Block.box(0, 0, 0, 16, .5, 16), Block.box(3, .5, 3, 13, 15.5, 13));
+
+        Skirt(Properties props) {
+            super(props, Mount.SURFACE, 0, 0, 0, 16, .5, 16);
+            registerDefaultState(defaultBlockState().setValue(CENTER, Center.EMPTY));
+        }
+
+        @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+            super.createBlockStateDefinition(builder);
+            builder.add(CENTER);
+        }
+
+        @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+            return switch (state.getValue(CENTER)) {
+                case TRUNK -> TRUNK;
+                case TREE -> TREE;
+                case EMPTY -> super.getShape(state, level, pos, context);
+            };
+        }
+
+        private Block tree() {
+            return BuiltInRegistries.BLOCK.getValue(Jugcraft.id("coquette_bottlebrush_tree"));
+        }
+
+        @Override protected InteractionResult useItemOn(ItemStack held, BlockState state, Level level, BlockPos pos,
+                Player player, InteractionHand hand, BlockHitResult hit) {
+            if (held.isEmpty()) return InteractionResult.TRY_WITH_EMPTY_HAND;
+            // The skirt stores an ordinary centerpiece in its block state. Custom stacks keep their item data.
+            if (!player.mayBuild() || state.getValue(CENTER) != Center.EMPTY || !held.getComponentsPatch().isEmpty())
+                return InteractionResult.PASS;
+            Center next;
+            if (held.is(Items.SPRUCE_LOG)) next = Center.TRUNK;
+            else if (held.is(tree().asItem())) next = Center.TREE;
+            else return InteractionResult.PASS;
+            if (!level.isClientSide()) {
+                var filled = state.setValue(CENTER, next);
+                if (!level.isUnobstructed(filled, pos, CollisionContext.empty()) || !level.setBlockAndUpdate(pos, filled))
+                    return InteractionResult.FAIL;
+                held.consume(1, player);
+                level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, .55F, 1.15F);
+                level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
+            }
+            return InteractionResult.SUCCESS;
+        }
+
+        @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+            var center = state.getValue(CENTER);
+            if (!player.mayBuild() || !player.getMainHandItem().isEmpty() || center == Center.EMPTY) return InteractionResult.PASS;
+            if (!level.isClientSide()) {
+                if (!level.setBlockAndUpdate(pos, state.setValue(CENTER, Center.EMPTY))) return InteractionResult.FAIL;
+                player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(center == Center.TREE ? tree() : Blocks.SPRUCE_LOG));
+                level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
+            }
+            return InteractionResult.SUCCESS;
+        }
+    }
+
+    private static final class MusicBox extends Piece {
+        private static final int[] NOTES = {0, 4, 7, 11, 9, 4, 7, 0};
+        private static final int[] BEATS = {5, 5, 8, 5, 5, 8, 6};
+        private static final IntegerProperty NOTE = IntegerProperty.create("note", 0, NOTES.length - 1);
+
+        MusicBox(Properties props) {
+            super(props, Mount.SURFACE, 2.5, 0, 3.5, 15.5, 9, 13);
+            registerDefaultState(defaultBlockState().setValue(NOTE, 0));
+        }
+
+        @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+            super.createBlockStateDefinition(builder);
+            builder.add(NOTE);
+        }
+
+        private void play(BlockState state, ServerLevel level, BlockPos pos, int index) {
+            float pitch = (float) Math.pow(2, NOTES[index] / 12.0);
+            level.playSound(null, pos, SoundEvents.NOTE_BLOCK_HARP.value(), SoundSource.BLOCKS, .6F, pitch);
+            int next = (index + 1) % NOTES.length;
+            level.setBlock(pos, state.setValue(NOTE, next), Block.UPDATE_CLIENTS);
+            if (next != 0) level.scheduleTick(pos, this, BEATS[index]);
+        }
+
+        @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+            if (!player.getMainHandItem().isEmpty()) return InteractionResult.PASS;
+            if (level instanceof ServerLevel server && state.getValue(NOTE) == 0) play(state, server, pos, 0);
+            return InteractionResult.SUCCESS;
+        }
+
+        @Override protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+            int index = state.getValue(NOTE);
+            if (index != 0) play(state, level, pos, index);
+        }
+    }
+
+    private static final class Chimes extends Piece {
+        Chimes(Properties props) { super(props.noCollision().sound(SoundType.LANTERN), Mount.BRANCH, 4.5, 1.7, 5.8, 11.5, 16, 10.3); }
+
+        @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+            if (!player.getMainHandItem().isEmpty()) return InteractionResult.PASS;
+            if (!level.isClientSide()) {
+                level.playSound(null, pos, SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.BLOCKS, .55F, 1.18F);
+                level.playSound(null, pos, SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.BLOCKS, .28F, 1.77F);
+            }
+            return InteractionResult.SUCCESS;
+        }
+    }
+}

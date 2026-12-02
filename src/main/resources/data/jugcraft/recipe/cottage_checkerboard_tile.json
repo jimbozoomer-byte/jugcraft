@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "pattern": [
+    "PC",
+    "CP"
+  ],
+  "key": {
+    "P": "minecraft:pink_terracotta",
+    "C": "minecraft:calcite"
+  },
+  "result": {
+    "id": "jugcraft:cottage_checkerboard_tile",
+    "count": 4
+  }
+}

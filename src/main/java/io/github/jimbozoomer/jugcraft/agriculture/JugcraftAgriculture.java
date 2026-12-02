@@ -2261,6 +2261,7 @@ public final class JugcraftAgriculture {
 		}
 		registerItem("foraging_basket", ForagingBasketItem::new, new Item.Properties().stacksTo(1)
 				.component(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY), TOOL_TAB);
+		registerItem("mushroom_rake", MushroomRakeItem::new, new Item.Properties().durability(131), TOOL_TAB);
 		food("sauteed_chanterelles", 5, 0.6F, COMPOST_MEDIUM_HIGH);
 		food("roasted_porcini", 6, 0.6F, COMPOST_MEDIUM_HIGH);
 		food("fried_puffball", 4, 0.5F, COMPOST_MEDIUM_HIGH);
@@ -2739,13 +2740,16 @@ public final class JugcraftAgriculture {
 
 		Block post = registerBlock(WITCHLIGHT_POST, WitchlightLampPostBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(1.5F)
 				.sound(SoundType.LANTERN).noOcclusion().pushReaction(PushReaction.IMMOVEABLE).lightLevel(WitchlightLampPostBlock::light));
-		registerItem(WITCHLIGHT_POST, props -> new DoubleHighBlockItem(post, props), new Item.Properties().useBlockDescriptionPrefix(), BUILDING_TAB);
+		Block boulevardPost = registerBlock(TallWitchlightPostBlock.ID, TallWitchlightPostBlock::new,
+				BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(1.5F).sound(SoundType.LANTERN)
+						.noOcclusion().pushReaction(PushReaction.IMMOVEABLE).lightLevel(TallWitchlightPostBlock::light));
+		registerItem(WITCHLIGHT_POST, props -> new BlockItem(boulevardPost, props), new Item.Properties().useBlockDescriptionPrefix(), BUILDING_TAB);
 		Block stake = registerBlock(WITCHLIGHT_STAKE, props -> new WitchlightBlock(props, WitchlightBlock.Mount.STAKE), BlockBehaviour.Properties.of()
 				.mapColor(MapColor.METAL).strength(1.0F).sound(SoundType.LANTERN).noOcclusion().pushReaction(PushReaction.POPPED).lightLevel(Witchlights::light));
 		Block hanging = registerBlock(HANGING_WITCHLIGHT, props -> new WitchlightBlock(props, WitchlightBlock.Mount.HANGING), BlockBehaviour.Properties.of()
 				.mapColor(MapColor.METAL).strength(1.0F).sound(SoundType.LANTERN).noOcclusion().pushReaction(PushReaction.POPPED).lightLevel(Witchlights::light));
 		WITCHLIGHT_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Jugcraft.id("witchlight"),
-				FabricBlockEntityTypeBuilder.create(WitchlightBlockEntity::new, post, stake, hanging).build());
+				FabricBlockEntityTypeBuilder.create(WitchlightBlockEntity::new, post, boulevardPost, stake, hanging).build());
 		blocks.addAll(List.of(stake, hanging));
 
 		Block silhouette = registerBlock(YARD_SILHOUETTE, YardSilhouetteBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK)

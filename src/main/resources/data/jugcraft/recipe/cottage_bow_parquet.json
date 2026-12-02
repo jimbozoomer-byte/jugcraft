@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "pattern": [
+    "BGB",
+    "CCC"
+  ],
+  "key": {
+    "C": "minecraft:cherry_planks",
+    "B": "minecraft:birch_planks",
+    "G": "minecraft:gold_nugget"
+  },
+  "result": {
+    "id": "jugcraft:cottage_bow_parquet",
+    "count": 6
+  }
+}

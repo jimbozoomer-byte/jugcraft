@@ -609,6 +609,25 @@ public final class GuestDialogueLines {
 						say(ROMANTIC, "message.jugcraft.guest.personality.nicole_demara.spouse.0", "Welcome home, dear! I balanced the books. They're still sad, but I'm happy you're here.", Cue.MARRIED)),
 				say("message.jugcraft.guest.personality.nicole_demara.boast.0", "Winner takes all the credit! Credit's free, so I'll take extra.")));
 
+		AUTHORED.put("sumire", new Lines(
+				List.of(
+						say("message.jugcraft.guest.personality.sumire.favourite.0", "You remembered. Here, give me your cold hands while the kettle warms."),
+						say("message.jugcraft.guest.personality.sumire.favourite.1", "I know just the shelf for this. You can reach it if you stand on one of my tails. Once.")),
+				List.of(
+						say("message.jugcraft.guest.personality.sumire.ordinary.0", "Come in. I was about to pour a second cup anyway."),
+						say("message.jugcraft.guest.personality.sumire.ordinary.1", "Thank you. Leave your wet boots by the coals.")),
+				List.of(
+						say("message.jugcraft.guest.personality.sumire.rare.0", "A tail knocked over the offering bowl. All nine have denied involvement.")),
+				List.of(
+						say("message.jugcraft.guest.personality.sumire.banter.0", "When the last lamp is lit, I count noses. There is usually a fox asleep somewhere it shouldn't be."),
+						say("message.jugcraft.guest.personality.sumire.banter.1", "If I tilt my head just so, the little bells tell me which way the wind is turning."),
+						say("message.jugcraft.guest.personality.sumire.banter.2", "The kettle whistles at noon. The foxes learned the sound before I did.", Cue.DAY),
+						say("message.jugcraft.guest.personality.sumire.banter.3", "Rain on the copper roof sounds exactly like rice in a hot pan.", Cue.RAIN),
+						say("message.jugcraft.guest.personality.sumire.banter.4", "I keep a little flame under the water bowl in December. The sparrows come first.", Cue.DECEMBER),
+						say("message.jugcraft.guest.personality.sumire.banter.5", "There is still a space on my shelf beside the gift you brought.", Cue.GIFTED),
+						say(ROMANTIC, "message.jugcraft.guest.personality.sumire.spouse.0", "I saved the warm side of the quilt for you. Two tails are keeping it warm.", Cue.MARRIED)),
+				say("message.jugcraft.guest.personality.sumire.boast.0", "Do count again. Nine tails make excellent distractions.")));
+
 		validate();
 	}
 
