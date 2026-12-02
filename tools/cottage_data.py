@@ -46,6 +46,25 @@ def write_json(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def write_tags(write, *, include_cottage):
+    """Apply the cottage's optional memberships after the shared tag generators run."""
+    for tag, keys in TAGS.items():
+        path = RES / f"data/minecraft/tags/{tag}.json"
+        if not include_cottage and not path.exists():
+            continue
+        table = json.loads(path.read_bytes()) if path.exists() else {"replace": False, "values": []}
+        values = table["values"]
+        owned = ["jugcraft:cottage_" + key for key in keys]
+        if include_cottage:
+            present = {v if isinstance(v, str) else v["id"] for v in values}
+            values.extend({"id": item, "required": False} for item in owned if item not in present)
+        else:
+            # Strip only entries contributed by this pass from the previous run.
+            values[:] = [v for v in values if not (
+                isinstance(v, dict) and v.get("required") is False and v.get("id") in owned)]
+        write(path, table)
+
+
 def generate(write=write_json):
     data = RES / "data/jugcraft"
     for key, (_, pattern, ingredients, count) in DESIGNS.items():
@@ -73,16 +92,7 @@ def generate(write=write_json):
                                                 "state": {"type": "double"}}}, {"type": "minecraft:explosion_decay"}]
         write(data / f"loot_table/blocks/{name}.json", {"type": "minecraft:block", "pools": [pool],
                                                         "random_sequence": "jugcraft:blocks/" + name})
-    for tag, keys in TAGS.items():
-        path = RES / f"data/minecraft/tags/{tag}.json"
-        table = json.loads(path.read_bytes()) if path.exists() else {"replace": False, "values": []}
-        values = table["values"]
-        present = {v if isinstance(v, str) else v["id"] for v in values}
-        for key in keys:
-            item = "jugcraft:cottage_" + key
-            if item not in present:
-                values.append({"id": item, "required": False})
-        write(path, table)
+    write_tags(write, include_cottage=True)
 
     path = RES / "assets/jugcraft/lang/en_us.json"
     labels = json.loads(path.read_bytes())

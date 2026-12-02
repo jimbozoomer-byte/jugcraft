@@ -1883,6 +1883,8 @@ def main():
     # stale files this generator previously owned, never whole resource folders.
     previous = set(json.loads(RESOURCE_MANIFEST.read_text(encoding="utf-8"))) if RESOURCE_MANIFEST.exists() else set()
     WRITTEN_RESOURCES.clear()
+    import cottage_data
+    cottage_data.write_tags(write, include_cottage=False)
     assets()
     import handbook
     book = handbook.build()
@@ -2035,7 +2037,6 @@ def main():
     import display_names
     display_names.apply(write, ASSETS)
     import cottage_art
-    import cottage_data
     cottage_art.models(write, ASSETS)
     cottage_data.generate(write)
     import santa_table
