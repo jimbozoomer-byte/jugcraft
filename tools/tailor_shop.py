@@ -47,9 +47,9 @@ def western():
 def square():
     """The new stall faces the main street from the square's clear north-east corner."""
     v=Voxels()
-    for x in (104,108):
-        for z in (90,92):
-            v.box(x,1,z,x,3,z,S("stripped_dark_oak_log",axis="y"))
+    # Tuck the western front support under the overhang, clear of the harvest feast.
+    for x, z in ((103, 91), (104, 92), (108, 90), (108, 92)):
+        v.box(x, 1, z, x, 3, z, S("stripped_dark_oak_log", axis="y"))
     for x in range(103,110):
         colour=("red","white","green","white")[(x-103)%4]
         v.box(x,4,89,x,4,92,S(colour+"_wool"))

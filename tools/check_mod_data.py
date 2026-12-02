@@ -6685,7 +6685,6 @@ def check_decor(java):
     horizontal = ("north", "east", "south", "west")
     wanted = {
         lights["hook"]: {f"face={a},facing={f},lit={l}" for a in ("floor", "wall", "ceiling") for f in horizontal for l in ("false", "true")},
-        bowl["block"]: {f"facing={f},fill={n}" for f in horizontal for n in range(4)},
         coffin["block"]: {f"facing={f},open={o},part={p}" for f in horizontal for o in ("false", "true") for p in ("head", "foot")},
         portrait["block"]: {f"facing={f},portrait={n}" for f in horizontal for n in portrait["portraits"]},
         fog["block"]: {f"facing={f},running={r}" for f in horizontal for r in ("false", "true")},
@@ -6693,6 +6692,22 @@ def check_decor(java):
     for block, keys in wanted.items():
         if variants(block) != keys:
             err(f"{block}: blockstate variants differ from its properties")
+
+    # A filled Christmas bowl draws its shell and a separate pile for the actual sweets.
+    parts = (load(ASSETS / "blockstates" / f"{bowl['block']}.json") or {}).get("multipart", [])
+    for rotation, facing in enumerate(horizontal):
+        for fill in range(4):
+            for sweets in range(8):
+                state = {"facing": facing, "fill": str(fill), "sweets": str(sweets)}
+                shell_fill = 0 if sweets else fill
+                models = [f"jugcraft:block/candy_bowl_{shell_fill}"]
+                if fill and sweets:
+                    models.append(f"jugcraft:block/christmas_candy_bowl/pile_{sweets}_{fill}")
+                drawn = [part.get("apply", {}) for part in parts if all(
+                    state.get(prop) in values.split("|") for prop, values in part.get("when", {}).items())]
+                expected = sorted((model, rotation * 90) for model in models)
+                if sorted((part.get("model", ""), part.get("y", 0)) for part in drawn) != expected:
+                    err(f"{bowl['block']}: incorrect models or rotation for {state}")
 
     # Every outcome a player can be told about has its text.
     lang = load(ASSETS / "lang" / "en_us.json") or {}

@@ -815,7 +815,7 @@ def export(town, path=OUT):
         "mask": base64.b64encode(mask_bytes(town)).decode(),
         "surface": base64.b64encode(surface.tobytes()).decode(),
         "sites": sites,
-        "spots": town.spots,
+        "spots": list(town.spots),
         "atms": town.atms,
         "signs": town.signs,
         "map_boards": town.map_boards,
