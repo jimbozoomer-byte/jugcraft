@@ -1,5 +1,6 @@
 """Winter Needlework's inventory and original stitch charts. Worn UVs and icons share their yarns."""
 from pathlib import Path
+from asset_png import save_rgba
 import json
 
 from PIL import Image, ImageDraw, ImageColor
@@ -211,15 +212,13 @@ def assets(root=ASSETS):
             write_json(root/"items"/(key+".json"), {"model":{"type":"minecraft:model","model":"jugcraft:item/"+key}})
             write_json(root/"models/item"/(key+".json"), {"parent":"minecraft:item/generated","textures":{"layer0":"jugcraft:item/"+key}})
             path = root/"textures/item"/(key+".png")
-            path.parent.mkdir(parents=True,exist_ok=True)
-            icon(key,fur).save(path)
+            save_rgba(icon(key, fur), path)
             if key in COSTUMES:
                 continue
             layer = "humanoid_leggings" if category(key) == "pants" else "humanoid"
             write_json(root/"equipment"/(key+".json"),{"layers":{layer:[{"texture":loc}]}})
             path = root/"textures/entity/equipment"/layer/(key+".png")
-            path.parent.mkdir(parents=True,exist_ok=True)
-            equipment(key,fur).save(path)
+            save_rgba(equipment(key, fur), path)
 
 
 if __name__ == "__main__":

@@ -1,5 +1,6 @@
 """Holiday outfits attached to the same animated humanoid parts as the bat and werewolf costumes."""
 from PIL import Image
+from asset_png import save_rgba
 from winter_wardrobe import COSTUMES, rgb, shade
 
 DETAILS = {"cranberry_pom_hat"}
@@ -107,4 +108,4 @@ def assets(root):
     folder = root / "textures/entity/costume"
     folder.mkdir(parents=True,exist_ok=True)
     for key in list(COSTUMES) + sorted(DETAILS):
-        outfit(key)[1].save(folder / (key+".png"))
+        save_rgba(outfit(key)[1], folder / (key + ".png"))
