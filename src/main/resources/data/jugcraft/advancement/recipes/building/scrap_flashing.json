@@ -1,0 +1,1 @@
+{"parent":"minecraft:recipes/root","fabric:load_conditions":[{"condition":"jugcraft:feature_enabled","feature":"town"}],"criteria":{"material":{"trigger":"minecraft:inventory_changed","conditions":{"items":[{"items":"jugcraft:riveted_iron_plating"}]}}},"rewards":{"recipes":["jugcraft:scrap_flashing"]}}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jugcraft:coquette_angel_chimes"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "jugcraft:blocks/coquette_angel_chimes"
+}

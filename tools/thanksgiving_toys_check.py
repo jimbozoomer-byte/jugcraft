@@ -40,6 +40,7 @@ def problems(repo):
     tools = repo / "tools"
     if str(tools) not in sys.path:
         sys.path.insert(0, str(tools))
+    from generated_resource_compare import tag_ids
     import thanksgiving_toys as tt
     import thanksgiving_toys_data as ttd
 
@@ -157,7 +158,7 @@ def problems(repo):
             out.append(f"loot_table/blocks/{block}.json: it drops itself, once")
         elif spec["kind"] == "backdrop" and "\"part\": \"0\"" not in json.dumps(pools[0].get("condition", {})).replace("'", '"'):
             out.append(f"loot_table/blocks/{block}.json: only its first block drops it")
-    axe = set((_load(res / "data" / "minecraft" / "tags" / "block" / "mineable" / "axe.json") or {}).get("values", []))
+    axe = tag_ids((_load(res / "data" / "minecraft" / "tags" / "block" / "mineable" / "axe.json") or {}).get("values", []))
     en = _load(assets / "lang" / "en_us.json") or {}
     for block in tt.AXE:
         if f"{MOD}:{block}" not in axe:

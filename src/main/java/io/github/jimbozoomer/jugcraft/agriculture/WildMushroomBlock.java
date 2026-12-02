@@ -35,10 +35,10 @@ import org.jspecify.annotations.Nullable;
  * Picked with a Foraging Basket in either hand, it goes straight into the basket. A puffball bursts in a cloud of spores.
  */
 public class WildMushroomBlock extends VegetationBlock implements BonemealableBlock {
-	public static final int SPREAD_CHANCE = 25;
+	public static final int SPREAD_CHANCE = 100;
 	public static final int SPREAD_CAP = 5;
 	public static final int SPREAD_LIGHT = 13;
-	public static final int RING_CHANCE = 40;
+	public static final int RING_CHANCE = 400;
 	/** What wild mushrooms grow on (block tag {@code jugcraft:mushroom_soil}: grass, dirt, podzol, mycelium, moss). */
 	public static final TagKey<Block> SOIL = TagKey.create(Registries.BLOCK, Jugcraft.id("mushroom_soil"));
 	private static final VoxelShape SHAPE = Block.box(4.0, 0.0, 4.0, 12.0, 8.0, 12.0);
@@ -76,20 +76,25 @@ public class WildMushroomBlock extends VegetationBlock implements BonemealableBl
 	 * it (so the five kinds don't each fill a patch); returns whether it did.
 	 */
 	public static boolean spread(ServerLevel level, BlockPos pos, BlockState state, RandomSource random, boolean shadeOnly) {
+		if (!level.hasChunkAt(pos) || shadeOnly && !shaded(level, pos)) return false;
 		int near = 0;
 		for (BlockPos at : BlockPos.betweenClosed(pos.offset(-4, -1, -4), pos.offset(4, 1, 4))) {
-			if (level.getBlockState(at).getBlock() instanceof WildMushroomBlock && ++near >= SPREAD_CAP) {
+			if (level.hasChunkAt(at) && level.getBlockState(at).getBlock() instanceof WildMushroomBlock && ++near >= SPREAD_CAP) {
 				return false;
 			}
 		}
 		for (int attempt = 0; attempt < 4; attempt++) {
 			BlockPos target = pos.offset(random.nextInt(5) - 2, random.nextInt(3) - 1, random.nextInt(5) - 2);
-			if (level.isEmptyBlock(target) && state.canSurvive(level, target) && (!shadeOnly || level.getRawBrightness(target, 0) < SPREAD_LIGHT)) {
-				level.setBlock(target, state, Block.UPDATE_ALL);
-				return true;
+			if (level.hasChunkAt(target) && level.isEmptyBlock(target) && state.canSurvive(level, target) && (!shadeOnly || shaded(level, target))) {
+				return level.setBlock(target, state, Block.UPDATE_ALL);
 			}
 		}
 		return false;
+	}
+
+	/** Use full skylight even at night, so a moonlit lawn cannot seed a patch that persists in daylight. */
+	static boolean shaded(LevelReader level, BlockPos pos) {
+		return level.getRawBrightness(pos, 0) < SPREAD_LIGHT;
 	}
 
 	@Override

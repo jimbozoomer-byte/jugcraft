@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"building","fabric:load_conditions":[{"condition":"jugcraft:feature_enabled","feature":"agriculture"}],"pattern":[" ST","PRP","PWP"],"key":{"P":"minecraft:paper","S":"minecraft:string","T":"minecraft:yellow_dye","R":"minecraft:red_dye","W":"minecraft:spruce_planks"},"result":{"id":"jugcraft:ribboned_parcel_stack","count":1}}

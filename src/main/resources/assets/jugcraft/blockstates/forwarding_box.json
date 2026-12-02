@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"jugcraft:block/forwarding_box"},"facing=east":{"model":"jugcraft:block/forwarding_box","y":90},"facing=south":{"model":"jugcraft:block/forwarding_box","y":180},"facing=west":{"model":"jugcraft:block/forwarding_box","y":270}}}

@@ -218,6 +218,11 @@
     "jugcraft:forbidden_polished_soulless_sandstone_stairs",
     "jugcraft:forbidden_fungyss_stairs",
     "jugcraft:forbidden_aurum_stairs",
-    "jugcraft:forbidden_edelwood_stairs"
+    "jugcraft:forbidden_edelwood_stairs",
+    "jugcraft:chocolate_roof_stairs",
+    {
+      "id": "jugcraft:cottage_cranberry_stairs",
+      "required": false
+    }
   ]
 }

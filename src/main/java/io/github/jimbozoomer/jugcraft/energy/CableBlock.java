@@ -32,7 +32,11 @@ public class CableBlock extends PipeBlock implements EnergyConnectable {
 	private final long rate;
 
 	public CableBlock(Properties properties, long rate) {
-		super(6.0F, properties);
+		this(properties, rate, 6.0F);
+	}
+
+	protected CableBlock(Properties properties, long rate, float width) {
+		super(width, properties);
 		this.rate = rate;
 		BlockState state = this.stateDefinition.any();
 		for (BooleanProperty property : PROPERTY_BY_DIRECTION.values()) {

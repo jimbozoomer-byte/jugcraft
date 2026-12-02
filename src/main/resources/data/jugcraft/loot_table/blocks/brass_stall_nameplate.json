@@ -1,0 +1,1 @@
+{"type":"minecraft:block","pools":[{"rolls":1,"condition":{"type":"minecraft:survives_explosion"},"entries":[{"type":"minecraft:item","name":"jugcraft:brass_stall_nameplate","modifier":[{"type":"minecraft:copy_components","source":"block_entity","include":["minecraft:custom_name"]}]}]}],"random_sequence":"jugcraft:blocks/brass_stall_nameplate"}

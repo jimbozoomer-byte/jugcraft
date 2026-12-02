@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_top_left_open",
+  "textures": {
+    "bottom": "jugcraft:block/cottage_ribbon_door_bottom",
+    "top": "jugcraft:block/cottage_ribbon_door_top"
+  }
+}

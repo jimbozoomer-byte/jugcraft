@@ -19,6 +19,8 @@ import io.github.jimbozoomer.jugcraft.agriculture.SilkCocoonBlockEntity;
 import io.github.jimbozoomer.jugcraft.agriculture.SilkSpoolStackBlock;
 import io.github.jimbozoomer.jugcraft.agriculture.SilkSpoolStackBlockEntity;
 import io.github.jimbozoomer.jugcraft.agriculture.WitchlightBlockEntity;
+import io.github.jimbozoomer.jugcraft.agriculture.TallDecorationBlock;
+import io.github.jimbozoomer.jugcraft.agriculture.TallWitchlightPostBlock;
 import io.github.jimbozoomer.jugcraft.agriculture.Witchlights;
 import io.github.jimbozoomer.jugcraft.agriculture.YardSilhouetteBlock;
 import java.util.List;
@@ -431,13 +433,47 @@ public class LaboratoryLarderDiningGameTests {
 		ServerPlayer placer = player(helper, new BlockPos(6, 2, 2), ItemStack.EMPTY);
 		BlockPos post = new BlockPos(6, 2, 6);
 		place(helper, placer, JugcraftAgriculture.WITCHLIGHT_POST, post, 0.0F);
+		var boulevard = (TallWitchlightPostBlock) block(TallWitchlightPostBlock.ID);
+		BlockPos foot = helper.absolutePos(post);
+		BlockState base = level.getBlockState(foot);
+		helper.assertTrue(base.is(boulevard) && level.getBlockState(foot.above(4)).is(boulevard), "The original item places the five-block post");
+		Direction facing = base.getValue(TallWitchlightPostBlock.FACING);
+		BlockPos glass = boulevard.partPos(foot, facing, TallWitchlightPostBlock.GLASS);
+		WitchlightBlockEntity lantern = (WitchlightBlockEntity) level.getBlockEntity(glass);
+		placer.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(dye("red")));
+		helper.assertTrue(use(helper, placer, post, Direction.NORTH).consumesAction(), "Dye reaches the suspended glass from the pavement");
 		placer.discard();
-		helper.assertTrue(helper.getBlockState(post.above()).is(block(JugcraftAgriculture.WITCHLIGHT_POST)), "The lamp-post stands two blocks tall");
-		helper.setBlock(post.west(), Blocks.REDSTONE_BLOCK);
-		WitchlightBlockEntity lantern = (WitchlightBlockEntity) level.getBlockEntity(helper.absolutePos(post.above()));
-		lantern.look(level, helper.absolutePos(post.above()), helper.getBlockState(post.above()), level.getGameTime());
-		helper.assertTrue(helper.getBlockState(post).getValue(Witchlights.LIT) && helper.getBlockState(post.above()).getLightEmission() == Witchlights.AWAKE
-				&& helper.getBlockState(post).getLightEmission() == 0, "Powered at its foot, it wakes; the light is in its lantern");
+		helper.setBlock(post.east(), Blocks.REDSTONE_BLOCK);
+		lantern.look(level, glass, level.getBlockState(glass), level.getGameTime());
+		for (int i = 0; i < boulevard.cells().length; i++) {
+			BlockPos at = boulevard.partPos(foot, facing, i);
+			BlockState part = level.getBlockState(at);
+			helper.assertTrue(part.getValue(Witchlights.COLOUR) == Witchlights.Colour.RED && part.getValue(Witchlights.LIT),
+					"Every part shares its glass colour and awake state");
+			helper.assertTrue(part.getLightEmission() == (i == TallWitchlightPostBlock.GLASS ? Witchlights.AWAKE : 0)
+					&& (level.getBlockEntity(at) != null) == (i == TallWitchlightPostBlock.GLASS), "Only the lantern emits light and watches");
+		}
+		level.destroyBlock(glass, true);
+		helper.assertTrue(dropped(helper, item(JugcraftAgriculture.WITCHLIGHT_POST)) == 1, "Breaking the tall pendant returns one original lamp item");
+
+		// Simulate states already present in a save; an occupied overhang must never be removed by conversion.
+		var old = block(JugcraftAgriculture.WITCHLIGHT_POST).defaultBlockState().setValue(TallDecorationBlock.FACING, Direction.NORTH)
+				.setValue(Witchlights.COLOUR, Witchlights.Colour.BLUE);
+		level.setBlockAndUpdate(foot, old.setValue(DoublePlantBlock.HALF, DoubleBlockHalf.LOWER));
+		level.setBlockAndUpdate(foot.above(), old.setValue(DoublePlantBlock.HALF, DoubleBlockHalf.UPPER));
+		BlockPos overhang = foot.north().above(4);
+		level.setBlockAndUpdate(overhang, Blocks.STONE.defaultBlockState());
+		ServerPlayer builder = player(helper, post.east(2), ItemStack.EMPTY);
+		builder.setShiftKeyDown(true);
+		use(helper, builder, post, Direction.NORTH);
+		helper.assertTrue(level.getBlockState(foot).is(old.getBlock()) && level.getBlockState(overhang).is(Blocks.STONE)
+				&& level.getBlockEntity(foot.above()) instanceof WitchlightBlockEntity, "A blocked old post keeps its two original blocks and watch");
+		level.removeBlock(overhang, false);
+		use(helper, builder, post.above(), Direction.NORTH);
+		helper.assertTrue(level.getBlockState(foot).is(boulevard) && level.getBlockState(overhang).is(boulevard)
+				&& level.getBlockState(foot).getValue(Witchlights.COLOUR) == Witchlights.Colour.BLUE, "Clearance allows in-place upgrade with the original dye and arm direction");
+		helper.assertTrue(dropped(helper, item(JugcraftAgriculture.WITCHLIGHT_POST)) == 1, "Upgrading produces no second item");
+		builder.discard();
 
 		// The hanging lantern needs something above it.
 		helper.assertFalse(block(JugcraftAgriculture.HANGING_WITCHLIGHT).defaultBlockState().canSurvive(level, helper.absolutePos(new BlockPos(4, 4, 4))),

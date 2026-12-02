@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "pattern": [
+    " G ",
+    "WRW",
+    "P P"
+  ],
+  "key": {
+    "G": "minecraft:gold_nugget",
+    "W": "minecraft:red_wool",
+    "R": "minecraft:redstone_block",
+    "P": "minecraft:spruce_planks"
+  },
+  "result": {
+    "id": "jugcraft:toy_soldier_guard",
+    "count": 1
+  }
+}

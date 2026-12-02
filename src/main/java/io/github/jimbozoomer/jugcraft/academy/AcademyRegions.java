@@ -5,6 +5,7 @@ import io.github.jimbozoomer.jugcraft.Jugcraft;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.saveddata.SavedData;
@@ -26,11 +27,23 @@ public final class AcademyRegions extends SavedData {
 		if (sites.size() < MAX_SITES) { sites.add(site); setDirty(); }
 	}
 	public List<AcademySite> nearby(ServerPlayer player) {
+		pruneMissingWards(player.level());
+		return nearby(player.blockPosition());
+	}
+	static AcademyRegions validated(ServerLevel level) {
+		AcademyRegions regions = get(level);
+		regions.pruneMissingWards(level);
+		return regions;
+	}
+	private void pruneMissingWards(ServerLevel level) {
 		// Only inspect already-loaded anchors. This never loads or tickets a chunk.
-		if (sites.removeIf(site -> player.level().hasChunkAt(site.anchor())
-				&& !player.level().getBlockState(site.anchor()).is(JugcraftAcademy.WARD))) setDirty();
-		return sites.stream().filter(s -> s.anchor().distSqr(player.blockPosition()) < 256*256)
-				.sorted(Comparator.comparingDouble(s -> s.anchor().distSqr(player.blockPosition())))
+		if (sites.removeIf(site -> level.hasChunkAt(site.anchor())
+				&& !level.getBlockState(site.anchor()).is(JugcraftAcademy.WARD))) setDirty();
+	}
+	List<AcademySite> nearby(BlockPos position) {
+		if (sites.isEmpty()) return List.of();
+		return sites.stream().filter(s -> s.anchor().distSqr(position) < 256*256)
+				.sorted(Comparator.comparingDouble(s -> s.anchor().distSqr(position)))
 				.limit(16).toList();
 	}
 }

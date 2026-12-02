@@ -24,8 +24,8 @@ Nine biomes grow in Jugcraft regions, each in place of the vanilla biome with th
 | **Muskeg** | snowy plains | tamaracks, thin bog firs and grey snags, a few dead trees and fallen logs in wet, snowy flats; rabbits only |
 
 **The trees follow the seasons** (the server's season clock, [seasons.md](seasons.md)):
-- **Maples** are green in spring and summer, turn red, orange and gold in autumn (each leaf block its own colour, so crowns are fiery mixes), and stand bare in winter.
-- **Aspens** turn gold and then drop their leaves.
+- **Maples** are green in spring and summer, turn red, orange and gold in autumn, then hold a full crimson canopy through winter.
+- **Aspens** turn gold in autumn and return to full green crowns for winter. Larches, willows, bald cypresses and the deciduous fruit trees also keep full crowns, with distinct winter colors. Existing saved branches display the new canopy when the updated resources load.
 - **Firs** stay green all year.
 - Each block turns within a week either side of its date, so a forest changes gradually; with seasons off, every tree stays green.
 - The six four-season biomes (all but the snowy three) also change grass and leaf colours with the seasons, and take winter snow when `seasons.snow` is on.

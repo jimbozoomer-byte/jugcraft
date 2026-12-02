@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"misc","pattern":[" S ","I I"," G "],"key":{"S":"minecraft:string","I":"minecraft:iron_nugget","G":"minecraft:gold_nugget"},"result":{"id":"jugcraft:tow_handle","count":4}}

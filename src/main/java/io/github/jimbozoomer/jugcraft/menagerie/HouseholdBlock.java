@@ -4,6 +4,7 @@ import com.google.gson.*;
 import io.github.jimbozoomer.jugcraft.agriculture.KitchenCabinetBlockEntity;
 import io.github.jimbozoomer.jugcraft.agriculture.CuttingRecipe;
 import io.github.jimbozoomer.jugcraft.agriculture.JugcraftAgriculture;
+import io.github.jimbozoomer.jugcraft.building.AuthoredBoxShapes;
 import io.github.jimbozoomer.jugcraft.concordance.Authority;
 import io.github.jimbozoomer.jugcraft.tower.SeatEntity;
 import io.github.jimbozoomer.jugcraft.tower.Sittable;
@@ -62,7 +63,7 @@ public class HouseholdBlock extends Block {
         }
         registerDefaultState(state);
         var supplied=d.getAsJsonObject("shapes");
-        Map<JsonArray,VoxelShape> compiled=new HashMap<>();
+        AuthoredBoxShapes compiled=AuthoredBoxShapes.forBlock();
         Map<String,JsonArray> exact=new HashMap<>();List<String> indexedProperties=null;boolean indexed=true;
         for(var entry:supplied.entrySet()){
             var names=Arrays.stream(entry.getKey().split(",")).filter(v->v.contains("=")).map(v->v.split("=",2)[0]).sorted().toList();
@@ -75,19 +76,16 @@ public class HouseholdBlock extends Block {
                 var keys=new ArrayList<String>();for(var key:indexedProperties)keys.add(key+"="+value(s,key));
                 boxes=exact.get(String.join(",",keys));
             }else for(var entry:supplied.entrySet())if(matches(s,entry.getKey())){boxes=entry.getValue().getAsJsonArray();break;}
-            if(boxes!=null)shape=compiled.computeIfAbsent(boxes,HouseholdBlock::compileBoxes);
+            if(boxes!=null)shape=compiled.get(boxes);
             boolean joined=false;
             if(d.has("parts"))for(var part:d.getAsJsonArray("parts")){
                 var piece=part.getAsJsonObject();if(!condition(s,piece.getAsJsonObject("when")))continue;
-                shape=joinBoxes(shape,compiled.computeIfAbsent(piece.getAsJsonArray("boxes"),HouseholdBlock::compileBoxes));joined=true;
+                shape=joinBoxes(shape,compiled.get(piece.getAsJsonArray("boxes")));joined=true;
             }
             shapes.put(s,shape.isEmpty()?Block.box(0,0,0,16,name.contains("fence")||name.contains("hedge")?16:2,16):joined?shape.optimize():shape);
         }
     }
     private static String normalizedShapeKey(String key){return Arrays.stream(key.split(",")).filter(v->v.contains("=")).sorted().collect(java.util.stream.Collectors.joining(","));}
-    private static VoxelShape compileBoxes(JsonArray boxes){
-        VoxelShape shape=Shapes.empty();for(var box:boxes){var a=box.getAsJsonArray();shape=joinBoxes(shape,Block.box(a.get(0).getAsDouble(),a.get(1).getAsDouble(),a.get(2).getAsDouble(),a.get(3).getAsDouble(),a.get(4).getAsDouble(),a.get(5).getAsDouble()));}return shape.optimize();
-    }
     private static VoxelShape joinBoxes(VoxelShape a,VoxelShape b){return Shapes.joinUnoptimized(a,b,BooleanOp.OR);}
     private static boolean matches(BlockState s,String key){for(String pair:key.split(",")){var parts=pair.split("=");if(parts.length==2&&!value(s,parts[0]).equals(parts[1]))return false;}return true;}
     private static boolean condition(BlockState s,JsonObject condition){

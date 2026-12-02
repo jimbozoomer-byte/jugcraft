@@ -67,6 +67,7 @@ DESIGNS = {
     'kafka': ('6c364d','a5668f','e1d8d0','4a3546','986582','e8c4b7','long','jacket'),
     'miyabi': ('30323e','a24748','334052','2e3444','548cb1','edcbb9','long','military'),
     'nicole_demara': ('de9bab','65966e','e6e1d5','383344','77a486','ebc3ad','long','jacket'),
+    'sumire': ('735086','e0a13d','a63645','402b46','d8a852','e7bea8','long','robe'),
 }
 
 # The owner's body rule (module docstring). Every guest is in exactly one group.
@@ -74,7 +75,7 @@ HELD = ('asa_mitaka', 'tokai_teio', 'agnes_tachyon', 'gold_ship', 'oguri_cap', '
         'asuka_langley', 'rem', 'megumin', 'rin_ishtar', 'power', 'reze', 'zero_two')
 REAL = ('emiru', 'lauren_chen', 'brittany_venti', 'aoc', 'sarah_stock', 'pokimane')
 FITTED = ('makima', 'himeno', 'misato_katsuragi', 'tifa_lockhart', 'yorha_2b', 'chun_li', 'ada_wong', 'lara_croft',
-          'kafka', 'miyabi', 'nicole_demara')
+          'kafka', 'miyabi', 'nicole_demara', 'sumire')
 PETITE = ('frieren',)
 # Slim (3-pixel) arms: the adult fictional guests only.
 SLIM = FITTED + PETITE
@@ -123,6 +124,7 @@ LOOKS = {
     'kafka': dict(coat='3c2a3a', inner='e1d8d0', tails=7, sleeves=10),
     'miyabi': dict(coat='334052', inner='2a2f3d', tails=7, sleeves=10),
     'nicole_demara': dict(coat='e6e1d5', inner='3a3446', sleeves=10),
+    'sumire': dict(coat='a63645', inner='f5debf', sleeves=9),
 }
 
 SIDES = ('front', 'back', 'right', 'left')
@@ -672,6 +674,11 @@ def clothes(p, name, spec):
             p.ring(part, 0, 3, lighter(cloth, 1.12))
     if name == 'misato_katsuragi':
         p.dot('body', 'front', 4, 2, trim)   # her pendant
+    if name == 'sumire':
+        for i in range(6):
+            p.rect('jacket', 'front', i + 1, i, 1, 2, rgb('f5debf'))
+        p.ring('jacket', 7, 10, rgb('402b46'))
+        p.ring('jacket', 8, 9, trim)
     if name == 'nicole_demara':
         p.rect('body', 'front', 3, 4, 2, 2, rgb('4c382f'))
     return look

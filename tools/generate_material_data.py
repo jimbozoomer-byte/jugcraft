@@ -339,6 +339,12 @@ def assets():
     pegasus_data.write_all(write, RES, lang)
     import winter_trimmings
     lang.update(winter_trimmings.LANGUAGE)
+    import street_lamps
+    lang.update(street_lamps.LANGUAGE)
+    lang["block.jugcraft.christmas_toy_railway"] = "Christmas Toy Railway"
+    lang["block.jugcraft.snow_roofed_candy_house"] = "Snow-Roofed Candy House"
+    lang["message.jugcraft.park_mime.greeting"] = "The mime tips an invisible hat and invites you to watch."
+    lang["block.jugcraft.customs_clock_tile"] = "Customs House Clock Dial"
     import winter_market_counters
     winter_market_counters.generate()
     lang.update(winter_market_counters.LANGUAGE)
@@ -1645,7 +1651,8 @@ def tags():
     for value in town_assets.USABLE:
         tags.add("block", "jugcraft:town_usable", value)
     for tool, blocks in (("shovel", ("wind_carved_snowdrift", "shovelled_snow_pile")),
-                         ("pickaxe", ("eave_icicle_fringe", "peppermint_lane_lamp", "peppermint_boulevard_lamp")),
+                         ("pickaxe", ("eave_icicle_fringe", "peppermint_lane_lamp", "peppermint_boulevard_lamp",
+                                      "victorian_gas_lamp_post", "victorian_opal_lamp_post", "witchlight_boulevard_post")),
                          ("axe", ("harbour_gift_fir",))):
         for block in blocks:
             tags.add("block", f"minecraft:mineable/{tool}", rid(block))
@@ -1876,6 +1883,8 @@ def main():
     # stale files this generator previously owned, never whole resource folders.
     previous = set(json.loads(RESOURCE_MANIFEST.read_text(encoding="utf-8"))) if RESOURCE_MANIFEST.exists() else set()
     WRITTEN_RESOURCES.clear()
+    import cottage_data
+    cottage_data.write_tags(write, include_cottage=False)
     assets()
     import handbook
     book = handbook.build()
@@ -2027,6 +2036,22 @@ def main():
     # Resolve duplicate display names after every resource writer.
     import display_names
     display_names.apply(write, ASSETS)
+    import cottage_art
+    cottage_art.models(write, ASSETS)
+    cottage_data.generate(write)
+    import santa_table
+    santa_table.models(write, ASSETS)
+    santa_table.generate(write, ASSETS, RES / "data/jugcraft")
+    import cookie_plate_art
+    import christmas_candy_bowl
+    cookie_plate_art.models(write, ASSETS)
+    christmas_candy_bowl.models(write, ASSETS)
+    import coquette_decor
+    coquette_decor.generate(write, ASSETS, RES / "data/jugcraft")
+    import christmas_guard_art
+    import christmas_guard_data
+    christmas_guard_art.models(write, ASSETS)
+    christmas_guard_data.generate(write, ASSETS, RES / "data/jugcraft")
     from generated_resource_cleanup import prune
     prune(RES, previous, WRITTEN_RESOURCES)
     # Include finished server recipes after removing obsolete generated recipes.

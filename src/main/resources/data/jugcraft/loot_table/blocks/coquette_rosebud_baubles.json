@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jugcraft:coquette_rosebud_baubles"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "jugcraft:blocks/coquette_rosebud_baubles"
+}

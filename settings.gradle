@@ -4,6 +4,14 @@ pluginManagement {
 			name = 'Fabric'
 			url = 'https://maven.fabricmc.net/'
 		}
+		// The plugin portal redirects Kotlin artifacts to Maven Central, which throttles shared CI runners.
+		if (System.getenv('GITHUB_ACTIONS') == 'true') {
+			maven {
+				name = 'GoogleCloudMavenCentral'
+				url = 'https://maven-central.storage-download.googleapis.com/maven2/'
+				content { includeGroup 'org.jetbrains.kotlin' }
+			}
+		}
 		gradlePluginPortal()
 	}
 }

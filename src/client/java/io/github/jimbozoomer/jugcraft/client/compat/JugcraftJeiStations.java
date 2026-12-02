@@ -4,7 +4,7 @@ import com.google.gson.*;
 import com.mojang.serialization.JsonOps;
 import io.github.jimbozoomer.jugcraft.Jugcraft;
 import io.github.jimbozoomer.jugcraft.agriculture.*;
-import java.io.Reader;
+import org.jspecify.annotations.Nullable;
 import java.util.*;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
@@ -31,10 +31,12 @@ public final class JugcraftJeiStations {
     public record Station(IRecipeType<Recipe> type, List<Item> catalysts, List<Recipe> recipes, String note) {}
 
     public static List<Station> load() {
+        return load(JugcraftJeiPlugin.readCatalog());
+    }
+
+    static List<Station> load(@Nullable JsonObject root) {
         List<Station> stations = new ArrayList<>();
-        var resource = Minecraft.getInstance().getResourceManager().getResource(Jugcraft.id("recipe_view.json"));
-        if (resource.isPresent()) try (Reader reader = resource.get().openAsReader()) {
-            var root = JsonParser.parseReader(reader).getAsJsonObject();
+        if (root != null) try {
             for (var element : root.getAsJsonArray("stations")) {
                 var group = element.getAsJsonObject();
                 List<Item> catalysts = new ArrayList<>();

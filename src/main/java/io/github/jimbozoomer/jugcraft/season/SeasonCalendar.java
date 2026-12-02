@@ -156,9 +156,15 @@ public final class SeasonCalendar {
 				return false;
 			}
 			if (mode == Mode.AUTO || fixedDate != null) {
-				return isSnowMonth(effectiveDate(today).getMonth(), southern);
+				return globalWinterOn(today) || isSnowMonth(effectiveDate(today).getMonth(), southern);
 			}
 			return isSnowSeason(mode.day);
+		}
+
+		/** December through February follow the server's calendar date in both hemispheres. */
+		public boolean globalWinterOn(LocalDate today) {
+			return mode == Mode.AUTO || fixedDate != null
+					? isSnowMonth(effectiveDate(today).getMonth(), false) : mode == Mode.WINTER;
 		}
 
 		/** The events running on {@code today}, in {@link Event} order. */

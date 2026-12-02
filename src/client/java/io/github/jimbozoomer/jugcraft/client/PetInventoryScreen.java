@@ -2,7 +2,16 @@ package io.github.jimbozoomer.jugcraft.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import io.github.jimbozoomer.jugcraft.pets.Pets;
+import io.github.jimbozoomer.jugcraft.Jugcraft;
 import java.util.List;
+import java.util.Locale;
+import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.Screens;
@@ -22,63 +31,50 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Mob;
 import org.jspecify.annotations.Nullable;
 
-/**
- * The companion stable (docs/features/pet-roster.md): every companion the server lists for this player, in a framed
- * wood-and-leather stable with paw marks. A scrolling roster of cards (a small portrait, the name, the level and a
- * coloured status: deployed, in the stable, knocked out with the time it still needs) beside the chosen companion's page
- * (a large portrait that turns to the mouse, its kind, level and bond, health, the four behaviours and one big Deploy or
- * Recall key). Everything is chosen by clicking or the keys; nothing needs typing.
- *
- * <p>The server owns the roster: this screen only shows the rows it sent ({@link Pets.Snapshot}) and asks it to act
- * ({@link Pets.Action}); ownership, cooldowns, knockout recovery and the exact stored entity are the server's checks,
- * so a refused action comes back as its message. Rows arrive 200 at a time; the ends of the list fetch more.
- *
- * <p>Keys: Up and Down (Page Up/Down, Home/End) pick a companion, Enter deploys or recalls it, 1 to 4 set its behaviour,
- * R refreshes, Tab and Space move to and press the other keys, Esc closes. Tooltips explain every status and key. It
- * fits the smallest GUI (320 x 240).
- */
+
+/** Two-page companion collection. The server owns all actions and favorites. */
 public final class PetInventoryScreen extends Screen implements ScreenKit.Fitted {
-	// ------------------------------------------------------------------ the look: warm wood, leather, parchment
-	private static final int WOOD_DARK = 0xFF3A2414, WOOD = 0xFF6E4527, WOOD_LIGHT = 0xFFA4744A, WOOD_GRAIN = 0xFF5E3A20;
-	private static final int LEATHER = 0xFF4E3220, LEATHER_DARK = 0xFF3A2416, STITCH = 0xFFC9A574;
-	private static final int PARCHMENT = 0xFFEAD7AE, PARCHMENT_EDGE = 0xFFB8986A, INK = 0xFF3A2816, INK_SOFT = 0xFF6B5134;
-	private static final int CREAM = 0xFFF3E4C4, CREAM_SOFT = 0xFFD6BF97, BRASS = 0xFFD9B060;
-	private static final int DEPLOYED = 0xFF4C8A3C, STABLED = 0xFFB27A2C, KNOCKED_OUT = 0xFFA8382C;
-	private static final int HEART = 0xFFD8473C, BOND = 0xFF5FA8C8, TRACK = 0xFF2A1A0E;
-	/** Card height in the roster, and the smallest panel (the smallest GUI less a margin). */
-	private static final int ROW = 26, MIN_W = 312, MIN_H = 228;
-	private static final String[] MODE_LABELS = {"Follow", "Stay", "Defend", "Passive"};
-	private static final String[] MODE_HELP = {
-			"Follow: keeps close, catches up when left behind (never into unloaded land or another's claim).",
-			"Stay: sits or holds its place until you choose another behaviour.",
-			"Defend: turns on monsters threatening you or it; never on players or anyone's pets.",
-			"Passive: never starts or answers a fight; it still flees from danger."};
+    private static final int GOLD = 0xFFF4D58D, IVORY = 0xFFF1EADB, MUTED = 0xFFCEC1AA;
+    private static final int DARK = 0xFF19171A, METAL = 0xFF75634D, LEATHER = 0xFF3C302D;
+    private static final int ROW = 24;
+    private static final String[] STATES = {"ALL", "ACTIVE", "STORED", "KNOCKED_OUT"};
+    private static final String[] STATE_LABELS = {"All states", "Deployed", "Stabled", "Recovering"};
+    private static final String[] ORDERS = {"Follow", "Stay", "Defend", "Passive"};
+    private static final Item[] ICONS = {Items.LEAD, Items.CAMPFIRE, Items.SHIELD, Items.WHITE_TULIP};
+    private static final String[] ORDER_HELP = {"Travel beside you.", "Hold this position.", "Protect you from hostile mobs.", "Avoid fighting."};
+    private static final Identifier CLEARING = Jugcraft.id("textures/gui/pet_journal/clearing.png");
+    private static final Identifier SEAL = Jugcraft.id("textures/gui/pet_journal/seal.png");
+    private static int nextRequestId;
 
-	private Pets.Snapshot data;
-	/** When this snapshot arrived, to count a knocked-out companion's recovery down between updates. */
-	private long receivedAt = System.currentTimeMillis();
-	private int selected;
-	private @Nullable String selectedId;
-	private float scroll, shownScroll;
-	private int left, top, panelW, panelH, listX, listY, listW, listH, detailX, detailW;
-	private @Nullable StableButton action;
-	/** The four behaviour keys (none while the stable is empty). */
-	private final @Nullable StableButton[] modeKeys = new StableButton[4];
-	/** The big key's label as last set, so it is only updated when it changes. */
-	private @Nullable String actionShown;
+    private Pets.Snapshot data;
+    private final boolean supportsCollection;
+    private String tab, search = "", selectedId = "", findOnArrival = "";
+    private int stateIndex, requestId, debounce, selected;
+    private String speciesTerm = "";
+    private List<String> matchingSpecies = List.of();
+    private long receivedAt = System.currentTimeMillis();
+    private float scroll;
+    private int left, top, panelW, panelH, listX, listW, listY, listH, detailX, detailW;
+    private int stageY, stageH, footerY, slotsY, slotH, orderW, orderH;
+    private EditBox searchBox;
+    private JournalButton filter, petsTab, mountsTab, previous, next, action;
+    private final JournalButton[] orders = new JournalButton[4];
+    private final JournalButton[] favorites = new JournalButton[3], pins = new JournalButton[3];
 
-	public PetInventoryScreen(Pets.Snapshot data) {
-		super(Component.literal("Companion Stable"));
-		this.data = data;
-	}
-
+    public PetInventoryScreen(Pets.Snapshot data) {
+        super(Component.literal("Companion Journal"));
+        this.data = data;
+        supportsCollection = ClientPlayNetworking.canSend(Pets.Query.TYPE);
+        tab = "MOUNTS".equals(data.category()) ? "MOUNTS" : "PETS";
+    }
 	public static void register() {
+		ClientPlayNetworking.registerGlobalReceiver(Pets.JournalSupport.TYPE, (packet, context) -> {});
 		ClientPlayNetworking.registerGlobalReceiver(Pets.View.TYPE, (packet, context) -> {
 			var mc = Minecraft.getInstance();
 			var data = Pets.JSON.fromJson(packet.json(), Pets.Snapshot.class);
 			if (mc.gui.screen() instanceof PetInventoryScreen screen) {
 				screen.update(data);
-			} else {
+			} else if (data.requestId() == 0) {
 				mc.gui.setScreen(new PetInventoryScreen(data));
 			}
 		});
@@ -86,712 +82,575 @@ public final class PetInventoryScreen extends Screen implements ScreenKit.Fitted
 			if (screen instanceof InventoryScreen || screen instanceof CreativeModeInventoryScreen) {
 				Button open = Button.builder(Component.literal("Pets"), b -> ClientPlayNetworking.send(new Pets.Action("", "open")))
 						.bounds(4, 4, 42, 18).build();
-				open.setTooltip(Tooltip.create(Component.literal("Open your companion stable")));
+				open.setTooltip(Tooltip.create(Component.literal("Open your companion journal")));
 				Screens.getWidgets(screen).add(open);
 			}
 		});
 	}
 
-	/**
-	 * A new snapshot from the server: keeps the same companion chosen when it is still listed. The keys are updated in
-	 * place (rebuilding them would move the keyboard focus); only an empty roster becoming filled, or the reverse,
-	 * rebuilds them.
-	 */
-	private void update(Pets.Snapshot next) {
-		String keep = selectedId;
-		boolean wasEmpty = rows().isEmpty();
-		data = next;
-		receivedAt = System.currentTimeMillis();
-		selected = 0;
-		for (int i = 0; keep != null && i < rows().size(); i++) {
-			if (rows().get(i).id().equals(keep)) {
-				selected = i;
-			}
-		}
-		if (wasEmpty != rows().isEmpty() || modeKeys[0] == null && !rows().isEmpty()) {
-			rebuildWidgets();
-		} else {
-			chosenChanged();
-		}
-	}
+    @Override public boolean isPauseScreen() { return false; }
 
-	private List<Pets.Row> rows() {
-		return data.pets();
-	}
+    @Override public ScreenRectangle panelArea() { return new ScreenRectangle(left, top, panelW, panelH); }
 
-	private Pets.@Nullable Row chosen() {
-		return rows().isEmpty() ? null : rows().get(Mth.clamp(selected, 0, rows().size() - 1));
-	}
+    @Override
+    protected void init() {
+        panelW = Math.min(540, width - 8);
+        panelH = Math.min(328, height - 8);
+        left = (width - panelW) / 2;
+        top = (height - panelH) / 2;
+        listX = left + 6;
+        listW = Math.max(100, panelW * 35 / 100);
+        detailX = listX + listW + 5;
+        detailW = left + panelW - 6 - detailX;
+        stageY = top + 26;
+        footerY = top + panelH - 22;
+        listY = stageY + 21;
+        listH = footerY - 20 - listY;
+        slotH = Mth.clamp((panelH - 140) / 4, 18, 32);
+        slotsY = footerY - 4 - 3 * slotH;
+        stageH = slotsY - stageY - 31;
+        orderW = detailW >= 225 ? 32 : 23;
+        orderH = Math.min(29, (stageH - 23) / 2);
+        int filterW = Math.min(60, listW / 2);
+        searchBox = addRenderableWidget(new EditBox(font, listX + 2, stageY + 2, listW - filterW - 6, 16, text("Search collection")));
+        searchBox.setMaxLength(48);
+        searchBox.setHint(text("Search"));
+        searchBox.setEditable(supportsCollection);
+        searchBox.setValue(search);
+        searchBox.setResponder(value -> {
+            search = value;
+            findOnArrival = "";
+            debounce = 5;
+            refreshButtons();
+        });
+        filter = button(listX + listW - filterW, stageY + 1, filterW, 18, STATE_LABELS[stateIndex], b -> {
+            stateIndex = (stateIndex + 1) % STATES.length;
+            changeCollection();
+        });
+        filter.setTooltip(hint("Filter by deployment status"));
+        filter.active = supportsCollection;
+        previous = button(listX, footerY - 18, 18, 15, "<", b -> changePage(-1));
+        previous.setTooltip(hint("Previous page"));
+        next = button(listX + listW - 18, footerY - 18, 18, 15, ">", b -> changePage(1));
+        next.setTooltip(hint("Next page"));
+        petsTab = button(listX, footerY, 63, 18, "Pet journal", b -> switchTab("PETS"));
+        mountsTab = button(listX + 64, footerY, 42, 18, "Mounts", b -> switchTab("MOUNTS"));
+        mountsTab.active = supportsCollection;
+        int orderX = detailX + detailW - 2 * orderW - 7;
+        for (int i = 0; i < 4; i++) {
+            int index = i;
+            orders[i] = button(orderX + (i % 2) * (orderW + 2), stageY + 20 + (i / 2) * (orderH + 2),
+                    orderW, orderH, ORDERS[i], b -> act(Pets.MODES.get(index)));
+            orders[i].icon = ICONS[i].getDefaultInstance();
+        }
+        int pinW = detailW < 220 ? 33 : 43;
+        for (int i = 0; i < 3; i++) {
+            int slot = i + 1, y = slotsY + i * slotH;
+            favorites[i] = button(detailX + 2, y + 1, detailW - pinW - 5, slotH - 2, "Empty slot " + slot, b -> jump(slot));
+            favorites[i].slot = slot;
+            pins[i] = button(detailX + detailW - pinW - 3, y + (slotH - 15) / 2, pinW, 15, "Pin slot " + slot, b -> toggle(slot));
+        }
+        JournalButton refresh = button(detailX, footerY, Math.min(47, detailW / 3), 18, "Refresh", b -> request(data.offset(), selectedId, "", ""));
+        refresh.setTooltip(hint("Refresh the collection (R)"));
+        int actionWidth = Math.min(115, detailW - 50);
+        action = button(detailX + detailW - actionWidth, footerY, actionWidth, 18, "Deploy", b -> primary());
+        action.primary = true;
+        JournalButton close = button(left + panelW - 23, top + 5, 16, 15, "Done", b -> onClose());
+        close.display = "×";
+        close.setTooltip(hint("Close the journal (Esc)"));
+        choose(selected);
+    }
 
-	@Override
-	public boolean isPauseScreen() {
-		return false;
-	}
+    private static Component text(String label) { return Component.literal(label); }
+    private static Tooltip hint(String message) { return Tooltip.create(text(message)); }
 
-	@Override
-	public ScreenRectangle panelArea() {
-		return new ScreenRectangle(left, top, panelW, panelH);
-	}
+    private JournalButton button(int x, int y, int w, int h, String label, Button.OnPress onPress) {
+        return addRenderableWidget(new JournalButton(x, y, w, h, text(label), onPress));
+    }
 
-	// ------------------------------------------------------------------ layout and keys
+    private void switchTab(String newTab) {
+        if (newTab.equals(tab)) return;
+        tab = newTab;
+        changeCollection();
+    }
 
-	@Override
-	protected void init() {
-		panelW = Math.min(440, Math.max(Math.min(MIN_W, width - 8), width - 24));
-		panelH = Math.min(282, Math.max(Math.min(MIN_H, height - 8), height - 24));
-		left = (width - panelW) / 2;
-		top = (height - panelH) / 2;
-		listX = left + 9;
-		listY = top + 30;
-		listW = Mth.clamp(panelW * 2 / 5, 118, 172);
-		listH = panelH - 30 - 46;
-		detailX = listX + listW + 8;
-		detailW = left + panelW - 9 - detailX;
-		selected = Mth.clamp(selected, 0, Math.max(0, rows().size() - 1));
-		Pets.Row pet = chosen();
-		keepVisible();
-		shownScroll = scroll;
+    private void changeCollection() {
+        scroll = 0;
+        request(0, "", "", "");
+    }
 
-		action = null;
-		java.util.Arrays.fill(modeKeys, null);
-		if (pet != null) {
-			// The behaviour keys and the big action key along the bottom of the companion's page; added first, so Tab
-			// reaches them before Refresh and Done.
-			int modeY = top + panelH - 46 - 44;
-			int keyW = (detailW - 3 * 3) / 4;
-			for (int i = 0; i < 4; i++) {
-				String mode = Pets.MODES.get(i);
-				modeKeys[i] = addRenderableWidget(new StableButton(detailX + i * (keyW + 3), modeY, keyW, 18, Component.literal(MODE_LABELS[i]),
-						b -> send(mode), false));
-			}
-			action = addRenderableWidget(new StableButton(detailX, modeY + 22, detailW, 20, actionLabel(pet), b -> primary(), true));
-		}
-		int footY = top + panelH - 26;
-		StableButton refresh = addRenderableWidget(new StableButton(left + 9, footY, 60, 18, Component.literal("Refresh"), b -> send("open"), false));
-		refresh.setTooltip(Tooltip.create(Component.literal("Ask the server for your companions again (R)")));
-		StableButton done = addRenderableWidget(new StableButton(left + panelW - 9 - 56, footY, 56, 18, Component.literal("Done"), b -> onClose(), false));
-		done.setTooltip(Tooltip.create(Component.literal("Close the stable (Esc)")));
-		if (pet == null) {
-			selectedId = null;
-			return;
-		}
-		chosenChanged();
-	}
+    private List<String> translatedSpecies() {
+        String term = search.strip().toLowerCase(Locale.ROOT);
+        if (term.isEmpty()) return List.of();
+        if (term.equals(speciesTerm)) return matchingSpecies;
+        speciesTerm = term;
+        matchingSpecies = BuiltInRegistries.ENTITY_TYPE.entrySet().stream()
+                .filter(e -> e.getValue().getDescription().getString().toLowerCase(Locale.ROOT).contains(term))
+                .map(e -> e.getKey().identifier().toString()).limit(4096).toList();
+        return matchingSpecies;
+    }
 
-	/** Sets the keys for the companion now chosen: its behaviour lit, the big key's label, the tooltips. */
-	private void chosenChanged() {
-		selected = Mth.clamp(selected, 0, Math.max(0, rows().size() - 1));
-		Pets.Row pet = chosen();
-		selectedId = pet == null ? null : pet.id();
-		keepVisible();
-		if (pet == null) {
-			return;
-		}
-		for (int i = 0; i < 4; i++) {
-			StableButton key = modeKeys[i];
-			if (key == null) {
-				continue;
-			}
-			key.selected = Pets.MODES.get(i).equals(pet.mode());
-			key.active = !pet.ownOrders();
-			key.setTooltip(Tooltip.create(Component.literal(pet.ownOrders()
-					? "This companion keeps its own Orders menu; its level bonuses still apply here."
-					: MODE_HELP[i] + "  (key " + (i + 1) + ")")));
-		}
-		actionShown = null;
-		refreshAction();
-	}
+    private void request(int offset, String locate, String petId, String op) {
+        debounce = 0;
+        findOnArrival = locate;
+        if (!supportsCollection) {
+            if (!op.isEmpty()) ClientPlayNetworking.send(new Pets.Action(petId, op));
+            else ClientPlayNetworking.send(new Pets.Action(Integer.toString(Math.max(0, offset)), "page"));
+            return;
+        }
+        requestId = ++nextRequestId;
+        ClientPlayNetworking.send(new Pets.Query(requestId, search, tab, STATES[stateIndex], Math.max(offset, 0),
+                locate, translatedSpecies(), petId, op));
+        refreshButtons();
+    }
 
-	/** What the big key does for this companion now. */
-	private Component actionLabel(Pets.Row pet) {
-		if (pet.state().equals("ACTIVE")) {
-			return Component.literal("Recall to stable");
-		}
-		int wait = recoveryLeft(pet);
-		return Component.literal(wait > 0 ? "Recovering  " + clock(wait) : "Deploy");
-	}
+    private void update(Pets.Snapshot next) {
+        if (next.requestId() != 0 && next.requestId() != requestId) return;
+        if (next.requestId() == 0 && busy()) return;
+        if (supportsCollection && next.requestId() == 0 && (!search.isEmpty() || stateIndex != 0 || !tab.equals(next.category()))) {
+            request(data.offset(), selectedId, "", "");
+            return;
+        }
+        String keep = findOnArrival.isEmpty() ? selectedId : findOnArrival;
+        int oldOffset = data.offset();
+        data = next;
+        requestId = next.requestId();
+        previews.clear();
+        receivedAt = System.currentTimeMillis();
+        findOnArrival = "";
+        if (oldOffset != next.offset()) scroll = 0;
+        int index = 0;
+        for (int i = 0; i < data.pets().size(); i++) {
+            if (data.pets().get(i).id().equals(keep)) { index = i; break; }
+        }
+        choose(index);
+    }
 
-	/** Keeps the big key's label and state current (a recovery counts down between server updates). */
-	private void refreshAction() {
-		Pets.Row pet = chosen();
-		if (action == null || pet == null) {
-			return;
-		}
-		Component label = actionLabel(pet);
-		if (label.getString().equals(actionShown)) {
-			return;   // unchanged since the last frame
-		}
-		actionShown = label.getString();
-		action.setMessage(label);
-		action.active = pet.state().equals("ACTIVE") || recoveryLeft(pet) == 0;
-		action.setTooltip(Tooltip.create(Component.literal(pet.state().equals("ACTIVE")
-				? "Send " + pet.name() + " back to the stable: the very same companion, safe until you deploy it again. (Enter)"
-				: recoveryLeft(pet) > 0 ? pet.name() + " was knocked out and is recovering; it can be deployed when the minute is up."
-				: "Bring " + pet.name() + " out beside you, on clear ground (or water, for swimmers). (Enter)")));
-	}
+    @Override public void tick() {
+        super.tick();
+        if (debounce > 0 && --debounce == 0) changeCollection();
+        refreshAction();
+    }
 
-	private void primary() {
-		Pets.Row pet = chosen();
-		if (pet != null && (pet.state().equals("ACTIVE") || recoveryLeft(pet) == 0)) {
-			send(pet.state().equals("ACTIVE") ? "recall" : "summon");
-		}
-	}
+    private boolean busy() { return debounce > 0 || requestId != 0 && requestId != data.requestId(); }
 
-	private void send(String operation) {
-		Pets.Row pet = chosen();
-		ClientPlayNetworking.send(new Pets.Action(pet == null ? "" : pet.id(), operation));
-	}
+    private void changePage(int direction) {
+        request(data.offset() + direction * pageSize(), "", "", "");
+    }
 
-	private int recoveryLeft(Pets.Row pet) {
-		if (!pet.state().equals("KNOCKED_OUT") || pet.recovery() <= 0) {
-			return 0;
-		}
-		return Math.max(0, pet.recovery() - (int) ((System.currentTimeMillis() - receivedAt) / 1000L));
-	}
+    private int pageSize() { return supportsCollection ? Pets.PAGE_SIZE : 200; }
 
-	private static String clock(int seconds) {
-		return seconds / 60 + ":" + String.format("%02d", seconds % 60);
-	}
+    private Pets.@Nullable Row chosen() {
+        return data.pets().isEmpty() ? null : data.pets().get(selected);
+    }
 
-	/** The roster's rows: the companions, with an extra row at either end when the server has more to send. */
-	private boolean moreBefore() {
-		return data.offset() > 0;
-	}
+    private Pets.@Nullable Favorite favorite(int slot) {
+        for (Pets.Favorite favorite : data.favorites()) if (favorite.slot() == slot) return favorite;
+        return null;
+    }
 
-	private boolean moreAfter() {
-		return data.offset() + rows().size() < data.total();
-	}
+    private void jump(int slot) {
+        Pets.Favorite target = favorite(slot);
+        if (target == null) return;
+        tab = target.mount() ? "MOUNTS" : "PETS";
+        stateIndex = 0;
+        searchBox.setValue("");
+        request(0, target.id(), "", "");
+    }
 
-	private int rowCount() {
-		return rows().size() + (moreBefore() ? 1 : 0) + (moreAfter() ? 1 : 0);
-	}
+    private void toggle(int slot) {
+        Pets.Favorite entry = favorite(slot);
+        Pets.Row pet = chosen();
+        if (entry != null) request(data.offset(), selectedId, entry.id(), "unpin");
+        else if (pet != null) act("pin" + slot);
+    }
 
-	private int visibleRows() {
-		return Math.max(1, listH / ROW);
-	}
+    private void choose(int index) {
+        selected = Mth.clamp(index, 0, Math.max(0, data.pets().size() - 1));
+        Pets.Row pet = chosen();
+        selectedId = pet == null ? "" : pet.id();
+        int y = selected * ROW;
+        scroll = Mth.clamp(scroll, y + ROW - listH, y);
+        scroll = Mth.clamp(scroll, 0, maxScroll());
+        refreshButtons();
+    }
 
-	private float maxScroll() {
-		return Math.max(0, rowCount() * ROW - listH);
-	}
+    private void refreshButtons() {
+        if (action == null) return;
+        Pets.Row pet = chosen();
+        filter.setMessage(text(STATE_LABELS[stateIndex]));
+        petsTab.lit = tab.equals("PETS");
+        mountsTab.lit = tab.equals("MOUNTS");
+        previous.visible = next.visible = data.total() > pageSize();
+        previous.active = !busy() && data.offset() > 0;
+        next.active = !busy() && data.offset() + data.pets().size() < data.total();
+        for (int i = 0; i < 4; i++) {
+            orders[i].visible = pet != null;
+            orders[i].active = !busy() && pet != null && !pet.ownOrders();
+            orders[i].lit = pet != null && Pets.MODES.get(i).equals(pet.mode());
+            orders[i].setTooltip(hint(pet != null && pet.ownOrders() ? "This companion uses its own Orders menu." : ORDERS[i] + " (" + (i+1) + ") · " + ORDER_HELP[i]));
+        }
+        for (int i = 0; i < 3; i++) {
+            int slot = i + 1;
+            Pets.Favorite fav = favorite(slot);
+            favorites[i].setMessage(text(fav == null ? "Empty slot " + slot : fav.name()));
+            favorites[i].active = fav != null && !busy();
+            favorites[i].favorite = fav;
+            favorites[i].setTooltip(fav == null ? null : hint("Show " + fav.name() + " in the journal"));
+            pins[i].setMessage(text((fav == null ? "Pin slot " : "Unpin slot ") + slot));
+            pins[i].display = fav == null ? "Pin" : "Unpin";
+            pins[i].active = supportsCollection && !busy() && (fav != null || pet != null);
+            pins[i].setTooltip(hint(!supportsCollection ? "Favorites require the journal update on this server." : fav != null ? "Remove " + fav.name() + " from favorites" :
+                    pet != null ? "Pin " + pet.name() + " in slot " + slot : "Select a companion to pin"));
+        }
+        refreshAction();
+    }
 
-	private void keepVisible() {
-		int y = (selected + (moreBefore() ? 1 : 0)) * ROW;
-		if (y < scroll) {
-			scroll = y;
-		} else if (y + ROW > scroll + listH) {
-			scroll = y + ROW - listH;
-		}
-		scroll = Mth.clamp(scroll, 0, maxScroll());
-	}
+    private int recoveryLeft(Pets.Row pet) {
+        return Math.max(0, pet.recovery() - (int)((System.currentTimeMillis() - receivedAt) / 1000));
+    }
 
-	private void select(int index) {
-		if (rows().isEmpty()) {
-			return;
-		}
-		int next = Mth.clamp(index, 0, rows().size() - 1);
-		if (next != selected) {
-			selected = next;
-			chosenChanged();
-		}
-	}
+    private String status(Pets.Row pet) {
+        return switch (pet.state()) {
+            case "ACTIVE" -> "Deployed";
+            case "KNOCKED_OUT" -> recoveryLeft(pet) > 0 ? "Recovering " + clock(recoveryLeft(pet)) : "Recovered";
+            default -> "Stabled";
+        };
+    }
 
-	@Override
-	public boolean keyPressed(KeyEvent event) {
-		int key = event.input();
-		if (key == InputConstants.KEY_UP) {
-			select(selected - 1);
-		} else if (key == InputConstants.KEY_DOWN) {
-			select(selected + 1);
-		} else if (key == InputConstants.KEY_PAGEUP) {
-			select(selected - visibleRows());
-		} else if (key == InputConstants.KEY_PAGEDOWN) {
-			select(selected + visibleRows());
-		} else if (key == InputConstants.KEY_HOME) {
-			select(0);
-		} else if (key == InputConstants.KEY_END) {
-			select(rows().size() - 1);
-		} else if (key == InputConstants.KEY_RETURN || key == InputConstants.KEY_NUMPADENTER) {
-			primary();   // Enter always acts on the chosen companion; Space presses the highlighted key
-		} else if (key >= InputConstants.KEY_1 && key <= InputConstants.KEY_4 && chosen() != null && !chosen().ownOrders()) {
-			send(Pets.MODES.get(key - InputConstants.KEY_1));
-		} else if (key == InputConstants.KEY_R) {
-			send("open");
-		} else {
-			return super.keyPressed(event);
-		}
-		return true;
-	}
+    private static String clock(int seconds) { return "%d:%02d".formatted(seconds / 60, seconds % 60); }
 
-	@Override
-	public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
-		if (mouseX >= listX && mouseX < listX + listW && mouseY >= listY && mouseY < listY + listH) {
-			scroll = Mth.clamp(scroll - (float) scrollY * ROW, 0, maxScroll());
-			return true;
-		}
-		return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
-	}
+    private void refreshAction() {
+        if (action == null) return;
+        Pets.Row pet = chosen();
+        action.visible = pet != null;
+        if (pet == null) return;
+        boolean out = pet.state().equals("ACTIVE");
+        int wait = recoveryLeft(pet);
+        String label = out ? "Recall to stable" : wait > 0 ? "Recovering " + clock(wait) : "Deploy";
+        if (!action.getMessage().getString().equals(label)) action.setMessage(text(label));
+        action.active = !busy() && (out || wait == 0);
+    }
 
-	@Override
-	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-		if (super.mouseClicked(event, doubleClick)) {
-			return true;
-		}
-		double mx = event.x(), my = event.y();
-		if (event.button() != InputConstants.MOUSE_BUTTON_LEFT || mx < listX || mx >= listX + listW - 5 || my < listY || my >= listY + listH) {
-			return false;
-		}
-		int row = (int) ((my - listY + shownScroll) / ROW);
-		if (moreBefore() && row == 0) {
-			ClientPlayNetworking.send(new Pets.Action(Integer.toString(Math.max(0, data.offset() - 200)), "page"));
-			return true;
-		}
-		int index = row - (moreBefore() ? 1 : 0);
-		if (index >= rows().size()) {
-			if (moreAfter() && index == rows().size()) {
-				ClientPlayNetworking.send(new Pets.Action(Integer.toString(data.offset() + 200), "page"));
-			}
-			return true;
-		}
-		if (index >= 0) {
-			select(index);
-			if (doubleClick) {
-				primary();
-			}
-		}
-		return true;
-	}
+    private void primary() {
+        if (chosen() != null && action.active) act(chosen().state().equals("ACTIVE") ? "recall" : "summon");
+    }
 
-	// ------------------------------------------------------------------ drawing
+    private void act(String operation) {
+        if (!busy() && chosen() != null) request(data.offset(), selectedId, selectedId, operation);
+    }
 
-	@Override
-	public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float delta) {
-		shownScroll = Mth.lerp(Math.min(1.0F, delta * 0.6F), shownScroll, scroll);
-		if (Math.abs(shownScroll - scroll) < 0.5F) {
-			shownScroll = scroll;
-		}
-		refreshAction();
-		frame(g);
-		header(g);
-		list(g, mx, my);
-		Pets.Row pet = chosen();
-		if (pet == null) {
-			empty(g);
-		} else {
-			details(g, pet, mx, my);
-		}
-		message(g, mx, my);
-		super.extractRenderState(g, mx, my, delta);
-	}
+    private float maxScroll() { return Math.max(0, data.pets().size() * ROW - listH); }
 
-	/** The stable's frame: a dark wood border with a lighter bevel and grain, round a stitched leather panel. */
-	private void frame(GuiGraphicsExtractor g) {
-		int x0 = left, y0 = top, x1 = left + panelW, y1 = top + panelH;
-		g.fill(x0 - 3, y0 - 3, x1 + 3, y1 + 3, WOOD_DARK);
-		g.fill(x0 - 2, y0 - 2, x1 + 2, y1 + 2, WOOD);
-		for (int gy = y0 - 1; gy < y1 + 2; gy += 5) {   // grain along the boards
-			g.fill(x0 - 2, gy, x0 + 4, gy + 1, WOOD_GRAIN);
-			g.fill(x1 - 4, gy + 2, x1 + 2, gy + 3, WOOD_GRAIN);
-		}
-		ScreenKit.bevel(g, x0 - 2, y0 - 2, panelW + 4, panelH + 4, WOOD_LIGHT, WOOD_DARK);
-		g.fill(x0 + 4, y0 + 4, x1 - 4, y1 - 4, LEATHER_DARK);
-		g.fill(x0 + 5, y0 + 5, x1 - 5, y1 - 5, LEATHER);
-		// Stitching just inside the leather's edge.
-		for (int x = x0 + 8; x < x1 - 8; x += 6) {
-			g.fill(x, y0 + 7, x + 3, y0 + 8, STITCH);
-			g.fill(x, y1 - 8, x + 3, y1 - 7, STITCH);
-		}
-		for (int y = y0 + 10; y < y1 - 10; y += 6) {
-			g.fill(x0 + 7, y, x0 + 8, y + 3, STITCH);
-			g.fill(x1 - 8, y, x1 - 7, y + 3, STITCH);
-		}
-		// Brass corner studs.
-		for (int[] c : new int[][] {{x0 - 1, y0 - 1}, {x1 - 3, y0 - 1}, {x0 - 1, y1 - 3}, {x1 - 3, y1 - 3}}) {
-			g.fill(c[0], c[1], c[0] + 4, c[1] + 4, BRASS);
-			g.fill(c[0] + 1, c[1] + 1, c[0] + 3, c[1] + 3, 0xFFF4D98C);
-		}
-	}
+    @Override public boolean mouseScrolled(double x, double y, double dx, double dy) {
+        if (x >= listX && x < listX + listW && y >= listY && y < listY + listH) {
+            scroll = Mth.clamp(scroll - (float) dy * ROW, 0, maxScroll());
+            return true;
+        }
+        return super.mouseScrolled(x,y,dx,dy);
+    }
 
-	/** The title on a wooden plaque between two paw marks, and how many companions there are. */
-	private void header(GuiGraphicsExtractor g) {
-		String title = "Companion Stable";
-		int tw = font.width(title);
-		int cx = left + panelW / 2;
-		g.fill(cx - tw / 2 - 26, top + 10, cx + tw / 2 + 26, top + 24, WOOD_DARK);
-		g.fill(cx - tw / 2 - 25, top + 11, cx + tw / 2 + 25, top + 23, WOOD);
-		ScreenKit.bevel(g, cx - tw / 2 - 25, top + 11, tw + 50, 12, WOOD_LIGHT, WOOD_DARK);
-		g.text(font, title, cx - tw / 2, top + 13, CREAM, true);
-		paw(g, cx - tw / 2 - 19, top + 13, CREAM_SOFT);
-		paw(g, cx + tw / 2 + 12, top + 13, CREAM_SOFT);
-		String count = data.total() == 1 ? "1 companion" : data.total() + " companions";
-		int countX = left + panelW - 12 - font.width(count);
-		if (countX > cx + tw / 2 + 28) {
-			g.text(font, count, countX, top + 14, CREAM_SOFT, false);
-		}
-	}
+    @Override public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+        if (super.mouseClicked(event,doubleClick)) return true;
+        if (event.button() != InputConstants.MOUSE_BUTTON_LEFT || busy() || event.x() < listX || event.x() >= listX + listW ||
+                event.y() < listY || event.y() >= listY + listH) return false;
+        int index = (int)((event.y() - listY + scroll) / ROW);
+        if (index < data.pets().size()) {
+            setFocused(null);
+            choose(index);
+            if (doubleClick) primary();
+        }
+        return true;
+    }
 
-	/** The roster: a card for each companion, scrolled within its well, with a scroll bar when they do not all fit. */
-	private void list(GuiGraphicsExtractor g, int mx, int my) {
-		g.fill(listX - 1, listY - 1, listX + listW + 1, listY + listH + 1, LEATHER_DARK);
-		g.fill(listX, listY, listX + listW, listY + listH, 0xFF2E1E12);
-		g.enableScissor(listX, listY, listX + listW, listY + listH);
-		int cardW = listW - (maxScroll() > 0 ? 6 : 0);
-		int first = (int) (shownScroll / ROW);
-		for (int row = first; row < rowCount() && row <= first + visibleRows() + 1; row++) {
-			int y = listY + row * ROW - Math.round(shownScroll);
-			boolean hover = mx >= listX && mx < listX + cardW && my >= Math.max(listY, y) && my < Math.min(listY + listH, y + ROW);
-			if (moreBefore() && row == 0) {
-				more(g, y, cardW, hover, "Earlier companions…");
-				continue;
-			}
-			int index = row - (moreBefore() ? 1 : 0);
-			if (index >= rows().size()) {
-				more(g, y, cardW, hover, "More companions…");
-				continue;
-			}
-			card(g, rows().get(index), index == selected, hover, y, cardW, mx, my);
-		}
-		g.disableScissor();
-		if (maxScroll() > 0) {
-			int trackX = listX + listW - 5;
-			g.fill(trackX, listY + 1, trackX + 4, listY + listH - 1, TRACK);
-			int knob = Math.max(12, (int) ((float) listH * listH / (rowCount() * ROW)));
-			int knobY = listY + 1 + (int) ((listH - 2 - knob) * (shownScroll / maxScroll()));
-			g.fill(trackX, knobY, trackX + 4, knobY + knob, WOOD_LIGHT);
-			g.fill(trackX + 1, knobY + 1, trackX + 3, knobY + knob - 1, BRASS);
-		}
-	}
+    @Override public boolean keyPressed(KeyEvent event) {
+        int key = event.input();
+        if (searchBox.isFocused()) {
+            if (key == InputConstants.KEY_RETURN || key == InputConstants.KEY_NUMPADENTER) {
+                setFocused(null);
+                if (debounce > 0) changeCollection();
+                return true;
+            }
+            return super.keyPressed(event);
+        }
+        if (busy()) return super.keyPressed(event);
+        if (key == InputConstants.KEY_UP) choose(selected - 1);
+        else if (key == InputConstants.KEY_DOWN) choose(selected + 1);
+        else if (key == InputConstants.KEY_HOME) choose(0);
+        else if (key == InputConstants.KEY_END) choose(data.pets().size() - 1);
+        else if (key == InputConstants.KEY_PAGEUP || key == InputConstants.KEY_PAGEDOWN) {
+            int dir = key == InputConstants.KEY_PAGEUP ? -1 : 1;
+            if ((dir < 0 && selected == 0 && previous.active) ||
+                    (dir > 0 && selected == data.pets().size() - 1 && next.active)) changePage(dir);
+            else choose(selected + dir * Math.max(1,listH / ROW));
+        } else if (key == InputConstants.KEY_R) request(data.offset(), selectedId, "", "");
+        else if (key == InputConstants.KEY_RETURN || key == InputConstants.KEY_NUMPADENTER) primary();
+        else if (key >= InputConstants.KEY_1 && key <= InputConstants.KEY_4 && orders[key-InputConstants.KEY_1].active)
+            act(Pets.MODES.get(key-InputConstants.KEY_1));
+        else return super.keyPressed(event);
+        return true;
+    }
 
-	private void more(GuiGraphicsExtractor g, int y, int w, boolean hover, String text) {
-		g.fill(listX + 2, y + 2, listX + w - 2, y + ROW - 2, hover ? 0xFF5A3C26 : 0xFF3C281A);
-		g.text(font, ScreenKit.fit(font, text, w - 12), listX + 8, y + 9, CREAM_SOFT, false);
-	}
+    @Override public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float delta) {
+        int right = left + panelW, bottom = top + panelH;
+        g.fill(left, top, right, bottom, DARK);
+        g.fillGradient(left + 2, top + 2, right - 2, bottom - 2, 0xFF423832, 0xFF231E22);
+        ScreenKit.bevel(g,left,top,panelW,panelH,0xFFB8A27C,0xFF514739);
+        g.outline(left+2,top+2,panelW-4,panelH-4, METAL);
+        g.fillGradient(left+4,top+3,right-4,stageY-3,0xFF493F3E,0xFF201D20);
+        g.fill(left+4,stageY-3,right-4,stageY-2,METAL);
+        g.blit(RenderPipelines.GUI_TEXTURED,SEAL,left+5,top+2,0,0,23,23,36,36,36,36);
+        g.text(font,getTitle(),left+31,top+9,GOLD,true);
+        String count = data.ownedTotal() + " collected";
+        g.text(font,count,right-28-font.width(count),top+9,MUTED,false);
+        drawList(g,mx,my);
+        drawStage(g,mx,my);
+        int ribbonY = slotsY - 12;
+        g.fillGradient(detailX,ribbonY,detailX+detailW,slotsY,0xFF523F2B,0xFF312722);
+        g.fill(detailX,ribbonY,detailX+detailW,ribbonY+1,METAL);
+        g.centeredText(font,"Favorite companions",detailX+detailW/2,ribbonY+2,GOLD);
+        for (int i = 0; i < 3; i++) {
+            int y = slotsY + i*slotH;
+            g.fillGradient(detailX,y,detailX+detailW,y+slotH-1,0xFF4B392C,0xFF2D2523);
+            ScreenKit.bevel(g,detailX,y,detailW,slotH-1,0xFF71604B,0xFF28201F);
+        }
+        if (data.message() != null && !data.message().isBlank()) {
+            String msg = data.message();
+            int x = left+6, y = footerY-17;
+            if (!previous.active && !next.active) {
+                g.fill(x,y,x+listW,y+14,DARK);
+                g.text(font,ScreenKit.fit(font,msg,listW-4),x+2,y+3,GOLD,false);
+                if (hover(mx,my,x,y,listW,14)) g.setTooltipForNextFrame(font,text(msg),mx,my);
+            } else if (hover(mx,my,detailX,footerY,detailW,18)) g.setTooltipForNextFrame(font,text(msg),mx,my);
+        }
+        super.extractRenderState(g,mx,my,delta);
+    }
 
-	/** One companion's card: portrait, name, level, and a status pill. */
-	private void card(GuiGraphicsExtractor g, Pets.Row pet, boolean chosen, boolean hover, int y, int w, int mx, int my) {
-		int x = listX + 2;
-		int fill = chosen ? 0xFF6E4A2C : hover ? 0xFF5A3C26 : 0xFF3C281A;
-		g.fill(x, y + 2, x + w - 4, y + ROW - 1, fill);
-		if (chosen) {
-			ScreenKit.bevel(g, x, y + 2, w - 4, ROW - 3, 0xFF8E6440, 0xFF2A1A0E);
-			g.fill(x, y + 2, x + 2, y + ROW - 1, BRASS);   // the chosen card's brass edge
-		}
-		// The portrait.
-		int px = x + 4, py = y + 4;
-		g.fill(px, py, px + 18, py + 18, PARCHMENT_EDGE);
-		g.fill(px + 1, py + 1, px + 17, py + 17, 0xFF2A3A30);
-		Mob visual = visual(pet);
-		if (visual != null && py + 18 > listY && py < listY + listH) {
-			int size = (int) Math.max(4, Math.min(12, Math.min(12 / Math.max(0.1F, visual.getBbHeight()), 14 / Math.max(0.1F, visual.getBbWidth()))));
-			InventoryScreen.extractEntityInInventoryFollowsMouse(g, px + 1, py + 1, px + 17, py + 17, size, 0.0625F, px + 9, py + 9, visual);
-		} else {
-			paw(g, px + 5, py + 5, 0xFF7C6A4C);
-		}
-		// The name and level, then the status pill.
-		int textX = px + 22, textW = x + w - 6 - textX;
-		String level = "Lv " + pet.level();
-		g.text(font, ScreenKit.fit(font, pet.name(), textW - font.width(level) - 4), textX, y + 5, chosen ? 0xFFFFF4DC : CREAM, false);
-		g.text(font, level, x + w - 6 - font.width(level), y + 5, BRASS, false);
-		pill(g, textX, y + 15, pet, textW);
-		if (hover && my >= listY && my < listY + listH) {
-			tooltip(g, pet.name() + " — " + species(pet) + "\n" + statusText(pet), mx, my);
-		}
-	}
+    private void drawList(GuiGraphicsExtractor g, int mx, int my) {
+        g.fill(listX-1,stageY-1,listX+listW+1,footerY-2,METAL);
+        g.fill(listX,stageY,listX+listW,footerY-3,DARK);
+        g.fillGradient(listX,stageY,listX+listW,listY-1,0xFF443B36,0xFF252023);
+        g.enableScissor(listX,listY,listX+listW,listY+listH);
+        int start = (int)scroll / ROW;
+        int cardW = listW - (maxScroll()>0 ? 4 : 0);
+        for (int i=start; i<data.pets().size(); i++) {
+            int y = listY+i*ROW-Math.round(scroll);
+            if (y >= listY+listH) break;
+            Pets.Row pet = data.pets().get(i);
+            boolean pick = i==selected, over = hover(mx,my,listX,Math.max(y,listY),cardW,Math.min(y+ROW,listY+listH)-Math.max(y,listY));
+            int fill = pick ? 0xFF354861 : over ? 0xFF433B36 : 0xFF2D2828;
+            g.fillGradient(listX+1,y,listX+cardW-1,y+ROW-1,fill,pick?0xFF252D3C:0xFF1D1A1D);
+            if (pick) g.outline(listX+1,y,cardW-2,ROW-1,0xFF829DD5);
+            int px = listX+4;
+            drawPortrait(g,pet.id(),pet.type(),pet.preview(),pet.mount(),px,y+2,19);
+            String level = Integer.toString(pet.level());
+            int bw = font.width(level)+3;
+            g.fill(px+20-bw,y+13,px+20,y+23,0xFF99794A);
+            g.fill(px+21-bw,y+14,px+19,y+22,0xFF332820);
+            g.text(font,level,px+22-bw,y+14,GOLD,false);
+            int tx=px+24, tw=listX+cardW-4-tx;
+            g.text(font,ScreenKit.fit(font,pet.name(),tw),tx,y+3,GOLD,false);
+            g.text(font,ScreenKit.fit(font,species(pet.type()),tw),tx,y+13,MUTED,false);
+            if (over) g.setTooltipForNextFrame(font,text(pet.name()+" · "+status(pet)),mx,my);
+        }
+        g.disableScissor();
+        if (maxScroll()>0) {
+            int barH = Math.max(9, listH*listH/(data.pets().size()*ROW));
+            int y = listY+Math.round((listH-barH)*scroll/maxScroll());
+            g.fill(listX+listW-3,y,listX+listW-1,y+barH,0xFFAD9571);
+        }
+        if (data.pets().isEmpty()) {
+            String label = busy() ? "Searching…" : "No matches";
+            if (!busy() && data.ownedTotal()==0) label="No companions yet";
+            g.text(font,ScreenKit.fit(font,label,listW-8),listX+5,listY+7,MUTED,false);
+        }
+        String range = data.total()==0?"0":(data.offset()+1)+"–"+(data.offset()+data.pets().size())+" / "+data.total();
+        g.centeredText(font,range,listX+listW/2,footerY-14,MUTED);
+    }
 
-	/** A small coloured status pill: deployed (green), in the stable (amber), knocked out (red, gently pulsing). */
-	private void pill(GuiGraphicsExtractor g, int x, int y, Pets.Row pet, int maxW) {
-		// The full wording, or a shorter one when that does not fit (a narrow window): "KO 0:42" keeps the countdown.
-		String text = shortStatus(pet);
-		if (font.width(text) > maxW - 6) {
-			text = switch (pet.state()) {
-				case "ACTIVE" -> "Out";
-				case "KNOCKED_OUT" -> recoveryLeft(pet) > 0 ? "KO " + clock(recoveryLeft(pet)) : "Ready";
-				default -> "Stabled";
-			};
-		}
-		int color = statusColor(pet);
-		if (pet.state().equals("KNOCKED_OUT") && recoveryLeft(pet) > 0) {
-			float pulse = 0.5F + 0.5F * Mth.sin((System.currentTimeMillis() % 2000L) / 2000.0F * Mth.TWO_PI);
-			color = blend(color, 0xFFD45A48, pulse * 0.35F);
-		}
-		text = ScreenKit.fit(font, text, maxW - 6);
-		int w = font.width(text) + 6;
-		g.fill(x, y - 1, x + w, y + 8, color);
-		g.fill(x, y - 1, x + w, y, blend(color, 0xFFFFFFFF, 0.25F));
-		g.text(font, text, x + 3, y, 0xFFFFF6E6, false);
-	}
+    private void drawStage(GuiGraphicsExtractor g, int mx, int my) {
+        int x=detailX, y=stageY, w=detailW, h=stageH;
+        g.blit(RenderPipelines.GUI_TEXTURED,CLEARING,x,y,0,0,w,h,320,144,320,144);
+        ScreenKit.bevel(g,x-1,y-1,w+2,h+2,0xFFA79570,0xFF161619);
+        Pets.Row pet = chosen();
+        if (pet == null) {
+            String label = data.ownedTotal()==0 ? "Your stable is empty" : busy() ? "Searching…" : "No matching companions";
+            g.text(font,ScreenKit.fit(font,label,w-10),x+6,y+7,GOLD,true);
+            String help = data.ownedTotal()==0 ? "Tame a companion to add it to your journal." : "Try another tab, search or status.";
+            int ty = y+21;
+            for(var line:font.split(text(help),w-18)) {
+                g.text(font,line,x+7,ty,IVORY,true);
+                ty+=10;
+            }
+            return;
+        }
+        g.text(font,ScreenKit.fit(font,pet.name(),w-10),x+6,y+4,GOLD,true);
+        String kind = species(pet.type())+" · Lv "+pet.level()+" · "+status(pet);
+        g.text(font,ScreenKit.fit(font,kind,w-10),x+6,y+14,IVORY,true);
+        int ex=x+w-2*orderW-10;
+        Mob mob = visual(pet.id(),pet.type(),pet.preview());
+        if (mob != null) {
+            int modelHeight = h-24, modelWidth=ex-x-8;
+            int size = Math.max(5,(int)Math.min(modelHeight*.86/Math.max(.75,mob.getBbHeight()),modelWidth*.70/Math.max(.8,mob.getBbWidth())));
+            float centerX = (x + 4 + ex - 2) * .5F;
+            float centerY = (y + 24 + y + h - 2) * .5F;
+            // Keep quadrupeds upright when the pointer moves down to the favorites or footer.
+            float lookX = centerX + 53 + Mth.clamp((mx - centerX) * .14F, -22, 22);
+            float lookY = centerY - 6 + Mth.clamp((my - centerY) * .06F, -5, 5);
+            renderModel(g,mob,pet.mount(),x+4,y+24,ex-2,y+h-2,size,lookX,lookY);
+        }
+        int vitalsY=y+h+3, half=w/2;
+        float hp=pet.maxHealth()>0?pet.health()/pet.maxHealth():0;
+        String hpLabel=pet.health()<0?"HP unknown":"HP "+number(pet.health())+(pet.maxHealth()>0?"/"+number(pet.maxHealth()):"");
+        boolean max=pet.level()>=20;
+        int xp=pet.xp()%Pets.XP_PER_LEVEL;
+        meter(g,x,vitalsY,half-2,hp,0xFF98565A,hpLabel);
+        meter(g,x+half+2,vitalsY,w-half-2,max?1:(float)xp/Pets.XP_PER_LEVEL,0xFF577A91,max?"Bond full":"Bond "+xp+"/"+Pets.XP_PER_LEVEL);
+        if (hover(mx,my,x+half,vitalsY,w-half,12)) g.setTooltipForNextFrame(font,text("Bond grows when you travel together."),mx,my);
+    }
 
-	/** The chosen companion's page: a large portrait that follows the mouse, its kind, level, bond and health. */
-	private void details(GuiGraphicsExtractor g, Pets.Row pet, int mx, int my) {
-		int x = detailX, y = listY, w = detailW;
-		int bottom = top + panelH - 46 - 48;
-		g.fill(x - 1, y - 1, x + w + 1, bottom + 1, PARCHMENT_EDGE);
-		g.fill(x, y, x + w, bottom, PARCHMENT);
-		// Faint paw prints in the parchment's corner.
-		paw(g, x + w - 14, bottom - 12, 0xFFDCC79C);
-		paw(g, x + w - 24, bottom - 20, 0xFFDCC79C);
-		// The portrait shrinks on short windows to leave room for the two bars (25 px) under it and the name, kind and
-		// status beside it (34 px); neither ever overlaps the bars.
-		int portrait = Mth.clamp(Math.min(bottom - y - 33, w / 3), 18, 64);
-		int px = x + 4, py = y + 4;
-		g.fill(px, py, px + portrait, py + portrait, WOOD);
-		ScreenKit.bevel(g, px, py, portrait, portrait, WOOD_LIGHT, WOOD_DARK);
-		g.fill(px + 2, py + 2, px + portrait - 2, py + portrait - 2, 0xFF2A3A30);
-		Mob visual = visual(pet);
-		if (visual != null) {
-			int inner = portrait - 6;
-			int size = (int) Math.max(6, Math.min(inner * 0.7F, Math.min(inner * 0.7F / Math.max(0.1F, visual.getBbHeight()),
-					inner * 0.8F / Math.max(0.1F, visual.getBbWidth()))));
-			InventoryScreen.extractEntityInInventoryFollowsMouse(g, px + 3, py + 3, px + portrait - 3, py + portrait - 3, size, 0.0625F, mx, my,
-					visual);
-		} else {
-			paw(g, px + portrait / 2 - 3, py + portrait / 2 - 3, 0xFF7C6A4C);
-		}
-		// Name, kind and status beside the portrait.
-		int tx = px + portrait + 6, tw = x + w - 4 - tx;
-		g.text(font, ScreenKit.fit(font, pet.name(), tw), tx, py + 1, INK, false);
-		g.text(font, ScreenKit.fit(font, species(pet), tw), tx, py + 12, INK_SOFT, false);
-		pill(g, tx, py + 25, pet, tw);
-		if (pet.state().equals("ACTIVE") && py + 44 <= py + portrait) {
-			g.text(font, ScreenKit.fit(font, "Behaviour: " + MODE_LABELS[Math.max(0, Pets.MODES.indexOf(pet.mode()))], tw), tx, py + 36, INK_SOFT, false);
-		}
-		// Level and bond, then health, as labelled bars under the portrait.
-		int barY = py + Math.max(portrait, 34) + 4;
-		if (barY + 25 > bottom) {
-			return;   // no room for the bars on so short a page: the roster card still shows the status
-		}
-		boolean max = pet.xp() >= Pets.MAX_XP || pet.level() >= 20;
-		float bond = max ? 1.0F : (pet.xp() % Pets.XP_PER_LEVEL) / (float) Pets.XP_PER_LEVEL;
-		String bondText = max ? "Level 20 · bond full" : "Level " + pet.level() + " · bond " + pet.xp() % Pets.XP_PER_LEVEL + "/" + Pets.XP_PER_LEVEL;
-		bar(g, x + 4, barY, w - 8, bond, BOND, ScreenKit.fit(font, bondText, w - 14));
-		if (within(mx, my, x + 4, barY, w - 8, 11)) {
-			tooltip(g, "Bond grows as you travel together: one point for every six seconds on the move near you. "
-					+ "Each level adds a little health, strength and pace (level 5 defenders mark threats).", mx, my);
-		}
-		boolean known = pet.health() >= 0;
-		float health = known && pet.maxHealth() > 0 ? Mth.clamp(pet.health() / pet.maxHealth(), 0, 1) : known ? 1 : 0;
-		String healthText = !known ? "Health unknown" : pet.maxHealth() > 0
-				? "Health " + hp(pet.health()) + " / " + hp(pet.maxHealth()) : "Health " + hp(pet.health());
-		heart(g, x + 4, barY + 15);
-		bar(g, x + 13, barY + 13, w - 17, health, HEART, ScreenKit.fit(font, healthText, w - 23));
-		if (within(mx, my, x + 4, barY + 13, w - 8, 11)) {
-			tooltip(g, pet.state().equals("ACTIVE") ? "Its health now. Calm companions slowly recover."
-					: "Its health when it entered the stable. A knock-out leaves it at half health.", mx, my);
-		}
-		// What its status means, in the room left on the page.
-		int ty = barY + 28;
-		for (var line : font.split(Component.literal(statusText(pet)), w - 10)) {
-			if (ty + 9 > bottom - 2) {
-				break;
-			}
-			g.text(font, line, x + 5, ty, INK_SOFT, false);
-			ty += 10;
-		}
-	}
+    private static boolean hover(int mx,int my,int x,int y,int w,int h) {
+        return mx>=x && mx<x+w && my>=y && my<y+h;
+    }
 
-	/** The empty stable: a large paw and how to fill it. */
-	private void empty(GuiGraphicsExtractor g) {
-		int x = detailX, y = listY, w = detailW, bottom = top + panelH - 46;
-		g.fill(x - 1, y - 1, x + w + 1, bottom + 1, PARCHMENT_EDGE);
-		g.fill(x, y, x + w, bottom, PARCHMENT);
-		bigPaw(g, x + w / 2 - 10, y + 10, 0xFFC9AE7E);
-		String headline = ScreenKit.fit(font, "Your stable is empty", w - 8);
-		g.text(font, headline, x + (w - font.width(headline)) / 2, y + 40, INK, false);
-		int ty = y + 54;
-		String help = "Tame a wolf, cat, parrot, horse or another companion and it joins this stable. "
-				+ "Recall companions here to keep them safe; a knocked-out companion rests here for a minute before it can be deployed.";
-		for (var line : font.split(Component.literal(help), w - 12)) {
-			if (ty > bottom - 10) {
-				break;
-			}
-			g.text(font, line, x + 6, ty, INK_SOFT, false);
-			ty += 10;
-		}
-		String none = ScreenKit.fit(font, "No companions yet", listW - 8);
-		g.text(font, none, listX + (listW - font.width(none)) / 2, listY + 10, CREAM_SOFT, false);
-	}
+    private static String number(float value) {
+        return value==(int)value ? Integer.toString((int)value) : String.format(Locale.ROOT,"%.1f",value);
+    }
 
-	/** The server's last word (what an action did, or why not), on a strip above the bottom keys. */
-	private void message(GuiGraphicsExtractor g, int mx, int my) {
-		String text = data.message() == null ? "" : data.message();
-		int y = top + panelH - 42;
-		int x0 = left + 9, x1 = left + panelW - 9;
-		g.fill(x0, y, x1, y + 12, LEATHER_DARK);
-		if (text.isEmpty()) {
-			g.text(font, ScreenKit.fit(font, "Pick a companion; Enter deploys or recalls it, 1–4 set its behaviour.", x1 - x0 - 8), x0 + 4, y + 2,
-					0xFFA88E68, false);
-			return;
-		}
-		g.text(font, ScreenKit.fit(font, text, x1 - x0 - 8), x0 + 4, y + 2, 0xFFF0CF84, false);
-		if (font.width(text) > x1 - x0 - 8 && within(mx, my, x0, y, x1 - x0, 12)) {
-			tooltip(g, text, mx, my);
-		}
-	}
+    private void meter(GuiGraphicsExtractor g,int x,int y,int w,float ratio,int color,String label) {
+        g.fill(x,y,x+w,y+12,0xFF242024);
+        g.fill(x+1,y+9,x+w-1,y+11,0xFF514B46);
+        g.fill(x+1,y+9,x+1+Math.round((w-2)*Mth.clamp(ratio,0,1)),y+11,color);
+        g.text(font,ScreenKit.fit(font,label,w-4),x+3,y,IVORY,false);
+    }
 
-	/**
-	 * A tooltip wrapped to fit the window (at most 220 px wide; narrower windows narrower), at line breaks and between
-	 * words: a long single line would otherwise run off a small window.
-	 */
-	private void tooltip(GuiGraphicsExtractor g, String text, int mx, int my) {
-		int max = Math.max(80, Math.min(220, width - 24));
-		List<Component> lines = new java.util.ArrayList<>();
-		for (String paragraph : text.split("\n")) {
-			StringBuilder line = new StringBuilder();
-			for (String word : paragraph.split(" ")) {
-				String next = line.isEmpty() ? word : line + " " + word;
-				if (!line.isEmpty() && font.width(next) > max) {
-					lines.add(Component.literal(line.toString()));
-					line = new StringBuilder(word);
-				} else {
-					line = new StringBuilder(next);
-				}
-			}
-			lines.add(Component.literal(line.toString()));
-		}
-		g.setTooltipForNextFrame(font, lines, java.util.Optional.empty(), mx, my);
-	}
+    private final java.util.Map<String,java.util.Optional<Mob>> previews = new java.util.HashMap<>();
 
-	// ------------------------------------------------------------------ small drawings
+    private @Nullable Mob visual(String id,String type,String json) {
+        return previews.computeIfAbsent(id+json, ignored -> {
+            var entry = new net.minecraft.nbt.CompoundTag();
+            entry.putString("Claim",id+json);
+            entry.putString("Type",type);
+            var preview = net.minecraft.nbt.CompoundTag.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE,
+                    com.google.gson.JsonParser.parseString(json)).result().orElseGet(net.minecraft.nbt.CompoundTag::new);
+            entry.put("Preview",preview);
+            return java.util.Optional.ofNullable(local.peepo.client.TransportCratePreview.mob(entry));
+        }).orElse(null);
+    }
 
-	/** A labelled bar: a dark track, the filled part in {@code color} with a lighter top line, the label over it. */
-	private void bar(GuiGraphicsExtractor g, int x, int y, int w, float fraction, int color, String label) {
-		g.fill(x, y, x + w, y + 11, TRACK);
-		int filled = Math.round((w - 2) * Mth.clamp(fraction, 0, 1));
-		if (filled > 0) {
-			g.fill(x + 1, y + 1, x + 1 + filled, y + 10, color);
-			g.fill(x + 1, y + 1, x + 1 + filled, y + 2, blend(color, 0xFFFFFFFF, 0.3F));
-		}
-		g.text(font, label, x + 3, y + 2, 0xFFFFF6E6, true);
-	}
+    private static String species(String type) {
+        Identifier id=Identifier.tryParse(type);
+        return id!=null && BuiltInRegistries.ENTITY_TYPE.containsKey(id)
+                ? BuiltInRegistries.ENTITY_TYPE.getValue(id).getDescription().getString() : "Companion";
+    }
 
-	/** A paw print, 7 x 7: a pad and four toes. */
-	private static void paw(GuiGraphicsExtractor g, int x, int y, int color) {
-		g.fill(x + 1, y + 4, x + 6, y + 7, color);
-		g.fill(x + 2, y + 3, x + 5, y + 4, color);
-		g.fill(x, y + 2, x + 1, y + 4, color);
-		g.fill(x + 6, y + 2, x + 7, y + 4, color);
-		g.fill(x + 2, y, x + 3, y + 2, color);
-		g.fill(x + 4, y, x + 5, y + 2, color);
-	}
+    private void drawPortrait(GuiGraphicsExtractor g,String id,String type,String preview,boolean mount,int x,int y,int side) {
+        g.fillGradient(x,y,x+side,y+side,0xFF605C4D,0xFF292A2B);
+        g.outline(x,y,side,side,METAL);
+        Mob mob=visual(id,type,preview);
+        if (mob!=null) {
+            int size=Math.max(4,(int)(side*.80/Math.max(1,Math.max(mob.getBbWidth(),mob.getBbHeight()))));
+            renderModel(g,mob,mount,x+1,y+1,x+side-1,y+side-1,size,x+side/2F+60,y+side/2F-6);
+        }
+    }
 
-	/** A paw print at three times the size, for the empty stable. */
-	private static void bigPaw(GuiGraphicsExtractor g, int x, int y, int color) {
-		g.fill(x + 4, y + 12, x + 17, y + 21, color);
-		g.fill(x + 6, y + 9, x + 15, y + 12, color);
-		g.fill(x, y + 5, x + 3, y + 11, color);
-		g.fill(x + 18, y + 5, x + 21, y + 11, color);
-		g.fill(x + 5, y, x + 9, y + 6, color);
-		g.fill(x + 12, y, x + 16, y + 6, color);
-	}
+    private record ModelBounds(float width, float height, float centerY) {}
+    private final java.util.Map<String,java.util.Optional<ModelBounds>> mountBounds = new java.util.HashMap<>();
 
-	/** A small heart, 7 x 6. */
-	private static void heart(GuiGraphicsExtractor g, int x, int y) {
-		g.fill(x, y + 1, x + 7, y + 3, HEART);
-		g.fill(x + 1, y, x + 3, y + 1, HEART);
-		g.fill(x + 4, y, x + 6, y + 1, HEART);
-		g.fill(x + 1, y + 3, x + 6, y + 4, HEART);
-		g.fill(x + 2, y + 4, x + 5, y + 5, HEART);
-		g.fill(x + 3, y + 5, x + 4, y + 6, HEART);
-		g.fill(x + 1, y + 1, x + 2, y + 2, 0xFFF4A39A);
-	}
+    /** The inventory renderer centers the collision box. A horse's neck, ears and tack extend beyond it. */
+    private void renderModel(GuiGraphicsExtractor g,Mob mob,boolean mount,int x1,int y1,int x2,int y2,
+                             int normalSize,float lookX,float lookY) {
+        int size = normalSize;
+        float centerOffset = .0625F;
+        if (mount) {
+            float entityScale = Math.max(.01F,mob.getScale());
+            float bodyHeight = mob.getBbHeight() / entityScale;
+            float bodyWidth = mob.getBbWidth() / entityScale;
+            ModelBounds bounds = new ModelBounds(bodyWidth * 1.95F, bodyHeight * 1.62F, bodyHeight * .66F);
+            if (mob instanceof io.github.jimbozoomer.jugcraft.menagerie.MenagerieAnimal animal) {
+                bounds = mountBounds.computeIfAbsent(animal.model(),this::readMountBounds).orElse(bounds);
+            }
+            int w = x2-x1, h = y2-y1;
+            float margin = Math.max(1,Math.min(w,h)*.075F);
+            size = Math.max(1,(int)Math.min((w-2*margin)/bounds.width(),(h-2*margin)/bounds.height()));
+            centerOffset = bounds.centerY() - bodyHeight*.5F;
+        }
+        InventoryScreen.extractEntityInInventoryFollowsMouse(g,x1,y1,x2,y2,size,centerOffset,lookX,lookY,mob);
+    }
 
-	// ------------------------------------------------------------------ words
+    private java.util.Optional<ModelBounds> readMountBounds(String model) {
+        var path=Jugcraft.id("geckolib/models/entity/menagerie/"+model+".geo.json");
+        var resource=Minecraft.getInstance().getResourceManager().getResource(path);
+        if(resource.isEmpty()) return java.util.Optional.empty();
+        try (var reader=resource.get().openAsReader()) {
+            var geometries=com.google.gson.JsonParser.parseReader(reader).getAsJsonObject().getAsJsonArray("minecraft:geometry");
+            var desc=geometries.get(0).getAsJsonObject().getAsJsonObject("description");
+            float w=desc.get("visible_bounds_width").getAsFloat(), h=desc.get("visible_bounds_height").getAsFloat();
+            var center=desc.getAsJsonArray("visible_bounds_offset");
+            if(w>0 && h>0 && Float.isFinite(w) && Float.isFinite(h) && center!=null && center.size()==3) {
+                float y=center.get(1).getAsFloat();
+                if (Float.isFinite(y)) return java.util.Optional.of(new ModelBounds(w,h,y));
+            }
+        } catch (java.io.IOException | RuntimeException ignored) {
+            // Resource packs may supply geometry without a usable viewing box.
+        }
+        return java.util.Optional.empty();
+    }
 
-	private String shortStatus(Pets.Row pet) {
-		return switch (pet.state()) {
-			case "ACTIVE" -> "Deployed";
-			case "KNOCKED_OUT" -> recoveryLeft(pet) > 0 ? "Knocked out " + clock(recoveryLeft(pet)) : "Recovered";
-			default -> "In the stable";
-		};
-	}
+    private final class JournalButton extends Button {
+        private String display;
+        private boolean lit, primary;
+        private int slot;
+        private @Nullable ItemStack icon;
+        private Pets.@Nullable Favorite favorite;
 
-	private String statusText(Pets.Row pet) {
-		return switch (pet.state()) {
-			case "ACTIVE" -> "Deployed: out in the world with you (" + MODE_LABELS[Math.max(0, Pets.MODES.indexOf(pet.mode()))].toLowerCase() + ").";
-			case "KNOCKED_OUT" -> recoveryLeft(pet) > 0 ? "Knocked out: recovering in the stable for " + clock(recoveryLeft(pet)) + " more."
-					: "Recovered from a knock-out: ready to deploy.";
-			default -> "In the stable: safe and stored, ready to deploy.";
-		};
-	}
+        JournalButton(int x,int y,int w,int h,Component label,OnPress onPress) {
+            super(x,y,w,h,label,onPress,DEFAULT_NARRATION);
+        }
 
-	private int statusColor(Pets.Row pet) {
-		return switch (pet.state()) {
-			case "ACTIVE" -> DEPLOYED;
-			case "KNOCKED_OUT" -> recoveryLeft(pet) > 0 ? KNOCKED_OUT : STABLED;
-			default -> STABLED;
-		};
-	}
-
-	/** The companion's kind, from its entity type (its own translated name). */
-	private static String species(Pets.Row pet) {
-		var id = net.minecraft.resources.Identifier.tryParse(pet.type());
-		var registry = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE;
-		return id != null && registry.containsKey(id) ? registry.getValue(id).getDescription().getString() : "Companion";
-	}
-
-	private static String hp(float value) {
-		return value == Math.floor(value) ? Integer.toString((int) value) : String.format("%.1f", value);
-	}
-
-	/** The companion as a model to draw (the server's appearance-only preview, cached by the preview helper). */
-	private static @Nullable Mob visual(Pets.Row pet) {
-		var entry = new net.minecraft.nbt.CompoundTag();
-		entry.putString("Claim", pet.id() + pet.preview());
-		entry.putString("Type", pet.type());
-		var preview = net.minecraft.nbt.CompoundTag.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE,
-				com.google.gson.JsonParser.parseString(pet.preview())).result().orElse(new net.minecraft.nbt.CompoundTag());
-		entry.put("Preview", preview);
-		return local.peepo.client.TransportCratePreview.mob(entry);
-	}
-
-	private static boolean within(int mx, int my, int x, int y, int w, int h) {
-		return mx >= x && mx < x + w && my >= y && my < y + h;
-	}
-
-	private static int blend(int a, int b, float t) {
-		int ar = (a >> 16) & 0xFF, ag = (a >> 8) & 0xFF, ab = a & 0xFF;
-		int br = (b >> 16) & 0xFF, bg = (b >> 8) & 0xFF, bb = b & 0xFF;
-		return 0xFF000000 | Math.round(ar + (br - ar) * t) << 16 | Math.round(ag + (bg - ag) * t) << 8 | Math.round(ab + (bb - ab) * t);
-	}
-
-	/**
-	 * A key in the stable's look: a wooden key with a lighter bevel (brass-edged for the big action); lit when selected
-	 * (the companion's behaviour now), lighter when hovered or focused by the keyboard, dimmed when it cannot be pressed.
-	 */
-	static final class StableButton extends Button {
-		boolean selected;
-		private final boolean primary;
-
-		StableButton(int x, int y, int w, int h, Component label, OnPress onPress, boolean primary) {
-			super(x, y, w, h, label, onPress, Button.DEFAULT_NARRATION);
-			this.primary = primary;
-		}
-
-		@Override
-		protected void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
-			Font font = Minecraft.getInstance().font;
-			int x = getX(), y = getY(), w = width, h = height;
-			boolean hover = active && (isHovered() || isFocused());
-			int face = primary ? 0xFF7A4A28 : WOOD;
-			if (selected) {
-				face = 0xFF8E6436;
-			} else if (hover) {
-				face = blend(face, 0xFFFFFFFF, 0.14F);
-			} else if (!active) {
-				face = blend(face, 0xFF000000, 0.35F);
-			}
-			g.fill(x, y, x + w, y + h, primary ? BRASS : WOOD_DARK);
-			g.fill(x + 1, y + 1, x + w - 1, y + h - 1, face);
-			g.fill(x + 1, y + 1, x + w - 1, y + 2, active ? blend(face, 0xFFFFFFFF, 0.3F) : face);
-			g.fill(x + 1, y + h - 2, x + w - 1, y + h - 1, blend(face, 0xFF000000, 0.3F));
-			if (selected) {
-				g.fill(x + 3, y + h - 3, x + w - 3, y + h - 2, BRASS);
-			}
-			if (isFocused()) {
-				g.outline(x - 1, y - 1, w + 2, h + 2, 0xFFFFE7A8);
-			}
-			String text = ScreenKit.fit(font, getMessage().getString(), w - 6);
-			int color = active || selected ? 0xFFFFF4DC : 0xFFB59C7A;
-			g.text(font, text, x + (w - font.width(text)) / 2, y + (h - 8) / 2, color, primary);
-		}
-	}
+        @Override protected void extractContents(GuiGraphicsExtractor g,int mx,int my,float delta) {
+            int x=getX(), y=getY(), w=getWidth(), h=getHeight();
+            boolean over=active && (isHovered() || isFocused());
+            if (slot>0) {
+                int side=Math.min(22,h-2), ix=x+2, iy=y+(h-side)/2;
+                if (favorite==null) {
+                    g.fill(ix,iy,ix+side,iy+side,0xFF302822);
+                    g.outline(ix,iy,side,side,METAL);
+                    g.centeredText(font,Integer.toString(slot),ix+side/2,iy+(side-8)/2,0xFFB79B73);
+                } else {
+                    String preview = "{}";
+                    for (Pets.Row row:data.pets()) if (row.id().equals(favorite.id())) { preview=row.preview(); break; }
+                    drawPortrait(g,favorite.id(),favorite.type(),preview,favorite.mount(),ix,iy,side);
+                }
+                int tx=ix+side+5, tw=w-side-10;
+                boolean second= favorite!=null && h>=23;
+                g.text(font,ScreenKit.fit(font,getMessage().getString(),tw),tx,y+(second?2:(h-8)/2),GOLD,false);
+                if (second) g.text(font,ScreenKit.fit(font,species(favorite.type())+" · Lv "+favorite.level(),tw),tx,y+13,MUTED,false);
+                if (over) g.outline(x,y,w,h,GOLD);
+                return;
+            }
+            int face=primary?0xFF752F37:lit?0xFF655332:0xFF403B39;
+            if (!active) face=0xFF29272A;
+            if (over) face=lit?0xFF77623C:primary?0xFF8B4047:0xFF544A44;
+            g.fillGradient(x,y,x+w,y+h,face,0xFF201C20);
+            ScreenKit.bevel(g,x,y,w,h,lit||over?GOLD:METAL,0xFF171519);
+            if (isFocused()) g.outline(x+1,y+1,w-2,h-2,GOLD);
+            if (icon!=null) {
+                boolean label=h>=27 && w>=30;
+                int iconY=y+(label?1:(h-16)/2);
+                g.item(icon,x+(w-16)/2,iconY);
+                if (label) {
+                    String word=getMessage().getString();
+                    float scale=.75F;
+                    g.pose().pushMatrix();
+                    g.pose().scale(scale,scale);
+                    g.text(font,word,Math.round((x+w*.5F)/scale-font.width(word)*.5F),Math.round((y+h-8)/scale),IVORY,true);
+                    g.pose().popMatrix();
+                }
+            } else {
+                String label=display==null?getMessage().getString():display;
+                g.centeredText(font,ScreenKit.fit(font,label,w-3),x+w/2,y+(h-8)/2,active||lit?GOLD:0xFFB5A692);
+            }
+        }
+    }
 }

@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"building","fabric:load_conditions":[{"condition":"jugcraft:feature_enabled","feature":"town"}],"pattern":["PNP"," BC"," S "],"key":{"P":"minecraft:stick","N":"minecraft:iron_nugget","B":"minecraft:bowl","C":"minecraft:wheat_seeds","S":"minecraft:spruce_slab"},"result":{"id":"jugcraft:parrot_perch","count":1}}

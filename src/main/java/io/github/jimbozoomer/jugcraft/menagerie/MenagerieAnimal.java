@@ -265,6 +265,13 @@ public class MenagerieAnimal extends Animal implements GeoEntity {
         if(!product.isEmpty()&&l.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,getBoundingBox().inflate(4)).size()<12)spawnAtLocation(l,new ItemStack(Menagerie.item(product)));
     }
     private @Nullable SoundEvent voice(String action){
+        if (species.id().equals("mount_highland_yak")) {
+            return switch (action) {
+                case "ambient" -> Menagerie.sound("beast.bison_idle");
+                case "hurt" -> Menagerie.sound("beast.bison_hurt");
+                default -> null;
+            };
+        }
         if(species.id().startsWith("landscape_"))return Menagerie.sound("landscape.entity."+species.source()+"."+action);
         for(String collection:List.of("ecology","fauna","mutant","beast","companion","cavern","rotten"))if(species.id().startsWith(collection+"_")){
             for(String event:List.of(action,action.equals("ambient")?"idle":action.equals("death")?"die":action))

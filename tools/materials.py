@@ -290,7 +290,7 @@ def feature_of(entry_id):
         return thanksgiving_weapons.feature_of(entry_id)
     import town_assets
     import civic_registry
-    if entry_id in civic_registry.WINTER_BLOCKS:
+    if entry_id in civic_registry.WINTER_BLOCKS or entry_id in civic_registry.WINTER_ITEMS:
         return "agriculture"
     if entry_id in civic_registry.SPRING_BLOCKS or entry_id in civic_registry.SPRING_KITS:
         return "town"

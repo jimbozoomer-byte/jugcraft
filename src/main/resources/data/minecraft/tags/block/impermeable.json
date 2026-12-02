@@ -1,5 +1,8 @@
 {
   "values": [
+    "jugcraft:rime_glass",
+    "jugcraft:rime_oak_window",
+    "jugcraft:rime_abbey_glass",
     "minecraft:glass",
     "minecraft:white_stained_glass",
     "minecraft:orange_stained_glass",
@@ -35,6 +38,10 @@
     "jugcraft:windowworks_red_mosaic_glass",
     "jugcraft:windowworks_black_mosaic_glass",
     "jugcraft:windowworks_one_way_glass",
-    "jugcraft:windowworks_one_way_glass_pane"
+    "jugcraft:windowworks_one_way_glass_pane",
+    {
+      "id": "jugcraft:cottage_rose_casement",
+      "required": false
+    }
   ]
 }

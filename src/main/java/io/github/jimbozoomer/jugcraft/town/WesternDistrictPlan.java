@@ -49,27 +49,27 @@ public final class WesternDistrictPlan {
     }
     private static final class Holder { static final WesternDistrictPlan PLAN=load(false); }
     private static final class WaterfrontHolder { static final WesternDistrictPlan PLAN=load(true); }
-    private static final class GuildHolder { static final WesternDistrictPlan PLAN=waterfront().withGuildShops(); }
+    private static final class GuildHolder { static final WesternDistrictPlan PLAN=waterfront().withChanges(DeepsteadShopPlan.get().changes); }
     public static WesternDistrictPlan get() { return Holder.PLAN; }
     public static WesternDistrictPlan waterfront() { return WaterfrontHolder.PLAN; }
     public static WesternDistrictPlan waterfrontWithShops() { return GuildHolder.PLAN; }
 
     /** Replace states at existing indices so old surveys and before-images retain their meaning. */
-    private WesternDistrictPlan withGuildShops() {
+    WesternDistrictPlan withChanges(List<DeepsteadShopPlan.Change> changes) {
         var pending=new it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap<DeepsteadShopPlan.Change>();
-        for(var change:DeepsteadShopPlan.get().changes) pending.put(change.local().asLong(),change);
+        for(var change:changes) pending.put(change.local().asLong(),change);
         var revised=states.clone();
         var colors=new ArrayList<>(Arrays.asList(palette));
         for(int i=0;i<cells.length;i++) {
             var change=pending.remove(cells[i]);
             if(change==null) continue;
             if(state(i)!=change.previous())
-                throw new IllegalArgumentException("Shop revision does not match the base city at "+change.local());
+                throw new IllegalArgumentException("Revision does not match the base city at "+change.local());
             int index=colors.indexOf(change.replacement());
             if(index<0) { index=colors.size(); colors.add(change.replacement()); }
             revised[i]=(short)index;
         }
-        if(!pending.isEmpty()) throw new IllegalArgumentException("Guild shop extends beyond the surveyed town");
+        if(!pending.isEmpty()) throw new IllegalArgumentException("Revision extends beyond the surveyed town");
         return new WesternDistrictPlan(cells,revised,colors.toArray(BlockState[]::new),rooms,plots,hash,bounds,true);
     }
     public int size() { return cells.length; }

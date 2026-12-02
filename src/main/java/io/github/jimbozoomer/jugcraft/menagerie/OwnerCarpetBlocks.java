@@ -1,6 +1,7 @@
 package io.github.jimbozoomer.jugcraft.menagerie;
 
 import java.util.List;
+import java.util.IdentityHashMap;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -35,21 +36,44 @@ public final class OwnerCarpetBlocks {
         }return InteractionResult.PASS;
     }
     public static final class Slab extends SlabBlock implements EntityBlock {
+        private static final VoxelShape OUTLINE = Block.box(0, 0, 0, 16, 9, 16);
         Slab(Properties props){super(props);registerDefaultState(defaultBlockState().setValue(COLOR,DyeColor.WHITE).setValue(LIGHT,0));}
         @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){super.createBlockStateDefinition(b);b.add(COLOR,LIGHT);}
         @Override public BlockEntity newBlockEntity(BlockPos p,BlockState s){return new OwnerAmendmentData(p,s);}
         @Override protected InteractionResult useItemOn(ItemStack held,BlockState s,Level l,BlockPos p,Player who,InteractionHand hand,BlockHitResult hit){return interact(held,s,l,p,who,hand);}
         @Override protected List<ItemStack> getDrops(BlockState s,LootParams.Builder b){return OwnerAmendmentData.drops(b);}
-        @Override protected VoxelShape getShape(BlockState s,BlockGetter l,BlockPos p,CollisionContext c){return Block.box(0,0,0,16,9,16);}
+        @Override protected VoxelShape getShape(BlockState s,BlockGetter l,BlockPos p,CollisionContext c){return OUTLINE;}
         @Override protected ItemStack getCloneItemStack(LevelReader l,BlockPos p,BlockState s,boolean data){return l.getBlockEntity(p) instanceof OwnerAmendmentData d?new ItemStack(d.base.getBlock()):ItemStack.EMPTY;}
     }
     public static final class Stairs extends StairBlock implements EntityBlock {
-        Stairs(Properties props){super(Blocks.OAK_PLANKS.defaultBlockState(),props);registerDefaultState(defaultBlockState().setValue(COLOR,DyeColor.WHITE).setValue(LIGHT,0));}
+        private final IdentityHashMap<VoxelShape, VoxelShape> outlines = new IdentityHashMap<>();
+
+        Stairs(Properties props) {
+            super(Blocks.OAK_PLANKS.defaultBlockState(), props);
+            registerDefaultState(defaultBlockState().setValue(COLOR, DyeColor.WHITE).setValue(LIGHT, 0));
+            for (var direction : FACING.getPossibleValues()) {
+                for (var half : HALF.getPossibleValues()) {
+                    for (var join : SHAPE.getPossibleValues()) {
+                        var state = defaultBlockState().setValue(FACING, direction).setValue(HALF, half).setValue(SHAPE, join);
+                        var base = super.getShape(state, EmptyBlockGetter.INSTANCE, BlockPos.ZERO, CollisionContext.empty());
+                        outlines.computeIfAbsent(base, Stairs::withCarpet);
+                    }
+                }
+            }
+        }
+
+        private static VoxelShape withCarpet(VoxelShape base) {
+            return Shapes.or(base, base.move(0, 1 / 16.0, 0));
+        }
         @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){super.createBlockStateDefinition(b);b.add(COLOR,LIGHT);}
         @Override public BlockEntity newBlockEntity(BlockPos p,BlockState s){return new OwnerAmendmentData(p,s);}
         @Override protected InteractionResult useItemOn(ItemStack held,BlockState s,Level l,BlockPos p,Player who,InteractionHand hand,BlockHitResult hit){return interact(held,s,l,p,who,hand);}
         @Override protected List<ItemStack> getDrops(BlockState s,LootParams.Builder b){return OwnerAmendmentData.drops(b);}
-        @Override protected VoxelShape getShape(BlockState s,BlockGetter l,BlockPos p,CollisionContext c){var base=super.getShape(s,l,p,c);return Shapes.or(base,base.move(0,1/16.0,0));}
+        @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+            var base = super.getShape(state, level, pos, context);
+            var outline = outlines.get(base);
+            return outline != null ? outline : withCarpet(base);
+        }
         @Override protected ItemStack getCloneItemStack(LevelReader l,BlockPos p,BlockState s,boolean data){return l.getBlockEntity(p) instanceof OwnerAmendmentData d?new ItemStack(d.base.getBlock()):ItemStack.EMPTY;}
     }
 }

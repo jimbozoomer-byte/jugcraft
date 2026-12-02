@@ -6,6 +6,7 @@ import io.github.jimbozoomer.jugcraft.creatures.herobrine.HerobrinePyramids;
 import io.github.jimbozoomer.jugcraft.finance.FinanceBook;
 import io.github.jimbozoomer.jugcraft.finance.LandRegistry;
 import io.github.jimbozoomer.jugcraft.finance.Ledger;
+import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 import java.util.function.Consumer;
@@ -468,12 +469,19 @@ public class HerobrineMarksGameTests {
 
 	/** Calls {@code leave} until it leaves a mark (other tests may hold the build slots), then hands over its id at once. */
 	private static void whenLeft(GameTestHelper helper, Supplier<String> leave, int patience, Consumer<String> then) {
-		String id = leave.get();
+		String id = ordinaryTrail(leave);
 		if (id == null) {
 			helper.assertTrue(patience > 0, "No mark could be left");
 			helper.runAfterDelay(1, () -> whenLeft(helper, leave, patience - 1, then));
 		} else {
 			then.accept(id);
+		}
+	}
+
+	/** These two tests follow the ordinary pyramid's trail, including its original sign text. */
+	private static String ordinaryTrail(Supplier<String> leave) {
+		try (var clock = TestSeasonClock.freeze(Instant.parse("2026-11-03T18:00:00Z"))) {
+			return leave.get();
 		}
 	}
 
@@ -561,7 +569,7 @@ public class HerobrineMarksGameTests {
 				// A player's block in its floor, a few rows in: the pyramid will stop there, part-built.
 				BlockPos inTheWay = centre.offset(-HerobrinePyramids.HALF + 2, 0, 0);
 				level.setBlockAndUpdate(inTheWay, Blocks.OAK_PLANKS.defaultBlockState());
-				helper.assertTrue(HerobrineMarks.continueTrail(level, where, player, level.getRandom()) == null,
+				helper.assertTrue(ordinaryTrail(() -> HerobrineMarks.continueTrail(level, where, player, level.getRandom())) == null,
 						"While the pyramid rises a sighting should leave no signpost");
 				helper.assertTrue(HerobrinePyramids.nearest(level, centre, 64) == null, "A rising pyramid is never pointed to");
 				helper.assertTrue(marks.trail(player.getUUID()) == 1, "The trail should wait");

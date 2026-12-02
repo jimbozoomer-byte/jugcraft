@@ -26,7 +26,7 @@ public final class GuestPortraitModel extends TownsfolkModel {
             "lara_croft", "kafka", "makima", "misato_katsuragi",
             "emiru", "lauren_chen", "brittany_venti", "aoc", "sarah_stock", "pokimane", "power", "reze",
             "asa_mitaka", "himeno", "tokai_teio", "agnes_tachyon", "gold_ship", "oguri_cap", "special_week", "rei_ayanami", "asuka_langley",
-            "frieren", "rem", "megumin", "zero_two", "rin_ishtar", "miyabi", "nicole_demara");
+            "frieren", "rem", "megumin", "zero_two", "rin_ishtar", "miyabi", "nicole_demara", "sumire");
     private final List<ModelPart> winter, harvest, spring;
     private final @Nullable ModelPart braid;
     private final @Nullable ModelPart horseTail;

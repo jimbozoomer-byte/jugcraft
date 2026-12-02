@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:glass",
+    "minecraft:snowball",
+    "minecraft:amethyst_shard",
+    "minecraft:smooth_stone_slab"
+  ],
+  "result": {
+    "id": "jugcraft:coquette_slipper_globe",
+    "count": 1
+  }
+}

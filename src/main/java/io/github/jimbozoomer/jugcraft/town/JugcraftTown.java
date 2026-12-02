@@ -41,6 +41,7 @@ public final class JugcraftTown {
 
 	public static void register() {
         CounterweightLift.register();
+        FrontierNeighbors.register();
 		ResourceKey<Block> atmKey = ResourceKey.create(Registries.BLOCK, Jugcraft.id("atm"));
 		ATM = Registry.register(BuiltInRegistries.BLOCK, atmKey, new AtmBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK)
 				.strength(5.0F, 1200.0F).noOcclusion().pushReaction(PushReaction.IMMOVEABLE).setId(atmKey)));
@@ -74,6 +75,7 @@ public final class JugcraftTown {
         TownProtection.register();
 		TownBuilder.register();
         TownUpgrades.register();
+        CustomsClockTileBlock.register();
         WesternDistrict.register();
 		TownPlanner.register();
 		TownDecor.register();

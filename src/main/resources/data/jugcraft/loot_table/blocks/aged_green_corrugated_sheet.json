@@ -1,0 +1,1 @@
+{"type":"minecraft:block","pools":[{"rolls":1,"condition":{"type":"minecraft:survives_explosion"},"entries":[{"type":"minecraft:item","name":"jugcraft:aged_green_corrugated_sheet"}]}],"random_sequence":"jugcraft:blocks/aged_green_corrugated_sheet"}

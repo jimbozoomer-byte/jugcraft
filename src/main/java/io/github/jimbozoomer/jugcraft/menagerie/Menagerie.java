@@ -2,6 +2,7 @@ package io.github.jimbozoomer.jugcraft.menagerie;
 
 import com.google.gson.*;
 import io.github.jimbozoomer.jugcraft.Jugcraft;
+import io.github.jimbozoomer.jugcraft.building.AuthoredBoxShapes;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
@@ -42,6 +43,9 @@ public final class Menagerie {
     public static final Map<String,SoundEvent> SOUNDS=new LinkedHashMap<>();
     private Menagerie(){}
     public static void register(){
+        AuthoredBoxShapes.duringRegistration(Menagerie::registerCatalog);
+    }
+    private static void registerCatalog(){
         RecoveredCreaturePart.register();
         JsonObject root;
         try(var in=Menagerie.class.getResourceAsStream("/jugcraft/menagerie/catalog.json")){

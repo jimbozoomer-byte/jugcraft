@@ -1,5 +1,6 @@
 package io.github.jimbozoomer.jugcraft.creatures.herobrine;
 
+import io.github.jimbozoomer.jugcraft.season.JugcraftSeasons;
 import java.util.ArrayDeque;
 import java.util.Collections;
 import java.util.Deque;
@@ -12,6 +13,10 @@ import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -38,6 +43,8 @@ import org.jspecify.annotations.Nullable;
  * witnesses.
  */
 public final class Herobrine extends PathfinderMob {
+	private static final EntityDataAccessor<Boolean> GRINCH =
+			SynchedEntityData.defineId(Herobrine.class, EntityDataSerializers.BOOLEAN);
 	/** A distant encounter ends when any player comes this close, in blocks. */
 	public static final double VANISH_DISTANCE = 12.0;
 	/** A distant encounter ends after the player has looked straight at him for this many ticks. */
@@ -126,6 +133,22 @@ public final class Herobrine extends PathfinderMob {
 	public Herobrine(EntityType<? extends Herobrine> type, Level level) {
 		super(type, level);
 		setNoAi(true);
+		if (level instanceof ServerLevel) getEntityData().set(GRINCH, JugcraftSeasons.grinchActive());
+	}
+
+	@Override
+	protected void defineSynchedData(SynchedEntityData.Builder data) {
+		super.defineSynchedData(data);
+		data.define(GRINCH, false);
+	}
+
+	public boolean isGrinch() {
+		return getEntityData().get(GRINCH);
+	}
+
+	@Override
+	public Component getTypeName() {
+		return isGrinch() ? Component.translatable("entity.jugcraft.grinch") : super.getTypeName();
 	}
 
 	public static AttributeSupplier.Builder attributes() {
@@ -180,6 +203,7 @@ public final class Herobrine extends PathfinderMob {
 		if (!(level() instanceof ServerLevel level) || isRemoved()) {
 			return;
 		}
+		if (tickCount % 20 == 0) getEntityData().set(GRINCH, JugcraftSeasons.grinchActive());
 		Player player = target == null ? null : level.getPlayerByUUID(target);
 		if (player == null || !player.isAlive() || player.isSpectator() || distanceToSqr(player) > WITNESS_RANGE * WITNESS_RANGE) {
 			end(level, Outcome.TARGET_LOST);

@@ -1,22 +1,27 @@
 package io.github.jimbozoomer.jugcraft.season;
 
-/**
- * Whether winter snow is falling now, as each side knows it. The server sets its own from its settings and date; a
- * client sets its own from the server's {@link SeasonPayload} and clears it on leaving. In singleplayer both live in
- * one game, so they are kept apart: {@link #snowing()} answers the server's on the server's thread and the client's
- * everywhere else (biomes ask it from both sides).
- */
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.biome.Biome;
+
+/** The server's weather calendar and the copy synchronized to the client in {@link SeasonPayload}. */
 public final class SeasonState {
 	private static volatile boolean serverSnowing;
 	private static volatile boolean clientSnowing;
-	private static volatile Thread serverThread;
+	private static volatile boolean serverGlobalWinter;
+	private static volatile boolean clientGlobalWinter;
 
 	private SeasonState() {
 	}
 
-	/** Whether winter snow falls now in biomes tagged {@code #jugcraft:has_winter_snow}, for the side asking. */
-	public static boolean snowing() {
-		return Thread.currentThread() == serverThread ? serverSnowing : clientSnowing;
+	/** Classify precipitation only after the caller's normal weather, roof and loaded-column checks. */
+	public static Biome.Precipitation precipitation(Level level, Biome biome, Biome.Precipitation vanilla) {
+		if (level.dimension() != Level.OVERWORLD) return vanilla;
+		boolean global = level.isClientSide() ? clientGlobalWinter : serverGlobalWinter;
+		boolean regional = level.isClientSide() ? clientSnowing : serverSnowing;
+		if (global || regional && vanilla == Biome.Precipitation.RAIN && SeasonalBiome.of(biome).jugcraft$hasWinterSnow()) {
+			return Biome.Precipitation.SNOW;
+		}
+		return vanilla;
 	}
 
 	/** The server's own, for server code (snow laying and melting, the command, what players are sent). */
@@ -24,23 +29,27 @@ public final class SeasonState {
 		return serverSnowing;
 	}
 
-	static void setServerSnowing(boolean value) {
-		serverSnowing = value;
+	public static boolean serverGlobalWinter() {
+		return serverGlobalWinter;
+	}
+
+	static void setServerWeather(boolean snowing, boolean globalWinter) {
+		serverSnowing = snowing;
+		serverGlobalWinter = globalWinter;
 	}
 
 	/** What the server last told this client (false when not connected). */
-	public static void setClientSnowing(boolean value) {
-		clientSnowing = value;
+	public static void setClientWeather(boolean snowing, boolean globalWinter) {
+		clientSnowing = snowing;
+		clientGlobalWinter = globalWinter;
 	}
 
 	/** Called on the server's thread as it starts. */
 	static void serverStarted() {
-		serverThread = Thread.currentThread();
-		serverSnowing = false;
+		setServerWeather(false, false);
 	}
 
 	static void serverStopped() {
-		serverThread = null;
-		serverSnowing = false;
+		setServerWeather(false, false);
 	}
 }

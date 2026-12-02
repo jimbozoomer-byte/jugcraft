@@ -1,0 +1,13 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": {
+      "sprite": "jugcraft:block/rime_abbey_glass",
+      "force_translucent": true
+    },
+    "particle": {
+      "sprite": "jugcraft:block/rime_abbey_glass",
+      "force_translucent": true
+    }
+  }
+}

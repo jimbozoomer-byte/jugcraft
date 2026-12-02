@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"jugcraft:block/harbour_window_star","y":0},"facing=east":{"model":"jugcraft:block/harbour_window_star","y":90},"facing=south":{"model":"jugcraft:block/harbour_window_star","y":180},"facing=west":{"model":"jugcraft:block/harbour_window_star","y":270}}}

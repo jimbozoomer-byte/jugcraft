@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "pattern": [
+    "T  ",
+    "TT ",
+    "TTT"
+  ],
+  "key": {
+    "T": "jugcraft:cottage_cranberry_shingles"
+  },
+  "result": {
+    "id": "jugcraft:cottage_cranberry_stairs",
+    "count": 4
+  }
+}

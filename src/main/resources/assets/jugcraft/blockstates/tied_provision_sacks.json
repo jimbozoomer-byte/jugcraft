@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"jugcraft:block/tied_provision_sacks"},"facing=east":{"model":"jugcraft:block/tied_provision_sacks","y":90},"facing=south":{"model":"jugcraft:block/tied_provision_sacks","y":180},"facing=west":{"model":"jugcraft:block/tied_provision_sacks","y":270}}}

@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,with_milk=false": {
+      "model": "jugcraft:block/assorted_cookie_plate"
+    },
+    "facing=north,with_milk=true": {
+      "model": "jugcraft:block/assorted_cookie_plate_with_milk"
+    },
+    "facing=east,with_milk=false": {
+      "model": "jugcraft:block/assorted_cookie_plate",
+      "y": 90
+    },
+    "facing=east,with_milk=true": {
+      "model": "jugcraft:block/assorted_cookie_plate_with_milk",
+      "y": 90
+    },
+    "facing=south,with_milk=false": {
+      "model": "jugcraft:block/assorted_cookie_plate",
+      "y": 180
+    },
+    "facing=south,with_milk=true": {
+      "model": "jugcraft:block/assorted_cookie_plate_with_milk",
+      "y": 180
+    },
+    "facing=west,with_milk=false": {
+      "model": "jugcraft:block/assorted_cookie_plate",
+      "y": 270
+    },
+    "facing=west,with_milk=true": {
+      "model": "jugcraft:block/assorted_cookie_plate_with_milk",
+      "y": 270
+    }
+  }
+}

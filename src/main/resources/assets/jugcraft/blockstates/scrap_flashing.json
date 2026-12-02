@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"jugcraft:block/scrap_flashing"},"facing=east":{"model":"jugcraft:block/scrap_flashing","y":90},"facing=south":{"model":"jugcraft:block/scrap_flashing","y":180},"facing=west":{"model":"jugcraft:block/scrap_flashing","y":270}}}

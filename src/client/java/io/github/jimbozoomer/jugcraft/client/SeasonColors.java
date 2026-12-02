@@ -9,15 +9,12 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.event.lifecycle.v1.CommonLifecycleEvents;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.BiomeColors;
-import net.minecraft.world.level.ColorResolver;
 import net.minecraft.world.level.biome.Biome;
 
 /**
  * Seasonal grass and foliage colours on the client. The server sends the season day (the client's own clock is never
  * used); the client shifts grass and foliage tints in biomes tagged {@code #jugcraft:has_seasons} by
- * {@link SeasonPalette}. The hook is {@code mixin/client/ClientLevelSeasonMixin}; colours are cached by the level's
- * tint caches, so the work happens once per block and season change, not every frame.
+ * {@link SeasonPalette}. Both the vanilla renderer and Sodium's chunk meshes sample the shared biome color resolvers.
  */
 public final class SeasonColors {
 	private static volatile int day;
@@ -27,14 +24,14 @@ public final class SeasonColors {
 
 	public static void register() {
 		ClientPlayNetworking.registerGlobalReceiver(SeasonPayload.TYPE, (payload, context) -> {
-			SeasonState.setClientSnowing(payload.snowing());
+			SeasonState.setClientWeather(payload.snowing(), payload.globalWinter());
             io.github.jimbozoomer.jugcraft.agriculture.HarvestFestival.setClientCostumes(payload.harvestCostumes());
 			setDay(payload.day());
 		});
 		// Leaving a server returns to vanilla colours and rain, so a server without Jugcraft shows no seasons.
 		ClientPlayConnectionEvents.DISCONNECT.register((listener, client) -> {
 			day = 0;
-			SeasonState.setClientSnowing(false);
+			SeasonState.setClientWeather(false, false);
             io.github.jimbozoomer.jugcraft.agriculture.HarvestFestival.setClientCostumes(false);
 		});
 		// New biome tags (the biome flags were just updated, see SeasonalBiome) can change which biomes have seasons.
@@ -68,13 +65,9 @@ public final class SeasonColors {
 	}
 
 	/** The grass or foliage tint a biome gives at (x, z), shifted for the season if the biome has seasons. */
-	public static int adjust(ColorResolver resolver, Biome biome, double x, double z, int vanilla) {
+	public static int adjust(boolean foliage, Biome biome, double x, double z, int vanilla) {
 		int today = day;
 		if (today == 0) {
-			return vanilla;
-		}
-		boolean foliage = resolver == BiomeColors.FOLIAGE_COLOR_RESOLVER;
-		if (!foliage && resolver != BiomeColors.GRASS_COLOR_RESOLVER) {
 			return vanilla;
 		}
 		return SeasonalBiome.of(biome).jugcraft$hasSeasons() ? SeasonPalette.colour(today, vanilla, foliage, x, z) : vanilla;

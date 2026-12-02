@@ -1,0 +1,1 @@
+{"type":"minecraft:block","pools":[{"rolls":1,"condition":{"type":"minecraft:survives_explosion"},"entries":[{"type":"minecraft:item","name":"jugcraft:ribboned_table_fir"}]}],"random_sequence":"jugcraft:blocks/ribboned_table_fir"}

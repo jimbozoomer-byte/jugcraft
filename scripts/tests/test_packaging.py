@@ -12,6 +12,7 @@ import zipfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import package_modrinth as packaging
+from winter_canopy_fixture import add_winter_canopies
 
 
 class PackagingTests(unittest.TestCase):
@@ -21,7 +22,7 @@ class PackagingTests(unittest.TestCase):
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
 
-    def jar(self, minecraft=None, nested=False):
+    def jar(self, minecraft=None, nested=False, replacements=None):
         metadata = {
             "id": "jugcraft", "version": "0.1.0-test",
             "depends": {"minecraft": minecraft or "~" + self.lock["minecraft"],
@@ -31,10 +32,23 @@ class PackagingTests(unittest.TestCase):
                                     for entry in self.lock["dependencies"] if entry["requiredByJugcraft"]})
         jar = self.root / "jugcraft.jar"
         with zipfile.ZipFile(jar, "w") as archive:
+            add_winter_canopies(archive, metadata, replacements)
             archive.writestr("fabric.mod.json", json.dumps(metadata))
             if nested:
                 archive.writestr("META-INF/jars/unauthorized.jar", b"not allowed")
         return jar
+
+    def test_release_jar_rejects_stale_or_missing_winter_assets(self):
+        for name in ("maple_leaves_bare", "rowan_leaves_bare_unripe", "persimmon_leaves_bare_ripe"):
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, name):
+                jar = self.jar(replacements={f"assets/jugcraft/textures/block/{name}.png": b"stale art"})
+                packaging.inspect_jugcraft_jar(jar, self.lock)
+        with self.assertRaisesRegex(ValueError, "ecology_walnut_leaves"):
+            jar = self.jar(replacements={"assets/jugcraft/blockstates/ecology_walnut_leaves.json": None})
+            packaging.inspect_jugcraft_jar(jar, self.lock)
+        with self.assertRaisesRegex(ValueError, "shared seasonal biome color resolver"):
+            jar = self.jar(replacements={"jugcraft.seasons.mixins.json": b'{"client":[]}'})
+            packaging.inspect_jugcraft_jar(jar, self.lock)
 
     def test_pack_installs_all_selected_files_with_correct_sides(self):
         jar = self.jar()

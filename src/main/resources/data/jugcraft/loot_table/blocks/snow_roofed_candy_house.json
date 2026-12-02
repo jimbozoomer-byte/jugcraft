@@ -1,0 +1,1 @@
+{"type":"minecraft:block","pools":[{"rolls":1,"condition":{"type":"minecraft:all_of","terms":[{"type":"minecraft:survives_explosion"}]},"entries":[{"type":"minecraft:item","name":"jugcraft:snow_roofed_candy_house"}]}],"random_sequence":"jugcraft:blocks/snow_roofed_candy_house"}

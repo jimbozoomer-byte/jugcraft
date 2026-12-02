@@ -81,6 +81,9 @@ public final class TownsfolkCare {
 	}
 
     private static void adoptOrSpawn(ServerLevel level, TownState state, TownData.Spot place, BlockPos pos) {
+        // This merchant arrives once the new stall has actually been built or upgraded.
+        if ("square_haberdasher".equals(place.shop()) && !level.getBlockState(pos.south()).is(net.minecraft.world.level.block.Blocks.LOOM)) return;
+
         var found = level.getEntitiesOfClass(Townsfolk.class, new AABB(pos).inflate(128), t -> t.spot() == place.index());
         if (!found.isEmpty()) {
             var person = found.getFirst();

@@ -30,6 +30,7 @@ public final class TownCommand {
 	}
 
 	static void register() {
+        WesternTrade.register();
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> register(dispatcher));
 	}
 
@@ -37,6 +38,15 @@ public final class TownCommand {
 		dispatcher.register(Commands.literal("jugcraft")
 				.then(Commands.literal("town")
 						.then(WesternDistrict.command())
+                        .then(Commands.literal("apartments").requires(TownCommand::isOperator)
+                            .executes(c -> InnerApartments.command(c.getSource(),false))
+                            .then(Commands.literal("apply").executes(c -> InnerApartments.command(c.getSource(),true))))
+                        .then(Commands.literal("wintermarketsite").requires(TownCommand::isOperator)
+                            .executes(c -> WinterMarketSite.command(c.getSource())))
+                        .then(Commands.literal("minelift").requires(TownCommand::isOperator)
+                            .executes(c -> DeepsteadSquareLift.command(c.getSource(),"preview"))
+                            .then(Commands.literal("apply").executes(c -> DeepsteadSquareLift.command(c.getSource(),"apply")))
+                            .then(Commands.literal("remove").executes(c -> DeepsteadSquareLift.command(c.getSource(),"remove"))))
                         .then(Commands.literal("upperfloors").requires(TownCommand::isOperator)
                             .executes(c -> UpperTown.retrofit(c.getSource(), false))
                             .then(Commands.literal("apply").executes(c -> UpperTown.retrofit(c.getSource(), true))))

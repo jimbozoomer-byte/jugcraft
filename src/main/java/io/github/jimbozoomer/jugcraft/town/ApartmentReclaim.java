@@ -116,7 +116,7 @@ final class ApartmentReclaim {
         for (BlockPos p:wallet.reclaimLocations.getOrDefault(room.tenant,List.of())) hints.put(ChunkPos.pack(p),p);
         for (BlockPos p:room.furniture.keySet()) hints.put(ChunkPos.pack(p),p);
         wallet.reclaimLocations.put(room.tenant,List.copyOf(hints.values()));
-        room.furniture.clear(); room.tenant=null; room.until=0; room.packing=false;
+        room.furniture.clear(); room.tenant=null; room.until=0; room.packing=false; room.locked=false; room.tenantName="";
         wallet.setDirty(); level.getDataStorage().saveAndJoin();
         return null;
     }

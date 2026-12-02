@@ -2,6 +2,20 @@
 
 Owner-directed collaboration, 27 October 2026. Scheduling, persistence, adapter and tests: OpenAI Codex (GPT-6). Entity, renderer, placement, world clues and encounter content: the owner's Claude session on `claude/herobrine-haunting`. No deployment is authorized by this feature record.
 
+## Annual Grinch visit
+
+From December 1 through January 15 inclusive, every Herobrine encounter uses the Grinch model. The server decides the date using its configured season time zone, including the operator's date preview. A visitor already in view changes appearance within 20 game ticks when the date crosses either boundary. The normal model returns on January 16.
+
+The Grinch wears a bent red hat and a fur-trimmed coat. His amber eyes glow in low light. He watches, follows, credits witnesses and disappears under the same rules as Herobrine. Players keep their existing sighting history and cooldowns across the holiday.
+
+Three outdoor marks can appear after a sighting. A crooked ribbon tree leans under its ornament, a brick chimney has presents caught in the flue, and two frozen sleigh tracks bend towards gifts behind a snowbank. Other landmarks use seasonal materials and messages. Builds enter the existing construction queue with their original spacing, protection checks and undo history.
+
+For a local preview, enter `/jugcraft season date 12-01`, followed by `/jugcraft herobrine sighting @s watcher` in an open area. Restore the real calendar with `/jugcraft season date today`.
+
+OpenAI Codex (GPT-6) implemented and tested this visit on December 1, 2026. The standalone scheduler passed 393 assertions. The full local Minecraft server passed 95 tests. A follow-up run passed all 23 tests, including the date boundaries, saved build history and undo after a player edit. The client rendered the Grinch, ordinary Herobrine and each of the three outdoor landmarks.
+
+[Grinch close-up](../images/grinch-visit/grinch_december_first.png) · [Ordinary watcher](../images/grinch-visit/herobrine_november_last.png) · [Ribbon tree](../images/grinch-visit/grinch_crooked_ribbon_tree.png) · [Chimney](../images/grinch-visit/grinch_stolen_present_chimney.png) · [Sleigh tracks](../images/grinch-visit/grinch_sleigh_stash.png)
+
 ## Player outcome
 
 Every eligible active player gets their own opportunity to see Herobrine. Until **November 3, 2026 inclusive**, the first attempt becomes due after 5–10 active minutes and subsequent sightings after 10–20 active minutes. From **November 4 at midnight America/New_York**, first attempts take 45–90 active minutes and repeats 1–3 active hours. These are placement targets, not promises that a blocked/unsafe location or unseen apparition counts as a sighting. The encounter adapter's one-minute join/respawn grace precedes eligible active play.

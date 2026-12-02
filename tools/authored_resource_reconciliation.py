@@ -1,5 +1,5 @@
 """Retain authored collection translations and wearable tags after shared generation.
-The language snapshot contains only shipped dcf6b249 keys missing from generation;
+The language snapshot contains shipped authored keys missing from the collection generators;
 new generator-owned values take precedence. No source programs are executed.
 """
 import json
@@ -17,6 +17,20 @@ def apply(writer=None):
     data = json.loads(path.read_text(encoding='utf-8'))
     preserved = json.loads((ROOT/'tools/data/authored-language-preserved.json').read_text(encoding='utf-8'))
     for key, value in preserved.items(): data.setdefault(key, value)
+    # Standalone art generators also own the labels on their authored harbor and winter pieces.
+    from christmas_furnishing_data import DESIGNS as furnishings
+    from gingerbread_storefront import DESIGNS as storefront
+    from goblin_rope_tow import NAMES as tow
+    from lantern_hill_timing import NAMES as course
+    from scrapwater_freight_data import LABELS as freight_labels, RECIPES as freight
+    data.update(tow)
+    data.update(course)
+    for designs in (furnishings, storefront):
+        for name, (label, *_) in designs.items():
+            data['block.jugcraft.' + name] = label
+    data['block.jugcraft.starlight_parcel_fir_display'] = furnishings['starlight_parcel_fir'][0]
+    for name in freight:
+        data['block.jugcraft.' + name] = freight_labels.get(name, name.replace('_', ' ').title())
     write(path, data)
     from newest_ars_additions import CHARMS
     slots = {

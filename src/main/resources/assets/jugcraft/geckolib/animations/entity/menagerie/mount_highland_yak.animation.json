@@ -1,0 +1,135 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.mount.idle": {
+      "loop": true,
+      "animation_length": 36,
+      "bones": {
+        "head": {
+          "rotation": [
+            "math.sin(query.anim_time * 60 + 0) * 2",
+            "math.sin(query.anim_time * 50 + 90) * 2.5",
+            0
+          ]
+        },
+        "tail": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(query.anim_time * 85 + 0) * 5"
+          ]
+        }
+      }
+    },
+    "animation.mount.walk": {
+      "loop": true,
+      "animation_length": 1,
+      "bones": {
+        "front_l": {
+          "rotation": [
+            "math.sin(query.anim_time * 360 + 0) * 24",
+            0,
+            0
+          ]
+        },
+        "front_r": {
+          "rotation": [
+            "math.sin(query.anim_time * 360 + 180) * 24",
+            0,
+            0
+          ]
+        },
+        "hind_l": {
+          "rotation": [
+            "math.sin(query.anim_time * 360 + 180) * 24",
+            0,
+            0
+          ]
+        },
+        "hind_r": {
+          "rotation": [
+            "math.sin(query.anim_time * 360 + 0) * 24",
+            0,
+            0
+          ]
+        },
+        "head": {
+          "rotation": [
+            "math.sin(query.anim_time * 720 + 90) * 3",
+            0,
+            0
+          ]
+        },
+        "tail": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(query.anim_time * 360 + 0) * 8"
+          ]
+        },
+        "ribbon_l": {
+          "rotation": [
+            "math.sin(query.anim_time * 360 + 70) * 12",
+            0,
+            0
+          ]
+        },
+        "ribbon_r": {
+          "rotation": [
+            "math.sin(query.anim_time * 360 + 110) * 12",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.mount.sit": {
+      "loop": true,
+      "animation_length": 1,
+      "bones": {
+        "body": {
+          "position": [
+            0,
+            "query.is_baby ? -3.12 : -6",
+            0
+          ]
+        },
+        "head": {
+          "rotation": [
+            -7,
+            0,
+            0
+          ]
+        },
+        "front_l": {
+          "rotation": [
+            -69,
+            0,
+            0
+          ]
+        },
+        "front_r": {
+          "rotation": [
+            -69,
+            0,
+            0
+          ]
+        },
+        "hind_l": {
+          "rotation": [
+            69,
+            0,
+            0
+          ]
+        },
+        "hind_r": {
+          "rotation": [
+            69,
+            0,
+            0
+          ]
+        }
+      }
+    }
+  }
+}

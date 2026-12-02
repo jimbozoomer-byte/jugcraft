@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "jugcraft:brass_ingot",
+    "minecraft:feather",
+    "minecraft:iron_chain"
+  ],
+  "result": {
+    "id": "jugcraft:coquette_angel_chimes",
+    "count": 1
+  }
+}

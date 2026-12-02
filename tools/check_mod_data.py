@@ -14,6 +14,7 @@ from pathlib import Path
 
 from PIL import Image
 
+from generated_resource_compare import tag_ids
 from party import PARTY_LANG
 import drones
 from materials import (MOD, METALS, MINERALS, ROCKS, ITEMS, FEATURES, COMPONENTS, PART_UNITS, CIRCUITS, WASHED_ORES,
@@ -223,10 +224,20 @@ def texture(ref):
         # Animated textures are a vertical strip of square frames of 16x16, 32x32, 48x48 or 64x64 with an .mcmeta beside
         # them.
         width, height = img.size
-        if ref in {"jugcraft:block/peppermint_boulevard_lamp", "jugcraft:block/peppermint_boulevard_lamp_off"}:
+        if ref in {"jugcraft:block/peppermint_boulevard_lamp", "jugcraft:block/peppermint_boulevard_lamp_off",
+                   "jugcraft:block/garland_boulevard_lamp"}:
             # The five-block lamp packs 989 rectangles with mipmap gutters (17,110 texels); 128 squared only fits 16,384.
             if animated or img.size != (256, 256):
                 err(f"Texture {ref} must be a static 256x256 packed boulevard lamp atlas")
+            return
+        # These are UV sheets for authored meshes, with the dimensions used by their generators.
+        if ref == "jugcraft:block/goblin_ironworks/fleet_07":
+            if animated or img.size != (32, 16):
+                err(f"Texture {ref} must be the crawler's static 32x16 fleet number plate")
+            return
+        if ref in {f"jugcraft:item/{sled}_shelf" for sled in civic_registry.SLEDS}:
+            if animated or img.size != (512, 256):
+                err(f"Texture {ref} must match the sled shelf model's static 512x256 UV sheet")
             return
         if not animated and max(img.size) <= 1024 and jimtafacts_catalog.original_texture(png):
             return  # Supplied rectangular face atlases retain their original pixels and mapped UVs.
@@ -517,7 +528,7 @@ def household_tag_items(ref):
 def item_units(ref):
     """Returns {metal: units} for an item or tag reference."""
     import vehicle_bays
-    if ref in {'#jugcraft:supps_blackboard_white', '#jugcraft:supps_straw'}:
+    if ref in {'#jugcraft:supps_blackboard_white', '#jugcraft:supps_straw', '#jugcraft:scrapwater_trade_signs'}:
         # A slot consumes one real member, never every optional compatibility
         # entry. Each metal must be present in every choice; comparing only total
         # mass could mistake a gold alternative for a source of iron.
@@ -687,7 +698,7 @@ def check_recipes(registered):
         # Owner household families register unconditionally, unlike the older
         # switch-gated industrial recipes; do not require a nonexistent toggle.
         ribbits_output = RIBBITS_WOOD_RECIPE_OUTPUTS.get(name)
-        always_on = name.startswith(('supps_', 'amends_')) or (
+        always_on = name in civic_registry.YEAR_ROUND_ITEMS or name.startswith(('supps_', 'amends_')) or (
             ribbits_output in registered and recipe.get('result', {}).get('id') == f'{MOD}:{ribbits_output}') or name in {
             'chess_table', 'checkers_table', 'giant_turkey_feast',
             'pilgrim_coat_costume', 'pilgrim_dress_costume', 'harvest_dinner_roll',
@@ -919,6 +930,16 @@ def check_fluid_recipes(registered):
 DIAGONAL_WALLS = {dg.DIAGONAL_WALL.format(name) for _, name in dg.all_walls()}
 
 
+@cache
+def wilds_boss_entities():
+    # These native bosses register explicit entity keys instead of spawn-egg items.
+    keys = set()
+    for name in ("WildWroughtnaut", "WildFrostmaw", "WildSculptor", "WildUmvuthi"):
+        java = (JAVA_ROOT / "wilds" / (name + ".java")).read_text(encoding="utf-8")
+        keys.update(re.findall(r'ResourceKey\.create\(Registries\.ENTITY_TYPE,\s*Jugcraft\.id\("(wilds_[a-z_]+)"\)\)', java))
+    return keys
+
+
 def check_tags():
     import vehicle_bays
     import starter_workshop
@@ -1009,7 +1030,10 @@ def check_tags():
         if registry == 'item': known.update(metal + '_storage_crate_upgrade' for metal, _ in storage_crates.TIERS[1:])
         if registry in {'item', 'block'}: known.update(vehicle_bays.BLOCKS)
         if registry in {'item','block'}:known.update(menagerie.entries())
-        if registry == 'entity_type':known.update(menagerie.entities())
+        if registry == 'entity_type':
+            known.update(menagerie.entities())
+            known.update(civic_registry.SNOW_VEHICLES)
+            known.update(wilds_boss_entities())
         if registry == 'mob_effect':known.add('wildlife_antivenom')
         if registry == 'painting_variant':known.add('wildlife_bear_necessities')
         if registry == 'block': known.update(e['id'] for e in nouveau_content.CATALOG['blocks'].values())
@@ -6685,7 +6709,6 @@ def check_decor(java):
     horizontal = ("north", "east", "south", "west")
     wanted = {
         lights["hook"]: {f"face={a},facing={f},lit={l}" for a in ("floor", "wall", "ceiling") for f in horizontal for l in ("false", "true")},
-        bowl["block"]: {f"facing={f},fill={n}" for f in horizontal for n in range(4)},
         coffin["block"]: {f"facing={f},open={o},part={p}" for f in horizontal for o in ("false", "true") for p in ("head", "foot")},
         portrait["block"]: {f"facing={f},portrait={n}" for f in horizontal for n in portrait["portraits"]},
         fog["block"]: {f"facing={f},running={r}" for f in horizontal for r in ("false", "true")},
@@ -6693,6 +6716,22 @@ def check_decor(java):
     for block, keys in wanted.items():
         if variants(block) != keys:
             err(f"{block}: blockstate variants differ from its properties")
+
+    # A filled Christmas bowl draws its shell and a separate pile for the actual sweets.
+    parts = (load(ASSETS / "blockstates" / f"{bowl['block']}.json") or {}).get("multipart", [])
+    for rotation, facing in enumerate(horizontal):
+        for fill in range(4):
+            for sweets in range(8):
+                state = {"facing": facing, "fill": str(fill), "sweets": str(sweets)}
+                shell_fill = 0 if sweets else fill
+                models = [f"jugcraft:block/candy_bowl_{shell_fill}"]
+                if fill and sweets:
+                    models.append(f"jugcraft:block/christmas_candy_bowl/pile_{sweets}_{fill}")
+                drawn = [part.get("apply", {}) for part in parts if all(
+                    state.get(prop) in values.split("|") for prop, values in part.get("when", {}).items())]
+                expected = sorted((model, rotation * 90) for model in models)
+                if sorted((part.get("model", ""), part.get("y", 0)) for part in drawn) != expected:
+                    err(f"{bowl['block']}: incorrect models or rotation for {state}")
 
     # Every outcome a player can be told about has its text.
     lang = load(ASSETS / "lang" / "en_us.json") or {}
@@ -8688,12 +8727,15 @@ def check_decor14(java):
         err(f"CostumeLayer doesn't know the motions {sorted(set(decor14_data.MOTIONS) - motions)}")
     if (ASSETS / "equipment" / "ghost_sheet.json").exists():
         err("ghost_sheet: omit the flat equipment asset; GhostSheetLayer draws it")
+    from winter_wardrobe import COSTUMES as winter_costumes
+    from winter_costumes import DETAILS as winter_hat_details
+    all_outfits = ag.OUTFITS | {key: {} for key in (*winter_costumes, *winter_hat_details)}
     costumes = load(ASSETS / "costumes.json") or {}
-    if set(costumes) != set(ag.OUTFITS):
+    if set(costumes) != set(all_outfits):
         err("costumes.json doesn't hold exactly the outfits")
     tags = {tag: set((load(DATA / "jugcraft" / "tags" / "item" / f"{tag.split(':')[1]}.json") or {}).get("values", []))
             for tag in (ag.COSTUME_TAG, ag.COSTUME_HAT_TAG)}
-    for name, info in ag.OUTFITS.items():
+    for name, info in all_outfits.items():
         entry = costumes.get(name, {})
         width, height = entry.get("size", [0, 0])
         for key in ("texture", "glow") if info.get("glow") else ("texture",):
@@ -8707,6 +8749,10 @@ def check_decor14(java):
                 u, v, w, h, d = b[6:11]
                 if u + 2 * (d + w) > width or v + d + h > height:
                     err(f"{name}: a box's faces run off its texture")
+        if name in winter_hat_details:
+            if not (ASSETS / "equipment" / f"{name}.json").is_file():
+                err(f"{name}: missing base hat equipment layer")
+            continue
         if (ASSETS / "equipment" / f"{name}.json").exists():
             err(f"{name}: omit the flat equipment asset; CostumeLayer draws it and an empty layer map is invalid")
         for tag, values in tags.items():
@@ -17163,7 +17209,7 @@ def check_thanksgiving_decor():
         err("JugcraftAgriculture.java must call registerThanksgivingDecor()")
     body = main[main.find("private static void registerThanksgivingDecor()"):]
     body = body[:body.find("\n\t}\n")]
-    tags = {kind: set((load(DATA / "minecraft" / "tags" / "block" / "mineable" / f"{kind}.json") or {}).get("values", []))
+    tags = {kind: tag_ids((load(DATA / "minecraft" / "tags" / "block" / "mineable" / f"{kind}.json") or {}).get("values", []))
             for kind in ("axe", "pickaxe")}
     for block, spec in td.PROPS.items():
         kind = spec["kind"]
@@ -23235,7 +23281,7 @@ def check_ecology(co, root, lang, registered, research):
     if (load(ASSETS / "recipe_view.json") or {}).get("garden_compost") != ec.compost_view():
         err("recipe_view.json garden_compost is not tools/concordance_ecology.py's compost_view(): run tools/generate_material_data.py")
     jei = java("JugcraftJeiPlugin.java", CLIENT_JAVA_ROOT / "compat")
-    if '"garden_compost"' not in jei or '"jei.jugcraft.garden.compost"' not in jei or "addCompostInfo(registration);" not in jei:
+    if '"garden_compost"' not in jei or '"jei.jugcraft.garden.compost"' not in jei or "addCompostInfo(registration, catalog);" not in jei:
         err("JugcraftJeiPlugin: shows recipe_view.json's garden_compost as the Mulch Maw's information pages (C-07, C-P57)")
     for key in (f"jei.{MOD}.garden.compost", f"tooltip.{MOD}.concordance.jade.as_it_grew",
                 f"encyclopedia.{MOD}.inspect.garden.habitat", f"encyclopedia.{MOD}.inspect.garden.here"):

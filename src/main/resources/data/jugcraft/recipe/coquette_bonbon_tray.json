@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "jugcraft:plate",
+    "jugcraft:peppermint_pinwheel",
+    "jugcraft:peppermint_pinwheel",
+    "minecraft:gold_nugget",
+    "minecraft:sweet_berries"
+  ],
+  "result": {
+    "id": "jugcraft:coquette_bonbon_tray",
+    "count": 1
+  }
+}

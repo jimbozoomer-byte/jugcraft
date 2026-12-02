@@ -1,0 +1,20 @@
+{
+  "structures": [
+    {
+      "structure": "jugcraft:goblin_freight_yard",
+      "weight": 1
+    }
+  ],
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "town"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 38,
+    "separation": 18,
+    "salt": 7291351
+  }
+}

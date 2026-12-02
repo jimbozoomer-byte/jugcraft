@@ -1,0 +1,1 @@
+{"parent":"minecraft:recipes/root","criteria":{"has_ingredient":{"trigger":"minecraft:inventory_changed","conditions":{"items":[{"items":"minecraft:rail"}]}}},"rewards":{"recipes":["jugcraft:christmas_toy_railway"]}}

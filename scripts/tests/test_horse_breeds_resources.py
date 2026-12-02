@@ -91,7 +91,9 @@ class HorseBreedResourceTests(unittest.TestCase):
         saddle = values("minecraft/tags/entity_type/can_equip_saddle.json")
         for breed in BREEDS:
             self.assertIn(f"jugcraft:{breed}", saddle, "26.3 equips a saddle only on tagged types")
-        self.assertEqual(values("minecraft/tags/entity_type/powder_snow_walkable_mobs.json"), ["jugcraft:icelandic_horse"])
+        horse_ids = {f"jugcraft:{breed}" for breed in BREEDS}
+        powder_snow_walkers = set(values("minecraft/tags/entity_type/powder_snow_walkable_mobs.json"))
+        self.assertEqual(horse_ids & powder_snow_walkers, {"jugcraft:icelandic_horse"})
         self.assertEqual(sorted(values("minecraft/tags/entity_type/freeze_immune_entity_types.json")),
                          ["jugcraft:icelandic_horse", "jugcraft:mongolian_horse"])
         self.assertIn("minecraft:dirt_path", values("jugcraft/tags/block/horse_roads.json"))

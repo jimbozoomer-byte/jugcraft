@@ -31,6 +31,9 @@ public final class OwnerBuildingCollection {
     public static final Map<String, Item> ITEMS = new LinkedHashMap<>();
     private OwnerBuildingCollection() { }
     public static void register() {
+        AuthoredBoxShapes.duringRegistration(OwnerBuildingCollection::registerCatalog);
+    }
+    private static void registerCatalog() {
         OwnerTwigs.registerSounds();
         JsonObject catalog;
         Map<String, List<Block>> carvingFamilies = new LinkedHashMap<>();

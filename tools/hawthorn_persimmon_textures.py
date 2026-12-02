@@ -46,15 +46,15 @@ def persimmon_item():
 
 
 def textures():
-    from wood_style import paint_leaves, cypress_bare, BARK, pal
+    from wood_style import paint_leaves, cypress_bare, winter_leaves, BARK, pal
     out = {}
     for index, (tree, (green, gold)) in enumerate(PALETTES.items()):
         seed = 9551 + index
         bark = BARK["fruitwood" if tree == "hawthorn" else tree][0]
         bare = cypress_bare(seed, bark)
         looks = {"": paint_leaves(pal(*green), "leaves", seed, gap_threshold=.03 if tree == "hawthorn" else .08),
-                 "_gold": paint_leaves(pal(*gold), "leaves", seed, gap_threshold=.03 if tree == "hawthorn" else .08),
-                 "_bare": bare}
+                 "_gold": paint_leaves(pal(*gold), "leaves", seed, gap_threshold=.03 if tree == "hawthorn" else .08)}
+        looks["_bare"] = winter_leaves(tree + "_leaves", looks[""], pal(*green))
         for suffix, image in looks.items():
             name = tree + "_leaves" + suffix
             out[("block", name)] = image

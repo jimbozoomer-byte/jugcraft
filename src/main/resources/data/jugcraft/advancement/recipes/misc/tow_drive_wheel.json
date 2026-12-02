@@ -1,0 +1,1 @@
+{"parent":"minecraft:recipes/root","criteria":{"stock":{"trigger":"minecraft:inventory_changed","conditions":{"items":[{"items":"minecraft:minecart"}]}}},"rewards":{"recipes":["jugcraft:tow_drive_wheel"]}}

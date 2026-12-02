@@ -1,0 +1,1 @@
+{"type":"minecraft:block","pools":[{"rolls":1,"condition":{"type":"minecraft:survives_explosion"},"entries":[{"type":"minecraft:item","name":"jugcraft:bilge_pump_outlet"}]}],"random_sequence":"jugcraft:blocks/bilge_pump_outlet"}

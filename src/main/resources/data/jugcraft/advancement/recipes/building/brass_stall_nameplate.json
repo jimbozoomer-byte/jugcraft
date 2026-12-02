@@ -1,0 +1,1 @@
+{"parent":"minecraft:recipes/root","criteria":{"material":{"trigger":"minecraft:inventory_changed","conditions":{"items":[{"items":"minecraft:copper_ingot"}]}}},"rewards":{"recipes":["jugcraft:brass_stall_nameplate"]}}

@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"jugcraft:block/claim_tag_rail"},"facing=east":{"model":"jugcraft:block/claim_tag_rail","y":90},"facing=south":{"model":"jugcraft:block/claim_tag_rail","y":180},"facing=west":{"model":"jugcraft:block/claim_tag_rail","y":270}}}

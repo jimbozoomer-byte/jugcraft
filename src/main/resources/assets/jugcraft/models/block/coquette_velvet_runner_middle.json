@@ -1,0 +1,131 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "runner": "jugcraft:block/coquette_runner_weave",
+    "satin": "jugcraft:block/coquette_blush_satin",
+    "particle": "jugcraft:block/coquette_cranberry_damask"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        0
+      ],
+      "to": [
+        15,
+        0.34,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#runner"
+        },
+        "south": {
+          "texture": "#runner"
+        },
+        "east": {
+          "texture": "#runner"
+        },
+        "west": {
+          "texture": "#runner"
+        },
+        "up": {
+          "texture": "#runner",
+          "uv": [
+            1,
+            0,
+            15,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#runner"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        0.34,
+        0
+      ],
+      "to": [
+        1.39,
+        0.45,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#satin"
+        },
+        "south": {
+          "texture": "#satin"
+        },
+        "east": {
+          "texture": "#satin"
+        },
+        "west": {
+          "texture": "#satin"
+        },
+        "up": {
+          "texture": "#satin"
+        },
+        "down": {
+          "texture": "#satin"
+        }
+      }
+    },
+    {
+      "from": [
+        14.61,
+        0.34,
+        0
+      ],
+      "to": [
+        15,
+        0.45,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#satin"
+        },
+        "south": {
+          "texture": "#satin"
+        },
+        "east": {
+          "texture": "#satin"
+        },
+        "west": {
+          "texture": "#satin"
+        },
+        "up": {
+          "texture": "#satin"
+        },
+        "down": {
+          "texture": "#satin"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        25,
+        32,
+        0
+      ],
+      "translation": [
+        0,
+        5.75,
+        0
+      ],
+      "scale": [
+        1.06,
+        1.06,
+        1.06
+      ]
+    }
+  }
+}

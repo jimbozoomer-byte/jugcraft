@@ -21,6 +21,23 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
 public final class ApartmentGameTests {
+    /** The original-town drift test also checks the published gallery layout once its installation commits. */
+    public static void addOpenGalleryExpectations(net.minecraft.server.level.ServerLevel level,
+            java.util.Map<BlockPos, net.minecraft.world.level.block.state.BlockState> expected) {
+        if (TownState.get(level).apartmentPhase != InnerApartments.OPEN) return;
+        try (var stream = ApartmentGameTests.class.getResourceAsStream("/data/jugcraft/town/inner_apartments.json.gz");
+                var reader = new java.io.InputStreamReader(new java.util.zip.GZIPInputStream(java.util.Objects.requireNonNull(stream)),
+                        java.nio.charset.StandardCharsets.UTF_8)) {
+            for (var entry : com.google.gson.JsonParser.parseReader(reader).getAsJsonObject().getAsJsonArray("changes")) {
+                var row = entry.getAsJsonArray();
+                expected.put(new BlockPos(row.get(0).getAsInt(), row.get(1).getAsInt(), row.get(2).getAsInt()),
+                        WesternDistrictPlan.parse(row.get(4).getAsString()));
+            }
+        } catch (java.io.IOException e) {
+            throw new AssertionError("Could not read the installed South Square Inn gallery layout", e);
+        }
+    }
+
     @GameTest public void everyApartmentAppearsAcrossTheClickablePages(GameTestHelper h) {
         long now = 1_000L;
         var viewer = UUID.randomUUID();
@@ -77,6 +94,33 @@ public final class ApartmentGameTests {
         h.succeed();
     }
 
+    @GameTest public void liftChoiceRechecksTheShaftAndTenantLock(GameTestHelper h) {
+        var level=h.getLevel();
+        var start=h.absolutePos(new BlockPos(2,2,2));
+        var middle=start.above(4); var top=start.above(8);
+        for(int i=0;i<=10;i++) TownBuilder.set(level,start.above(i),
+                i%4==0?CounterweightLift.BLOCK.defaultBlockState():Blocks.AIR.defaultBlockState());
+        var player=h.makeMockServerPlayerInLevel();
+        player.setGameMode(GameType.SURVIVAL);
+        player.snapTo(Vec3.atBottomCenterOf(start.above()));
+        var book=ApartmentRentals.data(level).apartments;
+        var privateLanding=new ApartmentBook.Room("lift_"+top.asLong(),top.above(),top.above(2),200,false);
+        privateLanding.tenant=UUID.randomUUID(); privateLanding.until=System.currentTimeMillis()+ApartmentBook.WEEK;
+        privateLanding.locked=true; book.add(privateLanding);
+        try {
+            h.assertTrue(CounterweightLift.stops(level,start,false).equals(List.of(middle,top)),"Two reachable floors in order");
+            h.assertTrue(!CounterweightLift.rideTo(player,start,top),"A tenant lock rejects the selected private landing");
+            h.assertTrue(ApartmentCommands.act(player,"unlock",privateLanding.id)==0,"A visitor cannot unlock another tenant's room");
+            privateLanding.tenant=player.getUUID();
+            h.assertTrue(ApartmentCommands.act(player,"unlock",privateLanding.id)==1,"The tenant can unlock their room");
+            h.assertTrue(CounterweightLift.rideTo(player,start,top),"The chooser can travel two floors at once");
+            h.assertTrue(!CounterweightLift.rideTo(player,start,middle),"Stale controls cannot move the rider");
+            TownBuilder.set(level,middle.above(),Blocks.IRON_BLOCK.defaultBlockState());
+            h.assertTrue(!CounterweightLift.rideTo(player,top,start),"A changed shaft invalidates the previous floor list");
+        } finally { book.remove(privateLanding); }
+        h.succeed();
+    }
+
     @GameTest public void weeklyRentAndReceiptsSurviveSaveTogether(GameTestHelper h) {
         var wallet=new Jugs.Data(); var book=wallet.apartments;
         var room=new ApartmentBook.Room("suite",BlockPos.ZERO,new BlockPos(4,3,5),8,false);
@@ -90,11 +134,14 @@ public final class ApartmentGameTests {
         h.assertTrue(book.pay(wallet,other,tenant,false,now)!=null,"One player cannot monopolize multiple rooms");
         h.assertTrue(book.pay(wallet,room,tenant,true,now)==null && room.until==now+2*ApartmentBook.WEEK,"Renewal preserves paid days");
         room.furniture.put(room.lo,"minecraft:barrel");
+        room.locked=true; room.tenantName="Iris";
         var save=Jugs.Data.CODEC.encodeStart(JsonOps.INSTANCE,wallet).getOrThrow();
         var restored=Jugs.Data.CODEC.parse(JsonOps.INSTANCE,save).getOrThrow();
         var unit=restored.apartments.at(room.lo);
         h.assertTrue(unit!=null && tenant.equals(unit.tenant) && unit.until==room.until && unit.furniture.equals(room.furniture)
             && restored.balance(tenant)==14,"The index, lease, furniture receipts and charge reopen together");
+        h.assertTrue(unit.locked && unit.tenantName.equals("Iris") && !unit.deniesEntry(tenant,now) && unit.deniesEntry(rival,now)
+            && !unit.deniesEntry(rival,unit.until),"Privacy, the tenant name, and expiry survive save and reopen");
         h.assertTrue(!unit.active(tenant,unit.until) && !unit.available(unit.until),"Expired furnished apartment is held for move-out");
         h.assertTrue(restored.apartments.pay(restored,unit,rival,false,unit.until)!=null,"Old furnishings never become a new renter's property");
         unit.furniture.clear();
@@ -119,12 +166,32 @@ public final class ApartmentGameTests {
         var loaded = Jugs.Data.CODEC.parse(JsonOps.INSTANCE, saved).getOrThrow();
         var book = loaded.apartments;
         var reopened = book.named("fixed");
-        h.assertTrue(reopened.price == 200 && book.named("large").price == 250 && book.named("custom").price == 8,
+        h.assertTrue(reopened.price == 200 && book.named("large").price == 350 && book.named("custom").price == 8,
             "City sizes reprice and admin-defined leases retain their own rates");
         h.assertTrue(loaded.balance(tenant) == 200 && reopened.active(tenant, 1000L)
             && reopened.until == small.until && reopened.furniture.equals(small.furniture), "Migration preserves paid time, contents and balance");
         h.assertTrue(book.pay(loaded, reopened, tenant, true, 1000L) == null && loaded.balance(tenant) == 0
             && reopened.until == small.until + ApartmentBook.WEEK, "Explicit renewal buys one week for the new price");
+        h.succeed();
+    }
+
+    @GameTest public void cityDistrictsShareOneLeaseAndSixWeeklyRates(GameTestHelper h) {
+        var wallet=new Jugs.Data();
+        var book=wallet.apartments;
+        String[] ids={"west_1_1L1","west_1_2L2","west_1_3L2","inner_1_room","inner_1_suite","inner_1_penthouse"};
+        int[] rates={200,350,600,500,750,1200};
+        for(int i=0;i<ids.length;i++) {
+            var lo=new BlockPos(0,5*i,0);
+            var hi=lo.offset(i==0?9:19,3,9);
+            book.add(new ApartmentBook.Room(ids[i],lo,hi,ApartmentBook.Room.cityWeeklyRent(ids[i],lo,hi),true));
+        }
+        book.pricePenthouses();
+        for(int i=0;i<ids.length;i++) h.assertTrue(book.named(ids[i]).price==rates[i],"Weekly rent "+ids[i]);
+        var player=UUID.randomUUID();
+        wallet.add(player,2000);
+        h.assertTrue(book.pay(wallet,book.named(ids[0]),player,false,1000)==null,"Western lease opens");
+        h.assertTrue(book.pay(wallet,book.named(ids[5]),player,false,1000)!=null && wallet.balance(player)==1800,
+            "A second lease across districts is refused before debit");
         h.succeed();
     }
 

@@ -58,21 +58,25 @@ public final class Jugs {
 				Codec.unboundedMap(UUIDUtil.STRING_CODEC, Codec.LONG).fieldOf("balances").forGetter(d -> d.balances),
                 Codec.unboundedMap(Codec.STRING, TownCommissions.Delivery.CODEC).optionalFieldOf("civic", Map.of()).forGetter(d -> d.civic),
                 ApartmentBook.CODEC.optionalFieldOf("apartments").forGetter(d -> java.util.Optional.of(d.apartments)),
-                Codec.unboundedMap(UUIDUtil.STRING_CODEC,net.minecraft.core.BlockPos.CODEC.listOf()).optionalFieldOf("reclaim_locations",Map.of()).forGetter(d->d.reclaimLocations))
+                Codec.unboundedMap(UUIDUtil.STRING_CODEC,net.minecraft.core.BlockPos.CODEC.listOf()).optionalFieldOf("reclaim_locations",Map.of()).forGetter(d->d.reclaimLocations),
+                WesternTradeBook.CODEC.optionalFieldOf("western_business").forGetter(d -> java.util.Optional.of(d.business)))
 				.apply(i, Data::new));
 		static final SavedDataType<Data> TYPE = new SavedDataType<>(Jugcraft.id("jugs"), Data::new, CODEC, null);
 
 		private final Map<UUID, Long> balances = new HashMap<>();
         final Map<String, TownCommissions.Delivery> civic = new HashMap<>();
         final ApartmentBook apartments;
+        final WesternTradeBook business;
         final Map<UUID,java.util.List<net.minecraft.core.BlockPos>> reclaimLocations = new HashMap<>();
 
 		Data() {
 			apartments = new ApartmentBook();
+            business = new WesternTradeBook();
 		}
 
 		Data(Map<UUID, Long> saved, Map<String, TownCommissions.Delivery> civic, java.util.Optional<ApartmentBook> apartments,
-                Map<UUID,java.util.List<net.minecraft.core.BlockPos>> reclaimLocations) {
+                Map<UUID,java.util.List<net.minecraft.core.BlockPos>> reclaimLocations, java.util.Optional<WesternTradeBook> business) {
+            this.business = business.orElseGet(WesternTradeBook::new);
             this.reclaimLocations.putAll(reclaimLocations);
             this.apartments = apartments.orElseGet(ApartmentBook::new);
             this.civic.putAll(civic);

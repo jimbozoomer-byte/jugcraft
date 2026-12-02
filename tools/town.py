@@ -815,12 +815,14 @@ def export(town, path=OUT):
         "mask": base64.b64encode(mask_bytes(town)).decode(),
         "surface": base64.b64encode(surface.tobytes()).decode(),
         "sites": sites,
-        "spots": town.spots,
+        "spots": list(town.spots),
         "atms": town.atms,
         "signs": town.signs,
         "map_boards": town.map_boards,
         "decor": town_decor.data(),
     }
+    from tailor_shop import add_to_blueprint
+    add_to_blueprint(data)
     path.parent.mkdir(parents=True, exist_ok=True)
     shops = {"shops": town_shops.data(),
              "economy": {"welcome": town_shops.WELCOME_JUGS, "max_balance": town_shops.MAX_BALANCE,
@@ -851,7 +853,16 @@ def check(town):
 def living_errors(data):
     """Revision 4 against the frozen revision 3: only additions into authored air (tools/town_living.py)."""
     frozen = OUT.parent / "revisions" / "3.json.gz"
-    return town_living.check(json.loads(gzip.decompress(frozen.read_bytes())), data)
+    original = json.loads(gzip.decompress(frozen.read_bytes()))
+    # The larger civic fir extends the original plinth, retaining every old slot in order.
+    expected = centerpiece_site(*CENTERPIECE)
+    for site in original["sites"]:
+        if site["kind"] == "centerpiece":
+            previous_slots = site["blocks"]
+            if expected["blocks"][:len(previous_slots)] != previous_slots:
+                return ["the civic fir moved a frozen centerpiece slot"]
+            site["blocks"] = expected["blocks"]
+    return town_living.check(original, data)
 
 
 def write():

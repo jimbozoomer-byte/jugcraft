@@ -1,0 +1,121 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "center": "empty|tree"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_lace_tree_skirt"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "center": "tree"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_skirt_tree_insert"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "center": "trunk"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_skirt_trunk_hem"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "center": "empty|tree"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_lace_tree_skirt",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "center": "tree"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_skirt_tree_insert",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "center": "trunk"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_skirt_trunk_hem",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "center": "empty|tree"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_lace_tree_skirt",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "center": "tree"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_skirt_tree_insert",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "center": "trunk"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_skirt_trunk_hem",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "center": "empty|tree"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_lace_tree_skirt",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "center": "tree"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_skirt_tree_insert",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "center": "trunk"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_skirt_trunk_hem",
+        "y": 270
+      }
+    }
+  ]
+}

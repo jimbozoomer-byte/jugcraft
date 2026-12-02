@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "jugcraft:block/cottage_cedar",
+    "bottom": "jugcraft:block/cottage_cedar",
+    "top": "jugcraft:block/cottage_bow_parquet"
+  }
+}

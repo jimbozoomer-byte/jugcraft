@@ -108,8 +108,30 @@ public final class TownDispatchScreen extends Screen {
     }
 
     private Button button(int x, int y, int width, int height, String text, Button.OnPress action) {
-        return addRenderableWidget(new PetInventoryScreen.StableButton(left + x, top + y, width, height,
-                Component.literal(text), action, false));
+        return addRenderableWidget(new DispatchButton(left + x, top + y, width, height, Component.literal(text), action));
+    }
+
+    private static final class DispatchButton extends Button {
+        DispatchButton(int x, int y, int width, int height, Component text, OnPress action) {
+            super(x, y, width, height, text, action, DEFAULT_NARRATION);
+        }
+
+        @Override protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+            int x = getX(), y = getY(), w = getWidth(), h = getHeight();
+            boolean highlighted = isHovered() || isFocused();
+            int face = !active ? 0xff482d19 : highlighted ? 0xff825f45 : 0xff6e4527;
+            int high = !active ? face : highlighted ? 0xffa88f7d : 0xff9a7d68;
+            int low = !active ? 0xff321f12 : highlighted ? 0xff5b4330 : 0xff4d301b;
+            graphics.fill(x, y, x + w, y + h, 0xff3a2414);
+            graphics.fill(x + 1, y + 1, x + w - 1, y + h - 1, face);
+            graphics.fill(x + 1, y + 1, x + w - 1, y + 2, high);
+            graphics.fill(x + 1, y + h - 2, x + w - 1, y + h - 1, low);
+            if (isFocused()) graphics.outline(x - 1, y - 1, w + 2, h + 2, 0xffffe7a8);
+            var font = Minecraft.getInstance().font;
+            String label = ScreenKit.fit(font, getMessage().getString(), w - 6);
+            graphics.text(font, label, x + (w - font.width(label)) / 2, y + (h - 8) / 2,
+                    active ? 0xfffff4dc : 0xffb59c7a, false);
+        }
     }
 
     private int pages() { return Math.max(1, (lines.size() + rows - 1) / rows); }
