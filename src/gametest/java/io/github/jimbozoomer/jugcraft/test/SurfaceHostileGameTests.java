@@ -61,7 +61,11 @@ public final class SurfaceHostileGameTests {
 
             for (int i = 0; i < 6; i++) {
                 var type = i % 2 == 0 ? EntityTypes.ZOMBIE : EntityTypes.SKELETON;
-                crowd.add(Objects.requireNonNull(type.spawn(level, pos, EntitySpawnReason.COMMAND)));
+                // Only the six counted neighbors belong in this fixture. Finalizing a zombie can also spawn a chicken jockey.
+                var neighbor = Objects.requireNonNull(type.create(level, EntitySpawnReason.COMMAND));
+                neighbor.snapTo(sample.add(4 + i, 0, 0));
+                crowd.add(neighbor);
+                h.assertTrue(level.addFreshEntity(neighbor), "Added surface neighbor " + i);
                 if (i == 1) {
                     h.assertTrue(!SurfaceHostiles.allows(level, pos, EntityTypes.SPIDER), "Two surface mobs fill the town limit");
                     moveSpawn(level, pos, 193);
