@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "minecraft:honey_bottle",
+    "minecraft:sugar",
+    "minecraft:iron_nugget"
+  ],
+  "result": {
+    "id": "jugcraft:citrus_preserve_jars",
+    "count": 1
+  }
+}

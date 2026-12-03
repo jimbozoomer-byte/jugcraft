@@ -29,6 +29,7 @@ public final class HomeInteriorsClientGameTests implements FabricClientGameTest 
             var scene = new Room(context, world, origin);
             scene.fireside();
             scene.entryway();
+            scene.kitchen();
         }
     }
 
@@ -88,6 +89,59 @@ public final class HomeInteriorsClientGameTests implements FabricClientGameTest 
         void door(int x,int z,String name,String hinge,boolean open) {
             for (int y=0;y<2;y++) set(x,y,z,name+"[facing=north,half="+(y==0?"lower":"upper")
                     +",hinge="+hinge+",open="+open+"]");
+        }
+
+        void tall(int x,int y,int z,String name,String facing) {
+            for (int row=0;row<2;row++) set(x,y+row,z,name+"[facing="+facing+",part="+row+"]");
+        }
+
+        void kitchen() {
+            fill(-8,-1,13,8,-1,23,"herringbone_parquet");
+            fill(-8,0,13,8,4,13,"minecraft:smooth_sandstone");
+            fill(-8,0,14,-8,4,23,"cream_wall_panel[facing=east]");
+            fill(8,0,14,8,4,23,"cream_wall_panel[facing=west]");
+            fill(-8,4,13,8,4,23,"minecraft:oak_planks");
+            fill(-7,3,16,7,3,16,"minecraft:light[level=14]");
+            fill(-7,3,20,7,3,20,"minecraft:light[level=14]");
+            fill(-6,0,14,-1,0,14,"cream_base_cabinet[facing=south]");
+            set(-4,0,14,"cream_kitchen_drawers[facing=south]");
+            set(-4,2,14,"market_kitchen_shelf[facing=south]");
+            set(-3,2,14,"kitchen_cutlery_board[facing=south]");
+            set(-2,2,14,"crockery_shelf[facing=south]");
+            tall(-1,1,14,"paneled_larder","south");
+            set(-4,1,14,"berry_preserve_jars[facing=south]");
+            set(-3,1,14,"citrus_preserve_jars[facing=south]");
+            set(-2,1,14,"blue_rim_plates[facing=south]");
+            set(-3,3,17,"wheel_chandelier");
+            for (int x : new int[]{-6,-5,0,1}) {
+                fill(x,1,13,x,3,13,"minecraft:glass");
+                set(x,3,14,x<0 ? "gingham_valance[facing=south]" : "tasseled_swag[facing=south]");
+            }
+            fill(0,0,14,1,0,14,"cream_base_cabinet[facing=south]");
+            set(0,1,14,"plaid_counter_cloth[facing=south]");
+            set(1,1,14,"glazed_counter_cabinet[facing=south]");
+            set(1,2,14,"slotted_dish_rack[facing=south]");
+            set(0,0,15,"open_wicker_hamper[facing=south]");
+            tall(2,0,14,"red_enamel_fridge","south");
+            fill(3,0,13,3,1,13,"minecraft:air");
+            door(3,13,"brass_lever_door","right",false);
+            set(4,0,14,"slatted_carrot_crate[facing=south]");
+            tall(5,1,14,"arched_stained_glass","south");
+            for (int x : new int[]{6,7}) {
+                set(x,0,14,"cream_kitchen_drawers[facing=south]");
+                set(x,1,14,"floating_oak_shelf[facing=south]");
+                set(x,2,14,"berry_preserve_jars[facing=south]");
+            }
+            shot("kitchen",-5.32,1.13,19.38,-2.78,2.63,15.27);
+            shot("rack",-3.01,.86,16.04,-3.03,2.31,14.38);
+            shot("china",-2.86,-.02,15.79,-2.71,1.19,14.5);
+            shot("wheel",-3.85,.94,19.32,-2.5,3.39,17.5);
+            shot("pantry",2.81,-.06,18.52,3.19,1.35,14.4);
+            shot("glass",5.14,.32,16.28,5.51,2,14.18);
+            shot("hamper",1.64,-.48,16.51,.58,.52,15.42);
+            shot("carrots",4.93,-.71,15.65,4.5,.32,14.45);
+            shot("plates",.52,.96,16.36,1.49,1.89,14.6);
+            shot("swag",.4,1.8,16.17,1,3.73,14.18);
         }
 
         void entryway() {

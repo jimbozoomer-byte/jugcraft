@@ -83,6 +83,41 @@ public final class HomeInteriorsGameTests {
     }
 
     @GameTest(maxTicks = 40)
+    public void tallKitchenStorageSharesOneInventoryAndReturnsContents(GameTestHelper h) {
+        for (String name : new String[]{"red_enamel_fridge","paneled_larder"}) {
+            BlockPos base = new BlockPos(name.equals("red_enamel_fridge") ? 1 : 6,2,2);
+            h.setBlock(base.below(),Blocks.OAK_PLANKS);
+            var p = player(h,base.south(2));
+            Block pantry = block(name);
+            p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(pantry));
+            use(h,p,base.below());
+            var abs = h.absolutePos(base);
+            var cabinet = (KitchenCabinetBlockEntity) h.getLevel().getBlockEntity(abs);
+            h.assertTrue(cabinet!=null && h.getLevel().getBlockEntity(abs.above())==null,"Only the base stores items");
+            cabinet.setItem(0,new ItemStack(Items.APPLE,7));
+            for (BlockPos door : new BlockPos[]{base,base.above()}) {
+                use(h,p,door);
+                h.assertTrue(p.containerMenu instanceof net.minecraft.world.inventory.ChestMenu menu
+                        && menu.getContainer()==cabinet && h.getBlockState(base).getValue(BlockStateProperties.OPEN),
+                        name+" opens the shared inventory at "+door);
+                p.closeContainer();
+                h.assertTrue(!h.getBlockState(base).getValue(BlockStateProperties.OPEN),"Door closes after use");
+            }
+            p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(name.equals("red_enamel_fridge")
+                    ? Items.IRON_PICKAXE : Items.IRON_AXE));
+            p.gameMode.destroyBlock(h.absolutePos(base.above()));
+            h.assertTrue(h.getBlockState(base).isAir(),"Top removal clears the base");
+            var drops = h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+                    new net.minecraft.world.phys.AABB(abs).inflate(1.8));
+            h.assertTrue(drops.stream().filter(d -> d.getItem().is(Items.APPLE)).mapToInt(d -> d.getItem().getCount()).sum()==7,
+                    "Breaking the upper door returns every apple once");
+            h.assertTrue(drops.stream().filter(d -> d.getItem().is(pantry.asItem())).mapToInt(d -> d.getItem().getCount()).sum()==1,
+                    name+" returns one furniture item with its mining tool, got "+drops);
+        }
+        h.succeed();
+    }
+
+    @GameTest(maxTicks = 40)
     public void cabinetsStoreFoodAndTheHearthAndSeatWork(GameTestHelper h) {
         BlockPos pos = new BlockPos(2,2,2);
         var p = player(h,pos.south(2));

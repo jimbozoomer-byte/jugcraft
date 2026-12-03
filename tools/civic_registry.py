@@ -21,7 +21,8 @@ import winter_trimmings as winter
 WINTER_BLOCKS = {k.removeprefix("block.jugcraft.") for k in winter.LANGUAGE if k.startswith("block.jugcraft.")}
 SPRING_BLOCKS = {spring.P + k for k in spring.PIECES}
 SPRING_KITS = {spring.P + k for k in spring.KITS}
-TOWN_BLOCKS = {*home_interiors.CATALOG, "counterweight_lift", *deepstead_wares.BLOCKS, *guild.FURNISHINGS, *market.NAMES}
+HOME_BLOCKS = set(home_interiors.CATALOG)
+TOWN_BLOCKS = {"counterweight_lift", *deepstead_wares.BLOCKS, *guild.FURNISHINGS, *market.NAMES}
 # Finished decor, props and mounts have no route back into their component metals.
 WINTER_BLOCKS |= {
     *christmas_furnishing_data.DESIGNS, *gingerbread_storefront.DESIGNS,
@@ -48,7 +49,7 @@ YEAR_ROUND_BLOCKS = {
 }
 YEAR_ROUND_ITEMS = YEAR_ROUND_BLOCKS | SLEDS | {"tracked_snowbike_kit", "twin_ski_snowmobile_kit"}
 # The tall Witchlight uses the existing Witchlight lamp item.
-BLOCKS = TOWN_BLOCKS | WINTER_BLOCKS | SPRING_BLOCKS | YEAR_ROUND_BLOCKS | {"witchlight_boulevard_post"}
+BLOCKS = HOME_BLOCKS | TOWN_BLOCKS | WINTER_BLOCKS | SPRING_BLOCKS | YEAR_ROUND_BLOCKS | {"witchlight_boulevard_post"}
 ITEMS = (BLOCKS - {"civic_gift_skirt", "witchlight_boulevard_post"}) | SPRING_KITS | WINTER_ITEMS | YEAR_ROUND_ITEMS | {
     "addressed_winter_gift", *tailoring.STOCK, *deepstead_wares.TOOLS, *guild.TOOLS, *guild.FOODS,
 }

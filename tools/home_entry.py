@@ -185,7 +185,7 @@ def radiator():
 def door(style,top,left):
     # Facing north, closed. A left hinge sits at low X. Handles appear on both sides.
     wood = "chalk" if style=="filigree" else "walnut"
-    trim = {"filigree":"cream","entry":"mahogany","light":"coffee"}[style]
+    trim = {"filigree":"cream","entry":"mahogany","light":"coffee","solid":"mahogany"}[style]
     out = [box(0,0,13,1.75,16,16,wood),box(14.25,0,13,16,16,16,wood)]
     def rail(y,Y):
         out.append(box(1.75,y,13,14.25,Y,16,wood))
@@ -207,6 +207,20 @@ def door(style,top,left):
                 v = y+(Y-y)*j/ny
                 out.append(box(x,v,14.45,x+12.5/nx,v+(Y-y)/ny,14.55,
                                {"north":"door_glints!","south":"door_glints!"}))
+    if style=="solid":
+        rail(0,1.35)
+        rail(14.65,16)
+        out.append(box(1.75,1.35,13.39,14.25,14.65,15.61,"walnut"))
+        for x in (2.54,8.47):
+            for z in (13.07,15.61):
+                out += frame(x,2.1,z,x+4.98,13.9,z+.32,.54,"mahogany")
+        if not top:
+            x = 15 if left else 1
+            for z in (12.39,16):
+                out.append(box(x-.49,13.15,z,x+.49,14.6,z+.61,"bronze"))
+                a = x-2.83 if left else x-.14
+                out.append(box(a,13.77,z-.03,a+2.97,14.18,z+.64,"gilt"))
+        return out
     if top:
         rail(14.4,16)
         if style=="entry":
@@ -240,7 +254,7 @@ def door(style,top,left):
     return out
 
 
-DOORS = {"divided_light_door":"light","paneled_entry_door":"entry","ivory_filigree_door":"filigree"}
+DOORS = {"divided_light_door":"light","paneled_entry_door":"entry","ivory_filigree_door":"filigree","brass_lever_door":"solid"}
 
 
 def models():

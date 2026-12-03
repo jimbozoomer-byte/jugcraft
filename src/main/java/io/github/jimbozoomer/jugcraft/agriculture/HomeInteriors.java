@@ -9,6 +9,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.stats.Stats;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.JukeboxBlockEntity;
@@ -53,6 +55,7 @@ public final class HomeInteriors {
         ChristmasFurnishings.register("coral_dot_rug", Blocks.CARPET.red(), p -> new WoolCarpetBlock(DyeColor.RED, p));
         solid("grouted_terracotta", Blocks.TERRACOTTA);
         entryway();
+        kitchen();
         ChristmasFurnishings.register("brass_reading_sconce", Blocks.OAK_PLANKS,
                 p -> new WallDecorationBlock(p.noCollision().lightLevel(s -> 13),15,1,15));
         piece("hall_book_cubby", Blocks.OAK_PLANKS, 0,0,0,16,16,16);
@@ -62,10 +65,43 @@ public final class HomeInteriors {
         hang("sunflower_wall_basket", Blocks.OAK_PLANKS,9,0,16);
     }
 
+    private static void kitchen() {
+        ChristmasFurnishings.register("wheel_chandelier", Blocks.OAK_PLANKS,
+                p -> new FacingDecorationBlock(p.lightLevel(s -> 14),new double[]{-2,1.3,-2,18,16,18}));
+        piece("market_kitchen_shelf", Blocks.OAK_PLANKS, 0,0,5,16,10.7,16);
+        hang("kitchen_cutlery_board", Blocks.DARK_OAK_PLANKS,2.4,.3,15.7);
+        for (String name : new String[]{"berry_preserve_jars","citrus_preserve_jars"}) {
+            piece(name, Blocks.GLASS, 3.8,0,5.4,12.1,4.9,10.5);
+        }
+        piece("crockery_shelf", Blocks.OAK_PLANKS, 0,0,4,16,16,16);
+        piece("blue_rim_plates", Blocks.TERRACOTTA, 3.6,0,3.6,12.4,3.1,12.4);
+        ChristmasFurnishings.register("tasseled_swag", Blocks.OAK_PLANKS,
+                p -> new FacingDecorationBlock(p.noCollision(),new double[]{0,6.5,13.4,16,16,16}));
+        pantry("paneled_larder",Blocks.DARK_OAK_PLANKS);
+        pantry("red_enamel_fridge",Blocks.IRON_BLOCK);
+        ChristmasFurnishings.register("glazed_counter_cabinet", Blocks.OAK_PLANKS, KitchenCabinetBlock::new);
+        ChristmasFurnishings.register("open_wicker_hamper", Blocks.OAK_PLANKS, Hamper::new);
+        for (String name : new String[]{"glazed_counter_cabinet","open_wicker_hamper"}) {
+            ((FabricBlockEntityType) JugcraftAgriculture.KITCHEN_CABINET_ENTITY).addValidBlock(block(name));
+        }
+        piece("slotted_dish_rack", Blocks.OAK_PLANKS, .8,0,3.6,15.2,9.4,12.4);
+        ChristmasFurnishings.register("plaid_counter_cloth", Blocks.OAK_PLANKS,
+                p -> new FacingDecorationBlock(p.noCollision(),new double[]{0,0,0,16,.3,16}));
+        piece("slatted_carrot_crate", Blocks.OAK_PLANKS, .8,0,1.7,15.2,8.5,14.3);
+        ChristmasFurnishings.register("arched_stained_glass", Blocks.GLASS, p -> new Upright(p,
+                new double[]{0,0,7.37,16,16,16}, new double[]{0,0,8.33,16,16,16}));
+        piece("floating_oak_shelf", Blocks.OAK_PLANKS, 0,14,5,16,16,16);
+    }
+
+    private static void pantry(String name, Block material) {
+        ChristmasFurnishings.register(name,material,Pantry::new);
+        ((FabricBlockEntityType) JugcraftAgriculture.KITCHEN_CABINET_ENTITY).addValidBlock(block(name));
+    }
+
     private static void entryway() {
         ChristmasFurnishings.register("basket_ribbon_fir", Blocks.SPRUCE_PLANKS, p -> new Upright(p,
                 new double[]{0,0,0,16,16,16}, new double[]{0,0,0,16,16,16}, new double[]{3,0,3,13,16,13}));
-        for (String name : new String[]{"divided_light_door","paneled_entry_door","ivory_filigree_door"}) {
+        for (String name : new String[]{"divided_light_door","paneled_entry_door","ivory_filigree_door","brass_lever_door"}) {
             ChristmasFurnishings.register(name, Blocks.OAK_DOOR, p -> new DoorBlock(BlockSetType.OAK,p));
         }
         solid("herringbone_parquet", Blocks.OAK_PLANKS);
@@ -101,7 +137,7 @@ public final class HomeInteriors {
     }
 
     /** One inventory item and one drop for the entire vertical piece, even when broken at the top. */
-    private static final class Upright extends MultiFurnitureBlock {
+    private static class Upright extends MultiFurnitureBlock {
         private final Map<Direction,VoxelShape[]> shapes = new EnumMap<>(Direction.class);
 
         Upright(Properties p, double[]... bounds) {
@@ -131,6 +167,54 @@ public final class HomeInteriors {
         @Override
         protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
             return shapes.get(state.getValue(FACING))[state.getValue(partProperty())];
+        }
+    }
+
+    private static final class Hamper extends KitchenCabinetBlock {
+        private static final Map<Direction,VoxelShape> SHAPES = new EnumMap<>(Direction.class);
+        static {
+            for (Direction d : Direction.Plane.HORIZONTAL) {
+                SHAPES.put(d,LongDecorationBlock.shape(new double[][]{{2.3,0,2.4,13.7,10,13.6},
+                        {2.6,10,12.3,13.4,16,15.6}},d));
+            }
+        }
+        Hamper(Properties p) { super(p); }
+        @Override
+        protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
+            return SHAPES.get(state.getValue(FACING));
+        }
+    }
+
+    /** Both doors open the same cabinet. Only the base owns an inventory, including when the top is broken. */
+    private static final class Pantry extends Upright implements EntityBlock {
+        Pantry(Properties p) {
+            super(p,new double[]{0,0,0,16,16,16},new double[]{0,0,0,16,16,16});
+            registerDefaultState(defaultBlockState().setValue(KitchenCabinetBlock.OPEN,false));
+        }
+
+        @Override
+        protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder) {
+            super.createBlockStateDefinition(builder);
+            builder.add(KitchenCabinetBlock.OPEN);
+        }
+
+        @Override
+        public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+            return state.getValue(partProperty())==0 ? new KitchenCabinetBlockEntity(pos,state) : null;
+        }
+
+        @Override
+        protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+            var base = pos.below(state.getValue(partProperty()));
+            if (!level.isClientSide() && level.getBlockEntity(base) instanceof KitchenCabinetBlockEntity cabinet) {
+                player.openMenu(cabinet);
+            }
+            return InteractionResult.SUCCESS;
+        }
+
+        @Override
+        protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+            if (level.getBlockEntity(pos) instanceof KitchenCabinetBlockEntity cabinet) cabinet.recheckOpen();
         }
     }
 

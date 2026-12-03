@@ -54,16 +54,16 @@ The original PNGs are in the adjacent `references` folder in the order supplied.
 
 [Open image 3 at full size](references/03-kitchen-shelves.png). The checked valance is listed under image [2](references/02-christmas-entry.png). Use image [5](references/05-stained-glass-kitchen.png) for another angle on the gold-fringed swag.
 
-- [ ] Wagon-wheel chandelier — an open wooden rim with spokes, hung from converging chains and topped with separate white pillar candles.
-- [ ] Two-tier wooden food display — shallow open shelves with visible timber supports and room to see both rows.
-- [ ] Red meat cuts — individual pieces resting on the upper display shelf.
-- [ ] Green and red produce — model the separate leafy heads, long green vegetables and red produce on the lower shelf.
-- [ ] Wall-mounted knife board — two angled knives with light metal blades and dark handles against a dark rectangle.
-- [ ] Preserve jars — lidded glass with dark rims and red or yellow contents. The red jars also appear on shelves in images 2 and 7.
-- [ ] Open crockery shelf — thick timber shelves recessed beside the paneled cabinet, with dark dish-rack or glassware silhouettes at the back.
-- [ ] Stacked blue-and-white dishes — broad shallow pieces with a blue rim visible between layers.
-- [ ] Cream swag curtains — draped folds and individual gold tassels following the lower curves. Image 5 shows the corner treatment.
-- [ ] Tall paneled kitchen cabinet — brown frame with inset panels beside the crockery shelves.
+- [x] Wagon-wheel chandelier — an open wooden rim with spokes, hung from converging chains and topped with separate white pillar candles.
+- [x] Two-tier wooden food display — shallow open shelves with visible timber supports and room to see both rows.
+- [x] Red meat cuts — individual pieces resting on the upper display shelf.
+- [x] Green and red produce — model the separate leafy heads, long green vegetables and red produce on the lower shelf.
+- [x] Wall-mounted knife board — two angled knives with light metal blades and dark handles against a dark rectangle.
+- [x] Preserve jars — lidded glass with dark rims and red or yellow contents. The red jars also appear on shelves in images 2 and 7.
+- [x] Open crockery shelf — thick timber shelves recessed beside the paneled cabinet, with dark dish-rack or glassware silhouettes at the back.
+- [x] Stacked blue-and-white dishes — broad shallow pieces with a blue rim visible between layers.
+- [x] Cream swag curtains — draped folds and individual gold tassels following the lower curves. Image 5 shows the corner treatment.
+- [x] Tall paneled kitchen cabinet — brown frame with inset panels beside the crockery shelves.
 
 ## Entry hall and display wall
 
@@ -87,16 +87,16 @@ The original PNGs are in the adjacent `references` folder in the order supplied.
 
 [Open image 5 at full size](references/05-stained-glass-kitchen.png). Use images [1](references/01-fireside.png) and [3](references/03-kitchen-shelves.png) for the countertop and cabinets. The window swag and parquet also appear in images [3](references/03-kitchen-shelves.png) and [2](references/02-christmas-entry.png) respectively.
 
-- [ ] Retro red refrigerator — tall red enamel body, distinct door seams and slim horizontal silver pulls.
-- [ ] Glass-front counter cabinet — compact wooden cupboard with a dark glazed front and a paneled side.
-- [ ] Slotted dish rack — upright timber dividers with cream plates standing above the little cabinet.
-- [ ] Plaid counter cloth — brown-and-cream checks continuing over the edge of the work surface.
-- [ ] Open wicker hamper or bin — woven body and raised hinged lid. Preserve the side silhouette by the refrigerator.
-- [ ] Carrot crate — open slatted wood sides with orange carrots and green tops visible above the rim and through the gaps.
-- [ ] Stained-glass panel — a narrow arched arrangement of red, blue and green cells divided by dark leading.
-- [ ] Carved stained-glass surround and sill — stepped wooden crown, paneled side trim and a wide projecting bottom ledge.
-- [ ] Single paneled wood door — warm brown panels with a brass lever beside the refrigerator.
-- [ ] Floating wooden wall shelves — slim shelves against the pale wall above the worktop.
+- [x] Retro red refrigerator — tall red enamel body, distinct door seams and slim horizontal silver pulls.
+- [x] Glass-front counter cabinet — compact wooden cupboard with a dark glazed front and a paneled side.
+- [x] Slotted dish rack — upright timber dividers with cream plates standing above the little cabinet.
+- [x] Plaid counter cloth — brown-and-cream checks continuing over the edge of the work surface.
+- [x] Open wicker hamper or bin — woven body and raised hinged lid. Preserve the side silhouette by the refrigerator.
+- [x] Carrot crate — open slatted wood sides with orange carrots and green tops visible above the rim and through the gaps.
+- [x] Stained-glass panel — a narrow arched arrangement of red, blue and green cells divided by dark leading.
+- [x] Carved stained-glass surround and sill — stepped wooden crown, paneled side trim and a wide projecting bottom ledge.
+- [x] Single paneled wood door — warm brown panels with a brass lever beside the refrigerator.
+- [x] Floating wooden wall shelves — slim shelves against the pale wall above the worktop.
 
 ## Living room and dining table
 

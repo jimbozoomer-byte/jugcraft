@@ -7,12 +7,16 @@ import home_fireside
 import home_entry
 import home_tree
 import home_hall
+import home_kitchen
+import home_pantry
 from model_writer import FACING_Y
 from santa_table import LOAD_CONDITIONS
 
 # Title, shapeless ingredients, tool, yield, state family.
 CATALOG = {
     **home_hall.CATALOG,
+    **home_kitchen.CATALOG,
+    **home_pantry.CATALOG,
     "basket_ribbon_fir": ("Ribbon Fir in a Woven Basket","spruce_sapling spruce_leaves white_wool red_dye gold_nugget wheat","axe",1,"tower3"),
     "divided_light_door": ("Walnut Divided-Light Door","dark_oak_door glass_pane glass_pane","axe",1,"door"),
     "paneled_entry_door": ("Paneled Entry Door","dark_oak_door glass_pane gold_nugget","axe",1,"door"),
@@ -83,6 +87,9 @@ def states(name, family):
                         part = name+"_"+half+"_"+(other if opened else hinge)
                         variants[key] = {"model":home_art.ROOT+part,"y":(FACING_Y[facing]+(turn if opened else 0))%360}
         return {"variants":variants}
+    if family=="storage2":
+        return {"variants":{f"facing={f},part={i},open={o}":ref(name+"_"+str(i)+("_open" if i==0 and o=="true" else ""),f)
+                            for f in FACING_Y for i in range(2) for o in ("true","false")}}
     if family.startswith("tower"):
         return {"variants":{f"facing={f},part={i}":ref(name+"_"+str(i),f)
                             for f in FACING_Y for i in range(int(family[-1]))}}
@@ -111,7 +118,7 @@ def loot(name):
 def textures(assets):
     folder = assets/"textures/block/home"
     folder.mkdir(parents=True,exist_ok=True)
-    art = home_art.materials() | home_fireside.paintings() | home_entry.paintings() | home_tree.paintings()
+    art = home_art.materials() | home_fireside.paintings() | home_entry.paintings() | home_tree.paintings() | home_kitchen.paintings() | home_pantry.paintings()
     used = {t.removeprefix(home_art.ROOT) for m in models().values()
             for t in m["textures"].values() if t.startswith(home_art.ROOT)}
     for name in sorted(used):
@@ -119,7 +126,7 @@ def textures(assets):
 
 
 def models():
-    return home_fireside.models() | home_entry.models() | home_tree.models() | home_hall.models()
+    return home_fireside.models() | home_entry.models() | home_tree.models() | home_hall.models() | home_kitchen.models() | home_pantry.models()
 
 
 def small_copy(pieces, names):
@@ -148,6 +155,10 @@ def small_copy(pieces, names):
 
 
 def generate(write, assets, data):
+    for name in CATALOG:
+        existing = assets/"blockstates"/(name+".json")
+        if existing.exists() and home_art.ROOT not in existing.read_text(encoding="utf8"):
+            raise ValueError(f"Another block already owns {name}")
     tool_tags(write,data)
     lang = assets/"lang/en_us.json"
     labels = json.loads(lang.read_bytes())
@@ -163,7 +174,7 @@ def generate(write, assets, data):
         write(assets/"blockstates"/filename,state)
         item = ref(name+"_lit" if family=="fire" else name)
         drops = loot(name)
-        if family=="door" or family.startswith("tower"):
+        if family=="door" or family.startswith(("tower","storage")):
             if family=="door":
                 names = [name+"_lower_left",name+"_upper_left"]
                 drops["pools"][0]["entries"][0]["condition"] = {

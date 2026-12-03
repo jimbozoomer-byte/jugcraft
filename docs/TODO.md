@@ -21,9 +21,9 @@
 
 - [x] [Fireside and gramophone](plans/home-interiors-dec02/README.md#fireside-and-gramophone) — image 1.
 - [x] [Christmas tree and entryway](plans/home-interiors-dec02/README.md#christmas-tree-and-entryway) — image 2.
-- [ ] [Kitchen shelves and chandelier](plans/home-interiors-dec02/README.md#kitchen-shelves-and-chandelier) — image 3.
+- [x] [Kitchen shelves and chandelier](plans/home-interiors-dec02/README.md#kitchen-shelves-and-chandelier) — image 3.
 - [x] [Entry hall and display wall](plans/home-interiors-dec02/README.md#entry-hall-and-display-wall) — image 4.
-- [ ] [Refrigerator and stained-glass kitchen](plans/home-interiors-dec02/README.md#refrigerator-and-stained-glass-kitchen) — image 5.
+- [x] [Refrigerator and stained-glass kitchen](plans/home-interiors-dec02/README.md#refrigerator-and-stained-glass-kitchen) — image 5.
 - [ ] [Living room and dining table](plans/home-interiors-dec02/README.md#living-room-and-dining-table) — image 6.
 - [ ] [TV corner and tree base](plans/home-interiors-dec02/README.md#tv-corner-and-tree-base) — image 7.
 - [ ] [Attic bedroom and study](plans/home-interiors-dec02/README.md#attic-bedroom-and-study) — image 8.

@@ -24,12 +24,22 @@ The **Walnut Divided-Light Door**, **Paneled Entry Door** and **Ivory Filigree D
 
 Alternate the two recessed cubbies to mix books and pale flower pots. The pinboard, clock, woven hanging, brass sconce and sunflower wall basket need a backing wall. The sconce gives off light. The mantel houses, tower and jade vase stand on shelves. Repeat the white radiator and carved mantel side by side. Finish the room with the herringbone floor, potted topiary and broad potted shrub.
 
+## Kitchen and pantry
+
+![Candle wheel, fresh produce, hanging utensils, larder and blue china in Minecraft](../images/home_kitchen.png)
+
+The candle wheel lights the kitchen and extends slightly past its center block. Leave room around the rim. Frame a window with repeated swags. Alternate wall shelves with the stocked kitchen shelf and the open crockery shelf. The produce, preserves, plates and utensils on display are fixed decorations.
+
+![Red enamel fridge, wicker hamper, carrot crate and stained glass in Minecraft](../images/home_pantry.png)
+
+Both halves of the **Red Enamel Refrigerator** and **Paneled Kitchen Larder** open the same 27 slots. Each needs two blocks of height. Use a pickaxe to take the refrigerator home. The glazed cabinet and open hamper also hold items. The plaid cloth drapes over the front of a counter. Place the rack on top of a cabinet and the slatted carrot crate on the floor. The two-block stained glass includes the carved crown and sill. Its colored panes are decorative.
+
 ## Authoring and verification
 
 OpenAI Codex (GPT-6) made the original block geometry, pixel art, integration and tests for this collection on December 3, 2026. The owner supplied the room references. The screenshots guide proportions, color and placement. The runtime models use newly drawn swatches and vanilla materials, including the animated fire and brick textures. The photos on this page are local Minecraft captures.
 
 - `tools/home_interiors.py` lists recipes, drops, block states and model references. Run the normal material and texture generators to rebuild the resources. Keep the output names in sync with `HomeInteriors.java`. Multi-block inventory models use display scaling to retain spacing between details.
-- `tools/home_art.py` supplies common timber, cloth and metal colors. The fireside, tree, entry and hall modules hold the individual silhouettes. The coral carpet shares the driver's rug quarter geometry and client neighbor checks. Each pattern has separate baked parts.
+- `tools/home_art.py` supplies common timber, cloth and metal colors. The room modules hold the individual silhouettes. The coral carpet shares the driver's rug quarter geometry and client neighbor checks. Each pattern has separate baked parts.
 - Run `HomeInteriorsGameTests` for the Survival interactions. Run `HomeInteriorsClientGameTests` to rebuild the rooms, inspect shared pieces from different angles and compare a connected rug with an inside corner. Keep the review photos alongside the originals in the checklist when evaluating changes.
 
 ## Crafting list
@@ -38,32 +48,50 @@ The ingredients below can go anywhere in the crafting grid. Numbers in parenthes
 
 | Piece | Ingredients |
 | --- | --- |
+| Berry Preserve Jars | Glass Bottle, Sweet Berries, Sugar, Iron Nugget |
+| Blue-Rimmed Plate Stack | 2 Brick, White Dye, Blue Dye |
 | Brass Horn Gramophone | Jukebox, Brass Ingot, Gold Nugget |
+| Brass Lever Panel Door | Dark Oak Door, Brass Ingot, Dark Oak Slab |
 | Brass Swing-Arm Sconce | Brass Ingot, Torch, Gold Nugget, Stick |
+| Brown Plaid Counter Cloth (2) | Brown Wool, White Carpet, String |
 | Butter Yellow Gingham Valance (2) | Yellow Wool, White Carpet, Stick, String |
+| Candle Wheel Chandelier | 2 Oak Slab, Iron Chain, 3 Candle |
+| Carved Stained-Glass Window | Glass Pane, Red Dye, Blue Dye, Green Dye, Dark Oak Planks |
 | Carved Timber Mantel | Dark Oak Planks, Oak Slab, Dark Oak Slab, Stick |
 | Coral Polka-Dot Rug (2) | Red Carpet, White Dye, String |
 | Cream Base Cabinet | Chest, Oak Slab, White Dye, Iron Nugget |
 | Cream Doorway Casing | Cream Paneled Wall, Birch Slab |
 | Cream Kitchen Drawers | Chest, Oak Slab, White Dye, 2 Iron Nugget |
 | Cream Paneled Wall (2) | 2 Birch Planks, White Dye, Stick |
+| Floating Oak Shelf (2) | Oak Slab, Stick, Honeycomb |
 | Framed Pinboard | 2 Paper, Oak Slab, Leather, Iron Nugget |
 | Gilt Hall Clock | Clock, Dark Oak Slab, Gold Nugget |
+| Glass-Front Counter Cabinet | Chest, Spruce Slab, Glass Pane, Iron Nugget |
+| Gold-Tasseled Cream Swag (2) | White Wool, String, Gold Nugget, Yellow Dye |
+| Golden Preserve Jars | Glass Bottle, Honey Bottle, Sugar, Iron Nugget |
 | Grouted Terracotta Tile (2) | 2 Terracotta, Clay Ball |
 | Honey Herringbone Parquet (2) | Oak Planks, Birch Planks, Honeycomb |
 | Honey Oak Countertop (4) | 2 Oak Slab, Honeycomb |
 | Ivory Filigree Door | Birch Door, Glass Pane, White Dye, Gold Nugget |
+| Kitchen Cutlery Board | Dark Oak Slab, Iron Ingot, Iron Nugget, Stick |
 | Lattice Gallery Ledge (2) | Oak Slab, 2 Stick, String |
 | Miniature Mantel Houses | Oak Slab, Brick, White Dye, Green Dye |
 | Miniature Mantel Tower | Dark Oak Slab, Iron Nugget, Gold Nugget |
+| Open Crockery Shelf | 2 Spruce Slab, Brick, Blue Dye |
+| Open Wicker Hamper | 2 Wheat, Barrel, Stick |
 | Paneled Entry Door | Dark Oak Door, Glass Pane, Gold Nugget |
+| Paneled Kitchen Larder | Chest, Dark Oak Planks, Dark Oak Door, Gold Nugget |
 | Potted Hall Shrub | Flower Pot, Stick, 2 Oak Leaves |
 | Potted Topiary | Flower Pot, Stick, Spruce Leaves, Oak Leaves |
 | Recessed Book Cubby | Book, Oak Slab, Birch Planks, White Dye |
 | Recessed Brick Firebox | Bricks, Campfire, Brick |
 | Recessed Flower Cubby | Flower Pot, Oxeye Daisy, Oak Slab, Birch Planks, White Dye |
+| Red Enamel Refrigerator | Chest, Iron Door, Iron Ingot, Red Dye, Snowball |
 | Ribbon Fir in a Woven Basket | Spruce Sapling, Spruce Leaves, White Wool, Red Dye, Gold Nugget, Wheat |
 | Scrollwork Fire Screen (2) | Iron Bars, Black Dye, Iron Nugget |
+| Slatted Carrot Crate | Oak Slab, Stick, 3 Carrot |
+| Slotted Dish Rack | Birch Slab, Stick, Brick, White Dye |
+| Stocked Kitchen Shelf | 2 Spruce Slab, Beef, Carrot, Beetroot |
 | Trailing Jade Vase | Flower Pot, Green Dye, White Dye, Vine |
 | Walnut Divided-Light Door | Dark Oak Door, 2 Glass Pane |
 | White Cast-Iron Radiator (2) | 2 Iron Bars, White Dye, Iron Ingot |
