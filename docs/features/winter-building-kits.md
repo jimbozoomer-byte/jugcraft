@@ -155,3 +155,25 @@ The three kits use the pinned Minecraft 26.3 and Fabric runtime. The models, tex
 The connected rug, panel and window models read adjacent blocks when Minecraft builds the chunk mesh. Existing placements pick up the artwork when rendered.
 
 The reindeer uses the owner's brown and red-nosed deer textures from `art/owner-library/originals/Edited-2026-10-18/jimbos_heavily modified naturalist animals/textures/entity/deer/`. Run `python tools/reindeer_art.py` to rebuild the four coat textures and native antler, ruff and leg geometry.
+
+## Giant Nutcracker Soldier
+
+Use a **Gatehouse Nutcracker** on an Iron Golem with an empty head slot. The golem wears the decoration as a full painted uniform. It keeps its name, health, village behavior and player-built status. Crouch and use shears to take the decoration back. You can still place it as the original stationary gatehouse ornament.
+
+| | | |
+|---|---|---|
+| | Black wool | |
+| Gold nugget | Red wool | Gold nugget |
+| Spruce planks | Stick | Spruce planks |
+
+![The giant soldier beside a regular Iron Golem](../images/nutcracker_pair.png)
+![A uniformed golem offering a flower](../images/nutcracker_flower.png)
+![The open jaw during a swing](../images/nutcracker_salute.png)
+
+The plume reaches about four blocks high. Leave room for the hat when building a gate. Movement and collision use the ordinary Iron Golem dimensions. Its jaw and rear wooden lever move with the arm swing. As the golem takes damage the paint chips and splits in three stages. Repair with iron ingots as usual.
+
+The head slot stores the actual decoration, including custom names. The uniform is set to drop on death under normal mob loot rules. Removing it restores the previous equipment drop chance. Players need building permission to dress or shear a golem.
+
+OpenAI Codex (GPT-6) adapted the existing gatehouse soldier's colors, whiskers, uniform and working jaw. Rebuild the mesh and four paint stages with `python tools/nutcracker_golem.py`. The client adds a fitted shell on the vanilla joints. Only a dressed Iron Golem uses it.
+
+The local Minecraft 26.3 dedicated test covered Survival fitting through the interaction callback, occupied slots, item counts, save and load, repairs, an attack and removal. Client photos covered the ordinary and dressed golems together, the lever, flower, chipped paint, raised arms, walking toward a zombie and removal.

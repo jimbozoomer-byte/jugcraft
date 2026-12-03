@@ -17,6 +17,7 @@
     "SnowRiderJointMixin",
     "ArmsItemInHandLayerMixin",
     "ArmsRenderStateMixin",
+    "NutcrackerRenderStateMixin",
     "ClientLevelSeasonMixin",
     "DiagonalParticlesMixin",
     "ChannelAccessor",

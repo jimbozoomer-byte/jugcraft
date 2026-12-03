@@ -260,6 +260,7 @@ public final class JugcraftClient implements ClientModInitializer {
         TownDispatchScreen.register();
         BlockEntityRenderers.register(io.github.jimbozoomer.jugcraft.boardgames.BoardGames.ENTITY,BoardTableRenderer::new);
 		FacePaintLayer.register();
+		NutcrackerLayer.register();
 		RetroTraderLayer.register();
 		RetroTraderClient.register();
 		BeardshyRenderer.register();

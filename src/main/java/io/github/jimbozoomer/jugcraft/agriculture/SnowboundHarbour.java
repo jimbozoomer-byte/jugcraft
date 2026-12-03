@@ -25,6 +25,7 @@ public final class SnowboundHarbour {
     private SnowboundHarbour() {}
 
     public static void register() {
+        NutcrackerGolems.register();
         ChristmasFurnishings.register("cranberry_bead_chain", Blocks.SPRUCE_PLANKS,
                 p -> new LeafGarlandBlock(p.noCollision(), 3.2, 0, 16));
         ChristmasFurnishings.register("harbour_window_star", Blocks.GLASS,
