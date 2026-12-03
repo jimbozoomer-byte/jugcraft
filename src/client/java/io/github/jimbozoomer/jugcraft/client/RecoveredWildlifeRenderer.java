@@ -31,6 +31,7 @@ public final class RecoveredWildlifeRenderer extends MobRenderer<MenagerieAnimal
         String action = "";
         float actionTime = -1;
         float sitProgress;
+        public float musicBlend;
         int segmentIndex;
         int slimeHeads=1;
         long visualSeed;
@@ -197,6 +198,7 @@ public final class RecoveredWildlifeRenderer extends MobRenderer<MenagerieAnimal
         state.aquatic = entity.species().aquatic();
         state.powered=entity.level().isThundering();
         state.onGround=entity.onGround();state.running=entity.isSprinting();state.sleeping=entity.isSleeping();
+        state.musicBlend=entity.musicBlend(partialTick);
         state.action = entity.recoveredAction();
         state.actionTime = entity.recoveredActionTime(partialTick);
         state.sitProgress = entity.recoveredSitProgress(partialTick);

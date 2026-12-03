@@ -270,6 +270,7 @@ public final class RecoveredWildlifeModel extends EntityModel<RecoveredWildlifeR
         var clip = actions.get(state.action);
         if (clip != null && state.actionTime >= 0) clip.apply((long)(state.actionTime * 50), 1);
         RecoveredMutantPoses.apply(name,state,parts);
+        if (state.musicBlend>0) WildlifeMusic.pose(name,state,parts);
         if (name.endsWith("modelmurmurhead")) {
             // Keep the source's paired rest rotations together. Applying only Z
             // inverts the hair; the entity-specific lag solver is not bound yet.

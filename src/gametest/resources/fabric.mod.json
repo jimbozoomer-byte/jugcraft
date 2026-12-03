@@ -39,6 +39,7 @@
       "io.github.jimbozoomer.jugcraft.test.AcademyClientGameTests",
       "io.github.jimbozoomer.jugcraft.test.ArchiveClientGameTests",
       "io.github.jimbozoomer.jugcraft.test.YoungWildlifeClientTests",
+      "io.github.jimbozoomer.jugcraft.test.WildlifeMusicTests",
       "io.github.jimbozoomer.jugcraft.test.UndergroundDepositClientGameTests",
       "io.github.jimbozoomer.jugcraft.test.StarterWorkshopClientGameTests",
       "io.github.jimbozoomer.jugcraft.test.RecoveredCreatureResourceClientTests",

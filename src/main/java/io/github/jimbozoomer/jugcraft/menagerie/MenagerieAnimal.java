@@ -77,7 +77,45 @@ public class MenagerieAnimal extends Animal implements GeoEntity {
     public float recoveredSquish(){return recoveredSquish;}
     public float recoveredPropeller(float partial){return net.minecraft.util.Mth.lerp(partial,previousPropeller,propeller);}
     public float recoveredSitProgress(float partial){return net.minecraft.util.Mth.lerp(partial,previousRecoveredSit,recoveredSit);}
-    @Override public void tick(){super.tick();previousRecoveredSit=recoveredSit;recoveredSit=net.minecraft.util.Mth.clamp(recoveredSit+(sitting()?.2F:-.2F),0,1);RecoveredCreaturePart.update(this,recoveredParts);
+    // Vanilla notifies nearby living entities at the start and end of each record.
+    // Only listening clients keep transient positions. No server AI or area scans.
+    private java.util.Set<net.minecraft.core.BlockPos> records;
+    private float dance, previousDance;
+
+    @Override public void setRecordPlayingNearby(net.minecraft.core.BlockPos pos, boolean playing) {
+        super.setRecordPlayingNearby(pos,playing);
+        if (!level().isClientSide() || !switch(species().id()) {
+            case "beast_cockroach","beast_maned_wolf","beast_rain_frog","cavern_gingerbread_man",
+                    "cavern_gummy_bear","cavern_grottoceratops","cavern_relicheirus","cavern_subterranodon",
+                    "cavern_tremorsaurus","cavern_vallumraptor" -> true;
+            default -> false;
+        }) return;
+        if (playing) {
+            if (records==null) records=new java.util.HashSet<>();
+            records.add(pos.immutable());
+        } else if (records!=null) records.remove(pos);
+    }
+
+    private void tickMusic() {
+        previousDance=dance;
+        if (records==null && dance==0) return;
+        if (records!=null) {
+            if (tickCount%10==0) records.removeIf(pos -> !pos.closerToCenterThan(position(),4)
+                    || !level().hasChunkAt(pos) || !level().getBlockState(pos).getOptionalValue(net.minecraft.world.level.block.JukeboxBlock.HAS_RECORD).orElse(false));
+            if (records.isEmpty()) records=null;
+        }
+        boolean listen=records!=null && !isSleeping() && !sitting() && !isVehicle() && !isPassenger()
+                && !isInWater() && hurtTime==0
+                // An idle remote mob can go many ticks without a movement packet carrying onGround.
+                && (onGround() || !level().noCollision(this,getBoundingBox().deflate(.002).move(0,-.04,0)));
+        dance=net.minecraft.util.Mth.clamp(dance+(listen?.1F:-.16F),0,1);
+    }
+
+    public float musicBlend(float partial) {
+        return net.minecraft.util.Mth.lerp(partial,previousDance,dance);
+    }
+
+    @Override public void tick(){super.tick();if(level().isClientSide())tickMusic();previousRecoveredSit=recoveredSit;recoveredSit=net.minecraft.util.Mth.clamp(recoveredSit+(sitting()?.2F:-.2F),0,1);RecoveredCreaturePart.update(this,recoveredParts);
         recoveredBirdMotion();recoveredSquish=Math.max(0,recoveredSquish-.15F);if(onGround()&&!previousGround)recoveredSquish=.5F;previousGround=onGround();
         if(species.id().equals("cavern_notor")){previousPropeller=propeller;if(!onGround())propeller+=(float)Math.max(getDeltaMovement().horizontalDistance()*10,3)*20;else propeller=net.minecraft.util.Mth.approachDegrees(propeller,0,15);}
     }
