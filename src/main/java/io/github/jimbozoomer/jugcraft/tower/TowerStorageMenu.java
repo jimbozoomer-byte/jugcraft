@@ -225,7 +225,14 @@ public class TowerStorageMenu extends AbstractContainerMenu {
 				if (shown.isEmpty()) {
 					return;
 				}
-				ItemStack moving = shown.copy();
+				// Fix, 3 December 2026: "Shift-click on the tower storage grid can duplicate items": the shown stack comes
+				// from this player's cached view, which another player's click (or an upgrade paid from the store) in the
+				// same tick may already have emptied, so only what the store really holds now is moved.
+				int avail = Math.min(shown.getCount(), t.stored(shown.getItem()));
+				if (avail <= 0) {
+					return;
+				}
+				ItemStack moving = shown.copyWithCount(avail);
 				int before = moving.getCount();
 				moveItemStackTo(moving, GRID, slots.size(), true);
 				int moved = before - moving.getCount();

@@ -140,7 +140,9 @@ public final class PlasmaRifle {
 	public static boolean clearShot(ServerLevel level, Entity shooter, Vec3 from, Vec3 to, Entity target) {
 		AABB box = new AABB(from, to).inflate(0.6);
 		List<Entity> near = level.getEntities(shooter, box, e -> e != target && (e instanceof TowerCrew || e instanceof io.github.jimbozoomer.jugcraft.tower.squad.Legionary
-				|| e instanceof Player p && !p.isSpectator()));
+				|| e instanceof Player p && !p.isSpectator()
+				// 3 December 2026, fix: guards fired through players' tamed pets in the way; a tamed pet blocks the shot too
+				|| e instanceof net.minecraft.world.entity.TamableAnimal t && t.isTame()));
 		for (Entity e : near) {
 			if (e.getBoundingBox().inflate(0.3).clip(from, to).isPresent()) {
 				return false;

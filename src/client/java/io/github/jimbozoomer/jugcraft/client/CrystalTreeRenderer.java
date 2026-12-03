@@ -99,26 +99,68 @@ public final class CrystalTreeRenderer implements BlockEntityRenderer<DepotDispl
 		return tiles;
 	}
 
-	/** The last few trees grown (a world rarely shows more than a couple at once). */
-	private static final Map<Long, CrystalTreeGeometry> TREES = new LinkedHashMap<>(8, 0.75f, true) {
+	/**
+	 * The trees grown lately. Bug fix, 3 December 2026: "the cache held only 6 trees, so with 7 or more in view every tree
+	 * was grown again from scratch every frame" (each draw threw out the very tree the next draw needed). A tree is now
+	 * only let go once more than 6 are kept AND it has not been drawn for 5 seconds, so every tree in view stays grown and
+	 * the memory still follows how many trees are actually being drawn, not how many were ever seen.
+	 */
+	private static final long TREE_KEEP_NANOS = 5_000_000_000L;
+
+	private static final class Grown {
+		final CrystalTreeGeometry tree;
+		long used;
+
+		Grown(CrystalTreeGeometry tree) {
+			this.tree = tree;
+		}
+	}
+
+	private static final Map<Long, Grown> TREES = new LinkedHashMap<>(8, 0.75f, true) {
 		@Override
-		protected boolean removeEldestEntry(Map.Entry<Long, CrystalTreeGeometry> eldest) {
-			return size() > 6;
+		protected boolean removeEldestEntry(Map.Entry<Long, Grown> eldest) {
+			return size() > 6 && System.nanoTime() - eldest.getValue().used > TREE_KEEP_NANOS;
 		}
 	};
 
 	static CrystalTreeGeometry tree(long seed) {
-		return TREES.computeIfAbsent(seed, s -> CrystalTreeGeometry.grow(s, tiles()));
+		long now = System.nanoTime();
+		Grown g = TREES.get(seed);
+		if (g == null) {
+			g = new Grown(CrystalTreeGeometry.grow(seed, tiles()));
+			g.used = now;
+			TREES.put(seed, g);
+		}
+		g.used = now;
+		return g.tree;
 	}
 
-	/** Each tree's bark that never moves, for the chunk builders (any thread; client/BakedFixtures bakes it). */
-	private static final Map<Long, float[]> STILL = new java.util.concurrent.ConcurrentHashMap<>();
+	/**
+	 * Each tree's bark that never moves, for the chunk builders (any thread; client/BakedFixtures bakes it). Bug fix,
+	 * 3 December 2026: "past 16 trees the whole store was wiped, so with 17 or more trees every chunk rebuild grew them all
+	 * again". Now, once more than 16 are kept, only the ones no chunk has asked for in 30 seconds are let go.
+	 */
+	private static final long STILL_KEEP_NANOS = 30_000_000_000L;
+
+	private static final class StillBark {
+		final float[] bark;
+		volatile long used;
+
+		StillBark(float[] bark) {
+			this.bark = bark;
+		}
+	}
+
+	private static final Map<Long, StillBark> STILL = new java.util.concurrent.ConcurrentHashMap<>();
 
 	static float[] stillBark(long seed) {
+		long now = System.nanoTime();
 		if (STILL.size() > 16) {
-			STILL.clear();
+			STILL.values().removeIf(st -> now - st.used > STILL_KEEP_NANOS);
 		}
-		return STILL.computeIfAbsent(seed, s -> CrystalTreeGeometry.grow(s, tiles()).barkStill);
+		StillBark st = STILL.computeIfAbsent(seed, s -> new StillBark(CrystalTreeGeometry.grow(s, tiles()).barkStill));
+		st.used = now;
+		return st.bark;
 	}
 
 	/**

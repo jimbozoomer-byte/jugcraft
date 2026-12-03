@@ -154,9 +154,12 @@ public final class PlasmaBlade {
 			}
 			float damage = move == THRUST ? THRUST_DAMAGE : SLASH_DAMAGE;
 			net.minecraft.world.damagesource.DamageSource source = self.damageSources().mobAttack(self);
-			if (target.hurtServer(level, source, damage)) {
-				self.setLastHurtMob(target);
+			// 3 December 2026, fix: the sear and the wound came even when the blow did no harm (a shield, a creative
+			// player, a friendly team); a blow that didn't hurt leaves nothing
+			if (!target.hurtServer(level, source, damage)) {
+				return;
 			}
+			self.setLastHurtMob(target);
 			PlasmaBaton.hitEffects(level, target, SoundSource.HOSTILE);
 			// the cut is the blade's own path, through it and any foe in the way (PlasmaWounds.sweep, thrust)
 			if (move == SLASH) {

@@ -80,6 +80,12 @@ public class BatonHum extends AbstractTickableSoundInstance {
 				continue;
 			}
 			track(crew);
+			// 3 December 2026, fix: the hum never came back once the sound engine dropped it without ticking it (F3+T, an
+			// audio device change, or Hostile volume at 0 when it started), because only the sound's own tick cleared the
+			// field. A hum the engine is no longer playing is forgotten here, so a new one can start.
+			if (crew.clientHum instanceof BatonHum old && !client.getSoundManager().isActive(old)) {
+				crew.clientHum = null;
+			}
 			if (crew.clientHum == null && TowerCrew.lit(crew.act()) && crew.heldProp() == TowerCrew.PROP_BATON
 					&& crew.tickCount - crew.clientLitSince >= START && client.player != null && client.player.distanceToSqr(crew) < 24 * 24) {
 				BatonHum hum = new BatonHum(crew);

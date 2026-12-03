@@ -35,6 +35,12 @@ public final class SquadDrop {
 		if (player.getEyePosition().distanceTo(at) > JugcraftSquads.MARK_RANGE + 2) {
 			return TOO_FAR;
 		}
+		// past where the server runs the world's things (its simulation distance) is too far as well: there the pods
+		// would never land, open or let anyone out till the player came near. (Fixed 3 December 2026: "A mark in a loaded
+		// but non-ticking chunk shows landed, hatch-blown pods with no soldiers".)
+		if (!level.isPositionEntityTicking(BlockPos.containing(at))) {
+			return TOO_FAR;
+		}
 		if (!openSky(level, at)) {
 			return NO_SKY;
 		}
@@ -53,6 +59,10 @@ public final class SquadDrop {
 		if (!player.isCreative()) {
 			accounts.spend(player.getUUID(), index);
 		}
+		// a squad of theirs left out of reach is recalled now, as a new one is really called (each, loaded again, finds
+		// itself off the record and goes). (Fixed 3 December 2026: "Raising the designator or opening the requisition desk
+		// deletes a squad left on HOLD or PATROL out of range": the recall used to run on every look at the account.)
+		accounts.field(level.getServer(), player.getUUID());
 		launch(level, player.getUUID(), player.position(), at, spots, index, rng);
 		return OK;
 	}
@@ -115,7 +125,10 @@ public final class SquadDrop {
 	/** The ground's top at (x, z) if a pod can land there (see {@link #spots}), the middle of its block; else null. */
 	private static Vec3 ground(ServerLevel level, double x, double z, double nearY) {
 		BlockPos col = BlockPos.containing(x, nearY, z);
-		if (!level.hasChunkAt(col)) {
+		// (and where the server runs things: a pod landed in a loaded but still chunk shows down and open with nobody
+		// out. Fixed 3 December 2026: "A mark in a loaded but non-ticking chunk shows landed, hatch-blown pods with no
+		// soldiers".)
+		if (!level.hasChunkAt(col) || !level.isPositionEntityTicking(col)) {
 			return null;
 		}
 		int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, col.getX(), col.getZ());

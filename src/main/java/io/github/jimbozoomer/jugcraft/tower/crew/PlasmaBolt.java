@@ -129,8 +129,11 @@ public class PlasmaBolt extends ThrowableProjectile {
 			return !(e instanceof CrewShip || e instanceof net.minecraft.world.entity.TamableAnimal t && t.isTame()
 					|| e instanceof Player && !e.getUUID().equals(aimedAt));
 		}
-		// a crew member's bolt passes players it wasn't fired at
-		return !(getOwner() instanceof TowerCrew && e instanceof Player && !e.getUUID().equals(aimedAt));
+		// a crew member's bolt passes players and tamed animals it wasn't fired at, as a soldier's and a drop ship's pass
+		// tamed animals (3 December 2026, fix: security's bolts hit and killed players' pets in the line of fire; a pet
+		// the crew are shooting at, one that attacked them, is still hit)
+		return !(getOwner() instanceof TowerCrew && (e instanceof Player || e instanceof net.minecraft.world.entity.TamableAnimal t && t.isTame())
+				&& !e.getUUID().equals(aimedAt));
 	}
 
 	@Override
@@ -143,7 +146,11 @@ public class PlasmaBolt extends ThrowableProjectile {
 			if (owner instanceof CrewShip && hit.getEntity() instanceof net.minecraft.world.entity.LivingEntity l) {
 				l.setInvulnerableTime(0);             // a drop ship's guns fire faster than a mob's moment of grace after a hit
 			}
-			hit.getEntity().hurtServer(level, source, damage);
+			// 3 December 2026, fix: a hole was burned even when the hit did no harm (PvP off, a friendly team, a shield, a
+			// creative player); now only a hit that hurt leaves a wound
+			if (!hit.getEntity().hurtServer(level, source, damage)) {
+				return;
+			}
 			if (hit.getEntity() instanceof net.minecraft.world.entity.LivingEntity living) {
 				// its tunnel burned right through along the shot; and what that does to it (PlasmaWounds.strike)
 				PlasmaWounds.strike(level, living, source, PlasmaWounds.wound(living, hit.getLocation(), getDeltaMovement(), false, level.getRandom()));

@@ -134,6 +134,13 @@ public class TowerCoreBlockEntity extends BlockEntity {
 	private @Nullable TowerBuildJobs jobs;
 	/** Client side: the share of the current build that is done (0 to 1). */
 	private float clientProgress;
+	/**
+	 * How many of each of the next step's blocks the whole supply holds (TowerSupply: the store, the depot, chests piped to
+	 * a Cargo Exchange, warehouses), refreshed on the server every 2 seconds while idle and sent with the update tag only.
+	 * Fix, 3 December 2026: "UPGRADE DRONE TOWER stays greyed out when the blocks are in connected storage rather than
+	 * the core's store": the tower screen counted the core's own store alone, though the server pays from all of it.
+	 */
+	private Map<Item, Integer> supplyShown = Map.of();
 	/** Converting from an earlier design: 0 no, {@link #CONVERT_CLEARING} or {@link #CONVERT_BUILDING}. */
 	private int converting;
 	/** The design being cleared, and the tier the tower is rebuilt to. */
@@ -214,6 +221,29 @@ public class TowerCoreBlockEntity extends BlockEntity {
 	/** How many of {@code item} the core holds for the tower. */
 	public int stored(Item item) {
 		return store.getOrDefault(item, 0);
+	}
+
+	/**
+	 * How many of {@code item} the tower can pay from for its next step, as the tower screen shows it: the whole supply
+	 * last sent (TowerSupply, up to 2 seconds old), never less than the core's own store (synced at once). Fix,
+	 * 3 December 2026: blocks in connected storage showed as missing and kept UPGRADE greyed out.
+	 */
+	public int supplied(Item item) {
+		return Math.max(stored(item), supplyShown.getOrDefault(item, 0));
+	}
+
+	/** Server: counts the next step's blocks in the whole supply and sends them to clients if they changed. */
+	private void refreshSupplyShown() {
+		TowerData.Tier next = nextStep();
+		Map<Item, Integer> now = new java.util.LinkedHashMap<>();
+		if (next != null) {
+			TowerSupply.of(this).counts(layout().cost(next).keySet())
+					.forEach((item, n) -> now.put(item, (int) Math.min(Integer.MAX_VALUE, n)));
+		}
+		if (!now.equals(supplyShown)) {
+			supplyShown = Map.copyOf(now);
+			changed();
+		}
 	}
 
 	/** Everything the core holds, in the order it came in. */
@@ -771,6 +801,10 @@ public class TowerCoreBlockEntity extends BlockEntity {
 		nightLights(server);
 		if (!firstLayer() && (server.getGameTime() + getBlockPos().hashCode()) % 40 == 0) {
 			linkWaitingDrones();                   // drones put in the storage, to their pads
+		}
+		if (building == 0 && !buildingFoundation() && Math.floorMod(server.getGameTime() + getBlockPos().hashCode(), 40L) == 20) {
+			// Fix, 3 December 2026: the tower screen showed blocks in connected storage as missing (see supplyShown)
+			refreshSupplyShown();
 		}
 		if (buildingFoundation()) {
 			TowerData.Tier data = layout().foundation;
@@ -1569,6 +1603,10 @@ public class TowerCoreBlockEntity extends BlockEntity {
 				net.minecraft.util.ProblemReporter.DISCARDING, registries);
 		saveAdditional(output);
 		output.putFloat("progress_shown", buildProgress());
+		if (!supplyShown.isEmpty()) {
+			// the whole supply's count of the next step's blocks, for the tower screen (fix, 3 December 2026)
+			output.store("supply_shown", STORE_CODEC, new java.util.LinkedHashMap<>(supplyShown));
+		}
 		return output.buildResult();
 	}
 
@@ -1615,6 +1653,8 @@ public class TowerCoreBlockEntity extends BlockEntity {
 			}
 		}));
 		clientProgress = input.getFloatOr("progress_shown", 0f);
+		// (update tag only, never saved: a save loads with none and the next refresh counts it again)
+		supplyShown = input.read("supply_shown", STORE_CODEC).map(Map::copyOf).orElse(Map.of());
 		lightsNight = input.getBooleanOr("lights_night", false);
 		lightsCursor = -1;
 		if (jobs != null) {

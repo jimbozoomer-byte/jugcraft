@@ -140,7 +140,8 @@ public final class SquadAccounts extends SavedData {
 	/**
 	 * Who of {@code player}'s is in the field (pods on the way and legionaries), still there: the dead forgotten, and those
 	 * nowhere loaded too (a squad left behind out of reach is recalled when its player calls another: each, loaded again,
-	 * finds itself off the record and goes; {@link #listed}).
+	 * finds itself off the record and goes; {@link #listed}). This drops the unloaded, so it's run only when a new squad
+	 * is really called ({@link SquadDrop#mark}); a look at the account uses {@link #inField}.
 	 */
 	public List<UUID> field(MinecraftServer server, UUID player) {
 		List<UUID> out = field.get(player);
@@ -171,9 +172,40 @@ public final class SquadAccounts extends SavedData {
 		return list != null && list.contains(id);
 	}
 
-	/** Whether {@code player} has a squad out (any of theirs still in the field). */
+	/**
+	 * Whether {@code player} has a squad out in the way of calling another: any of theirs loaded and alive. Only a look:
+	 * the dead are forgotten, but those nowhere loaded stay on the record (they count as not in the way; they're recalled
+	 * only when a new squad is really called: {@link SquadDrop#mark} runs {@link #field} just before the launch).
+	 * (Fixed 3 December 2026: "Raising the designator or opening the requisition desk deletes a squad left on HOLD or
+	 * PATROL out of range". This was called on every raise of the sight, every desk page and every mark, and dropped
+	 * the unloaded ones each time, so a squad left holding far away vanished when it loaded again, no squad called.)
+	 */
 	public boolean inField(MinecraftServer server, UUID player) {
-		return !field(server, player).isEmpty();
+		List<UUID> list = field.get(player);
+		if (list == null) {
+			return false;
+		}
+		boolean[] out = new boolean[1];
+		boolean changed = list.removeIf(id -> {
+			for (ServerLevel level : server.getAllLevels()) {
+				Entity e = level.getEntity(id);
+				if (e != null) {
+					if (e.isAlive()) {
+						out[0] = true;
+						return false;
+					}
+					return true;                                    // loaded and dead: forgotten
+				}
+			}
+			return false;                                           // nowhere loaded: kept, not in the way
+		});
+		if (list.isEmpty()) {
+			field.remove(player);
+		}
+		if (changed) {
+			setDirty();
+		}
+		return out[0];
 	}
 
 	/** Records {@code id} (a pod or a legionary) as {@code player}'s in the field. */

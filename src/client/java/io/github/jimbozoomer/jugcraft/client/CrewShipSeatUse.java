@@ -5,8 +5,9 @@ import io.github.jimbozoomer.jugcraft.tower.crew.CrewShipFlight;
 import io.github.jimbozoomer.jugcraft.tower.crew.CrewShipSeatPayload;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
+import io.github.jimbozoomer.jugcraft.tower.SeatEntity;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
@@ -35,8 +36,10 @@ public final class CrewShipSeatUse {
 		Vec3 look = mc.player.getViewVector(1.0F);
 		double reach = CrewShip.SIT_REACH;
 		HitResult hit = mc.hitResult;
-		if (hit instanceof BlockHitResult b && b.getType() == HitResult.Type.BLOCK) {
-			reach = Math.min(reach, b.getLocation().distanceTo(eye));
+		// Fixed 3 December 2026 (bug sweep: "right-click on a ship seat is swallowed even when ... an entity is targeted"):
+		// an entity looked at (a crew member sat in the seat, another player) stops the reach as a block does.
+		if (hit != null && hit.getType() != HitResult.Type.MISS) {
+			reach = Math.min(reach, hit.getLocation().distanceTo(eye));
 		}
 		CrewShip best = null;
 		int bestSeat = -1;
@@ -61,7 +64,9 @@ public final class CrewShipSeatUse {
 				float ax = Math.abs(fz) * HALF_W + Math.abs(fx) * DEEP * 0.5F, az = Math.abs(fx) * HALF_W + Math.abs(fz) * DEEP * 0.5F;
 				double t = slab(o, d, bx + fx * DEEP * 0.5F - ax, s[1] - BELOW, bz + fz * DEEP * 0.5F - az,
 						bx + fx * DEEP * 0.5F + ax, s[1] + ABOVE, bz + fz * DEEP * 0.5F + az);
-				if (t >= 0 && t < bestT) {
+				// (3 December 2026, bug sweep: "... even when the seat is taken": a seat someone already sits in never takes
+				// the click; the server would refuse it anyway)
+				if (t >= 0 && t < bestT && mc.level.getEntitiesOfClass(SeatEntity.class, AABB.ofSize(ship.seatAt(i), 0.6, 0.6, 0.6)).isEmpty()) {
 					bestT = t;
 					best = ship;
 					bestSeat = i;

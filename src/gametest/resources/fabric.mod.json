@@ -124,6 +124,7 @@
       "io.github.jimbozoomer.jugcraft.test.CiderClientGameTests",
       "io.github.jimbozoomer.jugcraft.test.PantryClientGameTests",
       "io.github.jimbozoomer.jugcraft.test.CrowClientGameTests",
+      "io.github.jimbozoomer.jugcraft.test.PlasmaWoundsMeshClientGameTests",
       "io.github.jimbozoomer.jugcraft.test.FireworkClientGameTests",
       "io.github.jimbozoomer.jugcraft.test.LanternClientGameTests",
       "io.github.jimbozoomer.jugcraft.test.FeastClientGameTests",

@@ -58,8 +58,17 @@ import org.jspecify.annotations.Nullable;
  * seared, as the model-part wounds are. On the way it notes where each wound's line crosses the mob's surface, going in
  * and coming out; from the last frame's crossings the walls are drawn next frame (a tube from each place it goes in to
  * where it comes out, cut off at the surface there; a baton's trench from where it first meets the mob to its depth),
- * and the rims' glow round each mouth. The holes stay where they were burned in the mob's frame (they don't follow a
- * limb as it swings: GeckoLib's bones aren't model parts).
+ * and the rims' glow round each mouth.
+ *
+ * <p>Since 3 December 2026 the holes stay on the flesh they were burned in (Justin, of the Fable Scarecrow: "it kind of
+ * like bounces up and stuff and down and goes in these weird angles ... it'll bend, and then ... it'll like show that
+ * little tube thing through it. And then it'll like stretch out ... the hole"): before, a hole stayed fixed in the mob's
+ * frame while GeckoLib's bones bobbed and tilted the body through it. Now, in the frames a wound is first drawn, each
+ * face it cuts or crosses is noted ({@link #faceKey}: which submission, its texture corners, which copy of them) with
+ * where that face lay ({@link #basis}); every later frame the hole is carried with that face (from where it lay then
+ * to where it lies now), so it moves, turns and squashes with whatever bone the face is on, and faces it never touched
+ * (a limb swinging through where it was) are left whole. The walls and rims are built from each crossing carried the
+ * same way, after the mob's own faces are drawn that frame ({@code order(1)}), so they never lag or stretch.
  */
 public final class PlasmaWoundsMesh {
 	static final RenderStateDataKey<Frame> FRAME = RenderStateDataKey.create(() -> "jugcraft:plasma_wound_mesh");
@@ -90,7 +99,34 @@ public final class PlasmaWoundsMesh {
 		synchronized @Nullable List<float[]> ready(PlasmaWoundsClient.Wound w) {
 			return ready.get(w);
 		}
+
+		/** Each wound's faces (by {@link #faceKey}) and where each lay when it was noted (the inverse of its {@link #basis}). */
+		private final Map<PlasmaWoundsClient.Wound, Map<Long, Matrix4f>> faces = new IdentityHashMap<>();
+		/** How many frames each wound has been drawn cutting: its faces are noted in the first {@link #BIND_FRAMES}. */
+		private final Map<PlasmaWoundsClient.Wound, Integer> drawn = new IdentityHashMap<>();
+
+		synchronized Map<Long, Matrix4f> faces(PlasmaWoundsClient.Wound w) {
+			return faces.computeIfAbsent(w, k -> new java.util.concurrent.ConcurrentHashMap<>());
+		}
+
+		/** Whether this frame still notes the wound's faces; counts the frame if it cuts. */
+		synchronized boolean binding(PlasmaWoundsClient.Wound w, boolean cuts) {
+			int n = drawn.getOrDefault(w, 0);
+			if (cuts) {
+				drawn.put(w, n + 1);
+			}
+			return n < BIND_FRAMES;
+		}
+
+		/** Forgets wounds the mob no longer has (the oldest go first: PlasmaWoundsClient.MAX). */
+		synchronized void keepOnly(java.util.Collection<PlasmaWoundsClient.Wound> live) {
+			faces.keySet().retainAll(live);
+			drawn.keySet().retainAll(live);
+		}
 	}
+
+	/** How many frames a new wound notes the faces it cuts (two: a gash only cuts from its second, once it knows its depth). */
+	static final int BIND_FRAMES = 2;
 
 	/** What a generic mob's render state carries: its wounds, its body's yaw (radians) and its thinnest side (blocks). */
 	record Frame(PlasmaWoundsClient.Marks marks, float yaw, float thin) {
@@ -150,28 +186,76 @@ public final class PlasmaWoundsMesh {
 		st.swap();
 		float now = PlasmaWoundsClient.now();
 		float size = Mth.clamp(PlasmaWoundsClient.MOST * f.thin() * 16F / PlasmaWounds.BOLT_RADIUS, 0.15F, 1F);
+		List<PlasmaWoundsClient.Wound> wounds = new ArrayList<>(marks.wounds);
+		st.keepOnly(wounds);
 		List<MeshHole> holes = new ArrayList<>();
-		for (PlasmaWoundsClient.Wound w : marks.wounds) {
+		for (PlasmaWoundsClient.Wound w : wounds) {
 			w.age(Math.max(0, (now - w.born) / 20F));
-			holes.add(MeshHole.of(w, size, st.ready(w)));
+			MeshHole h = MeshHole.of(w, size, st.ready(w));
+			h.bind(st.faces(w), st.binding(w, h.cuts));
+			holes.add(h);
 		}
 		Matrix4f root = new Matrix4f(pose.last().pose());
 		Matrix4f toLocal = new Matrix4f().rotateY(f.yaw()).mul(new Matrix4f(root).invert());
-		// the walls and the rims' glow, from where the lines crossed the surface last frame
-		Geometry geo = new Geometry();
-		for (MeshHole h : holes) {
-			h.walls(geo);
-		}
+		// the walls and the rims' glow: built once the mob's own faces have been drawn this frame (order 1 comes after 0),
+		// from where each line crossed them, carried with the face it crossed
+		Geometry[] geo = new Geometry[1];
+		java.util.function.Supplier<Geometry> walls = () -> {
+			if (geo[0] == null) {
+				st.swap();
+				Geometry g = new Geometry();
+				for (PlasmaWoundsClient.Wound w : wounds) {
+					MeshHole.of(w, size, st.ready(w)).walls(g);
+				}
+				geo[0] = g;
+			}
+			return geo[0];
+		};
 		pose.pushPose();
 		pose.mulPose(new Matrix4f().rotateY(-f.yaw()));
-		if (!geo.base.isEmpty()) {
-			collector.submitCustomGeometry(pose, RenderTypes.entityCutout(PlasmaWoundsClient.WHITE), (p, out) -> geo.emit(geo.base, p, out, 0xF000F0, true));
-		}
-		if (!geo.glow.isEmpty()) {
-			collector.order(2).submitCustomGeometry(pose, RenderTypes.eyes(PlasmaWoundsClient.WHITE), (p, out) -> geo.emit(geo.glow, p, out, 0xF000F0, false));
-		}
+		collector.order(1).submitCustomGeometry(pose, RenderTypes.entityCutout(PlasmaWoundsClient.WHITE), (p, out) -> {
+			Geometry g = walls.get();
+			g.emit(g.base, p, out, 0xF000F0, true);
+		});
+		collector.order(2).submitCustomGeometry(pose, RenderTypes.eyes(PlasmaWoundsClient.WHITE), (p, out) -> {
+			Geometry g = walls.get();
+			g.emit(g.glow, p, out, 0xF000F0, false);
+		});
 		pose.popPose();
 		return new Wrapped(collector, collector, holes, toLocal, st, collector, null);
+	}
+
+	// ------------------------------------------------------------------ keeping a hole on the face it was burned in
+
+	/**
+	 * Which face this is, the same from frame to frame however the mob moves: the submission it's drawn in, its four
+	 * texture corners (a bone's faces keep their texture whatever the bone does), and which copy of those it is in that
+	 * submission (faces sharing the same corners: a mirrored limb).
+	 */
+	static long faceKey(int submission, float[][] v, Map<Long, Integer> seen) {
+		long h = 0x9E3779B97F4A7C15L ^ submission;
+		for (int i = 0; i < 4; i++) {
+			h = h * 1000003L + Math.round(v[i][4] * 65536F);
+			h = h * 1000003L + Math.round(v[i][5] * 65536F);
+		}
+		int copy = seen.merge(h, 1, Integer::sum) - 1;
+		return h * 31L + copy;
+	}
+
+	/**
+	 * Where a face lies (the mob's frame): from its first corner, along its two edges, and out of it by its normal (as
+	 * long as the face is big), so that from one frame's to another's carries a point with it, however its bone moved,
+	 * turned or squashed it; null for a face with no area.
+	 */
+	static @Nullable Matrix4f basis(Vector3f a, Vector3f b, Vector3f d) {
+		Vector3f x = new Vector3f(b).sub(a), y = new Vector3f(d).sub(a);
+		Vector3f z = new Vector3f(x).cross(y);
+		float area = z.length();
+		if (area < 1e-10F) {
+			return null;
+		}
+		z.mul(Mth.sqrt(area) / area);
+		return new Matrix4f(x.x, x.y, x.z, 0, y.x, y.y, y.z, 0, z.x, z.y, z.z, 0, a.x, a.y, a.z, 1);
 	}
 
 	// ------------------------------------------------------------------ one wound on a generic mob
@@ -193,9 +277,69 @@ public final class PlasmaWoundsMesh {
 		final float[] sampleT = new float[SAMPLES];
 		final float[][] sampleAt = new float[SAMPLES][];
 		/** How deep the trench goes on each sample line: its depth, or less where the line comes out of the mob sooner. */
-		final float[] sampleDepth = new float[SAMPLES];
+		final float[] sampleDepth;
+		/** The faces it was burned in, and where each lay then ({@link #faceKey}, the inverse of its {@link #basis}). */
+		Map<Long, Matrix4f> faces = Map.of();
+		/** Whether this frame still notes the faces it cuts (its first frames). */
+		boolean binding;
+
+		void bind(Map<Long, Matrix4f> faces, boolean binding) {
+			this.faces = faces;
+			this.binding = binding;
+		}
+
+		/**
+		 * The same hole carried by m (from where a face lay when the hole was burned in it to where it lies now): its line,
+		 * its rod and its ragged edge's axes moved and turned with the face; its size, depth and reach along the line kept.
+		 */
+		MeshHole moved(Matrix4f m) {
+			return new MeshHole(this, m);
+		}
+
+		private MeshHole(MeshHole h, Matrix4f m) {
+			w = h.w;
+			gash = h.gash;
+			r = h.r;
+			depth = h.depth;
+			half = h.half;
+			from = h.from;
+			to = h.to;
+			cuts = h.cuts;
+			crossings = h.crossings;
+			faces = h.faces;
+			binding = false;
+			System.arraycopy(h.sampleT, 0, sampleT, 0, SAMPLES);
+			System.arraycopy(h.sampleAt, 0, sampleAt, 0, SAMPLES);
+			sampleDepth = h.sampleDepth;
+			o = m.transformPosition(new Vector3f(h.o));
+			Vector3f dd = m.transformDirection(new Vector3f(h.d));
+			d = dd.lengthSquared() > 1e-12F ? dd.normalize() : new Vector3f(h.d);
+			u = orthogonal(m.transformDirection(new Vector3f(h.u)), d, h.u);
+			e1 = orthogonal(m.transformDirection(new Vector3f(h.e1)), d, h.e1);
+			e2 = new Vector3f(d).cross(e1).normalize();
+		}
+
+		/** v made square to d (and of length 1); the fallback if that leaves nothing. */
+		private static Vector3f orthogonal(Vector3f v, Vector3f d, Vector3f fallback) {
+			v.sub(new Vector3f(d).mul(v.dot(d)));
+			if (v.lengthSquared() > 1e-12F) {
+				return v.normalize();
+			}
+			Vector3f f = new Vector3f(fallback);
+			f.sub(new Vector3f(d).mul(f.dot(d)));
+			return f.lengthSquared() > 1e-12F ? f.normalize() : PlasmaWoundsClient.perpendicular(d);
+		}
+
+		/** The hole as the face crossing c lies now (the carry that crossing was found with), or as it is. */
+		MeshHole at(float @Nullable [] c) {
+			if (c == null || c.length < 25) {
+				return this;
+			}
+			return moved(new Matrix4f(c[9], c[10], c[11], c[12], c[13], c[14], c[15], c[16], c[17], c[18], c[19], c[20], c[21], c[22], c[23], c[24]));
+		}
 
 		MeshHole(PlasmaWoundsClient.Wound w, float size, @Nullable List<float[]> crossings) {
+			sampleDepth = new float[SAMPLES];
 			this.w = w;
 			PlasmaWounds.Payload p = w.p;
 			o = new Vector3f(p.hx(), p.hy(), p.hz());
@@ -334,10 +478,19 @@ public final class PlasmaWoundsMesh {
 				return;
 			}
 			if (gash) {
-				trench(geo);
+				// built as the face its first sample line went in by lies now
+				float[] first = null;
+				for (float[] c : sampleAt) {
+					if (c != null) {
+						first = c;
+						break;
+					}
+				}
+				at(first).trench(geo);
 				return;
 			}
-			// inside where the count of ways in less ways out is above nothing
+			// inside where the count of ways in less ways out is above nothing; each tube built as the face it goes in by lies
+			// now, each rim as its own face does
 			int depthIn = 0;
 			float[] open = null;
 			for (float[] c : crossings) {
@@ -346,17 +499,21 @@ public final class PlasmaWoundsMesh {
 						open = c;
 					}
 				} else if (depthIn > 0 && --depthIn == 0 && open != null) {
-					tube(geo, open, c);
+					at(open).tube(geo, open, c);
 					open = null;
 				}
-				rim(geo, c, false);
+				at(c).rim(geo, c, false);
 			}
 		}
 
 		/** A tube from the crossing a (in) to b (out), cut off at the surface at each. */
 		private void tube(Geometry geo, float[] a, float[] b) {
 			int sides = 12;
-			float ta = a[0] - r * 2, tb = b[0] + r * 2;
+			// (where each mouth lies along this line: the way out may be on a face another bone carried a little differently)
+			float ta = along(a) - r * 2, tb = along(b) + r * 2;
+			if (tb <= ta) {
+				return;
+			}
 			int lengths = Math.max(2, Math.min(24, Math.round((tb - ta) / (r * 0.6F))));
 			for (int k = 0; k < sides; k++) {
 				float a0 = Mth.TWO_PI * k / sides, a1 = Mth.TWO_PI * (k + 1) / sides, am = (a0 + a1) / 2;
@@ -495,6 +652,11 @@ public final class PlasmaWoundsMesh {
 			return new float[] {o.x + d.x * t + u.x * a + side.x * s, o.y + d.y * t + u.y * a + side.y * s, o.z + d.z * t + u.z * a + side.z * s};
 		}
 
+		/** How far along the line crossing c's place lies (blocks). */
+		private float along(float[] c) {
+			return (c[1] - o.x) * d.x + (c[2] - o.y) * d.y + (c[3] - o.z) * d.z;
+		}
+
 		/** How far behind the surface at crossing c a point lies (blocks; below 0: in front of it). */
 		private static float depthBehind(float[] q, float[] c) {
 			return -((q[0] - c[1]) * c[4] + (q[1] - c[2]) * c[5] + (q[2] - c[3]) * c[6]);
@@ -602,12 +764,16 @@ public final class PlasmaWoundsMesh {
 		private final float[][] v = new float[4][11];
 		private int n;
 		private final Vector3f[] local = {new Vector3f(), new Vector3f(), new Vector3f(), new Vector3f()};
+		/** Which of the mob's submissions this is, and the faces' texture corners seen in it so far ({@link #faceKey}). */
+		private final int submission;
+		private final Map<Long, Integer> seen = new java.util.HashMap<>();
 
-		Cutter(VertexConsumer out, List<MeshHole> holes, Matrix4f toLocal, State st) {
+		Cutter(VertexConsumer out, List<MeshHole> holes, Matrix4f toLocal, State st, int submission) {
 			this.out = out;
 			this.holes = holes;
 			this.toLocal = toLocal;
 			this.st = st;
+			this.submission = submission;
 		}
 
 		private float[] cur() {
@@ -743,10 +909,39 @@ public final class PlasmaWoundsMesh {
 			for (Vector3f p : local) {
 				rad = Math.max(rad, p.distance(centre));
 			}
+			long key = faceKey(submission, v, seen);
+			Matrix4f now = null;
 			List<MeshHole> near = null;
-			for (MeshHole h : holes) {
-				cross(h, fn);
-				if (h.cuts && h.edge(centre.x, centre.y, centre.z, true) < rad + CHAR * 1.3F) {
+			for (MeshHole h0 : holes) {
+				// the hole as this face carries it: as burned, while its faces are still being noted; carried from where the
+				// face lay then to where it lies now, once noted; not at all on a face it was never burned in
+				Matrix4f then = h0.faces.get(key);
+				MeshHole h;
+				Matrix4f carry;
+				if (then != null) {
+					if (now == null) {
+						now = basis(local[0], local[1], local[3]);
+						if (now == null) {
+							break;
+						}
+					}
+					carry = new Matrix4f(now).mul(then);
+					h = h0.moved(carry);
+				} else if (h0.binding) {
+					h = h0;
+					carry = null;
+				} else {
+					continue;
+				}
+				boolean crossed = cross(h, fn, carry);
+				boolean close = h.cuts && h.edge(centre.x, centre.y, centre.z, true) < rad + CHAR * 1.3F;
+				if (then == null && (crossed || close)) {
+					Matrix4f lay = basis(local[0], local[1], local[3]);
+					if (lay != null) {
+						h0.faces.put(key, lay.invert());
+					}
+				}
+				if (close) {
 					if (near == null) {
 						near = new ArrayList<>(2);
 					}
@@ -766,11 +961,12 @@ public final class PlasmaWoundsMesh {
 		 * Where hole h's line crosses this face (inside it), noted with the face's outward way and whether it goes in; for a
 		 * gash, each of its sample lines across the rod.
 		 */
-		private void cross(MeshHole h, Vector3f fn) {
+		private boolean cross(MeshHole h, Vector3f fn, @Nullable Matrix4f carry) {
 			float dn = h.d.dot(fn);
 			if (Math.abs(dn) < 1e-5F) {
-				return;
+				return false;
 			}
+			boolean any = false;
 			int n = h.gash ? SAMPLES : 1;
 			for (int k = 0; k < n; k++) {
 				Vector3f o = h.gash ? new Vector3f(h.u).mul(h.sampleU(k)).add(h.o) : h.o;
@@ -779,8 +975,24 @@ public final class PlasmaWoundsMesh {
 				if (!inside(x, local[0], local[1], local[2], fn) && !inside(x, local[0], local[2], local[3], fn)) {
 					continue;
 				}
-				st.add(h.w, new float[] {t, x.x, x.y, x.z, fn.x, fn.y, fn.z, dn < 0 ? 1 : 0, k});
+				// (with the carry it was found with: the walls and rim there are built as this face lies now)
+				float[] c = new float[carry == null ? 9 : 25];
+				c[0] = t;
+				c[1] = x.x;
+				c[2] = x.y;
+				c[3] = x.z;
+				c[4] = fn.x;
+				c[5] = fn.y;
+				c[6] = fn.z;
+				c[7] = dn < 0 ? 1 : 0;
+				c[8] = k;
+				if (carry != null) {
+					carry.get(c, 9);
+				}
+				st.add(h.w, c);
+				any = true;
 			}
+			return any;
 		}
 
 		private static boolean inside(Vector3f x, Vector3f a, Vector3f b, Vector3f c, Vector3f n) {
@@ -871,6 +1083,8 @@ public final class PlasmaWoundsMesh {
 		/** The renderer's own collector (what the walls of a part's wounds go on), and the part's render state, if it's one. */
 		private final SubmitNodeCollector top;
 		private final @Nullable EntityRenderState part;
+		/** How many of the mob's own geometry submissions this frame so far (shared by every order: {@link #faceKey}). */
+		private final int[] submissions;
 
 		Wrapped(OrderedSubmitNodeCollector out, @Nullable SubmitNodeCollector root, List<MeshHole> holes, Matrix4f toLocal, State st,
 				SubmitNodeCollector top, @Nullable EntityRenderState part) {
@@ -881,6 +1095,18 @@ public final class PlasmaWoundsMesh {
 			this.st = st;
 			this.top = top;
 			this.part = part;
+			this.submissions = new int[1];
+		}
+
+		private Wrapped(Wrapped from, OrderedSubmitNodeCollector out) {
+			this.out = out;
+			this.root = null;
+			this.holes = from.holes;
+			this.toLocal = from.toLocal;
+			this.st = from.st;
+			this.top = from.top;
+			this.part = from.part;
+			this.submissions = from.submissions;
 		}
 
 		@Override
@@ -888,7 +1114,7 @@ public final class PlasmaWoundsMesh {
 			if (root == null) {
 				throw new UnsupportedOperationException();
 			}
-			return new Wrapped(root.order(order), null, holes, toLocal, st, top, part);
+			return new Wrapped(this, root.order(order));
 		}
 
 		@Override
@@ -900,8 +1126,9 @@ public final class PlasmaWoundsMesh {
 			List<MeshHole> h = holes;
 			Matrix4f m = toLocal;
 			State s = st;
+			int index = submissions[0]++;
 			out.submitCustomGeometry(pose, type, (p, consumer) -> {
-				Cutter cut = new Cutter(consumer, h, m, s);
+				Cutter cut = new Cutter(consumer, h, m, s, index);
 				renderer.render(p, cut);
 				cut.finish();
 			});

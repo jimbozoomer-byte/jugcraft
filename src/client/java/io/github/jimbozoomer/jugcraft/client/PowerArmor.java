@@ -87,6 +87,11 @@ final class PowerArmor {
 		state.blade = out ? t : 1 - t;
 		state.bladeCooling = !out && wearer.tickCount - b.since < PlasmaBlade.DEPLOY_TICKS + COOL_TICKS;
 		Minecraft client = Minecraft.getInstance();
+		// (3 December 2026: a hum the sound engine dropped, on a sound reload, a new audio device or its volume at nothing,
+		// never ended itself, so the blade stayed silent for good: it's let go, and a new one starts)
+		if (b.hum != null && !client.getSoundManager().isActive(b.hum)) {
+			b.hum = null;
+		}
 		if (out && b.hum == null && wearer.tickCount - b.since >= PlasmaBlade.DEPLOY_TICKS && client.player != null
 				&& client.player.distanceToSqr(wearer) < 24 * 24) {
 			b.hum = new Hum(wearer, b);

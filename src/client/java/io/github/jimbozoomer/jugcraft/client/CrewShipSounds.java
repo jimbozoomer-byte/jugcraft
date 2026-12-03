@@ -84,7 +84,8 @@ final class CrewShipSounds {
 
 		@Override
 		public void tick() {
-			if (ship.isRemoved() || ship.phase() >= CrewShipFlight.GONE) {
+			// Fixed 3 December 2026 (bug sweep: "parked ships are silent"): PARKED (10) is past GONE (9), so only GONE stops it
+			if (ship.isRemoved() || ship.phase() == CrewShipFlight.GONE) {
 				stop();
 				return;
 			}
@@ -131,7 +132,8 @@ final class CrewShipSounds {
 			return;
 		}
 		for (Entity e : level.entitiesForRendering()) {
-			if (!(e instanceof CrewShip ship) || ship.phase() >= CrewShipFlight.GONE) {
+			// (3 December 2026, bug sweep: "parked ships are silent": a parked ship, PARKED, is past GONE and still sounds)
+			if (!(e instanceof CrewShip ship) || ship.phase() == CrewShipFlight.GONE) {
 				continue;
 			}
 			Set set = ship.clientSound instanceof Set s ? s : new Set();

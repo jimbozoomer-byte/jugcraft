@@ -161,11 +161,14 @@ public class TowerScreen extends Screen {
 		y = say(graphics, step, x, y, AMBER) + 2;
 
 		// The materials: how much of the step is in, then one row per block.
+		// Fix, 3 December 2026: "UPGRADE DRONE TOWER stays greyed out when the blocks are in connected storage rather
+		// than the core's store". The rows counted the core's own store alone; they now count everything the tower
+		// pays from (core.supplied: the store, the depot, chests piped to a Cargo Exchange, warehouses).
 		Map<Item, Integer> cost = core.layout().cost(next);
 		List<Map.Entry<Item, Integer>> rows = new ArrayList<>(cost.entrySet());
 		int kinds = 0, have = 0, need = TowerCosts.total(cost);
 		for (var c : rows) {
-			int held = Math.min(c.getValue(), core.stored(c.getKey()));
+			int held = Math.min(c.getValue(), core.supplied(c.getKey()));
 			have += held;
 			if (held >= c.getValue()) {
 				kinds++;
@@ -196,7 +199,7 @@ public class TowerScreen extends Screen {
 			}
 			ItemStack stack = new ItemStack(c.getKey());
 			graphics.item(stack, x, ry + 1);
-			int held = core.stored(c.getKey());
+			int held = core.supplied(c.getKey());
 			String count = number(Math.min(held, c.getValue())) + " / " + number(c.getValue());
 			int countX = textRight() - font.width(count);
 			String label = stack.getHoverName().getString();

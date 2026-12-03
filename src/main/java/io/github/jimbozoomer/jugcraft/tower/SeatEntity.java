@@ -9,6 +9,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -152,6 +153,21 @@ public class SeatEntity extends Entity {
 		}
 		// Stand up on top of the chair rather than inside it.
 		passenger.setPos(passenger.getX(), Math.floor(getY()) + 1.0, passenger.getZ());
+	}
+
+	/**
+	 * Bug fix, 3 December 2026: "the stand-up place set in removePassenger was thrown away", because for any living rider
+	 * the game afterwards moves it to this place instead, and by default that was the seat's own point (inside the drop
+	 * ship, or in the chair's cell against its backrest). So the same places are given here: a drop ship's sitter on the
+	 * bay's floor in front of the seat, anyone else on top of the chair. (removePassenger above still places riders the
+	 * game does not move afterwards.)
+	 */
+	@Override
+	public Vec3 getDismountLocationForPassenger(LivingEntity passenger) {
+		if (standUp != null) {
+			return standUp;
+		}
+		return new Vec3(passenger.getX(), Math.floor(getY()) + 1.0, passenger.getZ());
 	}
 
 	@Override

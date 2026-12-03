@@ -395,11 +395,25 @@ public class Legionary extends PathfinderMob implements PlasmaBlade.Wearer {
 				first = l;
 			}
 		}
-		if (first == this && level() instanceof ServerLevel && tickCount > DAZE_TICKS + 60) {
+		// (only if he's really gone, not just more than 64 blocks off: fixed 3 December 2026, "A soldier promotes himself to
+		// leader when the real leader is only more than 64 blocks away; the squad ends up with two leaders")
+		if (first == this && level() instanceof ServerLevel server && tickCount > DAZE_TICKS + 60 && !leaderAlive(server)) {
 			setLeader(true);                                // the leader fallen: the next in line leads
 			return this;
 		}
 		return first.leader ? first : null;
+	}
+
+	/** Whether a leader of this one's squad is alive anywhere loaded (every world, not just near). */
+	private boolean leaderAlive(ServerLevel here) {
+		for (ServerLevel level : here.getServer().getAllLevels()) {
+			for (Entity e : level.getAllEntities()) {
+				if (e != this && e instanceof Legionary l && l.leader && l.isAlive() && squadmate(l)) {
+					return true;
+				}
+			}
+		}
+		return false;
 	}
 
 	/** The player they follow, if on and in this world. */
@@ -1054,6 +1068,16 @@ public class Legionary extends PathfinderMob implements PlasmaBlade.Wearer {
 			if (lead != null && lead != this && boardWay == null && (lead.order != order || !java.util.Objects.equals(lead.anchor, anchor))) {
 				command(lead.order, lead.radius, lead.anchor, lead.ship);   // one who missed an order (out of earshot) takes the leader's
 			}
+		} else if (tickCount % 20 == 0) {
+			// two crests in one squad (one took it while the leader was out of reach): the one later in line gives it back.
+			// (Fixed 3 December 2026: "the squad ends up with two leaders".)
+			for (Legionary l : squadNear()) {
+				if (l != this && l.leader && l.isAlive() && l.place < place) {
+					setLeader(false);
+					leaderSeen = null;
+					break;
+				}
+			}
 		}
 		if (order == FOLLOW && owner != null && !dazed() && boardWay == null && tickCount % CATCH_UP_CHECK == 0) {
 			keepUp(level);
@@ -1121,6 +1145,12 @@ public class Legionary extends PathfinderMob implements PlasmaBlade.Wearer {
 		ship = input.read("ship", UUIDUtil.CODEC).orElse(null);
 		calledAt = input.getLongOr("called_at", UNKNOWN);
 		warned = input.getBooleanOr("warned", false);
+		// the way aboard isn't kept, so neither is walking it: back on their feet, falling as anyone does (the game keeps
+		// "no gravity" with the entity, and boarding set it). (Fixed 3 December 2026: "A save or chunk unload mid-boarding
+		// leaves a soldier floating forever, never called aboard again".)
+		boardWay = null;
+		noPhysics = false;
+		setNoGravity(false);
 	}
 
 }

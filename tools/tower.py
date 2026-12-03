@@ -494,6 +494,12 @@ def write_loot(write, rid, out, self_drop):
                 {"type": "minecraft:set_count", "count": 2, "add": False,
                  "condition": {"type": "minecraft:match_block", "blocks": rid(block), "state": {"type": "double"}}},
                 {"type": "minecraft:explosion_decay"}]
+        if block in CORE:
+            # Fix, 3 December 2026: breaking the Tower Core threw away everything in its store, because a block
+            # entity's implicit components (TowerCoreBlockEntity.collectImplicitComponents puts the store in
+            # jugcraft:tower_store) only reach the dropped item through a copy_components loot modifier.
+            table["pools"][0]["entries"][0]["modifier"] = [
+                {"type": "minecraft:copy_components", "source": "block_entity", "include": [rid("tower_store")]}]
         write(out / f"{block}.json", table)
 
 

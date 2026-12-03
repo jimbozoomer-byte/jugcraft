@@ -98,6 +98,12 @@ public final class PlasmaRifleClient {
 			return false;
 		}
 		long now = client.level == null ? 0 : client.level.getGameTime();
+		// 3 December 2026, fix: the stamp outlived the world it was set in, so in a world whose clock is behind the old
+		// one the trigger stayed dead until that clock caught up. A stamp further ahead than one cooldown can't be this
+		// world's: it's dropped.
+		if (now < nextShot - PlasmaRifle.COOLDOWN) {
+			nextShot = 0;
+		}
 		if (!player.getCooldowns().isOnCooldown(stack) && now >= nextShot) {
 			ClientPlayNetworking.send(PlasmaRifleItem.TriggerPayload.INSTANCE);
 			nextShot = now + PlasmaRifle.COOLDOWN;

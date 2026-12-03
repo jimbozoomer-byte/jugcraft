@@ -278,7 +278,12 @@ public class RoomKitBlock extends Block implements StructureGhost.Source {
 		Direction d = facing(state);
 		for (int i = 1; i < spec.cells().size(); i++) {
 			BlockPos at = context.getClickedPos().offset(offset(spec.cells().get(i), d));
-			if (level.isOutsideBuildHeight(at) || !level.getBlockState(at).canBeReplaced(context)) {
+			// Bug fix, 3 December 2026: "a multi-cell piece only checked build height and room for its other cells, so a
+			// player could write them into spawn protection, past the world border or into an unloaded chunk": the
+			// same checks every other tower multi-block makes for each cell.
+			if (!level.isLoaded(at) || level.isOutsideBuildHeight(at) || !level.getWorldBorder().isWithinBounds(at)
+					|| context.getPlayer() != null && !level.mayInteract(context.getPlayer(), at)
+					|| !level.getBlockState(at).canBeReplaced(context)) {
 				out.add(at);
 			}
 		}
@@ -330,6 +335,10 @@ public class RoomKitBlock extends Block implements StructureGhost.Source {
 		for (int i = 1; i < spec.cells().size(); i++) {
 			RoomKit.Cell c = spec.cells().get(i);
 			BlockPos at = anchor.offset(offset(c, d));
+			// (bug fix, 3 December 2026, as in blocked(): never into an unloaded chunk or past the world border)
+			if (!level.isLoaded(at) || !level.getWorldBorder().isWithinBounds(at)) {
+				continue;
+			}
 			BlockState want = withCell(state, c);
 			BlockState there = level.getBlockState(at);
 			if (!level.isOutsideBuildHeight(at) && there != want && there.canBeReplaced()) {

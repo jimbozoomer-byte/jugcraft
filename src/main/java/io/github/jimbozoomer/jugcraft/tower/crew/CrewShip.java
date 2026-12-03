@@ -621,6 +621,15 @@ public class CrewShip extends Entity {
 		CrewShipHull.untrack(this);
 	}
 
+	/** Every way it goes, not only remove(): fixed 3 December 2026 (bug sweep: "static LANDED_SERVER/LANDED_CLIENT sets
+	 * keep unloaded ships and whole old levels alive"): a chunk unloading or the server stopping takes it out without
+	 * calling remove(), so it was left in the hull's list holding its whole level in memory. */
+	@Override
+	public void onRemoval(RemovalReason reason) {
+		super.onRemoval(reason);
+		CrewShipHull.untrack(this);
+	}
+
 	/** Where its floodlights' light goes: under each lamp's beam, in the bay, at the ramp's foot, and a spread over the
 	 * landing zone, the ramp and its approach every 6 blocks (each on the ground there, or the deck). */
 	List<BlockPos> lightCells(ServerLevel level) {
@@ -952,10 +961,29 @@ public class CrewShip extends Entity {
 			if (pickup()) {
 				return false;                               // (a pickup, called by a player: nobody shot for coming near)
 			}
+			// Fixed 3 December 2026 (bug sweep: "ship guns shoot survival players who board to use the seats"): a player the
+			// ship itself has sat in one of its own seats (Justin's "Right-click to sit") isn't shot for being inside the ring.
+			if (seatedAboard(p)) {
+				return false;
+			}
 			Vec3 s = toShip(p.position());
 			return pose.zone && CrewShipFlight.inZone(s.x, s.z) && s.y < 12;
 		}
 		return e instanceof Enemy;
+	}
+
+	/** Whether {@code p} sits in one of this ship's own seats (a seat entity on one of its seat places, while its seats
+	 * are open). Added 3 December 2026 so the guns leave seated players alone. */
+	private boolean seatedAboard(Player p) {
+		if (!seatsOpen() || !(p.getVehicle() instanceof io.github.jimbozoomer.jugcraft.tower.SeatEntity seat)) {
+			return false;
+		}
+		for (int i = 0; i < SEATS.length; i++) {
+			if (seat.position().distanceToSqr(seatAt(i)) < 0.5 * 0.5) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	private @Nullable LivingEntity pick(ServerLevel level, int i, long now) {
@@ -1090,6 +1118,16 @@ public class CrewShip extends Entity {
 		called.addAll(input.read("called", UUIDUtil.CODEC.listOf()).orElse(List.of()));
 		aboard.clear();
 		aboard.addAll(input.read("aboard", Codec.STRING.listOf()).orElse(List.of()));
+		// (3 December 2026: a soldier saved on his way up the ramp lost his way on loading, Legionary.readAdditionalSaveData,
+		// but stayed on this list, so the ship never called him again and he was left behind in the field: only those
+		// already in their seats stay called, the rest are called again from the start of the line)
+		int seated = 0;
+		while (seated < called.size() && seated < aboard.size() && !aboard.get(seated).isEmpty()) {
+			seated++;
+		}
+		while (called.size() > seated) {
+			called.remove(called.size() - 1);
+		}
 		entityData.set(PICKUP, pickupSquad != null);
 		if (pickupSquad != null) {
 			entityData.set(PASSENGERS, String.join("|", aboard));

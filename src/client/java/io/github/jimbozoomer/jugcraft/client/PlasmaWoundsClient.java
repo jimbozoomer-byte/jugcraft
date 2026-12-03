@@ -126,6 +126,12 @@ public final class PlasmaWoundsClient {
 		/** A plasma blow killed it and it has come apart ({@link PlasmaWoundsDebris}): nothing of it is drawn any more. */
 		volatile boolean vanished;
 		/**
+		 * The entity these marks are on, once seen (3 December 2026, fix: a player who respawns keeps their entity id, so
+		 * their holes, cut-off limbs and "vanished" carried over to the new body and could leave it undrawn; marks found
+		 * on another entity under the same id are dropped).
+		 */
+		@Nullable Entity entity;
+		/**
 		 * For the pass it's being drawn in: where its feet are in that pass's space (the model's point (0, 1.501, 0)) and in
 		 * the world, so that what's drawn of it can be placed in the world whatever camera the pass has.
 		 */
@@ -645,6 +651,13 @@ public final class PlasmaWoundsClient {
 				it.remove();                                  // dead and gone, or out of sight: its wounds go with it
 				continue;
 			}
+			// (3 December 2026, fix: a respawned player is a new entity under the old id: the old body's marks go)
+			if (e.getValue().entity == null) {
+				e.getValue().entity = entity;
+			} else if (e.getValue().entity != entity) {
+				it.remove();
+				continue;
+			}
 			// (a living mob's frame turns with its body; a creature's part, a Murmur's head, with its own turn)
 			float bodyYaw = entity instanceof LivingEntity living ? living.yBodyRot : entity.getYRot();
 			// a wisp of smoke off a fresh one
@@ -678,6 +691,9 @@ public final class PlasmaWoundsClient {
 	public static void extract(LivingEntity entity, LivingEntityRenderState state) {
 		FabricRenderState data = (FabricRenderState) (Object) state;
 		Marks marks = BY_ENTITY.isEmpty() ? null : BY_ENTITY.get(entity.getId());
+		if (marks != null && marks.entity != null && marks.entity != entity) {
+			marks = null;                                     // another body's under this id (a respawn): not these (3 December 2026 fix)
+		}
 		data.setData(MARKS, marks == null || marks.wounds.isEmpty() ? null : marks);
 		data.setData(HOLES, null);
 	}

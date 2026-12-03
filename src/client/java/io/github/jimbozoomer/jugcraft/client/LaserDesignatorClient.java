@@ -11,6 +11,7 @@ import org.joml.Matrix4f;
 import org.joml.Vector4f;
 import org.jspecify.annotations.Nullable;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
@@ -74,6 +75,21 @@ public final class LaserDesignatorClient {
 			inField = payload.inField();
 		});
 		ClientPlayNetworking.registerGlobalReceiver(SquadPayloads.Marked.TYPE, (payload, context) -> marked(payload));
+		// leaving a world forgets its mark, its word and the last click's time (each world keeps its own clock). (Fixed
+		// 3 December 2026: "Static lastMark and mark carry across worlds, so the designator stops marking in a younger
+		// world".)
+		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> forget());
+	}
+
+	/** Forgets what the sight knew of the world left: the mark, the word on it, the last click, the account. */
+	private static void forget() {
+		mark = null;
+		markAt = 0;
+		said = null;
+		saidUntil = 0;
+		lastMark = -100;
+		inField = false;
+		charges = new int[JugcraftSquads.SIZES.length];
 	}
 
 	/** Whether the player is looking through a designator now (held to the eye, first person, no screen open). */
@@ -141,7 +157,9 @@ public final class LaserDesignatorClient {
 			return false;
 		}
 		long now = client.level == null ? 0 : client.level.getGameTime();
-		if (now - lastMark < 10) {
+		// (a last click "after" now is from a clock that's gone: another world's. Fixed 3 December 2026: "the designator
+		// stops marking in a younger world")
+		if (now - lastMark < 10 && now >= lastMark) {
 			return true;
 		}
 		lastMark = now;
@@ -214,7 +232,9 @@ public final class LaserDesignatorClient {
 		plate(g, font, Component.translatable("hud.jugcraft.ltd.prompts"), cx - 150 * k, cy + r - 52 * k, 11 * k, TXT);
 		// the mark: brackets round it while the pods are on their way, its word under the reticle
 		long land = DropPod.FLIGHT;                                // (the first pod down; the rest within SPREAD_TICKS)
-		if (mark != null && now - markAt > land + DropPod.SPREAD_TICKS + 60) {
+		// (a mark set "after" now is another world's: dropped too. Fixed 3 December 2026: "Static lastMark and mark carry
+		// across worlds")
+		if (mark != null && (now - markAt > land + DropPod.SPREAD_TICKS + 60 || now < markAt)) {
 			mark = null;
 		}
 		if (mark != null) {

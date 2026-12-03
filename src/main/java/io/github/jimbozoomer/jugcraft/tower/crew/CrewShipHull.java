@@ -154,6 +154,12 @@ public final class CrewShipHull {
 		if (landed.isEmpty() || mover instanceof CrewShip || mover instanceof Projectile || mover != null && mover.noPhysics) {
 			return found;
 		}
+		// Fixed 3 December 2026 (bug sweep: "static LANDED_CLIENT keeps whole old levels alive"): the client's level is
+		// thrown away on a dimension change or a disconnect without its ships being told, so the client's list drops any
+		// ship of another level (there's only ever one client level) or one taken out.
+		if (level.isClientSide()) {
+			landed.removeIf(o -> o.level() != level || o.isRemoved());
+		}
 		List<VoxelShape> out = null;
 		for (CrewShip ship : landed) {
 			Shape s = ship.hull;
