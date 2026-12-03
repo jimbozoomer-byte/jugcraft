@@ -41,6 +41,26 @@ Wait for the chunks to load before placement. Remove the temporary tickets in th
 
 Use matching builds on the server and clients. Back up worlds before introducing the new dimension. Preserve player builds and plan any existing-campus changes separately. Test simultaneous shoppers, shared puzzle use, audio on speakers and actual navigation with players. Local fixtures cannot establish owner visual acceptance or live performance. Follow the normal release and restart instructions.
 
+## Repeating the local checks
+
+Run `python tools/test_winterhold_academy.py`, `python tools/test_process_art.py`, `python tools/check_mod_data.py` and `python scripts/check_repository.py` from the checkout. Build the mod and test classes. Use disposable worlds with the matching pack. The December gallery uses the actual Minecraft client and the following Fabric fixtures.
+
+| Area | Dedicated GameTest entry points | Client entry points |
+| --- | --- | --- |
+| Shops and home pieces | MeridianGameTests, HomeInteriorsGameTests | MeridianReview |
+| Husbandry | StarMangerGameTests, LineageGameTests | StarMangerClientGameTests |
+| College and rails | AcademyGameTests, AcademyWalkTests, DiagonalConnectionsGameTests | AcademyClientGameTests, ArchiveClientGameTests, DiagonalClientGameTests |
+| Wildlife | | YoungWildlifeClientTests, WildlifeMusicTests |
+| Workshop | See below | JimtafactsComputersClientGameTests |
+
+For a separate save and reopen check, follow the [Meridian restart procedure](meridian.md#process-restart-fixture). In the ordinary gallery, check the log for duplicate entity UUID warnings as well as checking the three marked merchants. A rejected duplicate can leave the correct number of traders visible.
+
+## December 3 local results
+
+The two dedicated reports contain 111 distinct passing Jugcraft cases. Minecraft also ran its built-in smoke test once in each process. The College and material-art Python suites passed 20 and three cases respectively. The material, data and recipe audit passed with 16,103 material IDs. Package verification checked archive integrity, 1,201 changed resources and 86 compiled classes against the local build.
+
+The packaged client completed the College, archive, diagonal rail, market, Star Manger, computer and both wildlife reviews. Those eight fixtures produced 146 screenshots. The return trips kept the three tagged merchants and produced no duplicate UUID warning. The separate process restart check used the same merchant correction in a development build. The disposable offline client had no audible output and reported unrelated account, graphics option and asset warnings. Review sound with speakers. This is targeted coverage, and full CI and a shared human playtest remain open.
+
 ## Workshop checks
 
 The selected dedicated GameTest server run reported 60 required tests passed, including framework setup. The entry points were JimtafactsComputerGameTests, JimtaTransportGameTests, JimtaRobotGameTests, JimtaPaintbrushGameTests, JimtaWorkshopTableGameTests, JimtaUpgradeGameTests and JimtaWireGameTests. Include the supplied test structure resources when running these outside Gradle. One upgrade test needs the claim arena.
