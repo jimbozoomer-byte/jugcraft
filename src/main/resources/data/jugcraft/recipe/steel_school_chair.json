@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:iron_bars",
+    "minecraft:iron_nugget",
+    "minecraft:gray_carpet"
+  ],
+  "result": {
+    "id": "jugcraft:steel_school_chair",
+    "count": 1
+  }
+}

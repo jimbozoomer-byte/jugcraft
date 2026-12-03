@@ -26,8 +26,8 @@
 - [x] [Refrigerator and stained-glass kitchen](plans/home-interiors-dec02/README.md#refrigerator-and-stained-glass-kitchen) — image 5.
 - [x] [Living room and dining table](plans/home-interiors-dec02/README.md#living-room-and-dining-table) — image 6.
 - [x] [TV corner and tree base](plans/home-interiors-dec02/README.md#tv-corner-and-tree-base) — image 7.
-- [ ] [Attic bedroom and study](plans/home-interiors-dec02/README.md#attic-bedroom-and-study) — image 8.
-- [ ] [Computer nook under the stairs](plans/home-interiors-dec02/README.md#computer-nook-under-the-stairs) — image 9.
+- [x] [Attic bedroom and study](plans/home-interiors-dec02/README.md#attic-bedroom-and-study) — image 8.
+- [x] [Computer nook under the stairs](plans/home-interiors-dec02/README.md#computer-nook-under-the-stairs) — image 9.
 
 ## December 2 — Player-reported bugs
 

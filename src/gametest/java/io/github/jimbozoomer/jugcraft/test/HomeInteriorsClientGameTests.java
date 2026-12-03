@@ -31,6 +31,8 @@ public final class HomeInteriorsClientGameTests implements FabricClientGameTest 
             scene.entryway();
             scene.kitchen();
             scene.lounge();
+            scene.loft();
+            scene.office();
         }
     }
 
@@ -96,6 +98,98 @@ public final class HomeInteriorsClientGameTests implements FabricClientGameTest 
             for (int row=0;row<2;row++) set(x,y+row,z,name+"[facing="+facing+",part="+row+"]");
         }
 
+        void office() {
+            fill(-26,-1,13,-11,-1,23,"minecraft:oak_planks");
+            fill(-26,0,13,-11,5,13,"honey_timber_plaster[facing=south]");
+            fill(-11,0,14,-11,5,23,"honey_timber_plaster[facing=west]");
+            fill(-26,5,14,-11,5,23,"minecraft:oak_planks");
+            for (int z : new int[]{16,20}) fill(-25,4,z,-12,4,z,"minecraft:light[level=14]");
+            fill(-22,0,14,-20,0,14,"oak_computer_desk[facing=south]");
+            set(-22,1,14,"twin_bell_clock[facing=south]");
+            set(-21,1,14,"desktop_keyboard_station[facing=south]");
+            set(-20,1,14,"desktop_mouse_station[facing=south]");
+            set(-20,0,16,"padded_recliner[facing=west]");
+            fill(-22,3,14,-20,3,14,"slatted_book_cubby[facing=south]");
+            fill(-22,1,13,-20,2,13,"minecraft:glass");
+            tall(-19,0,14,"oak_file_drawers","south");
+            set(-19,2,14,"desk_globe[facing=south]");
+            set(-19,0,15,"colorful_floor_books[facing=south]");
+            set(-18,0,14,"cream_office_drawers[facing=south]");
+            set(-18,1,14,"office_sprout[facing=south]");
+            tall(-17,0,14,"walnut_coat_tree","south");
+            set(-16,0,14,"grille_amplifier[facing=south]");
+            set(-16,1,14,"pink_skateboard[facing=south]");
+            tall(-15,0,14,"ebony_file_drawers","south");
+            set(-15,0,15,"striped_floor_case[facing=south]");
+            fill(-17,0,15,-16,0,19,"moss_stripe_runner");
+            // Cut a stairwell through the landing and leave a clear arrival at its high end.
+            fill(-16,5,15,-14,5,15,"minecraft:air");
+            fill(-17,4,15,-17,4,16,"minecraft:oak_planks");
+            fill(-17,5,15,-17,6,15,"minecraft:air");
+            fill(-16,5,16,-14,5,16,"white_loft_rail");
+            for (int i=0;i<5;i++) set(-12-i,i,15,"open_oak_treads[facing=east]");
+            set(-12,2,17,"botanical_wall_scroll[facing=west]");
+            set(-23,0,14,"oak_computer_desk[facing=south]");
+            set(-23,1,14,"monitor_input_mat[facing=south]");
+            shot("office",-19.49,.24,18.64,-18.17,1.36,14.71);
+            shot("screens",-20.52,.37,16.19,-20.46,1.38,14.44);
+            shot("recliner",-21.28,-.18,17.25,-19.57,.63,16.49);
+            shot("filing",-17.68,.13,17.39,-17.11,1.28,14.43);
+            shot("globe",-19.93,1.25,15.82,-18.54,2.24,14.48);
+            shot("deck",-15.6,-.12,16.42,-15.5,1.01,14.49);
+            shot("treads",-13.74,.4,18.46,-13.72,1.74,15.49);
+            shot("scroll",-12.91,1.26,18.18,-11.09,2.49,17.47);
+            shot("filecase",-15.91,-.52,16.87,-14.53,.29,15.52);
+            shot("deskclock",-22.04,.11,15.51,-21.52,1.27,14.5);
+            shot("inputs",-23.14,.46,15.26,-22.44,1.05,14.52);
+            shot("cubbies",-21,1.49,16.06,-20.5,3.24,14.17);
+        }
+
+        void loft() {
+            fill(-26,-1,-4,-10,-1,6,"minecraft:birch_planks");
+            fill(-26,0,-4,-10,4,-4,"honey_timber_plaster[facing=south]");
+            fill(-10,0,-3,-10,4,6,"honey_timber_plaster[facing=west]");
+            fill(-26,4,-3,-10,4,6,"minecraft:birch_planks");
+            fill(-23,3,-1,-11,3,-1,"minecraft:light[level=14]");
+            fill(-23,3,3,-11,3,3,"minecraft:light[level=14]");
+            fill(-20,0,-3,-20,0,5,"white_loft_rail[facing=east]");
+            fill(-24,0,-3,-24,3,6,"honey_timber_plaster[facing=east]");
+            for (int i=0;i<4;i++) {
+                fill(-23+i,1+i,-3,-23+i,1+i,6,"minecraft:dark_oak_planks");
+                for (int z=-3;z<=5;z+=2) set(-23+i,i,z,"sloping_oak_rafter[facing=west]");
+            }
+            set(-19,0,-3,"potted_split_leaf");
+            tall(-18,0,-3,"birch_wardrobe","south");
+            set(-18,2,-3,"mint_shelf_doll[facing=south]");
+            tall(-18,0,-2,"lemon_guitar","south");
+            set(-19,0,-1,"wooden_toy_engine[facing=south]");
+            set(-17,0,-3,"birch_display_shelf[facing=south]");
+            set(-16,0,-3,"birch_desk_extension[facing=south]");
+            set(-15,0,-3,"birch_desk_extension[facing=south]");
+            set(-14,0,-3,"birch_desk_extension[facing=south]");
+            set(-13,0,-3,"birch_writing_desk[facing=south]");
+            for (int x=-16;x<=-13;x+=3) fill(x,1,-4,x,2,-4,"attic_casement[facing=south]");
+            set(-16,1,-3,"hardback_stack[facing=south]");
+            set(-15,1,-3,"white_study_lamp[lit=true]");
+            set(-14,1,-3,"blue_desk_clock[facing=south]");
+            set(-13,1,-3,"open_laptop[facing=south,lit=true]");
+            set(-14,0,-2,"steel_school_chair[facing=west]");
+            for (int x=-12;x<=-11;x++) tall(x,0,-3,"birch_drawer_bookcase","south");
+            for (int i=0;i<4;i++) set(-16+i%2,0,-1+i/2,"oatmeal_round_rug[facing=north,part="+i+"]");
+            set(-12,0,1,"teal_quilt_bed[facing=east,part=foot]");
+            set(-11,0,1,"teal_quilt_bed[facing=east,part=head]");
+            shot("attic",-16.21,.26,2.35,-16.03,1.29,-2.36);
+            shot("study",-15.11,.32,.65,-14.12,1.17,-2.52);
+            shot("guitar",-17.05,-.23,-.05,-17.61,.78,-1.68);
+            shot("engine",-18.31,-.76,.29,-18.52,.29,-.49);
+            shot("doll",-17.12,1.14,-1.28,-17.52,2.28,-2.47);
+            shot("quilt",-13.09,.94,3.16,-11.07,.36,1.48);
+            shot("oatmeal",-15.36,1.85,.62,-15,.03,.02);
+            shot("rafters",-17.91,.04,2.03,-20.67,2.52,.22);
+            shot("split",-18.22,-.16,-1.34,-18.49,.51,-2.56);
+            shot("laptop",-13.81,.25,-1.4,-12.75,1.21,-2.5);
+        }
+
         void lounge() {
             fill(12,-1,13,24,-1,22,"grouted_terracotta");
             fill(12,0,13,24,4,13,"cream_wall_panel[facing=south]");
@@ -145,7 +239,7 @@ public final class HomeInteriorsClientGameTests implements FabricClientGameTest 
             shot("presents",21.55,-.37,18.74,21.58,.41,17.42);
             shot("telephone",15.31,.4,16.27,14.53,1.91,14.08);
             shot("window",17.38,.52,17.36,17.52,2.04,14.24);
-            shot("yarn",18.65,.41,15.12,19.54,.36,14.46);
+            shot("yarn",19.03,.09,14.97,19.48,.36,14.46);
             shot("trays",17.71,.23,16.1,16.54,1.08,15.52);
             shot("beads",16.53,1.34,15.81,17.05,2.99,14.11);
         }

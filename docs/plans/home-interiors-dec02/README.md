@@ -146,25 +146,25 @@ The original PNGs are in the adjacent `references` folder in the order supplied.
 
 [Open image 8 at full size](references/08-attic-study.png). The upstairs and downstairs views share the timber framing. Image [9](references/09-computer-nook.png) has a different desk, chair and alarm clock.
 
-- [ ] Two-door wardrobe — plain tall light-wood doors with a pair of small handles.
-- [ ] Electric guitar and floor stand — white-and-yellow body and long neck on a small black tripod.
-- [ ] Wooden toy steam locomotive — low brown engine, cab and visible wheels, sized to sit on the floor.
-- [ ] Miniature character figurine — a small green-haired figure standing on top of the wardrobe.
-- [ ] Split-leaf houseplant — individual drooping leaves in a terracotta pot beside the loft rail.
-- [ ] Low display shelf — colorful upright books or hanging pieces, greenery over the upper shelf and small dark accessories below.
-- [ ] Writing desk — long light-wood top and drawer pedestal with horizontal silver pulls.
-- [ ] Metal-framed school chair — narrow gray seat and back, tubular legs and a cross brace.
-- [ ] Open laptop — raised dark screen and shallow keyboard deck on the writing desk.
-- [ ] Small white desk lamp — pale flat-topped shade on a short upright stand.
-- [ ] Round blue analog alarm clock — small round case with a light dial beside the laptop.
-- [ ] Hardback books — colorful upright spines for the shelving and a short horizontal stack beside the desk lamp.
-- [ ] Bookcase with lower drawers — tall shelving with large open cubbies and silver-handled drawers below.
-- [ ] Pale round or oval rug — softly banded cream edge on the wooden floor.
-- [ ] Teal-and-white bed — only the corner is visible. Use the teal cover and white edge as the bedding reference.
-- [ ] White loft guardrail — slender vertical bars and a continuous handrail framing the open landing.
-- [ ] Dark roof rafters — sloped exposed timber over the attic room.
-- [ ] Timber-and-plaster wall panels — pale infill between honey-colored posts and rails, also visible in image 9.
-- [ ] Dark-framed attic window — narrow dark surround set into the timber-and-plaster wall.
+- [x] Two-door wardrobe — plain tall light-wood doors with a pair of small handles.
+- [x] Electric guitar and floor stand — white-and-yellow body and long neck on a small black tripod.
+- [x] Wooden toy steam locomotive — low brown engine, cab and visible wheels, sized to sit on the floor.
+- [x] Miniature character figurine — a small green-haired figure standing on top of the wardrobe.
+- [x] Split-leaf houseplant — individual drooping leaves in a terracotta pot beside the loft rail.
+- [x] Low display shelf — colorful upright books or hanging pieces, greenery over the upper shelf and small dark accessories below.
+- [x] Writing desk — long light-wood top and drawer pedestal with horizontal silver pulls.
+- [x] Metal-framed school chair — narrow gray seat and back, tubular legs and a cross brace.
+- [x] Open laptop — raised dark screen and shallow keyboard deck on the writing desk.
+- [x] Small white desk lamp — pale flat-topped shade on a short upright stand.
+- [x] Round blue analog alarm clock — small round case with a light dial beside the laptop.
+- [x] Hardback books — colorful upright spines for the shelving and a short horizontal stack beside the desk lamp.
+- [x] Bookcase with lower drawers — tall shelving with large open cubbies and silver-handled drawers below.
+- [x] Pale round or oval rug — softly banded cream edge on the wooden floor.
+- [x] Teal-and-white bed — only the corner is visible. Use the teal cover and white edge as the bedding reference.
+- [x] White loft guardrail — slender vertical bars and a continuous handrail framing the open landing.
+- [x] Dark roof rafters — sloped exposed timber over the attic room.
+- [x] Timber-and-plaster wall panels — pale infill between honey-colored posts and rails, also visible in image 9.
+- [x] Dark-framed attic window — narrow dark surround set into the timber-and-plaster wall.
 
 ## Computer nook under the stairs
 
@@ -172,24 +172,24 @@ The original PNGs are in the adjacent `references` folder in the order supplied.
 
 [Open image 9 at full size](references/09-computer-nook.png). Image [8](references/08-attic-study.png) shows the top of the stairs and the loft rail. Use this view to judge the clearance under the treads.
 
-- [ ] Wooden computer desk — broad, deep top with open legroom for a reclining chair.
-- [ ] Dual-monitor setup — two light-framed screens side by side, one with a colorful desktop and the other a dark window.
-- [ ] Desktop keyboard — light-colored keys with a few contrasting accents.
-- [ ] Computer mouse — small light-colored mouse alongside the keyboard.
-- [ ] Desk mat — thin pad with a colored edge underneath the computer controls.
-- [ ] Dark padded reclining chair — slanted back with separate padded sections, standing low under the desk.
-- [ ] Blue twin-bell alarm clock — twin bells and a pale high-contrast dial. The attic clock in image 8 has a different case.
-- [ ] Overhead built-in bookshelves — long wooden cubbies above the monitors with rows of colorful books and a shallow slatted underside.
-- [ ] Tall wooden filing cabinet — warm drawer fronts with metal pulls and label holders.
-- [ ] Small cream drawer unit — narrow pale cabinet tucked between the wood cabinet and coat stand.
-- [ ] Dark filing cabinet — tall stack of nearly black drawers with light pulls under the stairs.
-- [ ] Globe-like desktop display — green-and-blue face on a small black stand on top of the wooden filing cabinet.
-- [ ] Small leafy office plant — slender leaves emerging beside the drawer units.
-- [ ] Freestanding coat tree — dark wooden post with two tiers of projecting pegs.
-- [ ] Pink skateboard — upright deck with four dark wheels visible, leaning below the stairs.
-- [ ] Grille-front box — dark square case beneath the skateboard, possibly a speaker or amplifier.
-- [ ] Striped-lid floor case — short dark box with a contrasting pale striped top beside the filing cabinet.
-- [ ] Floor stack of books — uneven pile with bright green, red, purple and orange covers near the chair.
-- [ ] Green striped runner — deep green field with two dark lengthwise stripes beneath the storage pieces.
-- [ ] Hanging botanical scroll — tall narrow floral picture with horizontal rods on the stair wall.
-- [ ] Open wooden stair treads — projecting honey-colored steps climbing beside exposed framing. Image 8 shows the pale upper guardrail.
+- [x] Wooden computer desk — broad, deep top with open legroom for a reclining chair.
+- [x] Dual-monitor setup — two light-framed screens side by side, one with a colorful desktop and the other a dark window.
+- [x] Desktop keyboard — light-colored keys with a few contrasting accents.
+- [x] Computer mouse — small light-colored mouse alongside the keyboard.
+- [x] Desk mat — thin pad with a colored edge underneath the computer controls.
+- [x] Dark padded reclining chair — slanted back with separate padded sections, standing low under the desk.
+- [x] Blue twin-bell alarm clock — twin bells and a pale high-contrast dial. The attic clock in image 8 has a different case.
+- [x] Overhead built-in bookshelves — long wooden cubbies above the monitors with rows of colorful books and a shallow slatted underside.
+- [x] Tall wooden filing cabinet — warm drawer fronts with metal pulls and label holders.
+- [x] Small cream drawer unit — narrow pale cabinet tucked between the wood cabinet and coat stand.
+- [x] Dark filing cabinet — tall stack of nearly black drawers with light pulls under the stairs.
+- [x] Globe-like desktop display — green-and-blue face on a small black stand on top of the wooden filing cabinet.
+- [x] Small leafy office plant — slender leaves emerging beside the drawer units.
+- [x] Freestanding coat tree — dark wooden post with two tiers of projecting pegs.
+- [x] Pink skateboard — upright deck with four dark wheels visible, leaning below the stairs.
+- [x] Grille-front box — dark square case beneath the skateboard, possibly a speaker or amplifier.
+- [x] Striped-lid floor case — short dark box with a contrasting pale striped top beside the filing cabinet.
+- [x] Floor stack of books — uneven pile with bright green, red, purple and orange covers near the chair.
+- [x] Green striped runner — deep green field with two dark lengthwise stripes beneath the storage pieces.
+- [x] Hanging botanical scroll — tall narrow floral picture with horizontal rods on the stair wall.
+- [x] Open wooden stair treads — projecting honey-colored steps climbing beside exposed framing. Image 8 shows the pale upper guardrail.

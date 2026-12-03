@@ -11,6 +11,8 @@ import home_kitchen
 import home_pantry
 import home_lounge
 import home_tv
+import home_loft
+import home_office
 from model_writer import FACING_Y
 from santa_table import LOAD_CONDITIONS
 
@@ -21,6 +23,8 @@ CATALOG = {
     **home_pantry.CATALOG,
     **home_lounge.CATALOG,
     **home_tv.CATALOG,
+    **home_loft.CATALOG,
+    **home_office.CATALOG,
     "basket_ribbon_fir": ("Ribbon Fir in a Woven Basket","spruce_sapling spruce_leaves white_wool red_dye gold_nugget wheat","axe",1,"tower3"),
     "divided_light_door": ("Walnut Divided-Light Door","dark_oak_door glass_pane glass_pane","axe",1,"door"),
     "paneled_entry_door": ("Paneled Entry Door","dark_oak_door glass_pane gold_nugget","axe",1,"door"),
@@ -63,6 +67,11 @@ def tool_tags(write, data):
 
 
     for registry in ("block","item"):
+        beds = data.parent/"minecraft/tags"/registry/"beds.json"
+        tag = json.loads(beds.read_bytes()) if beds.exists() else {"replace":False,"values":[]}
+        if "jugcraft:teal_quilt_bed" not in tag["values"]:
+            tag["values"].append("jugcraft:teal_quilt_bed")
+        write(beds,tag)
         path = data.parent/"minecraft/tags"/registry/"wooden_doors.json"
         tag = json.loads(path.read_bytes())
         present = {v if isinstance(v,str) else v["id"] for v in tag["values"]}
@@ -91,6 +100,12 @@ def states(name, family):
                         part = name+"_"+half+"_"+(other if opened else hinge)
                         variants[key] = {"model":home_art.ROOT+part,"y":(FACING_Y[facing]+(turn if opened else 0))%360}
         return {"variants":variants}
+    if family=="bed":
+        return {"variants":{f"facing={f},part={half}":ref(name+"_"+half,f)
+                            for f in FACING_Y for half in ("foot","head")}}
+    if family=="mat":
+        return {"variants":{f"facing={f},part={i}":ref(name+"_"+str(i),f)
+                            for f in FACING_Y for i in range(4)}}
     if family=="sofa":
         return {"variants":{f"facing={f},part={i}":{"model":home_art.ROOT+name+"_"+str(i),"y":(FACING_Y[f]+180)%360}
                             for f in FACING_Y for i in range(2)}}
@@ -122,7 +137,7 @@ def loot(name):
             "random_sequence":"jugcraft:blocks/"+name}
 
 
-ROOMS = (home_fireside, home_entry, home_tree, home_hall, home_kitchen, home_pantry, home_lounge, home_tv)
+ROOMS = (home_fireside, home_entry, home_tree, home_hall, home_kitchen, home_pantry, home_lounge, home_tv, home_loft, home_office)
 
 
 def textures(assets):
@@ -147,17 +162,23 @@ def models():
     return out
 
 
-def small_copy(pieces, names, horizontal=False):
+def small_copy(pieces, names, family):
     # Keep full texel spacing between details. Shrink the complete object using
     # display transforms so small decorations do not collapse onto each other.
-    height = len(names)
+    size = 2 if family in ("mat","bed","sofa") else len(names)
     parts = []
     for row,name in enumerate(names):
         for p in deepcopy(pieces[name]["elements"]):
             def fit(v):
-                if horizontal:
-                    return [round(v[0]+8-16*row,5),v[1],v[2]]
-                return [v[0],round(v[1]+16*row-8*(height-1),5),v[2]]
+                if family=="sofa":
+                    offset = (8-16*row,0,0)
+                elif family=="mat":
+                    offset = (16*(row%2)-8,0,16*(row//2)-8)
+                elif family=="bed":
+                    offset = (0,3,16*row-8)
+                else:
+                    offset = (0,16*row-8*(size-1),0)
+                return [round(a+b,5) for a,b in zip(v,offset)]
             for key in ("from","to"):
                 p[key] = fit(p[key])
             if "rotation" in p:
@@ -169,7 +190,7 @@ def small_copy(pieces, names, horizontal=False):
                               ("head",[0,0,0],1),("thirdperson_righthand",[75,45,0],.42),
                               ("thirdperson_lefthand",[75,45,0],.42),("firstperson_righthand",[0,45,0],.49),
                               ("firstperson_lefthand",[0,225,0],.49)):
-        out["display"][slot] = {"rotation":angles,"scale":[round(scale/height,4)]*3}
+        out["display"][slot] = {"rotation":angles,"scale":[round(scale/size,4)]*3}
     out["display"]["ground"]["translation"] = [0,3,0]
     return out
 
@@ -194,16 +215,22 @@ def generate(write, assets, data):
         write(assets/"blockstates"/filename,state)
         item = ref(name+"_lit" if family=="fire" else name)
         drops = loot(name)
-        if family in ("door","sofa") or family.startswith(("tower","storage")):
+        if family in ("door","sofa","mat","bed") or family.startswith(("tower","storage")):
             if family=="door":
                 names = [name+"_lower_left",name+"_upper_left"]
                 drops["pools"][0]["entries"][0]["condition"] = {
                     "type":"minecraft:match_block","blocks":"jugcraft:"+name,"state":{"half":"lower"}}
+            elif family=="bed":
+                names = [name+"_head",name+"_foot"]
+                drops["pools"][0]["entries"][0]["condition"] = {
+                    "type":"minecraft:match_block","blocks":"jugcraft:"+name,"state":{"part":"head"}}
+            elif family=="mat":
+                names = [name+"_"+str(i) for i in range(4)]
             elif family=="sofa":
                 names = [name+"_0",name+"_1"]
             else:
                 names = [name+"_"+str(i) for i in range(int(family[-1]))]
-            write(assets/"models/item/home"/filename,small_copy(pieces,names,horizontal=family=="sofa"))
+            write(assets/"models/item/home"/filename,small_copy(pieces,names,family))
             item = {"model":"jugcraft:item/home/"+name}
         write(assets/"items"/filename,{"model":{"type":"minecraft:model",**item}})
         write(data/"loot_table/blocks"/filename,drops)

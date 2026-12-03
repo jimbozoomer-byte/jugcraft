@@ -1,0 +1,215 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "botanical_print": "jugcraft:block/home/botanical_print",
+    "coffee": "jugcraft:block/home/coffee",
+    "linen": "jugcraft:block/home/linen",
+    "particle": "jugcraft:block/home/linen"
+  },
+  "elements": [
+    {
+      "from": [
+        3.57,
+        0.9,
+        15.47
+      ],
+      "to": [
+        12.43,
+        15.1,
+        15.76
+      ],
+      "faces": {
+        "north": {
+          "texture": "#botanical_print",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#linen",
+          "uv": [
+            3.57,
+            0.9,
+            12.43,
+            15.1
+          ]
+        },
+        "west": {
+          "texture": "#linen",
+          "uv": [
+            15.47,
+            0.9,
+            15.76,
+            15.1
+          ]
+        },
+        "east": {
+          "texture": "#linen",
+          "uv": [
+            0.24,
+            0.9,
+            0.53,
+            15.1
+          ]
+        },
+        "up": {
+          "texture": "#linen",
+          "uv": [
+            3.57,
+            15.47,
+            12.43,
+            15.76
+          ]
+        },
+        "down": {
+          "texture": "#linen",
+          "uv": [
+            3.57,
+            0.24,
+            12.43,
+            0.53
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2.93,
+        0.33,
+        15.17
+      ],
+      "to": [
+        13.07,
+        0.9,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#coffee",
+          "uv": [
+            2.93,
+            15.1,
+            13.07,
+            15.67
+          ]
+        },
+        "south": {
+          "texture": "#coffee",
+          "uv": [
+            2.93,
+            15.1,
+            13.07,
+            15.67
+          ]
+        },
+        "west": {
+          "texture": "#coffee",
+          "uv": [
+            15.17,
+            15.1,
+            16.0,
+            15.67
+          ]
+        },
+        "east": {
+          "texture": "#coffee",
+          "uv": [
+            0,
+            15.1,
+            0.83,
+            15.67
+          ]
+        },
+        "up": {
+          "texture": "#coffee",
+          "uv": [
+            2.93,
+            15.17,
+            13.07,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#coffee",
+          "uv": [
+            2.93,
+            0,
+            13.07,
+            0.83
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2.93,
+        15.1,
+        15.17
+      ],
+      "to": [
+        13.07,
+        15.67,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#coffee",
+          "uv": [
+            2.93,
+            0.33,
+            13.07,
+            0.9
+          ]
+        },
+        "south": {
+          "texture": "#coffee",
+          "uv": [
+            2.93,
+            0.33,
+            13.07,
+            0.9
+          ]
+        },
+        "west": {
+          "texture": "#coffee",
+          "uv": [
+            15.17,
+            0.33,
+            16.0,
+            0.9
+          ]
+        },
+        "east": {
+          "texture": "#coffee",
+          "uv": [
+            0,
+            0.33,
+            0.83,
+            0.9
+          ]
+        },
+        "up": {
+          "texture": "#coffee",
+          "uv": [
+            2.93,
+            15.17,
+            13.07,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#coffee",
+          "uv": [
+            2.93,
+            0,
+            13.07,
+            0.83
+          ]
+        }
+      }
+    }
+  ]
+}

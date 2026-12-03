@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:book",
+    "minecraft:book",
+    "minecraft:green_dye"
+  ],
+  "result": {
+    "id": "jugcraft:hardback_stack",
+    "count": 1
+  }
+}

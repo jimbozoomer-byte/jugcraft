@@ -84,8 +84,9 @@ public final class HomeInteriorsGameTests {
 
     @GameTest(maxTicks = 40)
     public void tallKitchenStorageSharesOneInventoryAndReturnsContents(GameTestHelper h) {
-        for (String name : new String[]{"red_enamel_fridge","paneled_larder"}) {
-            BlockPos base = new BlockPos(name.equals("red_enamel_fridge") ? 1 : 6,2,2);
+        int index = 0;
+        for (String name : new String[]{"red_enamel_fridge","paneled_larder","birch_wardrobe","birch_drawer_bookcase","oak_file_drawers","ebony_file_drawers"}) {
+            BlockPos base = new BlockPos(1+4*(index%3),2,1+4*(index++/3));
             h.setBlock(base.below(),Blocks.OAK_PLANKS);
             var p = player(h,base.south(2));
             Block pantry = block(name);
@@ -114,6 +115,42 @@ public final class HomeInteriorsGameTests {
             h.assertTrue(drops.stream().filter(d -> d.getItem().is(pantry.asItem())).mapToInt(d -> d.getItem().getCount()).sum()==1,
                     name+" returns one furniture item with its mining tool, got "+drops);
         }
+        h.succeed();
+    }
+
+    @GameTest(maxTicks = 40)
+    public void loftRugFitsAllDirectionsAndBedReturnsOnce(GameTestHelper h) {
+        BlockPos base = new BlockPos(4,2,4);
+        var p = player(h,base.south(2));
+        for (int x=-1;x<=1;x++) for (int z=-1;z<=1;z++) h.setBlock(base.offset(x,-1,z),Blocks.OAK_PLANKS);
+        Block rug = block("oatmeal_round_rug");
+        for (Direction d : Direction.Plane.HORIZONTAL) {
+            p.setYRot(d.toYRot());
+            var across = base.relative(d.getCounterClockWise());
+            var far = across.relative(d);
+            p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(rug));
+            use(h,p,base.below());
+            for (BlockPos at : new BlockPos[]{base,across,base.relative(d),far}) {
+                h.assertTrue(h.getBlockState(at).is(rug),"Full circular rug in "+d);
+            }
+            p.gameMode.destroyBlock(h.absolutePos(far));
+            h.assertTrue(h.getBlockState(base).isAir() && h.getBlockState(across).isAir()
+                    && h.getBlockState(base.relative(d)).isAir(),"All rug quarters lift together");
+        }
+        p.setYRot(180);
+        Block bed = block("teal_quilt_bed");
+        p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(bed));
+        use(h,p,base.below());
+        h.assertTrue(h.getBlockState(base).is(net.minecraft.tags.BlockTags.BEDS)
+                && h.getBlockState(base.north()).is(bed),"Place a tagged, two-part Minecraft bed");
+        p.gameMode.destroyBlock(h.absolutePos(base));
+        h.assertTrue(h.getBlockState(base.north()).isAir(),"Foot removal clears the head");
+        var drops = h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+                new net.minecraft.world.phys.AABB(h.absolutePos(base)).inflate(3));
+        h.assertTrue(drops.stream().filter(d -> d.getItem().is(rug.asItem())).mapToInt(d -> d.getItem().getCount()).sum()==4,
+                "One rug per placement");
+        h.assertTrue(drops.stream().filter(d -> d.getItem().is(bed.asItem())).mapToInt(d -> d.getItem().getCount()).sum()==1,
+                "One bed even when broken at the foot");
         h.succeed();
     }
 
@@ -150,6 +187,35 @@ public final class HomeInteriorsGameTests {
     }
 
     @GameTest(maxTicks = 40)
+    public void officeChairsLightsAndOpenSteps(GameTestHelper h) {
+        BlockPos pos = new BlockPos(3,2,3);
+        var p = player(h,pos.south(2));
+        for (String name : new String[]{"steel_school_chair","padded_recliner","window_bench","ochre_window_seat","red_window_seat"}) {
+            h.setBlock(pos,block(name));
+            use(h,p,pos);
+            h.assertTrue(p.getVehicle() instanceof Seat,name+" has a usable seat");
+            p.stopRiding();
+            p.setPos(Vec3.atBottomCenterOf(h.absolutePos(pos.south(2))));
+        }
+        for (String name : new String[]{"desktop_keyboard_station","desktop_mouse_station","open_laptop","white_study_lamp"}) {
+            h.setBlock(pos,block(name));
+            use(h,p,pos);
+            h.assertTrue(h.getBlockState(pos).getLightEmission()==0,name+" turns off");
+            use(h,p,pos);
+            h.assertTrue(h.getBlockState(pos).getLightEmission()>0,name+" turns on");
+        }
+        h.setBlock(pos,block("open_oak_treads"));
+        var shape = h.getBlockState(pos).getCollisionShape(h.getLevel(),h.absolutePos(pos));
+        // Probe the center line of each tread, independently of the axis-cycle order of VoxelShape.max.
+        for (double z : new double[]{.25,.75}) {
+            double height = shape.toAabbs().stream().filter(b -> b.minX<.5 && b.maxX>.5 && b.minZ<z && b.maxZ>z)
+                    .mapToDouble(b -> b.maxY).max().orElse(0);
+            h.assertTrue(height==(z<.5 ? .5 : 1),"Half-step height at z="+z+" was "+height);
+        }
+        h.succeed();
+    }
+
+    @GameTest(maxTicks = 40)
     public void televisionSwitchesLightWithPicture(GameTestHelper h) {
         BlockPos pos = new BlockPos(2,2,2);
         var p = player(h,pos.south(2));
@@ -165,7 +231,7 @@ public final class HomeInteriorsGameTests {
     public void cabinetsStoreFoodAndTheHearthAndSeatWork(GameTestHelper h) {
         BlockPos pos = new BlockPos(2,2,2);
         var p = player(h,pos.south(2));
-        for (String id : new String[]{"cream_base_cabinet","cream_kitchen_drawers"}) {
+        for (String id : new String[]{"cream_base_cabinet","cream_kitchen_drawers","birch_writing_desk","cream_office_drawers","striped_floor_case","open_wicker_hamper","glazed_counter_cabinet"}) {
             h.setBlock(pos,block(id));
             var cupboard = (KitchenCabinetBlockEntity) h.getLevel().getBlockEntity(h.absolutePos(pos));
             cupboard.setItem(0,new ItemStack(Items.COOKIE,3));
