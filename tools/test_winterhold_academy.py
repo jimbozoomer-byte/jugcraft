@@ -177,6 +177,32 @@ class AcademyTests(unittest.TestCase):
                     at=(x+dx+j,y+9,z+dz+4*step)
                     self.assertNotEqual(self.block(at),"minecraft:air",at)
 
+    def test_public_floor_edges_and_connected_posts(self):
+        from academy_balcony import DIRS, walking, clear
+        def at(x,y,z):
+            return self.block((x,y,z)).removeprefix("minecraft:")
+        routes=walking(at)
+        for name,point in ROOMS.items():
+            # Exact room navigation, including the handful of decorative steps
+            # that need a jump, is checked separately above.
+            if name in ("Hall of Elements","Courtyard","Arcanaeum","Midden Forge"):
+                self.assertIn(point,routes,name)
+        for x,y,z in routes:
+            if z==160:continue  # bridge joins the generated approach here
+            if 84<=x<=97 and 39<=y<=42 and at(x,y-1,z)=="stone_brick_slab":continue  # sloped study roofs
+            if (x,y,z) in ((97,40,20),(97,40,48)):continue  # study roof corner caps
+            if y==37 and x<138 and at(x,36,z)=="stone_bricks":continue  # exterior roof coping
+            for dx,dz in DIRS.values():
+                self.assertFalse(all(clear(at(x+dx,y+i,z+dz)) for i in range(-4,2)),
+                                 f"Open drop from {(x,y,z)} toward {(dx,dz)}")
+        rails={"jugcraft:college_balustrade","jugcraft:college_ivory_rail"}
+        for (x,y,z),s in self.cells.items():
+            if s["id"] not in rails:continue
+            self.assertNotEqual(at(x,y-1,z),"air")
+            for side,(dx,dz) in DIRS.items():
+                if at(x+dx,y,z+dz) in rails:self.assertEqual(s["properties"][side],"true")
+        for x in range(65,72):self.assertEqual(at(x,25,160),"air")
+
     def test_restricted_stair_and_garden(self):
         # Opening the two shelves exposes a landing with a right turn.
         for y in (25,26):

@@ -8,6 +8,7 @@ import home_services
 import home_faculty
 import home_secrets
 import home_echo
+import home_balcony
 from home_art import box, model, noise, paint, palette
 from blush_art import bar as b, cut, disk, ring
 
@@ -39,6 +40,7 @@ DESIGNS = [
     ("chess_study","Unfinished Chess Problem","dark_oak_slab birch_slab quartz blackstone paper","axe","facing"),
 ]
 CATALOG={"college_"+k:(name,ingredients,tool,1,family) for k,name,ingredients,tool,family in DESIGNS+home_archive.DESIGNS+home_services.DESIGNS+home_faculty.DESIGNS+home_secrets.DESIGNS+home_echo.DESIGNS}
+CATALOG.update(home_balcony.CATALOG)
 W="walnut"
 D="ebony"
 H="honey"
@@ -314,4 +316,4 @@ def models():
     for k in ("dorm_trunk","archive_drawers","herb_drawers"):
         pieces[k]=cupboard(k,False)
         pieces[k+"_open"]=cupboard(k,True)
-    return {**home_echo.models(),**home_secrets.models(),**home_faculty.models(),**home_services.models(),**home_archive.models(),**{"college_"+name:model(parts,W,gui=1.05) for name,parts in pieces.items()}}
+    return {**home_balcony.models(),**home_echo.models(),**home_secrets.models(),**home_faculty.models(),**home_services.models(),**home_archive.models(),**{"college_"+name:model(parts,W,gui=1.05) for name,parts in pieces.items()}}

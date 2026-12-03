@@ -69,6 +69,12 @@ def tool_tags(write, data):
 
 
     for registry in ("block","item"):
+        fences = data.parent/"minecraft/tags"/registry/"fences.json"
+        tag = json.loads(fences.read_bytes()) if fences.exists() else {"replace":False,"values":[]}
+        for name in home_college.home_balcony.RAILS:
+            if "jugcraft:"+name not in tag["values"]:
+                tag["values"].append("jugcraft:"+name)
+        write(fences,tag)
         beds = data.parent/"minecraft/tags"/registry/"beds.json"
         tag = json.loads(beds.read_bytes()) if beds.exists() else {"replace":False,"values":[]}
         if "jugcraft:teal_quilt_bed" not in tag["values"]:
@@ -91,6 +97,9 @@ def ref(name, facing="north"):
 
 
 def states(name, family):
+    if family=="balustrade":
+        return {"multipart":[{"apply":ref(name+"_post")}]+[
+            {"when":{f:"true"},"apply":ref(name+"_side",f)} for f in FACING_Y]}
     if family=="door":
         # Swing about the hinge. Turning a two-sided leaf swaps the handle edge.
         variants = {}
@@ -213,7 +222,8 @@ def generate(write, assets, data):
         ingredients = [i if ":" in i else "minecraft:"+i for i in ingredients.split()]
         filename = name+".json"
         state = states(name,family)
-        assert all(v["model"].removeprefix(home_art.ROOT) in pieces for v in state["variants"].values())
+        refs=(part["apply"] for part in state["multipart"]) if "multipart" in state else state["variants"].values()
+        assert all(v["model"].removeprefix(home_art.ROOT) in pieces for v in refs)
         write(assets/"blockstates"/filename,state)
         item = ref(name+"_lit" if family=="fire" else name)
         drops = loot(name)

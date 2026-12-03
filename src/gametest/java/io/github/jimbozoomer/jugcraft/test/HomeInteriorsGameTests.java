@@ -40,6 +40,25 @@ public final class HomeInteriorsGameTests {
                 new BlockHitResult(Vec3.atCenterOf(absolute),Direction.UP,absolute,false));
     }
 
+    @GameTest
+    public void collegeRailsConnectAndSeparate(GameTestHelper h) {
+        var p=new BlockPos(2,2,2);
+        var pair=p.east();
+        var level=h.getLevel();
+        h.setBlock(p,block("college_balustrade"));
+        h.setBlock(pair,block("college_ivory_rail"));
+        var pos=h.absolutePos(p);
+        var state=level.getBlockState(pos);
+        h.assertTrue(state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.EAST),
+                "Iron rail joins the ivory section");
+        h.assertTrue(state.getCollisionShape(level,pos).max(net.minecraft.core.Direction.Axis.Y)>=1.5,
+                "Fence height collision");
+        h.setBlock(pair,Blocks.AIR);
+        h.assertTrue(!level.getBlockState(pos).getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.EAST),
+                "Removal clears the arm");
+        h.succeed();
+    }
+
     @GameTest(maxTicks = 60)
     public void collegeStudyFurniture(GameTestHelper h) {
         BlockPos at = new BlockPos(2,2,2);

@@ -33,3 +33,9 @@ This third set adds 24 pieces. Pantry cupboards and linen lockers store items. B
 The original pixels and models live in `tools/home_college.py` alongside `tools/home_archive.py` and `tools/home_services.py`. The regular material and texture generators include them through Home Interiors. `tools/academy_residences.py` furnishes the existing shell, repairs three interrupted stair treads, protects both floor openings and preserves the original stations. Run `python tools/winterhold_academy.py` after a layout change and commit the regenerated template. Run `python -m unittest discover -s tools -p test_winterhold_academy.py`, HomeInteriorsGameTests and AcademyClientGameTests. The last test places a full copy in a disposable world and captures the rooms and outer roof.
 
 Only new placements receive the revised layout. Never paste the whole template over an occupied campus to refresh its furniture. The larger curriculum and remaining campus work are separate.
+
+## Terraces and stair rails
+
+The December pass adds two craftable, connecting fence styles and a brass star lantern. The current authored campus uses 583 dark posts around the terrace, 201 pale ones on upper floors and 63 post lights. A stone ledge extends each exposed stair to carry its rail. The bridge mouth stays open where the terrain generator takes over.
+
+The template generator follows walking cells from the court, includes steps and hand-openable passages and checks for gaps of at least four blocks. The regression test also checks neighboring post connections. Roof coping, sloping roof slabs and two study roof caps remain climbable. This is a route check on a template. Jumping, actual Survival collision and the join to generated terrain still merit a human walk. Only new placements change.

@@ -251,6 +251,14 @@ public final class AcademyClientGameTests implements FabricClientGameTest {
 				int bits=io.github.jimbozoomer.jugcraft.academy.AcademySecrets.discoveries(s.getPlayerList().getPlayers().getFirst());
 				if ((bits&7)!=7) throw new AssertionError("Missing campus phrase "+bits);
 			});
+			view(context,server,9.5,251.2,83.5,-136,19);
+			context.takeScreenshot("rails_west");
+			view(context,server,53.66,256.6,33.63,180,27);
+			context.takeScreenshot("rails_spiral");
+			view(context,server,149.45,261.44,35.5,141,18);
+			context.takeScreenshot("rails_gallery");
+			view(context,server,109.45,259.32,27.48,123,19);
+			context.takeScreenshot("rails_library");
 			// Finish with portraits in the actual rooms. Only pose the staff after
 			// the unscripted campus walkthrough has finished.
 			for (var f:io.github.jimbozoomer.jugcraft.academy.AcademyFaculty.ALL) {

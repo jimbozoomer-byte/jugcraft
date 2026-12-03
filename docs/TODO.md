@@ -657,7 +657,8 @@ Do not promote each small addition separately. [Release sequence](SERVER_RELEASE
 - [x] Add six roaming teachers, modeled teaching pieces and optional personal [field lessons](features/frostward-field-lessons.md). The wider curriculum is still open.
 - [x] [Open the restricted stacks and wake the Relic Hand](features/frostward-secrets.md) with personal journal discoveries and 16 craftable pieces (S02 and S07).
 - [x] Add the apprentice sewing nook, lost glassworker and playable Echo Vault with 18 pieces, plus a carved knuckle for the Hand. See [Frostward secrets](features/frostward-secrets.md) for S03, S04 and S08.
-- [ ] Continue the remaining campus edge review and larger curriculum plan.
+- [x] Guard public drop-offs on the outer terrace, teaching stairs and upper galleries. See [railings and remaining limits](features/frostward-residences.md#terraces-and-stair-rails).
+- [ ] Walk the campus in survival, including the generated bridge approach, and continue the larger curriculum plan.
 - [ ] Owner: configure Modrinth Server Project/address, stage files, exercise two-account joins/restart and native updating, choose deployment window and promote the tested release.
 - [ ] Custom JUGCRAFT main menu and main server Play button: wait until owner is awake, as requested.
 

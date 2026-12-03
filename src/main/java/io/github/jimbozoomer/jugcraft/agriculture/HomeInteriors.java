@@ -245,6 +245,10 @@ public final class HomeInteriors {
 
     private static void college() {
         Block oak=Blocks.DARK_OAK_PLANKS;
+        for (String name:new String[]{"college_balustrade","college_ivory_rail"})
+            ChristmasFurnishings.register(name,Blocks.IRON_BARS,net.minecraft.world.level.block.FenceBlock::new);
+        ChristmasFurnishings.register("college_post_light",Blocks.LANTERN,p ->
+                new FacingDecorationBlock(p.lightLevel(s -> 14),new double[]{3.5,0,3.5,12.5,13.6,12.5}));
         ChristmasFurnishings.register("college_draught",oak,AcademySecrets.DraughtCandle::new);
         ChristmasFurnishings.register("college_score",oak,AcademySecrets.Score::new);
         for (String half:new String[]{"sky","hem"})
