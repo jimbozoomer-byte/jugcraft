@@ -141,6 +141,31 @@ def waves(tones, period=8):
     return tile
 
 
+# Apple Cider Donut. The cake, toasted crust and pale sugar follow the
+# original DONUT and donut_item drawing in tools/cider_textures.py.
+MEALS["apple_cider_donut"] = {
+    "palette": {"D": "b87a3e", "L": "8a5426", "B": "693918", "G": "d99b54",
+                "H": "e9b970", "S": "e3ce9e", "W": "f4e8d0"},
+    "materials": {
+        "crust": {"base": "L", "shade": "B", "side": ["BBBBLLLLLLLLBBBB"]},
+        "cake": {"base": "D", "lit": "G", "shade": "L",
+                 "side": ["DDDDGGDDGGGGDDDD", "LLLLDDDDDDDLLLLL"]},
+        "cinnamon": {"base": "G", "lit": "H", "shade": "D", "side": ["DDDDDGSDGGSDDDDD"]},
+        "sugar": {"base": "W", "side": ["S" * 16]},
+    },
+    # Short arcs of pale sugar follow the crown, thinning toward the front.
+    "details": [
+        "", "", "", "",
+        "        S",
+        "         W",
+        "    S",
+        "           S",
+        "     W",
+        "",
+        "       S",
+    ],
+}
+
 # Bacon and Eggs: cooked_bacon.png and fried_egg.png.
 MEALS["bacon_and_eggs"] = {
     "palette": {"_": "714f0f", "K": "482222", "L": "794141", "R": "bf3b3b", "P": "ca6161", "F": "e08888",
@@ -326,6 +351,66 @@ MEALS["tomato_sauce"] = {
         "spoon": {"base": "S", "lit": "x", "shade": "s", "side": ["sSssSsssSssSsssS"]},
     },
     "details": [],
+}
+
+# Dumplings use the cream and toasted edges of dumplings.png, with cabbage_leaf.png greens.
+# The folds catch the light at the pinch. Short pale veins cross the exposed leaves at either end.
+MEALS["dumplings"] = {
+    "palette": {"w": "debb86", "p": "ebdac3", "L": "fff9f2", "d": "a3845d", "s": "956f26",
+                "g": "4d8c3b", "G": "3c713e", "v": "7ab244", "V": "aadb74"},
+    "materials": {
+        "leaf": {"base": "g", "lit": "v", "shade": "G", "side": ["GgGg" * 4]},
+        "wrapper": {"base": "p", "lit": "p", "shade": "w", "side": ["pwwp" * 4, "wwdw" * 4, "dsdd" * 4]},
+        "fold": {"base": "w", "lit": "p", "shade": "w", "side": ["wppw" * 4]},
+        "pinch": {"base": "L", "side": ["p" * 16]},
+    },
+    "details": [
+        "", "", "",
+        "     V",
+        "    v   V",
+        "     p w",
+        "    p w p",
+        "     vV",
+        "        V",
+        "       v   V",
+        "        w p",
+        "       p w p",
+        "        Vv",
+    ],
+}
+
+# corn_dog.png shows a bright yellow stripe on a darker fried shell.
+MEALS["corn_dog"] = {
+    "palette": {"c": "e1aa2b", "g": "ffca38", "b": "bd7319", "d": "894f23", "D": "603d22",
+                "y": "e7c017", "L": "f8e265", "s": "bd8d07", "t": "896727", "T": "493615"},
+    "materials": {
+        "stick": {"base": "t", "side": ["T" * 16]},
+        "crust": {"base": "c", "lit": "g", "shade": "b",
+                  "side": ["ccbccccb" * 2, "bbbcbbcb" * 2, "dddb" * 4, "D" * 16]},
+        "mustard": {"base": "y", "lit": "L", "shade": "y", "side": ["syyy" * 4]},
+    },
+    "details": [""] * 7 + ["     LL L", "       L  L"],
+}
+
+# barbecue_stick.png has a pale onion, two different roasts and red pepper between them.
+# The cut chicken uses cooked_chicken_cuts.png. Dark diagonal bars follow the grill across both pieces.
+MEALS["barbecue_stick"] = {
+    "palette": {"t": "896727", "T": "493615", "o": "b7ab9b", "O": "e9c396", "a": "968674", "A": "645a4e",
+                "c": "de9d7b", "C": "e6bea4", "b": "ac5d31", "B": "8b4420", "r": "cf4d3b", "R": "ff8073",
+                "p": "c0341f", "P": "941e33", "m": "713f2d", "M": "985c43", "d": "522f1f", "k": "2a160d"},
+    "materials": {
+        "stick": {"base": "t", "side": ["T" * 16]},
+        "onion": {"base": "o", "lit": "O", "shade": "a", "side": ["ooOa" * 4, "aaoo" * 4, "A" * 16]},
+        "chicken": {"base": "c", "lit": "C", "shade": "b", "side": ["ccbc" * 4, "bbBb" * 4, "B" * 16]},
+        "pepper": {"base": "r", "lit": "R", "shade": "p", "side": ["rrRp" * 4, "pppr" * 4, "P" * 16]},
+        "seared": {"base": "m", "lit": "M", "shade": "d", "side": ["Mmmd" * 4, "mmdd" * 4, "ddkd" * 4]},
+    },
+    "details": [""] * 6 + [
+        "     B  R k",
+        "      d    k",
+        "     C dR k k",
+        "      d   Mk",
+    ],
 }
 
 # Cornbread Stuffing: cornbread.png's golds and toasted browns, the herbs, cranberries and onion of the dish's icon.

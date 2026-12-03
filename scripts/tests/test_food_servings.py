@@ -5,6 +5,7 @@ from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'tools'))
 import food_servings as f
+import menu_meal_models
 import tabletop_drinks
 import cafe_drinks
 import orchard_table_drinks
@@ -23,6 +24,7 @@ SCULPTED_SERVINGS = {
     **dict.fromkeys(INDUSTRIAL_MUGS, tabletop_drinks.model),
     **dict.fromkeys(CAFE_SERVINGS, cafe_drinks.model),
     CAVERN_COCOA: orchard_table_drinks.model,
+    'apple_cider_donut': menu_meal_models.model,
 }
 
 class FoodServingAssets(unittest.TestCase):

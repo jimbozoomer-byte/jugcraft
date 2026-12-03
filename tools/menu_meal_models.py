@@ -1,7 +1,4 @@
-"""Sculpted models of eight placed menu meals (tools/menu.py), replacing tools/feast_meal_models.py's flat-colour
-templates for them (owner request, Group C placed-food remodels): Cornbread Stuffing, Vegetable Noodles, Squid Ink
-Pasta, Bacon and Eggs, Steak and Potatoes, Roasted Mutton Chops, Pasta with Meatballs and Tomato Sauce. Every other
-placed dish keeps its template (tools/menu_data.py dish_model).
+"""Sculpted tabletop food for the menu and the food-serving catalog.
 
 Each meal is its food built piece by piece on closed dishware:
 - dishware: a wooden or glazed plate (a foot, a floor and a rim one pixel high with stepped corners), a wooden bowl
@@ -146,6 +143,31 @@ def strand(x0, x1, z, y, angle, mat, width=0.6, height=0.3):
              skip=("down",))
 
 
+def apple_cider_donut():
+    # Each layer has four broad arcs joined by shorter corner pieces. Both
+    # edges of the ring roll inward toward the crown and the toasted base.
+    pieces = []
+    for bottom, top, outer, inner, material in (
+            (1.5, 2.0, 4, 1.75, "crust"),
+            (2.0, 3.5, 4.5, 1.25, "cake"),
+            (3.5, 4.25, 4, 1.75, "cinnamon")):
+        for lo, hi in ((8 - outer, 8 - inner), (8 + inner, 8 + outer)):
+            pieces.append(P((6, bottom, lo), (10, top, hi), material, down=True))
+            pieces.append(P((lo, bottom, 6), (hi, top, 10), material, down=True))
+        # The corners reach partway into the hole, leaving the plate visible.
+        corner_outer = outer - 1
+        corner_inner = inner - 0.5
+        corners = ((8 - corner_outer, 8 - corner_inner), (8 + corner_inner, 8 + corner_outer))
+        for x0, x1 in corners:
+            for z0, z1 in corners:
+                pieces.append(P((x0, bottom, z0), (x1, top, z1), material, down=True))
+
+    # Two clumps catch the light above the finer cinnamon sugar on the crust.
+    pieces.append(P((6, 4.25, 5), (7, 4.48, 6), "sugar"))
+    pieces.append(P((10, 4.25, 9), (11, 4.4, 10), "sugar"))
+    return pieces
+
+
 def bacon_and_eggs():
     """Two strips of bacon across the back, each in three pieces that rise and dip (a raised piece arches clear of the
     plate), and two fried eggs in front: round whites (two crossed thin boxes) and raised yolks."""
@@ -269,6 +291,67 @@ def tomato_sauce():
     ]
 
 
+def dumpling(x, z, floor, crown):
+    """A filled crescent with tucked tips and a pressed seam rising to one high pinch."""
+    return [
+        P((x + 1, floor, z), (x + 4, crown - .85, z + 3), "wrapper"),
+        P((x, floor, z + 1), (x + 5, crown - 1.25, z + 3), "wrapper"),
+        P((x, floor, z + 3), (x + 1, floor + .95, z + 4), "wrapper"),
+        P((x + 4, floor, z + 3), (x + 5, floor + 1.1, z + 4), "wrapper"),
+        P((x, crown - 1.25, z + 2), (x + 1, crown - .7, z + 3), "fold"),
+        P((x + 4, crown - 1.25, z + 2), (x + 5, crown - .85, z + 3), "fold"),
+        P((x + 1, crown - .85, z + 1), (x + 4, crown - .32, z + 2), "fold"),
+        P((x + 2, crown - .32, z + 1), (x + 3, crown, z + 2), "pinch"),
+    ]
+
+
+def dumplings():
+    """Two hand-folded dumplings, the taller one at the back, each resting on its own cabbage leaf."""
+    leaves = [
+        P((3, 1.5, 4), (10, 1.85, 7), "leaf"), P((4, 1.5, 3), (9, 1.85, 8), "leaf"),
+        P((6, 1.5, 9), (13, 1.75, 12), "leaf"), P((7, 1.5, 8), (12, 1.75, 13), "leaf"),
+    ]
+    return leaves + dumpling(4, 4, 1.85, 5.05) + dumpling(7, 9, 1.75, 4.45)
+
+
+def corn_dog():
+    """Rounded fried batter with a raised ribbon of mustard across the crown."""
+    pieces = [
+        P((1.15, 2.8, 7.5), (4, 3.6, 8.5), "stick"),
+        P((4, 2.15, 7), (5, 4.05, 9), "crust"),
+        P((5, 1.5, 7), (12, 4.6, 9), "crust"),
+        P((5, 2.05, 6), (12, 4, 7), "crust"),
+        P((5, 2.05, 9), (12, 4, 10), "crust"),
+        P((12, 2.55, 7), (13, 4.15, 9), "crust"),
+        P((13, 2.75, 7.5), (13.5, 3.6, 8.5), "crust"),
+    ]
+    for x, near, far, height in ((5, 7, 8, 4.82), (6, 7, 9, 4.95), (7, 8, 9, 5),
+                                 (8, 7, 9, 4.95), (9, 7, 8, 5), (10, 7, 9, 4.92), (11, 8, 9, 4.79)):
+        pieces.append(P((x, 4.6, near), (x + 1, height, far), "mustard"))
+    return pieces
+
+
+def barbecue_stick():
+    """A bent onion petal, two uneven pieces of grilled chicken and a folded strip of red pepper."""
+    return [
+        P((1.2, 2.85, 7.5), (14.6, 3.6, 8.5), "stick"),
+        P((4, 1.95, 7), (5, 4.05, 9), "onion"),
+        P((4, 2.55, 6), (5, 4.35, 7), "onion"),
+        P((4, 2.35, 9), (5, 3.8, 10), "onion"),
+        P((5, 1.5, 7), (8, 4.15, 9), "chicken"),
+        P((5, 2.1, 6), (7, 3.95, 7), "chicken"),
+        P((6, 1.95, 9), (8, 3.65, 10), "chicken"),
+        P((6, 4.15, 7), (8, 4.55, 9), "chicken"),
+        P((8, 1.85, 7), (9, 4.3, 10), "pepper"),
+        P((8, 2.4, 6), (10, 4.65, 7), "pepper"),
+        P((9, 2.3, 9), (10, 4.55, 10), "pepper"),
+        P((9, 1.5, 7), (13, 4.25, 9), "seared"),
+        P((10, 1.8, 6), (13, 4, 7), "seared"),
+        P((10, 2, 9), (12, 4.45, 10), "seared"),
+        P((10, 4.25, 7), (12, 4.95, 9), "seared"),
+    ]
+
+
 def cornbread_stuffing():
     """Cornbread stuffing baked in the skillet: a bed of crumbs with toasted cornbread cubes of every size heaped on it,
     some turned askew, cranberries, sage leaves and a slice of mushroom."""
@@ -287,10 +370,14 @@ def cornbread_stuffing():
 
 
 MEALS = {
+    "apple_cider_donut": {"dish": "glazed_plate", "food": apple_cider_donut},
     "cornbread_stuffing": {"dish": "skillet", "food": cornbread_stuffing, "bed": ((4, 1, 5), (12, 2.6, 13), "crumb")},
     "vegetable_noodles": {"dish": "bowl", "food": vegetable_noodles, "bowl": (2, 14, 4.0, 3.4, "noodles")},
     "squid_ink_pasta": {"dish": "glazed_plate", "food": squid_ink_pasta},
     "bacon_and_eggs": {"dish": "wood_plate", "food": bacon_and_eggs},
+    "dumplings": {"dish": "wood_plate", "food": dumplings},
+    "corn_dog": {"dish": "glazed_plate", "food": corn_dog, "turn": 22.5},
+    "barbecue_stick": {"dish": "glazed_plate", "food": barbecue_stick, "turn": 45},
     "steak_and_potatoes": {"dish": "wood_plate", "food": steak_and_potatoes},
     "roasted_mutton_chops": {"dish": "wood_plate", "food": roasted_mutton_chops},
     "pasta_with_meatballs": {"dish": "glazed_plate", "food": pasta_with_meatballs},
@@ -320,7 +407,7 @@ def food_elements(name, pieces):
         for face in FACES:
             if face in p.get("skip", ()):
                 continue
-            if face == "down" and not (p.get("down") or turned):
+            if face == "down" and not (p.get("down") or turned or MEALS[name].get("turn")):
                 continue
             if face == "up" and (not turned or p.get("top") == "pos"):
                 e["faces"]["up"] = {"texture": "#food", "uv": [x0, z0, x1, z1]}
@@ -436,9 +523,26 @@ def textures_and_elements(name):
     """(texture keys -> texture names under block/, the finished, closed elements) of a remodelled meal."""
     meal = MEALS[name]
     dish, _ = dish_elements(name)
-    elements = dish + food_elements(name, pieces(name))
+    food = food_elements(name, pieces(name))
+    if "turn" in meal:
+        # Settle every seam in local coordinates while the closure pass can still see adjoining boxes.
+        # The rigid turn carries the painted faces and their coverage together.
+        model_writer.finish_closed(food)
+        drop_buried(food)
+        for piece in food:
+            piece["rotation"] = {"angle": meal["turn"], "axis": "y", "origin": [8, 0, 8]}
+    elements = dish + food
     model_writer.finish_closed(elements)
     drop_buried(elements)
     model_writer.finish_elements(elements)
     kind = "bowl" if meal["dish"].startswith("bowl") else meal["dish"]
     return {"food": f"{name}_top", "food_side": f"{name}_side", **DISH_TEXTURES[kind]}, elements
+
+
+def model(name, particle):
+    """Both placement systems use the same dishware and keep the item's own particle sprite."""
+    textures, elements = textures_and_elements(name)
+    return {"parent": "minecraft:block/block",
+            "textures": {"particle": particle, "dish": particle,
+                         **{key: f"jugcraft:block/{value}" for key, value in textures.items()}},
+            "elements": elements}

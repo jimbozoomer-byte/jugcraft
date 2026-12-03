@@ -1,6 +1,6 @@
 # Placed-food remodels: eight plated meals sculpted on real dishware
 
-The eight plated meals below were verified with offline renders and repository checks. The December tabletop drinks have a [separate implementation and verification record](#tabletop-drinks).
+The eight plated meals below were verified with offline renders and repository checks. See also the December [tabletop drinks](#tabletop-drinks) and [bakery and café servings](#bakery-and-café-servings).
 Proposal issue: none; requested directly by the owner (Group C, "High-quality placed-food remodels, all eight").
 Owner: @jimbozoomer-byte
 Target milestone and tier: unchanged from [the menu](the-menu.md) (Milestone 3, Discovery tier); this is an art change only.
@@ -190,3 +190,28 @@ OpenAI Codex (GPT-6) modeled these drinks against their inventory illustrations.
 The Minecraft 26.3 client photographed all six drinks up close and in all four directions, including views through a glass shelf from below. The Survival test placed and retrieved each drink, checked the rotated dish outlines, tested milk against poison and checked the named chocolate bottle after pickup. All 413 catalog entries passed the placement and pickup test.
 
 A separate in-game check cooked the corn drink over a campfire and verified the five crafting results, including the four bottles of milk per batch. The Python food tests check that every omitted face on these models is fully covered, including the narrow steps at the milk bottle's shoulder.
+
+## Bakery and café servings
+
+Crouch and use a serving on a solid tabletop to set it down. Use an empty main hand to pick it up. Each single cookie comes with a small glazed saucer. To mix several cookies on one plate, set down a kitchen plate first and [add cookies to its three spots](winter-building-kits.md#cookie-assortments-and-christmas-candy-bowls).
+
+| Food | Table setting | Recipe |
+| --- | --- | --- |
+| Honey Cookie | Golden biscuit with four raised drops of honey | 2 wheat and 1 honey bottle make 4 |
+| Sweet Berry Cookie | Browned biscuit with four uneven red berry pieces | 2 wheat and 3 sweet berries make 4 |
+| Apple Cider Donut | Toasted ring with a cinnamon-sugar crown. The glazed plate shows through the center. | 2 wheat, 1 sugar, 1 egg and 1 Sweet Cider make 4 |
+| Dumplings | Two pleated dumplings on cabbage leaves on a wooden plate | Cook Wheat Dough, Minced Beef, a cabbage leaf and an onion in the Cooking Pot for 10 seconds to make 2 servings |
+| Corn Dog | Golden batter with a raised mustard zigzag and a wooden handle | A stick, Cornbread Batter and a cooked porkchop |
+| Barbecue Stick | Grilled chicken, red pepper and onion threaded onto a skewer | A stick, Cooked Chicken Cuts, a pepper and an onion |
+
+Use the crafting grid for everything except the dumplings. The Corn Dog here is the base recipe. Adding a tomato crafts the separate Classic Corn Dog.
+
+### Modeling notes
+
+OpenAI Codex (GPT-6) added these servings. The single cookies use the same geometry, size, topping placement and textures as the honey and sweet berry slots on the assorted plate. Only the dish scales down. The eight-pixel saucer has a lower rim so the browned edge shows. Edit the shared cookies in `tools/cookie_plate_art.py`. Their colors come from the owner's `honey_cookie.png` and `sweet_berry_cookie.png` in `Blocks/farming and food textures`.
+
+The other four servings use the shared dishware and paired 16 × 16 top and side textures in `tools/menu_meal_models.py` and `tools/menu_meal_textures.py`. The doughnut follows the cinnamon-sugar drawing in `tools/cider_textures.py`. It uses the food-serving catalog, which stores the individual item and its components.
+
+The savory dishes follow the owner's `dumplings.png`, `corn_dog.png` and `barbecue_stick.png` in the same food artwork folder. The leaves and grilled chicken use colors from `cabbage_leaf.png` and `cooked_chicken_cuts.png`. Each skewer turns as a unit on its glazed plate so the painted details follow the food.
+
+**Awaiting batch testing.** The models and textures have been generated. The owner requested that we group regeneration checks, artwork checks, builds, renders and Minecraft testing with the larger food batch. The [food TODO](../TODO.md) tracks that work.

@@ -15,7 +15,7 @@ from PIL import Image
 class FeastPresentationTests(unittest.TestCase):
     def test_meal_faces_use_opaque_texels_and_fit_their_collision(self):
         for name, spec in menu.all_placed().items():
-            # The eight sculpted meals (tools/menu_meal_models.py, November 2026) have their own test below: their
+            # The sculpted meals (tools/menu_meal_models.py) have their own test below: their
             # buried faces are left out and they use their own textures, not single texels of the icon.
             if spec[0] not in ('bowl', 'plate') or name in menu_meal_models.MEALS:
                 continue
@@ -38,16 +38,22 @@ class FeastPresentationTests(unittest.TestCase):
                 self.assertEqual(json.loads(saved.read_text(encoding='utf-8')), model)
 
     def test_sculpted_meals_fit_their_collision_and_draw_only_opaque_texels(self):
-        """The eight sculpted meals (docs/features/placed-food-remodels.md): every box is real and inside the block, no
+        """The sculpted meals (docs/features/placed-food-remodels.md): every box is real and inside the block, no
         higher than the dish's collision (bowl 6.5, plate 5.5), keeps at least one face (buried faces are left out),
         draws only opaque texels of a texture that exists, and the saved model is the generator's."""
         textures = ROOT / 'src/main/resources/assets'
         placed = menu.all_placed()
-        for name in menu_meal_models.MEALS:
+        saucers = {name for name, spec in placed.items() if spec[0] == 'saucer'}
+        for name in sorted(menu_meal_models.MEALS.keys() | saucers):
             with self.subTest(meal=name):
-                self.assertIn(name, placed)
-                height = 6.5 if placed[name][0] == 'bowl' else 5.5
-                model = menu_data.dish_model(name)
+                if name in placed:
+                    path = name
+                    height = {'bowl': 6.5, 'plate': 5.5, 'saucer': 3.0}[placed[name][0]]
+                    model = menu_data.dish_model(name)
+                else:
+                    path = 'food_serving/jugcraft/' + name
+                    height = 5.5
+                    model = menu_meal_models.model(name, 'jugcraft:block/food_serving_material/jugcraft/' + name)
                 for element in model['elements']:
                     self.assertTrue(all(a < b for a, b in zip(element['from'], element['to'])), element)
                     self.assertGreaterEqual(min(element['from']), 0)
@@ -67,7 +73,7 @@ class FeastPresentationTests(unittest.TestCase):
                         for x in range(int(min(u0, u1) * scale), max(int(min(u0, u1) * scale) + 1, int(max(u0, u1) * scale))):
                             for y in range(int(min(v0, v1) * scale), max(int(min(v0, v1) * scale) + 1, int(max(v0, v1) * scale))):
                                 self.assertEqual(image.getpixel((min(x, image.width - 1), min(y, image.width - 1)))[3], 255, (ref, x, y))
-                saved = ROOT / 'src/main/resources/assets/jugcraft/models/block' / (name + '.json')
+                saved = textures / 'jugcraft/models/block' / (path + '.json')
                 self.assertEqual(json.loads(saved.read_text(encoding='utf-8')), model)
 
     def test_linen_cloth_only_has_end_drapes_at_exposed_ends(self):

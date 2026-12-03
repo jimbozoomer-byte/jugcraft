@@ -55,6 +55,7 @@ Pick the dish that lets the food read, and keep it the same across dishes that s
 | --- | --- | --- |
 | **Wooden plate** (`plate()` on `meal_wood_*`) | <ul><li>A foot.</li><li>A floor at 1.5 with stepped corners.</li><li>A rim one pixel high (top at 2.5), 12 across.</li><li>The rim lined inside.</li></ul> | The default: the owner's icons show their meals on wood. |
 | **Glazed plate** (`plate()` on `meal_glazed_*`) | <ul><li>The same plate.</li><li>The cream and blue of Jugcraft's own Plate.</li></ul> | Food that would vanish on wood (squid-ink pasta), and saucy pasta. |
+| **Cookie saucer** (`cookie_plate_art.single_cookie`) | An eight-pixel glazed dish with a low lip. | A single cookie. Reuse the assorted plate's cookie geometry, size and textures. |
 | **Wooden bowl** (`bowl()`) | <ul><li>A foot and a body.</li><li>Walls that flare as they rise, each ring overhanging the one below, the corners stepped.</li><li>Lined inside.</li><li>The contents fill it as a cap below the rim.</li></ul> | Soups, sauces, noodles: anything in liquid or heaped deep. |
 | **Glass or pewter mug** | A foot, stepped body, raised rim and open handle. Fill to just below the lip, or line the inside down to the floor of an empty mug. | [Hot Cocoa, coffee and beer](features/placed-food-remodels.md#tabletop-drinks). Pick the glaze, fill color and toppings from the drink's own artwork. |
 | **An existing vessel** | The owner's own model, for example the Skillet, unchanged, shortened only to stay inside the outline. | Food that is cooked and served in its pan. |
@@ -118,7 +119,7 @@ Each dish wears two textures of its own, as the owner's Shepherd's Pie does: `<d
 
 - **Model:** add the dish to `MEALS` in `tools/menu_meal_models.py`: its dish, its food function, and a bowl's contents or a pan's bed.
 - **Textures:** add its palette, materials and details to `MEALS` in `tools/menu_meal_textures.py`, with the source drawing named in a comment.
-- **Routing:** `tools/menu_data.py` `dish_model` sends every dish listed there to the sculpted path. Everything else keeps its template in `tools/feast_meal_models.py`.
+- Both `tools/menu_data.py` and `tools/food_servings.py` use `menu_meal_models.model` for sculpted meals in their respective catalogs. Keep each food in its existing placement system. For single cookies, use the saucer with the matching flavor in `tools/cookie_plate_art.py`.
 - **Regeneration:** `tools/generate_material_data.py` writes the models and `tools/generate_textures.py` the textures. Never hand-edit the generated JSON or PNG.
 - **Nothing else changes in a remodel:** IDs, blockstates, recipes, food values, eating, setting down and drops.
   - Portion stages would need Java and blockstate changes. They are a separate feature.

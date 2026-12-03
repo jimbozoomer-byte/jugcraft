@@ -45,6 +45,7 @@ public class PlacedDishBlock extends Block {
 		SERVING(Block.box(1.0, 0.0, 1.0, 15.0, 14.0, 15.0)),
 		BOWL(Block.box(3.0, 0.0, 3.0, 13.0, 6.5, 13.0)),
 		PLATE(Block.box(1.0, 0.0, 1.0, 15.0, 5.5, 15.0)),
+		SAUCER(Block.box(4.0, 0.0, 4.0, 12.0, 3.0, 12.0)),
 		STACK(Block.box(3.0, 0.0, 3.0, 13.0, 6.0, 13.0)),
 		FLAT(Block.box(1.0, 0.0, 1.0, 15.0, 1.0, 15.0)),
 		MUG(Block.box(4.0, 0.0, 5.0, 12.0, 6.5, 11.0)),

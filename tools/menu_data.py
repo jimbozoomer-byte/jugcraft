@@ -5,6 +5,7 @@ Templates (tools/menu.py DISHES "model"; a face's uv is where that part is drawn
 - bowl: the owner's small soup bowl: a foot, the bowl's band, a rim, the soup inside below the rim, and a heap of what
   is in it (`heap` pixels high), the soup's top read from `content` on the icon.
 - plate: the owner's wide plate-bowl, the meal heaped on it.
+- saucer: one cookie from the assorted plate, centered on a smaller glazed dish.
 - stack: a sandwich or burger: one box from `lo` to `hi`, its top read from `top` and its sides from `side`.
 - flat: the icon extruded one pixel, lying flat, as a dropped item lies (one element for each run of opaque pixels).
 - stand: the upright icon for Glow Berry Custard, facing the way it was set down.
@@ -167,20 +168,17 @@ DRINK_MODELS = {"mug": tabletop_drinks.model, "tankard": cafe_drinks.model,
 
 def dish_model(name):
     template, *params = menu.all_placed()[name]
+    texture = rid(f"block/menu/{name}")
+    if template == "saucer":
+        import cookie_plate_art
+        return cookie_plate_art.single_cookie(name.removesuffix("_cookie"), texture)
     if template in DRINK_MODELS:
-        texture = rid(f"block/menu/{name}")
         vessel = DRINK_MODELS[template](name, texture)
         vessel["textures"]["dish"] = texture
         return vessel
     import menu_meal_models
     if name in menu_meal_models.MEALS:
-        # Sculpted on its dishware in its own textures (tools/menu_meal_models.py); the owner's icon stays the dish's
-        # particle texture.
-        textures, elements = menu_meal_models.textures_and_elements(name)
-        texture = rid(f"block/menu/{name}")
-        return {"parent": "minecraft:block/block",
-                "textures": {"particle": texture, "dish": texture, **{key: rid(f"block/{value}") for key, value in textures.items()}},
-                "elements": elements}
+        return menu_meal_models.model(name, texture)
     if template in ('bowl', 'plate'):
         from feast_meal_models import elements as meal_elements
         elements = meal_elements(name, template, icon(name), heap=(params[0] if params else {}).get('heap', 0))
@@ -188,7 +186,6 @@ def dish_model(name):
         elements = TEMPLATES[template](name, **(params[0] if params else {}))
     from model_writer import finish_elements
     finish_elements(elements)
-    texture = rid(f"block/menu/{name}")
     return {"parent": "minecraft:block/block", "textures": {"particle": texture, "dish": texture}, "elements": elements}
 
 
