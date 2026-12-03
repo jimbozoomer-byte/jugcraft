@@ -19599,5 +19599,353 @@
       "jugcraft:newest/supps/entity/pignata/pignata_burst_1",
       "jugcraft:newest/supps/entity/pignata/pignata_burst_2"
     ]
+  },
+  "diesel.co2_horn": {
+    "subtitle": "subtitles.jugcraft.diesel.co2_horn",
+    "sounds": [
+      {
+        "name": "jugcraft:diesel/co2_horn",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "diesel.co2_discharge": {
+    "subtitle": "subtitles.jugcraft.diesel.co2_discharge",
+    "sounds": [
+      {
+        "name": "jugcraft:diesel/co2_discharge",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "restroom.toilet_flush": {
+    "subtitle": "subtitles.jugcraft.restroom.toilet_flush",
+    "sounds": [
+      {
+        "name": "jugcraft:restroom/toilet_flush",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "restroom.urinal_flush": {
+    "subtitle": "subtitles.jugcraft.restroom.urinal_flush",
+    "sounds": [
+      {
+        "name": "jugcraft:restroom/urinal_flush",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "restroom.faucet": {
+    "subtitle": "subtitles.jugcraft.restroom.faucet",
+    "sounds": [
+      {
+        "name": "jugcraft:restroom/faucet",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "restroom.hand_dryer": {
+    "subtitle": "subtitles.jugcraft.restroom.hand_dryer",
+    "sounds": [
+      {
+        "name": "jugcraft:restroom/hand_dryer",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "control_room.annunciator": {
+    "subtitle": "subtitles.jugcraft.control_room.annunciator",
+    "sounds": [
+      {
+        "name": "jugcraft:control_room/annunciator",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "yard.breaker": {
+    "subtitle": "subtitles.jugcraft.yard.breaker",
+    "sounds": [
+      {
+        "name": "jugcraft:yard/breaker",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "yard.arc": {
+    "subtitle": "subtitles.jugcraft.yard.arc",
+    "sounds": [
+      {
+        "name": "jugcraft:yard/arc",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "yard.hum": {
+    "subtitle": "subtitles.jugcraft.yard.hum",
+    "sounds": [
+      {
+        "name": "jugcraft:yard/hum",
+        "attenuation_distance": 18
+      }
+    ]
+  },
+  "yard.gong": {
+    "subtitle": "subtitles.jugcraft.yard.gong",
+    "sounds": [
+      {
+        "name": "jugcraft:yard/gong",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "restroom.shower": {
+    "subtitle": "subtitles.jugcraft.restroom.shower",
+    "sounds": [
+      {
+        "name": "jugcraft:restroom/shower",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "plasma_rifle.fire": {
+    "subtitle": "subtitles.jugcraft.plasma_rifle.fire",
+    "sounds": [
+      {
+        "name": "jugcraft:crew/plasma_rifle_fire",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "plasma_bolt.hit": {
+    "subtitle": "subtitles.jugcraft.plasma_bolt.hit",
+    "sounds": [
+      {
+        "name": "jugcraft:crew/plasma_bolt_hit"
+      }
+    ]
+  },
+  "plasma_baton.ignite": {
+    "subtitle": "subtitles.jugcraft.plasma_baton.ignite",
+    "sounds": [
+      {
+        "name": "jugcraft:crew/plasma_baton_ignite",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "plasma_baton.hum": {
+    "subtitle": "subtitles.jugcraft.plasma_baton.hum",
+    "sounds": [
+      {
+        "name": "jugcraft:crew/plasma_baton_hum",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "plasma_baton.swing": {
+    "subtitle": "subtitles.jugcraft.plasma_baton.swing",
+    "sounds": [
+      {
+        "name": "jugcraft:crew/plasma_baton_swing1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "jugcraft:crew/plasma_baton_swing2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "plasma_baton.hit": {
+    "subtitle": "subtitles.jugcraft.plasma_baton.hit",
+    "sounds": [
+      {
+        "name": "jugcraft:crew/plasma_baton_hit1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "jugcraft:crew/plasma_baton_hit2",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "plasma_baton.off": {
+    "subtitle": "subtitles.jugcraft.plasma_baton.off",
+    "sounds": [
+      {
+        "name": "jugcraft:crew/plasma_baton_off",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "plasma_baton.catch": {
+    "subtitle": "subtitles.jugcraft.plasma_baton.catch",
+    "sounds": [
+      {
+        "name": "jugcraft:crew/plasma_baton_catch",
+        "attenuation_distance": 8
+      }
+    ]
+  },
+  "crew_ship.entry": {
+    "subtitle": "subtitles.jugcraft.crew_ship.entry",
+    "sounds": [
+      {
+        "name": "jugcraft:crew_ship/entry",
+        "attenuation_distance": 800,
+        "stream": true
+      }
+    ]
+  },
+  "crew_ship.thrust": {
+    "subtitle": "subtitles.jugcraft.crew_ship.thrust",
+    "sounds": [
+      {
+        "name": "jugcraft:crew_ship/thrust",
+        "attenuation_distance": 320,
+        "stream": true
+      }
+    ]
+  },
+  "crew_ship.idle": {
+    "subtitle": "subtitles.jugcraft.crew_ship.idle",
+    "sounds": [
+      {
+        "name": "jugcraft:crew_ship/idle",
+        "attenuation_distance": 64,
+        "stream": true
+      }
+    ]
+  },
+  "crew_ship.liftoff": {
+    "subtitle": "subtitles.jugcraft.crew_ship.liftoff",
+    "sounds": [
+      {
+        "name": "jugcraft:crew_ship/liftoff",
+        "attenuation_distance": 800,
+        "stream": true
+      }
+    ]
+  },
+  "crew_ship.ramp": {
+    "subtitle": "subtitles.jugcraft.crew_ship.ramp",
+    "sounds": [
+      {
+        "name": "minecraft:tile/piston/out",
+        "pitch": 0.55,
+        "volume": 0.9,
+        "attenuation_distance": 24
+      },
+      {
+        "name": "minecraft:tile/piston/in",
+        "pitch": 0.55,
+        "volume": 0.9,
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "crew_ship.door_gun_motor": {
+    "subtitle": "subtitles.jugcraft.crew_ship.door_gun_motor",
+    "sounds": [
+      {
+        "name": "jugcraft:crew_ship/door_gun_motor",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "drop_pod.retro": {
+    "subtitle": "subtitles.jugcraft.drop_pod.retro",
+    "sounds": [
+      {
+        "name": "jugcraft:drop_pod/retro",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "drop_pod.impact": {
+    "subtitle": "subtitles.jugcraft.drop_pod.impact",
+    "sounds": [
+      {
+        "name": "jugcraft:drop_pod/impact_0",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "jugcraft:drop_pod/impact_1",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "jugcraft:drop_pod/impact_2",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "drop_pod.hatch": {
+    "subtitle": "subtitles.jugcraft.drop_pod.hatch",
+    "sounds": [
+      {
+        "name": "jugcraft:drop_pod/hatch",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "drop_pod.selfdestruct": {
+    "subtitle": "subtitles.jugcraft.drop_pod.selfdestruct",
+    "sounds": [
+      {
+        "name": "jugcraft:drop_pod/selfdestruct",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "drop_pod.mark": {
+    "subtitle": "subtitles.jugcraft.drop_pod.mark",
+    "sounds": [
+      {
+        "name": "jugcraft:drop_pod/mark",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "drop_pod.roar_far": {
+    "subtitle": "subtitles.jugcraft.drop_pod.roar_far",
+    "sounds": [
+      {
+        "name": "jugcraft:drop_pod/roar_far",
+        "attenuation_distance": 2000,
+        "stream": true
+      }
+    ]
+  },
+  "drop_pod.roar_near": {
+    "subtitle": "subtitles.jugcraft.drop_pod.roar_near",
+    "sounds": [
+      {
+        "name": "jugcraft:drop_pod/roar_near",
+        "attenuation_distance": 2000,
+        "stream": true
+      }
+    ]
+  },
+  "drop_pod.boom": {
+    "subtitle": "subtitles.jugcraft.drop_pod.boom",
+    "sounds": [
+      {
+        "name": "jugcraft:drop_pod/boom",
+        "attenuation_distance": 2000,
+        "pitch": 0.92,
+        "stream": true
+      },
+      {
+        "name": "jugcraft:drop_pod/boom",
+        "attenuation_distance": 2000,
+        "stream": true
+      },
+      {
+        "name": "jugcraft:drop_pod/boom",
+        "attenuation_distance": 2000,
+        "pitch": 1.08,
+        "stream": true
+      }
+    ]
   }
 }

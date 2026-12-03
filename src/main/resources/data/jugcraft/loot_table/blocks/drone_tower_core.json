@@ -6,7 +6,16 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "jugcraft:drone_tower_core"
+          "name": "jugcraft:drone_tower_core",
+          "modifier": [
+            {
+              "type": "minecraft:copy_components",
+              "source": "block_entity",
+              "include": [
+                "jugcraft:tower_store"
+              ]
+            }
+          ]
         }
       ],
       "condition": {

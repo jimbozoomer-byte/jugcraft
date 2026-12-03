@@ -58,6 +58,13 @@
     "jugcraft:rose_glass",
     "jugcraft:ancient_altar",
     "jugcraft:nouveau_dim_boundary",
+    "jugcraft:big_map_table",
+    "jugcraft:big_map_table_part",
+    "jugcraft:holo_command_table",
+    "jugcraft:holo_emitter",
+    "jugcraft:holo_projector",
+    "jugcraft:holo_projector_part",
+    "jugcraft:holo_table",
     "jugcraft:factoryworks_medium_fan"
   ]
 }

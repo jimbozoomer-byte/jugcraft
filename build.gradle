@@ -88,6 +88,12 @@ dependencies {
 			}
 		}
 	}
+	// The flat screen TVs' video decoder (client/tv/TvFfmpeg.java): compile-only. Each game fetches JavaCV and Bytedeco's
+	// LGPL FFmpeg build from Maven Central the first time it plays a TV (client/tv/TvCodec.java, the same versions), so
+	// no third-party jar is nested in Jugcraft's (docs/FRAMEWORKS.md, docs/features/flat-screen-tv.md).
+	clientCompileOnly("org.bytedeco:javacv:1.5.14") { transitive = false }
+	clientCompileOnly("org.bytedeco:javacpp:1.5.14") { transitive = false }
+	clientCompileOnly("org.bytedeco:ffmpeg:8.1.2-1.5.14") { transitive = false }
 }
 
 def compileUpdateHelper = tasks.register('compileUpdateHelper', JavaCompile) {
@@ -254,14 +260,17 @@ tasks.named("runClientGameTest") {
 // -PclientTestShard=<n> -PclientTestShards=<count> keeps the classes at positions n, n + count, n + 2 * count ... of
 // it. Without them every class runs. Server game tests are never split.
 def clientTests = providers.gradleProperty("clientTests").getOrElse("")
+def serverTests = providers.gradleProperty("serverTests").getOrElse("")
 // The complete content/biome suite needs the same practical heap floor as a modded client.
 // Bound both test JVMs explicitly: the full server suite also retains substantial
 // world state. Fail on exhaustion so CI preserves the cause instead of hanging.
 // The server suite runs its tests fifty at once; its last batch (the Jimtafacts network, survival, collection and
 // storage classes together) outgrew 4G when the garden cohort filled it (3251 tests, PR #526), so it has 6G.
+// -PtestHeap=<size> (12G, say) gives both test JVMs more: the full server suite on a big modpack tree can need it.
+def testHeap = providers.gradleProperty("testHeap").getOrElse("6G")
 tasks.matching { it.name in ["runGameTest", "runClientGameTest"] }.configureEach {
 	// Both expanded server batches and rendered biome tours need the measured headroom.
-	maxHeapSize = "6G"
+	maxHeapSize = testHeap
 	jvmArgs "-XX:+ExitOnOutOfMemoryError"
 }
 // Opt-in measurements (docs/features/server-load-benchmark.md); CI never sets these, and the benchmark tests pass at once.
@@ -373,7 +382,29 @@ tasks.named("processGametestResources", ProcessResources) {
 	}
 }
 
+// Local feature work can select whole server test classes without constructing every unrelated arena.
+// Omission preserves the full CI suite, and unknown class names fail instead of silently skipping tests.
+tasks.named("processGametestResources", ProcessResources) {
+	inputs.property("serverTests", serverTests)
+	doLast { task ->
+		if (serverTests.isEmpty()) return
+		File manifest = new File(task.destinationDir, "fabric.mod.json")
+		def json = new groovy.json.JsonSlurper().parse(manifest)
+		Set<String> wanted = serverTests.split(",").collect { it.trim() }.findAll { !it.isEmpty() } as Set
+		List<String> mine = json.entrypoints["fabric-gametest"].findAll { wanted.contains(it.substring(it.lastIndexOf('.') + 1)) }
+		Set<String> unknown = wanted - (mine.collect { it.substring(it.lastIndexOf('.') + 1) } as Set)
+		if (!unknown.isEmpty()) throw new GradleException("serverTests names classes the test mod does not list: ${unknown}")
+		json.entrypoints["fabric-gametest"] = mine
+		def ordered = new LinkedHashMap([schemaVersion: json.schemaVersion])
+		ordered.putAll(json)
+		manifest.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(ordered))
+		task.logger.lifecycle("Server game tests: ${mine}")
+	}
+}
+
 tasks.register('gameTestMetadataTest', JavaExec) {
+	// (A -PserverTests selection keeps only some server classes on purpose: the check is for the full list.)
+	onlyIf { serverTests.isEmpty() }
 	dependsOn tasks.named('testClasses'), tasks.named('processGametestResources')
 	classpath = sourceSets.test.runtimeClasspath
 	mainClass = 'io.github.jimbozoomer.jugcraft.build.GameTestMetadataTests'
