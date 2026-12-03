@@ -3,6 +3,8 @@ package io.github.jimbozoomer.jugcraft.town;
 import java.util.EnumSet;
 import java.util.UUID;
 import org.jspecify.annotations.Nullable;
+import io.github.jimbozoomer.jugcraft.academy.AcademyFaculty;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -65,6 +67,22 @@ public class Townsfolk extends PathfinderMob {
 	private String role = "townsfolk";
 	private String shop = "";
 	private BlockPos home = BlockPos.ZERO;
+	private List<BlockPos> academyRoute = List.of();
+
+	public void academyRoute(List<BlockPos> stops) {
+		academyRoute = AcademyFaculty.byRole(role) != null && stops.size() == 4 && stops.getFirst().equals(home)
+				&& stops.stream().allMatch(p -> p.closerThan(home,16)) ? List.copyOf(stops) : List.of();
+	}
+
+	public BlockPos facultyStop(TownRoutine.Period when) {
+		if (academyRoute.isEmpty()) return home;
+		return academyRoute.get(switch (when) {
+			case MORNING -> 0;
+			case WORK -> 1;
+			case EVENING -> 2;
+			case NIGHT -> 3;
+		});
+	}
 	private int spot = -1;
     int civicPost;
 	private int lastTalk;
@@ -169,6 +187,8 @@ public class Townsfolk extends PathfinderMob {
 			case "shopkeeper" -> shop.equals("florist") ? new ItemStack(Items.POPPY) : ItemStack.EMPTY;
 			default -> ItemStack.EMPTY;
 		};
+		var faculty = AcademyFaculty.byRole(role);
+		if (faculty != null) hand = new ItemStack(faculty.carried);
 		setItemSlot(EquipmentSlot.MAINHAND, hand);
 		setDropChance(EquipmentSlot.MAINHAND, 0.0F);
 		setDropChance(EquipmentSlot.HEAD, 0.0F);
@@ -300,6 +320,7 @@ public class Townsfolk extends PathfinderMob {
 
 	/** Where they belong now: work by day, their gathering in the evening, their bed (or where they rest) at night. */
 	public BlockPos anchor() {
+		if (!academyRoute.isEmpty()) return facultyStop(period());
         var civic=DistrictResidents.post(civicPost);
         if(civic!=null) return DistrictResidents.patrolAnchor(this,civic);
 		// A guest's activity (an outing, a visit, a ceremony) holds it at the activity's place until it ends.
@@ -330,6 +351,7 @@ public class Townsfolk extends PathfinderMob {
 
 	/** How far from {@link #anchor()} they wander now. */
 	public int placeRange() {
+		if (!academyRoute.isEmpty()) return 1;
 		TownRoutine.Places mine = places();
 		if (mine == null) {
 			return range();
@@ -484,6 +506,11 @@ public class Townsfolk extends PathfinderMob {
             TownMentors.consult(server, this);
             return InteractionResult.SUCCESS;
         }
+		var faculty = AcademyFaculty.byRole(role);
+		if (faculty != null) {
+			faculty.consult(server,this);
+			return InteractionResult.SUCCESS;
+		}
 		if (role.equals("academy_radiance")) {
 			io.github.jimbozoomer.jugcraft.academy.JugcraftAcademy.consult(server);
 			return InteractionResult.SUCCESS;
@@ -551,6 +578,7 @@ public class Townsfolk extends PathfinderMob {
 		output.putString("shop", shop);
 		output.putString("skin", skin());
 		output.store("home", BlockPos.CODEC, home);
+		if (!academyRoute.isEmpty()) output.store("academy_route",BlockPos.CODEC.listOf(),academyRoute);
 		output.putInt("spot", spot);
         if(civicPost!=0) output.putInt("civic_post",civicPost);
 		if (custom != null) {
@@ -569,6 +597,7 @@ public class Townsfolk extends PathfinderMob {
 		shop = input.getStringOr("shop", "");
 		entityData.set(SKIN, input.getStringOr("skin", "townsfolk_1"));
 		home = input.read("home", BlockPos.CODEC).orElse(blockPosition());
+		academyRoute(input.read("academy_route",BlockPos.CODEC.listOf()).orElse(List.of()));
 		spot = input.getIntOr("spot", -1);
         civicPost=input.getIntOr("civic_post",0);
 		custom = input.read(CustomNpcs.SAVE_KEY, CustomNpcs.Data.CODEC).orElse(null);
@@ -699,6 +728,7 @@ public class Townsfolk extends PathfinderMob {
 		}
 
 		private int slack() {
+			if (!academyRoute.isEmpty()) return 0;
             if(civicPost!=0) return 1;
 			// A guest held by an activity walks straight to its place instead of strolling there.
 			if (guest != null && level() instanceof ServerLevel server
@@ -712,6 +742,11 @@ public class Townsfolk extends PathfinderMob {
 		public boolean canUse() {
 			if (isSleeping() || isPassenger() || getTarget() != null || tickCount < retryAt) {
 				return false;
+			}
+			if (!academyRoute.isEmpty()) {
+				retryAt = tickCount + 40;
+				if (!(level() instanceof ServerLevel server) || !AcademyFaculty.safe(server,anchor())
+						|| server.players().stream().noneMatch(p -> p.distanceToSqr(Townsfolk.this)<48*48)) return false;
 			}
 			return !within(anchor(), placeRange() + slack());
 		}
@@ -747,6 +782,7 @@ public class Townsfolk extends PathfinderMob {
 
 		@Override
 		public boolean canUse() {
+			if (!academyRoute.isEmpty()) return false;
 			if (isSleeping() || isPassenger()
 					|| places() != null && !isGuard() && period() == TownRoutine.Period.NIGHT) {
 				return false;

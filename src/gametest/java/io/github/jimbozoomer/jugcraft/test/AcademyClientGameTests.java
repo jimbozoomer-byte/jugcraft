@@ -213,6 +213,27 @@ public final class AcademyClientGameTests implements FabricClientGameTest {
 			context.takeScreenshot("service_vanity");
 			view(context,server,109.5,242,86.7,180,12);
 			context.takeScreenshot("service_linens");
+			// Finish with portraits in the actual rooms. Only pose the staff after
+			// the unscripted campus walkthrough has finished.
+			for (var f:io.github.jimbozoomer.jugcraft.academy.AcademyFaculty.ALL) {
+				var stop=server.computeOnServer(s -> {
+					var ward=new BlockPos(68,251,85);
+					var pos=f.route(ward,s.overworld().getBlockState(ward)).getFirst();
+					var staff=s.overworld().getEntitiesOfClass(io.github.jimbozoomer.jugcraft.town.Townsfolk.class,
+							new net.minecraft.world.phys.AABB(pos).inflate(14), t -> t.role().equals(f.role));
+					if (staff.size()!=1) throw new AssertionError("Missing or duplicate "+f.name);
+					var t=staff.getFirst();
+					float yaw=f==io.github.jimbozoomer.jugcraft.academy.AcademyFaculty.KITCHEN ? 180 : 0;
+					t.setNoAi(true);
+					t.snapTo(pos.getX()+.5,pos.getY(),pos.getZ()+.5,yaw,0);
+					t.setYHeadRot(yaw);
+					t.setYBodyRot(yaw);
+					return pos;
+				});
+				boolean north=f==io.github.jimbozoomer.jugcraft.academy.AcademyFaculty.KITCHEN;
+				view(context,server,stop.getX()+.5,stop.getY()+.15,stop.getZ()+.5+(north?-2.65:2.65),north?0:180,14);
+				context.takeScreenshot("faculty_"+f.role);
+			}
 			server.runCommand("forceload remove 0 0 176 161");
 			context.getInput().pressKey(options -> options.keyToggleGui);
 		}

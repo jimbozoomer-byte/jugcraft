@@ -244,6 +244,23 @@ public final class HomeInteriors {
 
     private static void college() {
         Block oak=Blocks.DARK_OAK_PLANKS;
+        for (var teacher:io.github.jimbozoomer.jugcraft.academy.AcademyFaculty.ALL) {
+            double[] bounds=switch (teacher) {
+                case STUDENT -> new double[]{.5,0,1.5,15.5,9,14.5};
+                case VERDANCE -> new double[]{1,0,2,15,15.5,14};
+                case KITCHEN -> new double[]{1,0,3,15,11,13};
+                case ARCHIVE -> new double[]{1,0,2,15,8,14};
+                case TEMPEST -> new double[]{.5,0,1,15.5,13,15};
+                case MAGISTER -> new double[]{2,0,2,14,15,14};
+            };
+            ChristmasFurnishings.register(teacher.marker,oak,p -> new FacingDecorationBlock(p,bounds) {
+                @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,
+                                                                      Player player, BlockHitResult hit) {
+                    if (player instanceof net.minecraft.server.level.ServerPlayer visitor) teacher.prompt(visitor,pos);
+                    return InteractionResult.SUCCESS;
+                }
+            });
+        }
         cabinet("college_pantry",oak);
         cabinet("college_towel_locker",oak);
         ChristmasFurnishings.register("college_bath_stool",oak,p -> new Chair(p,8,

@@ -1,0 +1,577 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "college_recipe_leaf": "jugcraft:block/home/college_recipe_leaf",
+    "cream": "jugcraft:block/home/cream",
+    "gilt": "jugcraft:block/home/gilt",
+    "honey": "jugcraft:block/home/honey",
+    "ruby": "jugcraft:block/home/ruby",
+    "walnut": "jugcraft:block/home/walnut",
+    "particle": "jugcraft:block/home/walnut"
+  },
+  "elements": [
+    {
+      "from": [
+        1.5,
+        0,
+        3.5
+      ],
+      "to": [
+        14.5,
+        0.78,
+        12.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#walnut",
+          "uv": [
+            1.5,
+            15.22,
+            14.5,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#walnut",
+          "uv": [
+            1.5,
+            15.22,
+            14.5,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#walnut",
+          "uv": [
+            3.5,
+            15.22,
+            12.5,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#walnut",
+          "uv": [
+            3.5,
+            15.22,
+            12.5,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#walnut",
+          "uv": [
+            1.5,
+            3.5,
+            14.5,
+            12.5
+          ]
+        },
+        "down": {
+          "texture": "#walnut",
+          "uv": [
+            1.5,
+            3.5,
+            14.5,
+            12.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.0,
+        0.78,
+        8.9
+      ],
+      "to": [
+        9.0,
+        9.78,
+        9.9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#walnut",
+          "uv": [
+            7.0,
+            6.22,
+            9.0,
+            15.22
+          ]
+        },
+        "south": {
+          "texture": "#walnut",
+          "uv": [
+            7.0,
+            6.22,
+            9.0,
+            15.22
+          ]
+        },
+        "west": {
+          "texture": "#walnut",
+          "uv": [
+            8.9,
+            6.22,
+            9.9,
+            15.22
+          ]
+        },
+        "east": {
+          "texture": "#walnut",
+          "uv": [
+            6.1,
+            6.22,
+            7.1,
+            15.22
+          ]
+        },
+        "up": {
+          "texture": "#walnut",
+          "uv": [
+            7.0,
+            8.9,
+            9.0,
+            9.9
+          ]
+        },
+        "down": {
+          "texture": "#walnut",
+          "uv": [
+            7.0,
+            6.1,
+            9.0,
+            7.1
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1.0,
+        1.45,
+        7.625
+      ],
+      "to": [
+        15.0,
+        10.45,
+        8.375
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ruby",
+          "uv": [
+            1.0,
+            5.55,
+            15.0,
+            14.55
+          ]
+        },
+        "south": {
+          "texture": "#ruby",
+          "uv": [
+            1.0,
+            5.55,
+            15.0,
+            14.55
+          ]
+        },
+        "west": {
+          "texture": "#ruby",
+          "uv": [
+            7.625,
+            5.55,
+            8.375,
+            14.55
+          ]
+        },
+        "east": {
+          "texture": "#ruby",
+          "uv": [
+            7.625,
+            5.55,
+            8.375,
+            14.55
+          ]
+        },
+        "up": {
+          "texture": "#ruby",
+          "uv": [
+            1.0,
+            7.625,
+            15.0,
+            8.375
+          ]
+        },
+        "down": {
+          "texture": "#ruby",
+          "uv": [
+            1.0,
+            7.625,
+            15.0,
+            8.375
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0.9,
+        1.21,
+        6.4
+      ],
+      "to": [
+        15.1,
+        1.92,
+        8.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#honey",
+          "uv": [
+            1.0,
+            14.08,
+            15.0,
+            14.79
+          ]
+        },
+        "south": {
+          "texture": "#honey",
+          "uv": [
+            1.0,
+            14.08,
+            15.0,
+            14.79
+          ]
+        },
+        "west": {
+          "texture": "#honey",
+          "uv": [
+            6.4,
+            14.08,
+            8.1,
+            14.79
+          ]
+        },
+        "east": {
+          "texture": "#honey",
+          "uv": [
+            7.9,
+            14.08,
+            9.6,
+            14.79
+          ]
+        },
+        "up": {
+          "texture": "#honey",
+          "uv": [
+            1.0,
+            6.4,
+            15.0,
+            8.1
+          ]
+        },
+        "down": {
+          "texture": "#honey",
+          "uv": [
+            1.0,
+            7.9,
+            15.0,
+            9.6
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1.59,
+        2,
+        7.095
+      ],
+      "to": [
+        7.91,
+        10,
+        7.645
+      ],
+      "faces": {
+        "north": {
+          "texture": "#college_recipe_leaf",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#cream",
+          "uv": [
+            1.59,
+            6,
+            7.91,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#cream",
+          "uv": [
+            7.095,
+            6,
+            7.645,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#cream",
+          "uv": [
+            8.355,
+            6,
+            8.905,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#cream",
+          "uv": [
+            1.59,
+            7.095,
+            7.91,
+            7.645
+          ]
+        },
+        "down": {
+          "texture": "#cream",
+          "uv": [
+            1.59,
+            8.355,
+            7.91,
+            8.905
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        8.09,
+        2,
+        7.095
+      ],
+      "to": [
+        14.41,
+        10,
+        7.645
+      ],
+      "faces": {
+        "north": {
+          "texture": "#college_recipe_leaf",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#cream",
+          "uv": [
+            8.09,
+            6,
+            14.41,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#cream",
+          "uv": [
+            7.095,
+            6,
+            7.645,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#cream",
+          "uv": [
+            8.355,
+            6,
+            8.905,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#cream",
+          "uv": [
+            8.09,
+            7.095,
+            14.41,
+            7.645
+          ]
+        },
+        "down": {
+          "texture": "#cream",
+          "uv": [
+            8.09,
+            8.355,
+            14.41,
+            8.905
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.84,
+        3,
+        6.915
+      ],
+      "to": [
+        8.16,
+        10.4,
+        7.325
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gilt",
+          "uv": [
+            7.84,
+            5.6,
+            8.16,
+            13.0
+          ]
+        },
+        "south": {
+          "texture": "#gilt",
+          "uv": [
+            7.84,
+            5.6,
+            8.16,
+            13.0
+          ]
+        },
+        "west": {
+          "texture": "#gilt",
+          "uv": [
+            6.915,
+            5.6,
+            7.325,
+            13.0
+          ]
+        },
+        "east": {
+          "texture": "#gilt",
+          "uv": [
+            8.675,
+            5.6,
+            9.085,
+            13.0
+          ]
+        },
+        "up": {
+          "texture": "#gilt",
+          "uv": [
+            7.84,
+            6.915,
+            8.16,
+            7.325
+          ]
+        },
+        "down": {
+          "texture": "#gilt",
+          "uv": [
+            7.84,
+            8.675,
+            8.16,
+            9.085
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        10.715,
+        1.9,
+        6.87
+      ],
+      "to": [
+        11.285,
+        4.44,
+        7.11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ruby",
+          "uv": [
+            4.715,
+            11.56,
+            5.285,
+            14.08
+          ]
+        },
+        "south": {
+          "texture": "#ruby",
+          "uv": [
+            10.715,
+            11.56,
+            11.285,
+            14.08
+          ]
+        },
+        "west": {
+          "texture": "#ruby",
+          "uv": [
+            6.87,
+            11.56,
+            7.11,
+            14.08
+          ]
+        },
+        "east": {
+          "texture": "#ruby",
+          "uv": [
+            8.89,
+            11.56,
+            9.13,
+            14.08
+          ]
+        },
+        "up": {
+          "texture": "#ruby",
+          "uv": [
+            10.715,
+            6.87,
+            11.285,
+            7.11
+          ]
+        },
+        "down": {
+          "texture": "#ruby",
+          "uv": [
+            10.715,
+            8.89,
+            11.285,
+            9.13
+          ]
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1.05,
+        1.05,
+        1.05
+      ]
+    }
+  }
+}

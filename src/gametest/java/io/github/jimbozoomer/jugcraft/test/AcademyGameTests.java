@@ -11,6 +11,11 @@ import io.github.jimbozoomer.jugcraft.concordance.rules.ResearchState;
 import io.github.jimbozoomer.jugcraft.concordance.starbound.ConclaveLecternBlockEntity;
 import io.github.jimbozoomer.jugcraft.concordance.starbound.Starbound;
 import java.io.IOException;
+import io.github.jimbozoomer.jugcraft.academy.AcademyFaculty;
+import io.github.jimbozoomer.jugcraft.academy.JugcraftAcademy;
+import io.github.jimbozoomer.jugcraft.town.Townsfolk;
+import io.github.jimbozoomer.jugcraft.town.TownRoutine;
+import net.minecraft.world.InteractionHand;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -49,8 +54,48 @@ public class AcademyGameTests {
 			helper.assertTrue(teachers.getFirst().home().equals(home) && teachers.getFirst().skin().equals("academy_radiance"), "Instructor has persistent home and skin");
 			var saved = ward.saveWithoutMetadata(helper.getLevel().registryAccess());
 			helper.assertTrue(saved.getBooleanOr("instructor_spawned", false), "Spawn marker is saved");
+			helper.assertTrue(saved.getIntOr("faculty_spawned",0)==AcademyFaculty.MASK,"All six occupied desks persist");
 			ward.loadWithComponents(net.minecraft.world.level.storage.TagValueInput.create(net.minecraft.util.ProblemReporter.DISCARDING, helper.getLevel().registryAccess(), saved));
 			ward.tick(helper.getLevel());
+			for (var f:AcademyFaculty.ALL) {
+				var stops=f.route(ward.getBlockPos(),ward.getBlockState());
+				var staff=helper.getLevel().getEntitiesOfClass(Townsfolk.class,
+						new net.minecraft.world.phys.AABB(stops.getFirst()).inflate(12),t -> t.role().equals(f.role));
+				helper.assertTrue(staff.size()==1 && staff.getFirst().skin().equals(f.role),"One dressed "+f.name);
+				var teacher=staff.getFirst();
+				var serialized=net.minecraft.world.level.storage.TagValueOutput.createWithContext(
+						net.minecraft.util.ProblemReporter.DISCARDING,helper.getLevel().registryAccess());
+				teacher.saveWithoutId(serialized);
+				var restored=new Townsfolk(io.github.jimbozoomer.jugcraft.town.JugcraftTown.TOWNSFOLK,helper.getLevel());
+				restored.load(net.minecraft.world.level.storage.TagValueInput.create(net.minecraft.util.ProblemReporter.DISCARDING,
+						helper.getLevel().registryAccess(),serialized.buildResult()));
+				int i=0;
+				for (var period:TownRoutine.Period.values()) {
+					var stop=stops.get(i++);
+					helper.assertTrue(restored.facultyStop(period).equals(stop),"Route survives save for "+f.name);
+					helper.assertTrue(teacher.facultyStop(period).equals(stop) && AcademyFaculty.safe(helper.getLevel(),stop),
+							"Safe scheduled stop for "+f.name+" "+period);
+					if (!teacher.blockPosition().equals(stop)) {
+						var path=teacher.getNavigation().createPath(stop,0);
+						helper.assertTrue(path!=null && path.canReach(),"Reachable "+period+" for "+f.name);
+					}
+				}
+				player.setPos(teacher.getX(),teacher.getY(),teacher.getZ()+1);
+				player.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
+				player.setItemInHand(InteractionHand.OFF_HAND,ItemStack.EMPTY);
+				io.github.jimbozoomer.jugcraft.concordance.RateGate.forget(player.getUUID());
+				teacher.talkTo(player,InteractionHand.MAIN_HAND);
+				helper.assertTrue((player.getAttachedOrElse(JugcraftAcademy.LESSONS,0)&f.bit)==0,"Empty hand gives a clue");
+				player.setItemInHand(InteractionHand.OFF_HAND,new ItemStack(f.sample,1));
+				for (int repeat=0;repeat<2;repeat++) {
+					io.github.jimbozoomer.jugcraft.concordance.RateGate.forget(player.getUUID());
+					teacher.talkTo(player,InteractionHand.MAIN_HAND);
+				}
+				helper.assertTrue(player.getOffhandItem().is(f.sample) && player.getOffhandItem().getCount()==1,"Sample preserved");
+			}
+			helper.assertTrue(player.getAttachedOrElse(JugcraftAcademy.LESSONS,0)==AcademyFaculty.MASK,"All lessons recorded");
+			helper.assertTrue(other.getAttachedOrElse(JugcraftAcademy.LESSONS,0)==0,"Lesson credit is personal");
+			helper.assertTrue(ConcordanceProgress.knowledge(player).equals(before),"Lessons cannot grant research");
 			helper.assertTrue(helper.getLevel().getEntitiesOfClass(io.github.jimbozoomer.jugcraft.town.Townsfolk.class,
 					new net.minecraft.world.phys.AABB(home).inflate(8), t -> t.role().equals("academy_radiance")).size() == 1, "Reload does not duplicate the guide");
 		});
@@ -65,6 +110,15 @@ public class AcademyGameTests {
 				var offset = io.github.jimbozoomer.jugcraft.academy.AcademyWardBlock.offset(BlockPos.ZERO, transformed, -9, -2, -54);
 				var expected = net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.transform(new BlockPos(-9,-2,-54), mirror, rotation, BlockPos.ZERO);
 				helper.assertTrue(offset.equals(expected), "Teacher follows every rotation and mirror");
+				for (var f:AcademyFaculty.ALL) {
+					var base=new java.util.ArrayList<>(f.route(BlockPos.ZERO,original));
+					base.add(f.desk(BlockPos.ZERO,original));
+					var rotated=new java.util.ArrayList<>(f.route(BlockPos.ZERO,transformed));
+					rotated.add(f.desk(BlockPos.ZERO,transformed));
+					for (int i=0;i<base.size();i++)
+						helper.assertTrue(rotated.get(i).equals(net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.transform(
+								base.get(i),mirror,rotation,BlockPos.ZERO)),"Transformed desk and route for "+f.name);
+				}
 				int facing = switch (transformed.getValue(io.github.jimbozoomer.jugcraft.academy.AcademyWardBlock.FACING)) {
 					case EAST -> 1; case SOUTH -> 2; case WEST -> 3; default -> 0;
 				};
