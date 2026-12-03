@@ -22,7 +22,7 @@ import net.minecraft.world.phys.AABB;
 
 /** Explicit, resumable blueprint migrations. Never call the terrain builder for an existing chunk. */
 public final class TownUpgrades {
-    public static final int CURRENT = 4;
+    public static final int CURRENT = 5;
     private static final Map<Integer, TownData> HISTORY = new HashMap<>();
     private TownUpgrades() {}
     public static void register() {
@@ -75,6 +75,13 @@ public final class TownUpgrades {
         }
     }
     private static final SavedDataType<Progress> TYPE = new SavedDataType<>(Jugcraft.id("town_upgrades"), Progress::new, Progress.CODEC, null);
+
+    /** Read-only ownership query: preview must not reset a migration ledger for a new origin. */
+    static boolean preservedDecor(ServerLevel level, BlockPos pos) {
+        Progress p = level.getServer().overworld().getDataStorage().get(TYPE);
+        return p != null && p.origin.equals(Optional.ofNullable(TownState.get(level).origin()))
+            && p.preservedDecor.contains(pos.asLong());
+    }
 
     public static Progress progress(ServerLevel level) {
         Progress p = level.getServer().overworld().getDataStorage().computeIfAbsent(TYPE);
@@ -155,7 +162,9 @@ public final class TownUpgrades {
                 BlockState expected = oldDecor.getOrDefault(relative,old.state(before));
                 BlockState wanted = nextDecor.getOrDefault(relative,next.state(after));
                 if (expected == wanted) continue;
-                if (!replaceAuthored(level, at, expected, wanted)) conflicts++;
+                if (io.github.jimbozoomer.jugcraft.finance.LandRegistry.isClaimed(level, at)
+                        || io.github.jimbozoomer.jugcraft.server.OperatorRegions.protects(level, at)
+                        || preservedDecor(level, at) || !replaceAuthored(level, at, expected, wanted)) conflicts++;
                 else if (wanted.getBlock() instanceof net.minecraft.world.level.block.SignBlock) placedSigns.add(at);
             }
         }
@@ -191,6 +200,7 @@ public final class TownUpgrades {
         }
         // Remove only the old town-owned map at its authored anchor; leave players' frames/maps alone.
         for (var board : old.mapBoards) {
+            if (next.mapBoards.contains(board)) continue;
             BlockPos at = origin.offset(board.pos());
             if (!ChunkPos.containing(at).equals(chunk)) continue;
             removeOldMap(level,at);

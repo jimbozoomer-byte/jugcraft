@@ -38,41 +38,37 @@ public final class RadioactiveMaterials {
 			Map.entry("raw_uranium", 0.1), Map.entry("washed_uranium_ore", 0.11), Map.entry("uranium_dust", 0.12),
 			Map.entry("uranium_ingot", 0.13), Map.entry("uranium_nugget", 0.015),
 			Map.entry("monazite", 0.04));
-	private static Map<Block, Double> blocks;
-	private static Map<Item, Double> items;
-
 	private RadioactiveMaterials() {
 	}
 
-	private static synchronized void build() {
-		if (blocks != null) {
-			return;
+	/** Resolve after registration on first use. Class initialization safely publishes both tables to every scan. */
+	private static final class Rates {
+		private static final Map<Block, Double> BY_BLOCK = new HashMap<>();
+		private static final Map<Item, Double> BY_ITEM = new HashMap<>();
+
+		static {
+			BLOCKS.forEach((id, s) -> BuiltInRegistries.BLOCK.getOptional(Jugcraft.id(id)).ifPresent(block -> BY_BLOCK.put(block, s)));
+			ITEMS.forEach((id, s) -> BuiltInRegistries.ITEM.getOptional(Jugcraft.id(id)).ifPresent(item -> BY_ITEM.put(item, s)));
+			// A radioactive block carried as an item is as radioactive as the block.
+			BY_BLOCK.forEach((block, s) -> {
+				Item item = block.asItem();
+				if (item instanceof BlockItem) {
+					BY_ITEM.putIfAbsent(item, s);
+				}
+			});
 		}
-		Map<Block, Double> b = new HashMap<>();
-		BLOCKS.forEach((id, s) -> BuiltInRegistries.BLOCK.getOptional(Jugcraft.id(id)).ifPresent(block -> b.put(block, s)));
-		Map<Item, Double> i = new HashMap<>();
-		ITEMS.forEach((id, s) -> BuiltInRegistries.ITEM.getOptional(Jugcraft.id(id)).ifPresent(item -> i.put(item, s)));
-		// A radioactive block carried as an item is as radioactive as the block.
-		b.forEach((block, s) -> {
-			Item item = block.asItem();
-			if (item instanceof BlockItem) {
-				i.putIfAbsent(item, s);
-			}
-		});
-		blocks = b;
-		items = i;
 	}
 
 	/** One item's radioactivity (mSv/h a block away), or 0. */
 	public static double item(Item item) {
-		build();
-		return items.getOrDefault(item, 0.0);
+		Double rate = Rates.BY_ITEM.get(item);
+		return rate == null ? 0.0 : rate;
 	}
 
 	/** A placed block's radioactivity (mSv/h a block away), or 0. */
 	public static double block(BlockState state) {
-		build();
-		return blocks.getOrDefault(state.getBlock(), 0.0);
+		Double rate = Rates.BY_BLOCK.get(state.getBlock());
+		return rate == null ? 0.0 : rate;
 	}
 
 	/** A radioactive block near a point: where it is and how strong. */
@@ -90,9 +86,8 @@ public final class RadioactiveMaterials {
 
 	/** The radioactive blocks in a box (inclusive block bounds), nearest to {@code at} first, at most {@code max}. */
 	public static List<Found> blocksIn(ServerLevel level, Vec3 at, int x0, int y0, int z0, int x1, int y1, int z1, int max) {
-		build();
 		List<Found> out = new ArrayList<>();
-		if (blocks.isEmpty()) {
+		if (Rates.BY_BLOCK.isEmpty()) {
 			return out;
 		}
 		for (int cx = x0 >> 4; cx <= x1 >> 4; cx++) {
@@ -104,13 +99,13 @@ public final class RadioactiveMaterials {
 				LevelChunkSection[] sections = chunk.getSections();
 				for (int sy = Math.max(y0 >> 4, level.getMinSectionY()); sy <= Math.min(y1 >> 4, level.getMaxSectionY()); sy++) {
 					LevelChunkSection section = sections[level.getSectionIndexFromSectionY(sy)];
-					if (section == null || section.hasOnlyAir() || !section.maybeHas(s -> blocks.containsKey(s.getBlock()))) {
+					if (section == null || section.hasOnlyAir() || !section.maybeHas(s -> Rates.BY_BLOCK.containsKey(s.getBlock()))) {
 						continue;
 					}
 					for (int y = Math.max(y0, sy << 4); y <= Math.min(y1, (sy << 4) + 15); y++) {
 						for (int z = Math.max(z0, cz << 4); z <= Math.min(z1, (cz << 4) + 15); z++) {
 							for (int x = Math.max(x0, cx << 4); x <= Math.min(x1, (cx << 4) + 15); x++) {
-								Double s = blocks.get(section.getBlockState(x & 15, y & 15, z & 15).getBlock());
+								Double s = Rates.BY_BLOCK.get(section.getBlockState(x & 15, y & 15, z & 15).getBlock());
 								if (s != null) {
 									out.add(new Found(new BlockPos(x, y, z), s));
 								}

@@ -42,11 +42,14 @@ import org.jspecify.annotations.Nullable;
 public class CandyBowlBlock extends BaseEntityBlock {
 	public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
 	public static final IntegerProperty FILL = IntegerProperty.create("fill", 0, 3);
+	/** Visible pinwheels, candy canes and assorted sweets, derived from the actual stacks. */
+	public static final IntegerProperty SWEETS = IntegerProperty.create("sweets", 0, 7);
 	private static final VoxelShape SHAPE = Block.box(3.0, 0.0, 3.0, 13.0, 6.0, 13.0);
 
 	public CandyBowlBlock(Properties properties) {
 		super(properties);
-		registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(FILL, 0));
+		var empty = stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(FILL, 0);
+		registerDefaultState(empty.hasProperty(SWEETS) ? empty.setValue(SWEETS, 0) : empty);
 	}
 
 	@Override
@@ -137,6 +140,6 @@ public class CandyBowlBlock extends BaseEntityBlock {
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		builder.add(FACING, FILL);
+		builder.add(FACING, FILL, SWEETS);
 	}
 }

@@ -7,6 +7,7 @@ import io.github.jimbozoomer.jugcraft.town.Town;
 import io.github.jimbozoomer.jugcraft.town.TownBuilder;
 import io.github.jimbozoomer.jugcraft.town.TownData;
 import io.github.jimbozoomer.jugcraft.town.TownDecor;
+import io.github.jimbozoomer.jugcraft.town.TownFeast;
 import io.github.jimbozoomer.jugcraft.town.TownShops;
 import io.github.jimbozoomer.jugcraft.town.TownState;
 import io.github.jimbozoomer.jugcraft.town.Townsfolk;
@@ -62,6 +63,7 @@ public class TownGameTests {
 		var connection = new net.minecraft.network.Connection(net.minecraft.network.protocol.PacketFlow.SERVERBOUND);
 		new io.netty.channel.embedded.EmbeddedChannel(connection);
 		level.getServer().getPlayerList().placeNewPlayer(connection, player, net.minecraft.server.network.CommonListenerCookie.createInitial(profile, false));
+		TestPlayers.track(h, player);
 		player.setGameMode(GameType.SURVIVAL);
 		h.assertTrue(!player.isCreative() && !player.isSpectator(), "Public amenities are tested by a real survival visitor");
 		var old = level.getBlockState(at); var below = level.getBlockState(at.below()); var above = level.getBlockState(at.above());
@@ -233,6 +235,61 @@ public class TownGameTests {
 		helper.succeed();
 	}
 
+    @GameTest
+    public void winterNeedleworkSellsWearableClothes(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var player = helper.makeMockServerPlayerInLevel();
+        player.setGameMode(GameType.SURVIVAL);
+        var server = level.getServer();
+        var offered = new java.util.HashSet<String>();
+        var tailor = TownShops.get().shop("western_tailor");
+        var stall = TownShops.get().shop("square_haberdasher");
+        helper.assertTrue(tailor.sells().size() == 25 && stall.sells().size() == 4, "Both catalogs are stocked");
+        for (var shop : java.util.List.of(tailor, stall)) {
+            var customer = helper.makeMockServerPlayerInLevel();
+            customer.setGameMode(GameType.SURVIVAL);
+            var home = helper.absolutePos(new BlockPos(2, 2, 2));
+            var keeper = new Townsfolk(io.github.jimbozoomer.jugcraft.town.JugcraftTown.TOWNSFOLK, level) {
+                @Override protected long scheduleTime() { return 6000; }
+            };
+            keeper.setUp(new TownData.Spot(-1, "shopkeeper", shop.id(), "Test tailor", "shopkeeper_brown", home), home);
+            keeper.snapTo(Vec3.atBottomCenterOf(home));
+            level.addFreshEntity(keeper);
+            customer.snapTo(Vec3.atBottomCenterOf(home.south()));
+            keeper.talkTo(customer, InteractionHand.MAIN_HAND);
+            helper.assertTrue(customer.containerMenu instanceof ShopMenu, "Talking to the seller opens " + shop.id());
+            var menu = (ShopMenu) customer.containerMenu;
+            helper.assertTrue(menu.shop().id().equals(shop.id()) && menu.sales().equals(shop.sells()), "Whole catalog is accessible");
+            var last = menu.sales().getLast();
+            Jugs.add(server, customer.getUUID(), last.price());
+            helper.assertTrue(menu.clickMenuButton(customer, menu.sales().size()-1) && customer.getInventory().countItem(last.itemType()) == 1
+                    && Jugs.balance(server, customer.getUUID()) == 0, "Buy the last page's garment through the merchant");
+            customer.closeContainer();
+            keeper.discard();
+            for (var offer : shop.sells()) {
+                offered.add(offer.item());
+                player.getInventory().clearContent();
+                long before = Jugs.balance(server, player.getUUID());
+                Jugs.add(server, player.getUUID(), offer.price());
+                helper.assertTrue(ShopMenu.buy(player, offer), "Buy " + offer.item());
+                var stack = player.getMainHandItem();
+                helper.assertTrue(stack.is(offer.itemType()) && stack.getCount() == 1
+                        && Jugs.balance(server, player.getUUID()) == before, "One garment at its listed price");
+                var wearable = stack.get(DataComponents.EQUIPPABLE);
+                helper.assertTrue(wearable != null && wearable.assetId().isPresent(), "Binds a worn asset for " + offer.item());
+                player.setItemSlot(wearable.slot(), ItemStack.EMPTY);
+                player.gameMode.useItem(player, level, stack, InteractionHand.MAIN_HAND);
+                helper.assertTrue(player.getItemBySlot(wearable.slot()).is(offer.itemType()), "Wear " + offer.item() + " by use");
+            }
+        }
+        helper.assertTrue(offered.size() == 26, "26 distinct wearable products");
+        var spot = TownData.get().spots.stream().filter(s -> "square_haberdasher".equals(s.shop())).findFirst().orElseThrow();
+        var town = TownData.get();
+        helper.assertTrue(town.state(town.index(spot.pos().getX(), spot.pos().getY(), spot.pos().getZ()+1)).is(Blocks.LOOM),
+                "The square merchant faces the tailoring counter");
+        helper.succeed();
+    }
+
 	@GameTest
 	public void shopTradesCheckEverything(GameTestHelper helper) {
 		ServerPlayer player = helper.makeMockServerPlayerInLevel();
@@ -362,7 +419,8 @@ public class TownGameTests {
     }
 
 	/**
-	 * A test town far away: its square's chunks are built straight from the data and checked block by block, its
+	 * A test town far away: its square's chunks are built straight from the data and checked block by block (the
+	 * Thanksgiving feast the town itself sets out in season, recognised by TownFeast.authored, aside), its
 	 * townsfolk come out, a survival player can neither break nor place there, an explosion and a fire leave it as it
 	 * was, townsfolk shrug off a player's blows, and a lamp changes with the theme.
 	 */
@@ -405,8 +463,12 @@ public class TownGameTests {
 				sites.add(BlockPos.asLong(b[0], b[1], b[2]));
 			}
 		}
+        var upperFloors = new java.util.HashMap<BlockPos,BlockState>();
+        for (var house : io.github.jimbozoomer.jugcraft.town.UpperTown.houses()) upperFloors.putAll(house.changes());
+        for (var jetty : io.github.jimbozoomer.jugcraft.town.UpperTown.jetties()) upperFloors.putAll(jetty.changes());
 		int checked = 0;
 		int wrong = 0;
+		int feast = 0;
 		String firstWrong = null;
 		for (ChunkPos pos : chunks) {
 			for (int wx = pos.x() << 4; wx < (pos.x() << 4) + 16; wx++) {
@@ -415,26 +477,34 @@ public class TownGameTests {
 					int z = wz - origin.getZ();
 					for (int y = data.yMin; y < data.yMin + data.height; y++) {
 						int index = data.index(x, y, z);
-						if (index == TownData.KEEP || sites.contains(BlockPos.asLong(x, y, z))) {
+						var roof = upperFloors.get(new BlockPos(x,y,z));
+						if ((roof == null && index == TownData.KEEP) || sites.contains(BlockPos.asLong(x, y, z))) {
 							continue;
 						}
                         // Exterior towers share columns with the natural slope;
                         // blendColumn intentionally leaves blueprint air as terrain.
-                        if (data.mask(x,z) != TownData.INSIDE && data.state(index).isAir()) continue;
+                        if (roof == null && data.mask(x,z) != TownData.INSIDE && data.state(index).isAir()) continue;
+                        BlockState expected = roof != null ? roof : data.state(index);
 						checked++;
 						BlockState found = level.getBlockState(origin.offset(x, y, z));
-						if (found != data.state(index)) {
+						if (found != expected) {
+							// The town's Thanksgiving feast (TownFeast) is authored, not a change: a cell counts only while the
+							// town's ledger has its site set out and the cell is exactly the town's own placement.
+							if (TownFeast.authored(level, origin.offset(x, y, z)) || harvestCraftAuthored(level, origin, origin.offset(x, y, z))) {
+								feast++;
+								continue;
+							}
 							wrong++;
 							if (firstWrong == null) {
-								firstWrong = x + " " + y + " " + z + ": " + found + " instead of " + data.state(index);
+								firstWrong = x + " " + y + " " + z + ": " + found + " instead of " + expected;
 							}
 						}
 					}
 				}
 			}
 		}
-		LOGGER.info("Test town: {} chunks round the square built, {} blocks checked, {} differ{}", chunks.size(), checked, wrong,
-				firstWrong == null ? "" : " (first: " + firstWrong + ")");
+		LOGGER.info("Test town: {} chunks round the square built, {} blocks checked, {} differ{}, {} the town's own feast", chunks.size(),
+				checked, wrong, firstWrong == null ? "" : " (first: " + firstWrong + ")", feast);
 		helper.assertTrue(checked > 10_000 && wrong == 0, "The square is built as designed: " + wrong + " of " + checked + " blocks differ"
 				+ (firstWrong == null ? "" : ", first " + firstWrong));
 		// The town has brought out one townsperson for each place in these chunks (they are looked up once the chunks'
@@ -518,7 +588,8 @@ public class TownGameTests {
 				// The town stays as built once its chunks tick: no water spreading from the fountain or wells, no blocks
 				// falling or leaves decaying (decor sites aside). Only air and fluid are compared, since random ticks may
 				// rightly change other states (grass under a block, a crop's age).
-				String drift = drift(level, data, origin, chunks, sites);
+				io.github.jimbozoomer.jugcraft.town.ApartmentGameTests.addOpenGalleryExpectations(level, upperFloors);
+				String drift = drift(level, data, origin, chunks, sites, upperFloors);
 				// The townsfolk are in the world, each the one the town recorded for its place.
 				List<Townsfolk> people = recordedTownsfolk(level, state, places);
 				if (people.size() != places.size()) {
@@ -564,8 +635,18 @@ public class TownGameTests {
 	 * Blocks of the town in {@code chunks} that became air or stopped being air, or gained or lost a fluid, since they were
 	 * built (decor sites aside): a count and the first one, or null if none did.
 	 */
-	private static String drift(ServerLevel level, TownData data, BlockPos origin, List<ChunkPos> chunks, Set<Long> sites) {
+	/** Only accept exact, ledger-recorded seasonal placements, never arbitrary changes near a scene. */
+	private static boolean harvestCraftAuthored(ServerLevel level, BlockPos origin, BlockPos at) {
+		return io.github.jimbozoomer.jugcraft.town.TownHarvestCrafts.ledger(level).entries().stream()
+				.filter(e -> e.origin().equals(origin) && e.status().equals("placed"))
+				.anyMatch(e -> e.cells().stream().anyMatch(c -> c.pos().equals(at))
+						&& e.cells().stream().allMatch(c -> level.getBlockState(c.pos()) == c.placed()));
+	}
+
+	private static String drift(ServerLevel level, TownData data, BlockPos origin, List<ChunkPos> chunks, Set<Long> sites,
+            java.util.Map<BlockPos,BlockState> upperFloors) {
 		int drifted = 0;
+		int feast = 0;
 		String first = null;
 		int[] min = {Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE};
 		int[] max = {Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE};
@@ -577,15 +658,21 @@ public class TownGameTests {
 					int z = wz - origin.getZ();
 					for (int y = data.yMin; y < data.yMin + data.height; y++) {
 						int index = data.index(x, y, z);
-						if (index == TownData.KEEP || sites.contains(BlockPos.asLong(x, y, z))) {
+						var roof = upperFloors.get(new BlockPos(x,y,z));
+						if ((roof == null && index == TownData.KEEP) || sites.contains(BlockPos.asLong(x, y, z))) {
 							continue;
 						}
-						BlockState want = data.state(index);
+						BlockState want = roof != null ? roof : data.state(index);
                         // The exterior blending ring retains natural terrain in
                         // blueprint-air cells; it is not part of the authored room.
-                        if (data.mask(x,z) != TownData.INSIDE && want.isAir()) continue;
+                        if (roof == null && data.mask(x,z) != TownData.INSIDE && want.isAir()) continue;
 						BlockState found = level.getBlockState(origin.offset(x, y, z));
 						if (want.isAir() != found.isAir() || want.getFluidState().isEmpty() != found.getFluidState().isEmpty()) {
+							// The town's own feast, set out as recorded (TownFeast.authored), is not drift; anything else is.
+							if (TownFeast.authored(level, origin.offset(x, y, z)) || harvestCraftAuthored(level, origin, origin.offset(x, y, z))) {
+								feast++;
+								continue;
+							}
 							drifted++;
 							if (first == null) {
 								first = x + " " + y + " " + z + ": " + found + " instead of " + want;
@@ -623,7 +710,8 @@ public class TownGameTests {
 			}
 			LOGGER.info("Test town: round the fountain, {} blocks differ: {}", rim.size(), rim.size() > 40 ? rim.subList(0, 40) : rim);
 		}
-		LOGGER.info("Test town: {} blocks drifted after ticking{}", drifted, first == null ? "" : " (first: " + first + ")");
+		LOGGER.info("Test town: {} blocks drifted after ticking{}; {} cells are the town's own feast", drifted,
+				first == null ? "" : " (first: " + first + ")", feast);
 		return drifted == 0 ? null : drifted + " blocks, first " + first;
 	}
 

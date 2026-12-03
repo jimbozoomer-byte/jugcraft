@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"building","pattern":["B B","PGP"," R "],"key":{"B":"minecraft:bone","P":"minecraft:spruce_planks","G":"minecraft:spruce_fence_gate","R":"minecraft:red_dye"},"result":{"id":"jugcraft:antler_stall_gate","count":1}}

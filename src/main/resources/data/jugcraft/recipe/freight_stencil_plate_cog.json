@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"building","fabric:load_conditions":[{"condition":"jugcraft:feature_enabled","feature":"town"}],"pattern":["NNN"," M "],"key":{"N":"minecraft:iron_nugget","M":"minecraft:copper_ingot"},"result":{"id":"jugcraft:freight_stencil_plate_cog","count":3}}

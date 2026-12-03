@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"jugcraft:block/swivel_spyglass"},"facing=east":{"model":"jugcraft:block/swivel_spyglass","y":90},"facing=south":{"model":"jugcraft:block/swivel_spyglass","y":180},"facing=west":{"model":"jugcraft:block/swivel_spyglass","y":270}}}

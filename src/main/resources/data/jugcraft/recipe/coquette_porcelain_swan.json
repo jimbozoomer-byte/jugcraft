@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:clay_ball",
+    "minecraft:feather",
+    "minecraft:spruce_leaves",
+    "minecraft:sweet_berries"
+  ],
+  "result": {
+    "id": "jugcraft:coquette_porcelain_swan",
+    "count": 1
+  }
+}

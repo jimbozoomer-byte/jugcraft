@@ -49,6 +49,7 @@ def classify(n):
     ('pizza',('pizza',)),('sandwich',('sandwich','toastie','burger','toast','bread_slice')),
     ('slice',('slice','tart','pie')),('cake',('cake','cupcake','pan_de_muerto','pudding')),
     ('cookie',('cookie','donut','biscuit','pancake','waffle','spelunkie')),('bread',('bread','roll','dough')),
+    ('pinwheel',('peppermint_pinwheel',)),
     ('cane',('candy_cane','licorice')),('lollipop',('lollipop',)),('candy',('candy','caramel','taffy','fudge','toffee','gum','jelly','marshmallow','meringue','popcorn','fizz','sugar','ice_cream','sundae','gingerbread','sweetish')),
     ('fish',('fish','salmon','cod','trilocaris','bayad','boulti','capitaine','synodontis','halibut','grouper','tuna','trout','perch','bass','gar','carp','arapaima','tambaqui','piranha','pollock','herring','mackerel','bluegill','muskellunge','sardine','jellyfish','puffer','shrooma','sushi','fillet','lobster','shrimp','crab','mussel','squid','tentacle','radgill','catfish','flounder')),
     ('meat',('meat','steak','beef','pork','mutton','chicken','rabbit','turkey','venison','rib','bacon','sausage','nugget','tail','morsel','flesh','wing','kangaroo','emu','fat','drumstick','duck','egg','eye','maggot')),
@@ -125,6 +126,23 @@ def geometry(name,family,im):
             if any(w in name for w in ('rib','leg','wing','chop','chicken','turkey')):cube((7,1.5,10),(9,2.5,14),cream)
             else:
                 for x in (5,7,9):cube((x,3.7,5),(x+.3,3.8,10),dark)
+    elif family=='pinwheel':
+        # Extrude the candy's opaque outline and keep the red-and-cream spiral on the top.
+        rows = []
+        for v in range(im.height):
+            columns = [u for u in range(im.width) if im.getpixel((u, v))[3] == 255]
+            if not columns:
+                continue
+            left, right = columns[0], columns[-1] + 1
+            if rows and rows[-1][:2] == [left, right] and rows[-1][3] == v:
+                rows[-1][3] = v + 1
+            else:
+                rows.append([left, right, v, v + 1])
+        for left, right, near, far in rows:
+            cube((4 + left * .5, 0, 4 + near * .5), (4 + right * .5, 1.25, 4 + far * .5),
+                 im.getpixel((left, near))[:3])
+            for face in ('up', 'down'):
+                out[-1]['faces'][face]['uv'] = [left, near, right, far]
     elif family in ('cane','lollipop','candy'):
         if family=='lollipop':
             cube((7.5,0,7.5),(8.5,8,8.5),brown);cube((5,8,7),(11,13,9),main);cube((6,7,7),(10,14,9),main)
@@ -212,7 +230,7 @@ def geometry(name,family,im):
 def write(path,data):
     path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
 
-def generate(writer=None):
+def generate(writer=None, only=None):
     emit=writer or write
     catalog=ROOT/'tools/food_servings_catalog.json'
     if catalog.exists():rows=json.loads(catalog.read_text(encoding='utf-8'))
@@ -226,11 +244,17 @@ def generate(writer=None):
             rows.append({'id':r['id'],'family':f})
         if unknown:raise ValueError('Unclassified: '+str(unknown))
         write(catalog,rows)
-    manifest=[];counts={}
+    manifest_path=RES/'jugcraft/food_servings.json'
+    manifest=[] if only is None else [r for r in json.loads(manifest_path.read_text()) if r['id'] not in only]
+    counts={}
     atlaspath=RES/'assets/minecraft/atlases/blocks.json'
     atlas=json.loads(atlaspath.read_text(encoding='utf-8'))
-    atlas['sources']=[v for v in atlas['sources'] if not v.get('sprite','').startswith('jugcraft:block/food_serving_material/')]
+    prefix='jugcraft:block/food_serving_material/'
+    replacing=None if only is None else {prefix+i.replace(':','/') for i in only}
+    atlas['sources']=[v for v in atlas['sources'] if not (v.get('sprite','').startswith(prefix)
+                       and (replacing is None or v['sprite'] in replacing))]
     for row in rows:
+        if only is not None and row['id'] not in only:continue
         item=row['id'];family=row['family'];ref,d,tex,im=source(item)
         ns,n=item.split(':');path='food_serving/'+ns+'/'+n
         elems=geometry(n,family,im)
@@ -258,10 +282,11 @@ def generate(writer=None):
         emit(RES/'assets/jugcraft/blockstates'/f'{path}.json',{'variants':{f'facing={f}':{'model':'jugcraft:block/'+path,'y':a} for f,a in [('north',0),('east',90),('south',180),('west',270)]}})
         emit(RES/'data/jugcraft/loot_table/blocks'/f'{path}.json',{'type':'minecraft:block','pools':[]})
         counts[family]=counts.get(family,0)+1
-    write(catalog,rows);emit(RES/'jugcraft/food_servings.json',manifest)
+    write(catalog,rows);emit(manifest_path,manifest)
     langpath=RES/'assets/jugcraft/lang/en_us.json'
     lang=json.loads(langpath.read_text(encoding='utf-8'))
     for row in rows:
+        if only is not None and row['id'] not in only:continue
         ns,n=row['id'].split(':'); name=lang.get('item.'+ns+'.'+n,lang.get('block.'+ns+'.'+n,n.replace('_',' ').title()))
         lang['block.jugcraft.food_serving.'+ns+'.'+n]='Placed '+name
     emit(langpath,lang)

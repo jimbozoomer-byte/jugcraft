@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "category": "building",
+  "ingredients": [
+    "minecraft:ice",
+    "minecraft:snowball"
+  ],
+  "result": {
+    "id": "jugcraft:eave_icicle_fringe",
+    "count": 4
+  }
+}

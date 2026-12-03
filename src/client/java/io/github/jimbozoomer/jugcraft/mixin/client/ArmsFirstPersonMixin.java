@@ -17,6 +17,8 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import io.github.jimbozoomer.jugcraft.client.WildFirstPerson;
+import io.github.jimbozoomer.jugcraft.client.SnowRiderPose;
+import io.github.jimbozoomer.jugcraft.snowmobile.SnowVehicle;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -38,7 +40,15 @@ public abstract class ArmsFirstPersonMixin {
     @Shadow private void renderPlayerArm(PoseStack pose,SubmitNodeCollector collector,int light,float equip,float swing,HumanoidArm arm,PlayerRenderState player){throw new AssertionError();}
     @WrapMethod(method=SUBMIT_ARM)
     private void jugcraft$originalWildsHands(PlayerRenderState player,FirstPersonHandsAndItemsRenderState hands,float partial,float pitch,InteractionHand hand,float swing,ItemStack stack,float equip,PoseStack pose,SubmitNodeCollector collector,int light,Operation<Void> original){
-        var local=Minecraft.getInstance().player;var frame=WildFirstPerson.frame(local,hand,stack,partial);
+        var client=Minecraft.getInstance();
+        var local=client.player;
+        if (local != null && SnowRiderPose.cockpitVisible(client, local)
+                && local.getVehicle() instanceof SnowVehicle vehicle && vehicle.getFirstPassenger() == local
+                && stack.isEmpty() && SnowRiderPose.canGrip(local, hand)) {
+            // SnowCockpitArms renders this skin and sleeve in the same depth/FOV pass as its grip.
+            return;
+        }
+        var frame=WildFirstPerson.frame(local,hand,stack,partial);
         if(frame==null){original.call(player,hands,partial,pitch,hand,swing,stack,equip,pose,collector,light);return;}
         if(frame.hide())return;
         pose.pushPose();try{

@@ -1,0 +1,1 @@
+{"parent":"minecraft:recipes/root","criteria":{"has_ingredient":{"trigger":"minecraft:inventory_changed","conditions":{"items":[{"items":"minecraft:cookie"}]}}},"rewards":{"recipes":["jugcraft:snow_roofed_candy_house"]}}

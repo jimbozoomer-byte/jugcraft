@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:note_block",
+    "minecraft:cherry_slab",
+    "minecraft:string",
+    "minecraft:pink_dye"
+  ],
+  "result": {
+    "id": "jugcraft:coquette_ribbon_music_box",
+    "count": 1
+  }
+}

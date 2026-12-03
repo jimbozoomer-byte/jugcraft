@@ -11,6 +11,7 @@ import zipfile
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import package_release as release
 import package_modrinth as pack
+from winter_canopy_fixture import add_winter_canopies
 
 
 class ReleasePackagingTests(unittest.TestCase):
@@ -32,6 +33,7 @@ class ReleasePackagingTests(unittest.TestCase):
         metadata['depends'].update({r['modId']: '>=' + r['modVersion'] for r in self.lock['dependencies'] if r['requiredByJugcraft']})
         self.jar = self.root / 'jugcraft.jar'
         with zipfile.ZipFile(self.jar, 'w') as archive:
+            add_winter_canopies(archive, metadata)
             archive.writestr('fabric.mod.json', json.dumps(metadata))
         for path in ('overrides/config/shared.toml', 'server-overrides/config/shared.toml',
                      'overrides/defaultconfigs/server.toml', 'overrides/options.txt',

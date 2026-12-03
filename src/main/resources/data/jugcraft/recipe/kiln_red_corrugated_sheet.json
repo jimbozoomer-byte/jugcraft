@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"building","fabric:load_conditions":[{"condition":"jugcraft:feature_enabled","feature":"town"}],"pattern":["NNN","IDI"],"key":{"N":"minecraft:iron_nugget","I":"minecraft:iron_ingot","D":"minecraft:red_dye"},"result":{"id":"jugcraft:kiln_red_corrugated_sheet","count":8}}

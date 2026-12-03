@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "town"
+    }
+  ],
+  "category": "building",
+  "pattern": [
+    " B ",
+    "CLC",
+    "BBB"
+  ],
+  "key": {
+    "B": "minecraft:polished_basalt",
+    "C": "minecraft:copper_ingot",
+    "L": "minecraft:lantern"
+  },
+  "result": {
+    "id": "jugcraft:hot_spring_pool_lantern"
+  }
+}

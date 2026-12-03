@@ -5,6 +5,8 @@ and Java 25 remain pinned. Player updates are offered in the Minecraft title men
 
 ## Current distribution: one pack import, in-game updates
 
+For the in-game join bulletin, put the release's player-facing changes in `distribution/RELEASE-NOTES.md` between the existing `<!-- player-notes -->` markers. Use one `- ` bullet per change and retain the `<!-- /player-notes -->` closing marker. Gradle packages the file in the mod. The running server supplies these notes and its configured MOTD when a player joins. See [The Town Dispatch](features/town-dispatch.md).
+
 Share the versioned `.mrpack` directly; see the [in-game updater guide](features/direct-player-updater.md).
 Players import once in Modrinth App. The title-menu updater finds that same
 instance automatically, offers verified downloads, then applies after the player
@@ -37,10 +39,9 @@ features. Track the pending batch in [TODO](TODO.md).
 Build the client pack, update manifest and changed-files server bundle from the
 same reviewed source commit and release version. Test the combined batch before
 rollout. At rollout, back up and update the server first, preserving world and
-configuration files, then verify startup and a client join. Only then promote
-that release's candidate manifest. This is one coordinated release, with the
-server ready before clients are prompted; it is not an atomic simultaneous
-deployment across independent player computers. If server verification fails,
+configuration files. Verify the installed release version and check the console
+for successful startup. Then promote that release's candidate manifest so players
+receive the update after the server is ready. If server verification fails,
 restore the server backup and leave the player channel unchanged.
 
 ## Initial deployment and superseded linked-project setup (21 October 2026)
@@ -74,7 +75,7 @@ Summer pack. Do not point current players at that pack or change its old version
 Use the direct GitHub channel promotion described above and in the
 [in-game updater guide](features/direct-player-updater.md). The earlier linked
 Server Project procedure is superseded; do not submit that draft for review.
-Verify a fresh import, a join and an in-place update before a wider launch.
+Before a wider launch, verify a fresh import and an in-place update during staging.
 Preserve the previous payload and matching world backup for rollback.
 
 ### Routine updates preserve the live world

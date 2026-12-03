@@ -365,7 +365,11 @@ def nature_data(write, data, self_drop):
     def tag(namespace, kind, name, entries):
         file = data.parent / namespace / "tags" / kind / (name + ".json")
         existing = json.loads(file.read_text(encoding="utf-8")) if file.exists() else {"values": []}
-        existing["values"] = list(dict.fromkeys(existing.get("values", []) + entries))
+        # Other features may contribute optional {"id": ..., "required": false} entries.
+        values = existing.setdefault("values", [])
+        for entry in entries:
+            if entry not in values:
+                values.append(entry)
         write(file, existing)
     def drop(item, count=1, condition=None):
         entry = {"type": "minecraft:item", "name": item}

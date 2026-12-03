@@ -1,0 +1,1 @@
+{"type":"minecraft:block","pools":[{"rolls":1,"condition":{"type":"minecraft:all_of","terms":[{"type":"minecraft:survives_explosion"},{"type":"minecraft:match_block","blocks":"jugcraft:victorian_gas_lamp_post","state":{"part":"0"}}]},"entries":[{"type":"minecraft:item","name":"jugcraft:victorian_gas_lamp_post"}]}],"random_sequence":"jugcraft:blocks/victorian_gas_lamp_post"}

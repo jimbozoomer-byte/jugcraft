@@ -5,6 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.jimbozoomer.jugcraft.Jugcraft;
 import io.github.jimbozoomer.jugcraft.config.JugcraftConfig;
 import io.github.jimbozoomer.jugcraft.town.Town;
+import io.github.jimbozoomer.jugcraft.town.WesternDistrict;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
@@ -114,7 +115,7 @@ public final class RaiderRaids {
 		BlockPos town = Town.origin(level);
         if (town == null) return;
         BlockPos centre = Town.centre(town);
-        List<ServerPlayer> players = new ArrayList<>(level.getPlayers(p -> p.blockPosition().distSqr(centre) <= (double) ABANDON_RANGE * ABANDON_RANGE));
+        List<ServerPlayer> players = new ArrayList<>(level.getPlayers(p -> nearRaid(level,centre,p.blockPosition())));
 		Collections.shuffle(players);
 		long grace = days("raiders.grace_days", 3);
 		RandomSource random = level.getRandom();
@@ -128,6 +129,13 @@ public final class RaiderRaids {
 			return;
 		}
 	}
+
+    private static boolean nearRaid(ServerLevel level, BlockPos objective, BlockPos observer) {
+        if (observer.distSqr(objective) <= (double) ABANDON_RANGE * ABANDON_RANGE) return true;
+        var origin=Town.origin(level);
+        return origin!=null && objective.equals(Town.centre(origin)) && WesternDistrict.waterfrontInstalled(level,origin)
+            && (WesternDistrict.protects(level,observer) || WesternDistrict.coastalWalksInstalled(level,origin) && WesternRaidRoute.nearShore(origin,observer));
+    }
 
 	/** The city objective, regardless of player equipment/location; null if no city exists. */
 	public static @Nullable BlockPos objectiveFor(ServerLevel level, ServerPlayer player) {
@@ -148,6 +156,11 @@ public final class RaiderRaids {
 	/** Starts a raid of {@code raidLevel} on {@code objective}, its party gathering at {@code gather}. */
 	public static @Nullable Raid start(ServerLevel level, BlockPos objective, BlockPos gather, int raidLevel, RandomSource random) {
         if (io.github.jimbozoomer.jugcraft.season.JugcraftSeasons.thanksgivingTruce()) return null;
+        var origin = Town.origin(level);
+        boolean coastal = origin!=null && objective.equals(Town.centre(origin))
+                && (WesternRaidRoute.atLanding(origin,gather,true) || WesternRaidRoute.atLanding(origin,gather,false))
+                && WesternDistrict.coastalWalksInstalled(level,origin);
+        if (coastal && !gather.equals(WesternRaidRoute.gathering(level,origin,WesternRaidRoute.atLanding(origin,gather,true)))) return null;
 		raidLevel = Mth.clamp(raidLevel, 1, MAX_LEVEL);
 		State state = State.get(level);
 		Raid raid = new Raid(UUID.randomUUID(), objective.immutable(), raidLevel, level.getGameTime(), 0, 0, List.of(), true);
@@ -179,9 +192,11 @@ public final class RaiderRaids {
 				if (raider == null) {
 					continue;
 				}
-				double x = gather.getX() + 0.5 + (random.nextDouble() - 0.5) * 6;
-				double z = gather.getZ() + 0.5 + (random.nextDouble() - 0.5) * 6;
-				double ground = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) Math.floor(x), (int) Math.floor(z));
+				double spread = coastal ? 7-raider.getBbWidth() : 6;
+				double x = gather.getX() + 0.5 + (random.nextDouble() - 0.5) * spread;
+				double z = gather.getZ() + 0.5 + (random.nextDouble() - 0.5) * spread;
+				double ground = coastal ? WesternRaidRoute.spawnFloor(level,x,z,raider.getBbWidth())
+                        : level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) Math.floor(x), (int) Math.floor(z));
 				double y = kind == 3 ? gather.getY() + 20 : ground;
 				raider.snapTo(x, y, z, random.nextFloat() * 360.0F, 0.0F);
 				((Raider) raider).joinRaid(raid.id, raid.objective);
@@ -202,7 +217,9 @@ public final class RaiderRaids {
 			}
 			double x = gather.getX() + 0.5 + (random.nextDouble() - 0.5) * 6;
 			double z = gather.getZ() + 0.5 + (random.nextDouble() - 0.5) * 6;
-			raider.snapTo(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) Math.floor(x), (int) Math.floor(z)), z,
+			double ground = coastal ? WesternRaidRoute.spawnFloor(level,x,z,raider.getBbWidth())
+                    : level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,(int)Math.floor(x),(int)Math.floor(z));
+			raider.snapTo(x, ground, z,
 					random.nextFloat() * 360.0F, 0.0F);
 			((Raider) raider).joinRaid(raid.id, raid.objective);
 			if (level.addFreshEntity(raider)) {
@@ -215,7 +232,7 @@ public final class RaiderRaids {
 		state.setDirty();
 		Vec3 from = Vec3.atCenterOf(gather).subtract(Vec3.atCenterOf(objective));
 		String direction = Math.abs(from.x) > Math.abs(from.z) ? from.x > 0 ? "east" : "west" : from.z > 0 ? "south" : "north";
-		for (ServerPlayer player : level.getPlayers(p -> p.blockPosition().distSqr(objective) <= (double) ABANDON_RANGE * ABANDON_RANGE)) {
+		for (ServerPlayer player : level.getPlayers(p -> nearRaid(level,objective,p.blockPosition()))) {
 			player.sendSystemMessage(Component.translatable("message.jugcraft.raid.coming",
 					Component.translatable("message.jugcraft.raid.dir." + direction)));
 			level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.RAID_HORN.value(), SoundSource.HOSTILE, 64.0F, 0.8F);
@@ -247,6 +264,15 @@ public final class RaiderRaids {
             double angle;
             if (town != null && objective.equals(Town.centre(town))) {
                 var gate = CityRaidRoute.gates(town).get(random.nextInt(3));
+                if (gate.dx()<0 && WesternDistrict.waterfrontInstalled(level,town)) {
+                    if (WesternDistrict.coastalWalksInstalled(level,town)) {
+                        boolean north=random.nextBoolean();
+                        var beach=WesternRaidRoute.gathering(level,town,north);
+                        if (beach==null) beach=WesternRaidRoute.gathering(level,town,!north);
+                        if (beach!=null) return beach;
+                    }
+                    continue;
+                }
                 angle = Math.atan2(gate.dz(), gate.dx());
             } else angle = random.nextDouble() * Math.PI * 2.0;
 			int distance = SPAWN_MIN + random.nextInt(SPAWN_MAX - SPAWN_MIN + 1);
@@ -410,10 +436,10 @@ public final class RaiderRaids {
                     continue;
                 }
                 ServerBossEvent bar = raid.bar();
-				double range = (double) ABANDON_RANGE * ABANDON_RANGE;
+
 				boolean anyone = false;
 				for (ServerPlayer player : world.players()) {
-					boolean near = !player.isSpectator() && player.blockPosition().distSqr(raid.objective) <= range;
+					boolean near = !player.isSpectator() && nearRaid(world,raid.objective,player.blockPosition());
 					anyone |= near;
 					if (near) {
 						bar.addPlayer(player);

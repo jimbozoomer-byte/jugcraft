@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"building","fabric:load_conditions":[{"condition":"jugcraft:feature_enabled","feature":"agriculture"}],"pattern":[" N "," L ","RPR"],"key":{"L":"minecraft:spruce_sapling","N":"minecraft:gold_nugget","R":"minecraft:red_dye","P":"minecraft:flower_pot"},"result":{"id":"jugcraft:ribboned_table_fir","count":1}}

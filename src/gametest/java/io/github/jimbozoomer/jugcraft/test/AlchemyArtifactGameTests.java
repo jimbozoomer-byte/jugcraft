@@ -39,6 +39,7 @@ public class AlchemyArtifactGameTests {
         var connection=new Connection(PacketFlow.SERVERBOUND);
         new EmbeddedChannel(connection);
         h.getLevel().getServer().getPlayerList().placeNewPlayer(connection,p,cookie);
+        TestPlayers.track(h,p);
         p.setGameMode(GameType.SURVIVAL);
         h.assertTrue(!p.isCreative()&&!p.isSpectator()&&!p.getAbilities().mayfly,"Fixture starts as an ordinary grounded survival player");
         var at=h.absolutePos(new BlockPos(4,2,6));p.snapTo(at.getX()+.5,at.getY(),at.getZ()+.5,180,0);
@@ -103,6 +104,34 @@ public class AlchemyArtifactGameTests {
         var found=AlchemyArtifacts.survey(p,at,1);h.assertTrue(found.values().stream().mapToInt(Integer::intValue).sum()==1&&Assaying.balance(p)==9996,"Tier1 actual ore survey");
         try(var claims=TestClaims.open()){claims.block(at,UUID.randomUUID());h.assertTrue(AlchemyArtifacts.survey(p,at,1).isEmpty(),"Protected ore hidden");}h.succeed();
     }
+    @GameTest(maxTicks=20) public void depletedCatalystSurvivesAndWorksAfterRecharging(GameTestHelper h) {
+        var p = player(h);
+        var tool = new ItemStack(AlchemyArtifacts.ITEMS.get("destruction_catalyst"));
+        tool.setDamageValue(tool.getMaxDamage() - 1); // Carry forward wear saved by the previous version.
+        p.setItemInHand(InteractionHand.MAIN_HAND, tool);
+        Assaying.setBalance(p, 16);
+        var stone = new BlockPos(2,2,3);
+        var at = h.absolutePos(stone);
+        var hit = new BlockHitResult(Vec3.atCenterOf(at), Direction.SOUTH, at, false);
+        h.setBlock(stone, Blocks.STONE);
+        p.gameMode.useItemOn(p, h.getLevel(), tool, InteractionHand.MAIN_HAND, hit);
+        h.assertTrue(h.getBlockState(stone).isAir() && Assaying.balance(p) == 0 && p.getMainHandItem() == tool
+                        && tool.getCount() == 1, "The last paid break spends essence and keeps the worn catalyst");
+        h.setBlock(stone, Blocks.STONE);
+        RateGate.forget(p.getUUID());
+        p.gameMode.useItemOn(p, h.getLevel(), tool, InteractionHand.MAIN_HAND, hit);
+        h.assertTrue(h.getBlockState(stone).is(Blocks.STONE) && !tool.isEmpty(), "An empty catalyst cannot excavate");
+        Assaying.setBalance(p, 16);
+        RateGate.forget(p.getUUID());
+        p.gameMode.useItemOn(p, h.getLevel(), tool, InteractionHand.MAIN_HAND, hit);
+        h.assertTrue(h.getBlockState(stone).isAir() && Assaying.balance(p) == 0 && tool.getCount() == 1,
+                "Recharging restores excavation with the same catalyst");
+        h.setBlock(stone, Blocks.STONE);
+        p.gameMode.destroyBlock(at);
+        h.assertTrue(tool.getCount() == 1, "Ordinary mining cannot destroy the depleted catalyst either");
+        h.succeed();
+    }
+
     @GameTest(maxTicks=20) public void catalystPreservesContainersAndPaysOnlySuccessfulBreaks(GameTestHelper h) {
         var p=player(h);var tool=new ItemStack(AlchemyArtifacts.ITEMS.get("destruction_catalyst"));p.setItemInHand(InteractionHand.MAIN_HAND,tool);
         h.setBlock(new BlockPos(2,2,3),Blocks.STONE);h.setBlock(new BlockPos(1,2,3),Blocks.CHEST);h.setBlock(new BlockPos(3,2,3),Blocks.BEDROCK);

@@ -17,13 +17,13 @@ public final class SeasonPalette {
 
 	/** In day order; the year wraps from the last back to the first. */
 	public static final Keyframe[] YEAR = {
-			new Keyframe(15, 0x86704c, 0.70F, 0.0F, 0x9c9472, 0.60F), // midwinter: dormant, grey-brown
+			new Keyframe(15, 0x4d8365, 0.65F, 0.0F, 0x9c9472, 0.60F), // cool green winter crowns
 			new Keyframe(75, 0x7c8a40, 0.40F, 0.0F, 0x94a462, 0.35F), // mid-March: first green
 			new Keyframe(120, 0x80e23c, 0.45F, 0.0F, 0x86de52, 0.40F), // spring: fresh, bright green
 			new Keyframe(196, 0x000000, 0.0F, 0.0F, 0x000000, 0.0F), // midsummer: vanilla
 			new Keyframe(244, 0xc8b43a, 0.45F, 0.3F, 0xb0b04a, 0.25F), // September: first yellowing
 			new Keyframe(293, 0xe07020, 0.95F, 1.0F, 0xc0a24c, 0.50F), // 20 October: peak autumn
-			new Keyframe(330, 0x96542a, 0.85F, 0.4F, 0xa88e56, 0.55F), // late November: russet and bare
+			new Keyframe(330, 0xc86132, 0.85F, 0.55F, 0xa88e56, 0.55F), // late November: copper and amber
 	};
 
 	public static final int GOLD = 0xe8b028;

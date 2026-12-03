@@ -59,7 +59,10 @@ public class JugcraftJeiPlugin implements IModPlugin {
 
 	/** A fluid machine's recipe (FLUID_RECIPES in tools/petro.py): items and fluids in, fluids and items out, in mB. */
 	public record FluidViewRecipe(List<List<ItemStack>> items, List<FluidAmount> fluids, List<FluidAmount> fluidResults,
-			List<ItemStack> results, int ticks, List<ItemStack> tool, int energyPerTick, List<Integer> retainedInputs) {
+			List<ItemStack> results, int ticks, List<ItemStack> tool, int energyPerTick, List<Integer> retainedInputs,
+			List<Float> resultChances) {
+		public float resultChance(int index) { return index < resultChances.size() ? resultChances.get(index) : 1.0F; }
+		public boolean independentResults() { return resultChances.stream().anyMatch(chance -> chance < 1.0F); }
 	}
 
 	public record FluidAmount(Fluid fluid, int mb) {
@@ -91,18 +94,20 @@ public class JugcraftJeiPlugin implements IModPlugin {
 
 	private List<Machine> machines() {
 		if (machines == null) {
-			machines = load();
+			machines = loadMachines(readCatalog());
 		}
 		return machines;
 	}
 
 	@Override
 	public void registerCategories(IRecipeCategoryRegistration registration) {
-		machines = load(); // Fresh on every JEI reload, so recipes and categories use the same types.
-		fluidMachines = loadFluidMachines();
+		// Keep the decoded tree local so the next JEI reload observes the active resource pack.
+		JsonObject catalog = readCatalog();
+		machines = loadMachines(catalog);
+		fluidMachines = loadFluidMachines(catalog);
 		bucketVolume = registration.getJeiHelpers().getPlatformFluidHelper().bucketVolume();
 		IGuiHelper gui = registration.getJeiHelpers().getGuiHelper();
-		processingStations = JugcraftJeiStations.load();
+		processingStations = JugcraftJeiStations.load(catalog);
 		for (var station : processingStations) registration.addRecipeCategories(new JugcraftJeiStations.Category(gui, station));
 		// The Advanced Workbench's 6 x 6 recipes (the drones, the tower's blocks and kit).
 		registration.addRecipeCategories(new JugcraftJeiAdvanced.Category(gui));
@@ -112,11 +117,11 @@ public class JugcraftJeiPlugin implements IModPlugin {
 		for (FluidMachine machine : fluidMachines) {
 			registration.addRecipeCategories(new FluidMachineCategory(gui, machine));
 		}
-		bench = loadBench();
+		bench = loadBench(catalog);
 		if (bench != null) {
 			registration.addRecipeCategories(new BenchCategory(gui, bench));
 		}
-		stations = loadStations();
+		stations = loadStations(catalog);
 		for (Bench station : stations) {
 			registration.addRecipeCategories(new BenchCategory(gui, station));
 		}
@@ -127,6 +132,7 @@ public class JugcraftJeiPlugin implements IModPlugin {
 		for (var station : processingStations) registration.addRecipes(station.type(), station.recipes());
 		registration.addRecipes(JugcraftJeiAdvanced.TYPE, JugcraftJeiAdvanced.load());
 		JugcraftJeiStations.addInformation(registration);
+		WoodlandJeiInfo.addInformation(registration);
 		for (Machine machine : machines()) {
 			registration.addRecipes(machine.type(), machine.recipes());
 		}
@@ -139,11 +145,12 @@ public class JugcraftJeiPlugin implements IModPlugin {
 		for (Bench station : stations) {
 			registration.addRecipes(station.type(), station.recipes());
 		}
-		addAlchemyInfo(registration);
+		JsonObject catalog = readCatalog();
+		addAlchemyInfo(registration, catalog);
 		// Roadmap step 19: rings are forged at the Artificer's Bench, their properties rolled once on the server.
 		registration.addIngredientInfo(item("jugcraft:resonant_ring"), Component.translatable("jei.jugcraft.artifice.ring"));
-		addAcquisitionInfo(registration);
-		addCompostInfo(registration);
+		addAcquisitionInfo(registration, catalog);
+		addCompostInfo(registration, catalog);
 	}
 
 	@Override
@@ -169,14 +176,24 @@ public class JugcraftJeiPlugin implements IModPlugin {
 		}
 	}
 
-	private static List<Machine> load() {
-		List<Machine> result = new ArrayList<>();
+	static @Nullable JsonObject readCatalog() {
 		Optional<Resource> resource = Minecraft.getInstance().getResourceManager().getResource(DATA);
-		if (resource.isEmpty()) {
+		if (resource.isEmpty()) return null;
+		try (Reader reader = resource.get().openAsReader()) {
+			return JsonParser.parseReader(reader).getAsJsonObject();
+		} catch (Exception e) {
+			Jugcraft.LOGGER.warn("Could not read Jugcraft's JEI recipe catalog", e);
+			return null;
+		}
+	}
+
+	private static List<Machine> loadMachines(@Nullable JsonObject root) {
+		List<Machine> result = new ArrayList<>();
+		if (root == null) {
 			return result;
 		}
-		try (Reader reader = resource.get().openAsReader()) {
-			for (JsonElement element : JsonParser.parseReader(reader).getAsJsonObject().getAsJsonArray("machines")) {
+		try {
+			for (JsonElement element : root.getAsJsonArray("machines")) {
 				JsonObject machine = element.getAsJsonObject();
 				Item block = BuiltInRegistries.ITEM.getValue(Identifier.parse(machine.get("block").getAsString()));
 				IRecipeType<ViewRecipe> type = IRecipeType.create(Jugcraft.id(machine.get("type").getAsString()), ViewRecipe.class);
@@ -192,14 +209,12 @@ public class JugcraftJeiPlugin implements IModPlugin {
 		return result;
 	}
 
-	private static List<FluidMachine> loadFluidMachines() {
+	private static List<FluidMachine> loadFluidMachines(@Nullable JsonObject root) {
 		List<FluidMachine> result = new ArrayList<>();
-		Optional<Resource> resource = Minecraft.getInstance().getResourceManager().getResource(DATA);
-		if (resource.isEmpty()) {
+		if (root == null) {
 			return result;
 		}
-		try (Reader reader = resource.get().openAsReader()) {
-			JsonObject root = JsonParser.parseReader(reader).getAsJsonObject();
+		try {
 			if (!root.has("fluid_machines")) {
 				return result;
 			}
@@ -224,7 +239,8 @@ public class JugcraftJeiPlugin implements IModPlugin {
 							fluids(recipe.getAsJsonArray("fluid_results")), results, recipe.get("ticks").getAsInt(),
 							recipe.has("tool") && !recipe.get("tool").getAsString().isEmpty() ? stacks(recipe.get("tool").getAsString(), 1) : List.of(),
 							recipe.has("energy_per_tick") ? recipe.get("energy_per_tick").getAsInt() : 0,
-                                recipe.has("retained_inputs") ? java.util.stream.StreamSupport.stream(recipe.getAsJsonArray("retained_inputs").spliterator(),false).map(JsonElement::getAsInt).toList() : List.of()));
+                                recipe.has("retained_inputs") ? java.util.stream.StreamSupport.stream(recipe.getAsJsonArray("retained_inputs").spliterator(),false).map(JsonElement::getAsInt).toList() : List.of(),
+                                recipe.has("result_chances") ? java.util.stream.StreamSupport.stream(recipe.getAsJsonArray("result_chances").spliterator(),false).map(JsonElement::getAsFloat).toList() : List.of()));
 				}
 				result.add(new FluidMachine(block, type, recipes));
 			}
@@ -235,13 +251,11 @@ public class JugcraftJeiPlugin implements IModPlugin {
 	}
 
 	/** The Lampwright's Bench workings that use items (channelling Focus has no item to show). */
-	private static @Nullable Bench loadBench() {
-		Optional<Resource> resource = Minecraft.getInstance().getResourceManager().getResource(DATA);
-		if (resource.isEmpty()) {
+	private static @Nullable Bench loadBench(@Nullable JsonObject root) {
+		if (root == null) {
 			return null;
 		}
-		try (Reader reader = resource.get().openAsReader()) {
-			JsonObject root = JsonParser.parseReader(reader).getAsJsonObject();
+		try {
 			if (!root.has("concordance")) {
 				return null;
 			}
@@ -270,14 +284,12 @@ public class JugcraftJeiPlugin implements IModPlugin {
 	 * Further Concordance stations in the bench's format: {"block", "type", "recipes": [{"kind", "in", "out", "value"}]}.
 	 * Rituals that make an item appear here (what to offer and what it makes); research and secrets never do.
 	 */
-	private static List<Bench> loadStations() {
-		Optional<Resource> resource = Minecraft.getInstance().getResourceManager().getResource(DATA);
+	private static List<Bench> loadStations(@Nullable JsonObject root) {
 		List<Bench> out = new ArrayList<>();
-		if (resource.isEmpty()) {
+		if (root == null) {
 			return out;
 		}
-		try (Reader reader = resource.get().openAsReader()) {
-			JsonObject root = JsonParser.parseReader(reader).getAsJsonObject();
+		try {
 			if (!root.has("concordance_stations")) {
 				return out;
 			}
@@ -308,13 +320,11 @@ public class JugcraftJeiPlugin implements IModPlugin {
 	 * Alchemy (recipe_view.json "alchemy_ingredients"): each ingredient's properties as an information page. These are
 	 * public data, like a recipe's inputs; formulas and outcomes are never shown.
 	 */
-	private static void addAlchemyInfo(IRecipeRegistration registration) {
-		Optional<Resource> resource = Minecraft.getInstance().getResourceManager().getResource(DATA);
-		if (resource.isEmpty()) {
+	private static void addAlchemyInfo(IRecipeRegistration registration, @Nullable JsonObject root) {
+		if (root == null) {
 			return;
 		}
-		try (Reader reader = resource.get().openAsReader()) {
-			JsonObject root = JsonParser.parseReader(reader).getAsJsonObject();
+		try {
 			if (!root.has("alchemy_ingredients")) {
 				return;
 			}
@@ -334,13 +344,11 @@ public class JugcraftJeiPlugin implements IModPlugin {
 	 * tools/acquisition.py): an information page each, as no recipe shows them. The pages state the default data's
 	 * chances and offerings, and say so: a server's data pack that changes them is not seen here.
 	 */
-	private static void addAcquisitionInfo(IRecipeRegistration registration) {
-		Optional<Resource> resource = Minecraft.getInstance().getResourceManager().getResource(DATA);
-		if (resource.isEmpty()) {
+	private static void addAcquisitionInfo(IRecipeRegistration registration, @Nullable JsonObject root) {
+		if (root == null) {
 			return;
 		}
-		try (Reader reader = resource.get().openAsReader()) {
-			JsonObject root = JsonParser.parseReader(reader).getAsJsonObject();
+		try {
 			if (!root.has("acquisition_info")) {
 				return;
 			}
@@ -362,13 +370,11 @@ public class JugcraftJeiPlugin implements IModPlugin {
 	 * compost_view; Concordance Chunk C, C-07, C-P57): an information page for each item of its tags, worth the highest tag it
 	 * is in, as Garden.mulch reads it. The tags are the client's, synced from the server; the worths are the default data's.
 	 */
-	private static void addCompostInfo(IRecipeRegistration registration) {
-		Optional<Resource> resource = Minecraft.getInstance().getResourceManager().getResource(DATA);
-		if (resource.isEmpty()) {
+	private static void addCompostInfo(IRecipeRegistration registration, @Nullable JsonObject root) {
+		if (root == null) {
 			return;
 		}
-		try (Reader reader = resource.get().openAsReader()) {
-			JsonObject root = JsonParser.parseReader(reader).getAsJsonObject();
+		try {
 			if (!root.has("garden_compost")) {
 				return;
 			}
@@ -591,7 +597,9 @@ public class JugcraftJeiPlugin implements IModPlugin {
 
 		@Override
 		public int getHeight() {
-			return machine.recipes().stream().anyMatch(r -> !r.tool().isEmpty()) ? 58 : 38;
+			boolean tool = machine.recipes().stream().anyMatch(r -> !r.tool().isEmpty());
+			boolean chance = machine.recipes().stream().anyMatch(FluidViewRecipe::independentResults);
+			return chance ? tool ? 88 : 68 : tool ? 58 : 38;
 		}
 
 		@Override
@@ -633,10 +641,19 @@ public class JugcraftJeiPlugin implements IModPlugin {
 		@Override
 		public void draw(FluidViewRecipe recipe, IRecipeSlotsView slots, GuiGraphicsExtractor graphics, double mouseX, double mouseY) {
 			var font = Minecraft.getInstance().font;
+			boolean chance = recipe.independentResults();
+			if (chance) {
+				for (int i = 0; i < recipe.results().size(); i++) {
+					String label = Math.round(recipe.resultChance(i) * 100) + "%";
+					int center = 100 + (recipe.fluidResults().size() + i) * 18;
+					graphics.text(font, label, center - font.width(label) / 2, 28, TEXT, false);
+				}
+				graphics.text(font, "Independent rolls", 0, 54, TEXT, false);
+			}
 			graphics.text(font, String.format(Locale.ROOT, "%.1f s", recipe.ticks() / 20.0)
-					+ (recipe.energyPerTick() > 0 ? " / " + recipe.energyPerTick() + " JE/t" : ""), 0, 28, TEXT, false);
-			if (!recipe.tool().isEmpty()) graphics.text(font, "Reusable catalyst", 22, 43, TEXT, false);
-            if (!recipe.retainedInputs().isEmpty()) graphics.text(font, "Acid charge retained (top)", 0, 43, TEXT, false);
+					+ (recipe.energyPerTick() > 0 ? " / " + recipe.energyPerTick() + " JE/t" : ""), 0, chance ? 43 : 28, TEXT, false);
+			if (!recipe.tool().isEmpty()) graphics.text(font, "Reusable catalyst", 22, chance ? 65 : 43, TEXT, false);
+            if (!recipe.retainedInputs().isEmpty()) graphics.text(font, "Acid charge retained (top)", 0, chance ? 65 : 43, TEXT, false);
 		}
 	}
 }

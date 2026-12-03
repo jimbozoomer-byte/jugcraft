@@ -274,6 +274,14 @@ def main():
             if path.stem in ('AMModelLayers','ACModelLayers','ModModelLayers'):continue
             try:
                 data=layer(src) if 'public static LayerDefinition' in src else constructor(src,path.stem)
+                # These two zombie layers rely on the inherited humanoid animator to
+                # reset the neck and shoulder heights. Our renderer uses bind poses.
+                if key in ('rotten_frostbittenmodel', 'rotten_glacialhuntermodel'):
+                    for part in data['parts']:
+                        if part['name'] in ('right_arm', 'left_arm'):
+                            part['pose'][1] = 2.0
+                        elif key == 'rotten_glacialhuntermodel' and part['name'] == 'head':
+                            part['pose'][1] = 0.0
                 data.update(source=path.relative_to(INPUT).as_posix(),sourceSha256=hashlib.sha256(path.read_bytes()).hexdigest(),animationRoot='$mesh',headLook=next((p['name'] for p in data['parts'] if p['name'].lower()=='head'),''),actions={})
                 if [p['name'] for p in data['parts'] if p['parent']=='$mesh']==['root']:data['animationRoot']='root'
                 from recover_creature_animation import extract, assignments, poses

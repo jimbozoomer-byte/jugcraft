@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "GGG",
+    "GGG"
+  ],
+  "key": {
+    "G": "jugcraft:rime_oak_window"
+  },
+  "result": {
+    "id": "jugcraft:rime_oak_window_pane",
+    "count": 16
+  }
+}

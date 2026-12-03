@@ -1,0 +1,1 @@
+{"type":"minecraft:block","pools":[{"rolls":1,"condition":{"type":"minecraft:all_of","terms":[{"type":"minecraft:survives_explosion"},{"type":"minecraft:match_block","blocks":"jugcraft:gatehouse_nutcracker","state":{"half":"lower"}}]},"entries":[{"type":"minecraft:item","name":"jugcraft:gatehouse_nutcracker"}]}],"random_sequence":"jugcraft:blocks/gatehouse_nutcracker"}

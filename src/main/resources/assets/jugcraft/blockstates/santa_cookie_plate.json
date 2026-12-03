@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=south,with_milk=false": {
+      "model": "jugcraft:block/santa_cookie_plate"
+    },
+    "facing=south,with_milk=true": {
+      "model": "jugcraft:block/santa_cookie_setting"
+    },
+    "facing=west,with_milk=false": {
+      "model": "jugcraft:block/santa_cookie_plate",
+      "y": 90
+    },
+    "facing=west,with_milk=true": {
+      "model": "jugcraft:block/santa_cookie_setting",
+      "y": 90
+    },
+    "facing=north,with_milk=false": {
+      "model": "jugcraft:block/santa_cookie_plate",
+      "y": 180
+    },
+    "facing=north,with_milk=true": {
+      "model": "jugcraft:block/santa_cookie_setting",
+      "y": 180
+    },
+    "facing=east,with_milk=false": {
+      "model": "jugcraft:block/santa_cookie_plate",
+      "y": 270
+    },
+    "facing=east,with_milk=true": {
+      "model": "jugcraft:block/santa_cookie_setting",
+      "y": 270
+    }
+  }
+}

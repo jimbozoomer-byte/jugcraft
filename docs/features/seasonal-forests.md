@@ -24,8 +24,8 @@ Nine biomes grow in Jugcraft regions, each in place of the vanilla biome with th
 | **Muskeg** | snowy plains | tamaracks, thin bog firs and grey snags, a few dead trees and fallen logs in wet, snowy flats; rabbits only |
 
 **The trees follow the seasons** (the server's season clock, [seasons.md](seasons.md)):
-- **Maples** are green in spring and summer, turn red, orange and gold in autumn (each leaf block its own colour, so crowns are fiery mixes), and stand bare in winter.
-- **Aspens** turn gold and then drop their leaves.
+- **Maples** are green in spring and summer, turn red, orange and gold in autumn, then hold a full crimson canopy through winter.
+- **Aspens** turn gold in autumn and return to full green crowns for winter. Larches, willows, bald cypresses and the deciduous fruit trees also keep full crowns, with distinct winter colors. Existing saved branches display the new canopy when the updated resources load.
 - **Firs** stay green all year.
 - Each block turns within a week either side of its date, so a forest changes gradually; with seasons off, every tree stays green.
 - The six four-season biomes (all but the snowy three) also change grass and leaf colours with the seasons, and take winter snow when `seasons.snow` is on.
@@ -58,6 +58,8 @@ Nine biomes grow in Jugcraft regions, each in place of the vanilla biome with th
 - The larch's one-off seasonal leaves became a general `SeasonalLeavesBlock`, shared by larch, maple and aspen; the larch's blocks and states are unchanged, and its tree feature now lists the `jugcraft:seasonal_leaves` decorator.
 
 ## Verification
+CI fixture repair (PR 600, OpenAI Codex GPT-6): the real-world biome tour freezes its test-only season clock before creating any terrain. Generation and subsequent leaf checks therefore use the same date even if the long tour crosses UTC midnight while random ticks are disabled. Closing the disposable world restores the real clock. Every sampled leaf must still match its positional schedule; production season behavior is unchanged.
+
 Results are recorded under "Results" below after CI runs.
 - `python3 tools/check_mod_data.py`: every tree, wood set and leaf schedule is registered as the data says; every fixed season mode shows only its own look for every tree, whatever the jitter; every biome's features, tree picks, name, tags and seasons exist; the region rules match; exactly the trees with seasonal leaves list the `jugcraft:seasonal_leaves` decorator, and Java registers it.
 - Server game tests (`BiomeGameTests`): maple, aspen and fir saplings grow (sizes logged), grown in autumn all their leaves in autumn colours (the fir's evergreen); the dead tree grows with no leaves; every seasonal tree's leaves follow every season mode; the new logs strip with an axe and the woods are in vanilla's tags. The larch's tests (`AlpineGameTests`) now run on the shared leaves.

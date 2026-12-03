@@ -55,7 +55,7 @@
   },
   {
     "source": "art/owner-library/originals/Oct23/Jimtafacts/buildcraft reborn by jimbo/assets/buildcraftrobotics/textures/entities/robot_leaveCutter.png",
-    "runtime": "src/main/resources/assets/jugcraft/textures/entity/jimtafacts/robots/leaveCutter.png",
+    "runtime": "src/main/resources/assets/jugcraft/textures/entity/jimtafacts/robots/leafcutter.png",
     "sha256": "df8a86cc147a673fbede46cc96bd02d4e59d1f93843ae9b177889e55d2943c63",
     "changes": "None; source bytes retained."
   },
@@ -67,7 +67,7 @@
   },
   {
     "source": "art/owner-library/originals/Oct23/Jimtafacts/buildcraft reborn by jimbo/assets/buildcraftrobotics/textures/entities/robot_fluidCarrier.png",
-    "runtime": "src/main/resources/assets/jugcraft/textures/entity/jimtafacts/robots/fluidCarrier.png",
+    "runtime": "src/main/resources/assets/jugcraft/textures/entity/jimtafacts/robots/fluid_carrier.png",
     "sha256": "61f6631e6526af360761e1325e0aa482b80db6ffc47fad6cb1e3d562e90706b9",
     "changes": "None; source bytes retained."
   },

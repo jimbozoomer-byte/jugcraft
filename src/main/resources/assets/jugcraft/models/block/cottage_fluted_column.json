@@ -1,0 +1,171 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "jugcraft:block/cottage_fluted_column",
+    "fluted_column": "jugcraft:block/cottage_fluted_column",
+    "ivory_enamel": "jugcraft:block/cottage_ivory_enamel",
+    "brushed_brass": "jugcraft:block/cottage_brushed_brass"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        13,
+        1,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ivory_enamel"
+        },
+        "south": {
+          "texture": "#ivory_enamel"
+        },
+        "east": {
+          "texture": "#ivory_enamel"
+        },
+        "west": {
+          "texture": "#ivory_enamel"
+        },
+        "up": {
+          "texture": "#ivory_enamel"
+        },
+        "down": {
+          "texture": "#ivory_enamel"
+        }
+      }
+    },
+    {
+      "from": [
+        3.5,
+        1,
+        3.5
+      ],
+      "to": [
+        12.5,
+        2,
+        12.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#brushed_brass"
+        },
+        "south": {
+          "texture": "#brushed_brass"
+        },
+        "east": {
+          "texture": "#brushed_brass"
+        },
+        "west": {
+          "texture": "#brushed_brass"
+        },
+        "up": {
+          "texture": "#brushed_brass"
+        },
+        "down": {
+          "texture": "#brushed_brass"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        2,
+        4
+      ],
+      "to": [
+        12,
+        14,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fluted_column"
+        },
+        "south": {
+          "texture": "#fluted_column"
+        },
+        "east": {
+          "texture": "#fluted_column"
+        },
+        "west": {
+          "texture": "#fluted_column"
+        },
+        "up": {
+          "texture": "#fluted_column"
+        },
+        "down": {
+          "texture": "#fluted_column"
+        }
+      }
+    },
+    {
+      "from": [
+        3.5,
+        14,
+        3.5
+      ],
+      "to": [
+        12.5,
+        15,
+        12.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#brushed_brass"
+        },
+        "south": {
+          "texture": "#brushed_brass"
+        },
+        "east": {
+          "texture": "#brushed_brass"
+        },
+        "west": {
+          "texture": "#brushed_brass"
+        },
+        "up": {
+          "texture": "#brushed_brass"
+        },
+        "down": {
+          "texture": "#brushed_brass"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        15,
+        3
+      ],
+      "to": [
+        13,
+        16,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ivory_enamel"
+        },
+        "south": {
+          "texture": "#ivory_enamel"
+        },
+        "east": {
+          "texture": "#ivory_enamel"
+        },
+        "west": {
+          "texture": "#ivory_enamel"
+        },
+        "up": {
+          "texture": "#ivory_enamel"
+        },
+        "down": {
+          "texture": "#ivory_enamel"
+        }
+      }
+    }
+  ]
+}

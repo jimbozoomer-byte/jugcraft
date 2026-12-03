@@ -1,5 +1,340 @@
 {
   "shops": {
+    "western_tailor": {
+      "name": "Winter Needlework",
+      "sells": [
+        {
+          "item": "jugcraft:snowstar_sweater",
+          "count": 1,
+          "price": 18
+        },
+        {
+          "item": "jugcraft:fir_bough_sweater",
+          "count": 1,
+          "price": 18
+        },
+        {
+          "item": "jugcraft:cable_knit_sweater",
+          "count": 1,
+          "price": 18
+        },
+        {
+          "item": "jugcraft:argyle_sweater",
+          "count": 1,
+          "price": 18
+        },
+        {
+          "item": "jugcraft:candy_stripe_sweater",
+          "count": 1,
+          "price": 18
+        },
+        {
+          "item": "jugcraft:snowflake_sweater",
+          "count": 1,
+          "price": 18
+        },
+        {
+          "item": "jugcraft:hearth_plaid_sweater",
+          "count": 1,
+          "price": 18
+        },
+        {
+          "item": "jugcraft:holly_sweater",
+          "count": 1,
+          "price": 18
+        },
+        {
+          "item": "jugcraft:herringbone_sweater",
+          "count": 1,
+          "price": 18
+        },
+        {
+          "item": "jugcraft:nordic_wave_sweater",
+          "count": 1,
+          "price": 18
+        },
+        {
+          "item": "jugcraft:black_watch_cap",
+          "count": 1,
+          "price": 12
+        },
+        {
+          "item": "jugcraft:brown_cable_cap",
+          "count": 1,
+          "price": 12
+        },
+        {
+          "item": "jugcraft:cranberry_pom_hat",
+          "count": 1,
+          "price": 12
+        },
+        {
+          "item": "jugcraft:cream_fur_cap",
+          "count": 1,
+          "price": 12
+        },
+        {
+          "item": "jugcraft:black_peacoat",
+          "count": 1,
+          "price": 32
+        },
+        {
+          "item": "jugcraft:brown_duffle_coat",
+          "count": 1,
+          "price": 32
+        },
+        {
+          "item": "jugcraft:spruce_travel_coat",
+          "count": 1,
+          "price": 32
+        },
+        {
+          "item": "jugcraft:fur_lined_parka",
+          "count": 1,
+          "price": 32
+        },
+        {
+          "item": "jugcraft:black_snow_boots",
+          "count": 1,
+          "price": 14
+        },
+        {
+          "item": "jugcraft:brown_snow_boots",
+          "count": 1,
+          "price": 14
+        },
+        {
+          "item": "jugcraft:black_snow_pants",
+          "count": 1,
+          "price": 16
+        },
+        {
+          "item": "jugcraft:white_snow_pants",
+          "count": 1,
+          "price": 16
+        },
+        {
+          "item": "jugcraft:candy_cane_scarf",
+          "count": 1,
+          "price": 12
+        },
+        {
+          "item": "jugcraft:nutcracker_costume",
+          "count": 1,
+          "price": 38
+        },
+        {
+          "item": "jugcraft:snowman_costume",
+          "count": 1,
+          "price": 38
+        }
+      ],
+      "buys": [],
+      "hours": [
+        1000,
+        12000
+      ]
+    },
+    "square_haberdasher": {
+      "name": "The Ribbon Stall",
+      "sells": [
+        {
+          "item": "jugcraft:candy_cane_scarf",
+          "count": 1,
+          "price": 12
+        },
+        {
+          "item": "jugcraft:nutcracker_costume",
+          "count": 1,
+          "price": 38
+        },
+        {
+          "item": "jugcraft:snowman_costume",
+          "count": 1,
+          "price": 38
+        },
+        {
+          "item": "jugcraft:santa_outfit",
+          "count": 1,
+          "price": 38
+        }
+      ],
+      "buys": [],
+      "hours": [
+        1000,
+        12000
+      ]
+    },
+    "deepstead_stonewright": {
+      "name": "Stonewright's Hall",
+      "sells": [
+        {
+          "item": "jugcraft:guild_border_paver",
+          "count": 4,
+          "price": 12
+        },
+        {
+          "item": "jugcraft:archmasters_keystone",
+          "count": 1,
+          "price": 35
+        },
+        {
+          "item": "jugcraft:scrollwork_corbel",
+          "count": 1,
+          "price": 28
+        },
+        {
+          "item": "jugcraft:survey_benchmark",
+          "count": 1,
+          "price": 45
+        },
+        {
+          "item": "jugcraft:quarry_sample_cabinet",
+          "count": 1,
+          "price": 120
+        },
+        {
+          "item": "jugcraft:stonemasons_cutting_bench",
+          "count": 1,
+          "price": 160
+        },
+        {
+          "item": "jugcraft:fault_sounding_hammer",
+          "count": 1,
+          "price": 140
+        },
+        {
+          "item": "jugcraft:masons_spirit_level",
+          "count": 1,
+          "price": 90
+        },
+        {
+          "item": "jugcraft:folding_span_rule",
+          "count": 1,
+          "price": 75
+        },
+        {
+          "item": "jugcraft:lampwatch_photometer",
+          "count": 1,
+          "price": 85
+        }
+      ],
+      "buys": [],
+      "hours": [
+        0,
+        24000
+      ]
+    },
+    "deepstead_copper_kettle": {
+      "name": "The Copper Kettle",
+      "sells": [
+        {
+          "item": "jugcraft:ember_onion_pasty",
+          "count": 2,
+          "price": 12
+        },
+        {
+          "item": "jugcraft:saltcap_skewers",
+          "count": 3,
+          "price": 12
+        },
+        {
+          "item": "jugcraft:golden_leek_tart",
+          "count": 2,
+          "price": 16
+        },
+        {
+          "item": "jugcraft:emberpepper_hotpot",
+          "count": 1,
+          "price": 20
+        },
+        {
+          "item": "jugcraft:caveberry_shrub",
+          "count": 1,
+          "price": 24
+        },
+        {
+          "item": "jugcraft:glowroot_steep",
+          "count": 1,
+          "price": 32
+        },
+        {
+          "item": "jugcraft:copper_samovar",
+          "count": 1,
+          "price": 145
+        },
+        {
+          "item": "jugcraft:braided_bread_basket",
+          "count": 1,
+          "price": 40
+        },
+        {
+          "item": "jugcraft:tankard_tree",
+          "count": 1,
+          "price": 65
+        },
+        {
+          "item": "jugcraft:shift_supper_gong",
+          "count": 1,
+          "price": 130
+        }
+      ],
+      "buys": [],
+      "hours": [
+        0,
+        24000
+      ]
+    },
+    "deepstead_lampwright": {
+      "name": "Deepstead Lampwright",
+      "sells": [
+        {
+          "item": "jugcraft:miners_knot_tile",
+          "count": 4,
+          "price": 12
+        },
+        {
+          "item": "jugcraft:geode_reading_lamp",
+          "count": 1,
+          "price": 85
+        },
+        {
+          "item": "jugcraft:gallery_chimes",
+          "count": 1,
+          "price": 125
+        }
+      ],
+      "buys": [],
+      "hours": [
+        0,
+        24000
+      ]
+    },
+    "deepstead_outfitter": {
+      "name": "Deepstead Survey Outfitters",
+      "sells": [
+        {
+          "item": "jugcraft:shaft_plummet",
+          "count": 1,
+          "price": 80
+        },
+        {
+          "item": "jugcraft:surveyors_reel",
+          "count": 1,
+          "price": 120
+        },
+        {
+          "item": "jugcraft:miners_knot_tile",
+          "count": 4,
+          "price": 12
+        }
+      ],
+      "buys": [],
+      "hours": [
+        0,
+        24000
+      ]
+    },
     "general": {
       "name": "General Store",
       "sells": [
@@ -141,11 +476,6 @@
           "price": 1
         },
         {
-          "item": "minecraft:white_wool",
-          "count": 32,
-          "price": 1
-        },
-        {
           "item": "minecraft:feather",
           "count": 64,
           "price": 1
@@ -173,26 +503,6 @@
         {
           "item": "minecraft:honeycomb",
           "count": 16,
-          "price": 1
-        },
-        {
-          "item": "minecraft:oak_log",
-          "count": 64,
-          "price": 1
-        },
-        {
-          "item": "minecraft:spruce_log",
-          "count": 64,
-          "price": 1
-        },
-        {
-          "item": "minecraft:birch_log",
-          "count": 64,
-          "price": 1
-        },
-        {
-          "item": "minecraft:cobblestone",
-          "count": 64,
           "price": 1
         },
         {
@@ -319,7 +629,7 @@
         {
           "item": "minecraft:tropical_fish_bucket",
           "count": 1,
-          "price": 12,
+          "price": 45,
           "themes": [
             "summer"
           ]
@@ -335,7 +645,7 @@
         {
           "item": "minecraft:firework_rocket",
           "count": 8,
-          "price": 5,
+          "price": 15,
           "themes": [
             "summer",
             "december"
@@ -449,7 +759,7 @@
         {
           "item": "minecraft:soul_lantern",
           "count": 2,
-          "price": 4,
+          "price": 18,
           "themes": [
             "halloween"
           ]
@@ -457,7 +767,7 @@
         {
           "item": "minecraft:skeleton_skull",
           "count": 1,
-          "price": 40,
+          "price": 200,
           "themes": [
             "halloween"
           ]
@@ -465,7 +775,7 @@
         {
           "item": "minecraft:zombie_head",
           "count": 1,
-          "price": 40,
+          "price": 200,
           "themes": [
             "halloween"
           ]
@@ -473,7 +783,7 @@
         {
           "item": "minecraft:cake",
           "count": 1,
-          "price": 6,
+          "price": 18,
           "themes": [
             "harvest",
             "december"
@@ -490,7 +800,7 @@
         {
           "item": "minecraft:golden_carrot",
           "count": 2,
-          "price": 6,
+          "price": 24,
           "themes": [
             "harvest"
           ]
@@ -549,112 +859,112 @@
         {
           "item": "minecraft:firework_rocket",
           "count": 8,
-          "price": 5
+          "price": 15
         },
         {
           "item": "minecraft:name_tag",
           "count": 1,
-          "price": 15
+          "price": 60
         },
         {
           "item": "minecraft:lead",
           "count": 1,
-          "price": 6
+          "price": 15
         },
         {
           "item": "minecraft:saddle",
           "count": 1,
-          "price": 20
+          "price": 95
         },
         {
           "item": "minecraft:spyglass",
           "count": 1,
-          "price": 12
+          "price": 45
         },
         {
           "item": "minecraft:bundle",
           "count": 1,
-          "price": 8
+          "price": 30
         },
         {
           "item": "minecraft:painting",
           "count": 2,
-          "price": 4
+          "price": 22
         },
         {
           "item": "minecraft:item_frame",
           "count": 4,
-          "price": 4
+          "price": 16
         },
         {
           "item": "minecraft:armor_stand",
           "count": 1,
-          "price": 6
+          "price": 35
         },
         {
           "item": "minecraft:jukebox",
           "count": 1,
-          "price": 12
+          "price": 150
         },
         {
           "item": "minecraft:note_block",
           "count": 2,
-          "price": 4
+          "price": 25
         },
         {
           "item": "minecraft:bell",
           "count": 1,
-          "price": 25
+          "price": 175
         },
         {
           "item": "minecraft:music_disc_cat",
           "count": 1,
-          "price": 30
+          "price": 125
         },
         {
           "item": "minecraft:music_disc_blocks",
           "count": 1,
-          "price": 30
+          "price": 125
         },
         {
           "item": "minecraft:music_disc_chirp",
           "count": 1,
-          "price": 30
+          "price": 125
         },
         {
           "item": "minecraft:music_disc_mall",
           "count": 1,
-          "price": 30
+          "price": 125
         },
         {
           "item": "minecraft:music_disc_mellohi",
           "count": 1,
-          "price": 30
+          "price": 125
         },
         {
           "item": "minecraft:music_disc_strad",
           "count": 1,
-          "price": 30
+          "price": 125
         },
         {
           "item": "minecraft:glow_ink_sac",
           "count": 4,
-          "price": 4
+          "price": 10
         },
         {
           "item": "minecraft:slime_ball",
           "count": 4,
-          "price": 5
+          "price": 12
         },
         {
           "item": "minecraft:candle",
           "count": 4,
-          "price": 3
+          "price": 8
         },
         {
           "item": "minecraft:glow_item_frame",
           "count": 2,
-          "price": 5
+          "price": 30
         }
       ],
       "buys": [],

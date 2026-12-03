@@ -1,5 +1,292 @@
 # Jugcraft TODO
 
+## December 2 — Player-reported bugs
+
+- [ ] **Ice brick wall mining.** Players report that a pickaxe speeds up mining a diagonal ice brick wall, while the straight wall has no preferred tool. Add the straight wall (`jugcraft:ecology_ice_brick_wall`) to the appropriate pickaxe mining tag. In Survival, compare both orientations with an empty hand and the same pickaxe to verify both get the pickaxe speed bonus.
+
+## December 1 — Christmas update backlog
+
+- [x] **The Grinch visits from December 1 through January 15, inclusive.** Give Herobrine a Grinch appearance and a seasonal set of builds, such as a crooked ribbon tree, a chimney full of stolen presents and sleigh tracks ending at a hidden gift stash. Use Herobrine’s existing encounter timing, stalking, targeting, placement protections and undo history. Check the November 30 / December 1 and January 15 / 16 transitions on the server calendar. [Herobrine encounters](features/herobrine-scheduling.md#annual-grinch-visit)
+- [x] **Build the 15-piece Christmas cottage set first.** Use blush and cranberry reds, ivory lace and warm brass, with details that read from across the street. The numbered building column below is the proposed set. Check joins on a two-story shopfront with a roof corner, a window and a porch. [Shopfront and building notes](features/winter-building-kits.md#christmas-cottage-building-set)
+- [x] **Leave milk and cookies out for Santa.** Craft a glass of milk and a plate of three cookies. Place them separately or together on one table block. [Crafting and in-game photos](features/winter-building-kits.md#milk-and-cookies-for-santa)
+- [x] **Mix cookies on plates and fill bowls with Christmas candy.** Serve three vanilla cookies or arrange eight varieties by hand. Make peppermint pinwheels and put candy canes and mixed sweets in existing bowls. [Serving and crafting](features/winter-building-kits.md#cookie-assortments-and-christmas-candy-bowls)
+- [x] **Make the 20 coquette Christmas decorations.** All 20 decorations in the table are craftable. Hang ornaments on branches, dress a tree with lace, or furnish a mantel and tea table. [Illustrated catalog, recipes and in-game photos](features/winter-building-kits.md#coquette-christmas-decorations)
+- [x] **Craftable Gingerbread Man and Toy Soldier guards.** Place a figurine to set its 15-block patrol and defense radius. Both have 80 hearts and heal three hearts per second in combat. Both defeated successive nights of zombies, resumed patrol and kept their original posts after a dedicated-server restart. [Crafting grids and guard photos](features/winter-building-kits.md#christmas-patrol-guards)
+- [ ] **Give every player a chance to see Santa fly past.** Use the [Headless Horseman sighting pattern](features/horseman-sightings.md) with separate Santa visit tracking. Start the sleigh within view of the player, sweep across their skyline and disappear into the distance after **15–20 seconds**. Let nearby players witness the same sleigh. Approach with directional sleigh bells, play one audible **“Ho ho ho!”** at the closest pass, then fade the bells as he flies away. Test solo and with two players on the same street.
+- [ ] **Giant Nutcracker Soldier Iron Golem.** Give a mobile Iron Golem the height and bearing of a giant painted nutcracker, with a tall shako, square jaw, lacquered red coat and brass shoulders. Keep its village defense, heavy walk and arm-swing attack recognizable. Jugcraft already has a gatehouse nutcracker decoration and a wearable costume. This one should walk out to defend the village.
+- [ ] **Redesign the in-game update notice.** Show the target version and the next action clearly. Keep this instruction prominent on the initial notice and beside **Apply & quit** while the player can still read it: **“After Minecraft closes, wait about 30 seconds before pressing Play in Modrinth.”** Repeat it as the game closes. Check both the automatic title-screen offer and the manually opened Updates screen at compact GUI scale. [Existing updater flow](features/direct-player-updater.md)
+
+The two columns are independent collections. Names are proposed designs.
+
+| # | Christmas cottage building blocks (15) | Coquette Christmas decorations (20) |
+| ---: | --- | --- |
+| 1 | Blush beadboard wall | Oversized velvet tree bow |
+| 2 | Winter rose wallpaper | Swag of pearls and tiny bows |
+| 3 | Ivory wainscot with a brass chair rail | Ballet-slipper stocking |
+| 4 | Ribbon plaster frieze | Pink bottlebrush mantel tree |
+| 5 | Rose-and-cream checkerboard tile | Lace-edged tree skirt |
+| 6 | Mother-of-pearl mosaic floor | Cluster of rosebud baubles |
+| 7 | Bow-inlay parquet | Sugar-plum fairy tree topper |
+| 8 | Cranberry scalloped roof shingles | Velvet ribbon wreath |
+| 9 | Matching shingle roof stairs | Porcelain swan with a holly collar |
+| 10 | Matching shingle roof slab | Glass-slipper snow globe |
+| 11 | Ivory lace fascia for roof edges | Ribbon-spool music box |
+| 12 | Fluted cream porch column | Pair of brass bow candlesticks |
+| 13 | Bow-pattern wrought-iron balcony rail | Rose teacup candle |
+| 14 | Rose-glass casement window | Heart-locket tree ornament |
+| 15 | Carved ribbon-panel cottage door | Stack of satin hatbox gifts |
+| 16 | | Ribbon-tied mistletoe sprig |
+| 17 | | Cranberry velvet table runner |
+| 18 | | Brass angel chimes |
+| 19 | | Tiered peppermint bonbon tray |
+| 20 | | Bow-backed fireside cushion |
+
+## December 1 — Player-reported repairs and surface difficulty
+
+- [x] Correct the Glacial Hunter and Frostbitten model pivots, restore candy-family mining tool assignments, and give chiseled candy cane full-block selection and collision.
+- [x] Return displayed Jug Nouveau workshop items on empty-hand use and keep the Destruction Catalyst intact through essence depletion.
+- [x] Reduce hostile mob damage across the Overworld surface and keep the area around world spawn quieter for everyone. [Balance, controls and local verification](features/surface-encounters-and-december-repairs.md).
+
+## November 30 — Winter building kits
+
+- [x] Furnish a two-stall reindeer livery with antler gates, engraved nameplates, feed bins, harness hooks and a woven driver's rug.
+- [x] Add a reusable snow-brick mould, fort walls, rounded corners, battlements and a player-sized crawl tunnel with an entry hatch.
+- [x] Add gingerbread storefront panels, piped icing, boiled-sweet windows, chocolate roofing and a peppermint door handle. [Placement and in-game views](features/winter-building-kits.md)
+
+## November 29 — Lantern Hill sledding
+
+- [x] Build the sledwright’s workshop and three craftable rides. Test the red runner’s tight turns, the two-seat toboggan’s momentum and the standing kicksled’s individual strokes.
+- [x] Fit the lantern course to the western terraces. Ride both branches, ring the park-side finish bell and check the six-slot timing board after reopening the world.
+- [x] Build the goblin rope tow. Pull all three sleds uphill, test early release and the emergency stop, and return the driver to the summit. [Location, riding controls and in-game views](features/lantern-hill.md)
+
+## November 22 — after the guest lineup
+
+The performance release spread the original 32 guests through town. Continue with the owner's fox goddess, then the following city and winter work in order. Check off an implementation after exercising its player-facing path. Track release separately.
+
+- [x] Add Sumire, an original 28-year-old nine-tailed fox shrine keeper. Review the fitted wrap, long violet hair, amber eyes, ears and tail fan in Minecraft. Keep the ordinary guest placement and crowd controls.
+- [x] Match the Witchlight street post to the large five-block peppermint standard. Carry that height and arm reach forward to new street posts. Provide non-holiday Victorian designs with the same silhouette.
+- [x] Fix runaway daylight mushroom spread, let water wash up the introduced mushrooms, and add a one-click tool for a 10×10 patch that leaves other blocks intact.
+- [x] The 31-block post-Thanksgiving city-square fir and the separate 3×3×5 public gift tree are already implemented. See the November 18 entry.
+- [x] Add the white shaggy riding mount from reference 1 with curved dark horns, gold tufts, woven red saddle and multicolored tassels. The local Minecraft client bonded, saddled, rode and dismounted the [Highland Yak](features/highland-yak.md).
+- [x] Fit the three western apartment courts with staffed public lobbies, utilities and paired entrance doors. Set weekly rents to 200 / 350 / 600 Jugs and limit each player to one lease. [Western walkthrough and screenshots](features/city-apartment-lobbies.md#november-27-western-waterfront-walkthrough)
+- [x] Walk the main-circle South Square Inn renovation in a copied city. Verified Sigrid's public desk, all three apartment previews at 500 / 750 / 1,200 Jugs per week, lift visits to floors 4–6 and penthouse renewal after reopening the world. [Walkthrough and screenshots](features/city-apartment-lobbies.md#south-square-inn-walkthrough)
+- [x] Terrace the western descent from reference 2, finish the six public shop exteriors, and convert the grove in reference 3 into a public park with a performing mime. [Local walkthrough, coordinates and installation](features/western-city-and-undercity.md#western-garden-walk-and-mime-bandstand)
+- [x] Refine the Customs House clock surround and verify both outer-wall boardwalks all the way to sand and back in a copied harbour. [Clock, landings and installation](features/western-city-and-undercity.md#customs-house-case-and-coastal-landing-lights)
+- [x] Keep seasonal foliage colorful and healthy, including maples.
+- [x] Implement the approved [Companion Journal](features/pet-inventory-nov2.md#companion-journal--november-22) with a dense portrait roster, model stage, four illustrated orders, name and species search, Pets and Mounts tabs, deployment filters and three saved favorite slots. The in-game fixture exercises searching, filtering, pinning and reopening the journal.
+- [x] Fix flicker on the tops of villagers' heads and green hands on affected skins. [Minecraft skin and headwear review](features/town-npcs-and-wayfinding.md#november-22-resident-skin-repair)
+- [x] Furnish a fancy western tailor. Edda stocks ten patterned sweaters, four wool hats, four coats, black and brown snow boots, black and white snow pants, and fur clothing. [Winter Needlework catalog](features/winter-needlework.md)
+- [x] Stock the tailor and the main-square Ribbon Stall with the candy-cane scarf and wearable nutcracker and snowman costumes. Thea also sells Santa's outfit at the stall. [Purchase and equipment checks](features/winter-needlework.md#art-and-validation)
+- [x] Start snowy Overworld weather everywhere on December 1.
+- [x] Build the olive dieselpunk snowbike with front and rear treads and the red-and-black snowmobile with twin front skis and a rear track. Both are craftable and drivable. [Crafting and controls](features/winter-snow-vehicles.md)
+- [x] Add a floor chooser with apartment occupancy and tenant locks. Connect Town Square to Deepstead with a 3×3 passenger lift. [Survival round trip and station views](features/city-apartment-lobbies.md#town-square-to-deepstead)
+
+## November 22 — Christmas decorations and frosted windows
+
+Use the owner's original designs in the seven screenshots below as the visual references. [November 28 craftable collection and Minecraft review](features/winter-market.md#november-28-street-and-counter-collection)
+
+- [x] Make the Christmas toy train display. The green-and-gold locomotive pulls its coaches, coal and tree wagons around the pale rails on a 3×2 mat. The snow-roofed candy house is a separate shelf decoration. [Original design](images/christmas-decor-2026-11-22/01-toy-train.png) · [In Minecraft](images/winter-collection-nov22.jpg)
+- [x] Make the decorated evergreen with a large gold star, bright lights and red, gold, blue, purple and white ornaments among the branches. The bench-side fir fills five blocks of height with ribbon-wrapped gifts at its base. [Decorated tree and gifts](images/christmas-decor-2026-11-22/02-decorated-christmas-tree.png) · [Street-scale review](images/yuletide-market/parcel-fir-scale.png)
+- [x] Make the wooden bench with a seated gingerbread figure, white icing trim and red bow tie. Match the surrounding top-hatted snowman with its red scarf, striped candy canes, light-strung evergreen border and lantern-topped posts. [Gingerbread bench and street decorations](images/christmas-decor-2026-11-22/03-gingerbread-bench.png)
+- [x] Make the Christmas street lamp with a warm square lantern, a red bow beneath its black frame and a spiral of evergreen and coloured bulbs around the post. [Garland-wrapped street lamp](images/christmas-decor-2026-11-22/04-garland-street-lamp.png)
+- [x] Make the red Christmas mailbox with gold edging and a dark inset face on its narrow red-and-white candy-cane post. [Mailbox close-up](images/christmas-decor-2026-11-22/05-candy-cane-postbox.png)
+- [x] Make the hanging evergreen garland in shallow swags with red berries and warm white lights. Match the way adjoining swags dress a long wooden counter. [Evergreen garland](images/christmas-decor-2026-11-22/06-evergreen-garland.png)
+- [x] Make the tabletop decorations, including the small tiered tree with coloured ornaments and a yellow topper, the tall white candle in its copper-coloured holder, and the gingerbread cookies. Match the green wreaths with red bows on the wooden panels, the red table runner and the ribboned parcels. [Tabletop tree, candle and wreaths](images/christmas-decor-2026-11-22/07-tabletop-christmas-decor.png)
+- [x] Add frosted clear glass, oak windows and Abbey glass with matching connecting panes. Corner crystals and rime along the edges leave the view through the glass visible. [Recipes and materials](features/winter-market.md#november-22-winter-windows)
+
+## November 19 — town guest models first
+
+- [x] Finish the individual models for all 32 available named town guests. Use the approved first eight and Himeno as the visual reference. Preserve the imported body geometry, original clothed Reze and painted midriffs for cropped outfits. [Characters and review record](audits/jze-guest-appearances.md)
+
+## November 18 — West Gate Harbour winter market
+
+- [x] Give the original city square its own 31-block Christmas fir after Thanksgiving, with public gifts and a seasonal changeover that preserves builds and outstanding parcels.
+
+- [x] Author a local quay market, the 3×3×5 public gift tree, both peppermint lamps, snowdrifts, piles and solid eave icicles. See the [first collection and seven Christmas batches](features/winter-market.md).
+- [x] Build the Icelandic changing-room and poolside furniture packages. Park the other Iceland ideas below while the furniture gets its first player review.
+- [x] Preview the market at the candidate north mole site on the copied harbour. The approach meets the existing quay, all three stalls open from the aisle, and the harbour fir keeps parcels across reopening. [Site, operator survey and Minecraft view](features/winter-market.md#north-mole-market-site)
+- [x] Survey the live harbour save before changing the waterfront. The proposed north mole overlaps the existing market. Keep the working quay, counters and gift fir in place. [November 28 saved-world survey](features/winter-market.md#november-28-live-harbour-survey).
+- [x] Give the quay three staffed, craftable counters and a private parcel service for online and returning players.
+- [x] Added the cranberry bead chain, harbour window star, hearth candle pyramid, two-block gatehouse nutcracker and snow-capped bollard. [Crafting and Minecraft gallery](features/winter-market.md#snowbound-harbour-crafts)
+
+## November 17 — goblin settlements, elves, Christmas and Iceland
+
+- [x] Placed and toggled all 21 Holidayworks bulb styles in Minecraft. Corrected nine template strands and retained the occupied live market. [Bulb review](features/winter-market.md#snowbound-harbour-crafts) · [Live site survey](features/winter-market.md#november-28-live-harbour-survey)
+- [x] Built inhabited goblin freight yards with a riveter, salvage trader and pilot. The balloon variant adds a floating station, two lift stops and a freight delivery. [Jobs, locations and Minecraft views](features/frontier-neighbors.md#goblin-freight)
+- [x] Build Scrapwater’s missing-cargo counter and its eight placeable props beneath the west quay stair. [Counter and Minecraft views](features/frontier-neighbors.md#missing-cargo-counter)
+- [x] Repair the missing-cargo counter’s timber supports and dress the freight run from the fish auction to the pilots’ hall. All six sets are craftable, with 36 designs and seven builder variants. [Freight route and builder sets](features/frontier-neighbors.md#freight-route-and-builder-sets)
+- [x] Built and compared the woodland bridgewright lodge and coastal star observatory. Both have a resident and a repeatable errand. Both remain available for local play review before choosing which elves to introduce to the world. [Comparison and placement commands](features/frontier-neighbors.md#elven-settlement-studies)
+- [x] **Icelandic hot-spring furniture packages.** Furnish a changing room and spring-fed outdoor pool with the two craftable kits. The slatted bench, cloak rail, dipper pail and gated overflow work in game. The owner selected furniture for this collection. [Contents and playtest](features/winter-market.md).
+
+| Iceland idea | What players could do |
+| --- | --- |
+| Geothermal rye pots | Bury a lidded pot of dough in warm ground by a spring, mark the spot, then dig up a dark loaf to slice and share. A baker at the Christmas market could demonstrate it. [Laugarvatn Fontana bakery](https://fontana.is/rye-bread-tour) |
+| Turf-roof building set | Lay flowering or snow-dusted turf over gables, edge it with stone and join several small houses along one passage. A timber drying shack could hold nets and racks of fish. [Keldur turf farm](https://thjodminjasafn.is/en/soguleg-husasofn/keldur) · [Vatnsfjörður drying shack](https://www.thjodminjasafn.is/en/soguleg-husasofn/hjallur-i-vatnsfirdi) |
+| Bathhouse furniture | Fit a spring-fed outdoor pool with a slatted changing bench, a peg rail for cloaks, a carved dipper and a stone overflow spout that visibly runs when connected to water. |
+| Knitted horse tack and apartment textiles | Weave a two-color geometric border once and carry the same pattern onto a saddle blanket, a bed runner or a wall hanging. |
+| Black-sand headlands | Place occasional basalt-column sea arches and a small, tide-worn boathouse along cold coasts. Leave a navigable gap under the arch for players to sail through. |
+| Puffin colonies | Watch puffins nest in cliff-top burrows, dive from ledges and return with fish. A field-journal sketch could reward observing a dive and a landing. |
+| Icelandic horse post | Ride the existing breed between trail huts, stamp a route card at each stop and earn a patterned blanket for finishing the route. |
+
+## November 16 — city expansion first, then the selected Jug sinks
+
+Owner priority is to build the district first, then fit the businesses individually. The local waterfront layout adds a working rental market, Deepstead under the original town and West Gate Harbour. The original waterfront was installed on November 19. The later coastal raid routes and service counters passed their local walkthroughs on November 28. [Implementation, commands and evidence](features/western-city-and-undercity.md).
+
+- [x] **Second walled quarter (November 17).** The revised local design encloses the western courts in a separate curtain with two gatehouses and fourteen round towers. A five-block-wide crossing links the facing gates across open ground. The north wall clears the existing wheat field and buried masonry. Use this ring for the terraced migration. [Design and validation](features/western-city-and-undercity.md).
+- [x] Build the local architectural prototype: 48 furnished rooms across three five-storey buildings, six service shells, market pitches, a rotunda/gallery and two underground stair routes. Geometry and normal-walking checks pass. The flat prototype's complete rendered installation/rollback/reopen lifecycle passed; the furnished architectural views have also been reviewed locally.
+- [x] Obtain read-only current western-region copies and identify the large elevation drop/water basin. Keep world copies outside Git. The flat prototype is unsuitable for the live site; retain the installer's refusal until a terraced/waterfront plan and owner-build preservation review are complete.
+- [x] Validate the flat prototype's local installer: persistent before-images, full revalidation, later-edit refusal, pause/resume/rollback, save/reopen and public doors. The rendered lifecycle passed and restored every authored cell; this does not make the flat layout suitable for the live basin.
+- [x] Build the separate terraced architectural review: three courts at Y66/84/102, a stair avenue, 48 rooms, two lower undercity entrances and known-build exclusion pockets. All walking/exclusion checks pass; it is a test-only alternative pending visual/site acceptance and a water-safe installation plan. Moved both underground wings north and adjusted the stair entry/supports around existing mine blocks; the latest copied-world audit finds no affected stairs, doors, torches or containers. A disposable copied-terrain review preserves container payloads. The reference aquifer check exposed 41 openings; the candidate now closes them with a full underground shell, and the final copied-terrain run remains dry after scheduled fluid updates. All 18 geometry/reader checks and four focused server checks pass. Fresh ownership/tunnel/fluid review and the terraced migration remain required. Excluding known blocks alone is insufficient.
+
+- [x] **Expand the existing server city westward from its west gate.** The live increment finished all 1,662,582 surveyed cells on November 19 and retained its before-image. The saved-state check confirmed the old town and the underwater chest. Later public-works revisions have their own installation status. [Western district](features/western-city-and-undercity.md).
+- [x] **Taller apartments:** build six-, seven- and eight-storey houses with 72 rentable interiors and shared roof terraces in the new quarter. Existing occupied buildings require an individual retrofit survey.
+- [x] **Deepstead:** extend the underground district beneath the original town. Link three circular tiers, nine workshops, the central watchtower and the lower waterworks to the bridge between the two city gates.
+- [x] **West Gate Harbour:** connect the western gate to the water with a quay, three piers, harbour light, customs clock, waterfront shops, market and two moored display ships.
+- [x] Validate routes and render the combined apartments, mine and waterfront on a local copy of the saved terrain. The install opened 72 units, preserved the shipwreck chest and other containers, and kept the mine dry. Rollback restored all 1,662,582 surveyed states after normal fluid and gravity ticks.
+- [x] Add a modest upper storey to four original-city properties, with compact craftable counterweight lifts and individually surveyed retrofits.
+- [x] Staff the original streets, western courts and docks with human guards. Add three apartment managers, dwarven residents, two guild shops and a three-tier watch in Deepstead.
+- [x] Build Stonewright’s Hall and the Copper Kettle in Deepstead, each with a resident dwarf and ten shop-exclusive products. Add an in-place upgrade for previously installed waterfronts. [Stock and operator commands](features/western-city-and-undercity.md).
+- [x] The November 19 installation completed the original site preparation. The November 28 read-only harbour survey found occupied market stalls. On the furnished copy, infantry reached Customs from both beaches, walkers held each landing and walkers on both paved quays reached the forecourt. [Coastal raid routes](features/western-city-and-undercity.md#western-raid-approaches) · [Live harbour occupancy](features/winter-market.md#november-28-live-harbour-survey). Survey current conditions again before future live construction.
+
+After the city shell is ready, implement these selected features individually in this proposed order:
+
+1. [x] Apartment rentals (idea 3): weekly Jug leases, tenant-owned furniture and an operator tool for custom interiors. Include lease and belongings recovery checks in local acceptance.
+2. [x] Ragna sells two furnished room sets, a bay-window kit and a covered-arcade kit. [Furniture showroom](features/western-city-and-undercity.md#western-trade-counters)
+3. [x] Player market-stall leases (4), then auction-house fees (5).
+4. [x] Postal service (6), then equipment refurbishment (10).
+5. [x] Horse tack boutique (14), then stable services (15).
+6. [x] Pet cosmetics (16), then tailor/wardrobe shop (17).
+7. [x] Mara makes framed player portraits, armoured statues and gilded patron commissions. [Portrait studio](features/western-city-and-undercity.md#western-trade-counters)
+8. [x] Community town improvement projects (12), using explicitly reserved upgrade sites.
+9. [x] Designed workshop rentals and commissioned manufacturing. The proposal covers ingredient custody, processing costs, queue ownership, cancellation, recovery and delivery. Payment and manufacturing remain at the design stage. [Workshop design](features/western-city-and-undercity.md#workshop-rentals-and-manufacturing-commissions-proposed-design)
+
+The owner accepts the tree-farm-to-shop apple/cocoa routes as ordinary farming income. Do not remove broad building/sapling support solely to eliminate those routes. Money sinks, rather than punitive restrictions on normal farming, are the selected direction. Other numerical essence findings remain separately documented; do not silently describe their audit as passing. No charges for basic pet recall/recovery or protected-death belongings are approved here.
+
+- [x] **Existing-world climate migration.** Live release 20261118.2 uses the saved origin X1296/Z400 for new Overworld terrain. The maintenance record confirms runtime boundary checks and retention of generated chunks.
+
+- [x] **November 16 combined release.** The integrated batch reached main through squash PR #614 (7cc0e31b47). Both server and client received 20261118.1. The owner approved the intentional conversion routes and the merge override. PR #612 was held separately.
+
+## November 15 — spawn-relative Overworld climate bands (local implementation and migration validated)
+
+- [x] **North/south climate bands anchored to spawn.** Local tests covered independent profiles, generated terrain and reopening saves. Live checks on release 20261118.2 confirmed the bands around X1296/Z400. [Original acceptance](features/spawn-relative-climate.md).
+
+| Location relative to spawn/city | Requested biome mix |
+| --- | --- |
+| About 2,500 blocks north and farther north | Arctic/frigid biomes only. |
+| Central area, between the northern threshold and about 2,000 blocks south | Retain the normal central biome mix. |
+| About 2,000–4,000 blocks south | Hot belt: deserts, tropical biomes and jungles. |
+| About 4,000–5,500 blocks south | Temperate belt again: taiga, forests and grasslands. |
+| About 5,500 blocks south and farther south | Arctic/frigid biomes only again. |
+
+Implementation planning: resolve and persist the exact spawn/city climate origin (north is decreasing Z, south increasing Z), choose compatible vanilla/custom biome pools and transition widths, and account for appropriate oceans/rivers and seasonal behavior. Reuse the [World Designer](WORLD_DESIGNER.md) model/serialized generation framework where applicable. Plan how this applies to newly generated terrain and existing explored regions while preserving the spawn city, player builds and claims; do not silently regenerate existing chunks.
+
+Dispatch status: all four workers resumed and delivered. Codex integrated the combined 18-patch series locally, verified its hashes, corrected the pinned-game API and registry lifecycle, and added an actual-export regression fixture. Combined Minecraft validation passed locally before the 20261118.2 live climate migration. Codex also fixed inherited history-dependent biome ties only for opted-in climate sources.
+
+- [x] New World Designer climate opt-in: editor controls/overview/export, frozen authored origin, compatible surface pools, caves/paint preservation, codec lifecycle, consistent base lookup and combined runtime checks. See the feature ledger for exact evidence and limits.
+- [x] Prepare and validate existing server-world climate migration: inspected the actual saved spawn/city anchor and tested the narrow saved-generator edit with preserved biome samples and two reopenings. [Evidence and rollback limits](features/existing-world-climate.md). Release 20261118.2 subsequently installed the migration for newly generated terrain.
+- [x] Added Ominous Woods and Origin Valley to seasonal grass and foliage. Server tests verified both colour memberships and that frozen oceans keep their existing seasonal tag settings. [Seasons](features/seasons.md)
+- [x] Fixed the ocean and shoreline barnacle generation boundary. Two fresh-world comparisons on seed `7291351` eliminated the far-chunk diagnostics and reproduced all 367 sampled barnacle positions and attachment states. [Fix and reproduction steps](features/barnacle-generation-bounds.md).
+
+## November 14 — Thanksgiving batch 2: feast side dishes (local, Claude Code)
+
+- [x] **Six Thanksgiving side dishes implemented and locally reviewed.** Glazed Carrots, Roasted Root Vegetables, Scalloped Potatoes, Apple Cranberry Crisp, Stuffed Mushrooms and Skillet Corn Cakes have recipes, sculpted placed models and food/drop behavior. Combined server cases, protected-town pickup, `c:foods` membership and the actual client gallery pass. Codex inspected every dish; owner play review is still separate. [Record](features/thanksgiving-dishes.md).
+
+## November 14 — next Thanksgiving expansion (local, validated)
+
+- [x] Complete selected combined validation of the integrated four-worker weapon, pirate ship, food/decor and horse/Pegasus/crossbreed package. Final run passes all 440 server cases; all 31 selected client classes pass, including the corrected tooltip/HUD and clear two-client horse views. Resource/economy audits and personal Minecraft image review pass. Owner play review and publication remain separate. [Evidence and limits](features/thanksgiving-expansion-nov14.md).
+- [x] Safe seasonal harvest craft installation implemented locally: four lawn scenes, dry-run reporting, exact saved ownership, whole-footprint/buffer checks, repeat/reload/owner-override tests. All ten server cases and actual town client gallery pass. Owner additions, church slot machines, doors, stalls and walking lanes are preserved; no live world changed.
+- [x] Review and locally integrate ready PRs #600/#609/#611 against verified unchanged main/heads. Resolve overlaps, preserve local fixes, reconcile selected economy consumers, repair still fuel-container extraction and validate together. Remote PRs remain unchanged; #596 and #593 still report conflicts and 27 others are drafts. Publication/merge is a later step.
+
+## November 14 — Thanksgiving crafts and horse review (local)
+
+- [x] Four-worker Thanksgiving package: all four initial bundles and follow-ups integrated locally (27 new props, three refinements, two reuse decisions), with personal generated-preview review, 62 combined Python checks, initial combined compilation and full data/model audit passing. Canonical seating, cross-part claim/explosion protection, public corn toss and fluid-resistant arches are implemented; all 27 essence values reproduce from the game JAR, and 19 inexpensive props are tablet outputs. All 118 selected combined server tests and six client suites pass; the final close-up/HUD-isolation rerun and personal Minecraft image review are complete. Local only, ready for owner play review. [Scope and acceptance](features/thanksgiving-craft-package-nov14.md).
+- [x] Finish horse/Pegasus observer review and corrected-seat rerun. Five ground breeds have spawning, fitted tack, bounded traits, saved crossbreeding and cargo; Pegasus has survival spawning, breeding, flight and a light pack. Final server tests, single-client rider/flight checks and two-client replication pass. Codex inspected all five unobscured breed views and grounded/airborne Pegasus; the two-pixel seat mismatch is fixed. [Gameplay and remaining proposals](features/horse-breeds.md).
+- [x] Complete selected local integration validation of the A–D/E–H deliveries and aircraft aim follow-up. The local merge preserved existing fixes; compilation, eleven focused Python checks and art validation pass. The three raid failures from the first 52/55 run are repaired: the focused raid/homestead rerun passed all 30 tests, including the full city scenario. All 118 selected combined server tests now pass, including this cohort. All six selected client suites pass; representative rendered review is complete. Two-client observer/load checks remain separate follow-ups. [Integration and limitations](features/nov14-local-integration.md). Cloud delivery is not local validation or deployment.
+
+## November 13 deliveries — integrated and reviewed November 14
+
+- [x] Claude E: unified encyclopedia tech/magic route maps, per-step guidance and live recipe links. Server routes and rendered navigation/minimum-GUI checks pass; equipment stays usable without research gates.
+- [x] Claude F: close the demonstrated essence-to-Jug General Store loop by refusing formable supplies. Combined economy regressions pass; convenience-only outputs are preserved.
+- [x] Verified the 19 sawmill log recipes documented in the November economy audit against the approved shared budget. Each consumes 32 essence worth of logs and returns at most 49 essence in planks and sawdust. The full packaged catalogue passed the existing conversion regressions. [Balance decision and verification](features/convenience-transmutation.md#november-30-verification-of-the-wood-recipe-budget).
+- [x] Claude G plus Codex repairs: guard line-of-sight repositioning, intentional raid approaches, bounded recovery and holding without random wandering. Selected raid and full-city scenarios pass; owner builds/claims remain protected.
+- [x] Claude H: opt-in reproducible benchmark tooling and mock-player isolation fixes. Isolation/runtime cleanup checks pass.
+- [ ] Run and record the performance baselines; benchmark tooling alone is not a measured performance result. Separate observer-client validation also remains.
+- [x] Prior A–D polish integrated: storage-cell tint, color-applicator faces, connected home geometry, aircraft transforms/HUD, and guest wardrobes/held-item alignment. Selected server/client tests and rendered review pass. Existing recorded weapon/model limitations remain in the feature ledger.
+- [x] Codex: reviewed all delivered patches, preserved the dirty checkout, fixed local integration defects, and completed the 118-test selected server cohort, six client suites, resource/Python checks and personal image review. No publication or deployment.
+
+The original A–D ZIP is retained under `build/nov13-review` (SHA-256 `7e7c416c778893e1830d7658e1265c6dae080e2c4f0684a1960b41336779e679`; all 21 checksum-listed files verified). Later E–H, aircraft and holiday deliveries are recorded in [the November 14 integration ledger](features/nov14-local-integration.md) and [holiday acceptance](features/thanksgiving-craft-package-nov14.md). These current results supersede the earlier cloud-only/pending-local checkpoints. The whole repository suite, a two-client observer and load validation are not claimed by these selected local checks.
+
+## November 12 — parallel repair and companion followup
+
+- [x] Local aircraft flight-help layout: all controls fit at 854x480 and 640x480, including rebound keys; the rendered HUD tests and uncluttered captures pass on November 14.
+
+- [x] Claude A: audited the 164 reported item/model IDs against supplied originals and added regression coverage; the reported runtime mappings were already repaired on main.
+- [x] Claude B: repaired missing faces in six backpack handles and three rope models while retaining intentional openings; focused checks and art audit pass.
+- [x] Claude C: shared aircraft attitude helper and banking regressions integrated; rendered steering, F5 and sound-resource checks passed. Existing bank direction was correct; no extra sign flip applied.
+- [x] Claude D: integrated companion API compatibility, full-affection meals, event-driven outing milestones and ceremony persistence/permission fixes, with adult-only eligibility.
+- [x] Codex: preserved dirty work, integrated all deliveries, corrected race-timeout rewards and Activities layout, and completed combined local validation: 3,795 required server tests, four selected rendered client classes, 23 Python checks, compilation and art/repository checks.
+- [ ] Remaining visual followup: storage-cell LED tint; connected-table/fountain/Christmas-bulb/bathtub-tap/storage-drive/color-applicator candidates. Missing dedicated originals noted by the texture worker remain unresolved; do not equate passing file-reference audits with complete visual acceptance.
+
+All four November 12 Claude workers and the November 11 expansion are delivered and integrated locally. See [local integration evidence and limitations](features/nov12-local-integration.md). No release or live restart.
+
+## November 11 — guest personalities, outings and ceremonies
+
+- [x] Implement the owner-approved [four-worker companion expansion](plans/jze-guest-expansion-nov11.md): appearance/wardrobe; personalities/errands/banter/rivalries; outings/home visits; milestones/weddings/opt-in notices. Preserve existing guest mechanics and owner builds. Local/review only; all four deliveries are integrated. Combined local runtime validation passed; see the November 12 integration record for exact coverage and remaining visual limits.
+
+## November 9 — JZE unique town guests and relationships
+
+Owner-approved Jughead request. Full scope, roster, clarification holds and work split: [feature plan](features/jze-town-relationships.md). Keep implementation local/review-only.
+
+- [x] One persistent NPC per approved character across the server; no per-player copies or duplicate respawns after unload/restart.
+- [x] Gift/fetch quests raise saved player-to-NPC affection to a cap before marriage. Server validates quests, items, distance and repeat submissions.
+- [x] Exactly one spouse per player and one player per NPC; atomic acceptance prevents competing proposals from both succeeding.
+- [x] Divorce releases both partners; **both have a seven-real-day remarriage cooldown**, persisted across restarts.
+- [x] Reuse town/custom NPCs and shared UI; show affection, current request, availability, proposal confirmation and cooldown clearly. Preserve owner-placed city objects and existing NPCs.
+- [ ] Add the approved JZE roster with distinctive Minecraft-style appearances; Brittany Venti and Agnes Tachyon are confirmed. Rooni needs an identifying reference; Remielle, the unnamed guest and Jakeey's K-pop choices remain pending, not guessed.
+- [x] Validate duplicate prevention, competing proposals, inventory consumption, unload/reload, divorce/cooldown and rendered UI together before release.
+
+
+- [ ] **Appearance acceptance and pending identities:** 32 authored character-inspired skins and model accessories plus protected lawn preview/placement commands are implemented locally. Review their likenesses and identify the four held entries. No live-city placement. [Art record](audits/jze-guest-appearances.md).
+- [x] **Resolve roster scope discrepancy locally:** all 32 identified guests support friendship; romance remains restricted to the reviewed eligible adults. Fourteen held characters cannot marry. Unidentified entries remain unavailable.
+- [x] **November 11 local foundation verified:** 26/26 guest server tests and real client UI/confirmation checks pass. Full sweep was 3,744/3,745 before correcting one test-only assertion. [Evidence and limitations](features/jze-town-relationships.md#final-local-validation--november-11). Not released.
+
+## November 8 — reported hydroponics water input failure
+
+- [x] **Local hydroponics fix:** clarified that the bay takes Nutrient Solution (fertilizer + water in the Chemical Reactor), not plain water. Gauge, bucket refusal messages, item tooltip and handbook now agree. Claude's patch integrated locally; all six full-multiblock fluid tests and rendered empty/filled gauge checks passed November 9. Not released.
+
+## November 9 — local imbuement repair
+
+- [x] Chamber hand insertion accepts lapis for Source Gems. All 17 Nouveau expansion server tests passed on the local integrated build; see [evidence](features/nov7-priorities.md). Not released.
+
+## November 7 — owner-selected priorities
+
+See [ordered work and delegation](features/nov7-priorities.md). First fix trading tooltips, lapis imbuement and powered night vision. Then #3 equipment, #4 mineral processing, #5 tablet building outputs, #6 city raids, #7 walker cockpits, #8 harvest city transition, #11 garden pacts, and finally roaming pirate ships. Keep this batch local until reviewed and tested.
+
+- [x] **November 9 local batch verified:** equipment, mineral routes, reviewed tablet decorations, city combat/cockpit, garden pacts, harvest feast and roaming pirate ships. Combined 3,718 server tests passed; final pirate correction passed all 35 focused cases and rendered ship checks. [Exact evidence and limits](features/nov7-priorities.md#current-completion--november-9-local-batch).
+- [ ] **Before release:** owner visual/balance review and populated city/ocean playtest; prepare a separate release and request restart confirmation. Current work is local only.
+
+
+## Pharmacy follow-up — November 4
+
+- [ ] Add companion automation to pharmacy machines after reusable Precision Process Modules can be supplied and retained safely in upgrade slots. These eight forms currently remain outside helper assistance; preserve the existing 40 supported industrial processors.
+
+
+The chemistry/pharmacy manufacturing foundation, existing drug roster, shared strain rules, visual profiles and item-art batches are implemented locally. The owner accepted the current result for now and requested commit/push/PR preparation on November 4. Remaining work stays open here; the [delivery plan](features/pharmacology-remaining-batches.md) and [latest art/HUD record](features/pharmacology-item-art-6.md) distinguish completed work from future scope. Prepared with OpenAI Codex (GPT-6 family).
+
+- [ ] **Review pharmacy textures in ordinary play.** Revisit all finished drugs, ingredients, stocks, formulas, effect symbols and whole machine models for recognizability, held scale, stack overlays, lighting, color-vision readability and consistency with the existing coffee/crop art. The current 146 item sprites and 39 effect icons are the accepted baseline, not the end of the art review.
+- [ ] **Improve drug screen effects.** Review blur, drunk/double vision, sway, contrast, trails/afterimages and each drug's visual identity with native screenshots/clips. Improve the Clockwork imagery and depth; recheck overlapping drugs, overstrain, Reduced Motion, intensity controls, Visual Off and supported graphics/shader configurations. Preserve useful gameplay cues and readable HUD/menus.
+- [ ] **Implement the Clockwork Elf dimension — original Batch 7.** Add the actual realm, authored environment/structures, Clockwork Elves and psychedelic entry requirements. Existing DMT/Clockwork glimpses are previews, not implemented dimension travel. Reuse the shared dimension, claims and progression systems.
+- [ ] **Complete safe Clockwork visits and return travel.** Implement return anchors and visit accounting, bounded/chunk-safe travel and reliable exits after expiry, cancellation, cleansing, damage where appropriate, death, logout/reconnect and server restart. Preserve the player's inventory/body and provide recovery from an unavailable destination without duplication or stranding.
+- [ ] **Implement Clockwork Elf trading and its later progression.** Define the actual offers, prices, rewards, advanced materials/formulas and any realm-linked pharmacy/manufacturing steps from the existing tree. Make the rewards useful and the costs conserved; keep the ordinary chemistry tree, first medicines, alcohol upgrades and basic Ketamine scouting reachable without elven goods. Record any additional endgame branch explicitly before marking it complete.
+- [ ] **Review full progression and balance.** Play through acquisition, cultivation, machine/tool gates and complete manufacturing chains; tune ingredient/packaging costs, long benefits, XR/patch tradeoffs, premium alcohol grades, family replacement/tolerance, combination strain and high-strain penalties. Retain the positive-first design and no injury/combat-debuff upkeep.
+- [ ] **Close pharmacy integration and validation gaps.** Reconcile current player-facing guides with the final soft-threshold/decaying-strain rules, complete full generated-data/recipe/economy and CI checks, test optional integrations absent and external shader packs, and run a representative performance check plus a human two-client dedicated-server session. Cover private cues, simultaneous machine/trade use, conservation, save migration, reconnect/death and the future dimension's return paths. Earlier automated/native checks remain evidence of their stated scope, not these missing checks.
+## November 15 — current server world climate
+
+- [x] Implement opt-in persistent climate wrapper and preserve procedural valley state.
+- [x] Prepare narrow metadata migration around the existing town origin, preserving existing chunks.
+- [x] Focused candidate validation passed: 5 server checks, 7,928,159 pure assertions, existing-save migration client test and 23 Python checks.
+- [ ] Finish reviewed release; obtain restart approval, warn players for 30 seconds, activate on the current world and verify future generation. [Record](features/existing-world-climate.md).
+
 ## November 3 — raider crews, companion stable, placed-food remodels, Thanksgiving decor (local, Claude Code)
 
 Owner request, 3 November 2026. Local working branches only: nothing is committed, pushed, released or deployed. Codex reviews, integrates and tests. [Ledger](features/holiday-batch-nov3.md).
@@ -8,14 +295,16 @@ Owner request, 3 November 2026. Local working branches only: nothing is committe
 - [x] **B — Companion stable screen implemented and tested locally:** wood/leather styling, portraits, health/bond, status/KO countdown, behavior controls and keyboard navigation. Real client checks pass for recall/deploy, Stay, keyboard selection, recovery lock and 640×480 layout; screenshots reviewed. Not an exhaustive GUI-scale or two-human multiplayer test. [Record](features/pet-inventory-nov2.md#companion-stable-screen-3-november-2026).
 - [x] **C — All eight placed-food remodels integrated locally:** sculpted dishware and ingredients, source generators, textures and collision/opaque-face tests. Rendered client test passes; clean 1280×720 in-game visuals reviewed. The shared [food modelling guide](FOOD_MODELS.md) records the style for future dishes. [Record](features/placed-food-remodels.md).
 - [x] **D–G — Thanksgiving decorations integrated locally:** 19 new craftable blocks plus the Autumn Leaf Table Runner; existing equivalents reused. Placement, drops, garland connections, candle interactions and runner swaps pass combined server checks. Gravy boat refined. Twenty new essence entries generated without changing existing values. Rendered client test passes. [Record](features/thanksgiving-decor.md).
+- [ ] **Thanksgiving group B — woodland harvest crafts (local, Claude Code, 14 November):** eight decorations ([record](features/thanksgiving-woodland-crafts.md)); offline checks pass, Java syntax-parsed only, game tests written but not run. Needs a compile, the server game tests and an in-game look. Owner/Codex follow-up: verify the craft forms and motifs against the three cited pages, which were not fetchable here.
 - [ ] **Before release:** owner visual playtest, optional full-city raid soak test, and separate approval for any live restart. No town decoration migration or owner-placement changes were made. Existing 48 imported-model geometry audit findings remain a separate priority; this batch adds no findings. Whole-repository generator limitations remain recorded in the ledger; do not label the full repository audit green.
 
 ## Thanksgiving festival — November 1
 
 - [x] **Phase 9 — Optional chess/checkers wagers completed locally.** Free by default; 1/5/10/25/50 Jugs each, mutual consent, Exchange escrow, winner/draw settlement, refunds and saved receipts. Nine board/wager server tests, two Exchange regressions and rendered/input client validation passed. No deployment. [Evidence](features/thanksgiving-festival-nov1.md).
 
-- [ ] **Phase 6 — HOLD until Halloween decor is finished (roughly November 3–4).** Cornucopia/city transition plan prepared; no implementation or automatic activation authorized yet. Preserve owner edits and slot machines.
-- [ ] Clean the existing `harvest_costume` empty equipment-layer metadata warning before festival publication; preserve the custom costume renderer.
+- [x] **Phase 6 centerpiece/migration — verified locally November 9, not released.** Larger 5x3x5 cornucopia with lanterns; versioned November 4–30 scene; whole-multiblock owner protection. All 15 city and 3 prop-related tests plus rendered day/night review pass. Legacy layouts and owner placements preserved. [Evidence](features/nov7-priorities.md).
+- [x] **Phase 6 feast sites verified locally November 9:** finite public servings, no refill after consumption/reload, protected owner food/furniture, clear entrances and stall lanes. Combined server and rendered interaction checks pass. No live town migration yet. [Evidence](features/nov7-priorities.md).
+- [x] Fixed `harvest_costume` equipment metadata locally: valid transparent vanilla layer preserves the custom costume renderer. Native codec and rendered festival client test pass (November 9); four resource tests pass. Not released.
 - [x] **Phases 7–8 — Checkers and chess completed locally.** Shared free-play interfaces, saved two-player matches, live carved pieces and server-checked moves. 31 rules assertions, four server tests, two resource tests and rendered/input client validation passed. Optional wagers are now completed in phase 9; no publication or deployment. [Evidence](features/thanksgiving-festival-nov1.md#phases-78-final-validation--november-2).
 
 - [x] **Phases 3–5 — Dishes, giant turkey and November costumes completed locally.** Four dishes with recipes/serving models, a 24-portion 3×3×2 turkey, year-round player Pilgrim outfits and reversible November citizen/raider overlays. Six resource checks, seven server tests and the final rendered client review passed. Owner artistic/playtest feedback and publication remain separate. [Feature record](features/thanksgiving-festival-nov1.md).
@@ -86,6 +375,61 @@ Local fixes and validation are tracked in [the October 29 follow-up](features/re
 - [ ] **Missing textures and models remain in the deployed pack.** Owner reports widespread purple-and-black missing-resource rendering, including Certus Quartz; Inscriber Engineering and Calculation Presses; paintballs; quantum entanglement content; 1k ME Item Storage Cell and other storage cells; Charged Staff; Color Applicator; Matter Cannon; Printed Silicon (reported as "print silicon"); Annihilation Core and other cores; crafting cards; Portal Frame; Blaze instruction manuals and related content. Treat these as reported display names/families until exact registry IDs are confirmed, not an exhaustive list. Inspect the supplied original models/textures and repair runtime item definitions, model/texture references and packaging as needed rather than substituting generic artwork.
 - [ ] **Audit the affected JEI pages in-game:** owner sees many missing textures on pages **105–109** and **59–61** at **1920×1080**. Record GUI scale, JEI layout/filter and exact item IDs because page positions can vary. Check the surrounding content families too, including inventory/held rendering and placed blocks where applicable; file-reference checks alone do not establish a visual fix.
 - [ ] **Aircraft banking is still reversed.** Owner confirms planes still tilt the opposite way when turning despite earlier fixes. Correct the visual roll direction and verify left/right turns from the pilot and third-person/external views across aircraft variants, including the supplied models/animations. Keep this open until actual in-game behavior is confirmed correct.
+
+## Simplified mineral sand processing — October 31 implementation
+
+The owner requested fewer steps and **no new machines**. The [replacement processing plan](features/mineral-sand-processing-simple.md) uses only existing general-purpose processors and supersedes the October 29 proposal. All four lines and their immediate consumers are implemented locally; the feature record distinguishes automated verification from owner playtesting.
+
+- [x] Titanium: Mineral Conditioner -> Chemical Reactor -> Arc Furnace, feeding existing titanium items; optional direct White Dye recipe in the reactor.
+- [x] Zircon: Chemical Reactor -> Industrial Oven -> Precision Finisher, producing existing zirconia cutting inserts without the separate precursor/charge/shaping chain.
+- [x] Rare earths: Mineral Conditioner -> Chemical Reactor, with independent 50% chances for neodymium, cerium and yttrium oxides, allowing all three together. Shared reactor output slots preserve old saves and commit rolls once; connect to magnets, optical polishing and an existing Efficiency Upgrade recipe.
+- [x] Garnet: Pulverizer -> useful grit; craft reusable tools for the existing Workshop Bench and Precision Finisher.
+- [x] Validate short routes, complete input costs, conservative alchemy values, existing machine layouts, saved work, recipe guidance and automated client synchronization. No new machine, extraction system or mandatory waste line.
+- [ ] Owner survival-cost/balance acceptance and two-human multiplayer playtest; keep this separate from automated server/client checks.
+## Astronomy and astrology: making the sky useful — October 28
+
+The owner's brainstorm after Concordance Chunk E. Today the sky gives the Concordance's six patterns, the Orrery
+Observatory's Astral Resonance and the Astrolabe's short attunements
+([arcane-concordance-celestial.md](features/arcane-concordance-celestial.md)). These ideas give it more uses. The owner
+chose star-bred lines first and it is designed; the others are not scoped yet.
+
+- [ ] **Star-bred lines (designed; animals first).** The plan is
+  [star-bred-lines-2026-10-28.md](plans/star-bred-lines-2026-10-28.md). Farm animals carry a line: four numbers anyone
+  can read (Yield, Vigour, Fertility, Hardiness) and hidden gifts found by breeding. A baby born under a pattern takes
+  its sign, which raises one number past its parents'. The owner's answers (28 October 2026):
+  - genetics are a mix of readable numbers and hidden genes;
+  - animals first, vanilla kinds as well as Jugcraft's;
+  - forcing a trait has a cost and no other drawback;
+  - a CRISPR-style gene lab is the technological route, and using both routes is better than either;
+  - **the Astrawand reads only.** It is a slender conductor's baton in the look of the Wind Waker from The Legend of
+    Zelda: a pale shaft, a gold grip and pommel, and a little star at its tip. It is a fan homage with its own name,
+    and its art and model are drawn new for Jugcraft, not copied (LICENSE_POLICY.md, fan homages). The Astrolabe keeps
+    its present work: gathering resonance and attuning.
+
+  Phases: star-born animals and the Astrawand; the star rite; the gene lab; more kinds; star-bred crops (reconciled
+  with the industrial crops' genes and the Concordance garden's grafts).
+- [ ] **Omens and horoscopes (magical side; the owner likes it).** Each night's sky shifts the world a little, and the
+  forecast says how. Examples:
+  - a Full Moon makes the Alpha Werewolf hunt harder and his loot richer;
+  - a New Moon thickens Vesperine's souls;
+  - a comet night is lucky for expeditions.
+
+  A town astrologer sells daily horoscopes, and villager moods or prices may shift with the sky. Omens stay bonuses,
+  never gates: core progression must not wait for the right night.
+- [ ] **Sky-tuned engineering (astronomy, tech-focused; needs refining).** Astronomy as the technology branch's tool,
+  not magic. Starting ideas:
+  - tidal generators that surge at full and new moon;
+  - astronomical clocks that give redstone signals when a pattern rises, as automation timers;
+  - a town observatory dome (dieselpunk, real-life size) that gives everyone the forecast;
+  - rocket launch windows to Mars at planetary alignments, so astronomy plans space travel.
+
+  Needs refining into a tech-first design before it is scoped.
+- [ ] **Star-signs: constellations on gear and spells (needs more thought).** Learned constellations inscribed on gear
+  or spells, waxing and waning with their pattern: a blade sharper under the Full Moon, a Lance stronger while the
+  Winter Crown is up, a star forge that works only at alignments. Needs thinking through before any design.
+- Also floated, not discussed further yet: meteor falls charted by the forecast, with star-iron and sky-glass as new
+  materials.
+- [ ] Regenerate `alchemy/values.json` with `tools/build_alchemy_values.py --minecraft-jar` and confirm the hand-computed sand records (10 November audit), then run the new sand game tests in a Gradle build.
 
 ## Local cosmetic costume — October 26
 

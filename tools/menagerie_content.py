@@ -6,6 +6,7 @@ represented as the supplied mod's model/source. Run this after editing the roste
 from pathlib import Path
 import json, re, shutil
 from PIL import Image
+import highland_yak
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'art/owner-library/originals/Edited-2026-10-18'
@@ -229,11 +230,13 @@ def main():
         catalog['species'].append(e)
         copy(MOUNTS/f'geo/{model}.geo.json',ASSET/f'geckolib/models/entity/menagerie/mount_{name}.geo.json')
         copy(MOUNTS/f'animations/{model}.animation.json',ASSET/f'geckolib/animations/entity/menagerie/mount_{name}.animation.json')
+    catalog['species'].append(highland_yak.species())
     for e in catalog['species']:
         lang['entity.jugcraft.'+e['id']]=e['name']
         key=e['id']+'_spawn_egg';catalog['items'][key]={'name':e['name']+' Spawn Egg','kind':'spawn','species':e['id']}
         # Spawn eggs use the shared vanilla model with per-species tints.
         write(ASSET/f'items/{key}.json',{'model':{'type':'minecraft:model','model':'minecraft:item/cow_spawn_egg','tints':[{'type':'minecraft:constant','value':0x728265},{'type':'minecraft:constant','value':0xCAB792}]}})
+    highland_yak.generate_assets()
     for k,n in names.items():
         if k.startswith('item.naturalist.') and not k.endswith('_spawn_egg'):
             source=k.split('.')[-1];catalog['items']['wildlife_'+source]={'name':n,'kind':'item','source':source}

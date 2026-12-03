@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"building","fabric:load_conditions":[{"condition":"jugcraft:feature_enabled","feature":"agriculture"}],"pattern":[" S ","TLT"," I "],"key":{"S":"minecraft:snowball","L":"minecraft:stripped_spruce_log","T":"minecraft:string","I":"minecraft:iron_nugget"},"result":{"id":"jugcraft:snow_capped_bollard","count":2}}

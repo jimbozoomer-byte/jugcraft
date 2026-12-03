@@ -1,7 +1,7 @@
 """Town geometry regressions: weather cover, player access and saved anchors."""
 from collections import deque
 from pathlib import Path
-import base64
+import tempfile
 import gzip
 import json
 import random
@@ -112,6 +112,10 @@ class TownArchitectureTests(unittest.TestCase):
         for old,new in zip(previous['sites'],self.town.sites):
             if old['kind']=='tower_flag':
                 self.assertEqual(new['kind'],'retired');self.assertEqual(old['blocks'],new['blocks'])
+            elif old['kind']=='centerpiece':
+                self.assertEqual(new['facing'],old['facing'])
+                self.assertEqual(new['blocks'][:len(old['blocks'])],old['blocks'])
+                self.assertEqual(len({b[3] for b in new['blocks']}),len(new['blocks']))
             else:self.assertEqual(old,new)
         for spot in self.town.spots[len(previous['spots']):]:
             x,y,z=spot['pos']
@@ -163,12 +167,12 @@ class TownArchitectureTests(unittest.TestCase):
 
     def test_runtime_payload_matches_generator(self):
         payload = json.loads(gzip.decompress((ROOT / "src/main/resources/data/jugcraft/town/town.json.gz").read_bytes()))
-        self.assertEqual(payload["spots"], self.town.spots)
-        self.assertEqual(payload["sites"], self.town.sites)
-        data = base64.b64decode(payload["blocks"])
-        for (x, y, z), state in self.town.v.b.items():
-            index = ((y - town.Y_MIN) * town.SIZE * town.SIZE + z * town.SIZE + x) * 2
-            self.assertEqual(payload["palette"][int.from_bytes(data[index:index + 2], "little")], state)
+        with tempfile.TemporaryDirectory() as directory:
+            generated = town.export(self.town, Path(directory) / "town.json.gz")
+        # Include the Ribbon Stall and every other overlay applied during export.
+        self.assertEqual(generated.keys(), payload.keys())
+        for key, value in generated.items():
+            self.assertTrue(value == payload[key], f"Generated town field differs: {key}")
 
     def test_bank_door_can_be_opened_by_player(self):
         p = buildings.bank(random.Random(1907))

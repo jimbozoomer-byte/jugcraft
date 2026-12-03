@@ -88,6 +88,7 @@ public final class MenagerieGameTests {
         var connection=new net.minecraft.network.Connection(net.minecraft.network.protocol.PacketFlow.SERVERBOUND);
         new io.netty.channel.embedded.EmbeddedChannel(connection);
         h.getLevel().getServer().getPlayerList().placeNewPlayer(connection,p,net.minecraft.server.network.CommonListenerCookie.createInitial(profile,false));
+        TestPlayers.track(h,p);
         p.setGameMode(GameType.SURVIVAL);p.setPos(Vec3.atCenterOf(h.absolutePos(new BlockPos(1,1,1))));
         h.assertTrue(!p.isCreative()&&!p.isSpectator(),"Fixture exercises real survival costs");return p;
     }
@@ -172,7 +173,7 @@ public final class MenagerieGameTests {
     }
     @GameTest(maxTicks=20)
     public void everySpeciesConstructsBreedsAndSaves(GameTestHelper h){
-        h.assertTrue(Menagerie.TYPES.size()==277,"Complete native roster: original 265 plus twelve recovered undead species");
+        h.assertTrue(Menagerie.TYPES.size()==278,"Complete native roster including the Highland Yak");
         for(var entry:Menagerie.TYPES.entrySet()){
             var type=entry.getValue();var a=type.create(h.getLevel(),EntitySpawnReason.COMMAND);var b=type.create(h.getLevel(),EntitySpawnReason.COMMAND);
             h.assertTrue(a!=null&&b!=null,"Construct "+entry.getKey());
@@ -206,6 +207,29 @@ public final class MenagerieGameTests {
         for(String part:java.util.List.of("helmet","chestplate","leggings","boots"))h.assertTrue(new ItemStack(Menagerie.item("pocket_solstice_"+part)).has(DataComponents.EQUIPPABLE),"Solstice gear wearable: "+part);
         h.assertTrue(new ItemStack(Menagerie.item("wildlife_music_disc_wild_ones")).has(DataComponents.JUKEBOX_PLAYABLE),"Wildlife disc is playable");h.succeed();
     }
+    @GameTest(maxTicks=25)
+    public void highlandYakCarriesItsKeeperAfterSaddling(GameTestHelper h){
+        var keeper = survivalPlayer(h);
+        var type = Menagerie.TYPES.get("mount_highland_yak");
+        var yak = type.create(h.getLevel(), EntitySpawnReason.COMMAND);
+        var pos = h.absolutePos(new BlockPos(2, 2, 2));
+        yak.snapTo(pos.getX()+.5, pos.getY(), pos.getZ()+.5, 0, 0);
+        h.getLevel().addFreshEntity(yak);
+        yak.tame(keeper.getUUID());
+        h.assertTrue(yak.isFood(new ItemStack(Items.WHEAT)) && !yak.saddled(), "Wheat-fed yak starts bare");
+        keeper.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.SADDLE));
+        yak.mobInteract(keeper, InteractionHand.MAIN_HAND);
+        h.assertTrue(yak.saddled() && keeper.getMainHandItem().isEmpty(), "Fitting tack costs one saddle");
+        var other = h.makeMockServerPlayerInLevel();
+        yak.mobInteract(other, InteractionHand.MAIN_HAND);
+        h.assertTrue(!yak.isVehicle(), "Only the keeper can ride");
+        yak.mobInteract(keeper, InteractionHand.MAIN_HAND);
+        h.assertTrue(yak.getControllingPassenger()==keeper, "Empty-hand mounting gives the keeper control");
+        keeper.stopRiding();
+        h.assertTrue(!yak.isVehicle() && yak.saddled(), "Dismounting leaves the tack fitted");
+        h.succeed();
+    }
+
     @GameTest(maxTicks=25)
     public void saddlebagsAndArmorPersistAndStayPrivate(GameTestHelper h){
         var p=survivalPlayer(h);var pos=h.absolutePos(new BlockPos(1,1,1));p.snapTo(pos.getX()+.5,pos.getY(),pos.getZ()+.5,0,0);

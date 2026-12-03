@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"jugcraft:block/candy_cane_hedgerow"},"facing=east":{"model":"jugcraft:block/candy_cane_hedgerow","y":90},"facing=south":{"model":"jugcraft:block/candy_cane_hedgerow","y":180},"facing=west":{"model":"jugcraft:block/candy_cane_hedgerow","y":270}}}

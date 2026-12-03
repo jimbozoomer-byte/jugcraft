@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"building","fabric:load_conditions":[{"condition":"jugcraft:feature_enabled","feature":"town"}],"pattern":["NMC","HHH","P P"],"key":{"N":"minecraft:iron_nugget","M":"minecraft:map","C":"minecraft:copper_ingot","H":"jugcraft:salt_worn_hull_boards","P":"minecraft:stick"},"result":{"id":"jugcraft:weighted_chart_table","count":1}}

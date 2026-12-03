@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"building","fabric:load_conditions":[{"condition":"jugcraft:feature_enabled","feature":"town"}],"pattern":["PPP"],"key":{"P":"jugcraft:salt_worn_hull_boards"},"result":{"id":"jugcraft:salt_worn_hull_slab","count":6}}

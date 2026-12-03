@@ -2,6 +2,7 @@ package io.github.jimbozoomer.jugcraft.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import io.github.jimbozoomer.jugcraft.agriculture.TallWitchlightPostBlock;
 import io.github.jimbozoomer.jugcraft.agriculture.WitchlightBlock;
 import io.github.jimbozoomer.jugcraft.agriculture.WitchlightBlockEntity;
 import io.github.jimbozoomer.jugcraft.agriculture.WitchlightLampPostBlock;
@@ -27,6 +28,7 @@ public class WitchlightRenderer implements BlockEntityRenderer<WitchlightBlockEn
 	/** The lantern's centre, pixels, on a stake, hanging, and on a lamp-post's upper half facing north. */
 	private static final float[] STAKE = {8.0F, 10.0F, 8.0F};
 	private static final float[] HANGING = {8.0F, 7.0F, 8.0F};
+	private static final float[] BOULEVARD = {8.0F, 8.5F, 8.0F};
 	private static final float[] POST = {8.0F, 6.5F, 3.5F};
 
 	public static final class State extends BlockEntityRenderState {
@@ -53,7 +55,10 @@ public class WitchlightRenderer implements BlockEntityRenderer<WitchlightBlockEn
 		if (!block.hasProperty(Witchlights.LIT) || lamp.getLevel() == null) {
 			return;
 		}
-		if (block.getBlock() instanceof WitchlightLampPostBlock) {
+		if (block.getBlock() instanceof TallWitchlightPostBlock) {
+			state.centre = BOULEVARD;
+			state.facing = block.getValue(TallWitchlightPostBlock.FACING);
+		} else if (block.getBlock() instanceof WitchlightLampPostBlock) {
 			state.centre = POST;
 			state.facing = block.getValue(WitchlightLampPostBlock.FACING);
 		} else {

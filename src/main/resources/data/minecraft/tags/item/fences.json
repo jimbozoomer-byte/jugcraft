@@ -143,6 +143,10 @@
     "jugcraft:fenceworks_wooden_cheval_de_frise",
     "jugcraft:fenceworks_yellow_poplar_hedge",
     "#minecraft:wooden_fences",
-    "minecraft:nether_brick_fence"
+    "minecraft:nether_brick_fence",
+    {
+      "id": "jugcraft:cottage_bow_railing",
+      "required": false
+    }
   ]
 }

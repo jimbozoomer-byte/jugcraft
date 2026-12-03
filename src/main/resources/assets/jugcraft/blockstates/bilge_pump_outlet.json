@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"jugcraft:block/bilge_pump_outlet"},"facing=east":{"model":"jugcraft:block/bilge_pump_outlet","y":90},"facing=south":{"model":"jugcraft:block/bilge_pump_outlet","y":180},"facing=west":{"model":"jugcraft:block/bilge_pump_outlet","y":270}}}

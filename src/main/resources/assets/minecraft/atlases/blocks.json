@@ -2229,6 +2229,41 @@
     },
     {
       "type": "minecraft:single",
+      "resource": "jugcraft:block/guild/crust",
+      "sprite": "jugcraft:block/food_serving_material/jugcraft/ember_onion_pasty"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "jugcraft:block/guild/mushroom",
+      "sprite": "jugcraft:block/food_serving_material/jugcraft/saltcap_skewers"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "jugcraft:block/guild/crust",
+      "sprite": "jugcraft:block/food_serving_material/jugcraft/golden_leek_tart"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "jugcraft:block/guild/pepper",
+      "sprite": "jugcraft:block/food_serving_material/jugcraft/emberpepper_hotpot"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "jugcraft:block/guild/berry",
+      "sprite": "jugcraft:block/food_serving_material/jugcraft/caveberry_shrub"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "jugcraft:block/guild/teal",
+      "sprite": "jugcraft:block/food_serving_material/jugcraft/glowroot_steep"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "jugcraft:item/peppermint_pinwheel",
+      "sprite": "jugcraft:block/food_serving_material/jugcraft/peppermint_pinwheel"
+    },
+    {
+      "type": "minecraft:single",
       "resource": "minecraft:entity/chest/normal"
     },
     {
@@ -2273,7 +2308,7 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "jugcraft:entity/jimtafacts/robots/fluidCarrier"
+      "resource": "jugcraft:entity/jimtafacts/robots/fluid_carrier"
     },
     {
       "type": "minecraft:single",
@@ -2285,7 +2320,7 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "jugcraft:entity/jimtafacts/robots/leaveCutter"
+      "resource": "jugcraft:entity/jimtafacts/robots/leafcutter"
     },
     {
       "type": "minecraft:single",
@@ -37154,6 +37189,14 @@
     {
       "type": "minecraft:single",
       "resource": "jugcraft:newest/windowworks/item/window_half_bar_base"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "jugcraft:newest/doorworks/item/cherry_waffle_door"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "jugcraft:newest/supps/block/lumisene/lumisene"
     }
   ]
 }

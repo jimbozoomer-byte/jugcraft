@@ -197,7 +197,8 @@ ROUTINE_LINES = {
     },
 }
 
-SHOP_NAMES = {"general": "General Store", "seasonal": "Seasonal Stall", "curios": "Curiosities", "florist": "Florist"}
+SHOP_NAMES = {"general": "General Store", "seasonal": "Seasonal Stall", "curios": "Curiosities", "florist": "Florist",
+              "deepstead_lampwright": "Deepstead Lampwright", "deepstead_outfitter": "Deepstead Survey Outfitters"}
 
 
 def lang():
@@ -226,6 +227,9 @@ def lang():
         "message.jugcraft.atm.sent": "Sent %s Jugs to %s",
         "message.jugcraft.atm.received": "You received %s Jugs from %s",
         "screen.jugcraft.jugs": "Jugs: %s",
+        "screen.jugcraft.guest.adult_edition": "Adult edition",
+        "screen.jugcraft.guest.adult_time_skip": "Jugcraft time skip · Adult",
+        "screen.jugcraft.guest.pilot_time_skip": "Jugcraft time skip · EVA pilot · Age %s",
         "screen.jugcraft.price": "%s Jugs",
         "screen.jugcraft.shop.buy": "Buy",
         "screen.jugcraft.shop.sell": "Sell",
@@ -252,7 +256,9 @@ def lang():
     }
     for theme, name in THEME_NAMES.items():
         out[f"theme.jugcraft.{theme}"] = name
-    for shop, name in SHOP_NAMES.items():
+    import deepstead_shop_goods as guild
+    from winter_wardrobe import SHOPS as tailoring
+    for shop, name in (SHOP_NAMES | guild.SHOPS | tailoring).items():
         out[f"shop.jugcraft.{shop}"] = name
     for role, themes in LINES.items():
         for theme, lines in themes.items():
@@ -270,5 +276,19 @@ def lang():
         "message.jugcraft.town.map_given": "Here is your town map. North is up: 1 Church, 2 Bank, 3 Town Hall, 4 General Store. The market surrounds the square.",
         "message.jugcraft.town.have_map": "You already carry our town map. North is up: 1 Church, 2 Bank, 3 Hall, 4 Store.",
         "message.jugcraft.town.map_full": "Make one empty inventory slot and ask me again for a free map.",
+    })
+    from deepstead_wares import LANG
+    out.update(LANG)
+    out.update(guild.LANG)
+    out.update({
+        "block.jugcraft.counterweight_lift": "Counterweight Lift",
+        "entity.jugcraft.deepstead_dwarf": "Deepstead Dwarf",
+        "hint.jugcraft.counterweight_lift": "Stand on the platform and use it with an empty hand to choose a floor.",
+        "message.jugcraft.deepstead.guard.0": "Mind the bridge rails. I can chase a zombie off this landing, but I can't teach it to fly.",
+        "message.jugcraft.deepstead.guard.1": "This gallery is my watch. Follow the copper trim back to the tower if you need the way up.",
+        "message.jugcraft.deepstead.guard.2": "No toll on the bridge. The outfitter takes Jugs; the watch takes its turn.",
+        "message.jugcraft.deepstead.miner.0": "Hear that ring? Good stone sings. A cracked seam just swallows the note.",
+        "message.jugcraft.deepstead.miner.1": "The copper hoops around the tower mark the galleries. Count them if you lose your way.",
+        "message.jugcraft.deepstead.miner.2": "Follow the stairs to the market. The lampwright makes a better light than any candle on my bench.",
     })
     return out

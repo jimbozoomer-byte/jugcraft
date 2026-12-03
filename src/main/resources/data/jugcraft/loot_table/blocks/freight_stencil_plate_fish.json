@@ -1,0 +1,1 @@
+{"type":"minecraft:block","pools":[{"rolls":1,"condition":{"type":"minecraft:survives_explosion"},"entries":[{"type":"minecraft:item","name":"jugcraft:freight_stencil_plate_fish"}]}],"random_sequence":"jugcraft:blocks/freight_stencil_plate_fish"}

@@ -35,8 +35,11 @@ public final class AircraftClient {
             }
         });
         JugcraftAircraft.TYPES.values().forEach(t->EntityRendererRegistry.register(t,AircraftRenderer::new));
+        // The pilot's flight help with the player's own key bindings, laid out to fit the GUI (AircraftHud).
+        net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry.attachElementAfter(
+            net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements.HOTBAR,io.github.jimbozoomer.jugcraft.Jugcraft.id("aircraft_help"),AircraftHud::render);
         JugcraftAircraft.MENUS.values().forEach(t->MenuScreens.register(t,AircraftScreen::new));
-        ClientTickEvents.END_CLIENT_TICK.register(AircraftSounds::tick);
+        AircraftSounds.register();
         ClientTickEvents.END_CLIENT_TICK.register(c->{
             if(c.player==null||c.isPaused()||!(c.player.getVehicle() instanceof Aircraft a)||a.getFirstPassenger()!=c.player||++since<2)return;
             since=0;boolean active=c.gui.screen()==null;var o=c.options;

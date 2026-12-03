@@ -30,9 +30,15 @@ public class WitchlightBlockEntity extends BlockEntity {
 
 	/** Looks now (the tick above, and tests). */
 	public void look(ServerLevel level, BlockPos pos, BlockState state, long now) {
-		boolean near = level.getNearestPlayer(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, Witchlights.RANGE, false) != null;
+		// Keep the street-level approach radius of the original post when the pendant is raised.
+		BlockPos watch = state.getBlock() instanceof TallWitchlightPostBlock post ? post.masterPos(pos, state).above() : pos;
+		if (state.getBlock() instanceof TallWitchlightPostBlock post && !post.loaded(level, watch.below(), state.getValue(TallWitchlightPostBlock.FACING))) {
+			return;
+		}
+		boolean near = level.getNearestPlayer(watch.getX() + 0.5, watch.getY() + 0.5, watch.getZ() + 0.5, Witchlights.RANGE, false) != null;
 		boolean powered = level.hasNeighborSignal(pos)
-				|| state.getBlock() instanceof WitchlightLampPostBlock && level.hasNeighborSignal(pos.below());
+				|| state.getBlock() instanceof WitchlightLampPostBlock && level.hasNeighborSignal(pos.below())
+				|| state.getBlock() instanceof TallWitchlightPostBlock post && post.hasSignal(level, pos, state);
 		if (near || powered) {
 			lastSeen = now;
 		}

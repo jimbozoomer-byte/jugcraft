@@ -1,18 +1,14 @@
-JUGCRAFT harvest polish — release candidate
+# JUGCRAFT Christmas Update
 
-Changes prepared since 0.1.0-alpha.20261102.2:
-- Visible raider pilots riding walker hatches and blimp gondolas, persistent crews, bailout handling and bounded stuck-path recovery. No extra raiders or increased attack power.
-- Restyled pet stable with portraits, status indicators, health and bond information, recovery timers, behavior controls and compact-window navigation.
-- Sculpted models for Cornbread Stuffing, Vegetable Noodles, Squid Ink Pasta, Bacon and Eggs, Steak and Potatoes, Roasted Mutton Chops, Pasta with Meatballs and Tomato Sauce.
-- Nineteen craftable harvest decorations: produce baskets, gourd stacks, place settings, cutlery, bread baskets, gravy boats, covered butter dishes, pie stands, leaf garlands, amber lanterns, candle centerpieces, market signs, copper pan racks, turkey/squirrel ornaments, acorn mobiles and tabletop cornucopias.
-- An autumn leaf runner for connected Feast Tables.
+<!-- player-notes -->
+- Craft a Gingerbread Man or Toy Soldier and place it where you want a guard. Each patrols 15 blocks around its post, has 80 hearts, and heals three hearts per second even while fighting.
+- Build a Christmas cottage with 15 new building pieces and furnish it with 20 decorations, including ribbons, lace, ornaments and mantel pieces.
+- Leave Santa a glass of milk, arrange your own assortment of cookies on a plate, or fill a candy bowl with peppermint and other sweets.
+- Try three different sleds on the western terraces. Follow the lanterns downhill and catch the goblin tow back to the top.
+- Ride the tracked snowbike and twin-ski snowmobile, visit the reindeer livery, or build a snow fort and a gingerbread storefront.
+- From December 1 through January 15, look out for the Grinch and the crooked Christmas surprises he leaves behind.
+- Open the redesigned Companion Journal to search for a pet or mount, preview it, and pin three favorites.
+- Roaming Overworld surface mobs hit less hard. Glacier hunter and frostbitten zombie limbs, holiday block mining, scribe’s table item removal and the empty destruction catalyst have also been fixed.
+<!-- /player-notes -->
 
-- Recoverable industrial machines and Chemical Reactors retaining stored fluid, plus bounded Lua startup (PR 597 integrated into the release branch).
-- Imported model cap/handle repairs and source-verified multipart seam checks.
-- Third-person aiming preserves external yaw and pitch corrections.
-
-Validation: 52 focused server tests, 29 Python checks and both rendered pet/holiday client suites passed on the holiday batch. See docs/features/holiday-batch-nov3.md. Fresh GitHub checks are pending. Full data and geometry audits now pass; combined runtime and full CI validation remain pending. Stationary crew visuals were checked; a full populated-city raid soak was not performed.
-
-No automatic replacement of owner city builds, no world reset, no personal-profile replacement. Release version and exact source must be finalized after merge. Deploy the server only after separate owner restart confirmation and a full 30-second player warning; promote client updates only after server verification.
-
-Implementation: Claude Opus 5.5 with OpenAI Codex integration, fixes, review and validation.
+Release prepared with OpenAI Codex (GPT-6).

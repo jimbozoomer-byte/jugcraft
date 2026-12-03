@@ -1,0 +1,1 @@
+{"model":{"type":"minecraft:select","property":"minecraft:display_context","cases":[{"when":"on_shelf","model":{"type":"minecraft:model","model":"jugcraft:item/wooden_toboggan_shelf"}}],"fallback":{"type":"minecraft:model","model":"jugcraft:item/wooden_toboggan"}}}

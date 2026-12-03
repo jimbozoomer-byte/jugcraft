@@ -1,7 +1,6 @@
 package io.github.jimbozoomer.jugcraft.client;
 import java.lang.Math;
 
-import com.google.gson.JsonParser;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.mojang.serialization.*;
@@ -23,9 +22,15 @@ final class BotanicalMechanismModels {
         net.fabricmc.fabric.api.resource.v1.ResourceLoader.get(net.minecraft.server.packs.PackType.CLIENT_RESOURCES).registerReloadListener(Jugcraft.id("botanical_mechanism_models"),(net.minecraft.server.packs.resources.ResourceManagerReloadListener)r->generation++);
     }
     private ModelPart model(String kind){if(seen!=generation){models.clear();seen=generation;}return models.computeIfAbsent(kind,k->{
-        String name=k.equals("avatar")?"AvatarModel":k.equals("corporea_index")?"CorporeaIndexBlockEntityRenderer":k.equals("teru_teru_bozu")?"TeruTeruBozuModel":k.equals("brewery")?"BotanicalBreweryModel":k.equals("bellows")?"BellowsModel":"HourglassModel";
-        try(var reader=Minecraft.getInstance().getResourceManager().getResourceOrThrow(Jugcraft.id("newest_jugtania_models/"+name+".json")).openAsReader()){return RecoveredWildlifeModel.bake(JsonParser.parseReader(reader).getAsJsonObject());}
-        catch(java.io.IOException e){throw new IllegalStateException("Missing supplied botanical model "+name,e);}
+        String name = switch (k) {
+            case "avatar" -> "avatar_model";
+            case "corporea_index" -> "corporea_index_block_entity_renderer";
+            case "teru_teru_bozu" -> "teru_teru_bozu_model";
+            case "brewery" -> "botanical_brewery_model";
+            case "bellows" -> "bellows_model";
+            default -> "hourglass_model";
+        };
+        return BotanicalGeometry.bake(Minecraft.getInstance().getResourceManager(), name);
     });}
     void draw(String kind,float compression,float fraction,boolean filled,boolean flip,int pulse,int color,float ticks,float yaw,PoseStack pose,SubmitNodeCollector collector,int light,int overlay,int outline){
         if(kind.equals("avatar")){avatar(pose,collector,light,overlay,outline,yaw,ticks,"");return;}

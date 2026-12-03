@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"building","fabric:load_conditions":[{"condition":"jugcraft:feature_enabled","feature":"town"}],"pattern":["PPP","GBG","PPP"],"key":{"P":"#minecraft:planks","G":"minecraft:glass_bottle","B":"minecraft:green_dye"},"result":{"id":"jugcraft:bottle_pigeonholes","count":1}}

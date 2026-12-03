@@ -4,6 +4,7 @@ import io.github.jimbozoomer.jugcraft.Jugcraft;
 import io.github.jimbozoomer.jugcraft.concordance.Authority;
 import io.github.jimbozoomer.jugcraft.energy.*;
 import java.util.*;
+import java.util.function.Function;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.core.*;
@@ -33,9 +34,10 @@ public final class IndustrialCables {
     public static final BooleanProperty ACTIVE=BlockStateProperties.POWERED;
     public static BlockEntityType<DetectorNode> TYPE;
     static {
-        SPECS.put("copper",new Spec(4,128,false));SPECS.put("insulated_copper",new Spec(6,128,true));
+        // Copper carries what Jugcraft copper does; iron, a poor conductor, sits just above tin. Insulation only changes the look.
+        SPECS.put("copper",new Spec(4,256,false));SPECS.put("insulated_copper",new Spec(6,256,true));
         SPECS.put("gold",new Spec(3,512,false));SPECS.put("insulated_gold",new Spec(6,512,true));SPECS.put("double_insulated_gold",new Spec(6,512,true));
-        SPECS.put("iron",new Spec(6,2048,false));SPECS.put("insulated_iron",new Spec(10,2048,true));SPECS.put("double_insulated_iron",new Spec(10,2048,true));SPECS.put("quad_insulated_iron",new Spec(12,2048,true));
+        SPECS.put("iron",new Spec(6,64,false));SPECS.put("insulated_iron",new Spec(10,64,true));SPECS.put("double_insulated_iron",new Spec(10,64,true));SPECS.put("quad_insulated_iron",new Spec(12,64,true));
         SPECS.put("glass",new Spec(4,8192,true));SPECS.put("tin",new Spec(4,32,false));SPECS.put("insulated_tin",new Spec(6,32,true));
         SPECS.put("detector",new Spec(8,8192,false));SPECS.put("splitter",new Spec(8,8192,false));
     }
@@ -54,14 +56,19 @@ public final class IndustrialCables {
     }
     static class Wire extends CableBlock {
         final Spec spec;
-        Wire(Properties p,Spec spec){super(p,spec.rate());this.spec=spec;}
-        @Override protected VoxelShape getShape(BlockState state,BlockGetter l,BlockPos p,CollisionContext c){
-            double low=(16-spec.width())/2.,high=16-low;VoxelShape shape=Block.box(low,low,low,high,high,high);
-            for(Direction side:Direction.values())if(state.getValue(PROPERTY_BY_DIRECTION.get(side)))shape=Shapes.or(shape,switch(side){
-                case NORTH->Block.box(low,low,0,high,high,low);case SOUTH->Block.box(low,low,high,high,high,16);
-                case WEST->Block.box(0,low,low,low,high,high);case EAST->Block.box(high,low,low,16,high,high);
-                case DOWN->Block.box(low,0,low,high,low,high);case UP->Block.box(low,high,low,high,16,high);
-            });return shape;
+        Wire(Properties properties, Spec spec) {
+            super(properties, spec.rate(), spec.width());
+            this.spec = spec;
+        }
+
+        // PipeBlock builds its width-specific outlines during construction. Each cable has
+        // 64 connection patterns, including cables with additional dye or redstone states.
+        @Override
+        protected Function<BlockState, VoxelShape> getShapeForEachState(Function<BlockState, VoxelShape> makeShape) {
+            var properties = getStateDefinition().getProperties();
+            if (properties.contains(COLOR)) return super.getShapeForEachState(makeShape, COLOR);
+            if (properties.contains(ACTIVE)) return super.getShapeForEachState(makeShape, ACTIVE);
+            return super.getShapeForEachState(makeShape);
         }
         @Override protected InteractionResult useWithoutItem(BlockState s,Level l,BlockPos p,Player player,BlockHitResult hit){
             if(!l.isClientSide()&&Authority.mayChange(l,player,p))player.sendOverlayMessage(Component.literal(spec.rate()+" JE per push"+(this instanceof Splitter?" · redstone disconnects this cable":this instanceof Detector?" · redstone reports activity on this connected bus":" · uses the shared JE network")));

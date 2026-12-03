@@ -58,12 +58,16 @@ public final class HarvestCostumeLayer<S extends HumanoidRenderState,M extends H
         }
         if(dress){
             box(a,"body",-4.6F,10,-2.7F,4.6F,18,2.7F,cloth);box(a,"body",-3.2F,10.1F,-2.85F,3.2F,17.8F,-2.7F,white);
-            box(a,"head",-4.4F,-8.5F,-3.8F,4.4F,-7.7F,4.5F,white);
-            box(a,"head",-4.4F,-7.7F,-3.8F,-3.9F,-.4F,4.5F,white);box(a,"head",3.9F,-7.7F,-3.8F,4.4F,-.4F,4.5F,white);
-            box(a,"head",-4.4F,-7.7F,4,4.4F,-.4F,4.5F,white);
+            // The town skin's hat reaches x/z ±4.5 and y -8.5. Fit the bonnet outside it.
+            // The cheek flaps end where the back starts, so their visible faces never overlap.
+            box(a,"head",-4.75F,-8.85F,-4.65F,4.75F,-7.75F,4.75F,white);
+            box(a,"head",-4.75F,-7.75F,-3.8F,-4.1F,-.4F,4.15F,white);
+            box(a,"head",4.1F,-7.75F,-3.8F,4.75F,-.4F,4.15F,white);
+            box(a,"head",-4.75F,-7.75F,4.15F,4.75F,-.4F,4.75F,white);
         }else{
-            box(a,"head",-5.2F,-8.6F,-5.2F,5.2F,-8,5.2F,cloth);box(a,"head",-3.6F,-13,-3.6F,3.6F,-8.6F,3.6F,cloth);
-            box(a,"head",-3.65F,-10,-3.65F,3.65F,-8.7F,3.65F,0xFF815B35);box(a,"head",-1,-10,-3.8F,1,-8.7F,-3.65F,gold);
+            box(a,"head",-5.2F,-9.15F,-5.2F,5.2F,-8.6F,5.2F,cloth);
+            box(a,"head",-3.6F,-13,-3.6F,3.6F,-9.15F,3.6F,cloth);
+            box(a,"head",-3.65F,-10,-3.65F,3.65F,-9.25F,3.65F,0xFF815B35);box(a,"head",-1,-10,-3.8F,1,-9.25F,-3.65F,gold);
         }
         return java.util.List.copyOf(a);
     }

@@ -1,0 +1,1 @@
+{"type":"minecraft:block","pools":[{"rolls":1,"condition":{"type":"minecraft:survives_explosion"},"entries":[{"type":"minecraft:item","name":"jugcraft:claim_tag_rail"}]}],"random_sequence":"jugcraft:blocks/claim_tag_rail"}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "town"
+    }
+  ],
+  "category": "misc",
+  "pattern": [
+    "XWX",
+    "PPP",
+    "S S"
+  ],
+  "key": {
+    "X": "minecraft:paper",
+    "W": "minecraft:green_wool",
+    "P": "minecraft:spruce_planks",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "jugcraft:winter_wrapping_counter"
+  }
+}

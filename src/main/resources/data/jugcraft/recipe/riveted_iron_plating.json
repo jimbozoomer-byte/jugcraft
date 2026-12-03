@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"building","fabric:load_conditions":[{"condition":"jugcraft:feature_enabled","feature":"town"}],"pattern":["NIN"," I ","NIN"],"key":{"N":"minecraft:iron_nugget","I":"minecraft:iron_ingot"},"result":{"id":"jugcraft:riveted_iron_plating","count":8}}

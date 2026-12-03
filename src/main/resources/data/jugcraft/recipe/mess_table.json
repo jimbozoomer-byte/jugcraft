@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"building","fabric:load_conditions":[{"condition":"jugcraft:feature_enabled","feature":"town"}],"pattern":["NGN","HHH","P P"],"key":{"N":"minecraft:iron_nugget","G":"minecraft:green_carpet","H":"jugcraft:salt_worn_hull_boards","P":"minecraft:stick"},"result":{"id":"jugcraft:mess_table","count":1}}

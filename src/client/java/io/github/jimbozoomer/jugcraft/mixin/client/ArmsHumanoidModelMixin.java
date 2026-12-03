@@ -3,6 +3,7 @@ package io.github.jimbozoomer.jugcraft.mixin.client;
 import io.github.jimbozoomer.jugcraft.client.arms.ArmsMotion;
 import io.github.jimbozoomer.jugcraft.client.arms.FlailHeads;
 import io.github.jimbozoomer.jugcraft.client.guns.GunPose;
+import io.github.jimbozoomer.jugcraft.client.SnowRiderPose;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import org.spongepowered.asm.mixin.Mixin;
@@ -21,6 +22,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class ArmsHumanoidModelMixin {
 	@Inject(method = "setupAnim(Lnet/minecraft/client/renderer/entity/state/HumanoidRenderState;)V", at = @At("TAIL"))
 	private void jugcraft$applyArmsPose(HumanoidRenderState state, CallbackInfo info) {
+		SnowRiderPose.apply((HumanoidModel<?>) (Object) this, state);
 		ArmsMotion.apply((HumanoidModel<?>) (Object) this, state);
 		GunPose.apply((HumanoidModel<?>) (Object) this, state);
         io.github.jimbozoomer.jugcraft.client.OwnerFlutePose.apply((HumanoidModel<?>) (Object) this,state);
