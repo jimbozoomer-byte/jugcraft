@@ -27,13 +27,16 @@ DESIGNS.extend(("seal_"+s,s.title()+" Seal","chiseled_stone_bricks glowstone_dus
 DESIGNS.append(("sliding_stack","Sliding Bookcase","bookshelf piston dark_oak_slab gold_nugget","axe","cabinet"))
 
 
-for key,extra in (("thumb","flint"),("little","iron_nugget"),("finger","amethyst_shard")):
+for key,extra in (("thumb","flint"),("little","iron_nugget"),("finger","amethyst_shard"),("knuckle","quartz")):
     DESIGNS.append(("relic_"+key,"Carved Relic "+("Little Finger" if key=="little" else key.title()),
                     "polished_diorite chiseled_stone_bricks "+extra,"pickaxe","facing"))
 
 
 def finger(key):
     # Old stone knuckles, gold rings and inset nail stones. The thumb bends out.
+    if key=="knuckle":
+        return model([b(8,0,8,12,1,12,S),b(8,1,8,9,15,9,"mc_polished_diorite"),
+                      b(8,6,8,9.5,1,9.5,G),b(8,8,3.38,2,3,.24,V)],S)
     h={"little":10,"thumb":10,"finger":16}[key]
     x=4 if key=="thumb" else 8
     p=[b(8,0,8,12,1,12,S),b(8,1,8,10,3,10,"mc_polished_diorite"),
@@ -112,7 +115,7 @@ def stack(opened):
 
 def models():
     out={"folio_"+k:model(folio(k,ink),W,gui=1.2) for k,(_,_,ink,_) in BOOKS.items()}
-    for k in ("thumb","little","finger"):out["relic_"+k]=finger(k)
+    for k in ("thumb","little","finger","knuckle"):out["relic_"+k]=finger(k)
     for symbol in GLYPHS:
         for lit in (False,True):
             out["seal_"+symbol+("_lit" if lit else "")]=model(seal(symbol,lit),S)

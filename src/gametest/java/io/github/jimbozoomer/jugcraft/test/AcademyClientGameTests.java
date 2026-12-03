@@ -229,6 +229,28 @@ public final class AcademyClientGameTests implements FabricClientGameTest {
 			context.takeScreenshot("secret_hand");
 			for (int x:new int[]{41,42,44,43,45}) touch(context,server,new BlockPos(x,243,39));
 			context.takeScreenshot("secret_awake");
+			view(context,server,21.5,242.09,83.76,180,11);
+			context.takeScreenshot("echo_sewn_door");
+			view(context,server,21.42,242.25,80.24,126,22);
+			context.takeScreenshot("echo_nook");
+			view(context,server,105.45,258.43,95.21,0,16);
+			context.takeScreenshot("echo_lost");
+			view(context,server,93.47,241.46,30.35,0,6);
+			context.takeScreenshot("echo_glassworks");
+			view(context,server,93.54,241.56,33.58,0,29);
+			context.takeScreenshot("echo_notes");
+			view(context,server,68.54,241.54,65.8,0,8);
+			context.takeScreenshot("echo_bells");
+			view(context,server,65.5,241.64,66.81,0,34);
+			context.takeScreenshot("echo_cylinder");
+			touch(context,server,new BlockPos(65,242,68));
+			for(int x:new int[]{70,68,67,69,68}) touch(context,server,new BlockPos(x,242,70));
+			view(context,server,68.95,241.35,68.12,0,11);
+			context.takeScreenshot("echo_answer");
+			server.runOnServer(s -> {
+				int bits=io.github.jimbozoomer.jugcraft.academy.AcademySecrets.discoveries(s.getPlayerList().getPlayers().getFirst());
+				if ((bits&7)!=7) throw new AssertionError("Missing campus phrase "+bits);
+			});
 			// Finish with portraits in the actual rooms. Only pose the staff after
 			// the unscripted campus walkthrough has finished.
 			for (var f:io.github.jimbozoomer.jugcraft.academy.AcademyFaculty.ALL) {

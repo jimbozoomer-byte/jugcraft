@@ -125,6 +125,7 @@ public enum AcademyFaculty {
         int seen=p.getAttachedOrElse(JugcraftAcademy.LESSONS,0);
         if (p.isShiftKeyDown()) {
             p.sendSystemMessage(Component.translatable("academy.jugcraft.hint",name,new ItemStack(sample).getHoverName()));
+            AcademySecrets.rumor(p,this);
         } else if ((seen&bit)!=0 || p.getMainHandItem().is(sample) || p.getOffhandItem().is(sample)) {
             int next=seen|bit;
             if (seen!=next) p.setAttached(JugcraftAcademy.LESSONS,next);

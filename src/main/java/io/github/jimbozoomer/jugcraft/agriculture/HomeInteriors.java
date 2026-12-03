@@ -245,13 +245,37 @@ public final class HomeInteriors {
 
     private static void college() {
         Block oak=Blocks.DARK_OAK_PLANKS;
-        for (String finger : new String[]{"thumb","little","finger"})
+        ChristmasFurnishings.register("college_draught",oak,AcademySecrets.DraughtCandle::new);
+        ChristmasFurnishings.register("college_score",oak,AcademySecrets.Score::new);
+        for (String half:new String[]{"sky","hem"})
+            ChristmasFurnishings.register("college_curtain_"+half,Blocks.WOOL.purple(),
+                    p -> new AcademySecrets.Story(p.noCollision(),new double[]{0,0,13.6,16,16,16},"curtain"));
+        ChristmasFurnishings.register("college_diary",oak,
+                p -> new AcademySecrets.Story(p,new double[]{3,0,.5,13,2.2,15},"diary"));
+        ChristmasFurnishings.register("college_vacant",oak,
+                p -> new AcademySecrets.Story(p,new double[]{0,0,.5,16,15,15.5},"desk"));
+        ChristmasFurnishings.register("college_notes",oak,
+                p -> new AcademySecrets.Story(p,new double[]{1,0,2,15,2.5,14},"lab"));
+        for (String key:new String[]{"moth","sewing","spectacles","satchel","prism","samples","glassworks"}) {
+            double[] box=switch(key) {
+                case "moth" -> new double[]{1,0,5,15,13.2,11};
+                case "sewing","samples" -> new double[]{1,0,3,15,8,13};
+                case "spectacles" -> new double[]{1,0,4.5,15,3.2,13.5};
+                case "satchel" -> new double[]{1.5,0,2,14.5,12,12.5};
+                case "prism" -> new double[]{2,0,2,14,12.2,14};
+                case "glassworks" -> new double[]{1,0,3,15,11,13};
+                default -> throw new IllegalStateException(key);
+            };
+            ChristmasFurnishings.register("college_"+key,key.equals("prism")?Blocks.STONE:oak,
+                    p -> new FacingDecorationBlock(p,box));
+        }
+        for (String finger : new String[]{"thumb","little","finger","knuckle"})
             ChristmasFurnishings.register("college_relic_"+finger,Blocks.DIORITE,
-                    p -> new FacingDecorationBlock(p,new double[]{finger.equals("thumb")?0:2,0,2,14,finger.equals("finger")?16:10,14}));
+                    p -> new FacingDecorationBlock(p,new double[]{finger.equals("thumb")?0:2,0,2,14,finger.equals("finger") || finger.equals("knuckle")?16:10,14}));
         for (String page : new String[]{"flight","vespers","lock","winter"})
             ChristmasFurnishings.register("college_folio_"+page,oak,p -> new AcademySecrets.Book(p,page));
-        for (String symbol : new String[]{"bell","key","wing","seed","wave","sun","leaf","moon"})
-            ChristmasFurnishings.register("college_seal_"+symbol,Blocks.STONE_BRICKS,p -> new AcademySecrets.Seal(
+        for (String symbol : new String[]{"bell","key","wing","seed","wave","sun","leaf","moon","tide","pine","ember","snow"})
+            ChristmasFurnishings.register("college_seal_"+symbol,AcademySecrets.chime(symbol)?oak:Blocks.STONE_BRICKS,p -> new AcademySecrets.Seal(
                     p.lightLevel(s -> s.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT)?12:0),symbol));
         ChristmasFurnishings.register("college_sliding_stack",oak,AcademySecrets.Shelf::new);
         for (var teacher:io.github.jimbozoomer.jugcraft.academy.AcademyFaculty.ALL) {

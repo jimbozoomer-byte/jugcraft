@@ -99,6 +99,19 @@ public class AcademyGameTests {
 				}
 				helper.assertTrue(player.getOffhandItem().is(f.sample) && player.getOffhandItem().getCount()==1,"Sample preserved");
 			}
+			var tutor=AcademyFaculty.TEMPEST;
+			var stop=tutor.route(ward.getBlockPos(),ward.getBlockState()).getFirst();
+			var staff=helper.getLevel().getEntitiesOfClass(Townsfolk.class,new net.minecraft.world.phys.AABB(stop).inflate(14),
+					t -> t.role().equals(tutor.role)).getFirst();
+			player.setPos(staff.position());
+			player.setShiftKeyDown(true);
+			io.github.jimbozoomer.jugcraft.concordance.RateGate.forget(player.getUUID());
+			tutor.consult(player,staff);
+			player.setShiftKeyDown(false);
+			var desk=helper.absolutePos(new BlockPos(105,34,98));
+			player.setPos(Vec3.atCenterOf(desk.north()));
+			touch(helper,player,desk);
+			helper.assertTrue((AcademySecrets.discoveries(player)&48)==48 && AcademySecrets.discoveries(other)==0,"Orren's clue changes the abandoned desk for this player");
 			helper.assertTrue(player.getAttachedOrElse(JugcraftAcademy.LESSONS,0)==AcademyFaculty.MASK,"All lessons recorded");
 			helper.assertTrue(other.getAttachedOrElse(JugcraftAcademy.LESSONS,0)==0,"Lesson credit is personal");
 			helper.assertTrue(ConcordanceProgress.knowledge(player).equals(before),"Lessons cannot grant research");
@@ -144,6 +157,45 @@ public class AcademyGameTests {
 	private static net.minecraft.world.level.block.state.BlockState piece(String key) {
 		return BuiltInRegistries.BLOCK.getValue(Jugcraft.id("college_"+key)).defaultBlockState()
 				.setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.NORTH);
+	}
+
+	@GameTest(maxTicks=90)
+	public void optionalCluesChimesAndQuietReading(GameTestHelper h) {
+		var world=h.getLevel();
+		var player=h.makeMockServerPlayerInLevel();
+		var pos=h.absolutePos(new BlockPos(3,2,3));
+		player.setPos(Vec3.atCenterOf(pos.north(2)));
+		var before=ConcordanceProgress.knowledge(player);
+		world.setBlockAndUpdate(pos,piece("curtain_sky"));
+		h.assertTrue(world.getBlockState(pos).getCollisionShape(world,pos).isEmpty(),"Walk through the hanging stars");
+		world.setBlockAndUpdate(pos,piece("diary"));
+		touch(h,player,pos);
+		touch(h,player,pos);
+		world.setBlockAndUpdate(pos,piece("vacant"));
+		touch(h,player,pos);
+		h.assertTrue(AcademySecrets.discoveries(player)==8,"The desk needs a lead and the diary credits only once");
+		world.setBlockAndUpdate(pos,piece("notes"));
+		touch(h,player,pos);
+		h.assertTrue(AcademySecrets.discoveries(player)==72,"The lab itself is never locked");
+		world.setBlockAndUpdate(pos,piece("score"));
+		touch(h,player,pos);
+		var beat=world.getBlockState(pos).getBlock().getStateDefinition().getProperty("beat");
+		h.assertTrue(beat!=null && !world.getBlockState(pos).getValue(beat).equals(0),"Cylinder starts");
+		int offset=-2;
+		for (String s:new String[]{"tide","pine","ember","snow"})
+			world.setBlockAndUpdate(pos.south().east(offset++),piece("seal_"+s));
+		player.setShiftKeyDown(true);
+		touch(h,player,pos.south().east());
+		player.setShiftKeyDown(false);
+		for (int n:new int[]{-1,-2,0,-1}) touch(h,player,pos.south().east(n));
+		h.assertTrue(AcademySecrets.discoveries(player)==72,"Listening alone does not solve the tune");
+		for (int n:new int[]{1,-1,-2,0,-1}) touch(h,player,pos.south().east(n));
+		h.assertTrue(AcademySecrets.discoveries(player)==76,"The return to Pine completes the five-note answer");
+		h.assertTrue(before.equals(ConcordanceProgress.knowledge(player)),"No research shortcut");
+		h.runAfterDelay(50,() -> {
+			h.assertTrue(world.getBlockState(pos).getValue(beat).equals(0),"Cylinder comes to rest");
+			h.succeed();
+		});
 	}
 
 	@GameTest(maxTicks=640)

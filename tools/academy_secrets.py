@@ -92,7 +92,7 @@ def furnish(cells,put):
         # Separated fingertips in pale stone. Recess a strip of warm light
         # behind each one to keep the outline visible against the dark wall.
         prop(x,19,39,"seal_"+s)
-        if h==21:mc(x,20,39,"polished_diorite")
+        if h==21:prop(x,20,39,"relic_knuckle")
         prop(x,max(20,h),39,"relic_"+("thumb" if x==41 else "little" if x==45 else "finger"))
         if x%2:mc(x,20,41,"ochre_froglight",axis="z")
         if x in (41,45):stair(x,17,38,"south")
@@ -110,3 +110,6 @@ def furnish(cells,put):
         for z in range(37,43):
             if abs(x-112.5)+abs(z-39.5)==3:mc(x,18,z,"yellow_carpet")
             if abs(x-112.5)+abs(z-39.5)==1:mc(x,18,z,"white_carpet")
+
+    from academy_echo import decorate
+    decorate(at,mc,prop,stand)

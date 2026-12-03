@@ -18,3 +18,10 @@ The hidden room preserves a second instruction for the Midden. Anyone can walk t
 ## Maintenance
 
 The pieces use the normal Home recipe, loot, item and block model generator. See `tools/home_secrets.py`, `tools/academy_secrets.py` and `academy/AcademySecrets.java`. Regenerate material data, academy translations and the Winterhold template together. Run the Winterhold layout tests, AcademyGameTests and AcademyClientGameTests. The server fixture exercises two readers, save data, a reflected layout, incomplete doors and light expiry. The client walkthrough uses the actual switches.
+
+## More discoveries
+
+* S03. The kitchen pantry hides a sewing nook. Between 16000 and 22000 on the Overworld clock the Draught Candle sends small flames sideways. Use it at any hour for a written hint. Walk through the two Star Curtain panels and read the stitched diary for a craft pattern. The journal remembers the pattern. The two panels can be crafted independently.
+* S04. Sneak while consulting Valenne or Meren to hear about the missing glassworker. Orren gives a lead. Examine the desk on the Countenance faculty landing at (105,34,98) after speaking to him. The eastern laboratory has Sella's notes under a band of colored glass. Finding them early is fine. Ask Orren again to hear the ending.
+* S08. The Echo Cylinder at (65,18,68) plays a five-note phrase. Use it for the full written sequence. Sneak and use an individual chime to hear and identify it freely. Play Snow, Pine, Tide, Ember, Pine. A row of Tide, Pine, Ember and Snow, or its mirror, works anywhere. Single chimes can be played as instruments. The cylinder advances on five scheduled ticks and rests between plays.
+* These paths add 18 craftable pieces in `tools/home_echo.py` and room dressing in `tools/academy_echo.py`. The Hand also gains a separate stone knuckle. The journal discoveries are per player. Lights, sounds and the open doorway are shared.
