@@ -244,6 +244,27 @@ public final class HomeInteriors {
 
     private static void college() {
         Block oak=Blocks.DARK_OAK_PLANKS;
+        cabinet("college_map_drawers",oak);
+        switched("college_moon_lamp",12,2,0,3,14,14,13);
+        ChristmasFurnishings.register("college_candelabrum",Blocks.IRON_BLOCK,p -> new ToggleLight(
+                p.lightLevel(s -> s.getValue(BlockStateProperties.LIT) ? 13 : 0),true,1.5,0,3,14.5,15.5,13));
+        piece("college_armillary",Blocks.IRON_BLOCK,1.8,0,3,14.2,15.6,13);
+        piece("college_atlas_globe",oak,1.8,0,3,14.2,15.6,13);
+        piece("college_star_chart",oak,1,0,2,15,1.8,14);
+        piece("college_sandglass",oak,3.5,0,3.5,12.5,13,12.5);
+        piece("college_transit",Blocks.IRON_BLOCK,3.4,0,1,12.6,14,14);
+        piece("college_folio_stack",oak,2,0,4,14,4.4,12);
+        piece("college_book_trolley",oak,.5,0,3.5,15.5,14,12.5);
+        piece("college_catalogue",oak,1,0,3,15,1.6,13);
+        piece("college_binding_press",oak,1,0,3,15,13.7,13);
+        piece("college_wax_seals",oak,2.5,0,4,13.5,5,12);
+        piece("college_lecture_slate",oak,.5,0,5,15.5,14,11);
+        piece("college_chalk_tray",oak,2.5,0,6,13.5,2,10);
+        piece("college_scholar_bust",Blocks.CALCITE,3,0,3,13,14,13);
+        piece("college_tea_service",oak,.5,0,3,15.5,6,13);
+        piece("college_pressed_fern",oak,.5,0,5,15.5,14,11);
+        piece("college_cloche",oak,3,0,3,13,11.5,13);
+        piece("college_violet_urn",oak,3,0,3,13,15,13);
         piece("college_writing_desk",oak,0,0,0,16,16,16);
         ChristmasFurnishings.register("college_reading_chair",oak,p -> new Chair(p,8,
                 new double[]{1,0,1.5,15,8,14.5},new double[]{1,8,11.5,15,16,15}));

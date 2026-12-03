@@ -47,7 +47,7 @@ public final class HomeInteriorsGameTests {
         var abs = h.absolutePos(at);
         h.setBlock(at.below(),Blocks.OAK_PLANKS);
         int books = 0;
-        for (String name : new String[]{"college_archive_drawers","college_herb_drawers","college_dorm_trunk"}) {
+        for (String name : new String[]{"college_archive_drawers","college_herb_drawers","college_dorm_trunk","college_map_drawers"}) {
             p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(block(name)));
             use(h,p,at.below());
             var cabinet = (KitchenCabinetBlockEntity) h.getLevel().getBlockEntity(abs);
@@ -68,7 +68,7 @@ public final class HomeInteriorsGameTests {
                     .mapToInt(d -> d.getItem().getCount()).sum()==1,name+" drops once");
         }
         p.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
-        for (String name : new String[]{"college_reading_lamp","college_rune_lamp","college_brazier"}) {
+        for (String name : new String[]{"college_reading_lamp","college_rune_lamp","college_brazier","college_moon_lamp","college_candelabrum"}) {
             h.setBlock(at,block(name));
             int initial = h.getBlockState(at).getLightEmission();
             use(h,p,at);

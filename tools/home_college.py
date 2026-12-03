@@ -3,6 +3,7 @@
 Dimensions are model pixels. Front is north. Keep all decorative curios free of inventories
 so the academy template never grants research items or pre-filled containers.
 """
+import home_archive
 from home_art import box, model, noise, paint, palette
 from blush_art import bar as b, cut, disk, ring
 
@@ -33,7 +34,7 @@ DESIGNS = [
     ("brazier","Blue Hearth Brazier","soul_campfire stone_bricks copper_ingot","pickaxe","fire"),
     ("chess_study","Unfinished Chess Problem","dark_oak_slab birch_slab quartz blackstone paper","axe","facing"),
 ]
-CATALOG={"college_"+k:(name,ingredients,tool,1,family) for k,name,ingredients,tool,family in DESIGNS}
+CATALOG={"college_"+k:(name,ingredients,tool,1,family) for k,name,ingredients,tool,family in DESIGNS+home_archive.DESIGNS}
 W="walnut"
 D="ebony"
 H="honey"
@@ -65,7 +66,7 @@ def paintings():
         if (x in (4,5,6) and y in (4,10)) or (x in (10,11,12) and y==8):return palette("leaf")[3]
         if 6<=x<=10 and 1<y<4:return palette(R)[3]
         return palette(P)[1]
-    return {L:pigment("263455 304373 414d82 3e5286"),V:pigment("482952 552c60 633872 723e76"),
+    return {**home_archive.paintings(),L:pigment("263455 304373 414d82 3e5286"),V:pigment("482952 552c60 633872 723e76"),
             F:pigment("164342 195349 1f6153 20665a"),"college_page":paint(16,page),"college_leaf":paint(16,leaf),
             "college_board":paint(16,lambda x,y:palette(H if (x//2+y//2)%2 else D)[2])}
 
@@ -309,4 +310,4 @@ def models():
     for k in ("dorm_trunk","archive_drawers","herb_drawers"):
         pieces[k]=cupboard(k,False)
         pieces[k+"_open"]=cupboard(k,True)
-    return {"college_"+name:model(parts,W,gui=1.05) for name,parts in pieces.items()}
+    return {**home_archive.models(),**{"college_"+name:model(parts,W,gui=1.05) for name,parts in pieces.items()}}

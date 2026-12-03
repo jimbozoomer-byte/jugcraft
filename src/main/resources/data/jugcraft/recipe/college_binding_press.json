@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:iron_ingot",
+    "minecraft:oak_planks",
+    "minecraft:oak_planks",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "jugcraft:college_binding_press",
+    "count": 1
+  }
+}
