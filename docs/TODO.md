@@ -343,7 +343,7 @@ Owner request, 3 November 2026. Local working branches only: nothing is committe
 
 - [x] **Phase 2 — Remaining food placement.** 397 additional edible items have solid serving models, component-preserving placement/pickup and safe drops; 471 current edible items are covered including existing food blocks. New servings render on Feast Tables. Two resource tests, three server tests and the full-catalog client gallery passed. Local only. [Evidence](features/thanksgiving-festival-nov1.md).
 
-- [ ] Implement the full [Thanksgiving festival request](features/thanksgiving-festival-nov1.md): costumes, raid truce, cloth tables, placed-food corrections/coverage, missing feast dishes, multiblock turkey, protected town cornucopia, chess/checkers and optional Jugs wagers. Keep local until validated.
+- [x] Implement the [Thanksgiving festival request](features/thanksgiving-festival-nov1.md) locally. The nine phase records above cover the original feature list. The [December serving checks](features/placed-food-remodels.md#complete-tabletop-catalog) supersede the historical food counts. Owner review and deployment are tracked separately.
 - [ ] Choose November joke-event ideas from the same feature record; these are proposals, not implemented content.
 
 ## PRIORITY FIXES — October 31 release follow-up

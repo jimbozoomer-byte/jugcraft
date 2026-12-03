@@ -27,7 +27,7 @@ On page 60 the black and magenta squares on Null Block and Null Plant are in the
 
 ## Verification and scope
 
-* Run `python -m unittest scripts.tests.test_runtime_resource_paths` to check case-sensitive filenames, source copies and references.
+* Run `python -m unittest scripts.tests.test_runtime_resource_paths` to check case-sensitive filenames, source copies and references. The test scans both asset trees. It recognizes the eleven old botanical files and two robot files only alongside identical legal runtime copies. One differently painted spare griffon skin is preserved by its exact hash. Any new illegal path fails the check.
 * Run `ImportedModelAtlasClientTests` with `-Djugcraft.recoveryPhotos=true` to add the placed scenes and fifteen first-person item views. The final session resolved 21,370 distinct textures from 62,880 roots and source art, with no missing-model, invalid-resource-path or unresolved-texture warnings. I inspected the held views and placed examples. Unrelated development warnings, including untranslated tags, remain.
 * The JEI sweep ran after the chair crash repair. The final atlas and placed views include the later orientation and reference cleanup. A full sweep of every combination of optional resource packs remains outside this check.
 * The [November geometry report](visual-cleanup-nov1.md) is a historical snapshot. Its last 48 open-face candidates have since been reviewed in `tools/newest_multipart_art.py`. The checks recognize particular source faces and their adjoining pieces, with negative tests for changed geometry. The current audit passes with its documented exceptions. Missing donor assets and owner visual acceptance remain separate tasks.
