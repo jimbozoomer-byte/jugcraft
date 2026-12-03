@@ -63,6 +63,10 @@ def textures(save):
 
 def generate(model, box, save):
     textures(save)
+    quarters(model, box)
+
+
+def quarters(model, box):
     for quarter, west, north in (("nw",True,True), ("ne",False,True), ("se",False,False), ("sw",True,False)):
         x0, x1 = (0,8) if west else (8,16)
         z0, z1 = (0,8) if north else (8,16)

@@ -2048,6 +2048,8 @@ def main():
     christmas_candy_bowl.models(write, ASSETS)
     import coquette_decor
     coquette_decor.generate(write, ASSETS, RES / "data/jugcraft")
+    import home_interiors
+    home_interiors.generate(write, ASSETS, RES / "data/jugcraft")
     import christmas_guard_art
     import christmas_guard_data
     christmas_guard_art.models(write, ASSETS)

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/home/hall_book_cubby"
+    },
+    "facing=east": {
+      "model": "jugcraft:block/home/hall_book_cubby",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/home/hall_book_cubby",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/home/hall_book_cubby",
+      "y": 270
+    }
+  }
+}

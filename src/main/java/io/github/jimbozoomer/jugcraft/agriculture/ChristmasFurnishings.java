@@ -29,6 +29,7 @@ public final class ChristmasFurnishings {
         registerParcelFir();
         SantaTable.register();
         CoquetteDecor.register();
+        HomeInteriors.register();
         ChristmasGuards.register();
         register("top_hat_snowman", Blocks.SNOW_BLOCK, p -> new TallDecorationBlock(
                 p, Block.box(2,0,2,14,16,14), Block.box(3,0,3,13,14,13)));

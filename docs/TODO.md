@@ -17,12 +17,12 @@
 
 ## December 2 — Home interiors furniture and decorative blocks
 
-[Open the illustrated modeling checklist and all nine reference images](plans/home-interiors-dec02/README.md). Each room links to individual checkboxes and the original screenshots. Compare shared pieces using the overlapping views.
+[Open the illustrated modeling checklist and all nine reference images](plans/home-interiors-dec02/README.md). The [Home interiors guide](features/home-interiors.md) has recipes, controls and Minecraft photos. Each room links to individual checkboxes and the original screenshots. Compare shared pieces using the overlapping views.
 
-- [ ] [Fireside and gramophone](plans/home-interiors-dec02/README.md#fireside-and-gramophone) — image 1.
-- [ ] [Christmas tree and entryway](plans/home-interiors-dec02/README.md#christmas-tree-and-entryway) — image 2.
+- [x] [Fireside and gramophone](plans/home-interiors-dec02/README.md#fireside-and-gramophone) — image 1.
+- [x] [Christmas tree and entryway](plans/home-interiors-dec02/README.md#christmas-tree-and-entryway) — image 2.
 - [ ] [Kitchen shelves and chandelier](plans/home-interiors-dec02/README.md#kitchen-shelves-and-chandelier) — image 3.
-- [ ] [Entry hall and display wall](plans/home-interiors-dec02/README.md#entry-hall-and-display-wall) — image 4.
+- [x] [Entry hall and display wall](plans/home-interiors-dec02/README.md#entry-hall-and-display-wall) — image 4.
 - [ ] [Refrigerator and stained-glass kitchen](plans/home-interiors-dec02/README.md#refrigerator-and-stained-glass-kitchen) — image 5.
 - [ ] [Living room and dining table](plans/home-interiors-dec02/README.md#living-room-and-dining-table) — image 6.
 - [ ] [TV corner and tree base](plans/home-interiors-dec02/README.md#tv-corner-and-tree-base) — image 7.

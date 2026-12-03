@@ -4959,6 +4959,12 @@
     {
       "id": "jugcraft:cottage_rose_casement",
       "required": false
-    }
+    },
+    "jugcraft:brick_firebox",
+    "jugcraft:iron_scroll_screen",
+    "jugcraft:grouted_terracotta",
+    "jugcraft:trailing_jade_vase",
+    "jugcraft:white_iron_radiator",
+    "jugcraft:brass_reading_sconce"
   ]
 }

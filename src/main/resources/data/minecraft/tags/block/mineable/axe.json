@@ -2642,6 +2642,29 @@
     {
       "id": "jugcraft:cottage_ribbon_door",
       "required": false
-    }
+    },
+    "jugcraft:parlor_gramophone",
+    "jugcraft:woven_fireside_pouf",
+    "jugcraft:cream_base_cabinet",
+    "jugcraft:cream_kitchen_drawers",
+    "jugcraft:oak_countertop",
+    "jugcraft:basket_ribbon_fir",
+    "jugcraft:divided_light_door",
+    "jugcraft:paneled_entry_door",
+    "jugcraft:ivory_filigree_door",
+    "jugcraft:gilt_hall_clock",
+    "jugcraft:cream_wall_panel",
+    "jugcraft:cream_door_casing",
+    "jugcraft:carved_mantel",
+    "jugcraft:mantel_houses",
+    "jugcraft:mantel_tower",
+    "jugcraft:herringbone_parquet",
+    "jugcraft:potted_topiary",
+    "jugcraft:potted_hall_shrub",
+    "jugcraft:hall_book_cubby",
+    "jugcraft:hall_flower_cubby",
+    "jugcraft:gallery_lattice",
+    "jugcraft:framed_pinboard",
+    "jugcraft:sunflower_wall_basket"
   ]
 }

@@ -19,13 +19,15 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
-/** Bake the perimeter of any arrangement of driver's rugs into the ordinary chunk mesh. */
+/** Bake the perimeter of each connected rug into the ordinary chunk mesh. */
 public final class ConnectedRugModel extends WrapperBlockStateModel {
     private static final int NORTH = 1, EAST = 2, SOUTH = 4, WEST = 8;
     private static final List<String> PATCHES = List.of("outer", "edge_x", "edge_z", "field", "inner");
-    private static final List<Quarter> QUARTERS = List.of(
+    private static List<Quarter> quarters() {
+        return List.of(
             new Quarter("nw", -1, -1, WEST, NORTH, 128), new Quarter("ne", 1, -1, EAST, NORTH, 16),
             new Quarter("se", 1, 1, EAST, SOUTH, 32), new Quarter("sw", -1, 1, WEST, SOUTH, 64));
+    }
 
     private static final class Quarter {
         final String name;
@@ -40,7 +42,7 @@ public final class ConnectedRugModel extends WrapperBlockStateModel {
             this.alongZ = alongZ;
             this.diagonal = diagonal;
             models = PATCHES.stream().map(type -> ExtraModelKey.<BlockStateModel>create(
-                    () -> "Driver's rug " + name + " " + type)).toList();
+                    () -> "Rug " + name + " " + type)).toList();
         }
 
         int patch(int mask) {
@@ -53,26 +55,35 @@ public final class ConnectedRugModel extends WrapperBlockStateModel {
     // Fabric geometry keys must uniquely identify this model and its geometry, including across resource reloads.
     private final Object[] geometryKeys = new Object[256];
 
-    private ConnectedRugModel(BlockStateModel wrapped) {
+    private final List<Quarter> quarters;
+
+    private ConnectedRugModel(BlockStateModel wrapped, List<Quarter> quarters) {
         super(wrapped);
+        this.quarters = quarters;
         java.util.Arrays.setAll(geometryKeys, i -> new Object());
     }
 
     public static void register() {
-        var rug = BuiltInRegistries.BLOCK.getValue(Jugcraft.id("red_drivers_rug"));
+        register("red_drivers_rug", "reindeer_livery");
+        register("coral_dot_rug", "home");
+    }
+
+    private static void register(String id, String folder) {
+        var rug = BuiltInRegistries.BLOCK.getValue(Jugcraft.id(id));
+        var quarters = quarters();
         ModelLoadingPlugin.register(ctx -> {
-            for (var q : QUARTERS) {
+            for (var q : quarters) {
                 for (int i = 0; i < PATCHES.size(); i++) {
-                    String name = "block/reindeer_livery/rug_" + q.name + "_" + PATCHES.get(i);
+                    String name = "block/" + folder + "/rug_" + q.name + "_" + PATCHES.get(i);
                     ctx.addModel(q.models.get(i), SimpleUnbakedExtraModel.blockStateModel(Jugcraft.id(name)));
                 }
             }
             ctx.modifyBlockModelAfterBake().register((model, context) ->
-                    context.state().is(rug) ? new ConnectedRugModel(model) : model);
+                    context.state().is(rug) ? new ConnectedRugModel(model, quarters) : model);
         });
     }
 
-    private static int neighbours(BlockAndTintGetter level, BlockPos pos, BlockState state) {
+    private int neighbours(BlockAndTintGetter level, BlockPos pos, BlockState state) {
         var block = state.getBlock();
         int x = pos.getX(), y = pos.getY(), z = pos.getZ(), mask = 0;
         var at = new BlockPos.MutableBlockPos();
@@ -80,7 +91,7 @@ public final class ConnectedRugModel extends WrapperBlockStateModel {
         if (level.getBlockState(at.set(x + 1, y, z)).is(block)) mask |= EAST;
         if (level.getBlockState(at.set(x, y, z + 1)).is(block)) mask |= SOUTH;
         if (level.getBlockState(at.set(x - 1, y, z)).is(block)) mask |= WEST;
-        for (var q : QUARTERS) {
+        for (var q : quarters) {
             if ((mask & q.alongX) != 0 && (mask & q.alongZ) != 0
                     && level.getBlockState(at.set(x + q.dx, y, z + q.dz)).is(block)) mask |= q.diagonal;
         }
@@ -96,7 +107,7 @@ public final class ConnectedRugModel extends WrapperBlockStateModel {
             return;
         }
         var manager = (FabricModelManager) Minecraft.getInstance().getModelManager();
-        for (var q : QUARTERS) {
+        for (var q : quarters) {
             manager.getModel(q.models.get(q.patch(mask))).emitQuads(emitter, level, pos, state, random, cullTest);
         }
     }

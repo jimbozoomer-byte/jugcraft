@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jugcraft:basket_ribbon_fir"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "jugcraft:blocks/basket_ribbon_fir"
+}

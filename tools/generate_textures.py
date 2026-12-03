@@ -1642,6 +1642,8 @@ def main():
     christmas_candy_bowl.draw_all(save)
     import coquette_decor
     coquette_decor.textures(TEX.parent)
+    import home_interiors
+    home_interiors.textures(TEX.parent)
     import christmas_guard_art
     christmas_guard_art.textures(TEX.parent)
 

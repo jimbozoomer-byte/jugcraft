@@ -1,0 +1,70 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "rose": "jugcraft:block/home/rose",
+    "rug_edge_x": "jugcraft:block/home/rug_edge_x",
+    "particle": "jugcraft:block/home/rose"
+  },
+  "elements": [
+    {
+      "from": [
+        8,
+        0.04,
+        0
+      ],
+      "to": [
+        16,
+        1,
+        8
+      ],
+      "faces": {
+        "south": {
+          "texture": "#rose",
+          "uv": [
+            8,
+            15,
+            16,
+            15.96
+          ]
+        },
+        "west": {
+          "texture": "#rose",
+          "uv": [
+            0,
+            15,
+            8,
+            15.96
+          ]
+        },
+        "east": {
+          "texture": "#rose",
+          "uv": [
+            8,
+            15,
+            16,
+            15.96
+          ]
+        },
+        "up": {
+          "texture": "#rug_edge_x",
+          "uv": [
+            8,
+            0,
+            16,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#rose",
+          "uv": [
+            8,
+            8,
+            16,
+            16
+          ],
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}

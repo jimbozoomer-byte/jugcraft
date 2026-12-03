@@ -3,6 +3,7 @@ import christmas_furnishing_data
 import christmas_guard_data
 import christmas_toy_railway
 import coquette_decor
+import home_interiors
 import cottage_data
 import frosted_windows
 import gingerbread_storefront
@@ -20,7 +21,7 @@ import winter_trimmings as winter
 WINTER_BLOCKS = {k.removeprefix("block.jugcraft.") for k in winter.LANGUAGE if k.startswith("block.jugcraft.")}
 SPRING_BLOCKS = {spring.P + k for k in spring.PIECES}
 SPRING_KITS = {spring.P + k for k in spring.KITS}
-TOWN_BLOCKS = {"counterweight_lift", *deepstead_wares.BLOCKS, *guild.FURNISHINGS, *market.NAMES}
+TOWN_BLOCKS = {*home_interiors.CATALOG, "counterweight_lift", *deepstead_wares.BLOCKS, *guild.FURNISHINGS, *market.NAMES}
 # Finished decor, props and mounts have no route back into their component metals.
 WINTER_BLOCKS |= {
     *christmas_furnishing_data.DESIGNS, *gingerbread_storefront.DESIGNS,

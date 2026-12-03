@@ -1,6 +1,6 @@
 # Home interiors furniture and décor checklist
 
-[Jugcraft master TODO](../../TODO.md) · December 2, 2026
+[Jugcraft master TODO](../../TODO.md) · [Crafting and in-game photos](../../features/home-interiors.md) · December 2, 2026
 
 Use the nine owner-supplied screenshots as the visual targets for these Jugcraft models. Each checkbox covers a visible piece or a closely matched set of variants. Repeated objects have one modeling entry and additional views. Uncertain objects are described by their visible shape so they can still be modeled.
 
@@ -14,14 +14,14 @@ The original PNGs are in the adjacent `references` folder in the order supplied.
 
 [Open image 1 at full size](references/01-fireside.png). Image [4](references/04-entry-hall.png) shows the pouf, gramophone, hearth, screen and flooring from across the hall.
 
-- [ ] Brass-horn gramophone — flare the scalloped horn toward the room. Show the curved brass tube, dark wooden plinth and gold corner fittings.
-- [ ] Woven fireside pouf or lidded basket — broad, low, octagonal body with a woven top and a darker band near the floor. Keep the visible silhouette whichever construction is chosen.
-- [ ] Brick hearth and firebox — a low red-brick rim surrounds the recessed opening for the fire.
-- [ ] Wrought-iron fire screen — black framed panels with curls and open spaces that let the fire show through.
-- [ ] Cream base cabinets — inset white doors and drawers with small dark pulls. Image 5 shows the same finish across the kitchen.
-- [ ] Wooden countertop — a thick warm-brown top with a projecting edge over the cream cabinets.
-- [ ] Polka-dot rug — large coral-red field, widely spaced cream spots and short cream fringe. Images 2, 4 and 7 show its edge against the floor.
-- [ ] Terracotta floor tiles — warm reddish squares with light grout. Image 4 shows their size relative to the double doors.
+- [x] Brass-horn gramophone — flare the scalloped horn toward the room. Show the curved brass tube, dark wooden plinth and gold corner fittings.
+- [x] Woven fireside pouf or lidded basket — broad, low, octagonal body with a woven top and a darker band near the floor. Keep the visible silhouette whichever construction is chosen.
+- [x] Brick hearth and firebox — a low red-brick rim surrounds the recessed opening for the fire.
+- [x] Wrought-iron fire screen — black framed panels with curls and open spaces that let the fire show through.
+- [x] Cream base cabinets — inset white doors and drawers with small dark pulls. Image 5 shows the same finish across the kitchen.
+- [x] Wooden countertop — a thick warm-brown top with a projecting edge over the cream cabinets.
+- [x] Polka-dot rug — large coral-red field, widely spaced cream spots and short cream fringe. Images 2, 4 and 7 show its edge against the floor.
+- [x] Terracotta floor tiles — warm reddish squares with light grout. Image 4 shows their size relative to the double doors.
 
 ## Christmas tree and entryway
 
@@ -29,24 +29,24 @@ The original PNGs are in the adjacent `references` folder in the order supplied.
 
 [Open image 2 at full size](references/02-christmas-entry.png). Images [6](references/06-living-and-dining.png) and [7](references/07-tv-corner.png) show how the ribbon, ornaments and basket sit on the tree. Image [5](references/05-stained-glass-kitchen.png) shows the parquet from the adjoining room.
 
-- [ ] Christmas evergreen — tiered, irregular foliage with enough depth for decorations to nest in the branches. Image 7 shows the base.
-- [ ] Rustic gold star topper — give the top ornament its pointed silhouette and wood-gold color.
-- [ ] White ribbon garland — wide scalloped loops wrapping around the tree, also visible from the side in images 6 and 7.
-- [ ] Chunky cube baubles — make the red, gold and white color variants visible among the branches.
-- [ ] Divided-light wooden door — dark timber rails frame rectangular glazed panes above a solid lower panel.
-- [ ] Yellow gingham valance — pale checks and a scalloped cream lower edge above the doorway. Image 3 gives another view.
-- [ ] Geometric woven hanging — a cream field, dark central diamond and small motifs, cord hanger and fringed hem.
-- [ ] Round gold-rimmed wall piece — above the doorway. The face is partially cropped and could be a clock or a plaque.
-- [ ] Cream paneled wall — shallow raised rectangles with matching picture-frame molding.
-- [ ] Cream doorway casing — deep trim around an open doorway, with enough width to frame the valance.
-- [ ] Carved timber mantel — a projecting shelf and a deep surround with inset square panels.
-- [ ] Miniature house façades — tiny pitched fronts and rows of windows on the mantel.
-- [ ] Miniature dark tower — the tall narrow ornament beside the house fronts.
-- [ ] Pale green mantel vase with trailing foliage — a narrow vessel with leaves draping over the rim.
-- [ ] White cast-iron radiator — repeated upright fins. Images 6 and 7 show the front more clearly.
-- [ ] Herringbone parquet — warm alternating wood strips that turn the corner cleanly. Image 5 shows a wider patch.
-- [ ] Potted topiary — the narrow clipped shrub glimpsed through the doorway.
-- [ ] Yellow-and-white hearth ornament on a red pad — possibly a resting pet or plush. Match the low pose and color patches visible beside the mantel.
+- [x] Christmas evergreen — tiered, irregular foliage with enough depth for decorations to nest in the branches. Image 7 shows the base.
+- [x] Rustic gold star topper — give the top ornament its pointed silhouette and wood-gold color.
+- [x] White ribbon garland — wide scalloped loops wrapping around the tree, also visible from the side in images 6 and 7.
+- [x] Chunky cube baubles — make the red, gold and white color variants visible among the branches.
+- [x] Divided-light wooden door — dark timber rails frame rectangular glazed panes above a solid lower panel.
+- [x] Yellow gingham valance — pale checks and a scalloped cream lower edge above the doorway. Image 3 gives another view.
+- [x] Geometric woven hanging — a cream field, dark central diamond and small motifs, cord hanger and fringed hem.
+- [x] Round gold-rimmed wall piece — above the doorway. The face is partially cropped and could be a clock or a plaque.
+- [x] Cream paneled wall — shallow raised rectangles with matching picture-frame molding.
+- [x] Cream doorway casing — deep trim around an open doorway, with enough width to frame the valance.
+- [x] Carved timber mantel — a projecting shelf and a deep surround with inset square panels.
+- [x] Miniature house façades — tiny pitched fronts and rows of windows on the mantel.
+- [x] Miniature dark tower — the tall narrow ornament beside the house fronts.
+- [x] Pale green mantel vase with trailing foliage — a narrow vessel with leaves draping over the rim.
+- [x] White cast-iron radiator — repeated upright fins. Images 6 and 7 show the front more clearly.
+- [x] Herringbone parquet — warm alternating wood strips that turn the corner cleanly. Image 5 shows a wider patch.
+- [x] Potted topiary — the narrow clipped shrub glimpsed through the doorway.
+- [x] Yellow-and-white hearth ornament on a red pad — possibly a resting pet or plush. Match the low pose and color patches visible beside the mantel.
 
 ## Kitchen shelves and chandelier
 
@@ -71,15 +71,15 @@ The original PNGs are in the adjacent `references` folder in the order supplied.
 
 [Open image 4 at full size](references/04-entry-hall.png). The telephone and radiator reappear in image [6](references/06-living-and-dining.png). Use this view for their position relative to the planter.
 
-- [ ] Wooden double entry doors — small square lights at the top, long panels below and paired handles at the meeting edge.
-- [ ] Ornate white double doors or cabinet fronts — geometric glazed inserts, molded lower panels and two long brass handles.
-- [ ] Brass swing-arm wall sconce — angled arm and flared downward shade, mounted alongside the entry doors.
-- [ ] Recessed book and flower shelves — a narrow tower of timber shelves fitted between cream uprights.
-- [ ] Shelf books and pale flower pots — alternate short rows of books with small pots of white flowers as pictured.
-- [ ] Over-door gallery ledge and lattice — a high wooden edge with fine repeated decorative openwork above the doors.
-- [ ] Framed pinboard — layered notes, cards and scraps of different sizes above the white double doors.
-- [ ] Potted leafy shrub — a full green crown in a reddish-brown pot beside the gramophone.
-- [ ] Woven wall planter — a long wicker basket with red flowers and large sunflower heads. Image 6 shows the arrangement close up.
+- [x] Wooden double entry doors — small square lights at the top, long panels below and paired handles at the meeting edge.
+- [x] Ornate white double doors or cabinet fronts — geometric glazed inserts, molded lower panels and two long brass handles.
+- [x] Brass swing-arm wall sconce — angled arm and flared downward shade, mounted alongside the entry doors.
+- [x] Recessed book and flower shelves — a narrow tower of timber shelves fitted between cream uprights.
+- [x] Shelf books and pale flower pots — alternate short rows of books with small pots of white flowers as pictured.
+- [x] Over-door gallery ledge and lattice — a high wooden edge with fine repeated decorative openwork above the doors.
+- [x] Framed pinboard — layered notes, cards and scraps of different sizes above the white double doors.
+- [x] Potted leafy shrub — a full green crown in a reddish-brown pot beside the gramophone.
+- [x] Woven wall planter — a long wicker basket with red flowers and large sunflower heads. Image 6 shows the arrangement close up.
 
 ## Refrigerator and stained-glass kitchen
 
