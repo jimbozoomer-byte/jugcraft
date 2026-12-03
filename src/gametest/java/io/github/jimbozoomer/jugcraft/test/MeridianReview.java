@@ -38,6 +38,12 @@ public final class MeridianReview implements FabricClientGameTest {
                 p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,net.minecraft.world.item.ItemStack.EMPTY);
             });
             context.waitTicks(40);
+            world.getServer().runOnServer(server -> {
+                var market=server.getLevel(Clockwork.REALM);
+                var elves=market.getEntitiesOfClass(ClockworkElf.class,new AABB(0,60,0,32,90,32));
+                check(elves.size()==3 && elves.stream().allMatch(e -> e.entityTags().contains("meridian_original_staff")),
+                        "Repeat visits must keep all three original shopkeepers");
+            });
             context.getInput().pressKey(InputConstants.KEY_F1);
             photo(context,world,"arrival",16.5,65,20.5,16.5,69,4.5);
             photo(context,world,"west",8.25,65,17.4,4.5,66.25,16.5);
@@ -85,6 +91,7 @@ public final class MeridianReview implements FabricClientGameTest {
             var p=server.getPlayerList().getPlayers().getFirst();
             var elves=p.level().getEntitiesOfClass(ClockworkElf.class,new AABB(0,60,0,32,90,32));
             check(elves.size()==3,"Expected three shopkeepers, got "+elves.size());
+            elves.forEach(elf -> elf.addTag("meridian_original_staff"));
             var smith=elves.stream().filter(e->e.getType()==ClockworkElf.Shop.HOROLOGIST.type).findFirst().orElseThrow();
             smith.interact(p,InteractionHand.MAIN_HAND,Vec3.ZERO);
             check(p.containerMenu instanceof MerchantMenu,"Open the counter");

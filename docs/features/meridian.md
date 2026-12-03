@@ -40,6 +40,8 @@ The server moves the same player with their inventory. A saved ticket records th
 
 The exit checks the original floor, headroom, hazards and border. It searches nearby columns if necessary, then tries the Overworld spawn area. If no safe landing exists, the ticket remains pending. Restore a safe floor and use the leave command. The arrival build checks its four chunks for conflicts before writing, seals last and does not regenerate on every visit. Ordinary visitors cannot mine or place scenery there. There are no chunk tickets or block entities ticking on idle decorations.
 
+The market queues one staffing check for arriving visitors. It waits for saved entities at all three counters to load before filling vacancies. Terrain can be ready earlier, which previously caused repeat arrivals to try spawning the same merchants twice. The gallery marks the original three traders in the test save and checks that all three survive the return trips.
+
 ## Sources and checks
 
 - `tools/meridian_art.py`, `meridian_elves.py` and `meridian_data.py` author original pixels, model geometry, recipes, stock names and dimension data. They share the home joinery, Blush shapes and holiday figurine UV packing. No third-party model was imported. The usual material and texture generators include them.

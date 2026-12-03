@@ -59,7 +59,10 @@ public final class MeridianVisits {
         PASSPORT = AttachmentRegistry.<Passport>builder().persistent(Passport.CODEC).copyOnDeath()
                 .buildAndRegister(Jugcraft.id("meridian_visits"));
         ServerTickEvents.END_SERVER_TICK.register(server -> {
-            if (server.getTickCount()%10 == 0) for (var p : server.getPlayerList().getPlayers()) check(p);
+            if (server.getTickCount()%10 == 0) for (var p : server.getPlayerList().getPlayers()) {
+                check(p);
+                if (inside(p)) ClockworkElf.staff(p.level());
+            }
         });
         // Mark first, travel on the next world tick, after the connection or damage callback finishes.
         ServerPlayConnectionEvents.JOIN.register((h,sender,server) -> cancel(h.player));

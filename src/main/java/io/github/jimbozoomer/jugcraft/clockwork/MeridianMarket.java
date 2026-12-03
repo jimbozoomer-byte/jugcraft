@@ -42,7 +42,7 @@ final class MeridianMarket {
             }
             if (!world.setBlockAndUpdate(SEAL,Blocks.BEDROCK.defaultBlockState())) return false;
         }
-        ClockworkElf.staff(world);
+        ClockworkElf.requestStaff(world);
         return true;
     }
 

@@ -49,7 +49,22 @@ public final class ClockworkElf extends PathfinderMob {
         }
     }
 
+    // Loading terrain for the arrival pad does not make saved entities visible yet.
+    // Coalesce simultaneous arrivals and wait for all three counters before looking up UUIDs.
+    private static final java.util.Set<ServerLevel> pending = java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
+
+    static void requestStaff(ServerLevel level) {
+        pending.add(level);
+    }
+
     static void staff(ServerLevel level) {
+        if (!pending.contains(level)) return;
+        for (Shop shop : Shop.values()) {
+            var pos = MeridianMarket.CENTER.relative(shop.side,12).above();
+            if (!level.isPositionEntityTicking(pos)
+                    || !level.areEntitiesLoaded(net.minecraft.world.level.ChunkPos.containing(pos).pack())) return;
+        }
+        pending.remove(level);
         for (Shop shop : Shop.values()) {
             UUID id = UUID.nameUUIDFromBytes(("jugcraft:"+shop.id()).getBytes(StandardCharsets.UTF_8));
             var pos = MeridianMarket.CENTER.relative(shop.side,12).above();
@@ -63,7 +78,7 @@ public final class ClockworkElf extends PathfinderMob {
             elf.setYHeadRot(yaw);
             if (existing==null) {
                 elf.setUUID(id);
-                level.addFreshEntity(elf);
+                if (!level.addFreshEntity(elf)) pending.add(level);
             }
         }
     }
