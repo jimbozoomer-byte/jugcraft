@@ -2,6 +2,8 @@ package io.github.jimbozoomer.jugcraft.agriculture;
 
 import io.github.jimbozoomer.jugcraft.Jugcraft;
 import io.github.jimbozoomer.jugcraft.academy.AcademySecrets;
+import io.github.jimbozoomer.jugcraft.academy.AcademyNight;
+import io.github.jimbozoomer.jugcraft.academy.AcademyWind;
 import io.github.jimbozoomer.jugcraft.nuclear.MultiFurnitureBlock;
 import io.github.jimbozoomer.jugcraft.placement.StructureGhost;
 import java.util.ArrayList;
@@ -249,6 +251,31 @@ public final class HomeInteriors {
             ChristmasFurnishings.register(name,Blocks.IRON_BARS,net.minecraft.world.level.block.FenceBlock::new);
         ChristmasFurnishings.register("college_post_light",Blocks.LANTERN,p ->
                 new FacingDecorationBlock(p.lightLevel(s -> 14),new double[]{3.5,0,3.5,12.5,13.6,12.5}));
+        for (String mark:new String[]{"breath","feather","bell"})
+            ChristmasFurnishings.register("college_wind_"+mark,Blocks.STONE_BRICKS,p -> new AcademyWind.Beacon(p,mark));
+        ChristmasFurnishings.register("college_augur_font",Blocks.STONE,p -> new AcademyWind.Beacon(p,"font"));
+        ChristmasFurnishings.register("college_wind_folio",oak,p -> new AcademyWind.Reading(p,false));
+        ChristmasFurnishings.register("college_ice_pipes",Blocks.IRON_BLOCK,p -> new AcademyWind.Reading(p,true));
+        ChristmasFurnishings.register("college_wind_vane",Blocks.IRON_BLOCK,p -> new FacingDecorationBlock(p,new double[]{1,0,3,15,15,13}));
+        ChristmasFurnishings.register("college_drift_light",Blocks.IRON_BLOCK,p -> new FacingDecorationBlock(p.lightLevel(s -> 14),new double[]{3,0,3,13,15,13}));
+        ChristmasFurnishings.register("college_choir_prism",Blocks.STONE,p -> new FacingDecorationBlock(p,new double[]{3,0,3,13,16,13}));
+        ChristmasFurnishings.register("college_still_pool",Blocks.STONE,p -> new FacingDecorationBlock(p,new double[]{0,0,0,16,2.2,16}));
+        ChristmasFurnishings.register("college_shell",oak,p -> new FacingDecorationBlock(p,new double[]{2,0,3,14,13,13}));
+        ChristmasFurnishings.register("college_votives",Blocks.IRON_BLOCK,p -> new FacingDecorationBlock(p.lightLevel(s -> 11),new double[]{2,0,2,14,11,14}));
+        ChristmasFurnishings.register("college_memory_loom",oak,p -> new FacingDecorationBlock(p,new double[]{1,0,3,15,15,13}));
+        for (String sign:AcademyNight.SIGNS) {
+            ChristmasFurnishings.register("college_inlay_"+sign,Blocks.STONE_BRICKS,p -> new AcademyNight.Inlay(p,sign));
+            ChristmasFurnishings.register("college_glass_"+sign,Blocks.STONE_BRICKS,p -> new AcademyNight.NightLight(p,"sign_"+sign));
+        }
+        ChristmasFurnishings.register("college_star_flower",Blocks.BRICKS,p -> new AcademyNight.NightLight(p,"flowers"));
+        ChristmasFurnishings.register("college_garden_sight",Blocks.IRON_BLOCK,p -> new AcademyNight.Dial(p,true));
+        ChristmasFurnishings.register("college_sky_plate",Blocks.IRON_BLOCK,p -> new AcademyNight.Dial(p,false));
+        ChristmasFurnishings.register("college_sky_ledger",oak,p -> new AcademySecrets.Story(p,new double[]{1,0,2,15,2,14},"almanac"));
+        ChristmasFurnishings.register("college_moon_mister",Blocks.IRON_BLOCK,p -> new FacingDecorationBlock(p,new double[]{1,0,4,15,12,12}));
+        ChristmasFurnishings.register("college_seed_chest",oak,p -> new FacingDecorationBlock(p,new double[]{1.5,0,3.5,14.5,9,12.5}));
+        ChristmasFurnishings.register("college_meteor",Blocks.STONE,p -> new FacingDecorationBlock(p,new double[]{2,0,2,14,10,14}));
+        ChristmasFurnishings.register("college_zenith",Blocks.IRON_BLOCK,p -> new FacingDecorationBlock(p,new double[]{1,0,3,15,15,13}));
+        ChristmasFurnishings.register("college_night_mobile",Blocks.IRON_BLOCK,p -> new FacingDecorationBlock(p.noCollision(),new double[]{0,1,6,16,16,10}));
         ChristmasFurnishings.register("college_draught",oak,AcademySecrets.DraughtCandle::new);
         ChristmasFurnishings.register("college_score",oak,AcademySecrets.Score::new);
         for (String half:new String[]{"sky","hem"})

@@ -658,6 +658,7 @@ Do not promote each small addition separately. [Release sequence](SERVER_RELEASE
 - [x] [Open the restricted stacks and wake the Relic Hand](features/frostward-secrets.md) with personal journal discoveries and 16 craftable pieces (S02 and S07).
 - [x] Add the apprentice sewing nook, lost glassworker and playable Echo Vault with 18 pieces, plus a carved knuckle for the Hand. See [Frostward secrets](features/frostward-secrets.md) for S03, S04 and S08.
 - [x] Guard public drop-offs on the outer terrace, teaching stairs and upper galleries. See [railings and remaining limits](features/frostward-residences.md#terraces-and-stair-rails).
+- [x] Add the [night garden, sky plates, bridge marks and Augur](features/frostward-secrets.md#sky-and-wind) with 30 craftable pieces, personal journal entries, a private aurora and a new Hall lecture. Covers S05, S10, S11 and S12 on new placements.
 - [ ] Walk the campus in survival, including the generated bridge approach, and continue the larger curriculum plan.
 - [ ] Owner: configure Modrinth Server Project/address, stage files, exercise two-account joins/restart and native updating, choose deployment window and promote the tested release.
 - [ ] Custom JUGCRAFT main menu and main server Play button: wait until owner is awake, as requested.

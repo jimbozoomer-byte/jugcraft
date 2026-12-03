@@ -97,6 +97,8 @@ def ref(name, facing="north"):
 
 
 def states(name, family):
+    if family=="sign":
+        return {"variants":{f"facing={f},sign={i}":ref(name+("_"+str(i) if i else ""),f) for f in FACING_Y for i in range(4)}}
     if family=="balustrade":
         return {"multipart":[{"apply":ref(name+"_post")}]+[
             {"when":{f:"true"},"apply":ref(name+"_side",f)} for f in FACING_Y]}

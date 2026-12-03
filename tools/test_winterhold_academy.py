@@ -156,11 +156,35 @@ class AcademyTests(unittest.TestCase):
                 for y in (43,44,45):
                     self.assertEqual(self.block((x+dx,y,z+dz)),"minecraft:air")
 
+    def test_readable_sky_row_and_bridge_trail(self):
+        for x,sign in enumerate(("sail","hare","fir"),67):
+            self.assertEqual(self.block((x,50,44)),"jugcraft:college_inlay_"+sign)
+            self.assertEqual(self.block((x,52,46)),"jugcraft:college_sky_plate")
+            self.assertEqual(self.block((x,54,47)),"jugcraft:college_glass_"+sign)
+            for y in (51,52):
+                for z in (43,44,45):
+                    self.assertEqual(self.block((x,y,z)),"minecraft:air")
+        self.assertEqual(self.block((74,50,36)),"jugcraft:college_inlay_crown")
+        self.assertEqual(self.block((74,51,36)),"jugcraft:college_garden_sight")
+        for z,mark in zip((152,140,130),("breath","feather","bell")):
+            self.assertEqual(self.block((64,25,z)),"jugcraft:college_wind_"+mark)
+            for x in range(65,72):
+                for y in (25,26):
+                    self.assertEqual(self.block((x,y,z)),"minecraft:air")
+        self.assertEqual(self.block((61,26,31)),"jugcraft:college_wind_folio")
+        self.assertEqual(self.block((68,18,62)),"jugcraft:college_augur_font")
+        self.assertEqual(self.block((68,18,63)),"minecraft:sea_lantern")
+        for x in (64,72):
+            self.assertEqual(self.block((x,20,58)),"jugcraft:college_ice_pipes")
+            for y in (17,18):
+                self.assertEqual(self.block((x+1,y,59)),"minecraft:air")
+
     def test_college_furniture_and_stair_openings(self):
         for pos in self.cells:
             if not self.block(pos).startswith("jugcraft:college_"): continue
             x,y,z=pos
-            self.assertNotEqual(self.block((x,y-1,z)),"minecraft:air",pos)
+            support=y+1 if self.block(pos) in ("jugcraft:college_night_mobile","jugcraft:college_ice_pipes") else y-1
+            self.assertNotEqual(self.block((x,support,z)),"minecraft:air",pos)
         for dx,dz in ((0,0),(82,16)):
             for x,y,z,step in ((22,25,71,1),(32,34,80,-1)):
                 for i in range(9):

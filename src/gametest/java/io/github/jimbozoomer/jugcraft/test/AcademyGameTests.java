@@ -198,6 +198,74 @@ public class AcademyGameTests {
 		});
 	}
 
+	@GameTest(maxTicks=130)
+	public void bridgeAndAugurKeepResearchAndRecordSeparateDiscoveries(GameTestHelper h) {
+		var l=h.getLevel();
+		var a=h.makeMockServerPlayerInLevel();
+		var b=h.makeMockServerPlayerInLevel();
+		var pos=h.absolutePos(new BlockPos(3,3,3));
+		for (var p:new ServerPlayer[]{a,b}) p.setPos(Vec3.atCenterOf(pos.north(2)));
+		var before=ConcordanceProgress.knowledge(a);
+		l.setBlockAndUpdate(pos,piece("wind_folio"));
+		for (String mark:new String[]{"breath","feather","bell"}) {
+			l.setBlockAndUpdate(pos.east(),piece("wind_"+mark));
+			touch(h,a,pos);
+			h.assertTrue((AcademySecrets.discoveries(a)&4096)==0,"The lecture needs all three marks");
+			touch(h,a,pos.east());
+			h.assertTrue(l.getBlockState(pos.east()).getValue(BlockStateProperties.LIT),"Touch reveals a mark even indoors");
+		}
+		touch(h,a,pos);
+		touch(h,b,pos);
+		h.assertTrue(AcademySecrets.discoveries(a)==7680 && AcademySecrets.discoveries(b)==0,"Only the field reader gets the lecture");
+		l.setBlockAndUpdate(pos,piece("augur_font"));
+		touch(h,a,pos);
+		h.assertTrue(!l.getBlockState(pos).getValue(BlockStateProperties.LIT),"No clue yet");
+		var notes=new ItemStack(io.github.jimbozoomer.jugcraft.concordance.JugcraftConcordance.RESEARCH_NOTES_ITEM);
+		var original=notes.copy();
+		a.setItemInHand(InteractionHand.OFF_HAND,notes);
+		touch(h,a,pos);
+		touch(h,b,pos);
+		h.assertTrue(l.getBlockState(pos).getValue(BlockStateProperties.LIT),"The font recognizes offhand notes");
+		h.assertTrue(AcademySecrets.discoveries(a)==15872 && AcademySecrets.discoveries(b)==0,"Shared light does not grant a discovery");
+		h.assertTrue(ItemStack.matches(original,a.getOffhandItem()) && ConcordanceProgress.knowledge(a).equals(before),"Notes and knowledge unchanged");
+		h.runAfterDelay(96,() -> {
+			h.assertTrue(!l.getBlockState(pos).getValue(BlockStateProperties.LIT),"Font dims");
+			h.assertTrue(!l.getBlockState(pos.east()).getValue(BlockStateProperties.LIT),"Indoor gust fades");
+			h.succeed();
+		});
+	}
+
+	@GameTest
+	public void nightInstrumentsWorkInRotatedHomes(GameTestHelper h) {
+		var l=h.getLevel();
+		var a=h.makeMockServerPlayerInLevel();
+		var b=h.makeMockServerPlayerInLevel();
+		var pos=h.absolutePos(new BlockPos(3,3,3));
+		a.setPos(Vec3.atCenterOf(pos.west(2)));
+		a.setShiftKeyDown(true);
+		l.setBlockAndUpdate(pos,piece("garden_sight"));
+		l.setBlockAndUpdate(pos.below(),piece("inlay_hare"));
+		touch(h,a,pos);
+		h.assertTrue(AcademySecrets.discoveries(a)==0,"Wrong mosaic");
+		a.setShiftKeyDown(false);
+		touch(h,a,pos);
+		touch(h,a,pos);
+		a.setShiftKeyDown(true);
+		touch(h,a,pos);
+		h.assertTrue(AcademySecrets.discoveries(a)==128,"The sight reads the actual tile");
+		var dial=piece("sky_plate").setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING,net.minecraft.core.Direction.WEST);
+		var sign=io.github.jimbozoomer.jugcraft.academy.AcademyNight.SIGN;
+		l.setBlockAndUpdate(pos,dial.setValue(sign,2));
+		l.setBlockAndUpdate(pos.north(),dial.setValue(sign,3));
+		l.setBlockAndUpdate(pos.south(),piece("sky_plate").setValue(sign,1));
+		touch(h,a,pos);
+		h.assertTrue(AcademySecrets.discoveries(a)==128,"Sideways plate cannot complete the crossing");
+		l.setBlockAndUpdate(pos.south(),dial.setValue(sign,1));
+		touch(h,a,pos);
+		h.assertTrue(AcademySecrets.discoveries(a)==384 && AcademySecrets.discoveries(b)==0,"Only the reader earns the sky story");
+		h.succeed();
+	}
+
 	@GameTest(maxTicks=640)
 	public void twoReadersAndTheRelicHand(GameTestHelper h) {
 		var world=h.getLevel();

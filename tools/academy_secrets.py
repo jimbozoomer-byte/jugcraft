@@ -9,11 +9,13 @@ def furnish(cells,put):
     def mc(x,y,z,k,**props):
         put(x,y,z,state("minecraft:"+k,**props))
     def prop(x,y,z,key,f="north",replace="bookshelf"):
-        if at(x,y,z) not in ("minecraft:air","minecraft:"+replace) or at(x,y-1,z)=="minecraft:air":
+        support=y+1 if key in ("night_mobile","ice_pipes") else y-1
+        if at(x,y,z) not in ("minecraft:air","minecraft:"+replace) or at(x,support,z)=="minecraft:air":
             raise ValueError(("occupied or unsupported",x,y,z,key,at(x,y,z)))
         name="college_"+key
         family=CATALOG[name][-1]
         extra={"lit":key.endswith("_lamp")} if family=="fire" else {"open":False} if family=="cabinet" else {}
+        if family=="sign":extra={"sign":1 if key=="garden_sight" else 0}
         put(x,y,z,state("jugcraft:"+name,facing=f,**extra))
     def stand(x,y,z,top,f,base="writing_desk"):
         prop(x,y,z,base,f)
@@ -113,3 +115,7 @@ def furnish(cells,put):
 
     from academy_echo import decorate
     decorate(at,mc,prop,stand)
+    from academy_night import furnish_sky
+    furnish_sky(at,mc,prop,stand)
+    from academy_wind import furnish_wind
+    furnish_wind(at,mc,prop,stand)

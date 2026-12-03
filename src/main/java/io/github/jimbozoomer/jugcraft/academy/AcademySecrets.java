@@ -56,7 +56,7 @@ public final class AcademySecrets {
             .persistent(Saved.versioned("academy_discoveries",Codec.INT)).copyOnDeath()
             .buildAndRegister(Jugcraft.id("academy_discoveries"));
 
-    private static Component text(String key,Object... args) {
+    static Component text(String key,Object... args) {
         return Component.translatable("academy.jugcraft.secret."+key,args);
     }
 
@@ -66,27 +66,31 @@ public final class AcademySecrets {
 
     public static void journal(ServerPlayer p,Consumer<Component> line) {
         int known=discoveries(p);
+        AcademyWind.journal(known,line);
         line.accept(text((known&1)==0?"find_stacks":"stacks"));
         if ((known&1)!=0 || (known&2)!=0) line.accept(text((known&2)==0?"find_hand":"hand"));
         line.accept(text((known&ECHO.bit)==0?"find_echo":"echo"));
+        line.accept(text((known&AcademyNight.GARDEN)==0?"find_garden":"garden"));
+        line.accept(text((known&AcademyNight.SKY)==0?"find_sky":"sky"));
         line.accept(text((known&DIARY)==0?"find_diary":"diary"));
         line.accept(text((known&LAB)!=0?"lab":(known&DESK)!=0?"desk":(known&LEAD)!=0?"lead":"missing"));
     }
 
-    private static boolean allowed(ServerPlayer p,BlockPos pos) {
+    static boolean allowed(ServerPlayer p,BlockPos pos) {
         if (!JugcraftAcademy.active() || p.distanceToSqr(Vec3.atCenterOf(pos))>64
                 || !RateGate.allow(p,"academy_read",3)) return false;
         p.setAttached(JugcraftAcademy.VISITED,true);
         return true;
     }
 
-    private static void remember(ServerPlayer p,int bit,String story) {
+    static void remember(ServerPlayer p,int bit,String story) {
         int known=discoveries(p);
         if ((known&bit)==0) p.setAttached(DISCOVERIES,known|bit);
         p.sendSystemMessage(text(story));
     }
 
     static void rumor(ServerPlayer p,AcademyFaculty f) {
+        AcademyWind.recognition(p,f);
         switch (f) {
             case VERDANCE -> p.sendSystemMessage(text("rumor_moss"));
             case ARCHIVE -> p.sendSystemMessage(text("rumor_quill"));

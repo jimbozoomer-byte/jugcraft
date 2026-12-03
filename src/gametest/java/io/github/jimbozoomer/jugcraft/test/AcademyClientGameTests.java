@@ -259,6 +259,47 @@ public final class AcademyClientGameTests implements FabricClientGameTest {
 			context.takeScreenshot("rails_gallery");
 			view(context,server,109.45,259.32,27.48,123,19);
 			context.takeScreenshot("rails_library");
+			view(context,server,71.7,275.12,36.51,-90,18);
+			context.takeScreenshot("night_garden_day");
+			BlockPos sight=new BlockPos(74,275,36), centre=new BlockPos(68,276,46);
+			for(int i=0;i<3;i++) touch(context,server,sight);
+			touch(context,server,sight,true);
+			view(context,server,68.5,275.45,41.55,0,0);
+			context.takeScreenshot("night_study_day");
+			server.runCommand("time set midnight");
+			context.waitTicks(115);
+			for(int i=0;i<3;i++) for(int j=0;j<=i;j++) touch(context,server,centre.east(i-1));
+			touch(context,server,centre,true);
+			context.takeScreenshot("night_crossing");
+			server.runOnServer(s -> {
+				var p=s.getPlayerList().getPlayers().getFirst();
+				if((io.github.jimbozoomer.jugcraft.academy.AcademySecrets.discoveries(p)&384)!=384)
+					throw new AssertionError("Both sky stories should be in the journal");
+				if(!s.overworld().getBlockState(centre.south().above(2)).getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT))
+					throw new AssertionError("The Hare should be lit after midnight");
+			});
+			view(context,server,71.7,275.12,36.51,-90,18);
+			context.takeScreenshot("night_garden_glow");
+			server.runCommand("time set noon");
+			for(int z:new int[]{152,140,130}) {
+				view(context,server,67.37,249.12,z+.5,90,19);
+				touch(context,server,new BlockPos(64,249,z));
+				if(z==140) context.takeScreenshot("wind_mark");
+			}
+			view(context,server,63.8,249.22,31.3,90,24);
+			touch(context,server,new BlockPos(61,250,31));
+			context.takeScreenshot("wind_lecture");
+			view(context,server,68.5,241.16,57.12,0,0);
+			server.runOnServer(s -> s.getPlayerList().getPlayers().getFirst().setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND,
+					new net.minecraft.world.item.ItemStack(io.github.jimbozoomer.jugcraft.concordance.JugcraftConcordance.RESEARCH_NOTES_ITEM)));
+			touch(context,server,new BlockPos(68,242,62));
+			context.takeScreenshot("wind_sanctuary");
+			server.runOnServer(s -> {
+				var p=s.getPlayerList().getPlayers().getFirst();
+				p.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND,net.minecraft.world.item.ItemStack.EMPTY);
+				if ((io.github.jimbozoomer.jugcraft.academy.AcademySecrets.discoveries(p)&12288)!=12288)
+					throw new AssertionError("Missing wind lecture or sanctuary discovery");
+			});
 			// Finish with portraits in the actual rooms. Only pose the staff after
 			// the unscripted campus walkthrough has finished.
 			for (var f:io.github.jimbozoomer.jugcraft.academy.AcademyFaculty.ALL) {
@@ -286,11 +327,18 @@ public final class AcademyClientGameTests implements FabricClientGameTest {
 	}
 
 	private static void touch(ClientGameTestContext context,TestServerContext server,BlockPos pos) {
+		touch(context,server,pos,false);
+	}
+
+	private static void touch(ClientGameTestContext context,TestServerContext server,BlockPos pos,boolean sneak) {
 		server.runOnServer(s -> {
 			var level=s.overworld();
 			var hit=new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(pos),
 					net.minecraft.core.Direction.NORTH,pos,false);
-			level.getBlockState(pos).useWithoutItem(level,s.getPlayerList().getPlayers().getFirst(),hit);
+			var p=s.getPlayerList().getPlayers().getFirst();
+			p.setShiftKeyDown(sneak);
+			try { level.getBlockState(pos).useWithoutItem(level,p,hit); }
+			finally { p.setShiftKeyDown(false); }
 		});
 		context.waitTicks(7);
 	}

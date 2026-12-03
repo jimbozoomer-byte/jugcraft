@@ -25,3 +25,24 @@ The pieces use the normal Home recipe, loot, item and block model generator. See
 * S04. Sneak while consulting Valenne or Meren to hear about the missing glassworker. Orren gives a lead. Examine the desk on the Countenance faculty landing at (105,34,98) after speaking to him. The eastern laboratory has Sella's notes under a band of colored glass. Finding them early is fine. Ask Orren again to hear the ending.
 * S08. The Echo Cylinder at (65,18,68) plays a five-note phrase. Use it for the full written sequence. Sneak and use an individual chime to hear and identify it freely. Play Snow, Pine, Tide, Ember, Pine. A row of Tide, Pine, Ember and Snow, or its mirror, works anywhere. Single chimes can be played as instruments. The cylinder advances on five scheduled ticks and rests between plays.
 * These paths add 18 craftable pieces in `tools/home_echo.py` and room dressing in `tools/academy_echo.py`. The Hand also gains a separate stone knuckle. The journal discoveries are per player. Lights, sounds and the open doorway are shared.
+
+## Sky and wind
+
+These four discoveries add 30 craftable pieces to the previous 112. Coordinates below are local to the template. New placements include the rooms. Existing builds stay intact. The instruments work in player homes too. Read with an empty hand unless holding notes. The journal remembers discoveries per player, while other people can see the positions of the dials and the light of the stones.
+
+### A walk without answers
+
+1. From the south, stop at the three snowy carvings on the west rail. Read each one. Look for a copper swallow inside the Hall of Elements.
+2. Upstairs, find the Nightbell Planters and the sight in the Archmage's garden. Look under its feet. Visit after dark to see the flowers and glass change. There is no clock requirement to solve the puzzles.
+3. Follow the star mosaics to the flat files. Read the blue almanac and compare the instruments to the windows. Turning a dial names its sign in chat. Sneak and use to check your work.
+4. Take Research Notes down to the round chamber by the Echo Vault. Read the font twice, once while sneaking. Speak to Elowen while sneaking afterwards.
+
+### Builder and test notes
+
+* S05. The Garden Sight at (74,51,36) takes its answer from the mosaic immediately below it. The College uses Crown. A home build can use any of the four mosaics. The planters and opaque inset constellation windows sample the Overworld clock every five seconds while ticking. They brighten from 13000 through 22999. The story is stored in the journal.
+* S12. At (68,52,46) set three adjoining Turning Sky Plates facing the same direction. Sail, Hare, Fir or its reflection works. Check the middle plate. Only the reader receives the short particle display. Nothing changes the weather, time or research. Reduced particles can make the effect hard to see, so chat and the journal carry the story too.
+* S11. Breath, Feather and Bell at x64, y25 and z152, 140 and 130 brighten briefly in open sky on random ticks. Using a stone triggers the gust directly, even indoors. The marks can be recorded in any order. Read the Wind Reader's Lecture at (61,26,31) and ask Jori for a follow-up.
+* S10. Use the Listening Font at (68,18,62) with Research Notes in either hand. Activating it with the clue gives a short shared glow. The answer depends on whether the reader already has knowledge entries. Sneaking selects the shell story. The two hanging chimes play high and low notes. The font leaves the notes and research intact.
+* Sources are `home_night.py`, `home_wind.py`, `academy_night.py` and `academy_wind.py` in tools, plus AcademyNight, AcademyWind and AcademySecrets. The layout test checks sight lines and the bridge lane. The server fixtures check a rotated replica, a mismatched plate, personal progress, unchanged notes and light expiry. The client walkthrough visits the actual stations.
+
+December 3 implementation and original models by OpenAI Codex (GPT-6).
