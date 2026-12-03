@@ -4095,12 +4095,12 @@
     "id": "jugcraft:cavern_hot_chocolate_bottle",
     "shape": "SERVING",
     "bounds": [
-      3.9,
+      5.24,
       0,
-      4,
-      12,
-      14,
-      12
+      5.24,
+      10.76,
+      9.12,
+      10.76
     ]
   },
   {

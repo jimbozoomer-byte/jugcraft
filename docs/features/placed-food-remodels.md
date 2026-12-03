@@ -121,7 +121,7 @@ Added on December 2, 2026 with OpenAI Codex (GPT-6). Crouch and use a mug on a s
 | Beer | Amber beer with a raised cream-colored head |
 | Empty Mug | A lined hollow vessel with a visible floor |
 
-For hot chocolate, make **Hot Cocoa** in the Cooking Pot with one glass bottle, two cocoa beans, one milk bucket and one sugar. Existing mugs of Hot Cocoa in saved worlds pick up the new model. **Cavern Hot Chocolate** is a separate bottled drink on the [tabletop backlog](../TODO.md). The industrial drinks retain their brewing recipes, effects and empty-mug return.
+For hot chocolate, make **Hot Cocoa** in the Cooking Pot with one glass bottle, two cocoa beans, one milk bucket and one sugar. Existing mugs of Hot Cocoa in saved worlds pick up the new model. For the Cavern recipe, see [Hot Chocolate Bottle](#pantry-drinks). The industrial drinks retain their brewing recipes, effects and empty-mug return.
 
 ### Model sources and reproduction
 
@@ -155,3 +155,38 @@ Cider gives Regeneration I for 15 seconds. Latte and tea give Speed I for 30 sec
 The mulled cider follows the owner's apple cider drawing. The latte follows the amber flask painted in `tools/decor13_textures.py`. The tea follows the green bottle painted in `tools/herb_textures.py`. The white handled eggnog mug follows the owner's pocket-pet item illustration. Each tabletop vessel uses separate 16 × 16 top and side paintings. The shared model and texture definitions for these four servings live in `tools/cafe_drinks.py`.
 
 The Minecraft 26.3 Survival test set down and retrieved all four drinks, checked their contents, and checked the cider tankard's outline after rotation. The client photographed all four at normal scale and up close, then all sixteen combinations of drink and facing on a glass shelf and from underneath.
+
+## Pantry drinks
+
+Crouch and use a drink on a solid top surface to set it down facing you. Use an empty main hand to pick it up, then drink it normally. Drinks already on display in saved worlds use the new models.
+
+![Six pantry drinks on a counter in Minecraft](../images/pantry_drinks.png)
+
+From left to right, the upper shelf holds Orange Juice, Lemonade and the Hot Chocolate Bottle. The lower shelf holds Creamy Corn Drink, Melon Juice and the Milk Bottle.
+
+Set a Cooking Pot over a lit campfire for the corn drink. For the other five recipes, arrange the ingredients in any order in the crafting grid.
+
+| Drink | Ingredients | When you drink it |
+| --- | --- | --- |
+| Creamy Corn Drink | Cook 1 corn, 1 milk bucket, 1 sugar and 1 glass bottle for 10 seconds | Absorption for 30 seconds |
+| Melon Juice | 3 melon slices, 1 sugar and 1 glass bottle | Speed for 45 seconds |
+| Milk Bottle | 1 milk bucket and 4 glass bottles make 4 servings | Clears status effects |
+| Orange Juice | 2 oranges and 1 glass bottle | Health Boost for 60 seconds |
+| Lemonade | 1 lemon, 2 sugar and 1 glass bottle | Speed for 30 seconds |
+| Hot Chocolate Bottle | 2 × Block of Chocolate (Cavern), 1 sugar and 1 glass bottle | Restores 3 hunger points |
+
+The first five drinks return a glass bottle. The rose-colored Hot Chocolate Bottle is the Cavern drink. The [Cooking Pot Hot Cocoa](#tabletop-drinks) comes in a mug with marshmallows.
+
+### Artwork and placement
+
+OpenAI Codex (GPT-6) modeled these drinks against their inventory illustrations. Each uses two 16 × 16 textures for the sides and top. The selection outlines turn with the handles and fruit.
+
+- `tools/pantry_table_drinks.py` follows `creamy_corn_drink.png`, `melon_juice.png` and `milk_bottle.png` in the owner's `Blocks/farming and food textures` folder. A cream curl, two kernels and a folded husk top the corn drink. The melon glass has red fruit on a bent stem with a leaf. Milk has a rounded shoulder, blue neck and red stopper.
+- `tools/orchard_table_drinks.py` follows the juice illustrations in `tools/orchard_textures.py` and the glass in `tools/decor13_textures.py`. A whole orange wheel sits on the squat bottle. A half lemon slice sits higher on the lemonade.
+- The same module models dark cocoa in rose glass from the owner's `Edited-2026-10-18-Part2/jims caves/textures/item/hot_chocolate_bottle.png`. The food-serving display stores the original `jugcraft:cavern_hot_chocolate_bottle` and its components, including custom names. The other five use the placed dishes in `tools/menu_data.py`.
+
+### Verification
+
+The Minecraft 26.3 client photographed all six drinks up close and in all four directions, including views through a glass shelf from below. The Survival test placed and retrieved each drink, checked the rotated dish outlines, tested milk against poison and checked the named chocolate bottle after pickup. All 413 catalog entries passed the placement and pickup test.
+
+A separate in-game check cooked the corn drink over a campfire and verified the five crafting results, including the four bottles of milk per batch. The Python food tests check that every omitted face on these models is fully covered, including the narrow steps at the milk bottle's shoulder.

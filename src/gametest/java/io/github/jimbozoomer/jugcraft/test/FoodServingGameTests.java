@@ -3,6 +3,8 @@ package io.github.jimbozoomer.jugcraft.test;
 import io.github.jimbozoomer.jugcraft.agriculture.*;
 import io.github.jimbozoomer.jugcraft.jimtafacts.industry.IndustrialCrops;
 import java.util.List;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.*;
@@ -15,6 +17,7 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.phys.*;
+import net.minecraft.world.phys.shapes.Shapes;
 
 public final class FoodServingGameTests {
     @GameTest(maxTicks=40)
@@ -110,16 +113,20 @@ public final class FoodServingGameTests {
         player.setPos(floor.getX() + .5, pos.getY(), floor.getZ() + 3);
         var counterHit = new BlockHitResult(Vec3.atCenterOf(floor).add(0, .5, 0), Direction.UP, floor, false);
         var drinkHit = new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false);
-        for (String name : List.of("mulled_cider", "pumpkin_spice_latte", "mint_tea", "pocket_egg_nog")) {
+        for (String name : List.of("mulled_cider", "pumpkin_spice_latte", "mint_tea", "pocket_egg_nog",
+                "creamy_corn_drink", "melon_juice", "milk_bottle", "orange_juice", "lemonade", "cavern_hot_chocolate_bottle")) {
             var id = net.minecraft.resources.Identifier.fromNamespaceAndPath("jugcraft", name);
             var item = BuiltInRegistries.ITEM.getValue(id);
-            boolean cider = name.equals("mulled_cider");
-            var blockId = cider ? id : id.withPath("food_serving/jugcraft/" + name);
+            boolean stored = switch (name) {
+                case "pumpkin_spice_latte", "mint_tea", "pocket_egg_nog", "cavern_hot_chocolate_bottle" -> true;
+                default -> false;
+            };
+            var blockId = stored ? id.withPath("food_serving/jugcraft/" + name) : id;
             var block = BuiltInRegistries.BLOCK.getValue(blockId);
             h.assertTrue(item != Items.AIR && block != Blocks.AIR, "Registered item and serving: " + id);
 
             var order = new ItemStack(item);
-            if (!cider) order.set(DataComponents.CUSTOM_NAME, Component.literal("Counter order"));
+            if (stored) order.set(DataComponents.CUSTOM_NAME, Component.literal("Counter order"));
             player.setItemInHand(InteractionHand.MAIN_HAND, order.copy());
             player.setShiftKeyDown(true);
             player.gameMode.useItemOn(player, level, player.getMainHandItem(), InteractionHand.MAIN_HAND, counterHit);
@@ -127,12 +134,20 @@ public final class FoodServingGameTests {
             h.assertTrue(placed.is(block) && player.getMainHandItem().isEmpty(), id + " places one serving");
             h.assertTrue(placed.getValue(PlacedDishBlock.FACING) == player.getDirection().getOpposite(),
                     id + " faces the player who placed it");
-            if (cider) {
+            if (!stored) {
+                var south = switch (name) {
+                    case "mulled_cider" -> Block.box(4, 0, 5, 12, 7.5, 11);
+                    case "creamy_corn_drink", "melon_juice" -> Block.box(4, 0, 5, 12, 8.5, 11);
+                    case "milk_bottle" -> Block.box(5, 0, 5, 11, 9.5, 11);
+                    case "orange_juice", "lemonade" -> Block.box(5, 0, 5, 11.5, 9, 11);
+                    default -> throw new AssertionError(name);
+                };
+                // Rotate the expected outline with each drink, including the off-center citrus slices.
+                var outlines = Shapes.rotateHorizontal(south);
                 for (Direction facing : Direction.Plane.HORIZONTAL) {
                     var bounds = placed.setValue(PlacedDishBlock.FACING, facing).getShape(level, pos).bounds();
-                    boolean across = facing.getAxis() == Direction.Axis.Z;
-                    h.assertTrue(bounds.minX == (across ? 4 : 5) / 16.0 && bounds.maxZ == (across ? 11 : 12) / 16.0
-                            && bounds.maxY == 7.5 / 16.0, "The cider tankard's outline follows its handle: " + facing);
+                    h.assertTrue(bounds.equals(outlines.get(facing.getOpposite()).bounds()),
+                            id + " has the expected serving outline when facing " + facing);
                 }
             }
             player.setShiftKeyDown(false);
@@ -140,15 +155,29 @@ public final class FoodServingGameTests {
             var recovered = player.getMainHandItem();
             h.assertTrue(level.getBlockState(pos).isAir() && recovered.getCount() == 1
                     && ItemStack.isSameItemSameComponents(order, recovered), id + " returns the original serving");
-            if (name.equals("pocket_egg_nog")) {
-                h.assertTrue(recovered.get(DataComponents.FOOD).nutrition() == 6, "Egg nog keeps its native food value");
-            } else {
-                var effect = cider ? MobEffects.REGENERATION : MobEffects.SPEED;
-                player.removeEffect(effect);
+            if (name.equals("pocket_egg_nog") || name.equals("cavern_hot_chocolate_bottle")) {
+                int nutrition = name.equals("pocket_egg_nog") ? 6 : 3;
+                h.assertTrue(recovered.get(DataComponents.FOOD).nutrition() == nutrition, id + " keeps its native food value");
+            } else if (name.equals("milk_bottle")) {
+                player.addEffect(new MobEffectInstance(MobEffects.POISON, 200));
                 var remainder = recovered.finishUsingItem(level, player);
-                var dose = player.getEffect(effect);
+                h.assertTrue(!player.hasEffect(MobEffects.POISON) && remainder.is(Items.GLASS_BOTTLE)
+                        && remainder.getCount() == 1, "Milk clears effects and returns its glass bottle");
+            } else {
+                record Dose(Holder<MobEffect> effect, int seconds) {}
+                var expected = switch (name) {
+                    case "mulled_cider" -> new Dose(MobEffects.REGENERATION, 15);
+                    case "creamy_corn_drink" -> new Dose(MobEffects.ABSORPTION, 30);
+                    case "melon_juice" -> new Dose(MobEffects.SPEED, 45);
+                    case "orange_juice" -> new Dose(MobEffects.HEALTH_BOOST, 60);
+                    case "mint_tea", "pumpkin_spice_latte", "lemonade" -> new Dose(MobEffects.SPEED, 30);
+                    default -> throw new AssertionError(name);
+                };
+                player.removeEffect(expected.effect());
+                var remainder = recovered.finishUsingItem(level, player);
+                var dose = player.getEffect(expected.effect());
                 h.assertTrue(remainder.is(Items.GLASS_BOTTLE) && remainder.getCount() == 1 && dose != null
-                        && dose.getDuration() == (cider ? 15 : 30) * 20, id + " keeps its native bottle and drink effect");
+                        && dose.getDuration() == expected.seconds() * 20, id + " keeps its native bottle and drink effect");
             }
         }
         h.succeed();

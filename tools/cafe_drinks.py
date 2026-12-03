@@ -7,8 +7,7 @@ from functools import partial
 
 from PIL import Image, ImageDraw
 
-from model_writer import finish_closed
-from tabletop_drinks import disc, part, ring
+from tabletop_drinks import disc, finish_drink, part, ring
 
 
 DRINKS = ("mulled_cider", "pumpkin_spice_latte", "mint_tea", "pocket_egg_nog")
@@ -167,9 +166,4 @@ _SCULPTS = {"mulled_cider": mulled_cider, "pumpkin_spice_latte": pumpkin_spice_l
 
 
 def model(name, particle):
-    elements = _SCULPTS[name]()
-    finish_closed(elements)
-    prefix = "jugcraft:block/tabletop/" + name
-    return {"parent": "minecraft:block/block",
-            "textures": {"particle": particle, "top": prefix + "_top", "side": prefix + "_side"},
-            "elements": elements}
+    return finish_drink(name, particle, _SCULPTS[name]())

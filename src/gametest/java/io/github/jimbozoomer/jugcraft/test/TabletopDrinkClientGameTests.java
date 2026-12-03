@@ -8,7 +8,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContex
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
 
-/** The counter shows each drink at player scale. The glass shelf exposes the cocoa mug's base and all four facings. */
+/** Drinks on a café counter and on glass shelving for rotation and underside checks. */
 public final class TabletopDrinkClientGameTests implements FabricClientGameTest {
     @Override
     public void runTest(ClientGameTestContext context) {
@@ -75,19 +75,55 @@ public final class TabletopDrinkClientGameTests implements FabricClientGameTest 
                     barX + 3, y + 1.21, z + .5, "cafe_tea_eggnog");
             int shelfX = x + 18;
             int shelfZ = z + 8;
-            server.runCommand("fill %d %d %d %d %d %d minecraft:glass"
-                    .formatted(shelfX, y + 4, shelfZ, shelfX + 3, y + 4, shelfZ + 3));
-            for (int row = 0; row < cafe.size(); row++) {
-                for (int column = 0; column < facings.size(); column++) {
-                    server.runCommand("setblock %d %d %d %s[facing=%s]".formatted(
-                            shelfX + column, y + 5, shelfZ + row, cafe.get(row), facings.get(column)));
-                }
+            photographShelf(context, world, cafe, facings, shelfX, y, shelfZ, "cafe_drinks");
+
+            var pantry = List.of("jugcraft:creamy_corn_drink", "jugcraft:melon_juice", "jugcraft:milk_bottle",
+                    "jugcraft:orange_juice", "jugcraft:lemonade", "jugcraft:food_serving/jugcraft/cavern_hot_chocolate_bottle");
+            for (int edge : List.of(barX - 1, barX + 4)) {
+                server.runCommand("setblock %d %d %d minecraft:air".formatted(edge, y + 1, z - 1));
             }
-            photograph(context, world, shelfX + 2.05, y + 7.90, shelfZ + 5.12,
-                    shelfX + 2, y + 5.18, shelfZ + 2, "cafe_drinks_facings");
-            photograph(context, world, shelfX + 2.05, y - .35, shelfZ + 4.20,
-                    shelfX + 2, y + 5.02, shelfZ + 2, "cafe_drinks_bases");
+            for (int edge : List.of(barX - 2, barX + 5)) {
+                server.runCommand("setblock %d %d %d minecraft:lantern".formatted(edge, y + 1, z - 1));
+            }
+            for (int i = 0; i < pantry.size(); i++) {
+                server.runCommand("setblock %d %d %d %s[facing=south]".formatted(barX - 1 + i, y + 1, z, pantry.get(i)));
+            }
+            photograph(context, world, barX + 2, y + .65, z + 2.90,
+                    barX + 2, y + 1.25, z + .5, "pantry_drinks_counter");
+            for (int i = 0; i < pantry.size(); i += 2) {
+                photograph(context, world, barX + i + .05, y + .43, z + 1.91,
+                        barX + i, y + 1.26, z + .5, "pantry_drinks_pair_" + (1 + i / 2));
+            }
+            server.runCommand("fill %d %d %d %d %d %d minecraft:air"
+                    .formatted(barX - 1, y + 1, z, barX + 4, y + 1, z));
+            server.runCommand("fill %d %d %d %d %d %d minecraft:spruce_planks"
+                    .formatted(barX - 1, y + 1, z - 2, barX + 3, y + 1, z - 1));
+            for (int i = 0; i < pantry.size(); i++) {
+                int row = i / 3;
+                server.runCommand("setblock %d %d %d %s[facing=south]"
+                        .formatted(barX + i % 3, y + 1 + row, z - row, pantry.get(i)));
+            }
+            photograph(context, world, barX + 1.58, y + 1.16, z + 2.32,
+                    barX + 1.5, y + 1.67, z, "pantry_drinks_tiers");
+            photographShelf(context, world, pantry.subList(0, 3), facings, shelfX + 9, y, shelfZ, "pantry_milk_and_juices");
+            photographShelf(context, world, pantry.subList(3, 6), facings, shelfX + 17, y, shelfZ, "pantry_citrus_and_cocoa");
         }
+    }
+
+    private static void photographShelf(ClientGameTestContext context, TestSingleplayerContext world, List<String> drinks,
+            List<String> facings, int x, int y, int z, String name) {
+        var server = world.getServer();
+        server.runCommand("fill %d %d %d %d %d %d minecraft:glass"
+                .formatted(x, y + 4, z, x + facings.size() - 1, y + 4, z + drinks.size() - 1));
+        for (int row = 0; row < drinks.size(); row++) {
+            for (int column = 0; column < facings.size(); column++) {
+                server.runCommand("setblock %d %d %d %s[facing=%s]"
+                        .formatted(x + column, y + 5, z + row, drinks.get(row), facings.get(column)));
+            }
+        }
+        double centerZ = z + drinks.size() / 2.0;
+        photograph(context, world, x + 2.05, y + 7.90, centerZ + 3.12, x + 2, y + 5.18, centerZ, name + "_facings");
+        photograph(context, world, x + 2.05, y - .35, centerZ + 2.20, x + 2, y + 5.02, centerZ, name + "_bases");
     }
 
     private static String serving(String name) {

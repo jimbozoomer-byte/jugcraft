@@ -7,7 +7,8 @@ Templates (tools/menu.py DISHES "model"; a face's uv is where that part is drawn
 - plate: the owner's wide plate-bowl, the meal heaped on it.
 - stack: a sandwich or burger: one box from `lo` to `hi`, its top read from `top` and its sides from `side`.
 - flat: the icon extruded one pixel, lying flat, as a dropped item lies (one element for each run of opaque pixels).
-- stand: the icon extruded upright (mugs and bottles), facing the way it was set down.
+- stand: the upright icon for Glow Berry Custard, facing the way it was set down.
+- mug, tankard, tumbler, bottle and flask: sculpted vessels with painted sides and tops.
 - box: the owner's popcorn box: a striped box heaped with popcorn.
 
 Called from agriculture_data.py (assets, loot, tags); the foods' items, names and tags come from tools/agriculture.py
@@ -18,8 +19,12 @@ import os
 from PIL import Image
 
 import agriculture as ag
+import cafe_drinks
 import menu
 import orchard
+import orchard_table_drinks
+import pantry_table_drinks
+import tabletop_drinks
 from decor_data import MOD, rid, turned, self_drop
 
 LIBRARY = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "art", "owner-library", "originals", "Blocks",
@@ -155,17 +160,18 @@ def milkshake(name):
 
 TEMPLATES = {"bowl": bowl, "plate": plate, "stack": stack, "flat": flat, "stand": stand, "box": popcorn_box, "milkshake": milkshake}
 
+DRINK_MODELS = {"mug": tabletop_drinks.model, "tankard": cafe_drinks.model,
+                "tumbler": pantry_table_drinks.model, "bottle": pantry_table_drinks.model,
+                "flask": orchard_table_drinks.model}
+
 
 def dish_model(name):
-    if name in ("hot_cocoa", "mulled_cider"):
-        import cafe_drinks
-        import tabletop_drinks
-        drink_model = cafe_drinks.model if name == "mulled_cider" else tabletop_drinks.model
-        texture = rid(f"block/menu/{name}")
-        mug = drink_model(name, texture)
-        mug["textures"]["dish"] = texture
-        return mug
     template, *params = menu.all_placed()[name]
+    if template in DRINK_MODELS:
+        texture = rid(f"block/menu/{name}")
+        vessel = DRINK_MODELS[template](name, texture)
+        vessel["textures"]["dish"] = texture
+        return vessel
     import menu_meal_models
     if name in menu_meal_models.MEALS:
         # Sculpted on its dishware in its own textures (tools/menu_meal_models.py); the owner's icon stays the dish's

@@ -1,4 +1,5 @@
 import unittest,sys,json
+from itertools import product
 from pathlib import Path
 from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[2]
@@ -6,6 +7,9 @@ sys.path.insert(0,str(ROOT/'tools'))
 import food_servings as f
 import tabletop_drinks
 import cafe_drinks
+import orchard_table_drinks
+import pantry_table_drinks
+import model_writer
 from PIL import Image
 
 INDUSTRIAL_MUGS = {
@@ -14,6 +18,12 @@ INDUSTRIAL_MUGS = {
 }
 
 CAFE_SERVINGS = {'pumpkin_spice_latte', 'mint_tea', 'pocket_egg_nog'}
+CAVERN_COCOA = 'cavern_hot_chocolate_bottle'
+SCULPTED_SERVINGS = {
+    **dict.fromkeys(INDUSTRIAL_MUGS, tabletop_drinks.model),
+    **dict.fromkeys(CAFE_SERVINGS, cafe_drinks.model),
+    CAVERN_COCOA: orchard_table_drinks.model,
+}
 
 class FoodServingAssets(unittest.TestCase):
  def test_catalog_and_models(self):
@@ -30,13 +40,11 @@ class FoodServingAssets(unittest.TestCase):
     ns,n=row['id'].split(':');path='food_serving/'+ns+'/'+n
     ref,source,tex,image=f.source(row['id'])
     model=json.loads((f.RES/'assets/jugcraft/models/block'/f'{path}.json').read_text())
-    sculpted_mug=ns=='jugcraft' and n in INDUSTRIAL_MUGS
-    cafe_serving=ns=='jugcraft' and n in CAFE_SERVINGS
-    if cafe_serving:
-     self.assertEqual(model,cafe_drinks.model(n,model['textures']['particle']))
-    elif sculpted_mug:
-     self.assertEqual(row['family'],'mug')
-     self.assertEqual(model,tabletop_drinks.model(n,model['textures']['particle']))
+    sculpt = SCULPTED_SERVINGS.get(n) if ns == 'jugcraft' else None
+    if sculpt:
+     if n in INDUSTRIAL_MUGS:
+      self.assertEqual(row['family'],'mug')
+     self.assertEqual(model,sculpt(n,model['textures']['particle']))
     elif not row.get('native_geometry'):
      self.assertEqual(model['elements'],f.geometry(n,row['family'],image))
     else:
@@ -44,11 +52,11 @@ class FoodServingAssets(unittest.TestCase):
      self.assertEqual(model['textures'],source['textures'])
     for e in model['elements']:
      for i in range(3):self.assertLess(e['from'][i],e['to'][i]);self.assertGreaterEqual(e['from'][i],0);self.assertLessEqual(e['to'][i],16)
-     if row.get('native_geometry') or sculpted_mug or cafe_serving:continue
+     if row.get('native_geometry') or sculpt:continue
      for face in e['faces'].values():
       u,v,U,V=face['uv'];self.assertEqual(image.getpixel((int((u+U)/32*image.width),int((v+V)/32*image.height)))[3],255)
     if not row.get('native_geometry'):
-     sprite=model['textures']['particle' if sculpted_mug or cafe_serving else 'food']
+     sprite=model['textures']['particle' if sculpt else 'food']
      self.assertTrue(any(a.get('sprite')==sprite and a.get('resource')==tex for a in atlas),'Missing block-atlas alias for '+tex)
     self.assertEqual(json.loads((f.RES/'data/jugcraft/loot_table/blocks'/f'{path}.json').read_text())['pools'],[])
  def test_sculpted_drinks_match_textures_and_outline(self):
@@ -105,9 +113,73 @@ class FoodServingAssets(unittest.TestCase):
       self.assertEqual(image.convert('RGB').tobytes(), expected.convert('RGB').tobytes())
   self.assertEqual(len(silhouettes), 4, 'Each drink should have its own glass, flask or mug')
 
- def test_regenerating_three_existing_drinks_preserves_shared_resource_order(self):
+ def assert_drink_closed(self, elements):
+  # A narrow shoulder can fall between the usual grid probes. Check the
+  # entire area of each omitted face, including the bottom on the table.
+  from art_check import _uncovered
+  def rectangle(box, u, v):
+   return box['from'][u], box['to'][u], box['from'][v], box['to'][v]
+
+  boxes = [e for e in elements if not e.get('rotation')]
+  for piece in elements:
+   for face, (u, v, axis, positive) in model_writer.FACE_AXES.items():
+    if face in piece['faces']:
+     continue
+    self.assertFalse(piece.get('rotation'), 'Turned garnishes need all six faces')
+    plane = piece['to' if positive else 'from'][axis]
+    probe = plane + (1e-7 if positive else -1e-7)
+    covers = [rectangle(box, u, v) for box in boxes if box['from'][axis] < probe < box['to'][axis]]
+    self.assertLess(_uncovered(rectangle(piece, u, v), covers), 1e-7, (face, piece['from']))
+
+ def test_pantry_drink_models_match_shipped_resources(self):
+  import menu_data
+  assets = f.RES / 'assets/jugcraft'
+  outlines = {
+      'creamy_corn_drink': (4, 0, 5, 12, 8.5, 11),
+      'melon_juice': (4, 0, 5, 12, 8.5, 11),
+      'milk_bottle': (5, 0, 5, 11, 9.5, 11),
+      'orange_juice': (5, 0, 5, 11.5, 9, 11),
+      'lemonade': (5, 0, 5, 11.5, 9, 11),
+  }
+  paintings = {}
+  def collect(image, kind, name):
+   paintings[f'jugcraft:{kind}/{name}'] = image.convert('RGBA')
+  for collection in (pantry_table_drinks, orchard_table_drinks):
+   collection.draw_all(collect)
+  manifest = json.loads((f.RES / 'jugcraft/food_servings.json').read_text())
+  cocoa_bounds = next(row['bounds'] for row in manifest if row['id'] == 'jugcraft:' + CAVERN_COCOA)
+  for name in [*outlines, CAVERN_COCOA]:
+   with self.subTest(drink=name):
+    key = name if name in outlines else 'food_serving/jugcraft/' + name
+    model = json.loads((assets / 'models/block' / (key + '.json')).read_text())
+    if name in outlines:
+     self.assertEqual(model, menu_data.dish_model(name))
+     self.assertEqual(model['textures']['particle'], 'jugcraft:block/menu/' + name)
+    elements = model['elements']
+    self.assert_drink_closed(elements)
+    corners = [model_writer._world(e, point) for e in elements
+               for point in product(*zip(e['from'], e['to']))]
+    low = list(map(min, zip(*corners)))
+    high = list(map(max, zip(*corners)))
+    self.assertEqual(low[1], 0)
+    self.assertGreater(high[2] - low[2], 4, 'Vessel needs depth when viewed from the side')
+    if name in outlines:
+     expected = outlines[name]
+     self.assertTrue(all(lo >= edge for lo, edge in zip(low, expected[:3])))
+     self.assertTrue(all(hi <= edge for hi, edge in zip(high, expected[3:])))
+    else:
+     self.assertEqual(low + high, cocoa_bounds)
+    for slot in ('side', 'top'):
+     texture = model['textures'][slot]
+     self.assertEqual(texture, f'jugcraft:block/tabletop/{name}_{slot}')
+     with Image.open(assets / 'textures' / (texture.split(':')[1] + '.png')) as image:
+      self.assertEqual(image.size, (16,16))
+      self.assertEqual(image.convert('RGBA').getchannel('A').getextrema(), (255,255))
+      self.assertEqual(image.convert('RGBA').tobytes(), paintings[texture].tobytes())
+
+ def test_regenerating_existing_drinks_preserves_shared_resource_order(self):
   emitted = {}
-  selected = {'jugcraft:' + name for name in CAFE_SERVINGS}
+  selected = {'jugcraft:' + name for name in CAFE_SERVINGS | {CAVERN_COCOA}}
   with patch.object(f, 'write', side_effect=emitted.__setitem__):
    f.generate(only=selected)
   for path in (f.RES/'jugcraft/food_servings.json', f.RES/'assets/minecraft/atlases/blocks.json'):

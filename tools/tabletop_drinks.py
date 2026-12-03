@@ -7,7 +7,8 @@ for these surfaces. The held item keeps the original inventory drawing.
 """
 from PIL import Image, ImageDraw
 
-from model_writer import element, finish_closed
+from menu_meal_models import drop_buried
+from model_writer import element, finish_closed, finish_elements
 
 
 MUGS = ("jimta_coffee_mug", "jimta_dark_coffee_mug", "jimta_iced_coffee_mug",
@@ -159,7 +160,15 @@ def model(name, particle):
         pieces.extend([part((5.8, height, 6.5), (8.3, 5.7, 8.75), "foam"),
                        part((6.3, 5.7, 7.0), (7.8, 6.1, 8.25), "foam"),
                        part((7.4, height, 8.75), (8.6, 5.6, 9.75), "foam")])
+    return finish_drink(name, particle, pieces)
+
+
+def finish_drink(name, particle, pieces, *, trim=False):
     finish_closed(pieces)
+    # Opt in after checking that the shoulder steps survive the burial grid.
+    if trim:
+        drop_buried(pieces)
+        finish_elements(pieces)
     texture = "jugcraft:block/tabletop/" + name
     return {"parent": "minecraft:block/block",
             "textures": {"particle": particle, "top": texture + "_top", "side": texture + "_side"},

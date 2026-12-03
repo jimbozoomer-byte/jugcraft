@@ -1592,6 +1592,10 @@ def main():
     tabletop_drinks.draw_all(save)
     import cafe_drinks
     cafe_drinks.draw_all(save)
+    import pantry_table_drinks
+    pantry_table_drinks.draw_all(save)
+    import orchard_table_drinks
+    orchard_table_drinks.draw_all(save)
 
     import transport_crates
     transport_crates.main()

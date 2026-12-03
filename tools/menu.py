@@ -31,11 +31,11 @@ DISHES = {
     # Drinks, in the owner's glass mugs and bottle.
     "hot_cocoa": {"display": "Hot Cocoa", "food": [3, 0.4], "kind": "drink", "effect": ["REGENERATION", 8], "model": ["mug"]},
     "creamy_corn_drink": {"display": "Creamy Corn Drink", "food": [4, 0.5], "kind": "drink", "effect": ["ABSORPTION", 30],
-                          "model": ["stand"]},
-    "melon_juice": {"display": "Melon Juice", "food": [4, 0.4], "kind": "drink", "effect": ["SPEED", 45], "model": ["stand"]},
+                          "model": ["tumbler"]},
+    "melon_juice": {"display": "Melon Juice", "food": [4, 0.4], "kind": "drink", "effect": ["SPEED", 45], "model": ["tumbler"]},
     "glow_berry_custard": {"display": "Glow Berry Custard", "food": [6, 0.6], "kind": "drink", "effect": ["NIGHT_VISION", 30],
                            "model": ["stand"]},
-    "milk_bottle": {"display": "Milk Bottle", "kind": "milk", "model": ["stand"]},
+    "milk_bottle": {"display": "Milk Bottle", "kind": "milk", "model": ["bottle"]},
     # Soups and stews in the owner's small bowl.
     "beef_stew": {"display": "Beef Stew", "food": [11, 0.8], "kind": "stew", "model": ["bowl", {"heap": 1}]},
     "chicken_soup": {"display": "Chicken Soup", "food": [10, 0.8], "kind": "stew", "model": ["bowl"]},

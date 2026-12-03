@@ -3,6 +3,7 @@ import json, io, zipfile, copy, os
 from pathlib import Path
 from PIL import Image
 import cafe_drinks
+import orchard_table_drinks
 import tabletop_drinks
 ROOT=Path(__file__).resolve().parents[1]
 RES=ROOT/'src/main/resources'
@@ -280,7 +281,10 @@ def generate(writer=None, only=None):
         ns,n=item.split(':');path='food_serving/'+ns+'/'+n
         sprite='jugcraft:block/food_serving_material/'+ns+'/'+n
         aliases.append({'type':'minecraft:single','resource':tex,'sprite':sprite})
-        if ns == 'jugcraft' and n in cafe_drinks.SERVINGS:
+        if ns == 'jugcraft' and n == 'cavern_hot_chocolate_bottle':
+            m=orchard_table_drinks.model(n,sprite)
+            elems=m['elements']
+        elif ns == 'jugcraft' and n in cafe_drinks.SERVINGS:
             m=cafe_drinks.model(n,sprite)
             elems=m['elements']
         elif family == 'mug':

@@ -86,8 +86,8 @@ def checked(tree):
 # The juices: drinks in a glass bottle (drunk on a full stomach for a short effect, leaving the bottle; tools/menu.py "drink"),
 # set down standing as the menu's drinks are.
 DISHES = {
-    "orange_juice": {"display": "Orange Juice", "food": [5, 0.5], "kind": "drink", "effect": ["HEALTH_BOOST", 60], "model": ["stand"]},
-    "lemonade": {"display": "Lemonade", "food": [4, 0.4], "kind": "drink", "effect": ["SPEED", 30], "model": ["stand"]},
+    "orange_juice": {"display": "Orange Juice", "food": [5, 0.5], "kind": "drink", "effect": ["HEALTH_BOOST", 60], "model": ["flask"]},
+    "lemonade": {"display": "Lemonade", "food": [4, 0.4], "kind": "drink", "effect": ["SPEED", 30], "model": ["flask"]},
 }
 
 # The pies (tools/agriculture.py PIES "fillings", baked in the Hearth Oven; the PieFilling enum's PEACH and LEMON), each with
