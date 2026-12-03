@@ -4894,5 +4894,65 @@
       1.25,
       11.5
     ]
+  },
+  {
+    "id": "jugcraft:jimta_coffee_mug",
+    "shape": "SERVING",
+    "bounds": [
+      4,
+      0,
+      5,
+      12,
+      5.65,
+      11
+    ]
+  },
+  {
+    "id": "jugcraft:jimta_dark_coffee_mug",
+    "shape": "SERVING",
+    "bounds": [
+      4,
+      0,
+      5,
+      12,
+      5.65,
+      11
+    ]
+  },
+  {
+    "id": "jugcraft:jimta_iced_coffee_mug",
+    "shape": "SERVING",
+    "bounds": [
+      4,
+      0,
+      5,
+      12,
+      5.9,
+      11
+    ]
+  },
+  {
+    "id": "jugcraft:jimta_beer_mug",
+    "shape": "SERVING",
+    "bounds": [
+      4,
+      0,
+      5,
+      12,
+      6.1,
+      11
+    ]
+  },
+  {
+    "id": "jugcraft:jimta_empty_mug",
+    "shape": "SERVING",
+    "bounds": [
+      4,
+      0,
+      5,
+      12,
+      5.65,
+      11
+    ]
   }
 ]

@@ -1588,6 +1588,8 @@ def main():
     # The remodelled placed meals' food and dishware (tools/menu_meal_textures.py, drawn from tools/menu_meal_models.py).
     import menu_meal_textures
     menu_meal_textures.draw_all(save)
+    import tabletop_drinks
+    tabletop_drinks.draw_all(save)
 
     import transport_crates
     transport_crates.main()

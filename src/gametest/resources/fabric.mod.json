@@ -342,6 +342,7 @@
       "io.github.jimbozoomer.jugcraft.test.StarterGuidanceClientGameTests",
       "io.github.jimbozoomer.jugcraft.test.NewestCollectionClientTests",
       "io.github.jimbozoomer.jugcraft.test.FoodServingClientGameTests",
+      "io.github.jimbozoomer.jugcraft.test.TabletopDrinkClientGameTests",
       "io.github.jimbozoomer.jugcraft.test.BoardGameClientTests",
       "io.github.jimbozoomer.jugcraft.test.HolidayPolishClientTests",
       "io.github.jimbozoomer.jugcraft.test.PetInventoryClientTests",

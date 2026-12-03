@@ -56,6 +56,7 @@ Pick the dish that lets the food read, and keep it the same across dishes that s
 | **Wooden plate** (`plate()` on `meal_wood_*`) | <ul><li>A foot.</li><li>A floor at 1.5 with stepped corners.</li><li>A rim one pixel high (top at 2.5), 12 across.</li><li>The rim lined inside.</li></ul> | The default: the owner's icons show their meals on wood. |
 | **Glazed plate** (`plate()` on `meal_glazed_*`) | <ul><li>The same plate.</li><li>The cream and blue of Jugcraft's own Plate.</li></ul> | Food that would vanish on wood (squid-ink pasta), and saucy pasta. |
 | **Wooden bowl** (`bowl()`) | <ul><li>A foot and a body.</li><li>Walls that flare as they rise, each ring overhanging the one below, the corners stepped.</li><li>Lined inside.</li><li>The contents fill it as a cap below the rim.</li></ul> | Soups, sauces, noodles: anything in liquid or heaped deep. |
+| **Glass or pewter mug** | A foot, stepped body, raised rim and open handle. Fill to just below the lip, or line the inside down to the floor of an empty mug. | [Hot Cocoa, coffee and beer](features/placed-food-remodels.md#tabletop-drinks). Pick the glaze, fill color and toppings from the drink's own artwork. |
 | **An existing vessel** | The owner's own model, for example the Skillet, unchanged, shortened only to stay inside the outline. | Food that is cooked and served in its pan. |
 
 ## The shapes

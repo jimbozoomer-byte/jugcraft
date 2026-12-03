@@ -1,6 +1,6 @@
 # Placed-food remodels: eight plated meals sculpted on real dishware
 
-Status: implemented in source; **not yet seen in game**. Offline renders and the repository's offline checks only (see Verification).
+The eight plated meals below were verified with offline renders and repository checks. The December tabletop drinks have a [separate implementation and verification record](#tabletop-drinks).
 Proposal issue: none; requested directly by the owner (Group C, "High-quality placed-food remodels, all eight").
 Owner: @jimbozoomer-byte
 Target milestone and tier: unchanged from [the menu](the-menu.md) (Milestone 3, Discovery tier); this is an art change only.
@@ -107,3 +107,30 @@ Not applicable: decorative models of existing foods.
 - Turned pieces (bones, strands, the spoon) use 22.5 and 45 degree turns, which vanilla model rotation allows.
 - Reversible: restoring the old look is removing the eight entries from `menu_meal_models.MEALS` with the old
   `feast_meal_models.py` branches; no saved data depends on the models.
+
+## Tabletop drinks
+
+Added on December 2, 2026 with OpenAI Codex (GPT-6). Crouch and use a mug on a solid tabletop to set it down facing you. Use an empty main hand on it to pick it back up. You can then drink it normally. The five industrial mugs use the existing food-serving display, which stores the individual item and its components.
+
+| What to serve | How it looks on the table |
+| --- | --- |
+| Hot Cocoa | A blue-rimmed glass mug with an open handle, a chocolate surface and two raised marshmallows |
+| Coffee | A pewter mug with a warm brown surface and a light swirl |
+| Dark Coffee | The same mug with a deep brown surface and a small reflection |
+| Iced Coffee | Two pale ice cubes rise above the coffee |
+| Beer | Amber beer with a raised cream-colored head |
+| Empty Mug | A lined hollow vessel with a visible floor |
+
+For hot chocolate, make **Hot Cocoa** in the Cooking Pot with one glass bottle, two cocoa beans, one milk bucket and one sugar. Existing mugs of Hot Cocoa in saved worlds pick up the new model. **Cavern Hot Chocolate** is a separate bottled drink on the [tabletop backlog](../TODO.md). The industrial drinks retain their brewing recipes, effects and empty-mug return.
+
+### Model sources and reproduction
+
+The cocoa and marshmallow palette comes from the owner's farming and food artwork. The pewter mugs follow the original industrial item drawings `itemMugEmpty`, `itemMugCoffee_0` through `itemMugCoffee_2`, and `ic2.itemMugBooze.beer.Beer`. Each mug has a dedicated 16 × 16 side texture and top texture. The hand-held items retain the original drawings.
+
+The shared vessel, handle, surface and toppings are in `tools/tabletop_drinks.py`. The existing menu writer emits Hot Cocoa. The food-serving writer emits the five industrial mugs, their four facings and the bounds used to select them. The texture generator calls `tabletop_drinks.draw_all`. For a targeted asset regression check, point `GRADLE_USER_HOME` at a cache containing Minecraft 26.3 and run `python -B -m unittest discover -s scripts/tests -p test_food_servings.py`.
+
+### Minecraft verification
+
+The six mugs were photographed together in Minecraft 26.3. The client also photographed Hot Cocoa up close, across four horizontal facings and from below a glass shelf. The server tested placing each industrial mug, taking back its named contents, drinking it and receiving its normal effect and empty vessel. All 413 catalog entries passed the existing place-and-pick-up test. The reviewed build combined the December 2 release with the changed runtime resources and compiled classes.
+
+![Six mugs on a two-tier spruce counter in Minecraft](../images/tabletop_drinks_counter.png)

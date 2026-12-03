@@ -1,6 +1,9 @@
 package io.github.jimbozoomer.jugcraft.test;
 
 import io.github.jimbozoomer.jugcraft.agriculture.*;
+import io.github.jimbozoomer.jugcraft.jimtafacts.industry.IndustrialCrops;
+import java.util.List;
+import net.minecraft.world.effect.MobEffects;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.*;
 import net.minecraft.core.component.DataComponents;
@@ -49,12 +52,59 @@ public final class FoodServingGameTests {
         }
         h.succeed();
     }
+    @GameTest(maxTicks=40)
+    public void tabletopDrinksKeepTheirContents(GameTestHelper h) {
+        var level = h.getLevel();
+        var player = h.makeMockServerPlayerInLevel();
+        player.setGameMode(GameType.SURVIVAL);
+        var floor = h.absolutePos(new BlockPos(3, 1, 3));
+        var pos = floor.above();
+        level.setBlock(floor, Blocks.SPRUCE_PLANKS.defaultBlockState(), Block.UPDATE_ALL);
+        player.setPos(floor.getX() + .5, pos.getY(), floor.getZ() + 3);
+        var hit = new BlockHitResult(Vec3.atCenterOf(floor).add(0, .5, 0), Direction.UP, floor, false);
+        var emptyMug = IndustrialCrops.ITEMS.get("jimta_empty_mug");
+        for (String name : List.of("coffee", "dark_coffee", "iced_coffee", "beer", "empty")) {
+            var item = IndustrialCrops.ITEMS.get("jimta_" + name + "_mug");
+            var serving = FoodServings.entries().get(item);
+            h.assertTrue(serving != null, name + " has a tabletop model despite lacking a food component");
+            var stack = new ItemStack(item);
+            stack.set(DataComponents.CUSTOM_NAME, Component.literal("Counter order"));
+            var expected = stack.copy();
+            player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+            player.setShiftKeyDown(true);
+            player.gameMode.useItemOn(player, level, stack, InteractionHand.MAIN_HAND, hit);
+            h.assertTrue(stack.isEmpty() && level.getBlockState(pos).is(serving), name + " places one mug");
+            player.setShiftKeyDown(false);
+            player.gameMode.useItemOn(player, level, ItemStack.EMPTY, InteractionHand.MAIN_HAND,
+                    new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
+            var recovered = player.getMainHandItem();
+            h.assertTrue(level.getBlockState(pos).isAir() && ItemStack.isSameItemSameComponents(expected, recovered),
+                    name + " is returned full with its name intact");
+            if (item != emptyMug) {
+                var effect = name.equals("beer") ? MobEffects.REGENERATION : MobEffects.SPEED;
+                player.removeEffect(effect);
+                var remainder = recovered.finishUsingItem(level, player);
+                var dose = player.getEffect(effect);
+                h.assertTrue(remainder.is(emptyMug) && remainder.getCount() == 1 && dose != null
+                        && dose.getAmplifier() == (name.equals("dark_coffee") ? 1 : 0), name + " gives its original effect and one empty mug");
+            }
+        }
+        var cocoa = JugcraftAgriculture.block("hot_cocoa").defaultBlockState();
+        for (var facing : Direction.Plane.HORIZONTAL) {
+            var bounds = cocoa.setValue(PlacedDishBlock.FACING, facing).getShape(level, pos).bounds();
+            boolean across = facing.getAxis() == Direction.Axis.Z;
+            h.assertTrue(bounds.minX == (across ? 4 : 5) / 16.0 && bounds.maxZ == (across ? 11 : 12) / 16.0
+                    && bounds.maxY == 6.5 / 16.0, "The Hot Cocoa selection box fits its rotated mug: " + facing);
+        }
+        h.succeed();
+    }
+
     @GameTest(maxTicks=30)
     public void breakAndSupportLossDropOnce(GameTestHelper h) {
         var level=h.getLevel();var floor=h.absolutePos(new BlockPos(3,1,3));var at=floor.above();
         var block=FoodServings.entries().get(Items.SUSPICIOUS_STEW);
         var stack=new ItemStack(Items.SUSPICIOUS_STEW);stack.set(DataComponents.CUSTOM_NAME,Component.literal("Saved stew"));
-        for(boolean support:java.util.List.of(false,true)) {
+        for(boolean support:List.of(false,true)) {
             level.setBlock(floor,Blocks.STONE.defaultBlockState(),Block.UPDATE_ALL);
             level.setBlock(at,block.defaultBlockState(),Block.UPDATE_ALL);
             ((ShowcaseBlockEntity)level.getBlockEntity(at)).put(0,stack);

@@ -28,6 +28,7 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
@@ -46,15 +47,16 @@ public class PlacedDishBlock extends Block {
 		PLATE(Block.box(1.0, 0.0, 1.0, 15.0, 5.5, 15.0)),
 		STACK(Block.box(3.0, 0.0, 3.0, 13.0, 6.0, 13.0)),
 		FLAT(Block.box(1.0, 0.0, 1.0, 15.0, 1.0, 15.0)),
+		MUG(Block.box(4.0, 0.0, 5.0, 12.0, 6.5, 11.0)),
 		STAND(Block.box(4.0, 0.0, 4.0, 12.0, 14.0, 12.0)),
 		BOX(Block.box(3.0, 0.0, 3.0, 13.0, 13.5, 13.0)),
 		/** The owner's milkshake glass, round its band and up to the top of its straw. */
 		MILKSHAKE(Block.box(4.75, 0.0, 4.75, 11.25, 15.75, 11.25));
 
-		final VoxelShape shape;
+		final Map<Direction, VoxelShape> outlines;
 
-		DishShape(VoxelShape shape) {
-			this.shape = shape;
+		DishShape(VoxelShape southFacing) {
+			outlines = Shapes.rotateHorizontal(southFacing);
 		}
 	}
 
@@ -78,7 +80,8 @@ public class PlacedDishBlock extends Block {
 
 	@Override
 	protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-		return shape.shape;
+		// Menu models are authored facing south. rotateHorizontal uses north as its unrotated entry.
+		return shape.outlines.get(state.getValue(FACING).getOpposite());
 	}
 
 	@Override

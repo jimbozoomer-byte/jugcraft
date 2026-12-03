@@ -29,7 +29,7 @@ COOK_BONUS = 3
 # bucket of milk), "pet" (fed to a tamed wolf or horse: tools/menu.py PETS).
 DISHES = {
     # Drinks, in the owner's glass mugs and bottle.
-    "hot_cocoa": {"display": "Hot Cocoa", "food": [3, 0.4], "kind": "drink", "effect": ["REGENERATION", 8], "model": ["stand"]},
+    "hot_cocoa": {"display": "Hot Cocoa", "food": [3, 0.4], "kind": "drink", "effect": ["REGENERATION", 8], "model": ["mug"]},
     "creamy_corn_drink": {"display": "Creamy Corn Drink", "food": [4, 0.5], "kind": "drink", "effect": ["ABSORPTION", 30],
                           "model": ["stand"]},
     "melon_juice": {"display": "Melon Juice", "food": [4, 0.4], "kind": "drink", "effect": ["SPEED", 45], "model": ["stand"]},

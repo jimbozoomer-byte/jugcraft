@@ -1,10 +1,12 @@
 """Audited placeable foods. Uses original textures; never edits source art."""
-import json, io, zipfile, copy
+import json, io, zipfile, copy, os
 from pathlib import Path
 from PIL import Image
+import tabletop_drinks
 ROOT=Path(__file__).resolve().parents[1]
 RES=ROOT/'src/main/resources'
-VANILLA=Path.home()/'.gradle/caches/fabric-loom/26.3/minecraft-client.jar'
+GRADLE_HOME = Path(os.environ.get('GRADLE_USER_HOME') or Path.home()/'.gradle')
+VANILLA = GRADLE_HOME/'caches/fabric-loom/26.3/minecraft-client.jar'
 FACES=('up','down','north','south','east','west')
 def read_asset(ns,path):
     p=RES/'assets'/ns/path
@@ -44,6 +46,7 @@ def source(item):
 
 def classify(n):
     # Ordered families, frozen into the reviewed catalog; unknowns are fatal.
+    if n in tabletop_drinks.MUGS: return "mug"
     rules=[('bucket',('bucket',)),('bottle',('bottle','cider','nog','latte','punch','cola','tin_can','tea','syrup','fish_oil','slime','jam','tincan')),
     ('bowl',('soup','stew','salad','porridge','chili','rice','stuffing','sauce','sopa_','soy lent','soylent','bowl_of','nachos','slam','biome_treat','alexs_meal','alex_meal','sauerkraut','pasta','custard','tempura','repellent')),
     ('pizza',('pizza',)),('sandwich',('sandwich','toastie','burger','toast','bread_slice')),
@@ -243,6 +246,9 @@ def generate(writer=None, only=None):
             if not f:unknown.append(r['id'])
             rows.append({'id':r['id'],'family':f})
         if unknown:raise ValueError('Unclassified: '+str(unknown))
+        # Industrial mugs use their own drinking interaction, outside the normal food-component audit.
+        known={r["id"] for r in rows}
+        rows.extend({"id":"jugcraft:"+n,"family":"mug"} for n in tabletop_drinks.MUGS if "jugcraft:"+n not in known)
         write(catalog,rows)
     manifest_path=RES/'jugcraft/food_servings.json'
     manifest=[] if only is None else [r for r in json.loads(manifest_path.read_text()) if r['id'] not in only]
@@ -257,10 +263,14 @@ def generate(writer=None, only=None):
         if only is not None and row['id'] not in only:continue
         item=row['id'];family=row['family'];ref,d,tex,im=source(item)
         ns,n=item.split(':');path='food_serving/'+ns+'/'+n
-        elems=geometry(n,family,im)
         sprite='jugcraft:block/food_serving_material/'+ns+'/'+n
         atlas['sources'].append({'type':'minecraft:single','resource':tex,'sprite':sprite})
-        m={'textures':{'food':sprite,'particle':sprite},'elements':elems}
+        if family == 'mug':
+            m=tabletop_drinks.model(n,sprite)
+            elems=m['elements']
+        else:
+            elems=geometry(n,family,im)
+            m={'textures':{'food':sprite,'particle':sprite},'elements':elems}
         row['source_model']=ref;row['source_texture']=tex
         # Native solid source models retain their geometry, materials and UV mapping.
         native=d.get('elements',[])

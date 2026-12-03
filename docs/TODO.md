@@ -1,8 +1,14 @@
 # Jugcraft TODO
 
+## December 2 — Tabletop food and drinks
+
+- [x] **Hot chocolate and coffee mugs.** The Cooking Pot Hot Cocoa has a modeled blue glass handle and two marshmallows. Coffee, dark coffee, iced coffee, beer and the empty mug can all be set on a tabletop and picked up. [Models, recipe and controls](features/placed-food-remodels.md#tabletop-drinks)
+- [ ] **Remodel drinks still served as flat icons or generic bottles.** Start with mulled cider, pumpkin spice latte, mint tea and pocket eggnog. Follow with creamy corn drink, melon juice, milk, orange juice and lemonade. Compare each placed vessel with its own item illustration. Review the separately bottled Cavern Hot Chocolate alongside them.
+- [ ] **Remodel individual bakery and café foods.** Start with honey cookies, sweet berry cookies and the apple cider doughnut, then dumplings, corn dogs and barbecue sticks. Match the single cookies to the assorted cookie plate. Review the remaining [placed-food catalog](../tools/food_servings_catalog.json) in batches using the [food modeling guide](FOOD_MODELS.md), including every facing and an underside view.
+
 ## December 2 — Player-reported bugs
 
-- [ ] **Ice brick wall mining.** Players report that a pickaxe speeds up mining a diagonal ice brick wall, while the straight wall has no preferred tool. Add the straight wall (`jugcraft:ecology_ice_brick_wall`) to the appropriate pickaxe mining tag. In Survival, compare both orientations with an empty hand and the same pickaxe to verify both get the pickaxe speed bonus.
+- [x] **Ice brick wall mining.** An iron pickaxe now breaks straight and diagonal ice brick walls at the same speed. The dedicated-server Survival test `anIceBrickWallMinesEquallyFastWhenItTurnsDiagonal` verifies that the same wall breaks faster than by hand before and after a diagonal neighbour connects.
 
 ## December 1 — Christmas update backlog
 

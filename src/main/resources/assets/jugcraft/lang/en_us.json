@@ -35082,5 +35082,10 @@
   "item.jugcraft.toy_soldier_guard": "Toy Soldier Guard",
   "entity.jugcraft.toy_soldier_guard": "Toy Soldier Guard",
   "tooltip.jugcraft.christmas_guard.post": "Place on the ground to guard a %s-block radius.",
-  "message.jugcraft.christmas_guard.no_room": "This guard needs a clear place to stand."
+  "message.jugcraft.christmas_guard.no_room": "This guard needs a clear place to stand.",
+  "block.jugcraft.food_serving.jugcraft.jimta_coffee_mug": "Placed Coffee Mug",
+  "block.jugcraft.food_serving.jugcraft.jimta_dark_coffee_mug": "Placed Dark Coffee Mug",
+  "block.jugcraft.food_serving.jugcraft.jimta_iced_coffee_mug": "Placed Iced Coffee Mug",
+  "block.jugcraft.food_serving.jugcraft.jimta_beer_mug": "Placed Beer Mug",
+  "block.jugcraft.food_serving.jugcraft.jimta_empty_mug": "Placed Empty Mug"
 }

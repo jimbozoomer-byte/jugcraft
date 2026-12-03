@@ -16,7 +16,7 @@ public final class MenuDishes {
 	}
 
 	public static final List<Dish> PLACED = List.of(
-			new Dish("hot_cocoa", DishShape.STAND),
+			new Dish("hot_cocoa", DishShape.MUG),
 			new Dish("creamy_corn_drink", DishShape.STAND),
 			new Dish("melon_juice", DishShape.STAND),
 			new Dish("glow_berry_custard", DishShape.STAND),

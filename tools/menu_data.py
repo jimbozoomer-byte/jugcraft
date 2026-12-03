@@ -157,6 +157,12 @@ TEMPLATES = {"bowl": bowl, "plate": plate, "stack": stack, "flat": flat, "stand"
 
 
 def dish_model(name):
+    if name == "hot_cocoa":
+        from tabletop_drinks import model as drink_model
+        texture = rid("block/menu/hot_cocoa")
+        mug = drink_model(name, texture)
+        mug["textures"]["dish"] = texture
+        return mug
     template, *params = menu.all_placed()[name]
     import menu_meal_models
     if name in menu_meal_models.MEALS:
