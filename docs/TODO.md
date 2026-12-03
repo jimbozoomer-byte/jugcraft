@@ -7,6 +7,20 @@
 - [ ] **Remodel the remaining tabletop drinks.** Start with creamy corn drink, melon juice, milk, orange juice and lemonade. Compare each vessel with its inventory illustration. Review the separately bottled Cavern Hot Chocolate alongside them.
 - [ ] **Remodel individual bakery and café foods.** Start with honey cookies, sweet berry cookies and the apple cider doughnut, then dumplings, corn dogs and barbecue sticks. Match the single cookies to the assorted cookie plate. Review the remaining [placed-food catalog](../tools/food_servings_catalog.json) in batches using the [food modeling guide](FOOD_MODELS.md), including every facing and an underside view.
 
+## December 2 — Home interiors furniture and decorative blocks
+
+[Open the illustrated modeling checklist and all nine reference images](plans/home-interiors-dec02/README.md). Each room links to individual checkboxes and the original screenshots. Compare shared pieces using the overlapping views.
+
+- [ ] [Fireside and gramophone](plans/home-interiors-dec02/README.md#fireside-and-gramophone) — image 1.
+- [ ] [Christmas tree and entryway](plans/home-interiors-dec02/README.md#christmas-tree-and-entryway) — image 2.
+- [ ] [Kitchen shelves and chandelier](plans/home-interiors-dec02/README.md#kitchen-shelves-and-chandelier) — image 3.
+- [ ] [Entry hall and display wall](plans/home-interiors-dec02/README.md#entry-hall-and-display-wall) — image 4.
+- [ ] [Refrigerator and stained-glass kitchen](plans/home-interiors-dec02/README.md#refrigerator-and-stained-glass-kitchen) — image 5.
+- [ ] [Living room and dining table](plans/home-interiors-dec02/README.md#living-room-and-dining-table) — image 6.
+- [ ] [TV corner and tree base](plans/home-interiors-dec02/README.md#tv-corner-and-tree-base) — image 7.
+- [ ] [Attic bedroom and study](plans/home-interiors-dec02/README.md#attic-bedroom-and-study) — image 8.
+- [ ] [Computer nook under the stairs](plans/home-interiors-dec02/README.md#computer-nook-under-the-stairs) — image 9.
+
 ## December 2 — Player-reported bugs
 
 - [x] **Ice brick wall mining.** An iron pickaxe now breaks straight and diagonal ice brick walls at the same speed. The dedicated-server Survival test `anIceBrickWallMinesEquallyFastWhenItTurnsDiagonal` verifies that the same wall breaks faster than by hand before and after a diagonal neighbour connects.
