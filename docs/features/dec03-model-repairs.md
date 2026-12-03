@@ -31,3 +31,12 @@ On page 60 the black and magenta squares on Null Block and Null Plant are in the
 * Run `ImportedModelAtlasClientTests` with `-Djugcraft.recoveryPhotos=true` to add the placed scenes and fifteen first-person item views. The final session resolved 21,370 distinct textures from 62,880 roots and source art, with no missing-model, invalid-resource-path or unresolved-texture warnings. I inspected the held views and placed examples. Unrelated development warnings, including untranslated tags, remain.
 * The JEI sweep ran after the chair crash repair. The final atlas and placed views include the later orientation and reference cleanup. A full sweep of every combination of optional resource packs remains outside this check.
 * The [November geometry report](visual-cleanup-nov1.md) is a historical snapshot. Its last 48 open-face candidates have since been reviewed in `tools/newest_multipart_art.py`. The checks recognize particular source faces and their adjoining pieces, with negative tests for changed geometry. The current audit passes with its documented exceptions. Missing donor assets and owner visual acceptance remain separate tasks.
+
+## Connected decorations
+
+The packaged client produced 44 views in `ConnectedDecorClientTests`. The first camera pass left chat over the early pictures. OpenAI Codex (GPT-6) revised the fixture to hide and restore the HUD, center the different footprints and wait for the visible chunks before saving each view. The second pass uses the same game package with the revised test class.
+
+Check one piece, a row, an L, a square, a ring and a diagonal pair from both sides and below. Oak tables share a top across matching edges. The ring retains the opening in the center. A diagonal alone leaves the legs in place. The andesite basins keep the outer rim, including around the filled inside turn. Oak and birch remain separate. The other views cover complete and partial tree stacks, the red ornaments from below and the supplied tap overhang from both sides.
+
+![Joined oak ring](../images/dec03_table_ring.png)
+![Water in the L-shaped andesite basin](../images/dec03_basin.png)

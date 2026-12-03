@@ -317,4 +317,4 @@ The [food modeling guide](../FOOD_MODELS.md) covers regeneration, adding dishes 
 
 Two generation passes agreed on 1,955 files for the 394 newly sculpted servings. The geometry review included underside views. The catalog check caught loose catfish whiskers and a tuna fin, now attached. The Python food tests compare the generated models with the shipped files, including the shared cookie and candy shapes.
 
-Local Minecraft 26.3 captured all 350 final entries in 89 counter views across three runs. Each corresponding server run passed all 15 selected tests. These were development runs. The last used the compiled mod before Gradle finished nesting its libraries.
+Local Minecraft 26.3 captured all 350 final entries in 89 counter views across three runs. Each corresponding server run passed all 15 selected tests. These were development runs. The last used the compiled mod before Gradle finished nesting its libraries. A subsequent run with the finished package passed all 26 selected server tests together, including the menu and serving fixtures.
