@@ -1,5 +1,6 @@
 package io.github.jimbozoomer.jugcraft.town;
 
+import io.github.jimbozoomer.jugcraft.agriculture.FirGifts;
 import io.github.jimbozoomer.jugcraft.agriculture.HarbourGiftFir;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -8,6 +9,9 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import io.github.jimbozoomer.jugcraft.season.SeasonCalendar;
@@ -17,6 +21,117 @@ import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 
 public final class CityChristmasTreeGameTests {
+    /** Run the entire repair in one server tick, above the other fixtures, with private town ledgers. */
+    @GameTest
+    public void operatorRepairsOnlyTheSquareAndReturnsItToSeasonalCare(GameTestHelper helper) throws Exception {
+        var level = helper.getLevel();
+        var server = level.getServer();
+        var commands = server.getCommands().getDispatcher();
+        var operator = server.createCommandSourceStack().withSuppressedOutput();
+        var visitor = io.github.jimbozoomer.jugcraft.test.TestPlayers.survivor(helper).createCommandSourceStack();
+        String command = "jugcraft town fir ";
+        helper.assertTrue(commands.parse(command + "apply", visitor).getReader().canRead(), "Only operators may repair the tree");
+
+        var data = TownData.get();
+        var site = data.sites.stream().filter(s -> s.kind().equals("centerpiece")).findFirst().orElseThrow();
+        var here = helper.absolutePos(BlockPos.ZERO);
+        var root = new BlockPos(here.getX(), level.getMaxY() - 45, here.getZ());
+        var origin = root.offset(-104, -1, -104);
+        var tip = root.above(30);
+        var gap = root.offset(-3, 0, -3); // Empty in the harvest, Christmas and winter layouts.
+        var storage = server.overworld().getDataStorage();
+        var previousTown = TownState.get(level);
+        var previousProgress = storage.computeIfAbsent(TownUpgrades.TYPE);
+        var town = new TownState();
+        town.place(origin);
+        // Match the paved square. Updating a parcel pile also asks the adjacent carpet for support.
+        var paving = BlockPos.betweenClosed(root.offset(-2, -1, -2), root.offset(2, -1, 2));
+        for (var pos : paving) helper.assertTrue(level.getBlockState(pos).isAir(), "Expected clear sky below the skirt");
+        for (int[] cell : site.blocks()) {
+            var pos = origin.offset(cell[0], cell[1], cell[2]);
+            helper.assertTrue(level.getBlockState(pos).isAir(), "Expected clear sky at " + pos);
+        }
+        try {
+            storage.set(TownState.TYPE, town);
+            storage.set(TownUpgrades.TYPE, new TownUpgrades.Progress());
+            TownDecor.force("december");
+            town.setTheme("december", level.getGameTime());
+            helper.assertTrue(!TownDecor.repairFir(level, true).success(), "Wait for all square chunks to be built");
+            for (var pos : paving) TownBuilder.set(level, pos.immutable(), Blocks.STONE_BRICKS.defaultBlockState());
+            for (int[] cell : site.blocks()) {
+                var pos = origin.offset(cell[0], cell[1], cell[2]);
+                town.markBuilt(ChunkPos.containing(pos).pack());
+                TownBuilder.set(level, pos, TownDecor.stateFor(data, site, "harvest_v2", cell[3]));
+            }
+            town.setSiteTheme(site.index(), "harvest_v2");
+            var protectedCells = TownUpgrades.progress(level).preservedDecor;
+            protectedCells.add(tip.asLong());
+            protectedCells.add(gap.asLong());
+            TownBuilder.set(level, gap, Blocks.EMERALD_BLOCK.defaultBlockState());
+            TownBuilder.set(level, tip, Blocks.BARREL.defaultBlockState());
+            var barrel = (BarrelBlockEntity) level.getBlockEntity(tip);
+            barrel.setItem(0, new ItemStack(Items.DIAMOND, 3));
+            var harvest = level.getBlockState(root);
+            var blocked = TownDecor.repairFir(level, true);
+            helper.assertTrue(!blocked.success() && blocked.message().contains(tip.toShortString()),
+                "Identify the blocking inventory before making changes. " + blocked.message());
+            helper.assertTrue(level.getBlockState(root) == harvest && level.getBlockEntity(tip) == barrel
+                && barrel.getItem(0).getCount() == 3 && protectedCells.contains(tip.asLong()), "Blocked repair made partial changes");
+            barrel.clearContent();
+            TownBuilder.set(level, tip, Blocks.DIAMOND_BLOCK.defaultBlockState());
+            TownDecor.apply(level, site.index());
+            helper.assertTrue(level.getBlockState(root) == harvest, "Ordinary decoration must still respect the edit");
+            var preview = TownDecor.repairFir(level, false);
+            helper.assertTrue(preview.success() && preview.message().contains(tip.toShortString()),
+                "Preview must locate the player edit. " + preview.message());
+            helper.assertTrue(commands.execute(command + "preview", operator) > 0, "Preview the operator override");
+            helper.assertTrue(level.getBlockState(tip).is(Blocks.DIAMOND_BLOCK) && protectedCells.contains(tip.asLong())
+                && town.siteTheme(site.index()).equals("harvest_v2"), "Preview must leave blocks and both ledgers alone");
+
+            helper.assertTrue(commands.execute(command + "apply", operator) > 0, "Install the authored tree");
+            helper.assertTrue(level.getBlockState(tip).is(Blocks.OCHRE_FROGLIGHT)
+                && town.siteTheme(site.index()).equals("december_v2") && !protectedCells.contains(tip.asLong()),
+                "Repair must replace the edit and release its stale protection");
+            helper.assertTrue(level.getBlockState(root.offset(-2, 1, -2)).isAir(), "Remove the retired cornucopia pieces");
+            if (!(level.getBlockEntity(root) instanceof FirGifts gifts)) throw new AssertionError("Missing public gift piles");
+            helper.assertTrue(gifts.deposit(new ItemStack(Items.COOKIE, 7), 2), "Deposit a gift");
+            TownBuilder.set(level, tip, Blocks.AIR.defaultBlockState());
+            helper.assertTrue(TownDecor.repairFir(level, true).success() && level.getBlockState(tip).is(Blocks.OCHRE_FROGLIGHT),
+                "Repair a damaged tree even when the saved theme is current");
+            // A console-built tree can already match perfectly while its calendar and protection records are stale.
+            town.setSiteTheme(site.index(), "harvest_v2");
+            protectedCells.add(tip.asLong());
+            var adopted = TownDecor.repairFir(level, true);
+            helper.assertTrue(adopted.success() && adopted.replaced() == 0 && !protectedCells.contains(tip.asLong())
+                && town.siteTheme(site.index()).equals("december_v2"), "Adopt the matching display without rebuilding it");
+            var repeated = TownDecor.repairFir(level, true);
+            helper.assertTrue(repeated.success() && repeated.replaced() == 0 && level.getBlockEntity(root) == gifts,
+                "Repeat repair must leave the tree and gift inventory in place");
+
+            TownDecor.force("winter");
+            town.setTheme("winter", level.getGameTime());
+            TownDecor.apply(level, site.index());
+            helper.assertTrue(town.siteTheme(site.index()).equals("december_v2"), "Wait for outstanding gifts");
+            var parcel = gifts.collect(2);
+            helper.assertTrue(parcel.is(Items.COOKIE) && parcel.getCount() == 7 && !gifts.hasGifts(), "Collect the original gift exactly once");
+            TownDecor.apply(level, site.index());
+            helper.assertTrue(town.siteTheme(site.index()).equals("winter") && level.getBlockState(tip).isAir(),
+                "Seasonal cleanup must reclaim the repaired square");
+            helper.assertTrue(level.getBlockState(gap).is(Blocks.EMERALD_BLOCK) && protectedCells.contains(gap.asLong()),
+                "Keep unrelated edits and their protection inside canopy gaps");
+            helper.assertTrue(!TownDecor.repairFir(level, true).success(), "Do not force the Christmas season");
+        } finally {
+            TownDecor.force(null);
+            storage.set(TownState.TYPE, previousTown);
+            storage.set(TownUpgrades.TYPE, previousProgress);
+            for (int[] cell : site.blocks()) {
+                TownBuilder.set(level, origin.offset(cell[0], cell[1], cell[2]), Blocks.AIR.defaultBlockState());
+            }
+            for (var pos : paving) TownBuilder.set(level, pos.immutable(), Blocks.AIR.defaultBlockState());
+        }
+        helper.succeed();
+    }
+
     @GameTest
     public void giftsArePublicAndCollectionStillWorksAfterClosing(GameTestHelper helper) {
         var skirt = HarbourGiftFir.CITY_SKIRT;

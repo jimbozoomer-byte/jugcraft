@@ -74,7 +74,7 @@ public final class TownUpgrades {
             this.requested = requested; this.conflicts = new HashMap<>(conflicts);
         }
     }
-    private static final SavedDataType<Progress> TYPE = new SavedDataType<>(Jugcraft.id("town_upgrades"), Progress::new, Progress.CODEC, null);
+    static final SavedDataType<Progress> TYPE = new SavedDataType<>(Jugcraft.id("town_upgrades"), Progress::new, Progress.CODEC, null);
 
     /** Read-only ownership query: preview must not reset a migration ledger for a new origin. */
     static boolean preservedDecor(ServerLevel level, BlockPos pos) {

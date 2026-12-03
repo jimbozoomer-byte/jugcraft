@@ -1,5 +1,9 @@
 # Jugcraft TODO
 
+## December 3 — Spawn square Christmas tree
+
+- [ ] **Return the live square tree to the seasonal calendar on the next server release.** Before January 6, load the square at `1400 115 504` and run `/jugcraft town fir preview`, then `/jugcraft town fir apply` from the console. Do this even if the manually installed tree needs zero block changes. Apply records the display, preserves gifts and clears only its saved decoration overrides. Confirm the follow-up preview is clean and save the world. See the [square repair guide](features/winter-market.md#repairing-the-spawn-christmas-tree).
+
 ## December 2 — Tabletop food and drinks
 
 - [x] **Hot chocolate and coffee mugs.** The Cooking Pot Hot Cocoa has a modeled blue glass handle and two marshmallows. Coffee, dark coffee, iced coffee, beer and the empty mug can all be set on a tabletop and picked up. [Models, recipe and controls](features/placed-food-remodels.md#tabletop-drinks)
