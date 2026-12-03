@@ -119,7 +119,11 @@ def ribbon(m, x, z, y, length, angle, width=.75, rise=.4):
 MODELS, PAINT = {}, {}
 
 
-def register(name, cook, dish="glazed_plate", *, fill=None, marks=(), turn=None, patterns=None):
+def register(name, cook, dish="glazed_plate", *, fill=None, marks=(), turn=None, patterns=None, collection=None):
+    models, paint, colors, sides = MODELS, PAINT, COLORS, SIDES
+    if collection is not None:
+        models, paint, extra_colors, extra_sides = collection
+        colors, sides = COLORS | extra_colors, SIDES | extra_sides
     meal = {"dish": dish, "food": cook}
     parts = cook()
     if fill:
@@ -127,16 +131,16 @@ def register(name, cook, dish="glazed_plate", *, fill=None, marks=(), turn=None,
         parts = [dict(mat=fill)] + parts
     if turn:
         meal["turn"] = turn
-    MODELS[name] = meal
+    models[name] = meal
     names = dict.fromkeys(m for p in parts for m in (p["mat"], *p.get("faces_mat", {}).values()))
     # Four adjacent letters per material keep the existing palette-grid writer usable.
     keys = {m: "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"[4*i:4*i+4]
             for i, m in enumerate(names)}
-    palette = {key: color for m in names for key, color in zip(keys[m], COLORS[m].split())}
+    palette = {key: color for m in names for key, color in zip(keys[m], colors[m].split())}
     materials = {}
     for m in names:
         k = keys[m]
-        stripes = SIDES.get(m, ("2112",))
+        stripes = sides.get(m, ("2112",))
         info = dict(base=k[2], lit=k[3], shade=k[1],
                     side=["".join(k[int(d)] for d in (s * 16)[:16]) for s in stripes])
         if patterns and m in patterns:
@@ -147,7 +151,7 @@ def register(name, cook, dish="glazed_plate", *, fill=None, marks=(), turn=None,
     for m, tone, coords in marks:
         for x, z in coords:
             detail[z][x] = keys[m][tone]
-    PAINT[name] = dict(palette=palette, materials=materials, details=["".join(row) for row in detail])
+    paint[name] = dict(palette=palette, materials=materials, details=["".join(row) for row in detail])
 
 
 # Lunch counter. Lower layers use their own top strip where a bun overhangs them.

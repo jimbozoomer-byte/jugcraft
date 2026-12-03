@@ -20,6 +20,7 @@ Called from tools/generate_textures.py; `python3 tools/menu_meal_textures.py` wr
 All are 16 x 16 and opaque.
 """
 import menu_kitchen
+import table_produce
 import math
 import os
 
@@ -629,6 +630,7 @@ MEALS["cornbread_stuffing"] = {
 # ---------------------------------------------------------------- drawing
 
 MEALS.update(menu_kitchen.PAINT)
+MEALS.update(table_produce.PAINT)
 
 
 def rgba(hex_colour):

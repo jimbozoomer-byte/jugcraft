@@ -16,6 +16,7 @@ the models (model_writer.finish_closed), leaves out faces buried inside other bo
 each other's planes (finish_elements).
 """
 import menu_kitchen
+import table_produce
 import model_writer
 import menu_meal_textures as tex
 
@@ -595,6 +596,7 @@ MEALS = {
 
 
 MEALS.update(menu_kitchen.MODELS)
+MEALS.update(table_produce.MODELS)
 
 
 # ---------------------------------------------------------------- writing

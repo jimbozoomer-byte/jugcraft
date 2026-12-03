@@ -3,6 +3,7 @@ import json, io, zipfile, copy, os
 from pathlib import Path
 from PIL import Image
 import cafe_drinks
+import table_produce
 import menu_meal_models
 import orchard_table_drinks
 import tabletop_drinks
@@ -266,6 +267,9 @@ def generate(writer=None, only=None):
         # Industrial mugs use their own drinking interaction, outside the normal food-component audit.
         known={r["id"] for r in rows}
         rows.extend({"id":"jugcraft:"+n,"family":"mug"} for n in tabletop_drinks.MUGS if "jugcraft:"+n not in known)
+        # Mana cookies use a custom eating action and are absent from the food component audit.
+        if "jugcraft:jugtania_mana_cookie" not in known:
+            rows.append({"id":"jugcraft:jugtania_mana_cookie","family":"cookie"})
         write(catalog,rows)
     manifest_path=RES/'jugcraft/food_servings.json'
     manifest=[]
@@ -282,7 +286,14 @@ def generate(writer=None, only=None):
         ns,n=item.split(':');path='food_serving/'+ns+'/'+n
         sprite='jugcraft:block/food_serving_material/'+ns+'/'+n
         aliases.append({'type':'minecraft:single','resource':tex,'sprite':sprite})
-        if ns == 'jugcraft' and n in menu_meal_models.MEALS:
+        if item in table_produce.COOKIES:
+            import cookie_plate_art
+            m=cookie_plate_art.single_cookie(table_produce.COOKIES[item],sprite)
+            elems=m["elements"]
+        elif item in table_produce.IDS:
+            m=menu_meal_models.model(table_produce.IDS[item],sprite)
+            elems=m["elements"]
+        elif ns == 'jugcraft' and n in menu_meal_models.MEALS:
             m=menu_meal_models.model(n,sprite)
             elems=m['elements']
         elif ns == 'jugcraft' and n == 'cavern_hot_chocolate_bottle':
@@ -300,7 +311,7 @@ def generate(writer=None, only=None):
         row['source_model']=ref;row['source_texture']=tex
         # Native solid source models retain their geometry, materials and UV mapping.
         native=d.get('elements',[])
-        if native and all(all(e['to'][i]>e['from'][i] for i in range(3)) for e in native):
+        if item not in table_produce.COOKIES and item not in table_produce.IDS and native and all(all(e['to'][i]>e['from'][i] for i in range(3)) for e in native):
             lo=[min(e['from'][i] for e in native) for i in range(3)];hi=[max(e['to'][i] for e in native) for i in range(3)]
             scale=min(12/(hi[0]-lo[0]),12/(hi[2]-lo[2]),14/(hi[1]-lo[1]),1)
             shift=[8-(lo[0]+hi[0])*scale/2,-lo[1]*scale,8-(lo[2]+hi[2])*scale/2]

@@ -2889,5 +2889,12 @@
     "native_geometry": false,
     "source_model": "jugcraft:item/jimta_empty_mug",
     "source_texture": "jugcraft:item/jimtafacts/crops/empty_mug"
+  },
+  {
+    "id": "jugcraft:jugtania_mana_cookie",
+    "family": "cookie",
+    "source_model": "jugcraft:newest/jugtania/item/mana_cookie",
+    "source_texture": "jugcraft:newest/jugtania/item/mana_cookie",
+    "native_geometry": false
   }
 ]

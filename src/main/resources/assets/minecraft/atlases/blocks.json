@@ -37198,6 +37198,11 @@
       "type": "minecraft:single",
       "resource": "jugcraft:item/jimtafacts/crops/empty_mug",
       "sprite": "jugcraft:block/food_serving_material/jugcraft/jimta_empty_mug"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "jugcraft:newest/jugtania/item/mana_cookie",
+      "sprite": "jugcraft:block/food_serving_material/jugcraft/jugtania_mana_cookie"
     }
   ]
 }

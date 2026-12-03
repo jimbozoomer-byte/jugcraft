@@ -268,3 +268,20 @@ OpenAI Codex (GPT-6) built these 35 servings from the owner's matching menu draw
 The 35 dishes and the preceding 17 bakery and corn servings were checked together. Two passes over the menu models and meal textures produced 193 byte-identical files. The local model review checked UVs, positive volumes, open faces, competing surfaces and selection bounds.
 
 The local Minecraft 26.3 test build used the updated classes and resources over the existing development jar. All 15 required tests in the selected server run passed. `MenuGameTests` sets every registered menu serving down on glass facing each direction and takes exactly one back in Survival. `FoodServingGameTests` covers the separate placement system, including the donut. `TabletopMealClientGameTests` took 42 pictures across 14 groups, including all four facings and the view through glass underneath. The pictures above come from that run.
+## Orchard, butcher and biscuit saucers
+
+The separate tabletop catalog now has 38 individually modeled vanilla servings. A cut melon has a stepped rind, honey sits in a stoppered glass jar, and cooked cuts have raised grill lines. Raw and cooked fish have different shapes. The stews sit inside their bowls with ingredients breaking the surface.
+
+![Apples and chorus fruit](../images/meals_apples.png)
+![Melon, berries and a honey bottle](../images/meals_orchard.png)
+![Stews on the counter](../images/meals_stew.png)
+![Fish on the counter](../images/meals_catch.png)
+
+The six single cookies here use the assorted plate drawings. Vanilla chocolate chip, bat wing, gingerbread, maple, holiday and mana join the menu's honey and sweet berry cookies. All eight can now be set down alone. The mana cookie uses a special eating action, so the catalog includes it explicitly.
+
+![Individual cookie saucers](../images/meals_saucers.png)
+![More plate flavors](../images/meals_biscuits.png)
+
+OpenAI Codex (GPT-6) used the owner's farming and food artwork for the orchard, roots, baked potato, melon, berries and soups. See `tools/table_produce.py` for the palette sources and original End and spoiled food colors. The shared writers make the painted surfaces, dishware and selection heights. Crouch and use to serve, then use an empty main hand to retrieve the item.
+
+The two generation passes matched across 211 files. The review checked the 44 models for bounds, competing faces and contact with the dish. Minecraft 26.3 captured the twelve groups at counter distance, up close, facing four directions and through glass from below. All 15 selected server tests passed, including Survival placement and retrieval.

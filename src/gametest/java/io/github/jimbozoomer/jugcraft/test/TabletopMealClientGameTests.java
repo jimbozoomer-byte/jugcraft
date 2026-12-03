@@ -29,6 +29,24 @@ public final class TabletopMealClientGameTests implements FabricClientGameTest {
             new Course("rice", "cooked_rice fried_rice dog_food horse_feed"),
             new Course("dessert", "glow_berry_custard honey_cookie sweet_berry_cookie fruit_salad"));
 
+    private static Course vanilla(String name,String items) {
+        return new Course(name,"food_serving/minecraft/"+items.replace(" "," food_serving/minecraft/"));
+    }
+
+    private static final List<Course> PANTRY = List.of(
+            vanilla("apples","apple golden_apple enchanted_golden_apple chorus_fruit"),
+            vanilla("orchard","melon_slice sweet_berries glow_berries honey_bottle"),
+            vanilla("roots","carrot golden_carrot beetroot dried_kelp"),
+            vanilla("oven","bread potato poisonous_potato baked_potato"),
+            vanilla("stew","mushroom_stew suspicious_stew beetroot_soup rabbit_stew"),
+            vanilla("butcher","beef cooked_beef porkchop cooked_porkchop"),
+            vanilla("poultry","chicken cooked_chicken rabbit cooked_rabbit"),
+            vanilla("chops","mutton cooked_mutton rotten_flesh spider_eye"),
+            vanilla("catch","cod salmon tropical_fish pufferfish"),
+            new Course("fillets","food_serving/minecraft/cooked_cod food_serving/minecraft/cooked_salmon grilled_salmon steak_and_potatoes"),
+            new Course("saucers","food_serving/minecraft/cookie santa_cookie_plate food_serving/jugcraft/bat_wing_cookie food_serving/jugcraft/gingerbread_cookie"),
+            new Course("biscuits","food_serving/jugcraft/ecology_maple_cookie food_serving/jugcraft/pocket_holiday_cookie food_serving/jugcraft/jugtania_mana_cookie sweet_berry_cookie"));
+
     @Override
     public void runTest(ClientGameTestContext context) {
         try (var world = context.worldBuilder().adjustSettings(settings -> {
@@ -55,7 +73,11 @@ public final class TabletopMealClientGameTests implements FabricClientGameTest {
             server.runCommand("fill %d %d %d %d %d %d minecraft:glass"
                     .formatted(x, y + 5, z + 9, x + 3, y + 5, z + 12));
             String[] directions = {"south", "west", "north", "east"};
-            for (var course : COURSES) {
+            var courses = new java.util.ArrayList<>(COURSES);
+            courses.addAll(PANTRY);
+            String filter = System.getProperty("jugcraft.mealPhotos","");
+            for (var course : courses) {
+                if (!filter.isEmpty() && !List.of(filter.split(",")).contains(course.name())) continue;
                 String[] dishes = course.dishes().split(" ");
                 for (int i = 0; i < dishes.length; i++) {
                     server.runCommand("setblock %d %d %d jugcraft:%s[facing=south]"
@@ -67,6 +89,13 @@ public final class TabletopMealClientGameTests implements FabricClientGameTest {
                 }
                 photograph(context, world, x + 2.06, y + .81, z + 2.05,
                         x + 2, y + 1.18, z + .5, "meals_" + course.name());
+                if (PANTRY.contains(course)) {
+                    for (int half=0;half<2;half++) {
+                        int mid = x+1+2*half;
+                        photograph(context, world, mid+.19, y+.40, z+1.38,
+                                mid, y+1.27, z+.5, "detail_"+course.name()+"_"+half);
+                    }
+                }
                 photograph(context, world, x + 2, y + 8.45, z + 12.8,
                         x + 2, y + 6.18, z + 11, "facings_" + course.name());
                 photograph(context, world, x + 2, y + .15, z + 12.3,
