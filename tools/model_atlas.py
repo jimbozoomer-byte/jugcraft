@@ -31,6 +31,18 @@ def finish_models():
                 particles[f'nouveau/item/{name}'] = 'jugcraft:' + path
     for statue in ('player', 'keeper', 'ice_spider'):
         particles[f'item/jimta_spellbooks_{statue}_statue'] = 'jugcraft:block/jimtafacts/statue_particle'
+    # Special item renderers carry transforms on an otherwise empty base. Use
+    # each placed block's own material for its particle sprite as well.
+    for name in ('avatar', 'bellows', 'brewery', 'corporea_index', 'hourglass',
+                 'teru_teru_bozu', 'mana_pylon', 'natura_pylon', 'gaia_pylon'):
+        block = root / f'newest/jugtania/block/{name}.json'
+        particles[f'newest/jugtania/item/{name}'] = json.loads(
+            block.read_text(encoding='utf-8'))['textures']['particle']
+    particles['newest/supps/item/blackboard'] = 'jugcraft:newest/supps/block/blackboard_side'
+    # The air proxy must stay invisible even when a particle sprite is sampled.
+    particles['newest/jugtania/block/fake_air'] = 'jugcraft:newest/homeworks/block/blank'
+    for liquid in ('water', 'lava', 'chocolate', 'honey'):
+        particles[f'newest/homeworks/block/{liquid}_15'] = '#up'
     changed = 0
     for path in root.rglob('*.json'):
         original = path.read_text(encoding='utf-8')
@@ -42,6 +54,21 @@ def finish_models():
                 textures[key] = 'minecraft:block/quartz_block_side'
             if value in ('minecraft:block/chain', 'block/chain'):
                 textures[key] = 'minecraft:block/iron_chain'
+        # Legacy entity bases only supply display transforms. Neither spelling of
+        # builtin/entity is a model in 26.3. Keep the modern special item renderer.
+        if model.get('parent') in ('builtin/entity', 'minecraft:builtin/entity'):
+            model['parent'] = 'minecraft:block/block'
+        # These meshes supply every face themselves. The vanilla cube parents
+        # introduce unused #all or #side slots that fail during material binding.
+        if (ref.startswith(('newest/ars_additions/block/source_jar/',
+                            'newest/forbidden/block/arcane_polished_darkstone_pillar',
+                            'newest/supps/block/confetti_litter_'))
+                or ref in ('newest/supps/block/jar_model', 'newest/supps/block/jar_boat',
+                           'newest/supps/block/urn', 'newest/supps/item/jar_boat',
+                           'newest/supps/item/spring_launcher')):
+            if model.get('elements') and model.get('parent') in (
+                    'block/cube_all', 'minecraft:block/cube_all', 'minecraft:block/cube_column'):
+                model['parent'] = 'minecraft:block/block'
         if ref == 'jimtafacts/spellbooks/block/firefly_jar':
             # It owns its two cuboids; cube_all's inherited #all slots are invalid.
             model['parent'] = 'minecraft:block/block'

@@ -1,8 +1,8 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "particle": "jugcraft:block/jimtafacts/cables/blockTinCableI.magenta",
-    "wire": "jugcraft:block/jimtafacts/cables/blockTinCableI.magenta"
+    "particle": "jugcraft:block/jimtafacts/cables/insulated_tin_magenta",
+    "wire": "jugcraft:block/jimtafacts/cables/insulated_tin_magenta"
   },
   "elements": [
     {

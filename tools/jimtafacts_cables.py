@@ -20,10 +20,13 @@ def generate(shared=True):
   id='jimta_'+name+'_cable';low=(16-width)/2;high=16-low;parts=[];choices=[]
   for color in range(17 if paint else 1):
    suffix='' if color==0 or COLORS[color-1]=='black' else '.'+{'light_blue':'lightBlue','light_gray':'lightGray'}.get(COLORS[color-1],COLORS[color-1])
-   source=SOURCE/(original+suffix+'.png');target=RES/f'assets/jugcraft/textures/block/jimtafacts/cables/{original}{suffix}.png'
+   # Preserve the case-sensitive source path. Minecraft only accepts lowercase
+   # resource IDs. Undyed and black intentionally share the original sprite.
+   sprite=name+('_'+COLORS[color-1] if suffix else '')
+   source=SOURCE/(original+suffix+'.png');target=RES/f'assets/jugcraft/textures/block/jimtafacts/cables/{sprite}.png'
    target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,target)
    manifest.append({'source':source.relative_to(ROOT).as_posix(),'runtime':target.relative_to(ROOT).as_posix(),'sha256':hashlib.sha256(source.read_bytes()).hexdigest()})
-   tex='jugcraft:block/jimtafacts/cables/'+original+suffix;prefix=id+'_'+str(color)
+   tex='jugcraft:block/jimtafacts/cables/'+sprite;prefix=id+'_'+str(color)
    def model(suffix,a,b):
     dump(RES/f'assets/jugcraft/models/block/{prefix}{suffix}.json',{'parent':'minecraft:block/block','textures':{'particle':tex,'wire':tex},'elements':[
      {'from':a,'to':b,'faces':{face:{'texture':'#wire'} for face in ('north','south','east','west','up','down')}}]})

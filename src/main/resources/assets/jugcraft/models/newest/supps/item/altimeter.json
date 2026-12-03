@@ -1,4 +1,4 @@
 {
-  "parent": "builtin/entity",
+  "parent": "minecraft:block/block",
   "gui_light": "front"
 }

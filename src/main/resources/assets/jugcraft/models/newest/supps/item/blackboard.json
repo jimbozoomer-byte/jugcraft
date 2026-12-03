@@ -1,6 +1,6 @@
 {
   "credit": "Made with Blockbench",
-  "parent": "builtin/entity",
+  "parent": "minecraft:block/block",
   "display": {
     "thirdperson_righthand": {
       "rotation": [
@@ -98,5 +98,8 @@
         0.5
       ]
     }
+  },
+  "textures": {
+    "particle": "jugcraft:newest/supps/block/blackboard_side"
   }
 }

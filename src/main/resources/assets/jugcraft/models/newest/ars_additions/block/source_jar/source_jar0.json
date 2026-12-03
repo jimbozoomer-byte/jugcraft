@@ -4,7 +4,7 @@
     64,
     64
   ],
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/block",
   "textures": {
     "2": "jugcraft:newest/ars_additions/block/source_jar",
     "particle": "jugcraft:nouveau/block/mana_still"

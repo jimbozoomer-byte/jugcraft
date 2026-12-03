@@ -142,21 +142,26 @@ def resources(base, res, writer, copier, blocks):
     if calcite:
         merge_tag(res / 'data/c/tags/item/polished_calcite.json', calcite, writer)
     # Source block-entity animation/audio remains data, never executed code.
+    def sound_path(path):
+        # Preserve the original recordings. Mixed-case resource IDs cannot load.
+        return path.replace('DLC_sfx_env_wind_chime1', 'wind_chime_1').lower()
+
     soundfile = base / 'assets/cozyhome/sounds.json'
     if soundfile.exists():
         sounds = read(res / 'assets/jugcraft/sounds.json')
         for name, definition in read(soundfile).items():
             d = dict(definition); out = []
             for entry in d['sounds']:
-                if isinstance(entry, str): out.append(entry.replace('cozyhome:', 'jugcraft:newest/homeworks/'))
+                if isinstance(entry, str): out.append(sound_path(entry.replace('cozyhome:', 'jugcraft:newest/homeworks/')))
                 else:
                     entry = dict(entry)
                     entry['name'] = entry['name'].replace('cozyhome:', 'jugcraft:homeworks_' if entry.get('type') == 'event' else 'jugcraft:newest/homeworks/')
+                    if entry.get('type') != 'event': entry['name'] = sound_path(entry['name'])
                     out.append(entry)
             d['sounds'] = out; sounds['homeworks_' + name] = d
         writer(res / 'assets/jugcraft/sounds.json', sounds)
     for source in (base / 'assets/cozyhome/sounds').rglob('*'):
-        if source.is_file(): copier(source, res / 'assets/jugcraft/sounds/newest/homeworks' / source.relative_to(base / 'assets/cozyhome/sounds'))
+        if source.is_file(): copier(source, res / 'assets/jugcraft/sounds/newest/homeworks' / sound_path(source.relative_to(base / 'assets/cozyhome/sounds').as_posix()))
     for ident, d in blocks.items():
         if d['collection'] != 'homeworks': continue
         if d['function'] in ('grandfather_clock', 'chandelier', 'bathtub'):

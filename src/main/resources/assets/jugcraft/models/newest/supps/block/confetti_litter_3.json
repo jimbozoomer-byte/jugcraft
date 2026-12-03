@@ -1,6 +1,6 @@
 {
   "credit": "Made with Blockbench",
-  "parent": "minecraft:block/cube_column",
+  "parent": "minecraft:block/block",
   "textures": {
     "top": "jugcraft:newest/supps/block/confetti_litter",
     "particle": "jugcraft:newest/supps/block/confetti_litter"

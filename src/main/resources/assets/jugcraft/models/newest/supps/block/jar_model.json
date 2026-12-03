@@ -1,6 +1,6 @@
 {
   "credit": "Made with Blockbench",
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/block",
   "textures": {
     "0": "jugcraft:newest/supps/block/jar_side",
     "1": "jugcraft:newest/supps/block/jar_top",
