@@ -2056,6 +2056,8 @@ def main():
     import christmas_guard_data
     christmas_guard_art.models(write, ASSETS)
     christmas_guard_data.generate(write, ASSETS, RES / "data/jugcraft")
+    import meridian_data
+    meridian_data.generate(write, ASSETS, RES / "data/jugcraft")
     from generated_resource_cleanup import prune
     prune(RES, previous, WRITTEN_RESOURCES)
     # Include finished server recipes after removing obsolete generated recipes.

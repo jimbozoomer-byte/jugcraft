@@ -143,6 +143,7 @@ public final class Jugcraft implements ModInitializer {
 		io.github.jimbozoomer.jugcraft.weapons.HuntingWeapons.register();
 		io.github.jimbozoomer.jugcraft.guns.JugcraftGuns.register();
 		io.github.jimbozoomer.jugcraft.pharmacology.Pharmacology.register();
+		io.github.jimbozoomer.jugcraft.clockwork.Clockwork.register();
 		io.github.jimbozoomer.jugcraft.weapons.FieldChemistry.register();
 		io.github.jimbozoomer.jugcraft.chemistry.ConstructionChemistry.register();
 		JugcraftGuide.register();

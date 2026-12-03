@@ -4,6 +4,7 @@ import christmas_guard_data
 import christmas_toy_railway
 import coquette_decor
 import home_interiors
+import meridian_data
 import cottage_data
 import frosted_windows
 import gingerbread_storefront
@@ -21,6 +22,8 @@ import winter_trimmings as winter
 WINTER_BLOCKS = {k.removeprefix("block.jugcraft.") for k in winter.LANGUAGE if k.startswith("block.jugcraft.")}
 SPRING_BLOCKS = {spring.P + k for k in spring.PIECES}
 SPRING_KITS = {spring.P + k for k in spring.KITS}
+MERIDIAN_BLOCKS = {"meridian_"+k for k in (*meridian_data.art.TILES,*meridian_data.art.PROPS,"tower_clock")}
+MERIDIAN_ITEMS = MERIDIAN_BLOCKS | {"meridian_"+k for k in meridian_data.ITEMS}
 HOME_BLOCKS = set(home_interiors.CATALOG)
 TOWN_BLOCKS = {"counterweight_lift", *deepstead_wares.BLOCKS, *guild.FURNISHINGS, *market.NAMES}
 # Finished decor, props and mounts have no route back into their component metals.
@@ -49,7 +52,7 @@ YEAR_ROUND_BLOCKS = {
 }
 YEAR_ROUND_ITEMS = YEAR_ROUND_BLOCKS | SLEDS | {"tracked_snowbike_kit", "twin_ski_snowmobile_kit"}
 # The tall Witchlight uses the existing Witchlight lamp item.
-BLOCKS = HOME_BLOCKS | TOWN_BLOCKS | WINTER_BLOCKS | SPRING_BLOCKS | YEAR_ROUND_BLOCKS | {"witchlight_boulevard_post"}
-ITEMS = (BLOCKS - {"civic_gift_skirt", "witchlight_boulevard_post"}) | SPRING_KITS | WINTER_ITEMS | YEAR_ROUND_ITEMS | {
+BLOCKS = MERIDIAN_BLOCKS | HOME_BLOCKS | TOWN_BLOCKS | WINTER_BLOCKS | SPRING_BLOCKS | YEAR_ROUND_BLOCKS | {"witchlight_boulevard_post"}
+ITEMS = MERIDIAN_ITEMS | (BLOCKS - {"civic_gift_skirt", "witchlight_boulevard_post"}) | SPRING_KITS | WINTER_ITEMS | YEAR_ROUND_ITEMS | {
     "addressed_winter_gift", *tailoring.STOCK, *deepstead_wares.TOOLS, *guild.TOOLS, *guild.FOODS,
 }

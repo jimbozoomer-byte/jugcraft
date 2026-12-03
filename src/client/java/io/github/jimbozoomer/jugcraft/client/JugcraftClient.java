@@ -378,6 +378,7 @@ public final class JugcraftClient implements ClientModInitializer {
 		EntityRendererRegistry.register(Reindeer.TYPE, ReindeerRenderer::new);
 		EntityRendererRegistry.register(io.github.jimbozoomer.jugcraft.agriculture.SantaFlight.TYPE, SantaFlightRenderer::new);
 		ChristmasGuardRenderer.register();
+		ClockworkElfRenderer.register();
 		ConnectedRugModel.register();
 		GingerbreadJoins.register();
 		BlockEntityRendererRegistry.register(JugcraftAgriculture.ROCKING_CHAIR_ENTITY, RockingChairRenderer::new);

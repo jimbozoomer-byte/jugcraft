@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "BCB",
+    " I "
+  ],
+  "key": {
+    "A": "minecraft:amethyst_shard",
+    "B": "jugcraft:brass_ingot",
+    "C": "minecraft:clock",
+    "I": "jugcraft:oneiric_imprint"
+  },
+  "result": {
+    "id": "jugcraft:meridian_dial"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

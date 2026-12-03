@@ -206,7 +206,11 @@ FACES=("top","bottom","left","front","right","back")
 @lru_cache(maxsize=2)
 def build(name):
     m=gingerbread() if name==COOKIE else soldier()
-    atlas=Image.new("RGBA",(256,128),(0,0,0,0))
+    return pack(m)
+
+
+def pack(m, size=(256,128)):
+    atlas=Image.new("RGBA",size,(0,0,0,0))
     images={}
     cursor=1
     top=1
@@ -220,7 +224,7 @@ def build(name):
             top+=row+1
             row=0
         if top+uh>atlas.height:
-            raise ValueError("Guard texture atlas overflow")
+            raise ValueError("Figurine texture atlas overflow")
         cube["uv"]=[cursor,top]
         sides=((d,0,w,d),(d+w,0,w,d),(0,d,d,h),(d,d,w,h),(d+w,d,d,h),(d+w+d,d,w,h))
         face_images={}

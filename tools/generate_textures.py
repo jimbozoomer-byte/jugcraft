@@ -1646,6 +1646,8 @@ def main():
     home_interiors.textures(TEX.parent)
     import christmas_guard_art
     christmas_guard_art.textures(TEX.parent)
+    import meridian_data
+    meridian_data.textures(TEX.parent)
 
 
 def fluorite_assets(assets):

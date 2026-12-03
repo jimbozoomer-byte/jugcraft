@@ -78,6 +78,18 @@ def extend(root, edge, evidence, items):
         route(java + 'pharmacology/DreamStudyMenu.java',
               ['dream_study_plinth', 'dream_folio', 'study_canvas', doses], [reward],
               'complete_authorized_overworld_dream_lesson')
+    import meridian_data as meridian
+    visit = ['meridian_dial', 'dmt']
+    merchant = java + 'clockwork/ClockworkElf.java'
+    press = java + 'clockwork/MeridianPress.java'
+    route(merchant, visit + ['oneiric_imprint','minecraft:gold_ingot'], ['meridian_bearing'], 'meridian_bearings')
+    for k in sorted(meridian.art.TILES.keys() - meridian.art.PANELS.keys()):
+        route(merchant, visit + ['minecraft:amethyst_shard'], ['meridian_'+k], 'meridian_tiles_'+k)
+    for k in sorted(meridian.art.PROPS.keys() - meridian.RECIPES.keys()):
+        route(merchant, visit + ['minecraft:emerald'], ['meridian_'+k], 'meridian_gifts_'+k)
+    route(press, ['meridian_gear_press','lucid_imprint','pattern_imprint'], ['meridian_bearing'], 'press_bearing')
+    for k,study in [('dawn','lucid'),('tide','pattern'),('eclipse','oneiric')]:
+        route(press, ['meridian_gear_press','meridian_enamel',study+'_imprint'], ['meridian_'+k+'_frieze'], 'press_'+k)
     route('tools/agriculture.py:CIDER', ['cider_press', 'minecraft:apple', 'minecraft:glass_bottle'], ['sweet_cider', 'apple_pomace'], 'cider_press')
     route('tools/agriculture.py:CIDER', ['cider_barrel', 'sweet_cider'], ['sparkling_cider', 'aged_cider'], 'fermentation')
     for base, products in ag.CANDY['makes'].items():
