@@ -1,6 +1,6 @@
 # Server load benchmark
 
-Status: implemented (pending CI and review). It measures, it does not change the game.
+[Local server and client measurements from December 3](#results) are available. The benchmarks run only when requested.
 Proposal issue: none. The TODO asks to "Benchmark server tick time, memory and client frame times under representative player load". On 26 October 2026 the owner asked for the suggested items in order ("then do 2-9 in order"); the eighth was "server load benchmark". This is the server tick part.
 
 Owner: jimbozoomer-byte
@@ -28,7 +28,7 @@ This follows the Concordance's workload test ([arcane-concordance-delivery.md](a
 
 ## Opt-in workload benchmark
 
-`ServerLoadGameTests.workloadBenchmark` (12 November 2026, Claude Opus 5.5, written, not run) measures more than the CI line above, and only when asked: it passes at once in every ordinary run, and it has a test environment of its own (`jugcraft-test:workload_benchmark`), so it never shares a batch with other tests. Its driver is `WorkloadBenchmark`; the arithmetic is `BenchmarkStats` and the JVM readings `BenchmarkProbe` (neither names a Minecraft type).
+`ServerLoadGameTests.workloadBenchmark` (12 November 2026, Claude Opus 5.5) measures more than the CI line above, and only when asked: it passes at once in every ordinary run, and it has a test environment of its own (`jugcraft-test:workload_benchmark`), so it never shares a batch with other tests. Its driver is `WorkloadBenchmark`; the arithmetic is `BenchmarkStats` and the JVM readings `BenchmarkProbe` (neither names a Minecraft type).
 
 Run it alone:
 
@@ -61,19 +61,19 @@ It asserts only that the measurement is real: the arithmetic check, a driver cal
 
 ## Client frame benchmark
 
-`FrameBenchmarkClientGameTests` (12 November 2026, Claude Opus 5.5, written, not run) is a client game test that measures frame times only when asked. It needs one line added to the test mod's `fabric-client-gametest` list before it can run. When the property is unset it returns at once, without opening a world.
+`FrameBenchmarkClientGameTests` (12 November 2026, Claude Opus 5.5) is a client game test that measures frame times only when asked. The test mod registers it under `fabric-client-gametest`. When the property is unset it returns at once, without opening a world.
 
 ```sh
 ./gradlew runClientGameTest -PclientTests=FrameBenchmarkClientGameTests -PjugcraftFrameBenchmark=true
 # optionally -PjugcraftFrameBenchmarkWarmup=100 -PjugcraftFrameBenchmarkSamples=600 -PjugcraftFrameBenchmarkTrials=2
 ```
 
-- **Scene:** the factory's 80 machines in five rows and the 24 villains in four rows, standing still so that every frame shows the same thing. They stand on a 48 × 48 stone floor at noon in clear weather, with time, weather and spawning held. The camera stands above the near end, looking down the rows at 30°.
+- **Scene:** the factory's 80 machines in five rows and the 24 villains in four rows, standing still so that every frame shows the same thing. They stand on a 48 × 48 stone floor at noon in clear weather, with time, weather and spawning held. The scene sits above a flat world without generated structures. The camera stands above the near end, looking down the rows at 30°.
 - **Settings:** render distance 8 and an unlimited frame rate while it runs. The previous settings are given back afterwards. One screenshot (`jugcraft_frame_benchmark_scene`) shows what was drawn.
 - **Samples:** Fabric's client test framework runs the game in lockstep, one client tick and one frame at a time, with the integrated server's tick alongside. A sample is therefore the wall time of one `waitTick`. The warm-up is 100 frames by default, and each trial samples 600 frames.
 - **Output:** lines begin `Frame benchmark | ` and are also appended to `frame-benchmark.jsonl` in the client's run directory. The `environment` record adds the window size, render distance and frame-rate limit to `BenchmarkProbe`'s. Each `frames` record gives `meanMs`, `p50Ms`, `p95Ms`, `maxMs`, `over50ms`, `framesPerSecondFromMean`, `renderThreadAllocatedBytesPerFrame`, the heap before and after, and collections. A `repeatability` record compares the trials.
 
-These figures come from the machine that runs the test. CI's clients draw with Mesa's software renderer, so their figures are not a player's. A player's frame times still need a run on real graphics hardware.
+Compare runs on the same hardware with the same settings. CI clients using software rendering have a different workload.
 
 ## Full-suite memory
 
@@ -89,7 +89,39 @@ Local switches for `runGameTest`, all off in CI: `-PjugcraftGameTestHeap=6G` set
 
 ## Results
 
-CI's numbers go here once the pull request's `mod` job has run; see the PR. They are a CI runner's, shared with every other test running at once: an indication, not a profile.
+### December 3 local measurements
+
+OpenAI Codex (GPT-6) ran the two fixtures separately in fresh worlds after the package build and data audit finished. The [raw measurements](../reports/dec03-local-benchmark.json) include the package SHA-256, VM limits, collector, per-trial state and repeatability. Both used Minecraft 26.3 on Windows, Java 25, an Intel Core i7-14700F and the packaged Jugcraft mod. The local Fabric test harness selected only the relevant entrypoint in each run. The original client timed out waiting for the full render distance. Moving the camera to a flat world alone reproduced that timeout. The revised fixture uses the flat preset without structures, checks every machine position and counts the 24 scene mobs on the client, then waits for loaded chunks to render at the final camera. This avoids requiring every distant chunk in the surrounding square. The revised test class was compiled separately against the same game classes. To repeat with Gradle, use the commands above with the default scale, warm-up, sample and trial counts.
+
+#### Server
+
+Each row covers 600 ticks after 100 warm-up ticks. The median describes a typical tick. The p95 value is the time at or below which 95% of measured ticks finished. The 50 ms column counts ticks exceeding the budget for 20 ticks per second. Allocation is on the server thread per tick. Heap is the retained heap after clearing that workload. GC counts and total milliseconds cover sampling.
+
+| Scene | Trial | Median ms | p95 ms | Worst ms | Over 50 ms | Allocated KiB | Heap MiB | GC count / ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| baseline | 1 | 0.040 | 0.102 | 5.239 | 0 | 13.2 | 1224 | 0 / 0 |
+| machines | 1 | 0.231 | 0.375 | 1.882 | 0 | 84.2 | 1225 | 0 / 0 |
+| crowd | 1 | 0.413 | 0.796 | 2.579 | 0 | 155.2 | 1225 | 0 / 0 |
+| raid | 1 | 0.622 | 1.820 | 8.103 | 0 | 164.0 | 1226 | 0 / 0 |
+| baseline | 2 | 0.016 | 0.025 | 0.322 | 0 | 11.1 | 1226 | 0 / 0 |
+| machines | 2 | 0.111 | 0.265 | 0.644 | 0 | 73.0 | 1226 | 0 / 0 |
+| crowd | 2 | 0.213 | 0.352 | 3.889 | 0 | 122.0 | 1226 | 0 / 0 |
+| raid | 2 | 0.262 | 0.442 | 27.799 | 0 | 137.7 | 1226 | 0 / 0 |
+
+No measured tick exceeded 50 ms across 4,800 samples with a 4 GiB heap. The raid had the highest p95 in both trials and the longest individual tick (27.8 ms). Every scene reached the same recorded end state twice. The second trial was substantially faster on average across all four scenes. Keep the two trials separate when comparing future builds, since JVM warm-up can affect these very short ticks. Retained heap after cleanup ranged from 1,224 to 1,226 MiB. This short run cannot settle the separate full-suite memory issue.
+
+#### Client
+
+![The measured Minecraft scene](../images/dec03_frame_scene.png)
+
+The camera looks over 80 machines and 24 stationary mobs. After 100 warm-up frames, the fixture measured two sets of 600. Allocation is per frame on the render thread. Heap here is used memory at the end of the trial, before any forced cleanup. Each sample includes a client tick and an integrated server tick alongside drawing. Use it for comparisons with the same fixture. Ordinary gameplay FPS and hosted player capacity require separate measurements.
+
+| Scene | Trial | Median ms | p95 ms | Worst ms | Over 50 ms | Allocated KiB | Heap MiB | GC count / ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| client | 1 | 49.974 | 51.146 | 70.246 | 293 | 11109.2 | 2598 | 5 / 21 |
+| client | 2 | 49.999 | 51.402 | 52.045 | 300 | 461.8 | 2747 | 0 / 0 |
+
+This run used a GeForce RTX 5070 at 1920 × 1080 with a 5 GiB heap, eight chunks of render distance and the normal HUD. The picture was taken before warm-up, with the welcome text still visible. Both medians were within 0.03 ms of 50 ms. That pacing makes the reciprocal frame-rate field a poor estimate of unconstrained FPS. The first trial allocated much more on the render thread and had five collections. Keep the first and second trials distinct and investigate that transient cost separately before attributing it to the renderer.
 
 ## What it does not measure
 
@@ -106,12 +138,11 @@ Not applicable: it adds one server game test and changes no game code, data or s
 
 - Local, without Gradle or a game: the Java syntax parse and the repository checks; see the PR.
 - Full-suite memory (12 November 2026): written, not run. `python3 -m unittest scripts/tests/test_game_test_isolation.py` passes here and fails against the previous revision's helpers. The three new `TestPlayersGameTests`, the sweep and the batch change still need a Java 25 build, then the full server suite in its default 4 GB with and without the optional integrations, before anyone claims an unmodified CI pass.
-- Client frame benchmark (12 November 2026): written, not run, and not yet registered in the test mod (a coordinator change).
-- Opt-in workload benchmark (12 November 2026): written, not run. Only its two Minecraft-free classes were compiled and checked, with Java 21, outside Gradle; the game test, the Gradle property and every figure await a Java 25 run.
+- Both opt-in benchmarks are registered. See the local measurements above. The full-suite memory question is independent of these small, isolated runs.
 - CI: the `mod` job runs it with the rest of the server game tests.
 - Not run: a dedicated server with real players.
 
 ## Rollout and open questions
 
 - If the owner wants more of the mod in the numbers, the same test can take more loads: drones flying a depot, item pipes and conveyors, trains, town folk.
-- Client frame times need a hardware-rendered client run of the frame benchmark, outside CI.
+- For player-facing performance, repeat a busy town route in a normal client, with its usual view distance and resource packs. Compare frame spikes on the same route after each change.

@@ -1,5 +1,10 @@
 # Jugcraft TODO
 
+## December 3 — Local build review
+
+- [x] Build the mod and check the combined furniture, food, Santa and Nutcracker changes in a disposable world. All 26 selected server tests passed together with the packaged mod. The [room guide](features/home-interiors.md), [food guide](features/placed-food-remodels.md), [Santa flight](features/santa-flights.md), [Nutcracker uniform](features/winter-building-kits.md#giant-nutcracker-soldier), [updater](features/direct-player-updater.md) and [model repairs](features/dec03-model-repairs.md) have actual Minecraft pictures.
+- [ ] During owner play review, listen to the synthesized Santa greeting and bells on speakers. Local tests checked the sound events with silent output. Try the update flow in a disposable player profile before promotion. The local UI checks used simulated downloads. Preserve the separate live release and restart steps.
+
 ## December 3 — Spawn square Christmas tree
 
 - [ ] **Return the live square tree to the seasonal calendar on the next server release.** Before January 6, load the square at `1400 115 504` and run `/jugcraft town fir preview`, then `/jugcraft town fir apply` from the console. Do this even if the manually installed tree needs zero block changes. Apply records the display, preserves gifts and clears only its saved decoration overrides. Confirm the follow-up preview is clean and save the world. See the [square repair guide](features/winter-market.md#repairing-the-spawn-christmas-tree).
@@ -240,7 +245,7 @@ Dispatch status: all four workers resumed and delivered. Codex integrated the co
 - [x] Verified the 19 sawmill log recipes documented in the November economy audit against the approved shared budget. Each consumes 32 essence worth of logs and returns at most 49 essence in planks and sawdust. The full packaged catalogue passed the existing conversion regressions. [Balance decision and verification](features/convenience-transmutation.md#november-30-verification-of-the-wood-recipe-budget).
 - [x] Claude G plus Codex repairs: guard line-of-sight repositioning, intentional raid approaches, bounded recovery and holding without random wandering. Selected raid and full-city scenarios pass; owner builds/claims remain protected.
 - [x] Claude H: opt-in reproducible benchmark tooling and mock-player isolation fixes. Isolation/runtime cleanup checks pass.
-- [ ] Run and record the performance baselines; benchmark tooling alone is not a measured performance result. Separate observer-client validation also remains.
+- [x] Run and record [local server tick, memory and client frame baselines](features/server-load-benchmark.md#results) with two trials per workload. Keep hosted multiplayer capacity separate. The [horse and Pegasus observer review](features/horse-breeds.md) was completed earlier.
 - [x] Prior A–D polish integrated: storage-cell tint, color-applicator faces, connected home geometry, aircraft transforms/HUD, and guest wardrobes/held-item alignment. Selected server/client tests and rendered review pass. Existing recorded weapon/model limitations remain in the feature ledger.
 - [x] Codex: reviewed all delivered patches, preserved the dirty checkout, fixed local integration defects, and completed the 118-test selected server cohort, six client suites, resource/Python checks and personal image review. No publication or deployment.
 
@@ -255,7 +260,8 @@ The original A–D ZIP is retained under `build/nov13-review` (SHA-256 `7e7c416c
 - [x] Claude C: shared aircraft attitude helper and banking regressions integrated; rendered steering, F5 and sound-resource checks passed. Existing bank direction was correct; no extra sign flip applied.
 - [x] Claude D: integrated companion API compatibility, full-affection meals, event-driven outing milestones and ceremony persistence/permission fixes, with adult-only eligibility.
 - [x] Codex: preserved dirty work, integrated all deliveries, corrected race-timeout rewards and Activities layout, and completed combined local validation: 3,795 required server tests, four selected rendered client classes, 23 Python checks, compilation and art/repository checks.
-- [ ] Remaining visual followup: storage-cell LED tint; connected-table/fountain/Christmas-bulb/bathtub-tap/storage-drive/color-applicator candidates. Missing dedicated originals noted by the texture worker remain unresolved; do not equate passing file-reference audits with complete visual acceptance.
+- [x] Review the [connected tables, fountains, Christmas bulbs and bathtub taps](features/dec03-model-repairs.md#connected-decorations) in the packaged client. The [November integration](features/nov14-local-integration.md) covers the storage-cell tint and color applicator repairs. December held views include the applicator and two cells.
+- [ ] Keep the separate storage-drive geometry review, missing donor art and owner visual acceptance open.
 
 All four November 12 Claude workers and the November 11 expansion are delivered and integrated locally. See [local integration evidence and limitations](features/nov12-local-integration.md). No release or live restart.
 
