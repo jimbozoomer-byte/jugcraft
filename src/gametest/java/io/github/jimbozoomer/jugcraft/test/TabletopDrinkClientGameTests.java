@@ -44,6 +44,49 @@ public final class TabletopDrinkClientGameTests implements FabricClientGameTest 
             }
             photograph(context, world, x + 10, y + 2.65, z + 3.7, x + 10, y + 3.2, z + .5, "tabletop_drinks_facings");
             photograph(context, world, x + 10, y, z + 2.6, x + 10, y + 3.04, z + .5, "tabletop_drinks_bases");
+            int barX = x - 16;
+            server.runCommand("fill %d %d %d %d %d %d minecraft:dark_oak_planks"
+                    .formatted(barX - 3, y - 1, z - 2, barX + 6, y, z));
+            server.runCommand("fill %d %d %d %d %d %d minecraft:gray_terracotta"
+                    .formatted(barX - 5, y, z - 3, barX + 8, y + 6, z - 3));
+            for (int frameX : List.of(barX - 3, barX + 2)) {
+                server.runCommand("fill %d %d %d %d %d %d minecraft:stripped_spruce_wood"
+                        .formatted(frameX, y + 1, z - 3, frameX + 4, y + 4, z - 3));
+                server.runCommand("fill %d %d %d %d %d %d minecraft:shroomlight"
+                        .formatted(frameX + 1, y + 2, z - 4, frameX + 3, y + 3, z - 4));
+                server.runCommand("fill %d %d %d %d %d %d minecraft:yellow_stained_glass"
+                        .formatted(frameX + 1, y + 2, z - 3, frameX + 3, y + 3, z - 3));
+                server.runCommand("fill %d %d %d %d %d %d minecraft:spruce_fence"
+                        .formatted(frameX + 2, y + 2, z - 3, frameX + 2, y + 3, z - 3));
+            }
+            for (int edge : List.of(barX - 1, barX + 4)) {
+                server.runCommand("setblock %d %d %d minecraft:lantern".formatted(edge, y + 1, z - 1));
+            }
+            var cafe = List.of("jugcraft:mulled_cider", "jugcraft:food_serving/jugcraft/pumpkin_spice_latte",
+                    "jugcraft:food_serving/jugcraft/mint_tea", "jugcraft:food_serving/jugcraft/pocket_egg_nog");
+            for (int i = 0; i < cafe.size(); i++) {
+                server.runCommand("setblock %d %d %d %s[facing=south]".formatted(barX + i, y + 1, z, cafe.get(i)));
+            }
+            photograph(context, world, barX + 2, y + .43, z + 2.44,
+                    barX + 2, y + 1.22, z + .5, "cafe_drinks_counter");
+            photograph(context, world, barX + .94, y + .38, z + 1.84,
+                    barX + 1, y + 1.21, z + .5, "cafe_cider_latte");
+            photograph(context, world, barX + 3.06, y + .38, z + 1.84,
+                    barX + 3, y + 1.21, z + .5, "cafe_tea_eggnog");
+            int shelfX = x + 18;
+            int shelfZ = z + 8;
+            server.runCommand("fill %d %d %d %d %d %d minecraft:glass"
+                    .formatted(shelfX, y + 4, shelfZ, shelfX + 3, y + 4, shelfZ + 3));
+            for (int row = 0; row < cafe.size(); row++) {
+                for (int column = 0; column < facings.size(); column++) {
+                    server.runCommand("setblock %d %d %d %s[facing=%s]".formatted(
+                            shelfX + column, y + 5, shelfZ + row, cafe.get(row), facings.get(column)));
+                }
+            }
+            photograph(context, world, shelfX + 2.05, y + 7.90, shelfZ + 5.12,
+                    shelfX + 2, y + 5.18, shelfZ + 2, "cafe_drinks_facings");
+            photograph(context, world, shelfX + 2.05, y - .35, shelfZ + 4.20,
+                    shelfX + 2, y + 5.02, shelfZ + 2, "cafe_drinks_bases");
         }
     }
 

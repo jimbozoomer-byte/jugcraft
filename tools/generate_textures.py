@@ -1590,6 +1590,8 @@ def main():
     menu_meal_textures.draw_all(save)
     import tabletop_drinks
     tabletop_drinks.draw_all(save)
+    import cafe_drinks
+    cafe_drinks.draw_all(save)
 
     import transport_crates
     transport_crates.main()

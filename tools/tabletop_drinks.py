@@ -80,7 +80,7 @@ def draw_all(save):
         save(side, "block", "tabletop/" + name + "_side")
 
 
-def part(low, high, material, turn=0):
+def part(low, high, material, turn=0, *, swatches=SWATCH):
     x, y, z = low
     X, Y, Z = high
     rotation = ("y", turn, [(x + X) / 2, y, (z + Z) / 2]) if turn else None
@@ -93,7 +93,7 @@ def part(low, high, material, turn=0):
             # Paint each wall from a shared side elevation, one texel per model pixel.
             entry["uv"] = [a - 2, 7 - Y, b - 2, 7 - y]
         else:
-            row = SWATCH["foot" if material == "vessel" else material]
+            row = swatches["foot" if material == "vessel" else material]
             tone = {"up": 3, "north": 2, "west": 2, "south": 2, "east": 1, "down": 0}[face]
             if material in ("foot", "grip") and face == "up":
                 tone = 2
@@ -101,33 +101,33 @@ def part(low, high, material, turn=0):
     return box
 
 
-def disc(radius, corner, y, Y, material):
+def disc(radius, corner, y, Y, material, *, cx=7, make_part=part):
     """A stepped octagonal footprint with one distinct piece per strip."""
-    x, X, z, Z = 7 - radius, 7 + radius, 8 - radius, 8 + radius
-    return [part((x + corner, y, z), (X - corner, Y, z + corner), material),
-            part((x, y, z + corner), (X, Y, Z - corner), material),
-            part((x + corner, y, Z - corner), (X - corner, Y, Z), material)]
+    x, X, z, Z = cx - radius, cx + radius, 8 - radius, 8 + radius
+    return [make_part((x + corner, y, z), (X - corner, Y, z + corner), material),
+            make_part((x, y, z + corner), (X, Y, Z - corner), material),
+            make_part((x + corner, y, Z - corner), (X - corner, Y, Z), material)]
 
 
-def ring(radius, corner, thickness, y, Y, material):
+def ring(radius, corner, thickness, y, Y, material, *, cx=7, make_part=part):
     """The eight runs of the stepped mouth; the central well is genuinely open."""
-    x, X, z, Z = 7 - radius, 7 + radius, 8 - radius, 8 + radius
+    x, X, z, Z = cx - radius, cx + radius, 8 - radius, 8 + radius
     # The long sidewalls run to the step, then four corner posts close the inner
     # corners. All adjoining ends meet at their sides.
     out = []
     for za, zb in ((z, z + thickness), (Z - thickness, Z)):
-        out.append(part((x + corner, y, za), (X - corner, Y, zb), material))
+        out.append(make_part((x + corner, y, za), (X - corner, Y, zb), material))
     for xa, xb in ((x, x + thickness), (X - thickness, X)):
-        out.append(part((xa, y, z + corner), (xb, Y, Z - corner), material))
+        out.append(make_part((xa, y, z + corner), (xb, Y, Z - corner), material))
     for xa, xb in ((x + thickness, x + corner + thickness),
                    (X - corner - thickness, X - thickness)):
         for za, zb in ((z + corner, z + corner + thickness), (Z - corner - thickness, Z - corner)):
-            out.append(part((xa, y, za), (xb, Y, zb), material))
+            out.append(make_part((xa, y, za), (xb, Y, zb), material))
     # Short returns run into the lip at both ends.
     for xa, xb in ((x + corner, x + corner + thickness),
                    (X - corner - thickness, X - corner)):
         for za, zb in ((z + thickness, z + corner), (Z - corner, Z - thickness)):
-            out.append(part((xa, y, za), (xb, Y, zb), material))
+            out.append(make_part((xa, y, za), (xb, Y, zb), material))
     return out
 
 

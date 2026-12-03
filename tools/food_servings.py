@@ -2,6 +2,7 @@
 import json, io, zipfile, copy, os
 from pathlib import Path
 from PIL import Image
+import cafe_drinks
 import tabletop_drinks
 ROOT=Path(__file__).resolve().parents[1]
 RES=ROOT/'src/main/resources'
@@ -233,6 +234,20 @@ def geometry(name,family,im):
 def write(path,data):
     path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
 
+def replace_selected_rows(existing, generated, key, selected):
+    """Replace selected rows in place, drop stale ones, and append new rows in catalog order."""
+    pending = {row[key]: row for row in generated}
+    result = []
+    for row in existing:
+        identifier = row.get(key)
+        if identifier not in selected:
+            result.append(row)
+        elif identifier in pending:
+            result.append(pending.pop(identifier))
+    result.extend(pending.values())
+    return result
+
+
 def generate(writer=None, only=None):
     emit=writer or write
     catalog=ROOT/'tools/food_servings_catalog.json'
@@ -251,21 +266,24 @@ def generate(writer=None, only=None):
         rows.extend({"id":"jugcraft:"+n,"family":"mug"} for n in tabletop_drinks.MUGS if "jugcraft:"+n not in known)
         write(catalog,rows)
     manifest_path=RES/'jugcraft/food_servings.json'
-    manifest=[] if only is None else [r for r in json.loads(manifest_path.read_text()) if r['id'] not in only]
+    manifest=[]
+    aliases=[]
     counts={}
     atlaspath=RES/'assets/minecraft/atlases/blocks.json'
     atlas=json.loads(atlaspath.read_text(encoding='utf-8'))
     prefix='jugcraft:block/food_serving_material/'
-    replacing=None if only is None else {prefix+i.replace(':','/') for i in only}
-    atlas['sources']=[v for v in atlas['sources'] if not (v.get('sprite','').startswith(prefix)
-                       and (replacing is None or v['sprite'] in replacing))]
+    if only is not None:
+        only=set(only)
     for row in rows:
         if only is not None and row['id'] not in only:continue
         item=row['id'];family=row['family'];ref,d,tex,im=source(item)
         ns,n=item.split(':');path='food_serving/'+ns+'/'+n
         sprite='jugcraft:block/food_serving_material/'+ns+'/'+n
-        atlas['sources'].append({'type':'minecraft:single','resource':tex,'sprite':sprite})
-        if family == 'mug':
+        aliases.append({'type':'minecraft:single','resource':tex,'sprite':sprite})
+        if ns == 'jugcraft' and n in cafe_drinks.SERVINGS:
+            m=cafe_drinks.model(n,sprite)
+            elems=m['elements']
+        elif family == 'mug':
             m=tabletop_drinks.model(n,sprite)
             elems=m['elements']
         else:
@@ -292,6 +310,13 @@ def generate(writer=None, only=None):
         emit(RES/'assets/jugcraft/blockstates'/f'{path}.json',{'variants':{f'facing={f}':{'model':'jugcraft:block/'+path,'y':a} for f,a in [('north',0),('east',90),('south',180),('west',270)]}})
         emit(RES/'data/jugcraft/loot_table/blocks'/f'{path}.json',{'type':'minecraft:block','pools':[]})
         counts[family]=counts.get(family,0)+1
+    if only is None:
+        atlas['sources'] = [row for row in atlas['sources'] if not row.get('sprite', '').startswith(prefix)] + aliases
+    else:
+        existing = json.loads(manifest_path.read_text(encoding='utf-8'))
+        manifest = replace_selected_rows(existing, manifest, 'id', only)
+        selected_sprites = {prefix + item.replace(':', '/') for item in only}
+        atlas['sources'] = replace_selected_rows(atlas['sources'], aliases, 'sprite', selected_sprites)
     write(catalog,rows);emit(manifest_path,manifest)
     langpath=RES/'assets/jugcraft/lang/en_us.json'
     lang=json.loads(langpath.read_text(encoding='utf-8'))

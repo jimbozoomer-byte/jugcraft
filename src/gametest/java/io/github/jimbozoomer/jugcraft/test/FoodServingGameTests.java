@@ -99,6 +99,61 @@ public final class FoodServingGameTests {
         h.succeed();
     }
 
+    @GameTest(maxTicks=40)
+    public void cafeDrinksServeAndReturnFromTheCounter(GameTestHelper h) {
+        var level = h.getLevel();
+        var player = h.makeMockServerPlayerInLevel();
+        player.setGameMode(GameType.SURVIVAL);
+        var floor = h.absolutePos(new BlockPos(3, 1, 3));
+        var pos = floor.above();
+        level.setBlock(floor, Blocks.SPRUCE_PLANKS.defaultBlockState(), Block.UPDATE_ALL);
+        player.setPos(floor.getX() + .5, pos.getY(), floor.getZ() + 3);
+        var counterHit = new BlockHitResult(Vec3.atCenterOf(floor).add(0, .5, 0), Direction.UP, floor, false);
+        var drinkHit = new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false);
+        for (String name : List.of("mulled_cider", "pumpkin_spice_latte", "mint_tea", "pocket_egg_nog")) {
+            var id = net.minecraft.resources.Identifier.fromNamespaceAndPath("jugcraft", name);
+            var item = BuiltInRegistries.ITEM.getValue(id);
+            boolean cider = name.equals("mulled_cider");
+            var blockId = cider ? id : id.withPath("food_serving/jugcraft/" + name);
+            var block = BuiltInRegistries.BLOCK.getValue(blockId);
+            h.assertTrue(item != Items.AIR && block != Blocks.AIR, "Registered item and serving: " + id);
+
+            var order = new ItemStack(item);
+            if (!cider) order.set(DataComponents.CUSTOM_NAME, Component.literal("Counter order"));
+            player.setItemInHand(InteractionHand.MAIN_HAND, order.copy());
+            player.setShiftKeyDown(true);
+            player.gameMode.useItemOn(player, level, player.getMainHandItem(), InteractionHand.MAIN_HAND, counterHit);
+            var placed = level.getBlockState(pos);
+            h.assertTrue(placed.is(block) && player.getMainHandItem().isEmpty(), id + " places one serving");
+            h.assertTrue(placed.getValue(PlacedDishBlock.FACING) == player.getDirection().getOpposite(),
+                    id + " faces the player who placed it");
+            if (cider) {
+                for (Direction facing : Direction.Plane.HORIZONTAL) {
+                    var bounds = placed.setValue(PlacedDishBlock.FACING, facing).getShape(level, pos).bounds();
+                    boolean across = facing.getAxis() == Direction.Axis.Z;
+                    h.assertTrue(bounds.minX == (across ? 4 : 5) / 16.0 && bounds.maxZ == (across ? 11 : 12) / 16.0
+                            && bounds.maxY == 7.5 / 16.0, "The cider tankard's outline follows its handle: " + facing);
+                }
+            }
+            player.setShiftKeyDown(false);
+            player.gameMode.useItemOn(player, level, ItemStack.EMPTY, InteractionHand.MAIN_HAND, drinkHit);
+            var recovered = player.getMainHandItem();
+            h.assertTrue(level.getBlockState(pos).isAir() && recovered.getCount() == 1
+                    && ItemStack.isSameItemSameComponents(order, recovered), id + " returns the original serving");
+            if (name.equals("pocket_egg_nog")) {
+                h.assertTrue(recovered.get(DataComponents.FOOD).nutrition() == 6, "Egg nog keeps its native food value");
+            } else {
+                var effect = cider ? MobEffects.REGENERATION : MobEffects.SPEED;
+                player.removeEffect(effect);
+                var remainder = recovered.finishUsingItem(level, player);
+                var dose = player.getEffect(effect);
+                h.assertTrue(remainder.is(Items.GLASS_BOTTLE) && remainder.getCount() == 1 && dose != null
+                        && dose.getDuration() == (cider ? 15 : 30) * 20, id + " keeps its native bottle and drink effect");
+            }
+        }
+        h.succeed();
+    }
+
     @GameTest(maxTicks=30)
     public void breakAndSupportLossDropOnce(GameTestHelper h) {
         var level=h.getLevel();var floor=h.absolutePos(new BlockPos(3,1,3));var at=floor.above();

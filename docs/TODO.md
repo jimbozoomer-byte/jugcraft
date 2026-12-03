@@ -3,7 +3,8 @@
 ## December 2 — Tabletop food and drinks
 
 - [x] **Hot chocolate and coffee mugs.** The Cooking Pot Hot Cocoa has a modeled blue glass handle and two marshmallows. Coffee, dark coffee, iced coffee, beer and the empty mug can all be set on a tabletop and picked up. [Models, recipe and controls](features/placed-food-remodels.md#tabletop-drinks)
-- [ ] **Remodel drinks still served as flat icons or generic bottles.** Start with mulled cider, pumpkin spice latte, mint tea and pocket eggnog. Follow with creamy corn drink, melon juice, milk, orange juice and lemonade. Compare each placed vessel with its own item illustration. Review the separately bottled Cavern Hot Chocolate alongside them.
+- [x] **Model four seasonal café drinks.** Mulled Cider has a blue glass handle and an apple slice, Pumpkin Spice Latte comes in a round flask, Mint Tea has a tall corked bottle, and the Mug of Egg Nog comes in a square white cup. [Recipes and tabletop controls](features/placed-food-remodels.md#seasonal-café-drinks)
+- [ ] **Remodel the remaining tabletop drinks.** Start with creamy corn drink, melon juice, milk, orange juice and lemonade. Compare each vessel with its inventory illustration. Review the separately bottled Cavern Hot Chocolate alongside them.
 - [ ] **Remodel individual bakery and café foods.** Start with honey cookies, sweet berry cookies and the apple cider doughnut, then dumplings, corn dogs and barbecue sticks. Match the single cookies to the assorted cookie plate. Review the remaining [placed-food catalog](../tools/food_servings_catalog.json) in batches using the [food modeling guide](FOOD_MODELS.md), including every facing and an underside view.
 
 ## December 2 — Player-reported bugs

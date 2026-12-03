@@ -134,3 +134,24 @@ The shared vessel, handle, surface and toppings are in `tools/tabletop_drinks.py
 The six mugs were photographed together in Minecraft 26.3. The client also photographed Hot Cocoa up close, across four horizontal facings and from below a glass shelf. The server tested placing each industrial mug, taking back its named contents, drinking it and receiving its normal effect and empty vessel. All 413 catalog entries passed the existing place-and-pick-up test. The reviewed build combined the December 2 release with the changed runtime resources and compiled classes.
 
 ![Six mugs on a two-tier spruce counter in Minecraft](../images/tabletop_drinks_counter.png)
+
+## Seasonal café drinks
+
+Set these four drinks on a solid counter with a crouching use. Use an empty main hand to take one back. Existing placed drinks in saved worlds use the new models. OpenAI Codex (GPT-6) implemented this set.
+
+| Drink | Where to make it | Ingredients for one serving |
+| --- | --- | --- |
+| Mulled Cider | Cooking Pot, 10 seconds | 1 Sparkling Cider and 1 Mulling Spices |
+| Pumpkin Spice Latte | Shapeless crafting | 1 milk bucket, 1 pumpkin, 1 sugar, 1 cocoa bean and 1 glass bottle |
+| Mint Tea | Cooking Pot, 10 seconds | 1 glass bottle, 2 mint and 1 sugar |
+| Mug of Egg Nog | Shapeless crafting | 1 milk bucket, 1 egg and 1 sugar |
+
+Cider gives Regeneration I for 15 seconds. Latte and tea give Speed I for 30 seconds. All three return a glass bottle after drinking. The Mug of Egg Nog restores six hunger points when eaten.
+
+![From left, mulled cider, pumpkin spice latte, mint tea and eggnog on a café counter in Minecraft](../images/seasonal_cafe_drinks.png)
+
+### Artwork
+
+The mulled cider follows the owner's apple cider drawing. The latte follows the amber flask painted in `tools/decor13_textures.py`. The tea follows the green bottle painted in `tools/herb_textures.py`. The white handled eggnog mug follows the owner's pocket-pet item illustration. Each tabletop vessel uses separate 16 × 16 top and side paintings. The shared model and texture definitions for these four servings live in `tools/cafe_drinks.py`.
+
+The Minecraft 26.3 Survival test set down and retrieved all four drinks, checked their contents, and checked the cider tankard's outline after rotation. The client photographed all four at normal scale and up close, then all sixteen combinations of drink and facing on a glass shelf and from underneath.

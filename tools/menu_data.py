@@ -157,9 +157,11 @@ TEMPLATES = {"bowl": bowl, "plate": plate, "stack": stack, "flat": flat, "stand"
 
 
 def dish_model(name):
-    if name == "hot_cocoa":
-        from tabletop_drinks import model as drink_model
-        texture = rid("block/menu/hot_cocoa")
+    if name in ("hot_cocoa", "mulled_cider"):
+        import cafe_drinks
+        import tabletop_drinks
+        drink_model = cafe_drinks.model if name == "mulled_cider" else tabletop_drinks.model
+        texture = rid(f"block/menu/{name}")
         mug = drink_model(name, texture)
         mug["textures"]["dish"] = texture
         return mug

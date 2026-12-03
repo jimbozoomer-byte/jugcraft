@@ -71,7 +71,7 @@ public final class MenuDishes {
 			new Dish("pumpkin_soup", DishShape.BOWL),
 			new Dish("cabbage_rolls", DishShape.FLAT),
 			new Dish("roasted_corn", DishShape.FLAT),
-			new Dish("mulled_cider", DishShape.STAND),
+			new Dish("mulled_cider", DishShape.TANKARD),
 			new Dish("popcorn", DishShape.BOX),
 			new Dish("cooked_rice", DishShape.BOWL),
 			new Dish("fried_rice", DishShape.BOWL),

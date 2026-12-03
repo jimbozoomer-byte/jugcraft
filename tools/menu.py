@@ -109,7 +109,7 @@ PETS = {
 RESTYLED = {"onion_soup": "onion_soup", "vegetable_soup": "vegetable_soup", "pumpkin_soup": "pumpkin_soup",
             "cabbage_rolls": "cabbage_rolls", "roasted_corn": "grilled_corn", "mulled_cider": "apple_cider"}
 RESTYLED_MODELS = {"onion_soup": ["bowl"], "vegetable_soup": ["bowl"], "pumpkin_soup": ["bowl"], "cabbage_rolls": ["flat"],
-                   "roasted_corn": ["flat"], "mulled_cider": ["stand"], "popcorn": ["box"]}
+                   "roasted_corn": ["flat"], "mulled_cider": ["tankard"], "popcorn": ["box"]}
 # Roasted Corn now gives its cob back too.
 COB_FOODS = ["roasted_corn", "boiled_corn"]
 COB = "corncob"
