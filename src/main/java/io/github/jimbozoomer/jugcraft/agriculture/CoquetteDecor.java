@@ -66,6 +66,35 @@ final class CoquetteDecor {
         ChristmasFurnishings.register("coquette_angel_chimes", Blocks.CLAY, Chimes::new);
         piece("bonbon_tray", Blocks.CLAY, Mount.SURFACE, 1.8, 0, 2.5, 14.2, 9, 13.5);
         piece("fireside_cushion", wool, Mount.SURFACE, 1.3, 0, 2.6, 14.7, 4.5, 13.7);
+
+        ChristmasFurnishings.register("coquette_pink_christmas_tree", wood, BlushFir.Parlor::new);
+        ChristmasFurnishings.register("coquette_grand_pink_christmas_tree", wood, BlushFir.Grand::new);
+        piece("rocking_horse", wood, Mount.SURFACE, 0,0,5,16,13,11);
+        piece("porcelain_fawn", Blocks.CLAY, Mount.SURFACE, 3,0,4,14,15,10);
+        piece("ribbon_teddy", wool, Mount.SURFACE, 3,0,4,13,13,11);
+        piece("sugarplum_dancer", Blocks.CLAY, Mount.SURFACE, 3,0,3,13,16,13);
+        ChristmasFurnishings.register("coquette_winter_carousel", wood, p -> new MusicBox(p, true));
+        piece("pink_poinsettia", Blocks.CLAY, Mount.SURFACE, 2,0,2,14,11,14);
+        piece("macaron_tree", Blocks.CLAY, Mount.SURFACE, 2,0,2,14,13,14);
+        piece("strawberry_showcake", Blocks.CLAY, Mount.SURFACE, 2,0,2,14,9,14);
+        piece("gift_sleigh", wood, Mount.SURFACE, 0,0,3,15,10,12);
+        piece("heart_wreath", wool, Mount.WALL, 1,1,11,15,15,16);
+        piece("ribbon_festoon", wool, Mount.WALL, 0,4,12,16,15,16);
+        piece("bow_mirror", Blocks.GLASS, Mount.WALL, 2,1,12,14,16,16);
+        piece("heart_mittens", wool, Mount.WALL, 2,1,13,14,16,16);
+        piece("ribbon_skates", wool, Mount.WALL, 0,1,13,16,16,16);
+        piece("gilt_star", Blocks.CLAY, Mount.BRANCH, 3,1,6,13,16,9);
+        ChristmasFurnishings.register("coquette_sleigh_bells", Blocks.CLAY,
+                p -> new Chimes(p, 2.6,2.6,5,13.4,16,11));
+        piece("crystal_icicles", Blocks.GLASS, Mount.BRANCH, 4,0,3,12,16,12);
+        lamp("snow_cottage", Mount.SURFACE, 2,0,2,14,11,14);
+        lamp("peppermint_lantern", Mount.SURFACE, 4,0,4,12,15,12);
+        lamp("pearl_chandelier", Mount.BRANCH, 1,1,1,15,16,15);
+    }
+
+    private static void lamp(String name, Mount mount, double... bounds) {
+        ChristmasFurnishings.register("coquette_" + name, Blocks.GLASS,
+                p -> new Lamp(mount == Mount.SURFACE ? p : p.noCollision(), mount, bounds));
     }
 
     private static void piece(String name, Block material, Mount mount, double... bounds) {
@@ -123,6 +152,30 @@ final class CoquetteDecor {
                 BlockPos pos, Direction side, BlockPos neighborPos, BlockState neighbor, RandomSource random) {
             if (side == support(state) && !state.canSurvive(level, pos)) return Blocks.AIR.defaultBlockState();
             return super.updateShape(state, level, ticks, pos, side, neighborPos, neighbor, random);
+        }
+    }
+
+    private static final class Lamp extends Piece {
+        private static final BooleanProperty LIT = BlockStateProperties.LIT;
+
+        Lamp(Properties props, Mount mount, double[] bounds) {
+            super(props.sound(SoundType.LANTERN).lightLevel(s -> s.getValue(LIT) ? 12 : 0), mount, bounds);
+            registerDefaultState(defaultBlockState().setValue(LIT, true));
+        }
+
+        @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+            super.createBlockStateDefinition(builder);
+            builder.add(LIT);
+        }
+
+        @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+            if (!player.mayBuild() || !player.getMainHandItem().isEmpty()) return InteractionResult.PASS;
+            if (!level.isClientSide()) {
+                if (!level.setBlockAndUpdate(pos, state.cycle(LIT))) return InteractionResult.FAIL;
+                level.playSound(null, pos, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, .32F, state.getValue(LIT) ? .8F : 1.2F);
+                level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
+            }
+            return InteractionResult.SUCCESS;
         }
     }
 
@@ -257,8 +310,16 @@ final class CoquetteDecor {
         private static final int[] BEATS = {5, 5, 8, 5, 5, 8, 6};
         private static final IntegerProperty NOTE = IntegerProperty.create("note", 0, NOTES.length - 1);
 
-        MusicBox(Properties props) {
-            super(props, Mount.SURFACE, 2.5, 0, 3.5, 15.5, 9, 13);
+        // Opening phrase of Deck the Halls. Both melodies use the same eight note states.
+        private static final int[] CAROL = {7, 5, 4, 2, 0, 2, 4, 0};
+        private static final int[] RHYTHM = {9, 3, 6, 6, 6, 6, 6};
+        private final boolean carousel;
+
+        MusicBox(Properties props) { this(props, false); }
+
+        MusicBox(Properties props, boolean carousel) {
+            super(props, Mount.SURFACE, carousel ? new double[]{1,0,1,15,16,15} : new double[]{2.5,0,3.5,15.5,9,13});
+            this.carousel = carousel;
             registerDefaultState(defaultBlockState().setValue(NOTE, 0));
         }
 
@@ -268,11 +329,11 @@ final class CoquetteDecor {
         }
 
         private void play(BlockState state, ServerLevel level, BlockPos pos, int index) {
-            float pitch = (float) Math.pow(2, NOTES[index] / 12.0);
-            level.playSound(null, pos, SoundEvents.NOTE_BLOCK_HARP.value(), SoundSource.BLOCKS, .6F, pitch);
+            float pitch = (float) Math.pow(2, (carousel ? CAROL : NOTES)[index] / 12.0);
+            level.playSound(null, pos, (carousel ? SoundEvents.NOTE_BLOCK_CHIME : SoundEvents.NOTE_BLOCK_HARP).value(), SoundSource.BLOCKS, .6F, pitch);
             int next = (index + 1) % NOTES.length;
             level.setBlock(pos, state.setValue(NOTE, next), Block.UPDATE_CLIENTS);
-            if (next != 0) level.scheduleTick(pos, this, BEATS[index]);
+            if (next != 0) level.scheduleTick(pos, this, (carousel ? RHYTHM : BEATS)[index]);
         }
 
         @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
@@ -288,7 +349,11 @@ final class CoquetteDecor {
     }
 
     private static final class Chimes extends Piece {
-        Chimes(Properties props) { super(props.noCollision().sound(SoundType.LANTERN), Mount.BRANCH, 4.5, 1.7, 5.8, 11.5, 16, 10.3); }
+        Chimes(Properties props) { this(props, 4.5, 1.7, 5.8, 11.5, 16, 10.3); }
+
+        Chimes(Properties props, double... bounds) {
+            super(props.noCollision().sound(SoundType.LANTERN), Mount.BRANCH, bounds);
+        }
 
         @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
             if (!player.getMainHandItem().isEmpty()) return InteractionResult.PASS;

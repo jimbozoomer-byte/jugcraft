@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "jugcraft:coquette_pink_christmas_tree",
+    "minecraft:spruce_sapling",
+    "minecraft:spruce_sapling",
+    "minecraft:pink_wool",
+    "minecraft:gold_ingot",
+    "minecraft:glowstone_dust",
+    "minecraft:white_carpet",
+    "minecraft:paper"
+  ],
+  "result": {
+    "id": "jugcraft:coquette_grand_pink_christmas_tree",
+    "count": 1
+  }
+}
