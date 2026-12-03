@@ -18,6 +18,7 @@ import net.minecraft.world.level.levelgen.presets.WorldPresets;
 /** Enter the real dimension in a disposable world, then photograph it at shop and skyline distances. */
 public final class MeridianReview implements FabricClientGameTest {
     @Override public void runTest(ClientGameTestContext context) {
+        if (MeridianRestartReview.requested(context)) return;
         try (var world=context.worldBuilder().adjustSettings(settings -> {
             for (var preset:settings.getNormalPresetList()) {
                 if (preset.preset().is(WorldPresets.FLAT)) settings.setWorldType(preset);
