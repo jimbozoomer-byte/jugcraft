@@ -7,6 +7,8 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.minecraft.client.gui.screens.worldselection.WorldCreationUiState;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Blocks;
 
 /** Real-client views for review; these are not human playtest evidence. */
@@ -59,8 +61,8 @@ public final class AcademyClientGameTests implements FabricClientGameTest {
 			// Verify received geometry across every wing and the roof, rather than unrelated view-distance corners.
 			context.waitFor(c -> c.level != null
 					&& c.level.getBlockState(new BlockPos(68, 248, 160)).is(Blocks.POLISHED_ANDESITE)
-					&& c.level.getBlockState(new BlockPos(27, 248, 76)).is(Blocks.POLISHED_DIORITE)
-					&& c.level.getBlockState(new BlockPos(109, 248, 92)).is(Blocks.POLISHED_DIORITE)
+					&& c.level.getBlockState(new BlockPos(27, 248, 76)).is(BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace("red_terracotta")))
+					&& c.level.getBlockState(new BlockPos(109, 248, 92)).is(BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace("cyan_terracotta")))
 					&& !c.level.getBlockState(new BlockPos(68, 248, 33)).isAir()
 					&& c.level.getBlockState(new BlockPos(112, 248, 34)).is(Blocks.POLISHED_DIORITE)
 					&& c.level.getBlockState(new BlockPos(150, 248, 34)).is(Blocks.DARK_OAK_PLANKS)
@@ -155,6 +157,30 @@ public final class AcademyClientGameTests implements FabricClientGameTest {
 			context.takeScreenshot("jugcraft_academy_midden_forge");
 			view(context, server, 71, 244, 69, 155, 5);
 			context.takeScreenshot("jugcraft_academy_echo_chamber");
+			view(context,server,29.8,249.2,76.4,26,9);
+			context.takeScreenshot("college_supper_room");
+			view(context,server,32.6,249,75.7,156,9);
+			context.takeScreenshot("college_writing_room");
+			view(context,server,22.5,259,81,180,37);
+			context.takeScreenshot("college_stair_landing");
+			view(context,server,25.5,258,74.8,180,17);
+			context.takeScreenshot("college_bedroom");
+			view(context,server,27,267,76.8,169,9);
+			context.takeScreenshot("college_reading_loft");
+			view(context,server,109,267,92.8,169,9);
+			context.takeScreenshot("college_herb_loft");
+			view(context,server,105,249,94.3,90,13);
+			context.takeScreenshot("college_botany");
+			view(context,server,110,249.5,93.1,0,20);
+			context.takeScreenshot("college_balance");
+			view(context,server,111,269,88,-35,34);
+			context.takeScreenshot("college_loft_rail");
+			view(context,server,27.5,268,78,180,0);
+			context.takeScreenshot("college_gable");
+			view(context,server,27.5,258,76.7,0,2);
+			context.takeScreenshot("college_landing_study");
+			view(context,server,122,282,108,144,27);
+			context.takeScreenshot("college_glasshouse");
 			server.runCommand("forceload remove 0 0 176 161");
 			context.getInput().pressKey(options -> options.keyToggleGui);
 		}

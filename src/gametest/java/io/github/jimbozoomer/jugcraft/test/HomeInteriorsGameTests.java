@@ -40,6 +40,49 @@ public final class HomeInteriorsGameTests {
                 new BlockHitResult(Vec3.atCenterOf(absolute),Direction.UP,absolute,false));
     }
 
+    @GameTest(maxTicks = 60)
+    public void collegeStudyFurniture(GameTestHelper h) {
+        BlockPos at = new BlockPos(2,2,2);
+        var p = player(h,at.south(2));
+        var abs = h.absolutePos(at);
+        h.setBlock(at.below(),Blocks.OAK_PLANKS);
+        int books = 0;
+        for (String name : new String[]{"college_archive_drawers","college_herb_drawers","college_dorm_trunk"}) {
+            p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(block(name)));
+            use(h,p,at.below());
+            var cabinet = (KitchenCabinetBlockEntity) h.getLevel().getBlockEntity(abs);
+            h.assertTrue(cabinet!=null,name+" places with storage");
+            cabinet.setItem(0,new ItemStack(Items.BOOK,2));
+            use(h,p,at);
+            h.assertTrue(h.getBlockState(at).getValue(BlockStateProperties.OPEN),name+" opens");
+            p.closeContainer();
+            h.assertTrue(!h.getBlockState(at).getValue(BlockStateProperties.OPEN),name+" closes");
+            p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.IRON_AXE));
+            p.gameMode.destroyBlock(abs);
+            books += 2;
+            var drops = h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+                    new net.minecraft.world.phys.AABB(abs).inflate(2));
+            h.assertTrue(drops.stream().filter(d -> d.getItem().is(Items.BOOK))
+                    .mapToInt(d -> d.getItem().getCount()).sum()==books,name+" returns contents once");
+            h.assertTrue(drops.stream().filter(d -> d.getItem().is(block(name).asItem()))
+                    .mapToInt(d -> d.getItem().getCount()).sum()==1,name+" drops once");
+        }
+        p.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
+        for (String name : new String[]{"college_reading_lamp","college_rune_lamp","college_brazier"}) {
+            h.setBlock(at,block(name));
+            int initial = h.getBlockState(at).getLightEmission();
+            use(h,p,at);
+            h.assertTrue((initial==0)!=(h.getBlockState(at).getLightEmission()==0),name+" toggles light");
+            use(h,p,at);
+            h.assertTrue(initial==h.getBlockState(at).getLightEmission(),name+" restores light");
+        }
+        h.setBlock(at,block("college_reading_chair"));
+        use(h,p,at);
+        h.assertTrue(p.getVehicle() instanceof Seat,"A reader can sit down");
+        p.stopRiding();
+        h.succeed();
+    }
+
     @GameTest(maxTicks = 40)
     public void gramophoneAcceptsAndEjectsARealDisc(GameTestHelper h) {
         BlockPos pos = new BlockPos(2,2,2);

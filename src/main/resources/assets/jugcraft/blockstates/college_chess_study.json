@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/home/college_chess_study"
+    },
+    "facing=east": {
+      "model": "jugcraft:block/home/college_chess_study",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/home/college_chess_study",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/home/college_chess_study",
+      "y": 270
+    }
+  }
+}

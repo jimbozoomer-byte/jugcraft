@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:oak_slab",
+    "minecraft:oak_slab",
+    "minecraft:iron_nugget",
+    "minecraft:poppy",
+    "minecraft:paper"
+  ],
+  "result": {
+    "id": "jugcraft:college_herb_press",
+    "count": 1
+  }
+}

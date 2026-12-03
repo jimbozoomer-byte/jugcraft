@@ -5017,6 +5017,9 @@
     "jugcraft:meridian_dawn_frieze",
     "jugcraft:meridian_tide_frieze",
     "jugcraft:meridian_eclipse_frieze",
-    "jugcraft:meridian_tower_clock"
+    "jugcraft:meridian_tower_clock",
+    "jugcraft:college_balance",
+    "jugcraft:college_mortar",
+    "jugcraft:college_brazier"
   ]
 }

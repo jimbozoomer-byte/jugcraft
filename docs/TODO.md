@@ -649,7 +649,8 @@ Do not promote each small addition separately. [Release sequence](SERVER_RELEASE
 - [ ] Confirm final combined CI/merge results in the integration PR before promoting artifacts.
 - [ ] Add food-grade phosphoric-acid/cola production separately from industrial acid; extend MMH/methylamine propellant chemistry on shared machinery. These residual draft ideas are not implemented.
 - [ ] Review eight-group fertilizer/legume tuning against existing nitrogen/phosphate tags; retain current behavior until tested.
-- [ ] Finish college room furnishing and stair-edge/railing review, then the larger curriculum/campus plan.
+- [x] [Furnish both college residences](features/frostward-residences.md), repair three stair treads, protect both landings in each tower and add 24 craftable pieces, a reading loft and a glazed herbarium. New placements only.
+- [ ] Review the remaining college wings and stair edges, then continue the larger curriculum and campus plan.
 - [ ] Owner: configure Modrinth Server Project/address, stage files, exercise two-account joins/restart and native updating, choose deployment window and promote the tested release.
 - [ ] Custom JUGCRAFT main menu and main server Play button: wait until owner is awake, as requested.
 

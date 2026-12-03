@@ -82,6 +82,8 @@ class AcademyTests(unittest.TestCase):
         # new academy station, reward block or owned progression object.
         expected.update("jugcraft:" + colour + "_mum" for colour in ("red", "orange", "yellow", "purple"))
         expected.add("jugcraft:autumn_wreath")
+        from home_college import CATALOG
+        expected.update("jugcraft:"+name for name in CATALOG)
         self.assertEqual({s["id"] for s in self.palette if s["id"].startswith("jugcraft:")}, expected)
         for name, (pos, block) in STATIONS.items():
             self.assertEqual(self.block(pos), block, name)
@@ -130,6 +132,9 @@ class AcademyTests(unittest.TestCase):
                     if p not in visited and stand(p) and (dy <= 0 or free(x, y+2, z)):
                         visited.add(p)
                         queue.append(p)
+        for dx,dz in ((0,0),(82,16)):
+            for x,y,z in ((27,25,76),(27,34,76),(26,43,76),(25,34,74),(29,34,74),(33,34,74)):
+                self.assertIn((x+dx,y,z+dz),visited,"Residence landing or bedroom is cut off")
         for name, pos in ROOMS.items():
             self.assertTrue(pos in visited, f"Unreachable room: {name} at {pos}")
         for pos in ((105, 35, 34), (112, 35, 27), (119, 35, 34)):
@@ -138,6 +143,37 @@ class AcademyTests(unittest.TestCase):
             x, y, z = pos
             self.assertTrue(any((x+dx, y, z+dz) in visited
                                 for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1))), name)
+
+    def test_herbarium_has_a_roof_and_both_studies_have_exits(self):
+        for x in range(21,34):
+            for z in range(70,83):
+                self.assertIn(self.block((x+82,52-abs(x-27),z+16)),
+                              ("minecraft:light_blue_stained_glass","minecraft:waxed_weathered_cut_copper"))
+        for dx,dz in ((0,0),(82,16)):
+            for x,z in ((22,70),(32,82)):
+                for y in (43,44,45):
+                    self.assertEqual(self.block((x+dx,y,z+dz)),"minecraft:air")
+
+    def test_college_furniture_and_stair_openings(self):
+        for pos in self.cells:
+            if not self.block(pos).startswith("jugcraft:college_"): continue
+            x,y,z=pos
+            self.assertNotEqual(self.block((x,y-1,z)),"minecraft:air",pos)
+        for dx,dz in ((0,0),(82,16)):
+            for x,y,z,step in ((22,25,71,1),(32,34,80,-1)):
+                for i in range(9):
+                    for j in range(-1,2):
+                        at=(x+dx+j,y+i,z+dz+i*step)
+                        self.assertEqual(self.block(at),"minecraft:spruce_stairs",at)
+                        for h in (1,2):
+                            self.assertEqual(self.block((at[0],at[1]+h,at[2])),"minecraft:air",at)
+                for i in (5,6,7):
+                    for side in (-2,2):
+                        at=(x+dx+side,y+9,z+dz+i*step)
+                        self.assertNotEqual(self.block(at),"minecraft:air",at)
+                for j in range(-1,2):
+                    at=(x+dx+j,y+9,z+dz+4*step)
+                    self.assertNotEqual(self.block(at),"minecraft:air",at)
 
     def test_beds_and_signs_have_support(self):
         for (x, y, z), s in self.cells.items():

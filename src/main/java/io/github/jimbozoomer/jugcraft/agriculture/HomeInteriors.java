@@ -87,6 +87,7 @@ public final class HomeInteriors {
         pantry("oak_file_drawers",Blocks.OAK_PLANKS);
         pantry("ebony_file_drawers",Blocks.DARK_OAK_PLANKS);
         cabinet("cream_office_drawers",Blocks.BIRCH_PLANKS);
+        college();
         piece("desk_globe",Blocks.TERRACOTTA,3.9,0,3.9,12.1,10.54,12.1);
         piece("office_sprout",Blocks.OAK_PLANKS,4,0,5,12,12.5,11);
         ChristmasFurnishings.register("walnut_coat_tree",Blocks.DARK_OAK_PLANKS,p -> new Upright(p,
@@ -239,6 +240,34 @@ public final class HomeInteriors {
 
     private static Block block(String name) {
         return BuiltInRegistries.BLOCK.getValue(Jugcraft.id(name));
+    }
+
+    private static void college() {
+        Block oak=Blocks.DARK_OAK_PLANKS;
+        piece("college_writing_desk",oak,0,0,0,16,16,16);
+        ChristmasFurnishings.register("college_reading_chair",oak,p -> new Chair(p,8,
+                new double[]{1,0,1.5,15,8,14.5},new double[]{1,8,11.5,15,16,15}));
+        switched("college_reading_lamp",13,3,0,4,13,12.5,12);
+        switched("college_rune_lamp",11,3,0,3,13,15,13);
+        ChristmasFurnishings.register("college_brazier",Blocks.STONE_BRICKS,p -> new ToggleLight(
+                p.lightLevel(s -> s.getValue(BlockStateProperties.LIT) ? 13 : 0),true,1,0,1,15,11,15));
+        for (String k:new String[]{"archive_drawers","herb_drawers","dorm_trunk"}) cabinet("college_"+k,oak);
+        piece("college_quill_set",oak,2,0,2,14,13,14);
+        piece("college_illuminated_book",oak,1.5,0,1,14.5,1.5,13);
+        piece("college_scroll_rack",oak,1,0,1,15,10.5,14);
+        piece("college_book_cradle",oak,1,0,2,15,8,14);
+        piece("college_specimen_case",oak,1.5,0,2.5,14.5,12.5,13.5);
+        piece("college_field_lens",oak,2,0,2.5,14,7,13.5);
+        piece("college_herb_press",oak,1,0,1,15,5.5,13);
+        piece("college_cuttings",oak,1,0,4,15,14.5,12);
+        piece("college_balance",Blocks.GOLD_BLOCK,.4,0,4,15.6,15,12);
+        piece("college_mortar",Blocks.CALCITE,3,0,3,13,12.5,13);
+        piece("college_vials",oak,1,0,5,15,10,11);
+        piece("college_folded_robes",oak,2,0,3,14,6.6,13);
+        piece("college_slippers",oak,3,0,3.5,13,3.6,12.5);
+        piece("college_washstand",oak,0,0,0,16,16,16);
+        piece("college_porridge",oak,.5,0,2.5,15.5,4.8,13.5);
+        piece("college_chess_study",oak,1.5,0,1.5,14.5,5,14.5);
     }
 
     private static void piece(String name, Block material, double... bounds) {
