@@ -86,7 +86,9 @@ def jugcraft_fences():
 def blocks():
     """Every block in #jugcraft:connects_diagonally, as IDs."""
     return ([f"minecraft:{name}" for name in VANILLA_FENCES + VANILLA_PANES + list(VANILLA_BARS) + VANILLA_WALLS]
-            + [f"{MOD}:{name}" for name in jugcraft_fences() + JUGCRAFT_WALLS + JUGCRAFT_PANES])
+            + [f"{MOD}:{name}" for name in jugcraft_fences() + JUGCRAFT_WALLS + JUGCRAFT_PANES]
+            # Home interiors emits its own arms after the main diagonal pass.
+            + [f"{MOD}:college_balustrade", f"{MOD}:college_ivory_rail"])
 
 
 # ---------------------------------------------------------------- arm geometry (the north-east arm)

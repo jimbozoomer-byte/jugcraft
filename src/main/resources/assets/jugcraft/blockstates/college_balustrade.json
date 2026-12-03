@@ -39,6 +39,41 @@
         "model": "jugcraft:block/home/college_balustrade_side",
         "y": 270
       }
+    },
+    {
+      "apply": {
+        "model": "jugcraft:block/diagonal/college_balustrade"
+      },
+      "when": {
+        "north_east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jugcraft:block/diagonal/college_balustrade",
+        "y": 90
+      },
+      "when": {
+        "south_east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jugcraft:block/diagonal/college_balustrade",
+        "y": 180
+      },
+      "when": {
+        "south_west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jugcraft:block/diagonal/college_balustrade",
+        "y": 270
+      },
+      "when": {
+        "north_west": "true"
+      }
     }
   ]
 }

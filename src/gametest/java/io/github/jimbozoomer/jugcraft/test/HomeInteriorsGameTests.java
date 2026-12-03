@@ -56,6 +56,14 @@ public final class HomeInteriorsGameTests {
         h.setBlock(pair,Blocks.AIR);
         h.assertTrue(!level.getBlockState(pos).getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.EAST),
                 "Removal clears the arm");
+        var diagonal=pair.north();
+        h.setBlock(diagonal,block("college_ivory_rail"));
+        h.assertTrue(io.github.jimbozoomer.jugcraft.diagonal.DiagonalConnections.mask(h.getBlockState(p))!=0
+                && io.github.jimbozoomer.jugcraft.diagonal.DiagonalConnections.mask(h.getBlockState(diagonal))!=0,
+                "Both styles join across an open diagonal");
+        h.setBlock(diagonal,Blocks.AIR);
+        h.assertTrue(io.github.jimbozoomer.jugcraft.diagonal.DiagonalConnections.mask(h.getBlockState(p))==0,
+                "Removing the ivory post clears the diagonal");
         h.succeed();
     }
 

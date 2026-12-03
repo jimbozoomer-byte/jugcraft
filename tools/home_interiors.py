@@ -226,6 +226,13 @@ def generate(write, assets, data):
         state = states(name,family)
         refs=(part["apply"] for part in state["multipart"]) if "multipart" in state else state["variants"].values()
         assert all(v["model"].removeprefix(home_art.ROOT) in pieces for v in refs)
+        if family=="balustrade":
+            import diagonal_connections as diagonal
+            side=name+"_side"
+            arm="jugcraft:block/diagonal/"+name
+            write(assets/"models/block/diagonal"/filename,{"parent":home_art.ROOT+side,
+                  "elements":diagonal.turned(pieces[side]["elements"])})
+            state["multipart"]+=diagonal.diagonal_parts(arm)
         write(assets/"blockstates"/filename,state)
         item = ref(name+"_lit" if family=="fire" else name)
         drops = loot(name)

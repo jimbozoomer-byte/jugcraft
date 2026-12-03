@@ -1,5 +1,10 @@
 # Jugcraft TODO
 
+## December 3 — College, Clockwork Elves and wildlife
+
+- [x] Build the [175-piece collection and its playable rooms](features/dec03-building-guide.md), six faculty, three market traders, Star Husbandry and the wildlife changes. The guide links the individual feature records.
+- [ ] Review the rooms, rewards, audio and multiplayer behavior with the owner. Plan a separate matched client and server release. Keep existing builds intact.
+
 ## December 3 — Local build review
 
 - [x] Build the mod and check the combined furniture, food, Santa and Nutcracker changes in a disposable world. All 26 selected server tests passed together with the packaged mod. The [room guide](features/home-interiors.md), [food guide](features/placed-food-remodels.md), [Santa flight](features/santa-flights.md), [Nutcracker uniform](features/winter-building-kits.md#giant-nutcracker-soldier), [updater](features/direct-player-updater.md) and [model repairs](features/dec03-model-repairs.md) have actual Minecraft pictures.
@@ -557,7 +562,8 @@ the [validation record](features/jimtafacts-integration.md) is the current evide
 - [ ] Validate the local lathe, boats, luminator, fluid regulator/distributor, solar distiller/steam condenser, four transformers, magnetizer, personal safe, barter/charging stations, six animated engines/dynamo, original glass tank/pump and configurable chute. Original supplied art and recovered geometry are used; combined compilation/gameplay/visual tests have not run.
 - [ ] Validate original-art charging/programming tables, advanced crafting table, manual forge hammer/wire cutters, portable toolbox, finite brewing barrel, fourteen cable families, six terraformer plans, biogas jetpack and construction-foam backpack together. Implementation and conservation scenarios are local; no tests have run for this continuation.
 - [x] Implement the 39 native transport variants, including obsidian collection, stripes placement/breaking, resource-specific lapis/daizuli/emzuli routes and filtered wooden item/fluid extraction. Original textures, directional collars, cargo/sample separation and bounded scans are local. This is native instantaneous transport, not the source travelling-item simulation or arbitrary item-use API.
-- [ ] Validate the 39 transport variants (including four independent Emzuli banks), three gate modifiers/parameter editor and five expansions together with lasers, integration tables, 20 robot programs and recovered animated quarry rails/drill. New conservation/filter/parameter tests are authored, not run.
+- [x] Run the 60 required server checks covering the selected computer, transport, robot, paint, workshop table, upgrade and wire fixtures together. See the [December check scope](features/dec03-building-guide.md#workshop-checks). Broader coverage below remains open.
+- [ ] Validate the 39 transport variants (including four independent Emzuli banks), three gate modifiers/parameter editor and five expansions together with lasers, integration tables, 20 robot programs and recovered animated quarry rails/drill. The focused December run covers routing and conservation. Validate the wider combination separately.
 - [ ] Validate the locally implemented construction/paint/scaffold system, seven machine upgrades and fourteen heat/kinetic devices with original wind/water rotors, coolant, two-stage superheated/ordinary steam, 5×5×5 reactor vessel/ports and laser tables. Native boiler headroom interlock replaces source pressure explosions; existing JE/KE systems remain authoritative.
 - [ ] Validate the 23 local computer/terminal/disk/peripheral/turtle entries, source models/animation, wired transfers, paginated printing, linked pockets, 48×24 monitors using the original terminal font, saved programs/integer control flow, bounded speaker clips, loaded cross-dimensional advanced modems and operator-only Command Computers. Full Lua/CraftOS compatibility remains unimplemented; native workshop instructions are explicitly labelled. See [computer scope](features/jimtafacts-computers.md).
 - [ ] Finish combined survival, economy, visuals, multiplayer, save/restart and performance checks; prepare the local owner playtest before release.
@@ -659,7 +665,8 @@ Do not promote each small addition separately. [Release sequence](SERVER_RELEASE
 - [x] Add the apprentice sewing nook, lost glassworker and playable Echo Vault with 18 pieces, plus a carved knuckle for the Hand. See [Frostward secrets](features/frostward-secrets.md) for S03, S04 and S08.
 - [x] Guard public drop-offs on the outer terrace, teaching stairs and upper galleries. See [railings and remaining limits](features/frostward-residences.md#terraces-and-stair-rails).
 - [x] Add the [night garden, sky plates, bridge marks and Augur](features/frostward-secrets.md#sky-and-wind) with 30 craftable pieces, personal journal entries, a private aurora and a new Hall lecture. Covers S05, S10, S11 and S12 on new placements.
-- [ ] Walk the campus in survival, including the generated bridge approach, and continue the larger curriculum plan.
+- [x] Exercise the authored bridge, both sides of the court, Hall lecture route and all four tower stair flights in both directions with a standing Survival player. Add diagonal joins to both College rail styles.
+- [ ] Walk the remaining rooms by hand. Check the bridge-to-terrain transition when terrain-aware placement is implemented. Continue the larger curriculum plan.
 - [ ] Owner: configure Modrinth Server Project/address, stage files, exercise two-account joins/restart and native updating, choose deployment window and promote the tested release.
 - [ ] Custom JUGCRAFT main menu and main server Play button: wait until owner is awake, as requested.
 
