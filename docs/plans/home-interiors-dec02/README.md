@@ -104,27 +104,27 @@ The original PNGs are in the adjacent `references` folder in the order supplied.
 
 [Open image 6 at full size](references/06-living-and-dining.png). Image [7](references/07-tv-corner.png) is a second angle of this same room. Compare the height of the settee, table, radiator and display pedestal against one another.
 
-- [ ] Red gingham settee — a low two-seat couch with rounded blocky arms and checks carried across the cushions.
-- [ ] Loose white throw cushions — two pale square cushions leaning separately against the checked back.
-- [ ] Dining table — thick natural wood top over a painted white apron and legs. Image 7 shows the full length.
-- [ ] Striped dining runner — a pale blue center stripe with narrow red gingham borders, draped over the table end.
-- [ ] Pink-check side table — a low table covered in pink checks near the window.
-- [ ] Divided tabletop tray — shallow pale rim and separate colored compartments on the side table.
-- [ ] Small yellow dish — a distinct low piece beside the tray.
-- [ ] Window bench or low open shelf — broad timber top with a dark open compartment under the center window.
-- [ ] Window-seat cushions — low red and ochre cushions fitted along the sill beside the bench.
-- [ ] White side curtains — gathered fabric tapering down beside the tall windows.
-- [ ] Gold window fringe — individual hanging strands with bead- or light-shaped tips at staggered heights.
-- [ ] Red hanging pull or tassel — a single red accent suspended in front of the center window.
-- [ ] High display ledge — a long plate shelf running above the window trim.
-- [ ] Floral display plates — upright cream plates of different sizes with small painted floral centers.
-- [ ] Shelf tins and containers — little red and gold containers arranged beside the plates.
-- [ ] Vintage wall telephone — wall-mounted wood-toned box, circular dark dial, receiver and lower shelf beneath the flower basket.
-- [ ] Large indoor tree in a white planter — glossy upright foliage and a thick pale pot rim near the window.
-- [ ] Narrow bookcase — a slim dark wood column of books fitted against the window recess.
-- [ ] Knitting basket — a small woven basket that appears to contain yarn and two long needles. Image 7 shows it beside the red cushion.
-- [ ] Glass display case and pedestal — fine dark edges around the glass, a pale top to the stand and a pierced metal-looking base. Image 7 gives the clearest outline.
-- [ ] Patterned display ornament — yellow, cream and brown wing- or lampshade-like form on a narrow stand inside the case. Use both views to settle the silhouette.
+- [x] Red gingham settee — a low two-seat couch with rounded blocky arms and checks carried across the cushions.
+- [x] Loose white throw cushions — two pale square cushions leaning separately against the checked back.
+- [x] Dining table — thick natural wood top over a painted white apron and legs. Image 7 shows the full length.
+- [x] Striped dining runner — a pale blue center stripe with narrow red gingham borders, draped over the table end.
+- [x] Pink-check side table — a low table covered in pink checks near the window.
+- [x] Divided tabletop tray — shallow pale rim and separate colored compartments on the side table.
+- [x] Small yellow dish — a distinct low piece beside the tray.
+- [x] Window bench or low open shelf — broad timber top with a dark open compartment under the center window.
+- [x] Window-seat cushions — low red and ochre cushions fitted along the sill beside the bench.
+- [x] White side curtains — gathered fabric tapering down beside the tall windows.
+- [x] Gold window fringe — individual hanging strands with bead- or light-shaped tips at staggered heights.
+- [x] Red hanging pull or tassel — a single red accent suspended in front of the center window.
+- [x] High display ledge — a long plate shelf running above the window trim.
+- [x] Floral display plates — upright cream plates of different sizes with small painted floral centers.
+- [x] Shelf tins and containers — little red and gold containers arranged beside the plates.
+- [x] Vintage wall telephone — wall-mounted wood-toned box, circular dark dial, receiver and lower shelf beneath the flower basket.
+- [x] Large indoor tree in a white planter — glossy upright foliage and a thick pale pot rim near the window.
+- [x] Narrow bookcase — a slim dark wood column of books fitted against the window recess.
+- [x] Knitting basket — a small woven basket that appears to contain yarn and two long needles. Image 7 shows it beside the red cushion.
+- [x] Glass display case and pedestal — fine dark edges around the glass, a pale top to the stand and a pierced metal-looking base. Image 7 gives the clearest outline.
+- [x] Patterned display ornament — yellow, cream and brown wing- or lampshade-like form on a narrow stand inside the case. Use both views to settle the silhouette.
 
 ## TV corner and tree base
 
@@ -132,13 +132,13 @@ The original PNGs are in the adjacent `references` folder in the order supplied.
 
 [Open image 7 at full size](references/07-tv-corner.png). The shared furnishings are listed under image [6](references/06-living-and-dining.png), the tree under image [2](references/02-christmas-entry.png), and the polka-dot rug under image [1](references/01-fireside.png).
 
-- [ ] Wood-cased CRT television — deep timber casing, dark bezel and a bright vertical color-bar test pattern.
-- [ ] Wooden floor speaker — a tall box with circular drivers beside the television alcove.
-- [ ] Cassette-like wall plaques — two small dark rectangles with different colored strips, mounted one above the other.
-- [ ] Recessed TV and pantry shelving — wooden shelves of books and pantry jars above the TV, sized around the radiator below.
-- [ ] Sunflowers in a rounded gold vase — a freestanding arrangement beside the TV, distinct from the wall planter in image 4.
-- [ ] Wicker tree-base basket — a squared open basket at floor level holding the colored parcels or ornaments beneath the tree.
-- [ ] Colored parcels beneath the tree — red, gold and pale pieces nestled against the wicker rim.
+- [x] Wood-cased CRT television — deep timber casing, dark bezel and a bright vertical color-bar test pattern.
+- [x] Wooden floor speaker — a tall box with circular drivers beside the television alcove.
+- [x] Cassette-like wall plaques — two small dark rectangles with different colored strips, mounted one above the other.
+- [x] Recessed TV and pantry shelving — wooden shelves of books and pantry jars above the TV, sized around the radiator below.
+- [x] Sunflowers in a rounded gold vase — a freestanding arrangement beside the TV, distinct from the wall planter in image 4.
+- [x] Wicker tree-base basket — a squared open basket at floor level holding the colored parcels or ornaments beneath the tree.
+- [x] Colored parcels beneath the tree — red, gold and pale pieces nestled against the wicker rim.
 
 ## Attic bedroom and study
 

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "jugcraft:painted_dining_table",
+    "minecraft:red_carpet",
+    "minecraft:light_blue_dye"
+  ],
+  "result": {
+    "id": "jugcraft:striped_runner_table",
+    "count": 1
+  }
+}

@@ -9,6 +9,8 @@ import home_tree
 import home_hall
 import home_kitchen
 import home_pantry
+import home_lounge
+import home_tv
 from model_writer import FACING_Y
 from santa_table import LOAD_CONDITIONS
 
@@ -17,6 +19,8 @@ CATALOG = {
     **home_hall.CATALOG,
     **home_kitchen.CATALOG,
     **home_pantry.CATALOG,
+    **home_lounge.CATALOG,
+    **home_tv.CATALOG,
     "basket_ribbon_fir": ("Ribbon Fir in a Woven Basket","spruce_sapling spruce_leaves white_wool red_dye gold_nugget wheat","axe",1,"tower3"),
     "divided_light_door": ("Walnut Divided-Light Door","dark_oak_door glass_pane glass_pane","axe",1,"door"),
     "paneled_entry_door": ("Paneled Entry Door","dark_oak_door glass_pane gold_nugget","axe",1,"door"),
@@ -87,6 +91,9 @@ def states(name, family):
                         part = name+"_"+half+"_"+(other if opened else hinge)
                         variants[key] = {"model":home_art.ROOT+part,"y":(FACING_Y[facing]+(turn if opened else 0))%360}
         return {"variants":variants}
+    if family=="sofa":
+        return {"variants":{f"facing={f},part={i}":{"model":home_art.ROOT+name+"_"+str(i),"y":(FACING_Y[f]+180)%360}
+                            for f in FACING_Y for i in range(2)}}
     if family=="storage2":
         return {"variants":{f"facing={f},part={i},open={o}":ref(name+"_"+str(i)+("_open" if i==0 and o=="true" else ""),f)
                             for f in FACING_Y for i in range(2) for o in ("true","false")}}
@@ -115,10 +122,16 @@ def loot(name):
             "random_sequence":"jugcraft:blocks/"+name}
 
 
+ROOMS = (home_fireside, home_entry, home_tree, home_hall, home_kitchen, home_pantry, home_lounge, home_tv)
+
+
 def textures(assets):
     folder = assets/"textures/block/home"
     folder.mkdir(parents=True,exist_ok=True)
-    art = home_art.materials() | home_fireside.paintings() | home_entry.paintings() | home_tree.paintings() | home_kitchen.paintings() | home_pantry.paintings()
+    art = home_art.materials()
+    for room in ROOMS:
+        if hasattr(room,"paintings"):
+            art.update(room.paintings())
     used = {t.removeprefix(home_art.ROOT) for m in models().values()
             for t in m["textures"].values() if t.startswith(home_art.ROOT)}
     for name in sorted(used):
@@ -126,10 +139,15 @@ def textures(assets):
 
 
 def models():
-    return home_fireside.models() | home_entry.models() | home_tree.models() | home_hall.models() | home_kitchen.models() | home_pantry.models()
+    out = {}
+    for room in ROOMS:
+        group = room.models()
+        assert not out.keys() & group.keys(), out.keys() & group.keys()
+        out.update(group)
+    return out
 
 
-def small_copy(pieces, names):
+def small_copy(pieces, names, horizontal=False):
     # Keep full texel spacing between details. Shrink the complete object using
     # display transforms so small decorations do not collapse onto each other.
     height = len(names)
@@ -137,6 +155,8 @@ def small_copy(pieces, names):
     for row,name in enumerate(names):
         for p in deepcopy(pieces[name]["elements"]):
             def fit(v):
+                if horizontal:
+                    return [round(v[0]+8-16*row,5),v[1],v[2]]
                 return [v[0],round(v[1]+16*row-8*(height-1),5),v[2]]
             for key in ("from","to"):
                 p[key] = fit(p[key])
@@ -174,14 +194,16 @@ def generate(write, assets, data):
         write(assets/"blockstates"/filename,state)
         item = ref(name+"_lit" if family=="fire" else name)
         drops = loot(name)
-        if family=="door" or family.startswith(("tower","storage")):
+        if family in ("door","sofa") or family.startswith(("tower","storage")):
             if family=="door":
                 names = [name+"_lower_left",name+"_upper_left"]
                 drops["pools"][0]["entries"][0]["condition"] = {
                     "type":"minecraft:match_block","blocks":"jugcraft:"+name,"state":{"half":"lower"}}
+            elif family=="sofa":
+                names = [name+"_0",name+"_1"]
             else:
                 names = [name+"_"+str(i) for i in range(int(family[-1]))]
-            write(assets/"models/item/home"/filename,small_copy(pieces,names))
+            write(assets/"models/item/home"/filename,small_copy(pieces,names,horizontal=family=="sofa"))
             item = {"model":"jugcraft:item/home/"+name}
         write(assets/"items"/filename,{"model":{"type":"minecraft:model",**item}})
         write(data/"loot_table/blocks"/filename,drops)

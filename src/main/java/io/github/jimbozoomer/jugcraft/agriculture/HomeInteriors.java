@@ -43,9 +43,9 @@ public final class HomeInteriors {
     public static void register() {
         ChristmasFurnishings.register("parlor_gramophone", Blocks.JUKEBOX, Gramophone::new);
         ((FabricBlockEntityType) BlockEntityTypes.JUKEBOX).addValidBlock(block("parlor_gramophone"));
-        ChristmasFurnishings.register("woven_fireside_pouf", Blocks.OAK_PLANKS, Pouf::new);
+        ChristmasFurnishings.register("woven_fireside_pouf", Blocks.OAK_PLANKS, p -> new Chair(p,7.5,new double[]{.4,0,.4,15.6,7.5,15.6}));
         ChristmasFurnishings.register("brick_firebox", Blocks.BRICKS, p ->
-                new Firebox(p.lightLevel(s -> s.getValue(BlockStateProperties.LIT) ? 13 : 0)));
+                new ToggleLight(p.lightLevel(s -> s.getValue(BlockStateProperties.LIT) ? 13 : 0),false,0,0,0,16,5.2,16));
         piece("iron_scroll_screen", Blocks.IRON_BARS, 0,0,11.7,16,16,16);
         piece("oak_countertop", Blocks.OAK_PLANKS, 0,0,0,16,2,16);
         for (String name : new String[]{"cream_base_cabinet", "cream_kitchen_drawers"}) {
@@ -56,6 +56,7 @@ public final class HomeInteriors {
         solid("grouted_terracotta", Blocks.TERRACOTTA);
         entryway();
         kitchen();
+        lounge();
         ChristmasFurnishings.register("brass_reading_sconce", Blocks.OAK_PLANKS,
                 p -> new WallDecorationBlock(p.noCollision().lightLevel(s -> 13),15,1,15));
         piece("hall_book_cubby", Blocks.OAK_PLANKS, 0,0,0,16,16,16);
@@ -63,6 +64,42 @@ public final class HomeInteriors {
         piece("gallery_lattice", Blocks.OAK_PLANKS, 0,0,6,16,16,16);
         hang("framed_pinboard", Blocks.OAK_PLANKS,1.5,0,16);
         hang("sunflower_wall_basket", Blocks.OAK_PLANKS,9,0,16);
+    }
+
+    private static void lounge() {
+        ChristmasFurnishings.register("gingham_settee", Blocks.OAK_PLANKS, Settee::new);
+        for (String name : new String[]{"painted_dining_table","striped_runner_table","draped_runner_table","pink_check_side_table"}) {
+            piece(name,Blocks.OAK_PLANKS,0,0,0,16,16,16);
+        }
+        piece("divided_tray",Blocks.TERRACOTTA,2,0,4,14,2,12);
+        piece("lemon_saucer",Blocks.TERRACOTTA,4.5,0,4.5,11.5,1.32,11.5);
+        for (String name : new String[]{"window_bench","red_window_seat","ochre_window_seat"}) {
+            double h = name.equals("window_bench") ? 7.52 : 9.86;
+            ChristmasFurnishings.register(name,Blocks.OAK_PLANKS,p -> new Chair(p,h,new double[]{0,0,1.76,16,h,16}));
+        }
+        textile("gathered_side_curtain",0,.1,13.9,16,16,16);
+        textile("gold_window_fringe",0,1.8,14.6,16,16,16);
+        textile("red_curtain_pull",6.6,.14,13,9.4,16,14.62);
+        piece("floral_plate_ledge",Blocks.OAK_PLANKS,0,0,8,16,8.8,16);
+        piece("tea_tin_ledge",Blocks.OAK_PLANKS,0,0,8,16,7.4,16);
+        piece("narrow_bookcase",Blocks.DARK_OAK_PLANKS,0,0,1,16,16,16);
+        piece("willow_knitting_basket",Blocks.OAK_PLANKS,2,0,2,14,13,14);
+        hang("walnut_wall_telephone",Blocks.OAK_PLANKS,9,.2,15.4);
+        ChristmasFurnishings.register("parlor_tree",Blocks.OAK_PLANKS,p -> new Upright(p,
+                new double[]{2.6,0,2.6,13.4,16,13.4},new double[]{1,0,1,15,14.6,15}));
+        ChristmasFurnishings.register("butterfly_vitrine",Blocks.GLASS,p -> new Upright(p.lightLevel(s -> 9),
+                new double[]{.5,0,.5,15.5,16,15.5},new double[]{1,0,1,15,15,15}));
+        ChristmasFurnishings.register("wood_cased_tv",Blocks.OAK_PLANKS,p -> new ToggleLight(
+                p.lightLevel(s -> s.getValue(BlockStateProperties.LIT) ? 7 : 0), true,1,0,.9,15,11.7,13.8));
+        piece("floor_speaker",Blocks.OAK_PLANKS,3,0,3.4,13,15.7,12);
+        hang("framed_cassettes",Blocks.OAK_PLANKS,1.1,1,15);
+        piece("pantry_book_shelf",Blocks.OAK_PLANKS,0,0,6,16,16,16);
+        piece("gold_sunflower_vase",Blocks.TERRACOTTA,.5,0,4,15.5,15.9,12);
+        piece("wicker_gift_basket",Blocks.OAK_PLANKS,.8,0,.8,15.2,11.3,15.2);
+    }
+
+    private static void textile(String name,double... bounds) {
+        ChristmasFurnishings.register(name,Blocks.OAK_PLANKS,p -> new FacingDecorationBlock(p.noCollision(),bounds));
     }
 
     private static void kitchen() {
@@ -276,28 +313,83 @@ public final class HomeInteriors {
         }
     }
 
-    private static final class Pouf extends FacingDecorationBlock implements Seat.Sittable {
-        Pouf(Properties p) {
-            super(p, new double[]{.4,0,.4,15.6,7.5,15.6});
+    private static InteractionResult sit(BlockState state, Level level, BlockPos pos, Player player) {
+        if (player.isSecondaryUseActive() || !level.getBlockState(pos.above()).getCollisionShape(level,pos.above()).isEmpty()) {
+            return InteractionResult.PASS;
+        }
+        return level instanceof ServerLevel server && !Seat.sit(server,pos,state,player)
+                ? InteractionResult.PASS : InteractionResult.SUCCESS;
+    }
+
+    private static final class Chair extends FacingDecorationBlock implements Seat.Sittable {
+        private final double height;
+
+        Chair(Properties p, double height, double[] box) {
+            super(p,box);
+            this.height = height/16;
         }
 
         @Override
-        public double seatHeight(BlockState state) { return 7.5/16; }
+        public double seatHeight(BlockState state) { return height; }
 
         @Override
         protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-            if (player.isSecondaryUseActive() || !level.getBlockState(pos.above()).getCollisionShape(level,pos.above()).isEmpty()) {
-                return InteractionResult.PASS;
-            }
-            return level instanceof ServerLevel server && !Seat.sit(server,pos,state,player)
-                    ? InteractionResult.PASS : InteractionResult.SUCCESS;
+            return sit(state,level,pos,player);
         }
     }
 
-    /** A contained decorative flame. It casts light without spreading to a timber mantel. */
-    private static final class Firebox extends FacingDecorationBlock {
-        Firebox(Properties p) {
-            super(p, new double[]{0,0,0,16,5.2,16});
+    private static final class Settee extends MultiFurnitureBlock implements Seat.Sittable {
+        private final Map<Direction,VoxelShape[]> shapes = new EnumMap<>(Direction.class);
+
+        Settee(Properties p) {
+            super(p,2,1,false);
+            // The two cells run left to right along the placement direction.
+            // Turn the cushions toward the player, with an arm at each outside end.
+            for (Direction d : Direction.Plane.HORIZONTAL) {
+                var cells = new VoxelShape[2];
+                for (int i=0; i<2; i++) {
+                    int x = i==0 ? 13 : 0;
+                    cells[i] = LongDecorationBlock.shape(new double[][]{
+                            {0,0,1,16,7.23,15.4},{0,7.23,11.16,16,14.13,15.4},{x,7.23,1,x+3,10.6,11.16}
+                    },d.getOpposite());
+                }
+                shapes.put(d,cells);
+            }
+        }
+
+        @Override
+        public @Nullable BlockState getStateForPlacement(BlockPlaceContext ctx) {
+            var level = ctx.getLevel();
+            for (int i=0; i<2; i++) {
+                var pos = ctx.getClickedPos().offset(offset(ctx.getHorizontalDirection(),i));
+                if (level.isOutsideBuildHeight(pos) || !level.getWorldBorder().isWithinBounds(pos)
+                        || !level.getFluidState(pos).isEmpty()
+                        || !level.getBlockState(pos.below()).isFaceSturdy(level,pos.below(),Direction.UP)
+                        || ctx.getPlayer()!=null && !ctx.getPlayer().mayUseItemAt(pos,Direction.UP,ctx.getItemInHand())) return null;
+            }
+            return super.getStateForPlacement(ctx);
+        }
+
+        @Override
+        protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
+            return shapes.get(state.getValue(FACING))[state.getValue(partProperty())];
+        }
+
+        @Override
+        public double seatHeight(BlockState state) { return 7.23/16; }
+
+        @Override
+        protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+            return sit(state,level,pos,player);
+        }
+    }
+
+    private static final class ToggleLight extends FacingDecorationBlock {
+        private final boolean electric;
+
+        ToggleLight(Properties p, boolean electric, double... bounds) {
+            super(p,bounds);
+            this.electric = electric;
             registerDefaultState(defaultBlockState().setValue(BlockStateProperties.LIT, true));
         }
 
@@ -312,7 +404,7 @@ public final class HomeInteriors {
             if (!player.mayBuild()) return InteractionResult.PASS;
             if (!level.isClientSide()) {
                 level.setBlock(pos, state.cycle(BlockStateProperties.LIT), Block.UPDATE_ALL);
-                level.playSound(null, pos, state.getValue(BlockStateProperties.LIT)
+                level.playSound(null, pos, electric ? SoundEvents.LEVER_CLICK : state.getValue(BlockStateProperties.LIT)
                         ? SoundEvents.FIRE_EXTINGUISH : SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, .45F, 1.1F);
             }
             return InteractionResult.SUCCESS;

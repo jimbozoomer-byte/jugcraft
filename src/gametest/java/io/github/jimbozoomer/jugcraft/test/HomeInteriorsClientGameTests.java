@@ -30,6 +30,7 @@ public final class HomeInteriorsClientGameTests implements FabricClientGameTest 
             scene.fireside();
             scene.entryway();
             scene.kitchen();
+            scene.lounge();
         }
     }
 
@@ -93,6 +94,60 @@ public final class HomeInteriorsClientGameTests implements FabricClientGameTest 
 
         void tall(int x,int y,int z,String name,String facing) {
             for (int row=0;row<2;row++) set(x,y+row,z,name+"[facing="+facing+",part="+row+"]");
+        }
+
+        void lounge() {
+            fill(12,-1,13,24,-1,22,"grouted_terracotta");
+            fill(12,0,13,24,4,13,"cream_wall_panel[facing=south]");
+            fill(12,0,14,12,4,22,"cream_wall_panel[facing=east]");
+            fill(24,0,14,24,4,22,"cream_wall_panel[facing=west]");
+            fill(12,4,13,24,4,22,"minecraft:oak_planks");
+            for (int z : new int[]{16,20}) fill(13,3,z,23,3,z,"minecraft:light[level=14]");
+            for (int x=15;x<=19;x++) {
+                fill(x,0,13,x,2,13,"minecraft:light_blue_stained_glass");
+                set(x,2,14,(x==15 || x==19 ? "gathered_side_curtain" : "gold_window_fringe")+"[facing=south]");
+                set(x,3,14,(x%2==0 ? "tea_tin_ledge" : "floral_plate_ledge")+"[facing=south]");
+            }
+            set(17,1,14,"red_curtain_pull[facing=south]");
+            set(17,0,14,"window_bench[facing=south]");
+            set(16,0,14,"ochre_window_seat[facing=south]");
+            set(18,0,14,"red_window_seat[facing=south]");
+            tall(15,0,14,"parlor_tree","south");
+            set(19,0,14,"willow_knitting_basket[facing=south]");
+            fill(20,0,14,20,2,14,"narrow_bookcase[facing=south]");
+            set(21,0,14,"floor_speaker[facing=south]");
+            set(21,1,14,"framed_cassettes[facing=south]");
+            fill(22,0,14,23,0,14,"cream_base_cabinet[facing=south]");
+            set(22,1,14,"wood_cased_tv[facing=south,lit=true]");
+            set(23,1,14,"gold_sunflower_vase[facing=south]");
+            fill(22,2,14,23,2,14,"pantry_book_shelf[facing=south]");
+            set(14,0,14,"white_iron_radiator[facing=south]");
+            set(14,1,14,"walnut_wall_telephone[facing=south]");
+            set(14,2,14,"sunflower_wall_basket[facing=south]");
+            set(16,0,15,"pink_check_side_table[facing=south]");
+            set(16,1,15,"divided_tray[facing=south]");
+            for (int i=0;i<2;i++) set(16,0,17-i,"gingham_settee[facing=west,part="+i+"]");
+            for (int z=15;z<=17;z++) {
+                String table = z==16 ? "striped_runner_table" : "draped_runner_table";
+                set(18,0,z,table+(z==17 ? "[facing=south]" : "[facing=north]"));
+                set(19,0,z,"painted_dining_table[facing=south]");
+            }
+            set(19,1,15,"lemon_saucer");
+            tall(20,0,17,"butterfly_vitrine","south");
+            for (int i=0;i<3;i++) set(22,i,17,"basket_ribbon_fir[facing=south,part="+i+"]");
+            set(21,0,17,"wicker_gift_basket[facing=south]");
+            fill(21,0,18,23,0,20,"coral_dot_rug");
+            shot("lounge",17.3,.78,20.24,18.7,1.15,15.9);
+            shot("television",20.74,.14,16.77,22.09,1.58,14.21);
+            shot("sofa",18.02,.29,18.42,16.36,.63,16.74);
+            shot("linen",20.13,1.47,18.84,18.67,.82,16.41);
+            shot("butterfly",20.29,.09,18.93,20.51,1.25,17.48);
+            shot("presents",21.55,-.37,18.74,21.58,.41,17.42);
+            shot("telephone",15.31,.4,16.27,14.53,1.91,14.08);
+            shot("window",17.38,.52,17.36,17.52,2.04,14.24);
+            shot("yarn",18.65,.41,15.12,19.54,.36,14.46);
+            shot("trays",17.71,.23,16.1,16.54,1.08,15.52);
+            shot("beads",16.53,1.34,15.81,17.05,2.99,14.11);
         }
 
         void kitchen() {

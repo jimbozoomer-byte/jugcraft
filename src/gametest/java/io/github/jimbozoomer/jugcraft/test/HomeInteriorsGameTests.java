@@ -117,6 +117,50 @@ public final class HomeInteriorsGameTests {
         h.succeed();
     }
 
+    @GameTest(maxTicks = 60)
+    public void setteeNeedsBothSpacesSeatsTwoAndDropsOnce(GameTestHelper h) {
+        Block seat = block("gingham_settee");
+        BlockPos right = new BlockPos(4,2,3), left = right.west();
+        var a = player(h,right.south(2));
+        var b = player(h,left.south(2));
+        h.setBlock(right.below(),Blocks.OAK_PLANKS);
+        a.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(seat));
+        use(h,a,right.below());
+        h.assertTrue(h.getBlockState(right).isAir(),"Both sides need a floor");
+        h.setBlock(left.below(),Blocks.OAK_PLANKS);
+        h.setBlock(left,Blocks.STONE);
+        use(h,a,right.below());
+        h.assertTrue(h.getBlockState(left).is(Blocks.STONE) && h.getBlockState(right).isAir(),"Preserve a blocked second cell");
+        h.setBlock(left,Blocks.AIR);
+        use(h,a,right.below());
+        h.assertTrue(h.getBlockState(left).is(seat) && h.getBlockState(right).is(seat),"Place the pair together");
+        use(h,a,right);
+        use(h,b,left);
+        h.assertTrue(a.getVehicle() instanceof Seat && b.getVehicle() instanceof Seat
+                && a.getVehicle()!=b.getVehicle(),"Two neighbors sit independently");
+        a.stopRiding();
+        b.stopRiding();
+        a.gameMode.destroyBlock(h.absolutePos(left));
+        h.assertTrue(h.getBlockState(right).isAir(),"Breaking a side clears both");
+        var drops = h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+                new net.minecraft.world.phys.AABB(h.absolutePos(left)).inflate(2));
+        h.assertTrue(drops.stream().filter(d -> d.getItem().is(seat.asItem())).mapToInt(d -> d.getItem().getCount()).sum()==1,
+                "The pair returns one settee");
+        h.succeed();
+    }
+
+    @GameTest(maxTicks = 40)
+    public void televisionSwitchesLightWithPicture(GameTestHelper h) {
+        BlockPos pos = new BlockPos(2,2,2);
+        var p = player(h,pos.south(2));
+        h.setBlock(pos,block("wood_cased_tv"));
+        use(h,p,pos);
+        h.assertTrue(h.getBlockState(pos).getLightEmission()==0,"Switching off extinguishes the screen");
+        use(h,p,pos);
+        h.assertTrue(h.getBlockState(pos).getLightEmission()==7,"Switching on lights the screen");
+        h.succeed();
+    }
+
     @GameTest(maxTicks = 40)
     public void cabinetsStoreFoodAndTheHearthAndSeatWork(GameTestHelper h) {
         BlockPos pos = new BlockPos(2,2,2);

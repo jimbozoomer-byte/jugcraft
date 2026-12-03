@@ -24,8 +24,8 @@
 - [x] [Kitchen shelves and chandelier](plans/home-interiors-dec02/README.md#kitchen-shelves-and-chandelier) — image 3.
 - [x] [Entry hall and display wall](plans/home-interiors-dec02/README.md#entry-hall-and-display-wall) — image 4.
 - [x] [Refrigerator and stained-glass kitchen](plans/home-interiors-dec02/README.md#refrigerator-and-stained-glass-kitchen) — image 5.
-- [ ] [Living room and dining table](plans/home-interiors-dec02/README.md#living-room-and-dining-table) — image 6.
-- [ ] [TV corner and tree base](plans/home-interiors-dec02/README.md#tv-corner-and-tree-base) — image 7.
+- [x] [Living room and dining table](plans/home-interiors-dec02/README.md#living-room-and-dining-table) — image 6.
+- [x] [TV corner and tree base](plans/home-interiors-dec02/README.md#tv-corner-and-tree-base) — image 7.
 - [ ] [Attic bedroom and study](plans/home-interiors-dec02/README.md#attic-bedroom-and-study) — image 8.
 - [ ] [Computer nook under the stairs](plans/home-interiors-dec02/README.md#computer-nook-under-the-stairs) — image 9.
 

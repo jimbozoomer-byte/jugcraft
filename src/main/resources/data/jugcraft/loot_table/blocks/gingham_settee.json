@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jugcraft:gingham_settee"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "jugcraft:blocks/gingham_settee"
+}
