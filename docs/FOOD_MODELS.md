@@ -120,6 +120,7 @@ Each dish wears two textures of its own, as the owner's Shepherd's Pie does: `<d
 
 - **Model:** add the dish to `MEALS` in `tools/menu_meal_models.py`: its dish, its food function, and a bowl's contents or a pan's bed.
 - **Textures:** add its palette, materials and details to `MEALS` in `tools/menu_meal_textures.py`, with the source drawing named in a comment.
+- For the kitchen menu, `tools/menu_kitchen.py` keeps each dish’s geometry, side patterns and palette in one registration. Both shared writers import it. Use `TabletopMealClientGameTests` for counter, facing and underside photos and `MenuGameTests` for the Survival round trip.
 - Both `tools/menu_data.py` and `tools/food_servings.py` use `menu_meal_models.model` for sculpted meals in their respective catalogs. Keep each food in its existing placement system. For single cookies, use the saucer with the matching flavor in `tools/cookie_plate_art.py`.
 - **Regeneration:** `tools/generate_material_data.py` writes the models and `tools/generate_textures.py` the textures. Never hand-edit the generated JSON or PNG.
 - **Nothing else changes in a remodel:** IDs, blockstates, recipes, food values, eating, setting down and drops.

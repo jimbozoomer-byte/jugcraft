@@ -11,8 +11,9 @@
 - [x] **Model six pantry drinks.** Creamy Corn Drink and Melon Juice have garnished glasses. Milk, Orange Juice, Lemonade and Cavern Hot Chocolate each have a distinct bottle based on the inventory artwork. [In-game photo, recipes and effects](features/placed-food-remodels.md#pantry-drinks)
 - [x] **Model six bakery and café servings.** Honey and sweet berry cookies reuse the assorted plate's cookies. Apple Cider Donut, Dumplings, Corn Dog and Barbecue Stick have individual plated models. [Models and recipes](features/placed-food-remodels.md#bakery-and-café-servings)
 - [x] **Model 11 corn dishes and fair snacks.** Classic Corn Dog, both popcorn flavors, both popsicles, boiled and roasted corn, creamed corn, cornbread, tortilla and tortilla chip. [Models and recipes](features/placed-food-remodels.md#corn-dishes-and-fair-snacks)
-- [ ] **Continue modeling the remaining foods.** Next group suggested from the [menu](../tools/menu.py) is the hamburger, bacon sandwich, chicken sandwich, egg sandwich, mutton wrap, taco and stuffed potato. Continue through the [placed-food catalog](../tools/food_servings_catalog.json) in batches.
-- [ ] **Test the larger food batch together.** The queue includes the six bakery and café servings and the 11 corn dishes and fair snacks. Follow the [food modeling guide](FOOD_MODELS.md) for regeneration, artwork, outlines, all four facings and views from below. Place and retrieve each serving in Survival. Compare the individual cookies with the assorted plate, both corn dogs side by side and both popcorn cartons on the same counter.
+- [x] **Finish the 35 remaining menu models.** Sandwiches, wraps, plated meals, bowls, rice, rolls, pet food and a stemmed glow berry custard. [Photos and list](features/placed-food-remodels.md#kitchen-menu)
+- [x] **Check the 52-serving batch together.** Compared the cookies, popcorn and corn dogs in Minecraft. Checked outlines, all four directions, undersides and Survival pickup. [Verification](features/placed-food-remodels.md#december-3-batch-checks)
+- [ ] **Continue through the separate [placed-food catalog](../tools/food_servings_catalog.json)** in batches. Follow the [food modeling guide](FOOD_MODELS.md) and reuse the cookie plate shapes for matching flavors.
 
 ## December 2 — Home interiors furniture and decorative blocks
 

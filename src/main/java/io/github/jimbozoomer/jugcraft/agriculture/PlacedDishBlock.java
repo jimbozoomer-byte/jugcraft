@@ -46,14 +46,13 @@ public class PlacedDishBlock extends Block {
 		BOWL(Block.box(3.0, 0.0, 3.0, 13.0, 6.5, 13.0)),
 		PLATE(Block.box(1.0, 0.0, 1.0, 15.0, 5.5, 15.0)),
 		SAUCER(Block.box(4.0, 0.0, 4.0, 12.0, 3.0, 12.0)),
-		STACK(Block.box(3.0, 0.0, 3.0, 13.0, 6.0, 13.0)),
-		FLAT(Block.box(1.0, 0.0, 1.0, 15.0, 1.0, 15.0)),
+		STACK(Block.box(2.0, 0.0, 2.0, 14.0, 8.0, 14.0)),
 		MUG(Block.box(4.0, 0.0, 5.0, 12.0, 6.5, 11.0)),
 		TANKARD(Block.box(4.0, 0.0, 5.0, 12.0, 7.5, 11.0)),
 		TUMBLER(Block.box(4.0, 0.0, 5.0, 12.0, 8.5, 11.0)),
 		BOTTLE(Block.box(5.0, 0.0, 5.0, 11.0, 9.5, 11.0)),
 		FLASK(Block.box(5.0, 0.0, 5.0, 11.5, 9.0, 11.0)),
-		STAND(Block.box(4.0, 0.0, 4.0, 12.0, 14.0, 12.0)),
+		STAND(Block.box(4.0, 0.0, 4.0, 12.0, 13.0, 12.0)),
 		BOX(Block.box(4.0, 0.0, 4.0, 12.0, 9.5, 12.0)),
 		/** The owner's milkshake glass, round its band and up to the top of its straw. */
 		MILKSHAKE(Block.box(4.75, 0.0, 4.75, 11.25, 15.75, 11.25));

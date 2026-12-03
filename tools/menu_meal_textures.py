@@ -19,6 +19,7 @@ owner's Skillet (block/skillet_*, imported by tools/owner_art.py) and is not dra
 Called from tools/generate_textures.py; `python3 tools/menu_meal_textures.py` writes these textures alone.
 All are 16 x 16 and opaque.
 """
+import menu_kitchen
 import math
 import os
 
@@ -626,6 +627,9 @@ MEALS["cornbread_stuffing"] = {
 
 
 # ---------------------------------------------------------------- drawing
+
+MEALS.update(menu_kitchen.PAINT)
+
 
 def rgba(hex_colour):
     return tuple(int(hex_colour[i:i + 2], 16) for i in (0, 2, 4)) + (255,)

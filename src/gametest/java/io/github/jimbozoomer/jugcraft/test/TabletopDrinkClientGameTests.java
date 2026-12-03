@@ -130,7 +130,7 @@ public final class TabletopDrinkClientGameTests implements FabricClientGameTest 
         return "jugcraft:food_serving/jugcraft/jimta_" + name + "_mug";
     }
 
-    private static void photograph(ClientGameTestContext context, TestSingleplayerContext world,
+    static void photograph(ClientGameTestContext context, TestSingleplayerContext world,
             double x, double y, double z, double focusX, double focusY, double focusZ, String name) {
         double dx = focusX - x;
         double dz = focusZ - z;

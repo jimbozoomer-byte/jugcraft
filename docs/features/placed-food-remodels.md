@@ -214,7 +214,7 @@ The other four servings use the shared dishware and paired 16 × 16 top and side
 
 The savory dishes follow the owner's `dumplings.png`, `corn_dog.png` and `barbecue_stick.png` in the same food artwork folder. The leaves and grilled chicken use colors from `cabbage_leaf.png` and `cooked_chicken_cuts.png`. Each skewer turns as a unit on its glazed plate so the painted details follow the food.
 
-**Awaiting batch testing.** The models and textures have been generated. The owner requested that we group regeneration checks, artwork checks, builds, renders and Minecraft testing with the larger food batch. The [food TODO](../TODO.md) tracks that work.
+![Honey and berry cookies beside Santa’s plate and the apple cider donut](../images/meals_bakery.png)
 
 ## Corn dishes and fair snacks
 
@@ -240,4 +240,31 @@ OpenAI Codex (GPT-6) modeled these servings on December 3. The shapes live in `t
 
 The carton is eight model pixels wide. Its selection outline reaches 9.5 pixels high to cover the heap. Both popsicles and both ears of corn turn with their painted details on the plate.
 
-The models and textures are generated and queued with the preceding six servings for [batch testing](../TODO.md). Builds, renders and in-game review are pending.
+![Both popcorn cartons and both corn dogs on the same counter](../images/meals_fair.png)
+
+## Kitchen menu
+
+Crouch and use the food on a solid surface to serve it. Use an empty hand to take it back. The plates, bowls and glass belong to the serving. Recipes, inventory icons, nutrition and pet feeding stay the same.
+
+![Hamburger, chicken, bacon and egg sandwiches](../images/meals_lunch.png)
+
+| Group | Servings |
+| --- | --- |
+| Lunch | Hamburger, bacon sandwich, chicken sandwich, egg sandwich, mutton wrap, taco, stuffed potato |
+| Supper | Ham, smoked ham, grilled salmon, ratatouille, pasta with mutton chop, cabbage rolls |
+| Bowls | Beef stew, chicken soup, baked cod stew, fish stew, bone broth, corn soup, noodle soup, onion soup, vegetable soup, pumpkin soup |
+| Salads and rice | Fruit salad, Nether salad, cooked rice, fried rice, mushroom rice |
+| Sushi | Salmon roll, cod roll, kelp roll, kelp roll slice |
+| Other servings | Dog food, horse feed, glow berry custard |
+
+![Fish laid on rice and two cuts of kelp roll](../images/meals_sushi.png)
+
+![Bone broth, corn soup, noodle soup and onion soup](../images/meals_soups.png)
+
+OpenAI Codex (GPT-6) built these 35 servings from the owner's matching menu drawings in `art/owner-library/originals/Blocks/farming and food textures`. The ingredient colors, cut faces and geometry live together in `tools/menu_kitchen.py`. The shared meal writers fit each food to its dish and paint the visible top. Tall sandwiches and the stemmed dessert have their own selection heights.
+
+### December 3 batch checks
+
+The 35 dishes and the preceding 17 bakery and corn servings were checked together. Two passes over the menu models and meal textures produced 193 byte-identical files. The local model review checked UVs, positive volumes, open faces, competing surfaces and selection bounds.
+
+The local Minecraft 26.3 test build used the updated classes and resources over the existing development jar. All 15 required tests in the selected server run passed. `MenuGameTests` sets every registered menu serving down on glass facing each direction and takes exactly one back in Survival. `FoodServingGameTests` covers the separate placement system, including the donut. `TabletopMealClientGameTests` took 42 pictures across 14 groups, including all four facings and the view through glass underneath. The pictures above come from that run.

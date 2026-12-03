@@ -15,6 +15,7 @@ the dish's outline (PlacedDishBlock.DishShape: PLATE 1..15 across and 5.5 high, 
 the models (model_writer.finish_closed), leaves out faces buried inside other boxes (drop_buried) and keeps faces off
 each other's planes (finish_elements).
 """
+import menu_kitchen
 import model_writer
 import menu_meal_textures as tex
 
@@ -593,6 +594,9 @@ MEALS = {
 }
 
 
+MEALS.update(menu_kitchen.MODELS)
+
+
 # ---------------------------------------------------------------- writing
 
 def side_rows(name):
@@ -617,7 +621,10 @@ def food_elements(name, pieces):
                 continue
             if face == "down" and not (p.get("down") or turned or MEALS[name].get("turn")):
                 continue
-            if face == "up" and (not turned or p.get("top") == "pos"):
+            if face == "up" and p.get("top") == "band":
+                # A lower layer seen under a projecting bun needs its own color.
+                e["faces"][face] = band("#food_side", row, p["lo"], p["hi"], face)
+            elif face == "up" and (not turned or p.get("top") == "pos"):
                 e["faces"]["up"] = {"texture": "#food", "uv": [x0, z0, x1, z1]}
             elif face == "up" and swatches.get(p["mat"]):
                 (u, v), (w, d) = swatches[p["mat"]]
@@ -650,8 +657,8 @@ def pieces(name):
 
 def dish_elements(name):
     meal = MEALS[name]
-    if meal["dish"] == "carton":
-        # The printed paper and kernels share the serving's top and side textures.
+    if meal["dish"] in ("carton", "stand"):
+        # These servings include their own container in the painted geometry.
         return [], None
     if meal["dish"] in ("wood_plate", "glazed_plate"):
         return plate(), None
@@ -663,6 +670,7 @@ def dish_elements(name):
 
 DISH_TEXTURES = {
     "carton": {},
+    "stand": {},
     "wood_plate": {"plate": "meal_wood_plate_top", "plate_side": "meal_wood_side"},
     "glazed_plate": {"plate": "meal_glazed_plate_top", "plate_side": "meal_glazed_side"},
     "bowl": {"bowl_side": "meal_wood_side"},
