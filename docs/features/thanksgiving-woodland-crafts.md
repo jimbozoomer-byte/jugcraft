@@ -76,54 +76,18 @@ after review into a flat round lid with one braided knob.
 
 ## Source notes
 
-**Fetch status:** worker B could not open any of the three cited pages. All three hosts were blocked by this session's
-network policy (DNS resolution refused for `plimoth.org`, `peabody.harvard.edu` and `collections.peabody.harvard.edu`).
-No other route was attempted after that.
+OpenAI Codex (GPT-6) checked the museum descriptions against the eight designs on December 3. These pieces combine craft traditions from different periods. The game shapes, repeats and colors are interpretations.
 
-1. **Plimoth Patuxet, "Wampanoag Pottery Sherd"**, https://plimoth.org/yath/unit-1/wampanoag-pottery-sherd
-   - **Read by the owner/Codex (Codex web tool), relayed by the coordinator:** rounded earthenware cooking pots supported
-     by earth or stones; rims with two or four peaks; incised or impressed decoration.
-   - **Search summary, page not opened (worker B's web search):**
-     - the sherd is listed as Early–Middle Woodland earthenware;
-     - pots were decorated by incising and impressing designs before firing;
-     - a related Plimoth page ("Manomet Pot") lists incised lines, punctate and dentate designs among common decoration.
-2. **Peabody Museum, "Listening to Wampanoag Voices: Beyond 1620" transcripts**,
-   https://peabody.harvard.edu/listening-wampanoag-voices-beyond-1620-transcripts
-   - **Read by the owner/Codex (Codex web tool), relayed by the coordinator:**
-     - Alyssa Harris describes handwoven Wampanoag carrying baskets with sewn straps, used for gathering and storage;
-     - Zoe Harris describes shallow round food baskets and deep rectangular handled baskets.
-   - **Search summary, page not opened:**
-     - a speaker describes twining as a traditional Wampanoag weaving method;
-     - the basket discussed was open-twined rather than closed;
-     - a basket strap was sewn.
-3. **Peabody collections, Wampanoag results**, https://collections.peabody.harvard.edu/groups/wampanoag/results
-   - **Unread:** blocked here, and the page returned 403 to the owner as well.
-   - A search summary (page not opened) mentioned a catalogue record of a Wampanoag carved wooden bowl described as a
-     samp bowl (a photograph record). Nothing more of that record is used.
-4. **General knowledge, not verified against the cited pages:**
-   - birch-bark boxes with root-lashed rims;
-   - rush or cattail mats;
-   - wooden log mortars with long pestles for corn;
-   - drying corn braided by its husks.
+| Game detail | What the sources support | What we designed for the game |
+| --- | --- | --- |
+| Pot on stones | [Plimoth Patuxet’s pottery sherd](https://plimoth.org/yath/unit-1/wampanoag-pottery-sherd) describes round cooking vessels, supports, peaked rims and marks cut or pressed into clay. | Four stepped peaks, a narrow band of impressions between lines, the ash bed and a stable base. |
+| Carrying basket and food basket | In the [Peabody Museum transcripts](https://peabody.harvard.edu/listening-wampanoag-voices-beyond-1620-transcripts), Alyssa Harris describes the sewn carrying strap. Zoe Harris discusses different basket forms. Linda Jeffers Coombs describes a twined beach grass basket by Bathsheba Occouch. | The strap placement, exact spacing of stitches, cranberry display and carved utensils. The plain bands are original pixel patterns. |
+| Rush mat | [Building a Home](https://plimoth.org/for-students/homework-help/building-a-home) describes bulrush mats hung indoors and cattail coverings. | A floor covering with a bound edge and an eight-pixel repeat. |
+| Corn frame | [Growing Food](https://plimoth.org/for-students/homework-help/growing-food) describes drying corn on the cob. | The frame, braid arrangement and colors. |
+| Mortar and pestle | [Wampanoag Stone Pestle](https://plimoth.org/yath/unit-3/wampanoag-stone-pestle) documents corn grinding and the use of wood and stone. | The particular combination of a log mortar and stone-ended pestle. |
+| Birch-bark box | The three references do not establish this particular box. | Keep its plain bark, stitched corners and lid as a broader woodland craft interpretation. |
 
-   These are treated as broad Northeastern Woodlands everyday forms, and are plain on purpose.
-
-**Which form and motif comes from where:**
-
-| Piece | Form or motif | Basis |
-|---|---|---|
-| Both baskets, the mat, the food basket | Open twining: weft rows twisted round cord warps, warps showing between rows | Twining as a Wampanoag weaving method; open twining (search summary, page not opened) |
-| Lidded basket | Darker band of bark-cord weft round the belly; braided lid edge and knob | Game choice for readability, not from a source |
-| Pack basket | Shoulder straps sewn on, with sinew stitches at the foot and over the rim | Carrying baskets with sewn straps (read by the owner/Codex, relayed) |
-| Food basket in the bowl display | Shallow round twined basket | Shallow round food baskets (read by the owner/Codex, relayed) |
-| Earthenware pot | Rounded body and base, supported by stones on ash; four rim peaks | Read by the owner/Codex, relayed. The flattened support, the stepped voxel profile and the ash bed are a game adaptation. |
-| Earthenware pot | Incised band under the rim: an incised line, a row of impressions, another line | Incised or impressed decoration (relayed); incised lines and dentate impressions (search summary, page not opened). Generic; no specific pot's design is copied. |
-| Birch-bark box | Plain bark with its own lenticels; corners and lid edge sewn with root in even stitches | General knowledge; plain on purpose |
-| Rush mat | Long rushes, twined rows every 8 texels, bound edge | General knowledge plus twining (as above) |
-| Corn frame and mortar | Husk-braided corn; log mortar and stone-ended pestle | General knowledge; the stone end is the brief's |
-
-**Owner/Codex follow-up:** verify the craft forms and motifs against the three cited pages, which were not fetchable
-here.
+The [Peabody collection index](https://collections.peabody.harvard.edu/groups/wampanoag/results) was available as indexed catalog text. It lists a carrying basket (17-16-10/87065D) and a coiled mat (25-16-10/98117). The live object viewer would not open. No exact motif or weave is attributed to those object photos. The separate museum transcripts and Plimoth accounts above provide the design comparisons.
 
 ## Connections
 - **Input producer:** farm crops (wheat, flax, corn, cranberries), logs and birch logs, bowls, string, clay, cobblestone
@@ -197,7 +161,7 @@ Run here (offline; no Minecraft, no Fabric toolchain):
   are generated previews, not in-game renders.
 - Java: syntax parse only (tree-sitter), with no errors in the five new Java files.
 
-Written, not run in Minecraft:
+Minecraft fixtures in the later combined review
 - `WoodlandHarvestCraftsGameTests`:
   - every floor piece faces its placer, is dry, and drops itself once;
   - placed in water, it holds the water; it cannot stand on air, and goes when its support goes;
@@ -205,13 +169,12 @@ Written, not run in Minecraft:
   - mats join in an L, one pixel thick, split when the middle is taken up, and go with their support;
   - a laid mat takes the player's axis and drops itself.
 
-Not run: Java compilation, server and client game tests, in-game visual review, two-client play.
+The [combined review](thanksgiving-craft-package-nov14.md) records compilation, server tests and the Minecraft gallery. Two-client play remains unverified here.
 
 ## World and event applicability
 Seasonal in theme only. Nothing is gated on the calendar, nothing spawns or changes in the world, and the pieces keep
 working all year. No city block, town template or owner placement is changed.
 
 ## Rollout and open questions
-- **Before release:** compile, run the server game tests, and look at the models in game.
 - **Alchemy essence:** values are explicit recipe-derived records in `data/jugcraft/alchemy/values.json` (the economy audit of 14 November: each item's one recipe costed by `tools/build_alchemy_values.py`'s formula; `scripts/tests/test_thanksgiving_economy.py`). A full `tools/build_alchemy_values.py` run against the game JAR should reproduce them.
-- **Source follow-up:** the owner/Codex follow-up above.
+- The [source notes](#source-notes) record the limits of the museum comparison.
