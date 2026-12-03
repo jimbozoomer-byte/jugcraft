@@ -1036,10 +1036,8 @@ Related owner planning records: [industrial agriculture, PR #208](https://github
 
 The contributor reviewed the textures Claude made for their fork and flagged these for better versions. Some are still only on unmerged fork branches. Show redrawn art to the contributor before applying it, and follow [ITEM_ICONS.md](ITEM_ICONS.md) and [NATURAL_TEXTURES.md](NATURAL_TEXTURES.md).
 
-- [ ] Fluid textures (`textures/block/<fluid>_still.png`, and `_flow.png` for liquids): biogas, carbon dioxide, carbon monoxide, concentrated sulfuric acid, dinitrogen tetroxide, electronic-grade sulfuric acid, ethylene dichloride, hydrazine, hydrochloric acid, hydrogen chloride, liquid hydrogen, liquid methane, methane, methanol, methyl chloride, methylamine, monomethylhydrazine, phosphoric acid, raw syngas, sodium hypochlorite, sulfur dioxide, sulfur trioxide, vinyl acetate.
-- [ ] Bucket icons (`textures/item/<fluid>_bucket.png`): concentrated sulfuric acid, dinitrogen tetroxide, electronic-grade sulfuric acid, ethylene dichloride, hydrazine, hydrochloric acid, liquid hydrogen, liquid methane, methanol, methylamine, monomethylhydrazine, phosphoric acid, sodium hypochlorite.
-- [ ] Blocks: `aged_maple_planks`, `magnalium_block`, and the lead-acid battery's `el_battery_case`, `el_lead` and `el_terminal_red`.
-- [ ] Items: `cola`, `control_rod_assembly`, `glucose_syrup`.
+- [x] [Redraw the flagged assets available in this checkout](features/material-art-dec03.md). Nine gases, ten liquids with still and flowing frames, ten corresponding buckets, aged maple, cola, control rod assembly and glucose syrup. Preserve PVAc glue.
+- [ ] Revisit the remaining art when the corresponding content is present. Methanol, methylamine, sodium hypochlorite and vinyl acetate lack the flagged fluid sprites here. The first three also lack their bucket icons. Magnalium block and the battery's `el_battery_case`, `el_lead` and `el_terminal_red` are absent under those names.
 - [ ] Titanium tools: axe, hoe, paxel, pickaxe, shovel, sword.
 - PVAc glue keeps its redrawn icon (`claude/pvac-glue`, e1092c00b); it is not flagged.
 
