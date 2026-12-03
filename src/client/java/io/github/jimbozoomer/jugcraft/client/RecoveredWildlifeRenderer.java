@@ -27,7 +27,7 @@ public final class RecoveredWildlifeRenderer extends MobRenderer<MenagerieAnimal
     private final Map<String, RecoveredWildlifeModel> models = new HashMap<>();
 
     public static final class State extends LivingEntityRenderState {
-        String skin, model;
+        String skin = "", model;
         String action = "";
         float actionTime = -1;
         float sitProgress;
@@ -221,7 +221,8 @@ public final class RecoveredWildlifeRenderer extends MobRenderer<MenagerieAnimal
         poses.scale(sourceScale[0],sourceScale[1],sourceScale[2]);
         // Authored baby layers already have infant proportions and size. Only
         // species sharing their adult layer need an additional age transform.
-        if (state.isBaby && !state.model.endsWith("baby")) poses.scale(0.5F, 0.5F, 0.5F);
+        if (state.isBaby && model.young != null) model.young.scale(poses);
+        else if (state.isBaby && !state.model.endsWith("baby")) poses.scale(0.5F, 0.5F, 0.5F);
     }
 
     @Override public void submit(State state, PoseStack poses, SubmitNodeCollector collector, CameraRenderState camera) {

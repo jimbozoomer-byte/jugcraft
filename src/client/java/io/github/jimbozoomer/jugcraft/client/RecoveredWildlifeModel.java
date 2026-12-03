@@ -14,6 +14,8 @@ import net.minecraft.util.Mth;
 /** Native model data recovered from the owner's October 19 exports, without UV reinterpretation. */
 public final class RecoveredWildlifeModel extends EntityModel<RecoveredWildlifeRenderer.State> {
     private final String name;
+    final YoungWildlife young;
+    private final boolean suppliedLook;
     private final Map<String, ModelPart> parts;
     private final Map<String,String> parents=new HashMap<>();
     private final Map<String, KeyframeAnimation> actions = new HashMap<>();
@@ -40,9 +42,15 @@ public final class RecoveredWildlifeModel extends EntityModel<RecoveredWildlifeR
                 ? net.minecraft.client.renderer.rendertype.RenderTypes::entityTranslucent
                 : net.minecraft.client.renderer.rendertype.RenderTypes::entityCutout);
         this.name = name;
+        young = YoungWildlife.forModel(name);
         motions = data.has("motions") ? data.getAsJsonArray("motions") : new JsonArray();
         expressions = data.has("expressions") ? data.getAsJsonArray("expressions") : new JsonArray();
         poses = data.has("poses") ? data.getAsJsonArray("poses") : new JsonArray();
+        // The expression tree is immutable. Avoid serializing it for every animal on every frame.
+        suppliedLook = expressions.asList().stream().anyMatch(e -> {
+            String text = e.getAsJsonObject().get("value").toString();
+            return text.contains("\"pitch\"") || text.contains("\"yaw\"");
+        });
         parts = new HashMap<>();
         var lookup = root.createPartLookup();
         for (var element : data.getAsJsonArray("parts")) {
@@ -276,10 +284,7 @@ public final class RecoveredWildlifeModel extends EntityModel<RecoveredWildlifeR
                 else hair.zRot += (Mth.cos(state.ageInTicks * .05F + 1) * .05F + .05F) * (bone.equals("leftHair") ? -1 : 1);
             }
         }
-        boolean suppliedLook = expressions.asList().stream().anyMatch(e -> {
-            String text = e.getAsJsonObject().get("value").toString();
-            return text.contains("\"pitch\"") || text.contains("\"yaw\"");
-        });
+        if (state.isBaby && young != null) young.apply(name, parts);
         if (look != null && !state.sitting && !suppliedLook) {
             look.xRot += Mth.clamp(state.xRot, -35, 35) * Mth.DEG_TO_RAD;
             look.yRot += Mth.clamp(state.yRot, -60, 60) * Mth.DEG_TO_RAD;
