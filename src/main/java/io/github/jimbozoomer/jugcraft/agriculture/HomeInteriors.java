@@ -1,6 +1,7 @@
 package io.github.jimbozoomer.jugcraft.agriculture;
 
 import io.github.jimbozoomer.jugcraft.Jugcraft;
+import io.github.jimbozoomer.jugcraft.academy.AcademySecrets;
 import io.github.jimbozoomer.jugcraft.nuclear.MultiFurnitureBlock;
 import io.github.jimbozoomer.jugcraft.placement.StructureGhost;
 import java.util.ArrayList;
@@ -244,6 +245,15 @@ public final class HomeInteriors {
 
     private static void college() {
         Block oak=Blocks.DARK_OAK_PLANKS;
+        for (String finger : new String[]{"thumb","little","finger"})
+            ChristmasFurnishings.register("college_relic_"+finger,Blocks.DIORITE,
+                    p -> new FacingDecorationBlock(p,new double[]{finger.equals("thumb")?0:2,0,2,14,finger.equals("finger")?16:10,14}));
+        for (String page : new String[]{"flight","vespers","lock","winter"})
+            ChristmasFurnishings.register("college_folio_"+page,oak,p -> new AcademySecrets.Book(p,page));
+        for (String symbol : new String[]{"bell","key","wing","seed","wave","sun","leaf","moon"})
+            ChristmasFurnishings.register("college_seal_"+symbol,Blocks.STONE_BRICKS,p -> new AcademySecrets.Seal(
+                    p.lightLevel(s -> s.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT)?12:0),symbol));
+        ChristmasFurnishings.register("college_sliding_stack",oak,AcademySecrets.Shelf::new);
         for (var teacher:io.github.jimbozoomer.jugcraft.academy.AcademyFaculty.ALL) {
             double[] bounds=switch (teacher) {
                 case STUDENT -> new double[]{.5,0,1.5,15.5,9,14.5};

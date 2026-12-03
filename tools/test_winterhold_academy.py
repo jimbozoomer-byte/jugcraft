@@ -135,6 +135,8 @@ class AcademyTests(unittest.TestCase):
         for dx,dz in ((0,0),(82,16)):
             for x,y,z in ((27,25,76),(27,34,76),(26,43,76),(25,34,74),(29,34,74),(33,34,74)):
                 self.assertIn((x+dx,y,z+dz),visited,"Residence landing or bedroom is cut off")
+        for point in ((102,25,30),(122,25,38),(153,25,28),(112,25,44),(43,17,38)):
+            self.assertTrue(point in visited,f"Clue or seal cannot be reached at {point}")
         for name, pos in ROOMS.items():
             self.assertTrue(pos in visited, f"Unreachable room: {name} at {pos}")
         for pos in ((105, 35, 34), (112, 35, 27), (119, 35, 34)):
@@ -174,6 +176,29 @@ class AcademyTests(unittest.TestCase):
                 for j in range(-1,2):
                     at=(x+dx+j,y+9,z+dz+4*step)
                     self.assertNotEqual(self.block(at),"minecraft:air",at)
+
+    def test_restricted_stair_and_garden(self):
+        # Opening the two shelves exposes a landing with a right turn.
+        for y in (25,26):
+            self.assertEqual(self.block((112,y,45)),"jugcraft:college_sliding_stack")
+            self.assertEqual(self.block((112,y,46)),"minecraft:air")
+        for i in range(7):
+            x,y=113+i,24-i
+            self.assertEqual(self.block((x,y,46)),"minecraft:stone_brick_stairs")
+            self.assertEqual(self.cells[x,y,46]["properties"]["facing"],"west")
+            for h in (1,2):self.assertEqual(self.block((x,y+h,46)),"minecraft:air")
+        path=[(120,46),(120,45),(120,44),(119,44),(118,44)]
+        path.extend((x,43) for x in range(118,111,-1))
+        path.extend((112,z) for z in range(42,35,-1))
+        for x,z in path:
+            self.assertNotEqual(self.block((x,17,z)),"minecraft:air")
+            self.assertIn(self.block((x,18,z)),("minecraft:air","minecraft:purple_carpet","minecraft:white_carpet","minecraft:yellow_carpet"))
+            self.assertEqual(self.block((x,19,z)),"minecraft:air")
+        self.assertEqual(self.block((112,19,35)),"jugcraft:college_folio_winter")
+        for y,z,x,names in [(27,45,111,("bell","key","wing")),(19,39,41,("seed","wave","sun","leaf","moon"))]:
+            for i,s in enumerate(names):
+                self.assertEqual(self.block((x+i,y,z)),"jugcraft:college_seal_"+s)
+                self.assertEqual(self.cells[x+i,y,z]["properties"]["facing"],"north")
 
     def test_service_stairs_landings_and_pool(self):
         for dx,dz in ((0,0),(82,16)):

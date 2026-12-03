@@ -213,6 +213,22 @@ public final class AcademyClientGameTests implements FabricClientGameTest {
 			context.takeScreenshot("service_vanity");
 			view(context,server,109.5,242,86.7,180,12);
 			context.takeScreenshot("service_linens");
+			view(context,server,102.9,249.55,30.5,90,39);
+			context.takeScreenshot("secret_courier");
+			view(context,server,112.5,249.45,44.05,0,-6);
+			context.takeScreenshot("secret_seals");
+			for (int x:new int[]{113,111,112}) touch(context,server,new BlockPos(x,251,45));
+			context.takeScreenshot("secret_passage");
+			view(context,server,112.5,249,46.5,-90,39);
+			context.takeScreenshot("secret_descent");
+			view(context,server,112.5,242.4,43.7,180,4);
+			context.takeScreenshot("secret_stacks");
+			view(context,server,112.5,242.65,37.25,180,28);
+			context.takeScreenshot("secret_fingers");
+			view(context,server,43.5,241.8,34.9,0,-4);
+			context.takeScreenshot("secret_hand");
+			for (int x:new int[]{41,42,44,43,45}) touch(context,server,new BlockPos(x,243,39));
+			context.takeScreenshot("secret_awake");
 			// Finish with portraits in the actual rooms. Only pose the staff after
 			// the unscripted campus walkthrough has finished.
 			for (var f:io.github.jimbozoomer.jugcraft.academy.AcademyFaculty.ALL) {
@@ -237,6 +253,16 @@ public final class AcademyClientGameTests implements FabricClientGameTest {
 			server.runCommand("forceload remove 0 0 176 161");
 			context.getInput().pressKey(options -> options.keyToggleGui);
 		}
+	}
+
+	private static void touch(ClientGameTestContext context,TestServerContext server,BlockPos pos) {
+		server.runOnServer(s -> {
+			var level=s.overworld();
+			var hit=new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(pos),
+					net.minecraft.core.Direction.NORTH,pos,false);
+			level.getBlockState(pos).useWithoutItem(level,s.getPlayerList().getPlayers().getFirst(),hit);
+		});
+		context.waitTicks(7);
 	}
 
 	private static void view(ClientGameTestContext context, TestServerContext server,

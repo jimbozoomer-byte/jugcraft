@@ -12,6 +12,12 @@ import io.github.jimbozoomer.jugcraft.concordance.starbound.ConclaveLecternBlock
 import io.github.jimbozoomer.jugcraft.concordance.starbound.Starbound;
 import java.io.IOException;
 import io.github.jimbozoomer.jugcraft.academy.AcademyFaculty;
+import io.github.jimbozoomer.jugcraft.academy.AcademySecrets;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import io.github.jimbozoomer.jugcraft.academy.JugcraftAcademy;
 import io.github.jimbozoomer.jugcraft.town.Townsfolk;
 import io.github.jimbozoomer.jugcraft.town.TownRoutine;
@@ -127,6 +133,77 @@ public class AcademyGameTests {
 			}
 		}
 		helper.succeed();
+	}
+
+	private static void touch(GameTestHelper h,ServerPlayer reader,BlockPos pos) {
+		io.github.jimbozoomer.jugcraft.concordance.RateGate.forget(reader.getUUID());
+		h.getLevel().getBlockState(pos).useWithoutItem(h.getLevel(),reader,
+				new BlockHitResult(Vec3.atCenterOf(pos),Direction.NORTH,pos,false));
+	}
+
+	private static net.minecraft.world.level.block.state.BlockState piece(String key) {
+		return BuiltInRegistries.BLOCK.getValue(Jugcraft.id("college_"+key)).defaultBlockState()
+				.setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.NORTH);
+	}
+
+	@GameTest(maxTicks=640)
+	public void twoReadersAndTheRelicHand(GameTestHelper h) {
+		var world=h.getLevel();
+		var a=h.makeMockServerPlayerInLevel();
+		var b=h.makeMockServerPlayerInLevel();
+		var key=h.absolutePos(new BlockPos(3,3,3));
+		var wing=key.east();
+		var bell=key.west();
+		var door=key.below();
+		for (var p:new ServerPlayer[]{a,b}) p.setPos(Vec3.atCenterOf(door.north(2)));
+		world.setBlockAndUpdate(bell,piece("seal_bell"));
+		world.setBlockAndUpdate(key,piece("seal_key"));
+		world.setBlockAndUpdate(wing,piece("seal_wing"));
+		world.setBlockAndUpdate(door,piece("sliding_stack"));
+		world.setBlockAndUpdate(door.below(),Blocks.BOOKSHELF.defaultBlockState());
+		for (var pos:new BlockPos[]{wing,bell,key}) touch(h,a,pos);
+		h.assertTrue(world.getBlockState(door.below()).is(Blocks.BOOKSHELF)
+				&& AcademySecrets.discoveries(a)==0,"Never replace a foreign block");
+		world.setBlockAndUpdate(door.below(),piece("sliding_stack"));
+		touch(h,a,wing);
+		touch(h,b,bell);
+		touch(h,b,key);
+		touch(h,b,door);
+		h.assertTrue(!world.getBlockState(door).getCollisionShape(world,door).isEmpty(),"No shared partial solutions or entry from front");
+		a.setShiftKeyDown(true);
+		touch(h,a,key);
+		a.setShiftKeyDown(false);
+		touch(h,a,bell);
+		touch(h,a,key);
+		for (var at:new BlockPos[]{door,door.below()})
+			h.assertTrue(world.getBlockState(at).getCollisionShape(world,at).isEmpty(),"Both halves retract");
+		h.assertTrue(AcademySecrets.discoveries(a)==1 && AcademySecrets.discoveries(b)==0,"Public door, private memory");
+		world.setBlockAndUpdate(door,piece("sliding_stack"));
+		world.setBlockAndUpdate(door.below(),piece("sliding_stack"));
+		b.setPos(Vec3.atCenterOf(door.south()));
+		touch(h,b,door.below());
+		h.assertTrue(world.getBlockState(door).getValue(BlockStateProperties.OPEN)
+				&& AcademySecrets.discoveries(b)==0,"Exit does not strand visitors or award a solve");
+		int i=2;
+		for (String s:new String[]{"seed","wave","sun","leaf","moon"})
+			world.setBlockAndUpdate(key.east(i--),piece("seal_"+s));
+		for (int off:new int[]{2,1,0,-1,-2}) touch(h,a,key.east(off));
+		h.assertTrue(AcademySecrets.discoveries(a)==1,"Reject wrong finger order");
+		for (int repeat=0;repeat<2;repeat++)
+			for (int off:new int[]{2,1,-1,0,-2}) touch(h,a,key.east(off));
+		h.assertTrue(AcademySecrets.discoveries(a)==3,"Mirrored hand grants exactly one more entry");
+		for (int j=-2;j<=2;j++) h.assertTrue(world.getBlockState(key.east(j)).getValue(BlockStateProperties.LIT),"All five lit");
+		var saved=net.minecraft.world.level.storage.TagValueOutput.createWithContext(
+				net.minecraft.util.ProblemReporter.DISCARDING,world.registryAccess());
+		a.saveWithoutId(saved);
+		var restored=h.makeMockServerPlayerInLevel();
+		restored.load(net.minecraft.world.level.storage.TagValueInput.create(net.minecraft.util.ProblemReporter.DISCARDING,
+				world.registryAccess(),saved.buildResult()));
+		h.assertTrue(AcademySecrets.discoveries(restored)==3,"Both personal entries survive loading");
+		h.runAfterDelay(605,() -> {
+			for (int j=-2;j<=2;j++) h.assertTrue(!world.getBlockState(key.east(j)).getValue(BlockStateProperties.LIT),"Light expires");
+			h.succeed();
+		});
 	}
 
 	@GameTest

@@ -151,6 +151,8 @@ def apply_layout(legacy, layout):
     furnish_services(cells,put)
     from home_faculty import furnish as furnish_faculty
     furnish_faculty(cells,put)
+    from academy_secrets import furnish as furnish_secrets
+    furnish_secrets(cells,put)
     final_palette = sorted(set(cells.values()))
     indices = {block: i for i, block in enumerate(final_palette)}
     blocks = []

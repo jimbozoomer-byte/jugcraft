@@ -1,0 +1,489 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "college_velvet": "jugcraft:block/home/college_velvet",
+    "gilt": "jugcraft:block/home/gilt",
+    "mc_diorite": "minecraft:block/diorite",
+    "mc_polished_diorite": "minecraft:block/polished_diorite",
+    "slate": "jugcraft:block/home/slate",
+    "particle": "jugcraft:block/home/slate"
+  },
+  "elements": [
+    {
+      "from": [
+        2.0,
+        0,
+        2.0
+      ],
+      "to": [
+        14.0,
+        1,
+        14.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#slate",
+          "uv": [
+            2.0,
+            15,
+            14.0,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#slate",
+          "uv": [
+            2.0,
+            15,
+            14.0,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#slate",
+          "uv": [
+            2.0,
+            15,
+            14.0,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#slate",
+          "uv": [
+            2.0,
+            15,
+            14.0,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#slate",
+          "uv": [
+            2.0,
+            2.0,
+            14.0,
+            14.0
+          ]
+        },
+        "down": {
+          "texture": "#slate",
+          "uv": [
+            2.0,
+            2.0,
+            14.0,
+            14.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3.0,
+        1,
+        3.0
+      ],
+      "to": [
+        13.0,
+        4,
+        13.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mc_polished_diorite",
+          "uv": [
+            3.0,
+            12,
+            13.0,
+            15
+          ]
+        },
+        "south": {
+          "texture": "#mc_polished_diorite",
+          "uv": [
+            3.0,
+            12,
+            13.0,
+            15
+          ]
+        },
+        "west": {
+          "texture": "#mc_polished_diorite",
+          "uv": [
+            3.0,
+            12,
+            13.0,
+            15
+          ]
+        },
+        "east": {
+          "texture": "#mc_polished_diorite",
+          "uv": [
+            3.0,
+            12,
+            13.0,
+            15
+          ]
+        },
+        "up": {
+          "texture": "#mc_polished_diorite",
+          "uv": [
+            3.0,
+            3.0,
+            13.0,
+            13.0
+          ]
+        },
+        "down": {
+          "texture": "#mc_polished_diorite",
+          "uv": [
+            3.0,
+            3.0,
+            13.0,
+            13.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2.7,
+        4,
+        2.7
+      ],
+      "to": [
+        13.3,
+        4.96,
+        13.3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gilt",
+          "uv": [
+            2.7,
+            11.04,
+            13.3,
+            12.0
+          ]
+        },
+        "south": {
+          "texture": "#gilt",
+          "uv": [
+            2.7,
+            11.04,
+            13.3,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#gilt",
+          "uv": [
+            2.7,
+            11.04,
+            13.3,
+            12.0
+          ]
+        },
+        "east": {
+          "texture": "#gilt",
+          "uv": [
+            2.7,
+            11.04,
+            13.3,
+            12.0
+          ]
+        },
+        "up": {
+          "texture": "#gilt",
+          "uv": [
+            2.7,
+            2.7,
+            13.3,
+            13.3
+          ]
+        },
+        "down": {
+          "texture": "#gilt",
+          "uv": [
+            2.7,
+            2.7,
+            13.3,
+            13.3
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0.5,
+        4.96,
+        3.5
+      ],
+      "to": [
+        11.5,
+        6.36,
+        12.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mc_polished_diorite",
+          "uv": [
+            4.5,
+            9.64,
+            15.5,
+            11.04
+          ]
+        },
+        "south": {
+          "texture": "#mc_polished_diorite",
+          "uv": [
+            0.5,
+            9.64,
+            11.5,
+            11.04
+          ]
+        },
+        "west": {
+          "texture": "#mc_polished_diorite",
+          "uv": [
+            3.5,
+            9.64,
+            12.5,
+            11.04
+          ]
+        },
+        "east": {
+          "texture": "#mc_polished_diorite",
+          "uv": [
+            3.5,
+            9.64,
+            12.5,
+            11.04
+          ]
+        },
+        "up": {
+          "texture": "#mc_polished_diorite",
+          "uv": [
+            0.5,
+            3.5,
+            11.5,
+            12.5
+          ]
+        },
+        "down": {
+          "texture": "#mc_polished_diorite",
+          "uv": [
+            0.5,
+            3.5,
+            11.5,
+            12.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0.0,
+        6.36,
+        4.0
+      ],
+      "to": [
+        8.0,
+        9.0,
+        12.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mc_polished_diorite",
+          "uv": [
+            8.0,
+            7.0,
+            16.0,
+            9.64
+          ]
+        },
+        "south": {
+          "texture": "#mc_polished_diorite",
+          "uv": [
+            0.0,
+            7.0,
+            8.0,
+            9.64
+          ]
+        },
+        "west": {
+          "texture": "#mc_polished_diorite",
+          "uv": [
+            4.0,
+            7.0,
+            12.0,
+            9.64
+          ]
+        },
+        "east": {
+          "texture": "#mc_polished_diorite",
+          "uv": [
+            4.0,
+            7.0,
+            12.0,
+            9.64
+          ]
+        },
+        "up": {
+          "texture": "#mc_polished_diorite",
+          "uv": [
+            0.0,
+            4.0,
+            8.0,
+            12.0
+          ]
+        },
+        "down": {
+          "texture": "#mc_polished_diorite",
+          "uv": [
+            0.0,
+            4.0,
+            8.0,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1.0,
+        9,
+        5.0
+      ],
+      "to": [
+        7.0,
+        10,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mc_diorite",
+          "uv": [
+            9.0,
+            6,
+            15.0,
+            7
+          ]
+        },
+        "south": {
+          "texture": "#mc_diorite",
+          "uv": [
+            1.0,
+            6,
+            7.0,
+            7
+          ]
+        },
+        "west": {
+          "texture": "#mc_diorite",
+          "uv": [
+            5.0,
+            6,
+            11.0,
+            7
+          ]
+        },
+        "east": {
+          "texture": "#mc_diorite",
+          "uv": [
+            5.0,
+            6,
+            11.0,
+            7
+          ]
+        },
+        "up": {
+          "texture": "#mc_diorite",
+          "uv": [
+            1.0,
+            5.0,
+            7.0,
+            11.0
+          ]
+        },
+        "down": {
+          "texture": "#mc_diorite",
+          "uv": [
+            1.0,
+            5.0,
+            7.0,
+            11.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2.0,
+        6.34,
+        3.4
+      ],
+      "to": [
+        6.0,
+        8.84,
+        4.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#college_velvet",
+          "uv": [
+            10.0,
+            7.16,
+            14.0,
+            9.66
+          ]
+        },
+        "south": {
+          "texture": "#college_velvet",
+          "uv": [
+            2.0,
+            7.16,
+            6.0,
+            9.66
+          ]
+        },
+        "west": {
+          "texture": "#college_velvet",
+          "uv": [
+            3.5,
+            7.16,
+            4.0,
+            9.66
+          ]
+        },
+        "east": {
+          "texture": "#college_velvet",
+          "uv": [
+            12.0,
+            7.16,
+            12.5,
+            9.66
+          ]
+        },
+        "up": {
+          "texture": "#college_velvet",
+          "uv": [
+            2.0,
+            3.5,
+            6.0,
+            4.0
+          ]
+        },
+        "down": {
+          "texture": "#college_velvet",
+          "uv": [
+            2.0,
+            12.0,
+            6.0,
+            12.5
+          ]
+        }
+      }
+    }
+  ]
+}
