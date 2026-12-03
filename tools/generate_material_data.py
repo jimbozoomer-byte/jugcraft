@@ -1129,13 +1129,15 @@ def pixel_hollows_assets(lang):
     for event, subtitle in ph.SUBTITLES.items():
         lang[f"subtitles.{MOD}.{event}"] = subtitle
     import choir_sounds
+    import santa_flight
+    lang.update(santa_flight.LANG)
     import diesel_sounds
     import drone_sounds
     import nuclear
     import concordance
     import guns
     # The diesel generators' start, run and stop, and the Geiger counter's clicks (made in game, GeigerSound.java).
-    write(ASSETS / "sounds.json", {**drone_sounds.SOUNDS, **ph.SOUNDS, **choir_sounds.SOUNDS, **diesel_sounds.SOUNDS,
+    write(ASSETS / "sounds.json", {**santa_flight.SOUNDS, **drone_sounds.SOUNDS, **ph.SOUNDS, **choir_sounds.SOUNDS, **diesel_sounds.SOUNDS,
                                    **nuclear.sound_events(), **concordance.sounds(), **guns.SOUNDS})
 
 

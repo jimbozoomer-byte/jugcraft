@@ -49,6 +49,13 @@ final class ReindeerModel extends EntityModel<ReindeerRenderer.State> {
         for (int i = 0; i < legs.length; i++) {
             boolean hind = i >= 2;
             float phase = step + (i == 1 || i == 2 ? Mth.PI : 0.0F) + (hind ? -0.23F : 0.0F);
+            if (state.flying) {
+                // Paired bounds with the front knees folded and the hind legs trailing.
+                phase = step + (i % 2) * .49F;
+                legs[i].xRot = (hind ? .68F : -.68F) + Mth.cos(phase) * .44F;
+                shins[i].xRot = (hind ? -.49F : .92F) + Mth.sin(phase) * .31F;
+                continue;
+            }
             legs[i].xRot = Mth.cos(phase) * speed * (hind ? 0.72F : 0.81F);
             float recovery = Math.max(0.0F, Mth.sin(phase));
             shins[i].xRot = recovery * speed * (hind ? -0.51F : 0.47F);
