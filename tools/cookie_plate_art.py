@@ -215,8 +215,7 @@ def seated(element, cx, cz, degrees):
     return result
 
 
-def single_cookie(flavor, particle):
-    """Use the assorted plate's cookie at full size on an eight-pixel tea saucer."""
+def tea_saucer():
     saucer = plate()
     for element in saucer:
         for corner in ("from", "to"):
@@ -224,6 +223,12 @@ def single_cookie(flavor, particle):
             # Keep the glazed pattern and seating height. Lower the lip to show the crust.
             element[corner] = [round(8 + (x - 8) * 2 / 3, 4), min(y, FLOOR + .5),
                                round(8 + (z - 8) * 2 / 3, 4)]
+    return saucer
+
+
+def single_cookie(flavor, particle):
+    """Use the assorted plate's cookie at full size on an eight-pixel tea saucer."""
+    saucer = tea_saucer()
     cookie = cookie_model(flavor)
     saucer.extend(seated(piece, 8, 8, 0) for piece in cookie["elements"])
     return finished(saucer, {**DISH_TEXTURES, **cookie["textures"], "particle": particle, "dish": particle})

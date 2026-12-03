@@ -5122,6 +5122,8 @@ def check_menu():
     """The menu (tools/menu.py): MenuDishes, PlacedDishBlock and the pet food match it; no dish gives more than
     COOK_BONUS hunger over its ingredients; every dish set down has its model, a blockstate for each facing, loot that
     gives its food back, and words; the corn foods give their cob back; the Cooking Pot wears the owner's pot."""
+    import check_tabletop_servings
+    check_tabletop_servings.check(err)
     java = {path.stem: path.read_text(encoding="utf-8") for path in AGRICULTURE_JAVA.glob("*.java")}
     main = java.get("JugcraftAgriculture", "")
     lang = load(ASSETS / "lang" / "en_us.json") or {}

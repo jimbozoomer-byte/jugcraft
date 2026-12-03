@@ -87,48 +87,48 @@
     "id": "minecraft:pufferfish_bucket",
     "shape": "SERVING",
     "bounds": [
-      3.5,
+      4.09,
       0,
-      3.5,
-      12.5,
-      14,
-      12.5
+      4.09,
+      11.91,
+      9.22,
+      12.09
     ]
   },
   {
     "id": "minecraft:salmon_bucket",
     "shape": "SERVING",
     "bounds": [
-      3.5,
+      4.09,
       0,
-      3.5,
-      12.5,
-      14,
-      12.5
+      4.09,
+      11.91,
+      8.91,
+      12.09
     ]
   },
   {
     "id": "minecraft:cod_bucket",
     "shape": "SERVING",
     "bounds": [
-      3.5,
+      4.09,
       0,
-      3.5,
-      12.5,
-      14,
-      12.5
+      4.09,
+      11.91,
+      8.91,
+      12.09
     ]
   },
   {
     "id": "minecraft:tropical_fish_bucket",
     "shape": "SERVING",
     "bounds": [
-      3.5,
+      4.09,
       0,
-      3.5,
-      12.5,
-      14,
-      12.5
+      4.09,
+      11.91,
+      8.91,
+      12.09
     ]
   },
   {
@@ -519,240 +519,240 @@
     "id": "jugcraft:jimta_filled_tin_can",
     "shape": "SERVING",
     "bounds": [
-      3.9,
+      5.4,
       0,
-      4,
-      12,
-      14,
-      12
+      5.4,
+      10.6,
+      6.77,
+      10.6
     ]
   },
   {
     "id": "jugcraft:cola",
     "shape": "SERVING",
     "bounds": [
-      3.9,
+      5.89,
       0,
-      4,
-      12,
-      14,
-      12
+      5.79,
+      10.11,
+      11.15,
+      10.11
     ]
   },
   {
     "id": "jugcraft:yew_arils",
     "shape": "SERVING",
     "bounds": [
-      4,
-      0.0,
-      5,
-      11.5,
-      2.9,
-      12.5
+      2,
+      0,
+      2,
+      14,
+      3.53,
+      14
     ]
   },
   {
     "id": "jugcraft:juniper_berries",
     "shape": "SERVING",
     "bounds": [
-      4,
-      0.0,
-      5,
-      11.5,
-      2.9,
-      12.5
+      2,
+      0,
+      2,
+      14,
+      3.53,
+      14
     ]
   },
   {
     "id": "jugcraft:olives",
     "shape": "SERVING",
     "bounds": [
-      4,
-      0.0,
-      5,
-      11.5,
-      2.9,
-      12.5
+      2,
+      0,
+      2,
+      14,
+      3.53,
+      14
     ]
   },
   {
     "id": "jugcraft:roasted_walnuts",
     "shape": "SERVING",
     "bounds": [
-      4,
-      0.0,
-      5,
-      11.5,
-      2.9,
-      12.5
+      2,
+      0,
+      2,
+      14,
+      3.77,
+      14
     ]
   },
   {
     "id": "jugcraft:sea_grapes",
     "shape": "SERVING",
     "bounds": [
-      4,
-      0.0,
-      5,
-      11.5,
-      2.9,
-      12.5
+      2,
+      0,
+      2,
+      14,
+      3.53,
+      14
     ]
   },
   {
     "id": "jugcraft:mango",
     "shape": "SERVING",
     "bounds": [
-      4,
+      2,
       0,
-      4,
-      12,
-      9,
-      12
+      2,
+      14,
+      8.36,
+      14
     ]
   },
   {
     "id": "jugcraft:baobab_fruit",
     "shape": "SERVING",
     "bounds": [
-      4,
+      2,
       0,
-      4,
-      12,
-      9,
-      12
+      2,
+      14,
+      10.28,
+      14
     ]
   },
   {
     "id": "jugcraft:dates",
     "shape": "SERVING",
     "bounds": [
-      4,
-      0.0,
-      5,
-      11.5,
-      2.9,
-      12.5
+      2,
+      0,
+      2,
+      14,
+      3.46,
+      14
     ]
   },
   {
     "id": "jugcraft:pine_nuts",
     "shape": "SERVING",
     "bounds": [
-      4,
-      0.0,
-      5,
-      11.5,
-      2.9,
-      12.5
+      2,
+      0,
+      2,
+      14,
+      2.5,
+      14
     ]
   },
   {
     "id": "jugcraft:roasted_pine_nuts",
     "shape": "SERVING",
     "bounds": [
-      4,
-      0.0,
-      5,
-      11.5,
-      2.9,
-      12.5
+      2,
+      0,
+      2,
+      14,
+      2.5,
+      14
     ]
   },
   {
     "id": "jugcraft:haws",
     "shape": "SERVING",
     "bounds": [
-      4,
-      0.0,
-      5,
-      11.5,
-      2.9,
-      12.5
+      2,
+      0,
+      2,
+      14,
+      3.53,
+      14
     ]
   },
   {
     "id": "jugcraft:persimmon",
     "shape": "SERVING",
     "bounds": [
-      4,
+      2,
       0,
-      4,
-      12,
-      9,
-      12
+      2,
+      14,
+      6.61,
+      14
     ]
   },
   {
     "id": "jugcraft:rowan_berries",
     "shape": "SERVING",
     "bounds": [
-      4,
-      0.0,
-      5,
-      11.5,
-      2.9,
-      12.5
+      2,
+      0,
+      2,
+      14,
+      3.53,
+      14
     ]
   },
   {
     "id": "jugcraft:elderberries",
     "shape": "SERVING",
     "bounds": [
-      4,
-      0.0,
-      5,
-      11.5,
-      2.9,
-      12.5
+      2,
+      0,
+      2,
+      14,
+      3.53,
+      14
     ]
   },
   {
     "id": "jugcraft:corn",
     "shape": "SERVING",
     "bounds": [
-      3,
+      2,
       0,
-      6,
-      13,
-      3.5,
-      10
+      2,
+      14,
+      3.77,
+      14
     ]
   },
   {
     "id": "jugcraft:roasted_sunflower_seeds",
     "shape": "SERVING",
     "bounds": [
-      4,
-      0.0,
-      5,
-      11.5,
-      2.9,
-      12.5
+      2,
+      0,
+      2,
+      14,
+      2.5,
+      14
     ]
   },
   {
     "id": "jugcraft:sweet_potato",
     "shape": "SERVING",
     "bounds": [
-      4,
+      2,
       0,
-      5,
-      12,
-      4.1,
-      11
+      2,
+      14,
+      4.449999999999999,
+      14
     ]
   },
   {
     "id": "jugcraft:baked_sweet_potato",
     "shape": "SERVING",
     "bounds": [
-      4,
+      2,
       0,
-      5,
-      12,
-      4.1,
-      11
+      2,
+      14,
+      5.1499999999999995,
+      14
     ]
   },
   {
@@ -763,7 +763,7 @@
       0,
       3,
       13,
-      5.5,
+      5.64,
       13
     ]
   },
@@ -771,60 +771,60 @@
     "id": "jugcraft:tomato",
     "shape": "SERVING",
     "bounds": [
-      4,
+      2,
       0,
-      4,
-      12,
-      9,
-      12
+      2,
+      14,
+      6.23,
+      14
     ]
   },
   {
     "id": "jugcraft:pepper",
     "shape": "SERVING",
     "bounds": [
-      4,
+      2,
       0,
-      4,
-      12,
-      9,
-      12
+      2,
+      14,
+      5.359999999999999,
+      14
     ]
   },
   {
     "id": "jugcraft:cabbage",
     "shape": "SERVING",
     "bounds": [
-      3,
-      0.0,
-      3,
-      13,
-      2.1,
-      13
+      2,
+      0,
+      2,
+      14,
+      6.58,
+      14
     ]
   },
   {
     "id": "jugcraft:barley_bread",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      4.7,
-      15
+      2,
+      14,
+      4.49,
+      14
     ]
   },
   {
     "id": "jugcraft:sauerkraut",
     "shape": "SERVING",
     "bounds": [
-      3,
+      5.04,
       0,
-      3,
-      13,
-      5.5,
-      13
+      5.04,
+      10.96,
+      6.79,
+      10.96
     ]
   },
   {
@@ -835,7 +835,7 @@
       0,
       3,
       13,
-      5.5,
+      6.24,
       13
     ]
   },
@@ -847,7 +847,7 @@
       0,
       3,
       13,
-      5.5,
+      5,
       13
     ]
   },
@@ -859,7 +859,7 @@
       0,
       3,
       13,
-      5.5,
+      5.2299999999999995,
       13
     ]
   },
@@ -871,7 +871,7 @@
       0,
       3,
       13,
-      5.5,
+      5,
       13
     ]
   },
@@ -883,7 +883,7 @@
       0,
       3,
       13,
-      5.5,
+      5.09,
       13
     ]
   },
@@ -891,72 +891,72 @@
     "id": "jugcraft:turnip",
     "shape": "SERVING",
     "bounds": [
-      5,
+      2,
       0,
-      5,
-      11,
-      8,
-      11
+      2,
+      14,
+      10.15,
+      14
     ]
   },
   {
     "id": "jugcraft:cranberries",
     "shape": "SERVING",
     "bounds": [
-      4,
-      0.0,
-      5,
-      11.5,
-      2.9,
-      12.5
+      2,
+      0,
+      2,
+      14,
+      3.53,
+      14
     ]
   },
   {
     "id": "jugcraft:roasted_chestnuts",
     "shape": "SERVING",
     "bounds": [
-      4,
-      0.0,
-      5,
-      11.5,
-      2.9,
-      12.5
+      2,
+      0,
+      2,
+      14,
+      4.19,
+      14
     ]
   },
   {
     "id": "jugcraft:baked_acorn_squash",
     "shape": "SERVING",
     "bounds": [
-      4,
+      2,
       0,
-      4,
-      12,
-      9,
-      12
+      2,
+      14,
+      4.71,
+      14
     ]
   },
   {
     "id": "jugcraft:squash_pie",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.7,
-      15
+      2,
+      14,
+      4.49,
+      14
     ]
   },
   {
     "id": "jugcraft:candy_corn",
     "shape": "SERVING",
     "bounds": [
-      5,
+      2,
       0,
-      5,
-      11,
-      5,
-      11
+      2,
+      14,
+      5.2620000000000005,
+      14
     ]
   },
   {
@@ -967,7 +967,7 @@
       0,
       3,
       13,
-      5.5,
+      5,
       13
     ]
   },
@@ -979,7 +979,7 @@
       0,
       3,
       13,
-      5.5,
+      5.26,
       13
     ]
   },
@@ -991,7 +991,7 @@
       0,
       3,
       13,
-      5.5,
+      5.78,
       13
     ]
   },
@@ -999,12 +999,12 @@
     "id": "jugcraft:roasted_pumpkin_seeds",
     "shape": "SERVING",
     "bounds": [
-      4,
-      0.0,
-      5,
-      11.5,
-      2.9,
-      12.5
+      2,
+      0,
+      2,
+      14,
+      2.5,
+      14
     ]
   },
   {
@@ -1015,7 +1015,7 @@
       0,
       3,
       13,
-      5.5,
+      5,
       13
     ]
   },
@@ -1023,132 +1023,132 @@
     "id": "jugcraft:kabocha_tempura",
     "shape": "SERVING",
     "bounds": [
-      3,
+      2,
       0,
-      3,
-      13,
-      5.5,
-      13
+      2,
+      14,
+      3.12,
+      14
     ]
   },
   {
     "id": "jugcraft:caramel",
     "shape": "SERVING",
     "bounds": [
-      5,
+      2,
       0,
-      5,
-      11,
-      5,
-      11
+      2,
+      14,
+      5.39,
+      14
     ]
   },
   {
     "id": "jugcraft:caramel_apple",
     "shape": "SERVING",
     "bounds": [
-      5,
+      2,
       0,
-      5,
-      11,
-      5,
-      11
+      2,
+      14,
+      12.01,
+      14
     ]
   },
   {
     "id": "jugcraft:popcorn_ball",
     "shape": "SERVING",
     "bounds": [
-      5,
+      2,
       0,
-      5,
-      11,
-      5,
-      11
+      2,
+      14,
+      7.39,
+      14
     ]
   },
   {
     "id": "jugcraft:marshmallow",
     "shape": "SERVING",
     "bounds": [
-      5,
+      2,
       0,
-      5,
-      11,
-      5,
-      11
+      2,
+      14,
+      5.63,
+      14
     ]
   },
   {
     "id": "jugcraft:toasted_marshmallow",
     "shape": "SERVING",
     "bounds": [
-      5,
+      2,
       0,
-      5,
-      11,
-      5,
-      11
+      2,
+      14,
+      5.4399999999999995,
+      14
     ]
   },
   {
     "id": "jugcraft:burnt_marshmallow",
     "shape": "SERVING",
     "bounds": [
-      5,
+      2,
       0,
-      5,
-      11,
-      5,
-      11
+      2,
+      14,
+      5.4399999999999995,
+      14
     ]
   },
   {
     "id": "jugcraft:king_size_candy_bar",
     "shape": "SERVING",
     "bounds": [
-      4.9,
+      2,
       0,
-      4.9,
-      11,
-      5,
-      11
+      2,
+      14,
+      3.22,
+      14
     ]
   },
   {
     "id": "jugcraft:soul_cake",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      5.5,
-      15
+      2,
+      14,
+      4.83,
+      14
     ]
   },
   {
     "id": "jugcraft:pumpkin_bread",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      4.7,
-      15
+      2,
+      14,
+      5.7700000000000005,
+      14
     ]
   },
   {
     "id": "jugcraft:spiderweb_cupcake",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      5.5,
-      15
+      2,
+      14,
+      6.8,
+      14
     ]
   },
   {
@@ -1179,96 +1179,96 @@
     "id": "jugcraft:witchs_brew_punch",
     "shape": "SERVING",
     "bounds": [
-      3.9,
+      4.73,
       0,
-      4,
-      12,
-      14,
-      12
+      4.63,
+      11.27,
+      9.94,
+      11.37
     ]
   },
   {
     "id": "jugcraft:glow_gum",
     "shape": "SERVING",
     "bounds": [
-      5,
+      2,
       0,
-      5,
-      11,
-      5,
-      11
+      2,
+      14,
+      3.7600000000000002,
+      14
     ]
   },
   {
     "id": "jugcraft:ghost_taffy",
     "shape": "SERVING",
     "bounds": [
-      5,
+      2,
       0,
-      5,
-      11,
-      5,
-      11
+      2,
+      14,
+      4.45,
+      14
     ]
   },
   {
     "id": "jugcraft:fizz_rocks",
     "shape": "SERVING",
     "bounds": [
-      5,
+      2,
       0,
-      5,
-      11,
-      5,
-      11
+      2,
+      14,
+      6.42,
+      14
     ]
   },
   {
     "id": "jugcraft:witchs_licorice",
     "shape": "SERVING",
     "bounds": [
-      5,
+      2,
       0,
-      7,
-      11,
-      12,
-      9
+      2,
+      14,
+      3.15,
+      14
     ]
   },
   {
     "id": "jugcraft:sweet_cider",
     "shape": "SERVING",
     "bounds": [
-      3.9,
+      4.73,
       0,
-      4,
-      12,
-      14,
-      12
+      4.63,
+      11.27,
+      9.94,
+      11.37
     ]
   },
   {
     "id": "jugcraft:sparkling_cider",
     "shape": "SERVING",
     "bounds": [
-      3.9,
+      4.73,
       0,
-      4,
-      12,
-      14,
-      12
+      4.63,
+      11.27,
+      9.94,
+      11.37
     ]
   },
   {
     "id": "jugcraft:aged_cider",
     "shape": "SERVING",
     "bounds": [
-      3.9,
+      4.73,
       0,
-      4,
-      12,
-      14,
-      12
+      4.63,
+      11.27,
+      9.94,
+      11.37
     ]
   },
   {
@@ -1287,132 +1287,132 @@
     "id": "jugcraft:strawberry",
     "shape": "SERVING",
     "bounds": [
-      4,
-      0.0,
-      5,
-      11.5,
-      2.9,
-      12.5
+      2,
+      0,
+      2,
+      14,
+      7.51,
+      14
     ]
   },
   {
     "id": "jugcraft:blueberries",
     "shape": "SERVING",
     "bounds": [
-      4,
-      0.0,
-      5,
-      11.5,
-      2.9,
-      12.5
+      2,
+      0,
+      2,
+      14,
+      5.08,
+      14
     ]
   },
   {
     "id": "jugcraft:lettuce",
     "shape": "SERVING",
     "bounds": [
-      3,
-      0.0,
-      3,
-      13,
-      2.1,
-      13
+      2,
+      0,
+      2,
+      14,
+      6.58,
+      14
     ]
   },
   {
     "id": "jugcraft:spinach",
     "shape": "SERVING",
     "bounds": [
-      3,
-      0.0,
-      3,
-      13,
-      2.1,
-      13
+      2,
+      0,
+      2,
+      14,
+      3.01,
+      14
     ]
   },
   {
     "id": "jugcraft:radish",
     "shape": "SERVING",
     "bounds": [
-      5,
+      2,
       0,
-      5,
-      11,
-      8,
-      11
+      2,
+      14,
+      10.15,
+      14
     ]
   },
   {
     "id": "jugcraft:peas",
     "shape": "SERVING",
     "bounds": [
-      4,
-      0.0,
-      5,
-      11.5,
-      2.9,
-      12.5
+      2,
+      0,
+      2,
+      14,
+      3.4800000000000004,
+      14
     ]
   },
   {
     "id": "jugcraft:cucumber",
     "shape": "SERVING",
     "bounds": [
-      4,
+      2,
       0,
-      4,
-      12,
-      9,
-      12
+      2,
+      14,
+      4.07,
+      14
     ]
   },
   {
     "id": "jugcraft:eggplant",
     "shape": "SERVING",
     "bounds": [
-      4,
+      2,
       0,
-      4,
-      12,
-      9,
-      12
+      2,
+      14,
+      5.25,
+      14
     ]
   },
   {
     "id": "jugcraft:zucchini",
     "shape": "SERVING",
     "bounds": [
-      4,
+      2,
       0,
-      4,
-      12,
-      9,
-      12
+      2,
+      14,
+      4.07,
+      14
     ]
   },
   {
     "id": "jugcraft:roasted_eggplant",
     "shape": "SERVING",
     "bounds": [
-      4,
+      2,
       0,
-      4,
-      12,
-      9,
-      12
+      2,
+      14,
+      5.26,
+      14
     ]
   },
   {
     "id": "jugcraft:grilled_zucchini",
     "shape": "SERVING",
     "bounds": [
-      4,
+      2,
       0,
-      4,
-      12,
-      9,
-      12
+      2,
+      14,
+      4.08,
+      14
     ]
   },
   {
@@ -1423,7 +1423,7 @@
       0,
       3,
       13,
-      5.5,
+      6.24,
       13
     ]
   },
@@ -1435,7 +1435,7 @@
       0,
       3,
       13,
-      5.5,
+      5,
       13
     ]
   },
@@ -1447,7 +1447,7 @@
       0,
       3,
       13,
-      5.5,
+      5.1899999999999995,
       13
     ]
   },
@@ -1459,7 +1459,7 @@
       0,
       3,
       13,
-      5.5,
+      5.65,
       13
     ]
   },
@@ -1467,12 +1467,12 @@
     "id": "jugcraft:herb_roasted_mutton",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.8,
-      15
+      2,
+      14,
+      4.289999999999999,
+      14
     ]
   },
   {
@@ -1483,7 +1483,7 @@
       0,
       3,
       13,
-      5.5,
+      5,
       13
     ]
   },
@@ -1491,12 +1491,12 @@
     "id": "jugcraft:herb_roasted_potatoes",
     "shape": "SERVING",
     "bounds": [
-      4,
+      2,
       0,
-      5,
-      12,
-      4.1,
-      11
+      2,
+      14,
+      3.54,
+      14
     ]
   },
   {
@@ -1531,7 +1531,7 @@
       0,
       3,
       13,
-      5.5,
+      5.64,
       13
     ]
   },
@@ -1543,7 +1543,7 @@
       0,
       3,
       13,
-      5.5,
+      5,
       13
     ]
   },
@@ -1555,7 +1555,7 @@
       0,
       3,
       13,
-      5.5,
+      5,
       13
     ]
   },
@@ -1563,204 +1563,204 @@
     "id": "jugcraft:roasted_acorns",
     "shape": "SERVING",
     "bounds": [
-      4,
-      0.0,
-      5,
-      11.5,
-      2.9,
-      12.5
+      2,
+      0,
+      2,
+      14,
+      4.19,
+      14
     ]
   },
   {
     "id": "jugcraft:osmanthus_mooncake",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      5.5,
-      15
+      2,
+      14,
+      4.489999999999999,
+      14
     ]
   },
   {
     "id": "jugcraft:red_bean_mooncake",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      5.5,
-      15
+      2,
+      14,
+      4.489999999999999,
+      14
     ]
   },
   {
     "id": "jugcraft:walnut_mooncake",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      5.5,
-      15
+      2,
+      14,
+      4.489999999999999,
+      14
     ]
   },
   {
     "id": "jugcraft:chestnut_mooncake",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      5.5,
-      15
+      2,
+      14,
+      4.489999999999999,
+      14
     ]
   },
   {
     "id": "jugcraft:pumpkin_mooncake",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      5.5,
-      15
+      2,
+      14,
+      4.489999999999999,
+      14
     ]
   },
   {
     "id": "jugcraft:rock_candy",
     "shape": "SERVING",
     "bounds": [
-      5,
+      2,
       0,
-      5,
-      11,
-      5,
-      11
+      2,
+      14,
+      7.85,
+      14
     ]
   },
   {
     "id": "jugcraft:salt_water_taffy",
     "shape": "SERVING",
     "bounds": [
-      5,
+      2,
       0,
-      5,
-      11,
-      5,
-      11
+      2,
+      14,
+      4.62,
+      14
     ]
   },
   {
     "id": "jugcraft:hard_candy",
     "shape": "SERVING",
     "bounds": [
-      5,
+      2,
       0,
-      5,
-      11,
-      5,
-      11
+      2,
+      14,
+      3.31,
+      14
     ]
   },
   {
     "id": "jugcraft:lollipop",
     "shape": "SERVING",
     "bounds": [
-      5,
+      2,
       0,
-      6.8,
-      11,
+      2,
       14,
-      9.1
+      3.71,
+      14
     ]
   },
   {
     "id": "jugcraft:fudge",
     "shape": "SERVING",
     "bounds": [
-      4.9,
+      2,
       0,
-      4.9,
-      11,
-      5,
-      11
+      2,
+      14,
+      5.48,
+      14
     ]
   },
   {
     "id": "jugcraft:cream_caramel",
     "shape": "SERVING",
     "bounds": [
-      5,
+      2,
       0,
-      5,
-      11,
-      5,
-      11
+      2,
+      14,
+      5.39,
+      14
     ]
   },
   {
     "id": "jugcraft:toffee",
     "shape": "SERVING",
     "bounds": [
-      5,
+      2,
       0,
-      5,
-      11,
-      5,
-      11
+      2,
+      14,
+      4.62,
+      14
     ]
   },
   {
     "id": "jugcraft:burnt_sugar",
     "shape": "SERVING",
     "bounds": [
-      5,
+      2,
       0,
-      5,
-      11,
-      5,
-      11
+      2,
+      14,
+      5.39,
+      14
     ]
   },
   {
     "id": "jugcraft:sauteed_chanterelles",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.3,
-      15
+      2,
+      14,
+      3.8444,
+      14
     ]
   },
   {
     "id": "jugcraft:roasted_porcini",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.3,
-      15
+      2,
+      14,
+      4.3444,
+      14
     ]
   },
   {
     "id": "jugcraft:fried_puffball",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.3,
-      15
+      2,
+      14,
+      3.05,
+      14
     ]
   },
   {
@@ -1771,7 +1771,7 @@
       0,
       3,
       13,
-      5.5,
+      5.22,
       13
     ]
   },
@@ -1783,7 +1783,7 @@
       0,
       3,
       13,
-      5.5,
+      5.26,
       13
     ]
   },
@@ -1791,648 +1791,648 @@
     "id": "jugcraft:apple_pie_slice",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      4.5,
-      15
+      2,
+      14,
+      3.8899999999999997,
+      14
     ]
   },
   {
     "id": "jugcraft:pumpkin_cream_pie_slice",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      4.5,
-      15
+      2,
+      14,
+      5.04,
+      14
     ]
   },
   {
     "id": "jugcraft:cranberry_pie_slice",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      4.5,
-      15
+      2,
+      14,
+      4.0,
+      14
     ]
   },
   {
     "id": "jugcraft:sweet_potato_pie_slice",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      4.5,
-      15
+      2,
+      14,
+      3.8899999999999997,
+      14
     ]
   },
   {
     "id": "jugcraft:chestnut_pie_slice",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      4.5,
-      15
+      2,
+      14,
+      4.369999999999999,
+      14
     ]
   },
   {
     "id": "jugcraft:chocolate_pie_slice",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      4.5,
-      15
+      2,
+      14,
+      5.04,
+      14
     ]
   },
   {
     "id": "jugcraft:sweet_berry_cheesecake_slice",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      4.5,
-      15
+      2,
+      14,
+      6.01,
+      14
     ]
   },
   {
     "id": "jugcraft:peach_pie_slice",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      4.5,
-      15
+      2,
+      14,
+      4.31,
+      14
     ]
   },
   {
     "id": "jugcraft:lemon_meringue_pie_slice",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      4.5,
-      15
+      2,
+      14,
+      4.67,
+      14
     ]
   },
   {
     "id": "jugcraft:carrot_cake_slice",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      4.5,
-      15
+      2,
+      14,
+      5.8100000000000005,
+      14
     ]
   },
   {
     "id": "jugcraft:birthday_cake_slice",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      4.5,
-      15
+      2,
+      14,
+      5.5600000000000005,
+      14
     ]
   },
   {
     "id": "jugcraft:ice_cream_cake_slice",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      4.5,
-      15
+      2,
+      14,
+      6.550000000000001,
+      14
     ]
   },
   {
     "id": "jugcraft:red_velvet_cake_slice",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      4.5,
-      15
+      2,
+      14,
+      5.5600000000000005,
+      14
     ]
   },
   {
     "id": "jugcraft:cheesecake_slice",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      4.5,
-      15
+      2,
+      14,
+      6.01,
+      14
     ]
   },
   {
     "id": "jugcraft:coffee_cake_slice",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      4.5,
-      15
+      2,
+      14,
+      5.5600000000000005,
+      14
     ]
   },
   {
     "id": "jugcraft:apple_cake_slice",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      4.5,
-      15
+      2,
+      14,
+      6.550000000000001,
+      14
     ]
   },
   {
     "id": "jugcraft:strawberry_pie_slice",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      4.5,
-      15
+      2,
+      14,
+      3.8899999999999997,
+      14
     ]
   },
   {
     "id": "jugcraft:blueberry_tart_slice",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      4.5,
-      15
+      2,
+      14,
+      4.0,
+      14
     ]
   },
   {
     "id": "jugcraft:plum_pie_slice",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      4.5,
-      15
+      2,
+      14,
+      4.31,
+      14
     ]
   },
   {
     "id": "jugcraft:banoffee_pie_slice",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      4.5,
-      15
+      2,
+      14,
+      4.06,
+      14
     ]
   },
   {
     "id": "jugcraft:sweet_berry_tart_slice",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      4.5,
-      15
+      2,
+      14,
+      4.0,
+      14
     ]
   },
   {
     "id": "jugcraft:lemon_tart_slice",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      4.5,
-      15
+      2,
+      14,
+      4.3,
+      14
     ]
   },
   {
     "id": "jugcraft:whipped_pumpkin_pie_slice",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      4.5,
-      15
+      2,
+      14,
+      5.04,
+      14
     ]
   },
   {
     "id": "jugcraft:pork_pie_slice",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      4.5,
-      15
+      2,
+      14,
+      3.8899999999999997,
+      14
     ]
   },
   {
     "id": "jugcraft:strawberry_tart_slice",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      4.5,
-      15
+      2,
+      14,
+      4.0,
+      14
     ]
   },
   {
     "id": "jugcraft:coffee_tart_slice",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      4.5,
-      15
+      2,
+      14,
+      3.68,
+      14
     ]
   },
   {
     "id": "jugcraft:persimmon_pie_slice",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      4.5,
-      15
+      2,
+      14,
+      4.31,
+      14
     ]
   },
   {
     "id": "jugcraft:pumpkin_layer_cake_slice",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      4.5,
-      15
+      2,
+      14,
+      5.5600000000000005,
+      14
     ]
   },
   {
     "id": "jugcraft:raw_turkey",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.7,
-      15
+      2,
+      14,
+      6.31,
+      14
     ]
   },
   {
     "id": "jugcraft:turkey_slice",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.7,
-      15
+      2,
+      14,
+      4.01,
+      14
     ]
   },
   {
     "id": "jugcraft:pan_de_muerto",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      5.5,
-      15
+      2,
+      14,
+      5.27,
+      14
     ]
   },
   {
     "id": "jugcraft:pancakes",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      4.3,
-      15
+      2,
+      14,
+      5.05,
+      14
     ]
   },
   {
     "id": "jugcraft:cotton_candy",
     "shape": "SERVING",
     "bounds": [
-      5,
+      2,
       0,
-      5,
-      11,
-      5,
-      11
+      2,
+      14,
+      7.39,
+      14
     ]
   },
   {
     "id": "jugcraft:ghost_meringue",
     "shape": "SERVING",
     "bounds": [
-      5,
+      2,
       0,
-      5,
-      11,
-      5,
-      11
+      2,
+      14,
+      7.630000000000001,
+      14
     ]
   },
   {
     "id": "jugcraft:mummy_sausage",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.8,
-      15
+      2,
+      14,
+      4.29,
+      14
     ]
   },
   {
     "id": "jugcraft:witch_finger",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      6.0,
-      12,
-      3.0,
-      10.0
+      2,
+      14,
+      4.17,
+      14
     ]
   },
   {
     "id": "jugcraft:eyeball_jelly",
     "shape": "SERVING",
     "bounds": [
-      5,
+      2,
       0,
-      5,
-      11,
-      5,
-      11
+      2,
+      14,
+      6.75,
+      14
     ]
   },
   {
     "id": "jugcraft:bacon",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.8,
-      15
+      2,
+      14,
+      2.5,
+      14
     ]
   },
   {
     "id": "jugcraft:cooked_bacon",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.8,
-      15
+      2,
+      14,
+      2.5,
+      14
     ]
   },
   {
     "id": "jugcraft:minced_beef",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.8,
-      15
+      2,
+      14,
+      4.289999999999999,
+      14
     ]
   },
   {
     "id": "jugcraft:beef_patty",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.8,
-      15
+      2,
+      14,
+      3.04,
+      14
     ]
   },
   {
     "id": "jugcraft:chicken_cuts",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.7,
-      15
+      2,
+      14,
+      2.84,
+      14
     ]
   },
   {
     "id": "jugcraft:cooked_chicken_cuts",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.7,
-      15
+      2,
+      14,
+      2.84,
+      14
     ]
   },
   {
     "id": "jugcraft:mutton_chops",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.7,
-      15
+      2,
+      14,
+      4.08,
+      14
     ]
   },
   {
     "id": "jugcraft:cooked_mutton_chops",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.7,
-      15
+      2,
+      14,
+      4.08,
+      14
     ]
   },
   {
     "id": "jugcraft:cod_slice",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      2.8,
-      15
+      2,
+      14,
+      3.51,
+      14
     ]
   },
   {
     "id": "jugcraft:cooked_cod_slice",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      2.8,
-      15
+      2,
+      14,
+      3.51,
+      14
     ]
   },
   {
     "id": "jugcraft:salmon_slice",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      2.8,
-      15
+      2,
+      14,
+      3.51,
+      14
     ]
   },
   {
     "id": "jugcraft:cooked_salmon_slice",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      2.8,
-      15
+      2,
+      14,
+      3.51,
+      14
     ]
   },
   {
     "id": "jugcraft:cabbage_leaf",
     "shape": "SERVING",
     "bounds": [
-      3,
-      0.0,
-      3,
-      13,
-      2.1,
-      13
+      2,
+      0,
+      2,
+      14,
+      2.62,
+      14
     ]
   },
   {
     "id": "jugcraft:pumpkin_slice",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      2.9,
-      15
+      2,
+      14,
+      4.86,
+      14
     ]
   },
   {
     "id": "jugcraft:cake_slice",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      4.5,
-      15
+      2,
+      14,
+      6.550000000000001,
+      14
     ]
   },
   {
     "id": "jugcraft:fried_egg",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      2.6,
-      15
+      2,
+      14,
+      3.4299999999999997,
+      14
     ]
   },
   {
     "id": "jugcraft:pumpkin_pie_slice",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      4.5,
-      15
+      2,
+      14,
+      4.67,
+      14
     ]
   },
   {
@@ -2443,7 +2443,7 @@
       0,
       3,
       13,
-      5.5,
+      6.92,
       13
     ]
   },
@@ -2455,7 +2455,7 @@
       0,
       3,
       13,
-      5.5,
+      6.529999999999999,
       13
     ]
   },
@@ -2467,7 +2467,7 @@
       0,
       3,
       13,
-      5.5,
+      6.17,
       13
     ]
   },
@@ -2479,7 +2479,7 @@
       0,
       3,
       13,
-      5.5,
+      5.71,
       13
     ]
   },
@@ -2491,7 +2491,7 @@
       0,
       3,
       13,
-      5.5,
+      6.37,
       13
     ]
   },
@@ -2503,7 +2503,7 @@
       0,
       3,
       13,
-      5.5,
+      6.08,
       13
     ]
   },
@@ -2511,540 +2511,540 @@
     "id": "jugcraft:pear",
     "shape": "SERVING",
     "bounds": [
-      4,
+      2,
       0,
-      4,
-      12,
-      9,
-      12
+      2,
+      14,
+      9.78,
+      14
     ]
   },
   {
     "id": "jugcraft:peach",
     "shape": "SERVING",
     "bounds": [
-      4,
+      2,
       0,
-      4,
-      12,
-      9,
-      12
+      2,
+      14,
+      6.76,
+      14
     ]
   },
   {
     "id": "jugcraft:lemon",
     "shape": "SERVING",
     "bounds": [
-      4,
+      2,
       0,
-      4,
-      12,
-      9,
-      12
+      2,
+      14,
+      6.42,
+      14
     ]
   },
   {
     "id": "jugcraft:orange",
     "shape": "SERVING",
     "bounds": [
-      4,
+      2,
       0,
-      4,
-      12,
-      9,
-      12
+      2,
+      14,
+      6.489999999999999,
+      14
     ]
   },
   {
     "id": "jugcraft:plum",
     "shape": "SERVING",
     "bounds": [
-      4,
+      2,
       0,
-      4,
-      12,
-      9,
-      12
+      2,
+      14,
+      8.0,
+      14
     ]
   },
   {
     "id": "jugcraft:banana",
     "shape": "SERVING",
     "bounds": [
-      3,
-      0,
-      5,
-      13,
       2,
-      9
+      0,
+      2,
+      14,
+      6.069999999999999,
+      14
     ]
   },
   {
     "id": "jugcraft:nouveau_bastion_pod",
     "shape": "SERVING",
     "bounds": [
-      4,
+      2,
       0,
-      4,
-      12,
-      9,
-      12
+      2,
+      14,
+      6.45,
+      14
     ]
   },
   {
     "id": "jugcraft:nouveau_bombegranate_pod",
     "shape": "SERVING",
     "bounds": [
-      4,
+      2,
       0,
-      4,
-      12,
-      9,
-      12
+      2,
+      14,
+      7.569999999999999,
+      14
     ]
   },
   {
     "id": "jugcraft:nouveau_frostaya_pod",
     "shape": "SERVING",
     "bounds": [
-      4,
+      2,
       0,
-      4,
-      12,
-      9,
-      12
+      2,
+      14,
+      10.45,
+      14
     ]
   },
   {
     "id": "jugcraft:nouveau_mendosteen_pod",
     "shape": "SERVING",
     "bounds": [
-      4,
+      2,
       0,
-      4,
-      12,
-      9,
-      12
+      2,
+      14,
+      6.709999999999999,
+      14
     ]
   },
   {
     "id": "jugcraft:nouveau_sourceberry_bush",
     "shape": "SERVING",
     "bounds": [
-      4,
-      0.0,
-      5,
-      11.5,
-      2.9,
-      12.5
+      2,
+      0,
+      2,
+      14,
+      5.08,
+      14
     ]
   },
   {
     "id": "jugcraft:nouveau_source_berry_pie",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.7,
-      15
+      2,
+      14,
+      3.8,
+      14
     ]
   },
   {
     "id": "jugcraft:nouveau_source_berry_roll",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      4.7,
-      15
+      2,
+      14,
+      4.21,
+      14
     ]
   },
   {
     "id": "jugcraft:wildlife_anglerfish",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      7.7,
+      14
     ]
   },
   {
     "id": "jugcraft:wildlife_bass",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      6.210000000000001,
+      14
     ]
   },
   {
     "id": "jugcraft:wildlife_blobfish",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      5.16,
+      14
     ]
   },
   {
     "id": "jugcraft:wildlife_bushmeat",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.8,
-      15
+      2,
+      14,
+      3.58,
+      14
     ]
   },
   {
     "id": "jugcraft:wildlife_catfish",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      6.210000000000001,
+      14
     ]
   },
   {
     "id": "jugcraft:wildlife_clam_meat",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      3.49,
+      14
     ]
   },
   {
     "id": "jugcraft:wildlife_cooked_anglerfish",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      7.7,
+      14
     ]
   },
   {
     "id": "jugcraft:wildlife_cooked_bass",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      6.210000000000001,
+      14
     ]
   },
   {
     "id": "jugcraft:wildlife_cooked_blobfish",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      5.16,
+      14
     ]
   },
   {
     "id": "jugcraft:wildlife_cooked_bushmeat",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.8,
-      15
+      2,
+      14,
+      3.58,
+      14
     ]
   },
   {
     "id": "jugcraft:wildlife_cooked_catfish",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      6.210000000000001,
+      14
     ]
   },
   {
     "id": "jugcraft:wildlife_cooked_clam_meat",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      3.49,
+      14
     ]
   },
   {
     "id": "jugcraft:wildlife_cooked_crab_meat",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      2.8,
-      15
+      2,
+      14,
+      3.7800000000000002,
+      14
     ]
   },
   {
     "id": "jugcraft:wildlife_cooked_drumstick",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.8,
-      15
+      2,
+      14,
+      4.97,
+      14
     ]
   },
   {
     "id": "jugcraft:wildlife_cooked_duck",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.8,
-      15
+      2,
+      14,
+      5.38,
+      14
     ]
   },
   {
     "id": "jugcraft:wildlife_cooked_egg",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      2.6,
-      15
+      2,
+      14,
+      3.06,
+      14
     ]
   },
   {
     "id": "jugcraft:wildlife_cooked_fish_fillet",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      2.8,
-      15
+      2,
+      14,
+      3.29,
+      14
     ]
   },
   {
     "id": "jugcraft:wildlife_cooked_lizard_tail",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.8,
-      15
+      2,
+      14,
+      4.0,
+      14
     ]
   },
   {
     "id": "jugcraft:wildlife_cooked_mammoth_meat",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.8,
-      15
+      2,
+      14,
+      5.62,
+      14
     ]
   },
   {
     "id": "jugcraft:wildlife_cooked_piranha",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      6.800000000000001,
+      14
     ]
   },
   {
     "id": "jugcraft:wildlife_cooked_venison",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.8,
-      15
+      2,
+      14,
+      3.62,
+      14
     ]
   },
   {
     "id": "jugcraft:wildlife_crab_meat",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      2.8,
-      15
+      2,
+      14,
+      3.7800000000000002,
+      14
     ]
   },
   {
     "id": "jugcraft:wildlife_drumstick",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.8,
-      15
+      2,
+      14,
+      4.97,
+      14
     ]
   },
   {
     "id": "jugcraft:wildlife_duck",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.8,
-      15
+      2,
+      14,
+      5.24,
+      14
     ]
   },
   {
     "id": "jugcraft:wildlife_fat",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.8,
-      15
+      2,
+      14,
+      4.58,
+      14
     ]
   },
   {
     "id": "jugcraft:wildlife_lizard_tail",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.8,
-      15
+      2,
+      14,
+      4.0,
+      14
     ]
   },
   {
     "id": "jugcraft:wildlife_mammoth_meat",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.8,
-      15
+      2,
+      14,
+      5.62,
+      14
     ]
   },
   {
     "id": "jugcraft:wildlife_morsel",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.8,
-      15
+      2,
+      14,
+      3.58,
+      14
     ]
   },
   {
     "id": "jugcraft:wildlife_piranha",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      6.800000000000001,
+      14
     ]
   },
   {
     "id": "jugcraft:wildlife_venison",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.8,
-      15
+      2,
+      14,
+      3.62,
+      14
     ]
   },
   {
     "id": "jugcraft:pocket_rock_candy",
     "shape": "SERVING",
     "bounds": [
-      5,
+      2,
       0,
-      5,
-      11,
-      5,
-      11
+      2,
+      14,
+      7.85,
+      14
     ]
   },
   {
     "id": "jugcraft:pocket_candy_cane",
     "shape": "SERVING",
     "bounds": [
-      5,
+      4.0,
       0,
-      7,
-      11,
-      12,
-      9
+      4.0,
+      12.0,
+      2.5,
+      12.0
     ]
   },
   {
@@ -3075,312 +3075,312 @@
     "id": "jugcraft:pocket_banana",
     "shape": "SERVING",
     "bounds": [
-      3,
-      0,
-      5,
-      13,
       2,
-      9
+      0,
+      2,
+      14,
+      6.069999999999999,
+      14
     ]
   },
   {
     "id": "jugcraft:grove_apple_slice",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      2.9,
-      15
+      2,
+      14,
+      3.12,
+      14
     ]
   },
   {
     "id": "jugcraft:companion_snail_slime_bottle",
     "shape": "SERVING",
     "bounds": [
-      3.9,
+      5.05,
       0,
-      4,
-      12,
-      14,
-      12
+      4.95,
+      10.95,
+      9.18,
+      11.05
     ]
   },
   {
     "id": "jugcraft:companion_sea_bunny_slime_bottle",
     "shape": "SERVING",
     "bounds": [
-      3.9,
+      5.05,
       0,
-      4,
-      12,
-      14,
-      12
+      4.95,
+      10.95,
+      9.18,
+      11.05
     ]
   },
   {
     "id": "jugcraft:companion_koi_fish",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      6.210000000000001,
+      14
     ]
   },
   {
     "id": "jugcraft:household_bread_slice",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      4.2,
-      15
+      2,
+      14,
+      2.63,
+      14
     ]
   },
   {
     "id": "jugcraft:household_cheese",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      4,
-      15
+      2,
+      14,
+      4.7,
+      14
     ]
   },
   {
     "id": "jugcraft:household_cheese_sandwich",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      4.2,
-      15
+      2,
+      14,
+      4.12,
+      14
     ]
   },
   {
     "id": "jugcraft:household_cheese_toastie",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      4.2,
-      15
+      2,
+      14,
+      4.26,
+      14
     ]
   },
   {
     "id": "jugcraft:household_cooked_meatlovers_pizza",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      2.5,
-      15
+      2,
+      14,
+      3.13,
+      14
     ]
   },
   {
     "id": "jugcraft:household_cooked_vegetable_pizza",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      2.5,
-      15
+      2,
+      14,
+      3.13,
+      14
     ]
   },
   {
     "id": "jugcraft:household_dough",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      4.7,
-      15
+      2,
+      14,
+      4.79,
+      14
     ]
   },
   {
     "id": "jugcraft:household_glow_berry_jam",
     "shape": "SERVING",
     "bounds": [
-      3.9,
+      5,
       0,
-      4,
-      12,
-      14,
-      12
+      4.9,
+      11,
+      6.68,
+      11.1
     ]
   },
   {
     "id": "jugcraft:household_glow_berry_jam_toast",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      4.2,
-      15
+      2,
+      14,
+      3.13,
+      14
     ]
   },
   {
     "id": "jugcraft:household_meatlovers_pizza_slice",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      2.5,
-      15
+      2,
+      14,
+      3.24,
+      14
     ]
   },
   {
     "id": "jugcraft:household_raw_meatlovers_pizza",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      2.5,
-      15
+      2,
+      14,
+      3.13,
+      14
     ]
   },
   {
     "id": "jugcraft:household_raw_vegetable_pizza",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      2.5,
-      15
+      2,
+      14,
+      3.13,
+      14
     ]
   },
   {
     "id": "jugcraft:household_sea_salt",
     "shape": "SERVING",
     "bounds": [
-      3,
-      0.0,
-      3,
-      13,
-      2.6,
-      13
+      2,
+      0,
+      2,
+      14,
+      3.54,
+      14
     ]
   },
   {
     "id": "jugcraft:household_sweet_berry_jam_toast",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      4.2,
-      15
+      2,
+      14,
+      3.13,
+      14
     ]
   },
   {
     "id": "jugcraft:household_toast",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      4.2,
-      15
+      2,
+      14,
+      2.63,
+      14
     ]
   },
   {
     "id": "jugcraft:household_vegetable_pizza_slice",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      2.5,
-      15
+      2,
+      14,
+      3.24,
+      14
     ]
   },
   {
     "id": "jugcraft:household_wheat_flour",
     "shape": "SERVING",
     "bounds": [
-      3,
-      0.0,
-      3,
-      13,
-      2.6,
-      13
+      2,
+      0,
+      2,
+      14,
+      3.54,
+      14
     ]
   },
   {
     "id": "jugcraft:ecology_coconut_slice",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      2.9,
-      15
+      2,
+      14,
+      4.01,
+      14
     ]
   },
   {
     "id": "jugcraft:ecology_cooked_prickly_pear",
     "shape": "SERVING",
     "bounds": [
-      4,
+      2,
       0,
-      4,
-      12,
-      9,
-      12
+      2,
+      14,
+      3.85,
+      14
     ]
   },
   {
     "id": "jugcraft:ecology_crab_claw",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      4.33,
+      14
     ]
   },
   {
     "id": "jugcraft:ecology_crab_meat",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      2.8,
-      15
+      2,
+      14,
+      3.7800000000000002,
+      14
     ]
   },
   {
@@ -3399,168 +3399,168 @@
     "id": "jugcraft:ecology_maple_pancake",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      4.3,
-      15
+      2,
+      14,
+      5.05,
+      14
     ]
   },
   {
     "id": "jugcraft:ecology_maple_pie_slice",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      4.5,
-      15
+      2,
+      14,
+      3.8899999999999997,
+      14
     ]
   },
   {
     "id": "jugcraft:ecology_maple_syrup_bottle",
     "shape": "SERVING",
     "bounds": [
-      3.9,
+      5.05,
       0,
-      4,
-      12,
-      14,
-      12
+      4.95,
+      11.95,
+      9.18,
+      11.05
     ]
   },
   {
     "id": "jugcraft:ecology_prickly_pear",
     "shape": "SERVING",
     "bounds": [
-      4,
+      2,
       0,
-      4,
-      12,
-      9,
-      12
+      2,
+      14,
+      5.68,
+      14
     ]
   },
   {
     "id": "jugcraft:ecology_tropical_stew",
     "shape": "SERVING",
     "bounds": [
-      3,
+      3.8899999999999997,
       0,
-      3,
-      13,
-      5.5,
-      13
+      3.8899999999999997,
+      12.11,
+      8.47,
+      12.11
     ]
   },
   {
     "id": "jugcraft:ecology_walnut",
     "shape": "SERVING",
     "bounds": [
-      4,
-      0.0,
-      5,
-      11.5,
-      2.9,
-      12.5
+      2,
+      0,
+      2,
+      14,
+      3.77,
+      14
     ]
   },
   {
     "id": "jugcraft:fauna_turkey_leg_cooked",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.7,
-      15
+      2,
+      14,
+      5.5,
+      14
     ]
   },
   {
     "id": "jugcraft:fauna_turkey_leg_raw",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.7,
-      15
+      2,
+      14,
+      5.5,
+      14
     ]
   },
   {
     "id": "jugcraft:fauna_venison_cooked",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.8,
-      15
+      2,
+      14,
+      3.62,
+      14
     ]
   },
   {
     "id": "jugcraft:fauna_venison_raw",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.8,
-      15
+      2,
+      14,
+      3.62,
+      14
     ]
   },
   {
     "id": "jugcraft:beast_maggot",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.8,
-      15
+      2,
+      14,
+      2.99,
+      14
     ]
   },
   {
     "id": "jugcraft:beast_banana",
     "shape": "SERVING",
     "bounds": [
-      3,
-      0,
-      5,
-      13,
       2,
-      9
+      0,
+      2,
+      14,
+      6.42,
+      14
     ]
   },
   {
     "id": "jugcraft:beast_lobster_tail",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      3.64,
+      14
     ]
   },
   {
     "id": "jugcraft:beast_cooked_lobster_tail",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      3.64,
+      14
     ]
   },
   {
@@ -3571,7 +3571,7 @@
       0,
       3,
       13,
-      5.5,
+      6.74,
       13
     ]
   },
@@ -3579,48 +3579,48 @@
     "id": "jugcraft:beast_moose_ribs",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.7,
-      15
+      2,
+      14,
+      4.53,
+      14
     ]
   },
   {
     "id": "jugcraft:beast_cooked_moose_ribs",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.7,
-      15
+      2,
+      14,
+      4.53,
+      14
     ]
   },
   {
     "id": "jugcraft:beast_blobfish",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      5.16,
+      14
     ]
   },
   {
     "id": "jugcraft:beast_fish_oil",
     "shape": "SERVING",
     "bounds": [
-      3.9,
+      5.05,
       0,
-      4,
-      12,
-      14,
-      12
+      4.95,
+      10.95,
+      9.18,
+      11.05
     ]
   },
   {
@@ -3631,7 +3631,7 @@
       0,
       3,
       13,
-      5.5,
+      5.34,
       13
     ]
   },
@@ -3639,120 +3639,120 @@
     "id": "jugcraft:beast_boiled_emu_egg",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      2.6,
-      15
+      2,
+      14,
+      5.27,
+      14
     ]
   },
   {
     "id": "jugcraft:beast_kangaroo_meat",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.8,
-      15
+      2,
+      14,
+      2.84,
+      14
     ]
   },
   {
     "id": "jugcraft:beast_cooked_kangaroo_meat",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.8,
-      15
+      2,
+      14,
+      2.84,
+      14
     ]
   },
   {
     "id": "jugcraft:beast_kangaroo_burger",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      4.2,
-      15
+      2,
+      14,
+      6.28,
+      14
     ]
   },
   {
     "id": "jugcraft:beast_gongylidia",
     "shape": "SERVING",
     "bounds": [
-      3,
-      0.0,
-      3,
-      13,
-      2.1,
-      13
+      2,
+      0,
+      2,
+      14,
+      6.34,
+      14
     ]
   },
   {
     "id": "jugcraft:beast_cosmic_cod",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      6.210000000000001,
+      14
     ]
   },
   {
     "id": "jugcraft:beast_rainbow_jelly",
     "shape": "SERVING",
     "bounds": [
-      5,
+      2,
       0,
-      5,
-      11,
-      5,
-      11
+      2,
+      14,
+      5.68,
+      14
     ]
   },
   {
     "id": "jugcraft:beast_raw_catfish",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      3.36,
+      14
     ]
   },
   {
     "id": "jugcraft:beast_cooked_catfish",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      3.36,
+      14
     ]
   },
   {
     "id": "jugcraft:beast_flying_fish",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      5.6,
+      14
     ]
   },
   {
@@ -3763,7 +3763,7 @@
       0,
       3,
       13,
-      5.5,
+      5.83,
       13
     ]
   },
@@ -3771,48 +3771,48 @@
     "id": "jugcraft:cavern_trilocaris_tail",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      3.64,
+      14
     ]
   },
   {
     "id": "jugcraft:cavern_cooked_trilocaris_tail",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      3.64,
+      14
     ]
   },
   {
     "id": "jugcraft:cavern_pine_nuts",
     "shape": "SERVING",
     "bounds": [
-      4,
-      0.0,
-      5,
-      11.5,
-      2.9,
-      12.5
+      2,
+      0,
+      2,
+      14,
+      2.5,
+      14
     ]
   },
   {
     "id": "jugcraft:cavern_dinosaur_nugget",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.8,
-      15
+      2,
+      14,
+      2.94,
+      14
     ]
   },
   {
@@ -3823,7 +3823,7 @@
       0,
       3,
       13,
-      5.5,
+      7.370000000000001,
       13
     ]
   },
@@ -3835,7 +3835,7 @@
       0,
       3,
       13,
-      5.5,
+      7.9799999999999995,
       13
     ]
   },
@@ -3847,7 +3847,7 @@
       0,
       3,
       13,
-      5.5,
+      5.72,
       13
     ]
   },
@@ -3855,144 +3855,144 @@
     "id": "jugcraft:cavern_radgill",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      6.800000000000001,
+      14
     ]
   },
   {
     "id": "jugcraft:cavern_cooked_radgill",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      6.800000000000001,
+      14
     ]
   },
   {
     "id": "jugcraft:cavern_spelunkie",
     "shape": "SERVING",
     "bounds": [
-      1,
-      0,
-      1,
-      15,
       2,
-      15
+      0,
+      2,
+      14,
+      4.12,
+      14
     ]
   },
   {
     "id": "jugcraft:cavern_slam",
     "shape": "SERVING",
     "bounds": [
-      3,
+      4.96,
       0,
-      3,
-      13,
-      5.5,
-      13
+      4.96,
+      11.04,
+      6.37,
+      11.040000000000001
     ]
   },
   {
     "id": "jugcraft:cavern_green_soylent",
     "shape": "SERVING",
     "bounds": [
-      3,
+      4.96,
       0,
-      3,
-      13,
-      5.5,
-      13
+      4.96,
+      11.04,
+      5.22,
+      11.040000000000001
     ]
   },
   {
     "id": "jugcraft:cavern_lanternfish",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      7.11,
+      14
     ]
   },
   {
     "id": "jugcraft:cavern_cooked_lanternfish",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      7.11,
+      14
     ]
   },
   {
     "id": "jugcraft:cavern_tripodfish",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      5.6,
+      14
     ]
   },
   {
     "id": "jugcraft:cavern_cooked_tripodfish",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      5.6,
+      14
     ]
   },
   {
     "id": "jugcraft:cavern_cooked_mussel",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      5.46,
+      14
     ]
   },
   {
     "id": "jugcraft:cavern_deep_sea_sushi_roll",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.3,
-      15
+      2,
+      14,
+      4.59,
+      14
     ]
   },
   {
     "id": "jugcraft:cavern_stinky_fish",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      6.57,
+      14
     ]
   },
   {
@@ -4003,7 +4003,7 @@
       0,
       3,
       13,
-      5.5,
+      6.9799999999999995,
       13
     ]
   },
@@ -4011,84 +4011,84 @@
     "id": "jugcraft:cavern_darkened_apple",
     "shape": "SERVING",
     "bounds": [
-      4,
+      2,
       0,
-      4,
-      12,
-      9,
-      12
+      2,
+      14,
+      7.569999999999999,
+      14
     ]
   },
   {
     "id": "jugcraft:cavern_purple_soda_bottle",
     "shape": "SERVING",
     "bounds": [
-      3.9,
+      6,
       0,
-      4,
-      12,
-      14,
-      12
+      5.9,
+      10,
+      11.15,
+      10
     ]
   },
   {
     "id": "jugcraft:cavern_sweetish_fish_red",
     "shape": "SERVING",
     "bounds": [
-      5,
+      2,
       0,
-      5,
-      11,
-      5,
-      11
+      2,
+      14,
+      3.16,
+      14
     ]
   },
   {
     "id": "jugcraft:cavern_sweetish_fish_green",
     "shape": "SERVING",
     "bounds": [
-      5,
+      2,
       0,
-      5,
-      11,
-      5,
-      11
+      2,
+      14,
+      3.16,
+      14
     ]
   },
   {
     "id": "jugcraft:cavern_sweetish_fish_yellow",
     "shape": "SERVING",
     "bounds": [
-      5,
+      2,
       0,
-      5,
-      11,
-      5,
-      11
+      2,
+      14,
+      3.16,
+      14
     ]
   },
   {
     "id": "jugcraft:cavern_sweetish_fish_blue",
     "shape": "SERVING",
     "bounds": [
-      5,
+      2,
       0,
-      5,
-      11,
-      5,
-      11
+      2,
+      14,
+      3.16,
+      14
     ]
   },
   {
     "id": "jugcraft:cavern_sweetish_fish_pink",
     "shape": "SERVING",
     "bounds": [
-      5,
+      2,
       0,
-      5,
-      11,
-      5,
-      11
+      2,
+      14,
+      3.16,
+      14
     ]
   },
   {
@@ -4107,84 +4107,84 @@
     "id": "jugcraft:cavern_vanilla_ice_cream_scoop",
     "shape": "SERVING",
     "bounds": [
-      5,
+      2,
       0,
-      5,
-      11,
-      7,
-      11
+      2,
+      14,
+      4.46,
+      14
     ]
   },
   {
     "id": "jugcraft:cavern_chocolate_ice_cream_scoop",
     "shape": "SERVING",
     "bounds": [
-      5,
+      2,
       0,
-      5,
-      11,
-      7,
-      11
+      2,
+      14,
+      4.46,
+      14
     ]
   },
   {
     "id": "jugcraft:cavern_sweetberry_ice_cream_scoop",
     "shape": "SERVING",
     "bounds": [
-      5,
+      2,
       0,
-      5,
-      11,
-      7,
-      11
+      2,
+      14,
+      4.46,
+      14
     ]
   },
   {
     "id": "jugcraft:cavern_sundae",
     "shape": "SERVING",
     "bounds": [
-      5,
+      4.09,
       0,
-      5,
-      11,
-      7,
-      11
+      4.09,
+      11.91,
+      10.23,
+      11.91
     ]
   },
   {
     "id": "jugcraft:cavern_caramel",
     "shape": "SERVING",
     "bounds": [
-      5,
+      2,
       0,
-      5,
-      11,
-      5,
-      11
+      2,
+      14,
+      5.5,
+      14
     ]
   },
   {
     "id": "jugcraft:cavern_caramel_apple",
     "shape": "SERVING",
     "bounds": [
-      5,
+      2,
       0,
-      5,
-      11,
-      5,
-      11
+      2,
+      14,
+      12.01,
+      14
     ]
   },
   {
     "id": "jugcraft:cavern_gingerbread_crumbs",
     "shape": "SERVING",
     "bounds": [
-      3,
-      0.0,
-      3,
-      13,
-      2.6,
-      13
+      2,
+      0,
+      2,
+      14,
+      3.54,
+      14
     ]
   },
   {
@@ -4195,7 +4195,7 @@
       0,
       3,
       13,
-      5.5,
+      5.89,
       13
     ]
   },
@@ -4203,444 +4203,444 @@
     "id": "jugcraft:cavern_biome_treat",
     "shape": "SERVING",
     "bounds": [
-      3,
+      2,
       0,
-      3,
-      13,
-      5.5,
-      13
+      2,
+      14,
+      4.24,
+      14
     ]
   },
   {
     "id": "jugcraft:cavern_jelly_bean",
     "shape": "SERVING",
     "bounds": [
-      5,
+      2,
       0,
-      5,
-      11,
-      5,
-      11
+      2,
+      14,
+      3.31,
+      14
     ]
   },
   {
     "id": "jugcraft:rotten_frozen_rotten_flesh",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.8,
-      15
+      2,
+      14,
+      4.18,
+      14
     ]
   },
   {
     "id": "jugcraft:rotten_magma_rotten_flesh",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.8,
-      15
+      2,
+      14,
+      3.7199999999999998,
+      14
     ]
   },
   {
     "id": "jugcraft:holidayworks_candy_cane",
     "shape": "SERVING",
     "bounds": [
-      5,
+      4.0,
       0,
-      7,
-      11,
-      12,
-      9
+      4.0,
+      12.0,
+      2.5,
+      12.0
     ]
   },
   {
     "id": "jugcraft:aquatic_atlantic_cod",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      6.210000000000001,
+      14
     ]
   },
   {
     "id": "jugcraft:aquatic_blackfish",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      6.800000000000001,
+      14
     ]
   },
   {
     "id": "jugcraft:aquatic_pacific_halibut",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      3.31,
+      14
     ]
   },
   {
     "id": "jugcraft:aquatic_atlantic_halibut",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      3.31,
+      14
     ]
   },
   {
     "id": "jugcraft:aquatic_atlantic_herring",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      5.6,
+      14
     ]
   },
   {
     "id": "jugcraft:aquatic_pink_salmon",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      6.210000000000001,
+      14
     ]
   },
   {
     "id": "jugcraft:aquatic_pollock",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      6.210000000000001,
+      14
     ]
   },
   {
     "id": "jugcraft:aquatic_rainbow_trout",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      6.210000000000001,
+      14
     ]
   },
   {
     "id": "jugcraft:aquatic_bayad",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      6.210000000000001,
+      14
     ]
   },
   {
     "id": "jugcraft:aquatic_boulti",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      6.800000000000001,
+      14
     ]
   },
   {
     "id": "jugcraft:aquatic_capitaine",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      6.210000000000001,
+      14
     ]
   },
   {
     "id": "jugcraft:aquatic_synodontis",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      6.210000000000001,
+      14
     ]
   },
   {
     "id": "jugcraft:aquatic_smallmouth_bass",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      6.210000000000001,
+      14
     ]
   },
   {
     "id": "jugcraft:aquatic_largemouth_bass",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      6.800000000000001,
+      14
     ]
   },
   {
     "id": "jugcraft:aquatic_bluegill",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      6.800000000000001,
+      14
     ]
   },
   {
     "id": "jugcraft:aquatic_brown_trout",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      6.210000000000001,
+      14
     ]
   },
   {
     "id": "jugcraft:aquatic_carp",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      6.210000000000001,
+      14
     ]
   },
   {
     "id": "jugcraft:aquatic_catfish",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      6.210000000000001,
+      14
     ]
   },
   {
     "id": "jugcraft:aquatic_gar",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      5.6,
+      14
     ]
   },
   {
     "id": "jugcraft:aquatic_muskellunge",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      5.6,
+      14
     ]
   },
   {
     "id": "jugcraft:aquatic_perch",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      6.210000000000001,
+      14
     ]
   },
   {
     "id": "jugcraft:aquatic_arapaima",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      5.6,
+      14
     ]
   },
   {
     "id": "jugcraft:aquatic_piranha",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      6.800000000000001,
+      14
     ]
   },
   {
     "id": "jugcraft:aquatic_tambaqui",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      6.800000000000001,
+      14
     ]
   },
   {
     "id": "jugcraft:aquatic_brown_shrooma",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      7.39,
+      14
     ]
   },
   {
     "id": "jugcraft:aquatic_red_shrooma",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      7.39,
+      14
     ]
   },
   {
     "id": "jugcraft:aquatic_red_grouper",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      6.800000000000001,
+      14
     ]
   },
   {
     "id": "jugcraft:aquatic_tuna",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.6,
-      15
+      2,
+      14,
+      6.210000000000001,
+      14
     ]
   },
   {
     "id": "jugcraft:aquatic_fish_fillet_raw",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      2.8,
-      15
+      2,
+      14,
+      3.29,
+      14
     ]
   },
   {
     "id": "jugcraft:aquatic_fish_fillet_cooked",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      2.8,
-      15
+      2,
+      14,
+      3.29,
+      14
     ]
   },
   {
     "id": "jugcraft:aquatic_sushi",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.3,
-      15
+      2,
+      14,
+      4.59,
+      14
     ]
   },
   {
     "id": "jugcraft:aquatic_algae",
     "shape": "SERVING",
     "bounds": [
-      3,
-      0.0,
-      3,
-      13,
-      2.1,
-      13
+      2,
+      0,
+      2,
+      14,
+      3.01,
+      14
     ]
   },
   {
@@ -4651,7 +4651,7 @@
       0,
       3,
       13,
-      5.5,
+      8.12,
       13
     ]
   },
@@ -4659,24 +4659,24 @@
     "id": "jugcraft:supps_candy",
     "shape": "SERVING",
     "bounds": [
-      5,
+      2,
       0,
-      5,
-      11,
-      5,
-      11
+      2,
+      14,
+      4.62,
+      14
     ]
   },
   {
     "id": "jugcraft:forbidden_bat_wing",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.7,
-      15
+      2,
+      14,
+      2.87,
+      14
     ]
   },
   {
@@ -4687,7 +4687,7 @@
       0,
       3,
       13,
-      5.5,
+      6.9799999999999995,
       13
     ]
   },
@@ -4695,72 +4695,72 @@
     "id": "jugcraft:forbidden_tentacle",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      2.8,
-      15
+      2,
+      14,
+      4.14,
+      14
     ]
   },
   {
     "id": "jugcraft:forbidden_cooked_tentacle",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      2.8,
-      15
+      2,
+      14,
+      4.14,
+      14
     ]
   },
   {
     "id": "jugcraft:wilds_glowing_jelly",
     "shape": "SERVING",
     "bounds": [
-      5,
+      2,
       0,
-      5,
-      11,
-      5,
-      11
+      2,
+      14,
+      5.68,
+      14
     ]
   },
   {
     "id": "jugcraft:jimta_eternal_steak",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.8,
-      15
+      2,
+      14,
+      3.73,
+      14
     ]
   },
   {
     "id": "jugcraft:jimta_everlasting_beef",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3.8,
-      15
+      2,
+      14,
+      3.73,
+      14
     ]
   },
   {
     "id": "jugcraft:jimta_onion_ring",
     "shape": "SERVING",
     "bounds": [
-      1,
+      2,
       0,
-      1,
-      15,
-      3,
-      15
+      2,
+      14,
+      3.46,
+      14
     ]
   },
   {
@@ -4887,12 +4887,12 @@
     "id": "jugcraft:peppermint_pinwheel",
     "shape": "SERVING",
     "bounds": [
-      4.5,
+      4.0,
       0,
-      4.5,
-      11.5,
-      1.25,
-      11.5
+      4.0,
+      12.0,
+      2.55,
+      12.0
     ]
   },
   {

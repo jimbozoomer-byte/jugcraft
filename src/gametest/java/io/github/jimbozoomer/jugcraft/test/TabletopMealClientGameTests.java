@@ -76,12 +76,33 @@ public final class TabletopMealClientGameTests implements FabricClientGameTest {
             var courses = new java.util.ArrayList<>(COURSES);
             courses.addAll(PANTRY);
             String filter = System.getProperty("jugcraft.mealPhotos","");
+            // Supply a comma-separated list of namespace/item paths to photograph a large
+            // catalog in groups of four. Only place the extra angle grids for the close reviews.
+            String gallery = System.getProperty("jugcraft.servingPhotos","");
+            if (!gallery.isBlank()) {
+                courses.clear();
+                String[] paths = gallery.split(",");
+                for (int start=0;start<paths.length;start+=4) {
+                    var row = new java.util.ArrayList<String>();
+                    for (int i=start;i<Math.min(paths.length,start+4);i++) {
+                        if (!paths[i].matches("[a-z0-9_]+/[a-z0-9_]+"))
+                            throw new IllegalArgumentException("Expected namespace/item, got "+paths[i]);
+                        row.add("food_serving/"+paths[i]);
+                    }
+                    courses.add(new Course("tray_"+start+"_"+paths[start].split("/")[1],String.join(" ",row)));
+                }
+            }
             for (var course : courses) {
                 if (!filter.isEmpty() && !List.of(filter.split(",")).contains(course.name())) continue;
                 String[] dishes = course.dishes().split(" ");
+                if (!gallery.isBlank()) {
+                    server.runCommand("fill %d %d %d %d %d %d minecraft:air"
+                            .formatted(x,y+1,z,x+3,y+1,z));
+                }
                 for (int i = 0; i < dishes.length; i++) {
                     server.runCommand("setblock %d %d %d jugcraft:%s[facing=south]"
                             .formatted(x + i, y + 1, z, dishes[i]));
+                    if (!gallery.isBlank()) continue;
                     for (int row = 0; row < directions.length; row++) {
                         server.runCommand("setblock %d %d %d jugcraft:%s[facing=%s]"
                                 .formatted(x + i, y + 6, z + 9 + row, dishes[i], directions[row]));
@@ -89,6 +110,7 @@ public final class TabletopMealClientGameTests implements FabricClientGameTest {
                 }
                 photograph(context, world, x + 2.06, y + .81, z + 2.05,
                         x + 2, y + 1.18, z + .5, "meals_" + course.name());
+                if (!gallery.isBlank()) continue;
                 if (PANTRY.contains(course)) {
                     for (int half=0;half<2;half++) {
                         int mid = x+1+2*half;

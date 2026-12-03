@@ -1043,6 +1043,15 @@
             6.5
           ]
         },
+        "west": {
+          "texture": "#food_side",
+          "uv": [
+            5,
+            4,
+            9,
+            6.5
+          ]
+        },
         "up": {
           "texture": "#food",
           "uv": [

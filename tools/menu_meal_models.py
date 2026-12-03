@@ -683,32 +683,47 @@ DISH_TEXTURES = {
 _OUT = {"north": (2, -1), "south": (2, 1), "west": (0, -1), "east": (0, 1), "down": (1, -1), "up": (1, 1)}
 
 
+def _covered(low, high, others):
+    """Subtract solid boxes from a rectangle or volume. A thin exposed rim still needs a face."""
+    eps = 1e-6
+    remaining = [(list(low), list(high))]
+    for start, end in others:
+        visible = []
+        for lo, hi in remaining:
+            if any(min(h, b) <= max(l, a) + eps for l, h, a, b in zip(lo, hi, start, end)):
+                visible.append((lo, hi))
+                continue
+            # Peel off the uncovered strips. The intersection left in the middle is hidden.
+            for k in range(len(lo)):
+                if start[k] > lo[k] + eps:
+                    edge = hi.copy()
+                    edge[k] = start[k]
+                    visible.append((lo.copy(), edge))
+                    lo[k] = start[k]
+                if end[k] < hi[k] - eps:
+                    edge = lo.copy()
+                    edge[k] = end[k]
+                    visible.append((edge, hi.copy()))
+                    hi[k] = end[k]
+        if not visible:
+            return True
+        remaining = visible
+    return False
+
+
 def _buried(face, f, t, others):
-    """Whether a box face lies wholly inside the `others` boxes: a point just outside it, on an 8 x 8 grid over it, is
-    always strictly inside one of them."""
     axis, sign = _OUT[face]
     plane = t[axis] if sign > 0 else f[axis]
     a, b = [k for k in range(3) if k != axis]
-    for u in range(8):
-        for v in range(8):
-            p = [0.0, 0.0, 0.0]
-            p[axis] = plane + sign * 0.01
-            p[a] = f[a] + (u + 0.5) / 8 * (t[a] - f[a])
-            p[b] = f[b] + (v + 0.5) / 8 * (t[b] - f[b])
-            if not any(all(F[k] + 1e-6 < p[k] < T[k] - 1e-6 for k in range(3)) for F, T in others):
-                return False
-    return True
+    # A touching neighbour covers this face only when it extends outward.
+    covers = (((lo[a], lo[b]), (hi[a], hi[b])) for lo, hi in others
+              if lo[axis] <= plane + 1e-6 and hi[axis] >= plane - 1e-6
+              and (hi[axis] > plane + 1e-6 if sign > 0 else lo[axis] < plane - 1e-6))
+    return _covered((f[a], f[b]), (t[a], t[b]), covers)
 
 
 def _filled(f, t, others):
-    """Whether the inside of a box (a 4 x 4 x 4 grid of points) lies inside the `others` boxes."""
-    for i in range(4):
-        for j in range(4):
-            for k in range(4):
-                p = [f[n] + ((i, j, k)[n] + 0.5) / 4 * (t[n] - f[n]) for n in range(3)]
-                if not any(all(F[n] + 1e-6 < p[n] < T[n] - 1e-6 for n in range(3)) for F, T in others):
-                    return False
-    return True
+    return _covered(f, t, others)
 
 
 def drop_buried(elements):

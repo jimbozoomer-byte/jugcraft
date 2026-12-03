@@ -6,6 +6,9 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'tools'))
 import food_servings as f
 import menu_meal_models
+import table_produce
+import cookie_plate_art
+import christmas_candy_bowl
 import tabletop_drinks
 import cafe_drinks
 import orchard_table_drinks
@@ -33,32 +36,39 @@ class FoodServingAssets(unittest.TestCase):
   manifest=json.loads((f.RES/'jugcraft/food_servings.json').read_text())
   from deepstead_shop_goods import FOODS
   guild={'jugcraft:'+key for key in FOODS}
-  self.assertEqual(len(rows),402+len(guild)+len(INDUSTRIAL_MUGS));self.assertEqual(len({r['id'] for r in rows}),len(rows))
+  self.assertIn("jugcraft:jugtania_mana_cookie",{r["id"] for r in rows})
+  self.assertEqual(len(rows),402+len(guild)+len(INDUSTRIAL_MUGS)+1);self.assertEqual(len({r['id'] for r in rows}),len(rows))
   self.assertEqual({r['id'] for r in rows if r['id'] in guild and r.get('native_geometry')},guild)
   self.assertEqual({r['id'] for r in rows},{r['id'] for r in manifest})
   atlas=json.loads((f.RES/'assets/minecraft/atlases/blocks.json').read_text())['sources']
   for row in rows:
    with self.subTest(item=row['id']):
     ns,n=row['id'].split(':');path='food_serving/'+ns+'/'+n
-    ref,source,tex,image=f.source(row['id'])
+    ref,source,tex=f.source(row['id'])
+    self.assertEqual(row['source_model'],ref)
     model=json.loads((f.RES/'assets/jugcraft/models/block'/f'{path}.json').read_text())
     sculpt = SCULPTED_SERVINGS.get(n) if ns == 'jugcraft' else None
     if sculpt:
      if n in INDUSTRIAL_MUGS:
       self.assertEqual(row['family'],'mug')
      self.assertEqual(model,sculpt(n,model['textures']['particle']))
+    elif row['id'] in table_produce.COOKIES:
+     self.assertEqual(model,cookie_plate_art.single_cookie(table_produce.COOKIES[row['id']],model['textures']['particle']))
+    elif row['id'] in table_produce.SWEETS:
+     self.assertEqual(model,christmas_candy_bowl.single_sweet(n,model['textures']['particle']))
     elif not row.get('native_geometry'):
-     self.assertEqual(model['elements'],f.geometry(n,row['family'],image))
+     self.assertEqual(model,menu_meal_models.model(table_produce.IDS[row['id']],model['textures']['particle']))
     else:
      self.assertEqual(len(model['elements']),len(source['elements']))
      self.assertEqual(model['textures'],source['textures'])
     for e in model['elements']:
      for i in range(3):self.assertLess(e['from'][i],e['to'][i]);self.assertGreaterEqual(e['from'][i],0);self.assertLessEqual(e['to'][i],16)
-     if row.get('native_geometry') or sculpt:continue
+     self.assertTrue(e['faces'])
      for face in e['faces'].values():
-      u,v,U,V=face['uv'];self.assertEqual(image.getpixel((int((u+U)/32*image.width),int((v+V)/32*image.height)))[3],255)
+      self.assertIn(face['texture'].removeprefix('#'),model['textures'])
+      self.assertTrue(all(0 <= value <= 16 for value in face['uv']))
     if not row.get('native_geometry'):
-     sprite=model['textures']['particle' if sculpt else 'food']
+     sprite=model['textures']['particle']
      self.assertTrue(any(a.get('sprite')==sprite and a.get('resource')==tex for a in atlas),'Missing block-atlas alias for '+tex)
     self.assertEqual(json.loads((f.RES/'data/jugcraft/loot_table/blocks'/f'{path}.json').read_text())['pools'],[])
  def test_sculpted_drinks_match_textures_and_outline(self):

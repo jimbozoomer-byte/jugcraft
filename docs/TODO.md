@@ -14,7 +14,7 @@
 - [x] **Finish the 35 remaining menu models.** Sandwiches, wraps, plated meals, bowls, rice, rolls, pet food and a stemmed glow berry custard. [Photos and list](features/placed-food-remodels.md#kitchen-menu)
 - [x] **Check the 52-serving batch together.** Compared the cookies, popcorn and corn dogs in Minecraft. Checked outlines, all four directions, undersides and Survival pickup. [Verification](features/placed-food-remodels.md#december-3-batch-checks)
 - [x] **Serve 38 vanilla foods and six individual cookies.** Include a single mana cookie and match the assorted plate. [Photos and checks](features/placed-food-remodels.md#orchard-butcher-and-biscuit-saucers)
-- [ ] **Continue through the separate [placed-food catalog](../tools/food_servings_catalog.json)** in batches. Follow the [food modeling guide](FOOD_MODELS.md) and reuse the cookie plate shapes for matching flavors.
+- [x] **Finish the separate [placed-food catalog](../tools/food_servings_catalog.json).** All 414 entries have modeled servings. The last 350 cover the bakery, garden, deli, fish, pails, meat and bowls. [Photos and checks](features/placed-food-remodels.md#complete-tabletop-catalog) and [instructions for adding food](FOOD_MODELS.md).
 
 ## December 2 — Home interiors furniture and decorative blocks
 

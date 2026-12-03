@@ -6,8 +6,19 @@ melon_popsicle, sweet_berry_cookie, glow_berry_custard, mushroom_rice and vegeta
 in the owner's farming and food folder. The End violet and spoiled greens are original.
 """
 from functools import partial
-from menu_kitchen import box, register
+from menu_kitchen import register
+from table_shapes import b, oval
+import table_pantry
+import table_bakery
+import table_sweets
+import table_orchard
+import table_deli
+import table_catch
+import table_seafood
+import table_butcher
+import table_bowls
 
+SWEETS = {"jugcraft:"+n for n in ("peppermint_pinwheel","holidayworks_candy_cane","pocket_candy_cane")}
 COOKIES = {
     "minecraft:cookie":"chocolate_chip", "jugcraft:bat_wing_cookie":"bat_wing",
     "jugcraft:gingerbread_cookie":"gingerbread", "jugcraft:ecology_maple_cookie":"maple",
@@ -35,18 +46,6 @@ SIDES = {
     "peel":("22232212","10110111"),"crust":("22232221","22212112","11100111"),
     "cap":("23222221","21221211"),"spoil":("21122231","11010111"),
 }
-
-
-def b(mat,x,z,X,Z,lo,hi):
-    # Thin peel, bones and grill lines are narrower than one top texel. Give
-    # their raised faces their own material so the painting underneath stays legible.
-    return box(mat,x,z,X,Z,lo,hi,**({"top":"band"} if min(X-x,Z-z)<.95 else {}))
-
-
-def oval(mat,x,z,X,Z,lo,hi,cut=1):
-    # Three adjoining pieces keep the shared plate floor at exactly 1.5.
-    return [b(mat,x+cut,z,X-cut,Z,lo,hi),b(mat,x,z+cut,x+cut,Z-cut,lo,hi),
-            b(mat,X-cut,z+cut,X,Z-cut,lo,hi)]
 
 
 def serve(item,cook,dish="glazed_plate",**kw):
@@ -395,3 +394,14 @@ def honey():
 
 
 serve("honey_bottle",honey,"stand")
+
+# Keep every namespaced serving in one catalog for the model and texture writers.
+table_pantry.install(serve,COLORS,SIDES)
+table_bakery.install(serve,COLORS,SIDES)
+table_sweets.install(serve,COLORS,SIDES)
+table_orchard.install(serve,COLORS,SIDES)
+table_deli.install(serve,COLORS,SIDES)
+table_catch.install(serve,COLORS,SIDES)
+table_seafood.install(serve,COLORS,SIDES)
+table_butcher.install(serve,COLORS,SIDES)
+table_bowls.install(serve,COLORS,SIDES)

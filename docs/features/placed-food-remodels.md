@@ -268,6 +268,7 @@ OpenAI Codex (GPT-6) built these 35 servings from the owner's matching menu draw
 The 35 dishes and the preceding 17 bakery and corn servings were checked together. Two passes over the menu models and meal textures produced 193 byte-identical files. The local model review checked UVs, positive volumes, open faces, competing surfaces and selection bounds.
 
 The local Minecraft 26.3 test build used the updated classes and resources over the existing development jar. All 15 required tests in the selected server run passed. `MenuGameTests` sets every registered menu serving down on glass facing each direction and takes exactly one back in Survival. `FoodServingGameTests` covers the separate placement system, including the donut. `TabletopMealClientGameTests` took 42 pictures across 14 groups, including all four facings and the view through glass underneath. The pictures above come from that run.
+
 ## Orchard, butcher and biscuit saucers
 
 The separate tabletop catalog now has 38 individually modeled vanilla servings. A cut melon has a stepped rind, honey sits in a stoppered glass jar, and cooked cuts have raised grill lines. Raw and cooked fish have different shapes. The stews sit inside their bowls with ingredients breaking the surface.
@@ -285,3 +286,35 @@ The six single cookies here use the assorted plate drawings. Vanilla chocolate c
 OpenAI Codex (GPT-6) used the owner's farming and food artwork for the orchard, roots, baked potato, melon, berries and soups. See `tools/table_produce.py` for the palette sources and original End and spoiled food colors. The shared writers make the painted surfaces, dishware and selection heights. Crouch and use to serve, then use an empty main hand to retrieve the item.
 
 The two generation passes matched across 211 files. The review checked the 44 models for bounds, competing faces and contact with the dish. Minecraft 26.3 captured the twelve groups at counter distance, up close, facing four directions and through glass from below. All 15 selected server tests passed, including Survival placement and retrieval.
+
+## Complete tabletop catalog
+
+Crouch and use the item on a solid top to set it down. Take it back with an empty main hand. The dishes are part of the model. You keep the same item, including its components. A fish pail stays a pail when displayed this way.
+
+The separate [serving catalog](../../tools/food_servings_catalog.json) now covers 414 items. Ten retain their supplied solid models, ten use the earlier mug, café, bottled cocoa and donut work, and 394 use the new sculptures. The last 350 break down as follows.
+
+| Batch | Count | Details to look for |
+| --- | ---: | --- |
+| Pantry and confectionery | 101 | Preserves, stoppered drinks, pie crusts, layered cake slices, breads and sweets. Three seasonal candies use the candy bowl shapes. |
+| Garden and deli | 89 | Seeds, peel, caps, cut fruit, leafy vegetables, toasted edges and pizza toppings. |
+| Fish and pails | 55 | Different body shapes, fins, markings, whiskers and four open pails. |
+| Seafood, meats and bowls | 105 | Seafood platters, raw and cooked cuts, sauces and ingredients above the rim. |
+
+![Pie slices on saucers](../images/food_pies.png)
+![Layered desserts](../images/food_cakes.png)
+![Fruit on the counter](../images/food_fruit.png)
+![Pizzas](../images/food_pizza.png)
+
+OpenAI Codex (GPT-6) modeled the food using the matching owner library artwork, including the farming, household, aquatic, creature and cavern collections. The category modules linked from `tools/table_produce.py` record sources and palette choices. The writer now checks the full surface before hiding a covered face. This fixed small holes where several toppings covered only part of a plate.
+
+The [food modeling guide](../FOOD_MODELS.md) covers regeneration, adding dishes and taking the photos. A future flat item without a serving definition stops generation with its ID.
+
+![Four fish pails](../images/food_pails.png)
+![A colorful catch](../images/food_reef.png)
+![Four bowls on the counter](../images/food_bowls.png)
+
+### Catalog checks on December 3
+
+Two generation passes agreed on 1,955 files for the 394 newly sculpted servings. The geometry review included underside views. The catalog check caught loose catfish whiskers and a tuna fin, now attached. The Python food tests compare the generated models with the shipped files, including the shared cookie and candy shapes.
+
+Local Minecraft 26.3 captured all 350 final entries in 89 counter views across three runs. Each corresponding server run passed all 15 selected tests. These were development runs. The last used the compiled mod before Gradle finished nesting its libraries.

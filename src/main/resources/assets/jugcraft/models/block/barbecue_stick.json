@@ -1396,6 +1396,15 @@
             9.25
           ]
         },
+        "east": {
+          "texture": "#food_side",
+          "uv": [
+            9,
+            7,
+            10,
+            9.25
+          ]
+        },
         "west": {
           "texture": "#food_side",
           "uv": [

@@ -1060,6 +1060,16 @@
             5
           ],
           "rotation": 90
+        },
+        "down": {
+          "texture": "#food_side",
+          "uv": [
+            6,
+            4,
+            11.6,
+            5
+          ],
+          "rotation": 90
         }
       }
     },

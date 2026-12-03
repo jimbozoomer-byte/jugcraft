@@ -120,7 +120,7 @@ Each dish wears two textures of its own, as the owner's Shepherd's Pie does: `<d
 
 - **Model:** add the dish to `MEALS` in `tools/menu_meal_models.py`: its dish, its food function, and a bowl's contents or a pan's bed.
 - **Textures:** add its palette, materials and details to `MEALS` in `tools/menu_meal_textures.py`, with the source drawing named in a comment.
-- For the separate serving catalog, add the namespaced item to `tools/table_produce.py`. Use the shared dish and painting helpers. `tools/food_servings.py` selects the result before copying any native model. For an assorted plate flavor, map the item to the shared cookie instead. Regenerate both the serving data and meal textures and check each serving on glass.
+- For the separate serving catalog, register the namespaced item through `tools/table_produce.py` and its category modules (`table_bakery.py`, `table_catch.py` and siblings). Use the common dish and paint helpers. Reuse the same geometry as the cookie plate or Christmas candy bowl for matching flavors. Keep existing solid source models when they already read as tabletop objects. The generator rejects unmodeled flat items. Regenerate both the serving data and meal textures and check the result on glass.
 - For the kitchen menu, `tools/menu_kitchen.py` keeps each dish’s geometry, side patterns and palette in one registration. Both shared writers import it. Use `TabletopMealClientGameTests` for counter, facing and underside photos and `MenuGameTests` for the Survival round trip.
 - Both `tools/menu_data.py` and `tools/food_servings.py` use `menu_meal_models.model` for sculpted meals in their respective catalogs. Keep each food in its existing placement system. For single cookies, use the saucer with the matching flavor in `tools/cookie_plate_art.py`.
 - **Regeneration:** `tools/generate_material_data.py` writes the models and `tools/generate_textures.py` the textures. Never hand-edit the generated JSON or PNG.
@@ -129,6 +129,8 @@ Each dish wears two textures of its own, as the owner's Shepherd's Pie does: `<d
 - **Food in decorations:** food that is part of a decoration rather than a placed dish keeps the same look and is built in that prop's own generator. Examples are the pies on the Pie Stand and the rolls in the Bread Basket (`tools/thanksgiving_decor_data.py`).
 
 ## Checks before a dish is done
+
+Run `python tools/check_tabletop_servings.py` for a quick check of the separate catalog, facings, bounds and contact between axis-aligned parts. This also runs inside `check_mod_data.py`. In the Minecraft client test JVM, give `TabletopMealClientGameTests` a gallery such as `-Djugcraft.servingPhotos=jugcraft/apple_pie_slice,minecraft/cod_bucket`. It takes one counter photo per four entries. For close, directional and underside photos, add a named course and run with `servingPhotos` unset.
 
 1. **Regeneration:**
    - only the new or remodelled dish's files change, and every other placed dish regenerates byte for byte the same;

@@ -869,12 +869,30 @@
         10.42
       ],
       "faces": {
+        "north": {
+          "texture": "#food_side",
+          "uv": [
+            4.49,
+            3,
+            5.46,
+            4.87
+          ]
+        },
         "south": {
           "texture": "#food_side",
           "uv": [
             4.49,
             3,
             5.46,
+            4.87
+          ]
+        },
+        "east": {
+          "texture": "#food_side",
+          "uv": [
+            9.73,
+            3,
+            10.42,
             4.87
           ]
         },
