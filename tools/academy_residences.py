@@ -77,11 +77,11 @@ def furnish(cells,put):
         # Shared supper room in the west, a working natural history class in the east.
         # Alternate working sides so a visitor sees both the chair backs and the desk objects.
         for j,top in enumerate(("specimen_case","balance","vials") if east else ("reading_lamp","porridge","chess_study")):
-            x=27+j
+            x=26+j
             desk(x,25,79,top,"north")
             prop(x,25,80,"reading_chair","north")
             if j!=1:prop(x,25,78,"reading_chair","south")
-        pendant(28,79,33,30)
+        pendant(27,79,33,30)
         prop(33,25,80,"brazier","west")
         prop(33,25,72,"brazier","west")
         if east:
@@ -183,9 +183,8 @@ def furnish(cells,put):
         for j,x in enumerate((25,29)):
             prop(x,35,79,("scroll_rack","reading_lamp")[j],"north")
         carpet(25,29,33,76,78)
-        # A bright pair of entry sconces and two benches outside the dining area.
+        # Keep the southeast return clear for the service stair.
         for z in (73,79):
             pendant(32,z,33,29)
-        for x in (22,32):
-            prop(x,25,82,"reading_chair","north")
-            desk(x+(-1 if x==32 else 1),25,82,"porridge" if east else "chess_study","north")
+        prop(22,25,82,"reading_chair","north")
+        desk(23,25,82,"porridge" if east else "chess_study","north")

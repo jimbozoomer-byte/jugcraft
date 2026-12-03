@@ -652,6 +652,7 @@ Do not promote each small addition separately. [Release sequence](SERVER_RELEASE
 - [ ] Review eight-group fertilizer/legume tuning against existing nitrogen/phosphate tags; retain current behavior until tested.
 - [x] [Furnish both college residences](features/frostward-residences.md), repair three stair treads, protect both landings in each tower and add 24 craftable pieces, a reading loft and a glazed herbarium. New placements only.
 - [x] [Furnish the teaching hall, archive, map gallery, study and private rooms](features/frostward-residences.md) with 20 more craftable pieces. The two sets total 44. New placements receive the layout.
+- [x] [Add a working bakehouse and a tiled bathhouse](features/frostward-residences.md) below the residences, with 24 craftable furnishings, lit stairs, signs and a shallow pool. All three collections total 68.
 - [ ] Continue the remaining campus edge review and larger curriculum plan.
 - [ ] Owner: configure Modrinth Server Project/address, stage files, exercise two-account joins/restart and native updating, choose deployment window and promote the tested release.
 - [ ] Custom JUGCRAFT main menu and main server Play button: wait until owner is awake, as requested.

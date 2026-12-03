@@ -147,6 +147,8 @@ def apply_layout(legacy, layout):
     furnish_residences(cells,put)
     from academy_collections import furnish as furnish_collections
     furnish_collections(cells,put)
+    from academy_services import furnish as furnish_services
+    furnish_services(cells,put)
     final_palette = sorted(set(cells.values()))
     indices = {block: i for i, block in enumerate(final_palette)}
     blocks = []

@@ -175,6 +175,30 @@ class AcademyTests(unittest.TestCase):
                     at=(x+dx+j,y+9,z+dz+4*step)
                     self.assertNotEqual(self.block(at),"minecraft:air",at)
 
+    def test_service_stairs_landings_and_pool(self):
+        for dx,dz in ((0,0),(82,16)):
+            for i in range(7):
+                x,y,z=(30,24-i,78+i) if i<3 else (33,24-i,83-i)
+                for j in range(2):
+                    point=(x+dx+j,y,z+dz)
+                    self.assertEqual(self.block(point),"minecraft:stone_brick_stairs",point)
+                    self.assertEqual(self.cells[point]["properties"]["facing"],"north" if i<3 else "south")
+                    for h in (1,2):
+                        self.assertEqual(self.block((x+dx+j,y+h,z+dz)),"minecraft:air",point)
+            for x in range(30,35):
+                self.assertEqual(self.block((x+dx,21,81+dz)),"minecraft:stone_bricks")
+                for y in (22,23):self.assertEqual(self.block((x+dx,y,81+dz)),"minecraft:air")
+            for x in (33,34):
+                for y in (18,19):self.assertEqual(self.block((x+dx,y,76+dz)),"minecraft:air")
+            self.assertEqual(self.block((32+dx,25,77+dz)),"minecraft:spruce_wall_sign")
+        for x in range(22,29):
+            for z in range(73,78):
+                self.assertEqual(self.block((x+82,17,z+16)),"minecraft:water")
+                self.assertIn(self.block((x+82,16,z+16)),("minecraft:prismarine_bricks","minecraft:sea_lantern"))
+                for a,b in ((1,0),(-1,0),(0,1),(0,-1)):
+                    self.assertIn(self.block((x+82+a,17,z+16+b)),("minecraft:water","minecraft:dark_prismarine"))
+        for z in (75,77):self.assertEqual(self.block((20,18,z)),"minecraft:smoker")
+
     def test_beds_and_signs_have_support(self):
         for (x, y, z), s in self.cells.items():
             if s["id"] == "minecraft:blue_bed":
@@ -184,8 +208,8 @@ class AcademyTests(unittest.TestCase):
                 self.assertNotEqual(other["properties"]["part"], part)
                 self.assertNotEqual(self.block((x, y-1, z)), "minecraft:air")
             if s["id"] == "minecraft:spruce_wall_sign":
-                self.assertEqual(s["properties"]["facing"], "south")
-                self.assertNotEqual(self.block((x, y, z-1)), "minecraft:air")
+                dx,dz={"south":(0,-1),"north":(0,1),"west":(1,0),"east":(-1,0)}[s["properties"]["facing"]]
+                self.assertNotEqual(self.block((x+dx,y,z+dz)), "minecraft:air")
 
     def test_doors_and_autumn_groundcover_have_full_support(self):
         doors = []

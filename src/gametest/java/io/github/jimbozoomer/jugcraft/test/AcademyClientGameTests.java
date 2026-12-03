@@ -195,6 +195,24 @@ public final class AcademyClientGameTests implements FabricClientGameTest {
 			context.takeScreenshot("archive_conservatory");
 			view(context,server,46,277,34.5,0,16);
 			context.takeScreenshot("archive_tea");
+			view(context,server,30.9,249.1,75.8,0,22);
+			context.takeScreenshot("service_stairs");
+			view(context,server,32.7,242.7,74.7,82,18);
+			context.takeScreenshot("service_kitchen");
+			view(context,server,25.5,242,76.6,95,4);
+			context.takeScreenshot("service_ovens");
+			view(context,server,26.8,242,77.4,176,24);
+			context.takeScreenshot("service_pastry");
+			view(context,server,27.5,242,70.7,180,16);
+			context.takeScreenshot("service_pantry");
+			view(context,server,113.4,243.2,89.6,55,22);
+			context.takeScreenshot("service_baths");
+			view(context,server,110.5,242.6,94.4,132,18);
+			context.takeScreenshot("service_pool");
+			view(context,server,108.5,242,98,0,14);
+			context.takeScreenshot("service_vanity");
+			view(context,server,109.5,242,86.7,180,12);
+			context.takeScreenshot("service_linens");
 			server.runCommand("forceload remove 0 0 176 161");
 			context.getInput().pressKey(options -> options.keyToggleGui);
 		}

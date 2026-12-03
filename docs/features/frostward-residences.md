@@ -6,7 +6,7 @@ Enter either round residence from the court. The west tower has a red supper roo
 
 ## What players can make
 
-The agriculture recipe book unlocks each of 44 shapeless recipes from its first material. Search by the display name or browse the home items. All can be placed independently.
+The agriculture recipe book unlocks each of 68 shapeless recipes from its first material. Search by the display name or browse the home items. All can be placed independently.
 
 - Sit in a reading chair. The writing desk and porcelain washstand are furniture.
 - Archive drawers, herbarium drawers and the banded dorm trunk store items. Their fronts change when opened.
@@ -20,8 +20,16 @@ The second set adds 20 pieces. Look for the same constellation on the lecture sl
 
 `tools/academy_collections.py` checks for occupied spaces and missing supports as it places the new collection. The existing reading gallery rails stay in place. Run ArchiveClientGameTests for seven close views including the glass, and AcademyClientGameTests for the furnished rooms.
 
+## Below the residences
+
+Follow the two lamps and the little sign on the south side of either common room. A two-wide stair turns back on itself underneath the floor. The west bakehouse has two usable smokers, a furnace, a crafting table, a filled cauldron and a long pastry island. The eastern bathhouse has a shallow 7 by 5 pool, privacy screens and a dressing area. The pool is ordinary water. Neither room changes research or supplies free inventory.
+
+This third set adds 24 pieces. Pantry cupboards and linen lockers store items. Both lanterns switch on and off. The bath stool seats one visitor. Stack reed panels for a taller screen. The remaining kitchen and bath objects, including the little loaves in their basket, are decorative. Use the existing tabletop food system for individual servings.
+
+`tools/academy_services.py` checks the foundation before carving. The stair test covers both flights, the turn, exits, signs, sealed pool and ovens. The floor plan keeps the tower outlines and the older station positions.
+
 ## Building and checking
 
-The original pixels and models live in `tools/home_college.py` and `tools/home_archive.py`. The regular material and texture generators include them through Home Interiors. `tools/academy_residences.py` furnishes the existing shell, repairs three interrupted stair treads, protects both floor openings and preserves the original stations. Run `python tools/winterhold_academy.py` after a layout change and commit the regenerated template. Run `python -m unittest discover -s tools -p test_winterhold_academy.py`, HomeInteriorsGameTests and AcademyClientGameTests. The last test places a full copy in a disposable world and captures the rooms and outer roof.
+The original pixels and models live in `tools/home_college.py` alongside `tools/home_archive.py` and `tools/home_services.py`. The regular material and texture generators include them through Home Interiors. `tools/academy_residences.py` furnishes the existing shell, repairs three interrupted stair treads, protects both floor openings and preserves the original stations. Run `python tools/winterhold_academy.py` after a layout change and commit the regenerated template. Run `python -m unittest discover -s tools -p test_winterhold_academy.py`, HomeInteriorsGameTests and AcademyClientGameTests. The last test places a full copy in a disposable world and captures the rooms and outer roof.
 
 Only new placements receive the revised layout. Never paste the whole template over an occupied campus to refresh its furniture. The larger curriculum and remaining campus work are separate.

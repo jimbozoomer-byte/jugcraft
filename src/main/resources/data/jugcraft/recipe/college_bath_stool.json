@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:spruce_slab",
+    "minecraft:spruce_fence",
+    "minecraft:bamboo"
+  ],
+  "result": {
+    "id": "jugcraft:college_bath_stool",
+    "count": 1
+  }
+}

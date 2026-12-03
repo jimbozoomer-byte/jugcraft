@@ -244,6 +244,32 @@ public final class HomeInteriors {
 
     private static void college() {
         Block oak=Blocks.DARK_OAK_PLANKS;
+        cabinet("college_pantry",oak);
+        cabinet("college_towel_locker",oak);
+        ChristmasFurnishings.register("college_bath_stool",oak,p -> new Chair(p,8,
+                new double[]{.5,0,1.4,15.5,8,14.6}));
+        for (String k:new String[]{"hearth_light","spa_lamp"})
+            ChristmasFurnishings.register("college_"+k,Blocks.IRON_BLOCK,p -> new ToggleLight(
+                    p.lightLevel(s -> s.getValue(BlockStateProperties.LIT) ? 13 : 0),true,4,0,4,12,13,12));
+        piece("college_butcher_table",oak,0,0,0,16,16,16);
+        piece("college_plate_rack",oak,1,0,3,15,10,13);
+        piece("college_baking_board",oak,.5,0,2.5,15.5,2.7,13.5);
+        piece("college_pepper_mill",oak,4,0,3.4,13.6,13.5,12);
+        piece("college_pan_stand",Blocks.IRON_BLOCK,1.7,0,3.7,14.7,4.3,12.3);
+        piece("college_preserves",oak,1,0,4.5,15,7.4,11.5);
+        piece("college_flour_bin",Blocks.IRON_BLOCK,3.8,0,4.2,12.2,10.3,11.8);
+        piece("college_herb_rail",oak,.8,0,4.5,15.2,12,11.5);
+        piece("college_stockpot",Blocks.IRON_BLOCK,1,0,2.8,15,8.6,13.2);
+        piece("college_bread_basket",oak,2.5,0,2.5,13.5,6,13.5);
+        piece("college_towels",oak,3,0,3.3,13,9.3,12.5);
+        piece("college_towel_horse",oak,.7,0,4,15.3,14.5,12);
+        piece("college_bath_pail",oak,3.2,0,4,14.6,7.5,12);
+        piece("college_soap_dish",oak,4,0,5.5,12,2.5,10.5);
+        piece("college_dressing_glass",oak,2,0,5,14,15.6,11);
+        piece("college_scent_tray",oak,2,0,4,14,7.8,12);
+        piece("college_reed_screen",oak,0,0,7.2,16,16,8.8);
+        piece("college_foot_basin",Blocks.IRON_BLOCK,2,0,2,14,3.4,14);
+        piece("college_bath_salts",oak,1,0,4.5,15,7.9,11.5);
         cabinet("college_map_drawers",oak);
         switched("college_moon_lamp",12,2,0,3,14,14,13);
         ChristmasFurnishings.register("college_candelabrum",Blocks.IRON_BLOCK,p -> new ToggleLight(
