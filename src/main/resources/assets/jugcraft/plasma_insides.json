@@ -1,0 +1,18 @@
+{
+  "_comment": "What each mob is made of inside, where a plasma wound takes a chunk out (client/PlasmaInsides). Kinds: meat, rot, bone, straw, wood, metal, stone, snow, ember, jelly, plant; optional \"colour\": \"#rrggbb\". Mobs not listed: skeletons bone, zombies rot, golems metal or snow, blazes and magma cubes ember, slimes jelly, creepers plant, everything else meat. Any mod can add its own assets/<namespace>/plasma_insides.json.",
+  "entities": {
+    "jugcraft:fable_scarecrow": "straw",
+    "jugcraft:beast_bone_serpent": "bone",
+    "jugcraft:cavern_ferrouslime": { "kind": "jelly", "colour": "#8a6f5c" },
+    "jugcraft:fable_wisp": { "kind": "ember", "colour": "#cfe9ff" },
+    "jugcraft:fable_nether_wisp": "ember",
+    "jugcraft:fable_ender_wisp": { "kind": "ember", "colour": "#b47ee6" },
+    "jugcraft:fable_corpse_eater": "rot",
+    "jugcraft:mutant_mutant_zombie": "rot",
+    "jugcraft:mutant_mutant_skeleton": "bone",
+    "jugcraft:mutant_mutant_snow_golem": "snow",
+    "jugcraft:rotten_mummy": { "kind": "rot", "colour": "#6e5c40" },
+    "jugcraft:rotten_zombie_lackey": "rot",
+    "jugcraft:rotten_skeleton_lackey": "bone"
+  }
+}

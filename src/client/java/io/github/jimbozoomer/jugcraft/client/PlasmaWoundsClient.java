@@ -131,6 +131,16 @@ public final class PlasmaWoundsClient {
 		 * on another entity under the same id are dropped).
 		 */
 		@Nullable Entity entity;
+		/** What it's made of inside (PlasmaInsides): the colour and grain of its wounds' walls; worked out the first time it's drawn. */
+		PlasmaInsides.Material inside = PlasmaInsides.MEAT;
+		boolean insideKnown;
+
+		void knowInside(Entity e) {
+			if (!insideKnown) {
+				inside = PlasmaInsides.of(e);
+				insideKnown = true;
+			}
+		}
 		/**
 		 * For the pass it's being drawn in: where its feet are in that pass's space (the model's point (0, 1.501, 0)) and in
 		 * the world, so that what's drawn of it can be placed in the world whatever camera the pass has.
@@ -694,6 +704,9 @@ public final class PlasmaWoundsClient {
 		if (marks != null && marks.entity != null && marks.entity != entity) {
 			marks = null;                                     // another body's under this id (a respawn): not these (3 December 2026 fix)
 		}
+		if (marks != null) {
+			marks.knowInside(entity);
+		}
 		data.setData(MARKS, marks == null || marks.wounds.isEmpty() ? null : marks);
 		data.setData(HOLES, null);
 	}
@@ -1081,7 +1094,7 @@ public final class PlasmaWoundsClient {
 				collector.submitCustomGeometry(pose, RenderTypes.entityCutout(WHITE), (p, out) -> geo.emit(geo.base, p, out, light));
 			}
 			if (!geo.glow.isEmpty()) {
-				collector.order(2).submitCustomGeometry(pose, RenderTypes.eyes(WHITE), (p, out) -> geo.emit(geo.glow, p, out, 0xF000F0));
+				collector.order(2).submitCustomGeometry(pose, RenderTypes.eyes(WHITE), (p, out) -> geo.emit(geo.glow, p, out, 0xF000F0, true));
 			}
 		}
 	}
@@ -1228,16 +1241,29 @@ public final class PlasmaWoundsClient {
 					}
 					continue;
 				}
-				for (int i = 0; i < k; i++) {
-					colours[i] = wallColour(piece.hot()[i], h.heat(), h.ember(), piece.grain());
-				}
-				geo.poly(geo.base, b.frame(), piece.pts(), colours, piece.n());
-				if (h.heat() > 0.01F || h.ember() > 0.03F) {
-					for (int i = 0; i < k; i++) {
-						colours[i] = glowColour(piece.hot()[i], h.heat(), h.ember());
+				// (3 December 2026: coloured like what the mob is made of inside, its grain fixed in the part's own frame, in
+				// half-pixel tiles each one colour like the mob's own texture: PlasmaInsides; was a seared dark-red tube)
+				PlasmaInsides.Material inside = marks == null ? PlasmaInsides.MEAT : marks.inside;
+				boolean glows = h.heat() > 0.01F || h.ember() > 0.03F;
+				float[] hotAt = piece.hot();
+				PlasmaInsides.tiles(piece.pts(), CELL, (pts, w) -> {
+					float hot = 0, x = 0, y = 0, z = 0;
+					for (int i = 0; i < w.length; i++) {
+						hot += hotAt[i] * w[i];
 					}
-					geo.poly(geo.glow, b.frame(), piece.pts(), colours, piece.n());
-				}
+					for (float[] q : pts) {
+						x += q[0] / pts.length;
+						y += q[1] / pts.length;
+						z += q[2] / pts.length;
+					}
+					int[] flat = new int[pts.length];
+					Arrays.fill(flat, PlasmaInsides.wall(inside, hot, h.heat(), h.ember(), x, y, z, h.seed()));
+					geo.poly(geo.base, b.frame(), pts, flat, piece.n());
+					if (glows) {
+						Arrays.fill(flat, PlasmaInsides.glow(hot, h.heat(), h.ember()));
+						geo.poly(geo.glow, b.frame(), pts, flat, piece.n());
+					}
+				});
 			}
 		}
 		return geo;
@@ -1668,6 +1694,7 @@ public final class PlasmaWoundsClient {
 				mp.transformPosition(sum[0] / sum[3], sum[1] / sum[3], sum[2] / sum[3], v);
 				body = PlasmaWoundsDebris.body(marks.wx + v.x - marks.ax, marks.wy + v.y - marks.ay, marks.wz + v.z - marks.az, marks.wx, marks.wy, marks.wz,
 						seed * 31 + g * 7919);
+				body.inside = marks.inside;
 				body.pushX = push.x;
 				body.pushZ = push.z;
 				made.put(g, body);
@@ -2193,12 +2220,18 @@ public final class PlasmaWoundsClient {
 		}
 
 		void emit(List<float[]> quads, PoseStack.Pose pose, VertexConsumer out, int light) {
+			emit(quads, pose, out, light, false);
+		}
+
+		/** {@code glow}: drawn as a glow over the wound (its strength in its alpha: PlasmaInsides.glowing). */
+		void emit(List<float[]> quads, PoseStack.Pose pose, VertexConsumer out, int light, boolean glow) {
 			Vector3f pos = new Vector3f(), n = new Vector3f();
 			for (float[] q : quads) {
 				pose.transformNormal(q[16], q[17], q[18], n);
 				for (int i = 0; i < 4; i++) {
 					pose.pose().transformPosition(q[4 * i], q[4 * i + 1], q[4 * i + 2], pos);
-					out.addVertex(pos.x(), pos.y(), pos.z(), Float.floatToRawIntBits(q[4 * i + 3]), 0.5F, 0.5F, OverlayTexture.NO_OVERLAY, light,
+					int c = Float.floatToRawIntBits(q[4 * i + 3]);
+					out.addVertex(pos.x(), pos.y(), pos.z(), glow ? PlasmaInsides.glowing(c) : c, 0.5F, 0.5F, OverlayTexture.NO_OVERLAY, light,
 							n.x(), n.y(), n.z());
 				}
 			}

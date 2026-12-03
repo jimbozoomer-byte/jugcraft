@@ -152,12 +152,14 @@ public final class PlasmaWoundsMesh {
 			return;
 		}
 		if (!(entity instanceof LivingEntity)) {
+			marks.knowInside(entity);
 			data.setData(FRAME, null);
 			data.setData(PART, marks);
 			data.setData(PlasmaWoundsClient.MARKS, marks);
 			data.setData(PlasmaWoundsClient.HOLES, null);
 			return;
 		}
+		marks.knowInside(entity);
 		LivingEntity l = (LivingEntity) entity;
 		float yaw = Mth.rotLerp(partialTick, l.yBodyRotO, l.yBodyRot) * Mth.DEG_TO_RAD;
 		data.setData(FRAME, new Frame(marks, yaw, (float) Math.min(entity.getBbWidth(), entity.getBbHeight())));
@@ -200,10 +202,13 @@ public final class PlasmaWoundsMesh {
 		// the walls and the rims' glow: built once the mob's own faces have been drawn this frame (order 1 comes after 0),
 		// from where each line crossed them, carried with the face it crossed
 		Geometry[] geo = new Geometry[1];
+		// (3 December 2026: lit by the world like the mob, not full bright, and coloured like what it's made of inside)
+		int light = state.lightCoords;
+		PlasmaInsides.Material inside = marks.inside;
 		java.util.function.Supplier<Geometry> walls = () -> {
 			if (geo[0] == null) {
 				st.swap();
-				Geometry g = new Geometry();
+				Geometry g = new Geometry(inside);
 				for (PlasmaWoundsClient.Wound w : wounds) {
 					MeshHole.of(w, size, st.ready(w)).walls(g);
 				}
@@ -215,7 +220,7 @@ public final class PlasmaWoundsMesh {
 		pose.mulPose(new Matrix4f().rotateY(-f.yaw()));
 		collector.order(1).submitCustomGeometry(pose, RenderTypes.entityCutout(PlasmaWoundsClient.WHITE), (p, out) -> {
 			Geometry g = walls.get();
-			g.emit(g.base, p, out, 0xF000F0, true);
+			g.emit(g.base, p, out, light, true);
 		});
 		collector.order(2).submitCustomGeometry(pose, RenderTypes.eyes(PlasmaWoundsClient.WHITE), (p, out) -> {
 			Geometry g = walls.get();
@@ -685,19 +690,44 @@ public final class PlasmaWoundsMesh {
 	/** The walls' and rims' quads in the mob's frame (blocks): four corners (x, y, z, colour bits), then the normal. */
 	static final class Geometry {
 		final List<float[]> base = new ArrayList<>(), glow = new ArrayList<>();
+		/** What the mob is made of inside (PlasmaInsides). */
+		final PlasmaInsides.Material inside;
+
+		Geometry() {
+			this(PlasmaInsides.MEAT);
+		}
+
+		Geometry(PlasmaInsides.Material inside) {
+			this.inside = inside;
+		}
 
 		void wall(List<float[]> poly, float[] hot, Vector3f n, MeshHole h) {
-			int k = poly.size();
-			int[] c = new int[k], g = new int[k];
-			float grain = 0.85F + 0.15F * PlasmaWoundsClient.hash(Math.round(poly.get(0)[0] * 128), Math.round(poly.get(0)[2] * 128), h.w.p.seed());
-			for (int i = 0; i < k; i++) {
-				c[i] = PlasmaWoundsClient.wallColour(hot[i], h.w.heat, h.w.ember, grain);
-				g[i] = PlasmaWoundsClient.glowColour(hot[i], h.w.heat, h.w.ember);
-			}
-			add(base, poly, c, n);
-			if (h.w.heat > 0.01F || h.w.ember > 0.03F) {
-				add(glow, poly, g, n);
-			}
+			// in tiles the size of the face's own cells (a half pixel of the wound's), each one colour, the colour at its
+			// middle: the inside drawn in little flat squares like the mob's texture, not a smooth shaded tube
+			boolean glows = h.w.heat > 0.01F || h.w.ember > 0.03F;
+			PlasmaInsides.tiles(poly.toArray(new float[0][]), Math.max(0.004F, h.r / 4F), (pts, wts) -> {
+				float hh = 0, cx = 0, cy = 0, cz = 0;
+				for (int i = 0; i < wts.length; i++) {
+					hh += hot[i] * wts[i];
+				}
+				for (float[] q : pts) {
+					cx += q[0] / pts.length;
+					cy += q[1] / pts.length;
+					cz += q[2] / pts.length;
+				}
+				// the grain placed in the hole's own frame (px), which is carried with the flesh: it stays put on the wall
+				float px = cx - h.o.x, py = cy - h.o.y, pz = cz - h.o.z;
+				float gx = (px * h.e1.x + py * h.e1.y + pz * h.e1.z) * 16F, gy = (px * h.d.x + py * h.d.y + pz * h.d.z) * 16F,
+						gz = (px * h.e2.x + py * h.e2.y + pz * h.e2.z) * 16F;
+				List<float[]> tile = java.util.Arrays.asList(pts);
+				int[] flat = new int[pts.length];
+				Arrays.fill(flat, PlasmaInsides.wall(inside, hh, h.w.heat, h.w.ember, gx, gy, gz, h.w.p.seed()));
+				add(base, tile, flat, n);
+				if (glows) {
+					Arrays.fill(flat, PlasmaInsides.glow(hh, h.w.heat, h.w.ember));
+					add(glow, tile, flat, n);
+				}
+			});
 		}
 
 		void rim(List<float[]> poly, Vector3f n, MeshHole h) {
@@ -741,7 +771,9 @@ public final class PlasmaWoundsMesh {
 				pose.transformNormal(q[16], q[17], q[18], n);
 				for (int i = 0; i < 4; i++) {
 					pose.pose().transformPosition(q[4 * i], q[4 * i + 1], q[4 * i + 2], pos);
-					out.addVertex(pos.x(), pos.y(), pos.z(), Float.floatToRawIntBits(q[4 * i + 3]), 0.5F, 0.5F, OverlayTexture.NO_OVERLAY, light,
+					// (the glow, drawn without normals, with its strength in its alpha: PlasmaInsides.glowing)
+					int c = Float.floatToRawIntBits(q[4 * i + 3]);
+					out.addVertex(pos.x(), pos.y(), pos.z(), normals ? c : PlasmaInsides.glowing(c), 0.5F, 0.5F, OverlayTexture.NO_OVERLAY, light,
 							n.x(), n.y(), n.z());
 				}
 			}

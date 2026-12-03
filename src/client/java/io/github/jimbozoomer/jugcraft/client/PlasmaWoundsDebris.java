@@ -422,6 +422,8 @@ final class PlasmaWoundsDebris {
 		/** Still being gathered from the model's drawing (it's drawn in its place meanwhile); then let go. */
 		volatile boolean open = true;
 		int light = LightCoordsUtil.FULL_BRIGHT;
+		/** What the creature it came off is made of inside (PlasmaInsides): its cut faces' colour and grain. */
+		PlasmaInsides.Material inside = PlasmaInsides.MEAT;
 		/** Game time (ticks) it let go at; how long it falls (s); where it comes to rest from its middle; how it has turned by then. */
 		float t0, fall = 0.4F, restX, restY, restZ, lowest;
 		/** The way the blow that cut it off was going (level; 0, 0: not known): it falls that way, and away from the creature. */
@@ -664,13 +666,13 @@ final class PlasmaWoundsDebris {
 						continue;
 					}
 					List<Quad> quads = new ArrayList<>(batch.quads);
-					collector.submitCustomGeometry(pose, batch.type, (p, out) -> emit(quads, p, batch.uv == null ? out : batch.uv.wrap(out), light, tint, -1, 0, 0));
+					collector.submitCustomGeometry(pose, batch.type, (p, out) -> emit(quads, p, batch.uv == null ? out : batch.uv.wrap(out), light, tint, -1, 0, 0, b));
 				}
 				if (!b.seared.isEmpty()) {
 					List<Quad> quads = new ArrayList<>(b.seared);
-					collector.submitCustomGeometry(pose, RenderTypes.entityCutout(PlasmaWoundsClient.WHITE), (p, out) -> emit(quads, p, out, light, 1, 0, heat, ember));
+					collector.submitCustomGeometry(pose, RenderTypes.entityCutout(PlasmaWoundsClient.WHITE), (p, out) -> emit(quads, p, out, light, 1, 0, heat, ember, b));
 					if (heat > 0.01F || ember > 0.03F) {
-						collector.order(2).submitCustomGeometry(pose, RenderTypes.eyes(PlasmaWoundsClient.WHITE), (p, out) -> emit(quads, p, out, 0xF000F0, 1, 1, heat, ember));
+						collector.order(2).submitCustomGeometry(pose, RenderTypes.eyes(PlasmaWoundsClient.WHITE), (p, out) -> emit(quads, p, out, 0xF000F0, 1, 1, heat, ember, b));
 					}
 				}
 			}
@@ -682,7 +684,7 @@ final class PlasmaWoundsDebris {
 	 * The faces into a buffer: the skin's ({@code pass} below 0) with their own colours darkened by {@code tint}; the seared
 	 * cut faces' ({@code pass} 0: the wall's colour; 1: its glow) by how hot the cut still is.
 	 */
-	private static void emit(List<Quad> quads, PoseStack.Pose pose, VertexConsumer out, int light, float tint, int pass, float heat, float ember) {
+	private static void emit(List<Quad> quads, PoseStack.Pose pose, VertexConsumer out, int light, float tint, int pass, float heat, float ember, Body b) {
 		Vector3f pos = new Vector3f(), n = new Vector3f();
 		for (Quad q : quads) {
 			pose.transformNormal(q.nx, q.ny, q.nz, n);
@@ -693,7 +695,9 @@ final class PlasmaWoundsDebris {
 					int col = q.c[i];
 					c = col & 0xFF000000 | Math.round((col >> 16 & 0xFF) * tint) << 16 | Math.round((col >> 8 & 0xFF) * tint) << 8 | Math.round((col & 0xFF) * tint);
 				} else {
-					c = pass == 0 ? PlasmaWoundsClient.wallColour(q.hot[i], heat, ember, q.grain) : PlasmaWoundsClient.glowColour(q.hot[i], heat, ember);
+					// (coloured like what the creature is made of inside: PlasmaInsides, 3 December 2026)
+					c = pass == 0 ? PlasmaInsides.wall(b.inside, q.hot[i], heat, ember, q.p[3 * i] * 16F, q.p[3 * i + 1] * 16F, q.p[3 * i + 2] * 16F, b.seed)
+							: PlasmaInsides.glowing(PlasmaInsides.glow(q.hot[i], heat, ember));
 				}
 				out.addVertex(pos.x(), pos.y(), pos.z(), c, q.uv[2 * i], q.uv[2 * i + 1], OverlayTexture.NO_OVERLAY, light, n.x(), n.y(), n.z());
 			}

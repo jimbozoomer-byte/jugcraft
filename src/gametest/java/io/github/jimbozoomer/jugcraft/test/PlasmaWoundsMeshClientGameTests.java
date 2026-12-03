@@ -84,7 +84,61 @@ public class PlasmaWoundsMeshClientGameTests implements FabricClientGameTest {
 				context.waitTicks(3);
 			}
 			graze(context, singleplayer, x, y, z);
+			vanilla(context, singleplayer, x, y, z);
 		}
+	}
+
+	/**
+	 * The same on mobs drawn from model parts (client/PlasmaWoundsClient), and what each is made of inside
+	 * (client/PlasmaInsides; Justin, 3 December 2026: the inside "coloured like its insides", for "any mob"): a cow (meat), a
+	 * husk (rotten flesh) and a wither skeleton (bone), each held still facing north, shot once right through its middle
+	 * from the east and grazed once front to back along its right side. Pictured from the front right and the back right.
+	 */
+	private static void vanilla(ClientGameTestContext context, TestSingleplayerContext singleplayer, int x, int y, int z) {
+		TestServerContext server = singleplayer.getServer();
+		String[] kinds = {"cow", "husk", "wither_skeleton"};
+		for (int k = 0; k < kinds.length; k++) {
+			int gx = x - 7 + 5 * k, gz = z + 5;
+			server.runCommand("fill %d %d %d %d %d %d minecraft:barrier hollow".formatted(gx - 1, y, gz - 1, gx + 1, y + 4, gz + 1));
+			server.runCommand("fill %d %d %d %d %d %d minecraft:air".formatted(gx, y, gz, gx, y + 3, gz));
+			server.runCommand(String.format(Locale.ROOT, "summon minecraft:%s %.1f %d %.1f {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}",
+					kinds[k], gx + 0.5, y, gz + 0.5));
+		}
+		context.waitTicks(30);
+		for (int k = 0; k < kinds.length; k++) {
+			int gx = x - 7 + 5 * k, gz = z + 5;
+			server.runOnServer(minecraft -> {
+				ServerLevel level = minecraft.overworld();
+				for (LivingEntity mob : level.getEntitiesOfClass(LivingEntity.class, new AABB(gx, y, gz, gx + 1, y + 3, gz + 1),
+						e -> !(e instanceof net.minecraft.world.entity.player.Player))) {
+					mob.setYBodyRot(180);
+					mob.setYHeadRot(180);
+					AABB box = mob.getBoundingBox();
+					double half = box.getXsize() / 2;
+					// right through its middle, from the east
+					PlasmaWounds.burn(level, mob, new Vec3(box.getCenter().x, box.minY + box.getYsize() * 0.6, box.getCenter().z), new Vec3(-1, 0, 0), false);
+					// grazing its right side, front to back, about three quarters of the hole in it
+					PlasmaWounds.burn(level, mob, new Vec3(box.getCenter().x + half * 0.85, box.minY + box.getYsize() * 0.72, box.getCenter().z),
+							new Vec3(0, 0, 1), false);
+					System.out.println("[plasma mesh test] shot the " + mob.getType().toShortString() + ", box " + box);
+				}
+			});
+		}
+		// cooled (its glow gone after a few seconds): what it's made of inside shows; looked at close (a narrow view)
+		context.waitTicks(100);
+		context.runOnClient(client -> client.options.fov().set(40));
+		for (int k = 0; k < kinds.length; k++) {
+			int gx = x - 7 + 5 * k, gz = z + 5;
+			place(context, singleplayer, gx + 2, y, gz - 2, 45, 22);
+			context.takeScreenshot("jugcraft_plasma_inside_" + kinds[k] + "_front");
+			place(context, singleplayer, gx + 2, y, gz + 2, 135, 22);
+			context.takeScreenshot("jugcraft_plasma_inside_" + kinds[k] + "_back");
+		}
+		// and the scarecrows' grazes, cooled too
+		place(context, singleplayer, x + 5 + 8 + 3, y, z - 4 + 3, 135, 10);
+		context.takeScreenshot("jugcraft_plasma_inside_scarecrow_graze_cooled");
+		place(context, singleplayer, x + 5 + 4 + 2, y, z - 4 - 2, 45, 10);
+		context.takeScreenshot("jugcraft_plasma_inside_scarecrow_front_cooled");
 	}
 
 	/**
