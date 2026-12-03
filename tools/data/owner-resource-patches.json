@@ -165868,6 +165868,19 @@
           ]
         }
       ]
+    },
+    {
+      "file": "data/minecraft/tags/block/mineable/pickaxe.json",
+      "phase": "final",
+      "provenance": "December 2 player-reported repair: the straight Ecology ice brick wall uses the same mining tool as its diagonal wall.",
+      "changes": [
+        {
+          "op": "append_values",
+          "path": ["values"],
+          "before": [],
+          "after": ["jugcraft:ecology_ice_brick_wall"]
+        }
+      ]
     }
   ]
 }
