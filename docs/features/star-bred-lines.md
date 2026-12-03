@@ -151,7 +151,7 @@ diagonal.
 - **Magic connection:**
   - the sky's patterns push a line;
   - the Concordance's Celestial Attunement deepens the reading;
-  - phase 2's star rite (planned) raises or fixes a trait.
+  - [phase 2’s star rite](star-manger.md) raises or fixes a trait.
 - **Reachable entry path:**
   - breeding needs vanilla foods;
   - signs need only a night under the open sky;

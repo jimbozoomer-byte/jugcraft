@@ -305,6 +305,7 @@ public final class Lineage {
 		BlockPos at = baby.blockPosition();
 		Pattern sign = Sky.enabled() ? sign(Sky.time(level), pattern -> Sky.obscured(level, at, pattern)) : null;
 		born(parent, mate, baby, sign, level.getRandom());
+		if (sign != null) io.github.jimbozoomer.jugcraft.concordance.sky.StarManger.witness(level, baby, sign);
 	}
 
 	/** {@link #born(ServerLevel, Animal, Animal, AgeableMob)} under a given sign (tests choose it). */
@@ -534,6 +535,7 @@ public final class Lineage {
 				? reading(animal.getDisplayName(), line(animal), Sky.state(player))
 				: List.of(Component.translatable("message.jugcraft.lineage.no_line", animal.getDisplayName()));
 		lines.forEach(player::sendSystemMessage);
+		if (bred(animal)) io.github.jimbozoomer.jugcraft.concordance.sky.StarManger.read(player,line(animal));
 		flourish(player, animal);
 	}
 

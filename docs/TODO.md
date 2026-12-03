@@ -432,7 +432,8 @@ Observatory's Astral Resonance and the Astrolabe's short attunements
 ([arcane-concordance-celestial.md](features/arcane-concordance-celestial.md)). These ideas give it more uses. The owner
 chose star-bred lines first and it is designed; the others are not scoped yet.
 
-- [ ] **Star-bred lines (designed; animals first).** The plan is
+- [x] Star-bred livestock, read-only Astrawand and [Star Husbandry and the Star Manger](features/star-manger.md). Six visible offerings, paired readings, witnessed mastery and shared recall.
+- [ ] **Star-bred lines, later phases.** Continue the remaining technology, species and crop work. The plan is
   [star-bred-lines-2026-10-28.md](plans/star-bred-lines-2026-10-28.md). Farm animals carry a line: four numbers anyone
   can read (Yield, Vigour, Fertility, Hardiness) and hidden gifts found by breeding. A baby born under a pattern takes
   its sign, which raises one number past its parents'. The owner's answers (28 October 2026):

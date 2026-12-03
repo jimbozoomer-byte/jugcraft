@@ -172,6 +172,18 @@ public class AstrolabeItem extends Item {
 		return best;
 	}
 
+	// Sneaking bypasses the normal block interaction. Route that click back to the
+	// same transaction so fixing a pair cannot accidentally spend a sky attunement.
+	@Override
+	public InteractionResult useOn(net.minecraft.world.item.context.UseOnContext context) {
+		var level = context.getLevel();
+		var pos = context.getClickedPos();
+		if (!level.getBlockState(pos).is(Sky.STAR_MANGER)) return super.useOn(context);
+		if (context.getPlayer() instanceof ServerPlayer player)
+			StarManger.work(player, pos, context.getItemInHand(), player.isShiftKeyDown(), Sky.time(level));
+		return InteractionResult.SUCCESS;
+	}
+
 	@Override
 	public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip,
 			TooltipFlag flag) {

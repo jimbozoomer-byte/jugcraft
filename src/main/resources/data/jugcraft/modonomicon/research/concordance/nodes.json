@@ -96,6 +96,30 @@
     ]
   },
   {
+    "id": "jugcraft:concordance/star_husbandry_encountered",
+    "required_facts": [
+      "jugcraft:concordance/star_husbandry_encountered"
+    ]
+  },
+  {
+    "id": "jugcraft:concordance/star_husbandry_observed",
+    "required_facts": [
+      "jugcraft:concordance/star_husbandry_observed"
+    ]
+  },
+  {
+    "id": "jugcraft:concordance/star_husbandry_understood",
+    "required_facts": [
+      "jugcraft:concordance/star_husbandry_understood"
+    ]
+  },
+  {
+    "id": "jugcraft:concordance/star_husbandry_mastered",
+    "required_facts": [
+      "jugcraft:concordance/star_husbandry_mastered"
+    ]
+  },
+  {
     "id": "jugcraft:concordance/celestial_attunement_encountered",
     "required_facts": [
       "jugcraft:concordance/celestial_attunement_encountered"
