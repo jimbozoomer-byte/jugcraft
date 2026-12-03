@@ -143,23 +143,13 @@ def stand(name, depth=4):
     return out
 
 
-def popcorn_box(name):
-    """The owner's popcorn box (a 32 x 32 texture: two striped sides above, the popcorn and a third side below, kernels
-    to the right; uv in sixteenths of it)."""
-    sides = {"north": (0, 0, 5, 5.5), "south": (0, 0, 5, 5.5), "east": (5, 0, 10, 5.5), "west": (5, 5.5, 10, 10.5)}
-    popcorn = (0, 5.5, 5, 10.5)
-    return [box((3, 0, 3), (13, 11, 13), {**sides, "up": popcorn, "down": popcorn}),
-            box((4, 11, 4), (12, 12.5, 12), {"up": popcorn, **around((0.5, 6, 4.5, 6.75))}),
-            box((6, 12.5, 6), (9, 13.5, 9), {"up": popcorn, **around((1, 7, 2.5, 7.5))})]
-
-
 def milkshake(name):
     """The owner's milkshake glass (tools/milkshake_data.py), on its own 64 x 64 texture."""
     import milkshake_data
     return milkshake_data.elements(name)
 
 
-TEMPLATES = {"bowl": bowl, "plate": plate, "stack": stack, "flat": flat, "stand": stand, "box": popcorn_box, "milkshake": milkshake}
+TEMPLATES = {"bowl": bowl, "plate": plate, "stack": stack, "flat": flat, "stand": stand, "milkshake": milkshake}
 
 DRINK_MODELS = {"mug": tabletop_drinks.model, "tankard": cafe_drinks.model,
                 "tumbler": pantry_table_drinks.model, "bottle": pantry_table_drinks.model,

@@ -215,3 +215,29 @@ The other four servings use the shared dishware and paired 16 × 16 top and side
 The savory dishes follow the owner's `dumplings.png`, `corn_dog.png` and `barbecue_stick.png` in the same food artwork folder. The leaves and grilled chicken use colors from `cabbage_leaf.png` and `cooked_chicken_cuts.png`. Each skewer turns as a unit on its glazed plate so the painted details follow the food.
 
 **Awaiting batch testing.** The models and textures have been generated. The owner requested that we group regeneration checks, artwork checks, builds, renders and Minecraft testing with the larger food batch. The [food TODO](../TODO.md) tracks that work.
+
+## Corn dishes and fair snacks
+
+Crouch and use the food on a solid surface to set it down. Use an empty main hand to take it back. The serving includes its plate, bowl or carton.
+
+| Food | Table setting | How to make it |
+| --- | --- | --- |
+| Classic Corn Dog | Red sauce, mustard and a green sprig on the same fried shell as the [Corn Dog](#bakery-and-café-servings) | Craft a Corn Dog with a tomato. |
+| Popcorn | Red and cream paper stripes, a folded rim and a heap of split golden kernels | Cook Corn Kernels. |
+| Caramel Popcorn | Amber stripes and glossy caramel with darker toasted centers | Craft 2 Popcorn with 1 Caramel. |
+| Corn Popsicle | Two ridges of golden ice with green husk leaves around the stick | Craft a stick, corn, ice and sugar. |
+| Melon Popsicle | Scarlet ice, raised seeds and a band of pale pith against the green rind | Craft a stick, 2 melon slices and ice. |
+| Boiled Corn | Pale kernels in raised rows, with two loose kernels on the glazed plate | Cook corn in the Cooking Pot for 5 seconds. |
+| Roasted Corn | A tapered ear with diagonal grill marks | Roast corn in a furnace, smoker or on a campfire. |
+| Creamed Corn | A wooden bowl of swirled cream with whole kernels breaking the surface | Cook a bowl, 2 corn, a milk bucket and sugar in the Cooking Pot for 10 seconds. |
+| Cornbread | A split golden crust, a torn piece and crumbs on a glazed plate | Craft 2 corn, an egg and a milk bucket into Cornbread Batter, then cook it. |
+| Tortilla | A soft round with a curled edge and raised toasted pockets on a wooden plate | Craft 2 corn into 3 Raw Tortillas, then cook them. |
+| Tortilla Chip | Two triangular chips with curled edges and bubbles on a glazed plate | Cut a Tortilla on the Cutting Board to get 2 chips. |
+
+### Artwork and batch status
+
+OpenAI Codex (GPT-6) modeled these servings on December 3. The shapes live in `tools/menu_meal_models.py`. The paired 16 × 16 top and side paintings in `tools/menu_meal_textures.py` use the owner's drawings in `Blocks/farming and food textures`. The filenames follow the food IDs, with `grilled_corn.png` supplying the roasted corn colors. Both popcorn flavors use the striped paper design in `popcorn.png`. The caramel coating follows `caramel_popcorn.png`.
+
+The carton is eight model pixels wide. Its selection outline reaches 9.5 pixels high to cover the heap. Both popsicles and both ears of corn turn with their painted details on the plate.
+
+The models and textures are generated and queued with the preceding six servings for [batch testing](../TODO.md). Builds, renders and in-game review are pending.

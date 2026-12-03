@@ -48,7 +48,7 @@ class FeastPresentationTests(unittest.TestCase):
             with self.subTest(meal=name):
                 if name in placed:
                     path = name
-                    height = {'bowl': 6.5, 'plate': 5.5, 'saucer': 3.0}[placed[name][0]]
+                    height = {'bowl': 6.5, 'plate': 5.5, 'saucer': 3.0, 'box': 9.5}[placed[name][0]]
                     model = menu_data.dish_model(name)
                 else:
                     path = 'food_serving/jugcraft/' + name

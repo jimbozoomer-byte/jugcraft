@@ -2,7 +2,8 @@
 
 Each meal is its food built piece by piece on closed dishware:
 - dishware: a wooden or glazed plate (a foot, a floor and a rim one pixel high with stepped corners), a wooden bowl
-  (a foot, a body, walls lined inside, the contents filling it below the rim as its cap) or the owner's Skillet;
+  (a foot, a body, walls lined inside, the contents filling it below the rim as its cap), the owner's Skillet or
+  a folded paper carton painted together with its contents.
 - food: PIECES below, each a box of one material (tools/menu_meal_textures.py MEALS). The meal's <dish>_top texture
   is the dish seen from above, drawn from these very pieces, so every upward face reads it by position (u = x, v = z,
   one texel a model pixel) and pieces at one height that overlap draw the same texels; a piece's sides read its
@@ -143,6 +144,66 @@ def strand(x0, x1, z, y, angle, mat, width=0.6, height=0.3):
              skip=("down",))
 
 
+def cornbread():
+    # The cut faces point towards the diner. Two halves of the domed top
+    # separate slightly at the front, showing yellow crumb in the crack.
+    return [
+        P((4.5, 1.5, 4), (11.5, 1.9, 9), "crust"),
+        P((4.5, 1.9, 4), (11.5, 4.2, 9), "crust", faces_mat={"south": "crumb"}),
+        P((4.5, 4.2, 4), (11.5, 4.48, 9), "crumb"),
+        P((4.5, 4.48, 4), (7, 4.85, 9), "baked"),
+        P((5, 4.85, 4.5), (7, 5.12, 8.5), "baked"),
+        P((8, 4.48, 4), (11.5, 4.9, 9), "baked"),
+        P((8.5, 4.9, 4.5), (11, 5.28, 8.5), "baked"),
+        P((7, 4.48, 4), (8, 4.88, 6), "baked"),
+        # A thick torn corner on its side, with its crust still attached.
+        P((4, 1.5, 9.75), (7.25, 1.88, 12), "crust"),
+        P((4, 1.88, 9.75), (7.25, 3, 12), "crumb", faces_mat={"west": "crust"}),
+        P((4, 3, 10), (6.75, 3.36, 12), "baked"),
+        P((7.25, 1.5, 10), (7.9, 2.43, 11.5), "crumb"),
+        P((9.4, 1.5, 10.1), (10.9, 2.32, 11.4), "crumb"),
+        P((9.4, 2.32, 10.1), (10.45, 2.56, 11.1), "baked"),
+        P((8.35, 1.5, 11.65), (9.07, 1.95, 12.25), "crumb"),
+    ]
+
+
+def tortilla():
+    # A soft round with its back edge curling away from the griddle.
+    # Shallow domes sit over the larger toasted air pockets.
+    return [
+        P((5, 1.5, 5), (11, 2.12, 11), "masa"),
+        P((3.65, 1.5, 6), (5, 2.12, 10), "masa"),
+        P((11, 1.5, 6), (12.28, 2.12, 10), "masa"),
+        P((6, 1.5, 11), (10, 2.12, 12.15), "masa"),
+        P((5.8, 1.59, 3.45), (10.4, 2.21, 5.18), "lip",
+          rot=("x", 22.5, (8, 1.59, 5.1))),
+        P((6, 2.12, 6), (8, 2.38, 8), "puff"),
+        P((6, 2.38, 6), (7, 2.58, 7), "toast"),
+        P((9, 2.12, 8), (11, 2.46, 9), "puff"),
+        P((9, 2.46, 8), (10, 2.64, 9), "toast"),
+        P((6, 2.12, 10), (7, 2.36, 11), "toast"),
+    ]
+
+
+def tortilla_chip():
+    # The two crisp triangles in the item drawing point in opposite
+    # directions. The broader chip curls up along its long back edge.
+    return [
+        P((6.2, 1.62, 3.62), (12, 2.25, 6.18), "curl",
+          rot=("x", 22.5, (9, 1.62, 6.12))),
+        P((7, 1.5, 6), (11.75, 2.14, 7.45), "fried"),
+        P((7.5, 1.5, 7.45), (11.22, 2.14, 8.8), "fried"),
+        P((8.23, 1.5, 8.8), (10.68, 2.14, 10), "fried"),
+        P((9, 1.5, 10), (10.16, 2.14, 11.45), "fried"),
+        P((8, 2.14, 7), (9, 2.4, 8), "bubble"),
+        P((4, 1.5, 10.5), (8.5, 2.1, 12), "fried"),
+        P((4.15, 1.5, 9), (7.6, 2.1, 10.5), "fried"),
+        P((4.48, 1.65, 7.7), (6.9, 2.27, 9), "fried", down=True),
+        P((5, 1.98, 6.48), (6.18, 2.62, 7.7), "fried", down=True),
+        P((6, 2.1, 10), (7, 2.37, 11), "bubble"),
+    ]
+
+
 def apple_cider_donut():
     # Each layer has four broad arcs joined by shorter corner pieces. Both
     # edges of the ring roll inward toward the crown and the toasted base.
@@ -165,6 +226,45 @@ def apple_cider_donut():
     # Two clumps catch the light above the finer cinnamon sugar on the crust.
     pieces.append(P((6, 4.25, 5), (7, 4.48, 6), "sugar"))
     pieces.append(P((10, 4.25, 9), (11, 4.4, 10), "sugar"))
+    return pieces
+
+
+def ice_pop_stick():
+    # The paddle clears the plate lip and narrows at the exposed end.
+    return [P((1.5, 2.7, 7.5), (2, 3.3, 8.5), "stick"),
+            P((2, 2.7, 7.25), (5, 3.3, 8.75), "stick")]
+
+
+def corn_popsicle():
+    """Two molded ridges of sweet corn ice, with the green husk flaring back over the paddle."""
+    return ice_pop_stick() + [
+        P((5, 1.5, 6.5), (12, 2, 9.5), "ice"),
+        P((5, 2, 6), (12, 3.55, 10), "ice"),
+        P((12, 2.15, 7), (12.85, 3.55, 9), "ice"),
+        P((6, 3.55, 6.4), (11.75, 4.18, 7.6), "ridge"),
+        P((6, 3.55, 8.4), (11.75, 4.05, 9.6), "ridge"),
+        P((4.5, 2.2, 6), (5, 3.55, 10), "husk"),
+        P((4.5, 3.55, 6), (6, 3.9, 10), "husk"),
+        P((5, 3.9, 6), (6, 4.15, 7), "leaf"),
+        P((4, 2.8, 5), (5.5, 3.72, 6), "leaf"),
+        P((3, 3, 4.5), (4, 3.55, 5.5), "leaf"),
+        P((4.25, 2.5, 10), (5.25, 3.38, 11), "husk"),
+        P((3.5, 2.65, 10.5), (4.25, 3.2, 11.5), "leaf"),
+    ]
+
+
+def melon_popsicle():
+    """A watermelon ice with rind and pith bands all the way around the bar."""
+    pieces = ice_pop_stick()
+    for start, end, material in ((5, 6, "rind"), (6, 7, "pith"), (7, 12, "melon")):
+        pieces.extend([
+            P((start, 1.5, 6), (end, 2, 10), material),
+            P((start, 2, 5.5), (end, 3.75, 10.5), material),
+            P((start, 3.75, 6), (end, 4, 10), material),
+        ])
+    pieces.append(P((12, 2.25, 6.5), (12.75, 3.75, 9.5), "melon"))
+    for x, z in ((8, 7), (9, 9), (10, 6), (11, 8)):
+        pieces.append(P((x + .12, 4, z + .18), (x + .9, 4.15, z + .82), "seed"))
     return pieces
 
 
@@ -314,9 +414,8 @@ def dumplings():
     return leaves + dumpling(4, 4, 1.85, 5.05) + dumpling(7, 9, 1.75, 4.45)
 
 
-def corn_dog():
-    """Rounded fried batter with a raised ribbon of mustard across the crown."""
-    pieces = [
+def battered_corn_dog():
+    return [
         P((1.15, 2.8, 7.5), (4, 3.6, 8.5), "stick"),
         P((4, 2.15, 7), (5, 4.05, 9), "crust"),
         P((5, 1.5, 7), (12, 4.6, 9), "crust"),
@@ -325,9 +424,69 @@ def corn_dog():
         P((12, 2.55, 7), (13, 4.15, 9), "crust"),
         P((13, 2.75, 7.5), (13.5, 3.6, 8.5), "crust"),
     ]
+
+
+def corn_dog():
+    """Rounded fried batter with a raised ribbon of mustard across the crown."""
+    pieces = battered_corn_dog()
     for x, near, far, height in ((5, 7, 8, 4.82), (6, 7, 9, 4.95), (7, 8, 9, 5),
                                  (8, 7, 9, 4.95), (9, 7, 8, 5), (10, 7, 9, 4.92), (11, 8, 9, 4.79)):
         pieces.append(P((x, 4.6, near), (x + 1, height, far), "mustard"))
+    return pieces
+
+
+def classic_corn_dog():
+    """Alternating ribbons run over the crown and drip down the fried shell."""
+    return battered_corn_dog() + [
+        P((5, 4.6, 7), (6, 4.95, 8), "ketchup"),
+        P((6, 4.6, 7), (7, 5.05, 9), "ketchup"),
+        P((6, 4, 9), (7, 4.9, 9.7), "ketchup"),
+        P((7, 4.6, 8), (8, 4.95, 9), "mustard"),
+        P((8, 4.6, 7), (9, 5.1, 9), "mustard"),
+        P((9, 4.6, 7), (10, 5, 9), "ketchup"),
+        P((10, 4.6, 8), (11, 4.95, 9), "ketchup"),
+        P((11, 4.6, 7), (12, 4.9, 9), "mustard"),
+        P((9, 4, 6), (10, 4.9, 7), "leaf"),
+        P((10, 4, 6), (11, 5.2, 7), "leaf"),
+    ]
+
+
+def popcorn_carton():
+    """Folded striped paper, a rolled lip and loose clusters over a full carton."""
+    pieces = [
+        P((5, 0, 5), (11, 2.5, 11), "paper", down=True),
+        P((4.25, 2.5, 4.25), (11.75, 6.5, 11.75), "paper", down=True),
+        P((4, 6.5, 4), (12, 7.1, 5), "rim", down=True),
+        P((4, 6.5, 11), (12, 7.1, 12), "rim", down=True),
+        P((4, 6.5, 5), (5, 7.1, 11), "rim", down=True),
+        P((11, 6.5, 5), (12, 7.1, 11), "rim", down=True),
+        P((5, 6.5, 5), (11, 6.9, 11), "bed"),
+    ]
+    # A tall split kernel at the back, a softer mound below it and a few
+    # loose lobes spilling out over the folded edge.
+    pieces.extend([
+        P((5, 6.9, 5), (7, 7.75, 7), "kernel"),
+        P((4.6, 7.75, 6), (6, 8.1, 7), "puff", down=True),
+        P((6, 7.75, 5), (7, 8.45, 6), "puff"),
+        P((7, 6.9, 5), (9, 8.7, 8), "kernel"),
+        P((7, 8.7, 5), (8, 9.3, 7), "puff"),
+        P((8, 8.7, 6), (9, 9.05, 7), "puff"),
+        P((9, 6.9, 6), (11, 8.05, 8), "kernel"),
+        P((9, 8.05, 6), (10, 8.55, 7), "puff"),
+        P((10, 8.05, 7), (11.45, 8.4, 8), "puff", down=True),
+        P((10, 6.9, 5), (11, 7.6, 6), "puff"),
+        P((5, 6.9, 7), (7, 7.55, 9), "kernel"),
+        P((6, 7.55, 7), (7, 8.15, 8), "puff"),
+        P((7, 6.9, 8), (10, 7.95, 10), "kernel"),
+        P((7, 7.95, 8), (9, 8.35, 9), "puff"),
+        P((9, 7.95, 9), (10, 8.5, 10), "puff"),
+        P((5, 6.9, 9), (7, 7.7, 11), "kernel"),
+        P((5, 7.7, 9), (6, 8.05, 10), "puff"),
+        P((6, 7.7, 10), (7, 8.2, 11.45), "puff", down=True),
+        P((8, 6.9, 10), (9, 7.4, 11), "puff"),
+        P((10, 6.9, 8), (11, 7.5, 10), "puff"),
+        P((9, 6.9, 10), (11, 7.3, 11), "kernel"),
+    ])
     return pieces
 
 
@@ -352,6 +511,44 @@ def barbecue_stick():
     ]
 
 
+def corn_cob():
+    """A shucked ear with a cut stem, a blunt heel and a tip that tapers in two steps."""
+    pieces = [
+        P((2, 2.8, 7.5), (3.25, 3.65, 8.5), "stem"),
+        P((3.25, 2.1, 6.6), (4, 4.35, 9.4), "ear"),
+        P((4, 1.5, 7), (11, 2.25, 9), "ear"),
+        P((4, 2.25, 6.25), (11, 4.2, 9.75), "ear"),
+        P((4, 4.2, 7), (11, 4.65, 9), "ear"),
+        P((11, 2.15, 6.55), (12, 4.35, 9.45), "ear"),
+        P((12, 2.55, 7), (13, 4, 9), "ear"),
+    ]
+    # The broad kernels bulge past the sides. The two top rows alternate which kernels stand proud.
+    for x in (4, 6, 8, 10):
+        pieces.append(P((x + .08, 2.55, 6), (x + .92, 3.9, 10), "ear"))
+    for x, (z, height) in enumerate(((7, 4.91), (8, 5), (7, 5.12), (8, 5.04),
+                                     (7, 5.09), (8, 4.96), (7, 4.88)), start=4):
+        pieces.append(P((x + .07, 4.65, z + .05), (x + .93, height, z + .95), "kernel"))
+    # A couple of loose kernels in the well of the plate.
+    pieces.extend([P((5, 1.5, 10), (6, 2.15, 11), "kernel"),
+                   P((7, 1.5, 11), (8, 2.3, 12), "kernel")])
+    return pieces
+
+
+def creamed_corn():
+    """Soft folds in the cream rise above the back of the bowl, with whole kernels breaking the surface."""
+    pieces = [
+        P((5, 4.35, 6), (11, 4.86, 9), "cream"),
+        P((6, 4.35, 5), (10, 4.86, 10), "cream"),
+        P((7, 4.86, 6), (10, 5.37, 8), "cream"),
+        P((7, 5.37, 6), (9, 5.65, 7), "swirl"),
+    ]
+    for x, z, base, top in ((5, 7, 4.86, 5.3), (6, 5, 4.86, 5.42), (9, 6, 5.37, 6.07),
+                            (7, 7, 5.37, 5.8), (8, 8, 4.86, 5.45), (10, 8, 4.86, 5.18),
+                            (6, 9, 4.86, 5.24), (9, 10, 4.35, 4.9), (4, 8, 4.35, 4.72)):
+        pieces.append(P((x, base, z), (x + 1, top, z + 1), "kernel"))
+    return pieces
+
+
 def cornbread_stuffing():
     """Cornbread stuffing baked in the skillet: a bed of crumbs with toasted cornbread cubes of every size heaped on it,
     some turned askew, cranberries, sage leaves and a slice of mushroom."""
@@ -371,12 +568,23 @@ def cornbread_stuffing():
 
 MEALS = {
     "apple_cider_donut": {"dish": "glazed_plate", "food": apple_cider_donut},
+    "cornbread": {"dish": "glazed_plate", "food": cornbread},
+    "tortilla": {"dish": "wood_plate", "food": tortilla},
+    "tortilla_chip": {"dish": "glazed_plate", "food": tortilla_chip},
     "cornbread_stuffing": {"dish": "skillet", "food": cornbread_stuffing, "bed": ((4, 1, 5), (12, 2.6, 13), "crumb")},
+    "boiled_corn": {"dish": "glazed_plate", "food": corn_cob, "turn": 22.5},
+    "roasted_corn": {"dish": "glazed_plate", "food": corn_cob, "turn": 45},
+    "creamed_corn": {"dish": "bowl", "food": creamed_corn, "bowl": (3, 13, 5, 4.35, "cream")},
     "vegetable_noodles": {"dish": "bowl", "food": vegetable_noodles, "bowl": (2, 14, 4.0, 3.4, "noodles")},
     "squid_ink_pasta": {"dish": "glazed_plate", "food": squid_ink_pasta},
     "bacon_and_eggs": {"dish": "wood_plate", "food": bacon_and_eggs},
+    "corn_popsicle": {"dish": "glazed_plate", "food": corn_popsicle, "turn": 22.5},
+    "melon_popsicle": {"dish": "glazed_plate", "food": melon_popsicle, "turn": 45},
     "dumplings": {"dish": "wood_plate", "food": dumplings},
     "corn_dog": {"dish": "glazed_plate", "food": corn_dog, "turn": 22.5},
+    "classic_corn_dog": {"dish": "glazed_plate", "food": classic_corn_dog, "turn": 22.5},
+    "popcorn": {"dish": "carton", "food": popcorn_carton},
+    "caramel_popcorn": {"dish": "carton", "food": popcorn_carton},
     "barbecue_stick": {"dish": "glazed_plate", "food": barbecue_stick, "turn": 45},
     "steak_and_potatoes": {"dish": "wood_plate", "food": steak_and_potatoes},
     "roasted_mutton_chops": {"dish": "wood_plate", "food": roasted_mutton_chops},
@@ -442,6 +650,9 @@ def pieces(name):
 
 def dish_elements(name):
     meal = MEALS[name]
+    if meal["dish"] == "carton":
+        # The printed paper and kernels share the serving's top and side textures.
+        return [], None
     if meal["dish"] in ("wood_plate", "glazed_plate"):
         return plate(), None
     if meal["dish"] == "skillet":
@@ -451,6 +662,7 @@ def dish_elements(name):
 
 
 DISH_TEXTURES = {
+    "carton": {},
     "wood_plate": {"plate": "meal_wood_plate_top", "plate_side": "meal_wood_side"},
     "glazed_plate": {"plate": "meal_glazed_plate_top", "plate_side": "meal_glazed_side"},
     "bowl": {"bowl_side": "meal_wood_side"},

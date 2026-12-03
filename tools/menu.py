@@ -9,9 +9,8 @@ their IDs, recipes and food; and that popcorn set down becomes their striped pop
 (slice 4), and the owner's crop icons for the garden crops (slice 7).
 
 Every dish is set down by a sneaking player using it on a block (as vanilla's pumpkin pie is, tools/feasts.py), and taken
-back by using it with an empty hand. Its model is fitted to the owner's icon (MODEL: a template and where on the icon its
-parts are drawn): a soup bowl, a wide plate, a stacked sandwich, the icon extruded lying flat, the icon extruded standing
-(mugs and bottles), or the popcorn box.
+back by using it with an empty hand. Each model entry names the placement outline. The menu writer uses a sculpted
+model where available and otherwise reads the template parameters that follow the outline.
 
 Balance (docs/BALANCE.md): a dish gives at most COOK_BONUS more hunger than its ingredients, each counted as the most it
 would give (as itself, as what a furnace makes of it, as what a board cuts it into, or, for an ingredient that is not
@@ -47,7 +46,7 @@ DISHES = {
     "tomato_sauce": {"display": "Tomato Sauce", "food": [5, 0.5], "kind": "stew", "model": ["bowl"]},
     "fruit_salad": {"display": "Fruit Salad", "food": [8, 0.6], "kind": "stew", "model": ["bowl", {"heap": 2, "content": [3, 2, 13, 8]}]},
     "nether_salad": {"display": "Nether Salad", "food": [3, 0.6], "kind": "stew", "effect": ["NAUSEA", 4], "model": ["bowl", {"heap": 1}]},
-    "creamed_corn": {"display": "Creamed Corn", "food": [8, 0.6], "kind": "stew", "model": ["flat"]},
+    "creamed_corn": {"display": "Creamed Corn", "food": [8, 0.6], "kind": "stew", "model": ["bowl"]},
     # Meals on the owner's wide plate.
     "bacon_and_eggs": {"display": "Bacon and Eggs", "food": [10, 0.8], "kind": "stew", "model": ["plate"]},
     "steak_and_potatoes": {"display": "Steak and Potatoes", "food": [13, 0.8], "kind": "stew", "model": ["plate"]},
@@ -76,18 +75,18 @@ DISHES = {
     "smoked_ham": {"display": "Smoked Ham", "food": [14, 0.8], "kind": "meal", "model": ["flat"]},
     "barbecue_stick": {"display": "Barbecue Stick", "food": [7, 0.8], "kind": "treat", "model": ["plate"]},
     "corn_dog": {"display": "Corn Dog", "food": [8, 0.8], "kind": "treat", "model": ["plate"]},
-    "classic_corn_dog": {"display": "Classic Corn Dog", "food": [10, 0.8], "kind": "treat", "model": ["flat"]},
+    "classic_corn_dog": {"display": "Classic Corn Dog", "food": [10, 0.8], "kind": "treat", "model": ["plate"]},
     # Sweets.
     "honey_cookie": {"display": "Honey Cookie", "food": [2, 0.2], "kind": "meal", "model": ["saucer"]},
     "sweet_berry_cookie": {"display": "Sweet Berry Cookie", "food": [2, 0.2], "kind": "meal", "model": ["saucer"]},
-    "caramel_popcorn": {"display": "Caramel Popcorn", "food": [6, 0.5], "kind": "meal", "model": ["flat"]},
-    "corn_popsicle": {"display": "Corn Popsicle", "food": [3, 0.4], "kind": "treat", "model": ["flat"]},
-    "melon_popsicle": {"display": "Melon Popsicle", "food": [3, 0.4], "kind": "treat", "model": ["flat"]},
+    "caramel_popcorn": {"display": "Caramel Popcorn", "food": [6, 0.5], "kind": "meal", "model": ["box"]},
+    "corn_popsicle": {"display": "Corn Popsicle", "food": [3, 0.4], "kind": "treat", "model": ["plate"]},
+    "melon_popsicle": {"display": "Melon Popsicle", "food": [3, 0.4], "kind": "treat", "model": ["plate"]},
     # Corn: on the cob, bread, tortillas and chips.
-    "boiled_corn": {"display": "Boiled Corn", "food": [5, 0.6], "kind": "cob", "compost": "medium_high", "model": ["flat"]},
-    "cornbread": {"display": "Cornbread", "food": [6, 0.6], "kind": "meal", "model": ["flat"]},
-    "tortilla": {"display": "Tortilla", "food": [2, 0.4], "kind": "meal", "model": ["flat"]},
-    "tortilla_chip": {"display": "Tortilla Chip", "food": [1, 0.3], "kind": "meal", "model": ["flat"]},
+    "boiled_corn": {"display": "Boiled Corn", "food": [5, 0.6], "kind": "cob", "compost": "medium_high", "model": ["plate"]},
+    "cornbread": {"display": "Cornbread", "food": [6, 0.6], "kind": "meal", "model": ["plate"]},
+    "tortilla": {"display": "Tortilla", "food": [2, 0.4], "kind": "meal", "model": ["plate"]},
+    "tortilla_chip": {"display": "Tortilla Chip", "food": [1, 0.3], "kind": "meal", "model": ["plate"]},
     # Ingredients.
     "wheat_dough": {"display": "Wheat Dough", "kind": "plain", "compost": "medium"},
     "raw_pasta": {"display": "Raw Pasta", "kind": "plain", "compost": "medium"},
@@ -109,7 +108,7 @@ PETS = {
 RESTYLED = {"onion_soup": "onion_soup", "vegetable_soup": "vegetable_soup", "pumpkin_soup": "pumpkin_soup",
             "cabbage_rolls": "cabbage_rolls", "roasted_corn": "grilled_corn", "mulled_cider": "apple_cider"}
 RESTYLED_MODELS = {"onion_soup": ["bowl"], "vegetable_soup": ["bowl"], "pumpkin_soup": ["bowl"], "cabbage_rolls": ["flat"],
-                   "roasted_corn": ["flat"], "mulled_cider": ["tankard"], "popcorn": ["box"]}
+                   "roasted_corn": ["plate"], "mulled_cider": ["tankard"], "popcorn": ["box"]}
 # Roasted Corn now gives its cob back too.
 COB_FOODS = ["roasted_corn", "boiled_corn"]
 COB = "corncob"
