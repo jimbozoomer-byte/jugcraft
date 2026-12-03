@@ -48,6 +48,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** One ordinary offering in the block state. No ticking inventory or animal search until use. */
 public final class StarManger extends Block {
+    public static final String ACTIVITY = "jugcraft:star_birth";
     public static final String RESEARCH = "jugcraft:star_husbandry";
     public static final IntegerProperty MEAL = IntegerProperty.create("offering",0,6);
     private static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
@@ -131,7 +132,7 @@ public final class StarManger extends Block {
     public static void witness(ServerLevel level,Animal baby,Pattern sign) {
         for (ServerPlayer p : level.players()) {
             if (!p.isSpectator() && p.distanceToSqr(baby)<=256)
-                ConcordanceProgress.record(p,new Evidence.Practiced("jugcraft:star_birth",sign.id()));
+                ConcordanceProgress.record(p,new Evidence.Practiced(ACTIVITY,sign.id()));
         }
     }
 
