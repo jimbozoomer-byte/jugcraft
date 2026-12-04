@@ -6,6 +6,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -74,8 +75,10 @@ public final class RaceCourses {
         var boat=p.getVehicle();
         if (boat==null || boat.getFirstPassenger()!=p || p.isSpectator() || !p.isAlive()) return "";
         if (boat instanceof IceSkiff skiff) return skiff.race().cc+" cc";
-        if (boat instanceof AbstractChestBoat) return "Chest boat";
-        return boat instanceof AbstractBoat ? "Boat" : "";
+        if (!(boat instanceof AbstractBoat)) return "";
+        // Modded hulls can have their own propulsion. Keep vanilla records comparable.
+        if (!BuiltInRegistries.ENTITY_TYPE.getKey(boat.getType()).getNamespace().equals("minecraft")) return "Other";
+        return boat instanceof AbstractChestBoat ? "Chest boat" : "Boat";
     }
 
     private static void end(ServerPlayer p,String why) {

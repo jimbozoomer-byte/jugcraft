@@ -48,6 +48,8 @@ Together these collections add 78 craftable pieces. [Krampus Hollow](krampus-hol
 
 The [ice racing guide](ice-racing.md) explains the survey wand, editor, crossings and saved standings. The twelve optional track pieces include three class boards, three cups, two arrows, a flag, a manual signal and two painted ice blocks. This brings the collection to 115 placeable pieces. Players can race on their own roads without placing any of them.
 
+The offline guide includes a **Race setup** section. Enter the course name, format, limits and gate settings for commands you can copy into the game. The guide has no server connection.
+
 To regenerate the offline catalog run `python tools/december_workshop_guide.py <output.html> <screenshots-folder> ...` with the local review capture folders. Each piece uses a Minecraft `piece_<block id>.png` photograph. The chapter captures are named in that script, including `bridge_example.png` for the crossing demonstration. Numeric test prefixes are ignored. Later folders take precedence. Rebuild after changing recipes or acquisition pages.
 
 For the [Jug Nouveau lesson](jug-nouveau.md), open a blank book and select Guide.

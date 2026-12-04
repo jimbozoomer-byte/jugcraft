@@ -67,7 +67,7 @@ public final class CourseClientTests implements FabricClientGameTest {
             press(c,"H −0.5");
             c.waitFor(mc->mc.gui.screen() instanceof RaceEditorScreen,100);
             press(c,"Left edge");
-            host.runCommand("tp @p 4 201 10.5 0 90");
+            host.runCommand("tp @p 3.5 201 10.5 0 90");
             c.waitTicks(10);
             c.getInput().pressKey(o->o.keyUse);
             c.waitTicks(8);
@@ -78,6 +78,13 @@ public final class CourseClientTests implements FabricClientGameTest {
             c.takeScreenshot("course_editor");
             press(c,"Publish");
             press(c,"Confirm");
+            host.runOnServer(s->{
+                var json=RaceBook.CODEC.encodeStart(com.mojang.serialization.JsonOps.INSTANCE,RaceBook.get(s)).getOrThrow().getAsJsonObject();
+                var gate=json.getAsJsonObject("editions").getAsJsonObject("test_lane@1").getAsJsonArray("gates").get(1).getAsJsonObject();
+                if (gate.get("height").getAsDouble()!=2 || Math.abs(gate.getAsJsonArray("left").get(0).getAsDouble()-3.5)>1e-5
+                        || Math.abs(gate.getAsJsonArray("right").get(0).getAsDouble()+3.5)>1e-5)
+                    throw new AssertionError("Changing the left edge must retain the right edge and edited clearance");
+            });
             host.runCommand(CMD+"show test_lane");
             host.runCommand("fill -16 207 8 16 207 12 blue_ice");
             host.runCommand("fill -16 206 8 16 206 12 spruce_planks");
@@ -89,7 +96,9 @@ public final class CourseClientTests implements FabricClientGameTest {
             c.getInput().pressKey(o->o.keyToggleGui);
             host.runCommand(CMD+"hide");
             host.runCommand("clear @p");
-            for (String type:new String[]{"minecraft:oak_boat","jugcraft:ice_racing_boat_100cc"}) {
+            var types=new java.util.ArrayList<>(java.util.List.of("minecraft:oak_boat","minecraft:oak_chest_boat","jugcraft:ice_racing_boat_100cc"));
+            if (io.github.jimbozoomer.jugcraft.nouveau.NouveauBoat.TYPE!=null) types.add("jugcraft:nouveau_archwood_boat");
+            for (String type:types) {
                 host.runCommand("tp @p 0.5 201 -8 0 0");
                 host.runCommand("summon "+type+" 0.5 201 -8 {Rotation:[0f,0f]}");
                 host.runCommand("ride @p mount @e[type="+type+",limit=1]");
@@ -101,11 +110,23 @@ public final class CourseClientTests implements FabricClientGameTest {
                 c.waitTicks(8);
                 host.runOnServer(s->{
                     var book=RaceBook.get(s);
-                    String category=type.contains("100cc")?"100 cc":"Boat";
+                    String category=switch(type) {
+                        case "minecraft:oak_boat" -> "Boat";
+                        case "minecraft:oak_chest_boat" -> "Chest boat";
+                        case "jugcraft:ice_racing_boat_100cc" -> "100 cc";
+                        default -> "Other";
+                    };
                     var rows=book.scores("test_lane@1",category);
                     if (rows.size()!=1 || rows.getFirst().time()<=0) throw new AssertionError("Missing surveyed "+category+" finish");
                 });
-                host.runCommand("ride @p dismount");
+                // Clear this test boat before the next run so parked boats cannot clog the finish.
+                host.runOnServer(s->{
+                    var p=s.getPlayerList().getPlayers().getFirst();
+                    var boat=p.getVehicle();
+                    p.stopRiding();
+                    if (boat!=null) boat.discard();
+                });
+                c.waitFor(mc->!mc.player.isPassenger(),80);
                 c.waitTicks(6);
             }
             host.runCommand("setblock 0 201 -5 oak_sign[rotation=8]");
@@ -148,7 +169,14 @@ public final class CourseClientTests implements FabricClientGameTest {
                     if (!book.scores("test_lane@1","50 cc").isEmpty() || book.scores("second@1","50 cc").size()!=expected)
                         throw new AssertionError("Shared start assigned to the wrong course");
                 });
-                host.runCommand("ride @p dismount");
+                // Clear this test boat before the next run so parked boats cannot clog the finish.
+                host.runOnServer(s->{
+                    var p=s.getPlayerList().getPlayers().getFirst();
+                    var boat=p.getVehicle();
+                    p.stopRiding();
+                    if (boat!=null) boat.discard();
+                });
+                c.waitFor(mc->!mc.player.isPassenger(),80);
                 c.waitTicks(6);
             }
             host.runCommand(CMD+"auto");

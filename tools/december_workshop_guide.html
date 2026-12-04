@@ -71,15 +71,41 @@ dialog::backdrop{background:#111c27dc}
 #viewer img{display:block;width:100%;max-height:78dvh;object-fit:contain;background:#101c25}
 footer{border-top:1px solid var(--line)}
 @media(max-width:780px){.hero,.tour,.detail{grid-template-columns:1fr}.hero img{max-height:38vh}.intro{padding:26px}.intro p{max-width:100%}.row{gap:6px}button{padding:7px 12px}nav a{margin:0 8px 0 0}#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card span{font-size:.9rem;padding:0 10px 12px}.card small{padding:10px 10px 6px}.detail>img{max-height:38dvh;object-fit:contain;background:#eae2d0}.story{min-height:300px}.copy{padding:16px}.search{align-items:stretch}.search button{font-size:.86rem}}
+#course{border-top:1px solid var(--line);padding-top:36px}
+.setup{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(14px,3vw,44px);margin-top:24px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:start}
+.fields label{font-weight:650;font-size:.9rem}
+.fields input,.fields select{display:block;width:100%;min-width:0;box-sizing:border-box;font:inherit;color:inherit;background:white;border:1px solid #889498;border-radius:7px;padding:10px;margin-top:5px}
+.fields .wide{grid-column:1/-1}
+#actions details{border-bottom:1px solid var(--line);padding:10px 0}
+#actions summary{cursor:pointer;font-weight:700;padding:6px 0}
+#actions .line{display:flex;align-items:center;gap:10px;justify-content:space-between;margin:4px 0 14px}
+#actions code{flex:1;margin:0;min-width:0}
+#actions p{font-size:.94rem;margin-top:10px}
+#courseError{color:var(--red)}
+@media(max-width:780px){.setup{grid-template-columns:minmax(0,1fr)}}
 </style>
-<header id="top"><strong>Jugcraft</strong><nav><a href="#tour">Field notes</a><a href="#catalog">Item index</a></nav><small>04 Dec 2026</small></header>
+<header id="top"><strong>Jugcraft</strong><nav><a href="#tour">Field notes</a><a href="#course">Race setup</a><a href="#catalog">Item index</a></nav><small>04 Dec 2026</small></header>
 <main>
 <div class="hero"><div class="intro"><div class="eyebrow">Jugcraft &nbsp; / &nbsp; December preview</div><h1>Winter<br>workshop</h1><p>Time a race on your own track, furnish a winter shop and follow the bells into Krampus Hollow.</p><a href="#catalog">Browse the collection ↓</a></div><img id="cover" alt="Surveyed lanes at two heights in a Minecraft test world"></div>
 <section id="tour"><div class="eyebrow">01 &nbsp; / &nbsp; Field notes</div><h2 id="chapter"></h2><p id="sub"></p>
 <div id="tabs" class="row" aria-label="Chapters"></div>
 <div class="tour"><button class="shot" aria-label="Enlarge screenshot"><img id="scene" alt=""></button>
 <div class="story"><small id="number" class="accent"></small><h3 id="caption" aria-live="polite"></h3><p id="description"></p><div id="command"></div><div class="row"><button id="prev" aria-label="Previous photograph">←</button><span id="position"></span><button id="next" aria-label="Next photograph">→</button><button id="large">Enlarge</button></div></div></div></section>
-<section id="catalog"><div class="eyebrow">02 &nbsp; / &nbsp; Item index</div><h2>Inside the collection</h2>
+<section id="course"><div class="eyebrow">02 &nbsp; / &nbsp; Track tools</div>
+<h2>Set up your race</h2><p>Enter your course name to get commands you can paste into Minecraft. This guide runs offline. Only commands you run in the game change your course. Operators set up the track. Everyone can race.</p>
+<div class="setup"><div class="fields" id="fields">
+<label class="wide">Course name<input id="routeId" value="harbor" maxlength="32" spellcheck="false" autocapitalize="none" autocomplete="off"></label>
+<label>Format<select id="format"><option value="loop">Loop</option><option value="sprint">Sprint</option></select></label>
+<label>Laps<input id="laps" type="number" min="1" max="99" value="1"></label>
+<label class="wide">Between checkpoints<select id="limits"><option value="true">Stay inside the lane</option><option value="false">Choose any line</option></select></label>
+<label>Gate to edit<input id="gate" type="number" min="1" max="256" value="1"></label>
+<label>Height in blocks<input id="clearance" type="number" min="0.5" max="32" step="any" value="2.5"></label>
+<p id="courseError" role="status" class="wide"></p>
+<p class="wide">On a bridge, mark the lower ice on its own pass and the upper ice when the route reaches it. Keep the lower ceiling below the upper road. The blue edges follow both slopes.</p>
+<p class="wide">Open the editor by using the wand in the air. Sneak and use a block to cancel a pending mark.</p>
+</div><div id="actions"></div></div></section>
+<section id="catalog"><div class="eyebrow">03 &nbsp; / &nbsp; Item index</div><h2>Inside the collection</h2>
 <p>Open a piece for its crafting grid or treasure source. Select a blue ingredient name to see how to make it.</p>
 <div class="search"><input type="search" id="query" placeholder="Search by name, material, ingredient or source" aria-label="Search the collection"><button id="clear">Reset</button></div>
 <div id="filters" class="row" aria-label="Collections"></div><p id="total" role="status"></p><div id="grid"></div></section>
@@ -145,6 +171,58 @@ function filter(){
  $('grid').replaceChildren(...visible.map(c=>{const b=button('',()=>details(c));b.className='card';b.append(image(c.image,''),make('small',c.group),make('span',c.name));return b}));
 }
 $('query').oninput=filter;$('clear').onclick=()=>{group='All';$('query').value='';filter();$('query').focus()};
-show();filter();
+function raceCommands(){
+ const id=$('routeId').value.trim(),loop=$('format').value==='loop',gate=$('gate').value,limits=$('limits').value;
+ $('laps').disabled=!loop;
+ const error=!/^[a-z0-9_-]{1,32}$/.test(id)?'Use lowercase letters, digits, underscores or hyphens.':
+   ['laps','gate','clearance'].some(k=>!$(k).disabled && (!$(k).value || !$(k).validity.valid))?'Use 1–99 laps, gate 1–256 and a height from 0.5 to 32 blocks.':'';
+ $('courseError').textContent=error;
+ const opened=Array.from($('actions').children,d=>d.open);
+ $('actions').replaceChildren();
+ if(error)return;
+ function group(title,entries){
+  const d=make('details');d.open=opened[$('actions').childElementCount]??!$('actions').childElementCount;
+  d.append(make('summary',title));
+  for(const [hint,cmd] of entries){
+   const value='/icerace '+cmd,code=make('code',value),row=make('div',null,'line');
+   const copy=button('Copy',async()=>{
+    try{await navigator.clipboard.writeText(value);copy.textContent='Copied'}
+    catch{const r=document.createRange();r.selectNodeContents(code);const s=getSelection();s.removeAllRanges();s.addRange(r);copy.textContent='Selected'}
+    setTimeout(()=>copy.textContent='Copy',2200);
+   });
+   copy.setAttribute('aria-label','Copy '+value);
+   row.append(code,copy);d.append(make('p',hint),row);
+  }
+  $('actions').append(d);
+ }
+ group('1. Survey and publish',[
+  ['Create once. Face forward and mark each pair left to right.', 'create '+id],
+  [loop?'Return to gate 1. Use at least three distinct gates.':'Finish at the last gate. Use at least two gates.',loop?'laps '+id+' '+Number($('laps').value):'sprint '+id],
+  ['Apply your choice of track limits. Both modes check every gate in order.', 'bounds '+id+' '+limits],
+  ['Inspect the arrows and lane edges. Use /icerace hide when done.', 'show '+id],
+  ['Open this layout for timing. Layout changes start a new edition and archive the previous standings.', 'publish '+id],
+  ['Look at a sign within six blocks to link it. Racers use it with an empty hand.', 'bind '+id]
+ ]);
+ group('2. Adjust a gate',[
+  ['Resume a draft or edit a published course.', 'edit '+id],
+  ['Open the menu at the closest gate.', 'editor '+id],
+  ['Mark only the left edge again.', 'left '+id+' '+Number(gate)],
+  ['Mark only the right edge again.', 'right '+id+' '+Number(gate)],
+  ['Set the ceiling above the marked surface.', 'height '+id+' '+Number(gate)+' '+Number($('clearance').value)],
+  ['Reverse the arrow.', 'flip '+id+' '+Number(gate)],
+  ['Insert another pair after this gate to follow a bend or crest.', 'insert '+id+' '+Number(gate)],
+  ...(loop?[['Move the start of this loop here.', 'start '+id+' '+Number(gate)]]:[]),
+  ['Check the gate list. Publish again when satisfied.', 'info '+id]
+ ]);
+ group('3. Race and check times',[
+  ['Find courses and their start coordinates.', 'list'],
+  ['Choose a course if several share the same start. Drive through in the arrow direction.', 'select '+id],
+  ['Read the ten fastest drivers and your best in each class.', 'board '+id],
+  ['Read the first edition. Replace 1 with another edition number for later layouts.', 'board '+id+' 1'],
+  ['Abandon a run.', 'stop'],['Return to automatic start detection.', 'auto']
+ ]);
+}
+$('fields').addEventListener('input',raceCommands);
+raceCommands();show();filter();
 </script>
 </html>

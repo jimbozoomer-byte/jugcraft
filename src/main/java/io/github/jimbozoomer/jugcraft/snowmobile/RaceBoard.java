@@ -12,7 +12,7 @@ import net.minecraft.server.level.ServerPlayer;
 
 /** Read-only board. Send ten places and the reader's own standing in each class. */
 public final class RaceBoard {
-    public static final List<String> CLASSES=List.of("Boat","Chest boat","50 cc","100 cc","150 cc");
+    public static final List<String> CLASSES=List.of("Boat","Chest boat","50 cc","100 cc","150 cc","Other");
     public record Row(int rank,String name,long time,boolean mine) {}
     public record Table(int total,List<Row> rows,Row personal) {}
     public record View(String edition,String summary,int selected,List<Table> tables) implements CustomPacketPayload {

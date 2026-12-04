@@ -10,7 +10,7 @@ import net.minecraft.network.chat.Component;
 /** Read-only course snapshot, including the reader's best even outside the first ten. */
 public final class RaceBoardScreen extends Screen {
     private static final int WHITE=0xffeefaff, MUTED=0xffa5bdca, ICE=0xff74e9fb, DARK=0xff102432;
-    private static final int[] STRIPES={0xffdfac66,0xffb6ca81,0xff52e6cf,0xffffa94a,0xffce92ff};
+    private static final int[] STRIPES={0xffdfac66,0xffb6ca81,0xff52e6cf,0xffffa94a,0xffce92ff,0xff9ac3ef};
     private final RaceBoard.View view;
     private int tab,x,y,w,h,row;
 
@@ -36,14 +36,14 @@ public final class RaceBoardScreen extends Screen {
         x=(width-w)/2;
         y=(height-h)/2;
         addRenderableWidget(new RaceButton(x+w-25,y+5,19,17,"×",ICE,()->false,this::onClose));
-        for (int i=0;i<5;i++) {
+        for (int i=0;i<RaceBoard.CLASSES.size();i++) {
             final int index=i;
             addRenderableWidget(new RaceButton(edge(i),y+30,edge(i+1)-edge(i)-2,17,
-                RaceBoard.CLASSES.get(i),STRIPES[i],()->tab==index,()->tab=index));
+                RaceBoard.CLASSES.get(i).equals("Chest boat")?"Chest":RaceBoard.CLASSES.get(i),STRIPES[i],()->tab==index,()->tab=index));
         }
     }
 
-    private int edge(int i) { return x+6+(w-10)*i/5; }
+    private int edge(int i) { return x+6+(w-10)*i/RaceBoard.CLASSES.size(); }
 
     @Override public Component getNarrationMessage() {
         var t=view.tables().get(tab);
@@ -71,7 +71,7 @@ public final class RaceBoardScreen extends Screen {
             g.fill(x+9+a*4,y+9+b*4,x+13+a*4,y+13+b*4,WHITE);
         g.text(font,font.plainSubstrByWidth(view.edition(),w-65),x+32,y+7,WHITE,false);
         g.text(font,font.plainSubstrByWidth(view.summary(),w-65),x+32,y+18,MUTED,false);
-        for (int i=0;i<5;i++) g.fill(edge(i),y+47,edge(i+1)-2,y+(i==tab?50:48),STRIPES[i]);
+        for (int i=0;i<RaceBoard.CLASSES.size();i++) g.fill(edge(i),y+47,edge(i+1)-2,y+(i==tab?50:48),STRIPES[i]);
         g.text(font,"#      DRIVER",x+12,y+54,MUTED,false);
         right(g,RaceBoard.CLASSES.get(tab)+"   /   "+table.total()+" driver"+(table.total()==1?"":"s"),y+54,STRIPES[tab]);
         for (int i=0;i<10;i++) {
