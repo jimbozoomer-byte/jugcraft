@@ -2,7 +2,7 @@
 
 ## Windows background game tests
 
-Keep automated Minecraft windows off the owner's desktop. From an isolated test instance run `python <checkout>/scripts/windows_game_test.py game.log <jdk>/bin/java.exe @java.args` with the normal Fabric test arguments and absolute tool paths. This needs Python with pywin32. The launcher creates a separate desktop for that process, waits, records its exit code and never switches the interactive desktop. Use windowed settings in the test instance and capture frames with the game test screenshot API. Leave the player's launcher, saves and options alone. If setup fails, investigate using logs and headless checks before trying another isolated run.
+Keep automated Minecraft windows off the owner's desktop. From an isolated test instance run `python <checkout>/scripts/windows_game_test.py game.log <jdk>/bin/java.exe @java.args` with the normal Fabric test arguments and absolute tool paths. This needs Python with pywin32. The launcher creates a separate desktop for that process, waits, records its exit code and never switches the interactive desktop. Keep the test instance windowed and capture frames with the game test screenshot API. The launcher rejects `--fullscreen` and enabled fullscreen options before starting Java. Run `python scripts/tests/test_windows_game_test.py` to verify the guard and private desktop on Windows. Leave the player's launcher, saves and options alone. If setup fails, investigate using logs and headless checks before trying another isolated run.
 
 ## Current foundation
 

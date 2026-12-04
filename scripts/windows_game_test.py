@@ -6,12 +6,43 @@ the player's game options. If setup fails there is no visible fallback.
 """
 from pathlib import Path
 import os
+import shlex
 import subprocess
 import sys
 import uuid
 
 
+def require_windowed(command, cwd):
+    """Reject fullscreen requests without rewriting any game instance's settings."""
+    cwd = Path(cwd)
+    args = []
+    for arg in map(str, command[1:]):
+        if arg.startswith("@") and not arg.startswith("@@"):
+            # The local Fabric runner uses quoted Java argument files with Windows paths.
+            raw = (cwd / arg[1:]).read_text(encoding="utf-8-sig")
+            tokens = shlex.shlex(raw, posix=True)
+            tokens.escape = ""
+            tokens.whitespace_split = True
+            args.extend(tokens)
+        else:
+            args.append(arg)
+    instance = cwd
+    for index, arg in enumerate(args):
+        flag, sep, value = arg.partition("=")
+        if flag.lower() == "--fullscreen":
+            raise ValueError("Remove --fullscreen from the isolated test arguments.")
+        if flag.lower() == "--gamedir":
+            instance = cwd / (value if sep else args[index + 1])
+    settings = instance / "options.txt"
+    if settings.is_file():
+        for line in settings.read_text(encoding="utf-8-sig").splitlines():
+            key, _, value = line.partition(":")
+            if key.strip().lower() == "fullscreen" and value.strip().lower() != "false":
+                raise ValueError(f"Set fullscreen:false in the isolated test options at {settings}.")
+
+
 def run(command, cwd, log):
+    require_windowed(command, cwd)
     import msvcrt
     import win32con
     import win32event
