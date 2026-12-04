@@ -1226,7 +1226,7 @@ Owner-requested 7 October 2026. Independent briefs: [industrial chemistry and fu
 - [x] Linked investigations: a sighting across water, then a grove, then a torch tunnel whose sign points to a shoreline pyramid (raised if none is near). Implemented; native game tests pass; CI and a human playtest pending.
 - [x] Part 3, massive shoreline brick pyramids: checked sites, incremental building with revalidation, an authored interior and a modest journal (`HerobrinePyramids`). Implemented; native game tests pass; CI and a human playtest pending.
 - [x] Jugcraft connections: guards glancing at him (never targeting), Styx's lines, and the Cursed Mirror reflection seam (`HerobrineEncounters.reflection`). Implemented; native game tests pass; CI and a human playtest pending.
-- [ ] Wire the Cursed Mirror to call `HerobrineEncounters.reflection` once the mirror (https://github.com/jimbozoomer-byte/jugcraft/pull/498) and Herobrine are both on main.
+- [x] Wire the original Cursed Mirror to the quiet reflection encounter. Require a clear look into the front at night.
 
 ## Trains — 26 October 2026
 
@@ -1372,7 +1372,7 @@ limits and exact results belong in features/jimtafacts-b-h-local.md.
 ## Cursed Mirror — 27 October 2026
 
 - [x] The Cursed Mirror: a gilt standing mirror that gives seven days of vanilla Bad Luck when a player breaks it, with a night-time face flicker on the client ([cursed-mirror.md](features/cursed-mirror.md)). Implemented; CI pending, not yet seen in a client.
-- [ ] Still ideas, if the owner wants them: a matched set of smaller wall mirrors, and a rare chance the face in the glass is a specific unmasked crook.
+- [x] Add eight [small wall mirrors and matching lights](features/cursed-mirror.md). Keep the new glass harmless. The optional alternate face remains an idea.
 
 
 NEWEST ADDITION local continuation: mana sparks, original-model controls/brewing,

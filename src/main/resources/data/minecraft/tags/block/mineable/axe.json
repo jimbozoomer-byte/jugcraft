@@ -3271,6 +3271,22 @@
     "jugcraft:yard_exchange_sign",
     "jugcraft:yard_bell",
     "jugcraft:yard_light",
-    "jugcraft:yard_board"
+    "jugcraft:yard_board",
+    "jugcraft:vanity_gilt_mirror",
+    "jugcraft:vanity_gilt_sconce",
+    "jugcraft:vanity_lily_mirror",
+    "jugcraft:vanity_lily_sconce",
+    "jugcraft:vanity_ribbon_mirror",
+    "jugcraft:vanity_ribbon_sconce",
+    "jugcraft:vanity_rime_mirror",
+    "jugcraft:vanity_rime_sconce",
+    "jugcraft:vanity_tide_mirror",
+    "jugcraft:vanity_tide_sconce",
+    "jugcraft:vanity_abbey_mirror",
+    "jugcraft:vanity_abbey_sconce",
+    "jugcraft:vanity_walnut_mirror",
+    "jugcraft:vanity_walnut_sconce",
+    "jugcraft:vanity_holly_mirror",
+    "jugcraft:vanity_holly_sconce"
   ]
 }

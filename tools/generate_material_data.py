@@ -2070,6 +2070,8 @@ def main():
     civic_studies.generate(write, ASSETS, RES / "data/jugcraft")
     import merchant_yard
     merchant_yard.generate(write, ASSETS, RES / "data/jugcraft")
+    import looking_glass
+    looking_glass.generate(write, ASSETS, RES / "data/jugcraft")
     import winter_shops
     winter_shops.generate(write, ASSETS, RES / "data/jugcraft")
     import ice_circuit

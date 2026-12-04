@@ -142,6 +142,7 @@
       "io.github.jimbozoomer.jugcraft.test.CreativeCatalogClientTests",
       "io.github.jimbozoomer.jugcraft.test.SpellLessonClientTests",
       "io.github.jimbozoomer.jugcraft.test.HollowClientTests",
+      "io.github.jimbozoomer.jugcraft.test.LookingGlassClientTests",
       "io.github.jimbozoomer.jugcraft.test.LostCarolsClientTests",
       "io.github.jimbozoomer.jugcraft.test.MerchantYardClientTests",
       "io.github.jimbozoomer.jugcraft.test.LongNightClientTests",

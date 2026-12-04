@@ -49,6 +49,7 @@ final class CoquetteDecor {
         WinterMasonry.register();
         MarketStudies.register();
         MerchantFittings.register();
+        LookingGlass.register();
         CarolGlobe.register();
         registerShops();
         // The Hollow souvenirs share placement, support and light behavior with the holiday collection.

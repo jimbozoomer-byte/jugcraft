@@ -36746,5 +36746,21 @@
   "blueprint.jugcraft.yard_sail": "Blue Pennant Chandlery",
   "blueprint.jugcraft.yard_thread": "Lilac & Linen",
   "blueprint.jugcraft.yard_clock": "Green Dial Works",
-  "blueprint.jugcraft.yard_exchange": "Merchant Yard Pavilion"
+  "blueprint.jugcraft.yard_exchange": "Merchant Yard Pavilion",
+  "block.jugcraft.vanity_gilt_mirror": "Sun King Wall Mirror",
+  "block.jugcraft.vanity_gilt_sconce": "Sun King Wall Light",
+  "block.jugcraft.vanity_lily_mirror": "Water Lily Wall Mirror",
+  "block.jugcraft.vanity_lily_sconce": "Water Lily Wall Light",
+  "block.jugcraft.vanity_ribbon_mirror": "Rose Ribbon Wall Mirror",
+  "block.jugcraft.vanity_ribbon_sconce": "Rose Ribbon Wall Light",
+  "block.jugcraft.vanity_rime_mirror": "Glacier Star Wall Mirror",
+  "block.jugcraft.vanity_rime_sconce": "Glacier Star Wall Light",
+  "block.jugcraft.vanity_tide_mirror": "Mariner's Wall Mirror",
+  "block.jugcraft.vanity_tide_sconce": "Mariner's Wall Light",
+  "block.jugcraft.vanity_abbey_mirror": "Moon Abbey Wall Mirror",
+  "block.jugcraft.vanity_abbey_sconce": "Moon Abbey Wall Light",
+  "block.jugcraft.vanity_walnut_mirror": "Walnut Hall Wall Mirror",
+  "block.jugcraft.vanity_walnut_sconce": "Walnut Hall Wall Light",
+  "block.jugcraft.vanity_holly_mirror": "Holly Bough Wall Mirror",
+  "block.jugcraft.vanity_holly_sconce": "Holly Bough Wall Light"
 }
