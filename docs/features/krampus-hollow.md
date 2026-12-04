@@ -4,6 +4,18 @@ An optional winter expedition for Jugcraft. Built locally by OpenAI Codex (GPT-6
 
 ![Blackpine Hall above the crooked firs](../images/long-night/hall.jpg)
 
+## Blackpine Pop-Up Atlas
+
+Open **`/krampus book`** anywhere. For a copy you can display at home, combine a book, snowball, gold nugget and ink sac in any order. Place it on a table. Use an empty hand to read it. Crouch and use an empty hand to turn the physical page wherever you can build. Each of the eight paper scenes opens to its own destination.
+
+![All eight pop-up scenes in Minecraft, in page order](../images/long-night/atlas.jpg)
+
+* **Landmarks** explains the eight sites. Outside the Hollow, **How to enter** opens the Crossing Bell recipe. Inside, hold a Wayfinder in either hand and select a trail to set its destination. You still get directions without a compass.
+* **Finds** covers 102 placeable treasures and 18 supplies and rewards. Search by name or clue. Hover over recipe squares for ingredient names. A gold rim means you can open that ingredient. Use **Back** to recover the previous search. **Landmark** takes you from a find to its associated site when it has one. Use **More** on small screens to continue a long entry.
+* **Progress** reads your own 21 Long Night advancements when you open the book. Reopen it after a discovery. Sharing a book only shares the paper scene.
+
+![Reading the Aurora Concert Globe recipe in the atlas](../images/long-night/recipe.jpg)
+
 ## First trip
 
 1. Craft a **Krampus Crossing Bell**. Put a bell in the middle, red wool above, packed ice below and a gold ingot on each side. Pack food, light and armor. Dismount, stand on solid Overworld ground and ring it into the air. Keep it for the return trip.
@@ -106,5 +118,5 @@ Put a Midnight Star in the center of a crafting table. Surround it with the slei
 * Use matching mod builds on client and server. Structure generation must be enabled. **New buildings and camps appear in newly generated terrain.** Already explored terrain and player builds stay intact. Travel farther if an old region predates the new sites. Back up before any upgrade. Keep the mod installed while saves depend on this dimension.
 * The Java `krampus` package handles travel, patrols and encounters. `WinterRite` shares geometry with the client warning effect. `menagerie/AuroraHart` reuses mount ownership and cargo. No independent player progression database is required.
 * `tools/krampus_data.py` joins the art, recipes, loot and advancements. `krampus_land.py`, `krampus_sites.py`, `hollow_houses.py` and `blackpine_hall.py` author terrain and rotated sites. Keep the spacing and exclusion checks when changing footprints.
-* Run `python tools/test_hollow_houses.py` and the dedicated `WinterCourtGameTests`. Client fixtures are `HollowClientTests`, `HollowPatrolClientTests`, `LongNightClientTests`, `AuroraHartClientTests` and `LostCarolsClientTests`. Use the isolated private desktop runner for client checks.
+* Run `python tools/test_blackpine_atlas.py`, `python tools/test_hollow_houses.py` and the dedicated `WinterCourtGameTests`. Client fixtures are `HollowClientTests`, `HollowPatrolClientTests`, `LongNightClientTests`, `AuroraHartClientTests`, `LostCarolsClientTests` and `BlackpineAtlasClientTests`. Use the isolated private desktop runner for client checks.
 * `python tools/long_night_guide.py OUTPUT.html CAPTURE_DIR ...` makes the offline illustrated guide. Pass original and new Minecraft screenshot directories. The last capture with a matching name wins. The checklist stays in the reader's browser. Advancements are the in-game record.

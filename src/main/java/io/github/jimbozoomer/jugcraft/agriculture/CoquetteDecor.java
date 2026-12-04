@@ -50,6 +50,7 @@ final class CoquetteDecor {
         MarketStudies.register();
         MerchantFittings.register();
         LookingGlass.register();
+        BlackpineAtlas.register();
         CarolGlobe.register();
         registerShops();
         // The Hollow souvenirs share placement, support and light behavior with the holiday collection.
@@ -239,6 +240,10 @@ final class CoquetteDecor {
         private final Mount mount;
 
         Piece(Properties properties, Mount mount, double... bounds) {
+            this(properties,mount,new double[][] {bounds});
+        }
+
+        Piece(Properties properties, Mount mount, double[][] bounds) {
             super(properties, bounds);
             this.mount = mount;
         }

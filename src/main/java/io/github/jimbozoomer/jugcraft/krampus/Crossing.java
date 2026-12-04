@@ -57,6 +57,7 @@ public final class Crossing {
                     .executes(c -> trail(c.getSource().getPlayerOrException(), site) ? 1 : 0));
             }
             dispatcher.register(Commands.literal("krampus")
+                .then(Commands.literal("book").executes(c->io.github.jimbozoomer.jugcraft.agriculture.BlackpineAtlas.open(c.getSource().getPlayerOrException(),0)))
                 .then(Commands.literal("guide").executes(c->guide(c.getSource().getPlayerOrException())))
                 .then(Commands.literal("home").executes(c->back(c.getSource().getPlayerOrException()) ? 1 : 0))
                 .then(trails));
@@ -66,6 +67,8 @@ public final class Crossing {
     static int guide(ServerPlayer p) {
         String prefix="message.jugcraft.krampus.";
         p.sendSystemMessage(Component.translatable(prefix+"guide").withStyle(net.minecraft.ChatFormatting.GOLD));
+        p.sendSystemMessage(Component.literal("Open the illustrated atlas   /krampus book").withStyle(s->s.withColor(net.minecraft.ChatFormatting.AQUA)
+            .withClickEvent(new net.minecraft.network.chat.ClickEvent.RunCommand("/krampus book"))));
         tell(p,"how");
         for (var site:Landmark.values()) {
             String cmd="/krampus trail "+site.command;

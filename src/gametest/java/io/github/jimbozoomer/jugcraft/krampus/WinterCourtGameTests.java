@@ -18,6 +18,29 @@ import net.minecraft.world.phys.Vec3;
 public final class WinterCourtGameTests {
     private static final String ARENA="jugcraft-test:tatterlace_arena";
 
+    @GameTest(structure=ARENA)
+    public void atlasTurnsThroughAllEightScenes(GameTestHelper h) {
+        var w=h.getLevel();
+        var reader=TestPlayers.survivor(h);
+        var pos=h.absolutePos(new BlockPos(16,2,18));
+        reader.snapTo(pos.getX()+.5,pos.getY(),pos.getZ()+2,180,0);
+        reader.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
+        reader.setShiftKeyDown(true);
+        var book=net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(
+            io.github.jimbozoomer.jugcraft.Jugcraft.id("blackpine_atlas"));
+        var page=io.github.jimbozoomer.jugcraft.agriculture.BlackpineAtlas.PAGE;
+        w.setBlockAndUpdate(pos.below(),Blocks.STONE.defaultBlockState());
+        w.setBlockAndUpdate(pos,book.defaultBlockState());
+        var hit=new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(pos),net.minecraft.core.Direction.UP,pos,false);
+        for(int n=1;n<=8;n++){
+            w.getBlockState(pos).useWithoutItem(w,reader,hit);
+            h.assertTrue(w.getBlockState(pos).getValue(page)==n%8,"Wrong paper scene "+n);
+        }
+        w.removeBlock(pos.below(),false);
+        h.assertTrue(w.getBlockState(pos).isAir(),"Removing the table must dislodge its book");
+        h.succeed();
+    }
+
     @GameTest(structure=ARENA,maxTicks=210)
     public void concertNeedsLastNoteAndNearbyListeners(GameTestHelper h) {
         var w=h.getLevel();

@@ -73,6 +73,7 @@ YEAR_ROUND_BLOCKS.update("krampus_"+k for k in krampus_data.TILES | krampus_data
 YEAR_ROUND_BLOCKS.update(civic_studies.PIECES)
 YEAR_ROUND_BLOCKS.update(merchant_yard.PIECES)
 YEAR_ROUND_BLOCKS.update(looking_glass.PIECES)
+YEAR_ROUND_BLOCKS.add("blackpine_atlas")
 YEAR_ROUND_ITEMS = YEAR_ROUND_BLOCKS | SKIFFS | {"krampus_"+k for k in krampus_data.ITEMS} | SLEDS | {"tracked_snowbike_kit", "twin_ski_snowmobile_kit"}
 # The tall Witchlight uses the existing Witchlight lamp item.
 BLOCKS = MERIDIAN_BLOCKS | HOME_BLOCKS | TOWN_BLOCKS | WINTER_BLOCKS | SPRING_BLOCKS | YEAR_ROUND_BLOCKS | {"witchlight_boulevard_post"}

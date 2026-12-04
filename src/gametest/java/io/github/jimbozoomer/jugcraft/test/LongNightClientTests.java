@@ -135,6 +135,20 @@ public final class LongNightClientTests implements FabricClientGameTest {
             c.waitFor(mc->mc.player!=null && mc.player.hasEffect(MobEffects.NIGHT_VISION)
                 && mc.player.hasEffect(MobEffects.RESISTANCE) && mc.player.hasEffect(MobEffects.HASTE),140);
             host.runOnServer(s->{
+                var p=s.getPlayerList().getPlayers().getFirst();
+                p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Krampus.item("wayfinder")));
+            });
+            host.runCommand("execute as @p run krampus book");
+            c.waitForScreen(io.github.jimbozoomer.jugcraft.client.BlackpineAtlasScreen.class);
+            BlackpineAtlasClientTests.click(c,"Sugarplum Theatre");
+            BlackpineAtlasClientTests.click(c,"Trail to theatre");
+            c.waitForScreen(null);
+            host.waitFor(s->{
+                var held=s.getPlayerList().getPlayers().getFirst().getMainHandItem();
+                var tracker=held.get(net.minecraft.core.component.DataComponents.LODESTONE_TRACKER);
+                return tracker!=null && tracker.target().filter(at->at.dimension().equals(Krampus.HOLLOW)).isPresent();
+            });
+            host.runOnServer(s->{
                 var w=s.getLevel(Krampus.HOLLOW);
                 var p=s.getPlayerList().getPlayers().getFirst();
                 p.setItemSlot(EquipmentSlot.HEAD,ItemStack.EMPTY);
