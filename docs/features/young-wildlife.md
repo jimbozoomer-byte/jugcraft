@@ -17,3 +17,11 @@ Play a record beside a stationary cockroach, maned wolf, rain frog, gingerbread 
 The client listens to the vanilla start and stop events. An animal arriving late or moving back into range can miss the start until the next record. No permanent state, AI goal or server area search is involved. WildlifeMusicTests alternates pose weights on every rig and plays and removes a real disc beside every species. Capture the ten stills for silhouette checks. Review the timing in motion during owner play.
 
 Music adaptation by OpenAI Codex (GPT-6).
+
+## Little birds and coloured coats
+
+The young bird now uses the supplied infant shape with eight newly painted species skins. Sixteen wing bands, sixteen cub collars and six missing capybara colours fill the other openings. The game can show all 46 combinations on the appropriate young shapes. The originals of those paintings are still missing. These are local interpretations, kept separate in textures/entity/nursery.
+
+Use tools/wildlife_nursery.py through the normal recovery generator. It adds the runtime choices after recording what was actually recovered. NurseryClientTests shows all the choices in small groups. Check eyes from the front, wing bands and collars from the side, then age the animal and compare its adult colours.
+
+December 3 UV artwork and integration by OpenAI Codex (GPT-6).

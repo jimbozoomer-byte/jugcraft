@@ -215,7 +215,7 @@ def main():
                 ages[age] = {'model': selected.lower(), 'skin': skin, 'dye': dye}
             binding['variants'][variant['name']] = ages
         bindings[species['id']] = binding
-    write(OUT / 'bindings.json', bindings)
+    # Preserve raw import results below before layering on locally authored nursery art.
     # Keep all supplied curves as provenance even when Jugcraft does not yet have
     # the corresponding behavioral state. Runtime models use only bound actions.
     write(ROOT / 'art/owner-library/catalog/naturalist-models-2026-10-19/animations.json', all_clips)
@@ -226,6 +226,9 @@ def main():
         'implementation': 'OpenAI Codex (GPT-6)',
         'unavailableTexturePairings': unavailable,
     })
+    from wildlife_nursery import apply
+    apply(bindings, unavailable)
+    write(OUT / 'bindings.json', bindings)
     print(f'Recovered {len(models)} model layers and {len(all_clips)} animation curves for {len(bindings)} species.')
 
 

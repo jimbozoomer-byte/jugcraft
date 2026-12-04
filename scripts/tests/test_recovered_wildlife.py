@@ -31,6 +31,32 @@ class RecoveredWildlifeTests(unittest.TestCase):
                                 self.assertEqual(tuple(model['textureSize']), image.size, (name, pairing))
                     self.assertNotIn('/dye/', pairing['skin'], 'A partial dye overlay must never replace the base skin')
 
+    def test_missing_juvenile_art_uses_the_recovered_infant_layout(self):
+        original = json.loads((ROOT / 'art/owner-library/catalog/naturalist-models-2026-10-19/recovery.json').read_bytes())
+        current = json.loads((MODELS / 'bindings.json').read_bytes())
+        missing = {(species, name) for species, name, _ in original['unavailableTexturePairings']}
+        self.assertEqual(len(missing), 46)
+        for species, entry in original['species'].items():
+            for name, ages in entry['variants'].items():
+                pair = current[species]['variants'][name]
+                self.assertEqual(pair['adult'], ages['adult'])
+                if (species, name) not in missing:
+                    self.assertEqual(pair['baby'], ages['baby'])
+                    continue
+                young = pair['baby']
+                self.assertEqual(young['model'], entry['baby'])
+                if species == 'wildlife_bird':
+                    with Image.open(ASSET / 'textures' / (young['skin']+'.png')) as skin:
+                        rgba = skin.convert('RGBA')
+                        self.assertEqual(rgba.getpixel((7,14)), rgba.getpixel((9,14)))
+                        for xy in ((7,14),(11,1),(1,0),(10,12)):
+                            self.assertEqual(255, rgba.getpixel(xy)[3])
+                if name.startswith('dye_'):
+                    with Image.open(ASSET / 'textures' / (young['dye']+'.png')) as trim:
+                        alpha = trim.convert('RGBA').getchannel('A')
+                        self.assertTrue(alpha.getbbox())
+                        self.assertEqual(0, alpha.getextrema()[0])
+
     def test_snail_retains_original_shell_eye_and_mirrored_uv_geometry(self):
         model = json.loads((MODELS / 'snail.json').read_text())
         self.assertEqual([64, 64], model['textureSize'])
@@ -51,6 +77,11 @@ class RecoveredWildlifeTests(unittest.TestCase):
                 self.assertIn(bone['parent'], names, path.name)
                 self.assertNotIn(bone['name'], names, path.name)
                 names.add(bone['name'])
+            # The two seasonal figures animate in Java. Their files contain geometry only.
+            if path.stem in ('nutcracker_golem', 'santa_flight'):
+                self.assertTrue(model['parts'])
+                self.assertNotIn('actions', model)
+                continue
             for clip in model['actions'].values():
                 self.assertGreaterEqual(clip['length'], 0, path.name)
                 for channel in clip['channels']:

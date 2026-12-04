@@ -702,7 +702,7 @@ Do not promote each small addition separately. [Release sequence](SERVER_RELEASE
 - [x] Verify all runtime base/overlay atlas pairings, preserved snail shell/eye geometry, part hierarchy and bounded declarative extraction with focused offline tests.
 - [x] Complete the new rendered wildlife gallery: all 47 renderer bindings pass, with 49 captured views reviewed for original anatomy and skin placement.
 - [ ] Owner-playtest and accept the recovered animal appearance before publishing. Automated screenshot completion does not establish owner acceptance.
-- [ ] Obtain missing baby-bird skins and compatible missing baby dye overlays. Current safe display uses scaled original adult birds and normal infant skins where an overlay is incompatible.
+- [x] Fill 46 young bird, bear and capybara texture gaps with [new nursery artwork](features/young-wildlife.md#little-birds-and-coloured-coats). Keep the source inventory honest. The original missing paintings are still welcome.
 - [x] Recover newly supplied model data for the other collections; see the October 19 recovery section above. Specialized behavioral animation and remaining original-model gaps are tracked there.
 - Source and limitations: [wildlife recovery catalog](../art/owner-library/catalog/naturalist-models-2026-10-19/README.md).
 
