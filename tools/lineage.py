@@ -17,7 +17,8 @@ TRAITS = ["yield", "vigour", "fertility", "hardiness"]  # Java: Trait, in this o
 TRAIT_NAMES = {"yield": "Yield", "vigour": "Vigour", "fertility": "Fertility", "hardiness": "Hardiness"}
 # The kinds that carry a line (Java: Lineage.STAR_BRED, the entity type tag written here).
 KINDS = ["minecraft:cow", "minecraft:mooshroom", "minecraft:sheep", "minecraft:pig", "minecraft:chicken", "minecraft:goat",
-         "minecraft:rabbit", "jugcraft:turkey"]
+         "minecraft:rabbit", "jugcraft:turkey", "minecraft:horse", "minecraft:donkey", "minecraft:mule",
+         "minecraft:llama", "minecraft:trader_llama", "minecraft:camel"]
 # Each gift: its name, its kinds (Java: Gift) and what it does, in words for the record.
 GIFTS = {
     "double_yolk": ("Double Yolk", ["minecraft:chicken", "jugcraft:turkey"], "1 laid egg in 3 comes as two"),
@@ -26,6 +27,8 @@ GIFTS = {
     "woolly_coat": ("Woolly Coat", ["minecraft:pig"], "can be sheared for 1 to 2 brown wool once a game day"),
     "lucky_foot": ("Lucky Foot", ["minecraft:rabbit"], "always drops its foot"),
     "heavy_hide": ("Heavy Hide", ["minecraft:cow", "minecraft:mooshroom"], "one more leather"),
+    "silk_down": ("Silk Down", ["minecraft:horse", "minecraft:donkey", "minecraft:mule", "minecraft:llama",
+                                  "minecraft:trader_llama", "minecraft:camel"], "crouch and brush for string once per game day"),
 }
 # The trait each pattern's sign raises (Java: Lineage.SIGNS); every pattern in data/jugcraft/concordance/pattern has one.
 SIGNS = {"jugcraft:full_moon": "yield", "jugcraft:new_moon": "fertility", "jugcraft:lantern_star": "vigour",
@@ -68,6 +71,20 @@ RECIPE = {"pattern": ["  A", " B ", "G  "],
 FLOURISH = "astrawand_flourish"
 
 MESSAGES = {
+    "brush_owner": "Only the owner can groom this mount here.",
+    "brush_young": "Wait until this animal is fully grown.",
+    "brush_plain": "No loose silk. Only an adult showing Silk Down can be combed for string.",
+    "brush_wait": "The down is growing back. Try again in %s seconds.",
+    "brush_success": "Combed out %s string. The down returns in one game day.",
+    "yard_empty": "Bring a horse, donkey, mule, llama or camel within six blocks of this ledger.",
+    "yard_title": "%s  ·  %s",
+    "yard_stats": "Health %s / %s   ·   Speed %s   ·   Jump %s",
+    "yard_base": "Inherited base values   ·   Health %s   ·   Speed %s   ·   Jump %s",
+    "yard_young": "Growing for %s more seconds",
+    "yard_rest": "Resting for %s more seconds",
+    "yard_adult": "Adult",
+    "yard_brush": "Silk Down ready. Crouch and use a brush.",
+    "yard_many": "Showing the three closest of %s mounts.",
     "wild": "%1$s: a wild line",
     "bred": "%1$s: generation %2$s · %3$s",
     "sign": "Sign: %s",

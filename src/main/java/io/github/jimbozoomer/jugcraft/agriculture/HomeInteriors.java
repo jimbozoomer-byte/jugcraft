@@ -136,7 +136,7 @@ public final class HomeInteriors {
         piece("attic_casement",Blocks.GLASS,0,0,6,16,16,9);
     }
 
-    private static void cabinet(String name, Block material) {
+    static void cabinet(String name, Block material) {
         ChristmasFurnishings.register(name,material,KitchenCabinetBlock::new);
         ((FabricBlockEntityType) JugcraftAgriculture.KITCHEN_CABINET_ENTITY).addValidBlock(block(name));
     }
@@ -247,6 +247,7 @@ public final class HomeInteriors {
 
     private static void college() {
         MiddenFurnishings.register();
+        StableFurnishings.register();
         Block oak=Blocks.DARK_OAK_PLANKS;
         for (String name:new String[]{"college_balustrade","college_ivory_rail"})
             ChristmasFurnishings.register(name,Blocks.IRON_BARS,net.minecraft.world.level.block.FenceBlock::new);

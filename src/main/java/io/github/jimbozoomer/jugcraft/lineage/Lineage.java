@@ -197,6 +197,7 @@ public final class Lineage {
 		ServerLivingEntityEvents.ALLOW_DAMAGE.register(Lineage::allowDamage);
 		LootTableEvents.MODIFY_DROPS.register(Lineage::drops);
 		UseEntityCallback.EVENT.register(Lineage::shear);
+		StableCare.register();
 	}
 
 	public static boolean enabled() {

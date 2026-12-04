@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:iron_ingot",
+    "minecraft:iron_nugget",
+    "minecraft:spruce_slab"
+  ],
+  "result": {
+    "id": "jugcraft:stable_shoe",
+    "count": 1
+  }
+}

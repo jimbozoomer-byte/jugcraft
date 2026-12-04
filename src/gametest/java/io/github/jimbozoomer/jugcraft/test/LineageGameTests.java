@@ -9,6 +9,7 @@ import io.github.jimbozoomer.jugcraft.lineage.Gift;
 import io.github.jimbozoomer.jugcraft.lineage.Line;
 import io.github.jimbozoomer.jugcraft.lineage.Lineage;
 import io.github.jimbozoomer.jugcraft.lineage.Trait;
+import io.github.jimbozoomer.jugcraft.lineage.StableCare;
 import io.github.jimbozoomer.jugcraft.mixin.CompanionShearingInvoker;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -384,6 +385,56 @@ public class LineageGameTests {
 				.withParameter(LootContextParams.ORIGIN, animal.position()).withParameter(LootContextParams.DAMAGE_SOURCE, level.damageSources().generic())
 				.create(LootContextParamSets.ENTITY);
 		return table.getRandomItems(params);
+	}
+
+	@GameTest(maxTicks = 60)
+	public void muleKeepsVanillaBasesAndInheritsSilk(GameTestHelper h) {
+		ServerLevel level=h.getLevel();
+		Line best=line(Line.MAX_GRADE, Map.of(Gift.SILK_DOWN.id,2));
+		var mare=animal(h,EntityTypes.HORSE,new BlockPos(2,2,2),best);
+		var jack=animal(h,EntityTypes.DONKEY,new BlockPos(3,2,2),best);
+		mare.setAge(0);
+		jack.setAge(0);
+		mare.spawnChildFromBreeding(level,jack);
+		var foals=level.getEntitiesOfClass(Animal.class,new AABB(mare.blockPosition()).inflate(4),a->a.getType()==EntityTypes.MULE);
+		h.assertTrue(foals.size()==1,"Expected a mule");
+		var mule=foals.getFirst();
+		Line inherited=Lineage.line(mule);
+		h.assertTrue(inherited.generation()==1 && inherited.shows(Gift.SILK_DOWN),"Mule lost inherited line");
+		double jump=mule.getAttributeBaseValue(Attributes.JUMP_STRENGTH);
+		double speed=mule.getAttributeBaseValue(Attributes.MOVEMENT_SPEED);
+		double health=mule.getAttributeBaseValue(Attributes.MAX_HEALTH);
+		Lineage.applyVigour(mule,inherited);
+		h.assertTrue(Math.abs(mule.getAttributeValue(Attributes.MOVEMENT_SPEED)-speed*1.15)<1e-5
+				&& Math.abs(mule.getMaxHealth()-health*1.6)<1e-4
+				&& mule.getAttributeValue(Attributes.JUMP_STRENGTH)==jump,"Mount bonuses must apply exactly once");
+		Lineage.applyVigour(mule,line(0,Map.of()));
+		h.assertTrue(mule.getAttributeValue(Attributes.MOVEMENT_SPEED)==speed
+				&& Math.abs(mule.getMaxHealth()-health)<1e-4,"Base values must survive");
+		h.assertTrue(StableCare.entries(level,mare.blockPosition()).size()>=9,"Ledger should list three mounts");
+		h.assertTrue(StableCare.entries(level,mare.blockPosition().east(16)).size()==1,"Ledger range");
+		h.succeed();
+	}
+
+	@GameTest(maxTicks = 60)
+	public void silkDownRequiresAnAdultAndRegrows(GameTestHelper h) {
+		ServerPlayer p=TestPlayers.mock(h);
+		p.setGameMode(GameType.SURVIVAL);
+		p.setShiftKeyDown(true);
+		var hand=InteractionHand.MAIN_HAND;
+		p.setItemInHand(hand,new ItemStack(Items.BRUSH));
+		var a=animal(h,EntityTypes.LLAMA,new BlockPos(2,2,2),line(5,Map.of(Gift.SILK_DOWN.id,2)));
+		a.setAge(-500);
+		StableCare.brush(p,h.getLevel(),hand,a);
+		h.assertTrue(p.getItemInHand(hand).getDamageValue()==0,"Leave young coats alone");
+		a.setAge(0);
+		StableCare.brush(p,h.getLevel(),hand,a);
+		StableCare.brush(p,h.getLevel(),hand,a);
+		h.assertTrue(p.getInventory().countItem(Items.STRING)==3 && p.getItemInHand(hand).getDamageValue()==1,"One combing per day");
+		a.setAttached(Lineage.SHORN,h.getLevel().getGameTime()-Lineage.REGROW_TICKS);
+		StableCare.brush(p,h.getLevel(),hand,a);
+		h.assertTrue(p.getInventory().countItem(Items.STRING)==6 && p.getItemInHand(hand).getDamageValue()==2,"Regrown coat");
+		h.succeed();
 	}
 
 	@GameTest(maxTicks = 60)

@@ -8,6 +8,12 @@
     "minecraft:chicken",
     "minecraft:goat",
     "minecraft:rabbit",
-    "jugcraft:turkey"
+    "jugcraft:turkey",
+    "minecraft:horse",
+    "minecraft:donkey",
+    "minecraft:mule",
+    "minecraft:llama",
+    "minecraft:trader_llama",
+    "minecraft:camel"
   ]
 }

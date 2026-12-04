@@ -13,8 +13,8 @@ times births by the sky.
 
 ## Player experience
 
-**Every farm animal carries a line.** That covers cows, mooshrooms, sheep, pigs, chickens, goats, rabbits and
-Jugcraft's turkeys. A line is four numbers anyone can read, plus hidden gifts found by breeding.
+**Every farm animal carries a line.** That covers cows, mooshrooms, sheep, pigs, chickens, goats, rabbits,
+Jugcraft’s turkeys and [six kinds of mount](stud-farm.md). A line is four numbers anyone can read, plus hidden gifts found by breeding.
 
 **The four traits.** Each trait is two copies, one from each parent, each graded 0 to 5. The trait's number is the two
 added together, 0 to 10:
@@ -75,6 +75,7 @@ One wild animal in six carries one copy of a gift of its kind.
 | **Woolly Coat** | pig | can be sheared for 1 to 2 brown wool once a game day |
 | **Lucky Foot** | rabbit | always drops its foot |
 | **Heavy Hide** | cow, mooshroom | one more leather |
+| **Silk Down** | horse, donkey, mule, llama, trader llama, camel | crouch and brush for one to three string per game day |
 
 Angora and Woolly Coat are the real Angora goat and Mangalica pig. A goat or pig without the gift shows, or a baby, is
 not shorn.
@@ -272,7 +273,7 @@ so no season gates a trait, and what was bred stays after the season ends.
 
 - **Phase 1's limits:**
   - Chicks hatched from thrown eggs are wild (an egg has no father).
-  - The Menagerie's animals, horses and their kin carry no line yet.
+  - The Menagerie has separate capture and hatching rules. Its livestock still need their own integration.
 - **Visible coats, December 3.** Adults with Angora have long ivory locks. Woolly pigs have shorter chestnut curls that flatten under a saddle. Shear by hand or point a dispenser with shears at the animal. Vanilla shearing targets get priority. The coat vanishes for 24,000 game ticks and returns on its own. Babies and single-copy carriers keep their usual appearance. A tracking client gets only the coat timestamp. Edit the three rigs and original paintings in tools/lineage_fleece.py. FleeceClientTests compares grown, clipped and regrown animals. Models and code by OpenAI Codex (GPT-6).
 - **Star Husbandry.** See the [playable rite and research](star-manger.md).
 - **Next phases** ([the plan](../plans/star-bred-lines-2026-10-28.md#delivery)):

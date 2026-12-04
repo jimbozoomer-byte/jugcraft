@@ -24,7 +24,9 @@ public enum Gift {
 	/** Always drops its foot. */
 	LUCKY_FOOT("lucky_foot", "minecraft:rabbit"),
 	/** One more leather. */
-	HEAVY_HIDE("heavy_hide", "minecraft:cow", "minecraft:mooshroom");
+	HEAVY_HIDE("heavy_hide", "minecraft:cow", "minecraft:mooshroom"),
+	/** Crouch and brush an adult for string once per game day. */
+	SILK_DOWN("silk_down", "minecraft:horse", "minecraft:donkey", "minecraft:mule", "minecraft:llama", "minecraft:trader_llama", "minecraft:camel");
 
 	public final String id;
 	public final Set<String> kinds;

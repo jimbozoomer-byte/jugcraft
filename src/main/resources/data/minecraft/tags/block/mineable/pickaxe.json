@@ -5093,6 +5093,11 @@
     "jugcraft:college_bottle_ember",
     "jugcraft:college_cast_vessel",
     "jugcraft:college_cast_dust",
-    "jugcraft:college_cast_star"
+    "jugcraft:college_cast_star",
+    "jugcraft:stable_water",
+    "jugcraft:stable_lantern",
+    "jugcraft:stable_shoe",
+    "jugcraft:stable_cup",
+    "jugcraft:stable_stall_grille"
   ]
 }
