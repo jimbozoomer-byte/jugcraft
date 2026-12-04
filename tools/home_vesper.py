@@ -256,12 +256,24 @@ def architecture():
     for s in (-1,1):
         for d in (-3,0,3):
             o["column"]+=[b(8+5*s,0,8+d,1,16,1.6,M),b(8+d,0,8+5*s,1.6,16,1,M)]
-    for k in ("base","crown","gatepost"):
+    for k in ("base","crown"):
         o[k]=[b(8,0,8,10,16,10,D)]
         for h,w,t,m in ((0,16,4,D),(4,15,1,G),(5,14,3,D),(8,12,1,M)):
             o[k].append(b(8,h if k!="crown" else 16-h-t,8,w,t,w,m))
         if k=="crown":
             for s in (-1,1):o[k]+=leaf(8,3,2.7,s,1.5,Z)+leaf(8,3,13.3,s,1.5,Z)
+    # The garden beacons sit on the cap. Set an acorn into each face so the
+    # motif remains visible with a lamp above or a railing against either side.
+    post=o["gatepost"]=[]
+    for h,w,t,m in ((0,16,1.5,D),(1.5,13,.5,G),(2,12,1,M),(3,10,10,D),
+                    (13,12,.65,G),(13.65,14,1.35,M),(15,16,1,D)):
+        post.append(b(8,h,8,w,t,w,m))
+    for sx in (-1,1):
+        for sz in (-1,1):
+            post.append(b(8+sx*5,3,8+sz*5,.85,10,.85,M))
+        for y,w,h,m in ((4.4,1,1,G),(5.4,3,1,Z),(6.4,4,2,Z),
+                        (8.4,5,1,B),(9.4,4,.8,G),(10.2,1,1.4,B)):
+            post.extend((b(8+sx*5.24,y,8,.48,h,w,m),b(8,y,8+sx*5.24,w,h,.48,m)))
     o["rail"]=[b(8,0,8,16,1,3,D),b(8,13,8,16,2,3,D),b(8,15,8,16,.75,3.1,G)]
     for x in (2,6,10,14):o["rail"]+=[b(x,1,8,.8,12,.8,D),b(x,7,8,1.66,2,1.66,M)]
     o["trellis"]=[b(8,y,8,16,.65,1.1,D) for y in (.1,15.25)]

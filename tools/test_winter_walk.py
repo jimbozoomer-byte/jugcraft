@@ -46,6 +46,7 @@ class WinterWalkTests(unittest.TestCase):
         self.assertTrue(set(guide.tips) <= set(guide.pieces))
         self.assertEqual(set(guide.pieces.values()), {room[0] for room in guide.rooms if room[0]})
         names = set()
+        models = {}
         for key in guide.pieces:
             recipe = guide.read(guide.d / "recipe" / (key + ".json"))
             self.assertEqual(recipe["type"], "minecraft:crafting_shapeless")
@@ -53,6 +54,11 @@ class WinterWalkTests(unittest.TestCase):
             self.assertTrue(1 <= len(recipe["ingredients"]) <= 9)
             self.assertTrue(all(isinstance(v, str) and not v.startswith("#") for v in recipe["ingredients"]))
             names.add(guide.title("jugcraft:" + key))
+            path = guide.ROOT / "assets/jugcraft/models/block/home" / (key + ".json")
+            model = guide.read(path)
+            signature = json.dumps([model["textures"], model["elements"]], sort_keys=True)
+            self.assertIsNone(models.get(signature), f"{key} repeats {models.get(signature)}")
+            models[signature] = key
         self.assertEqual(len(names), len(guide.pieces))
 
     def test_passages_and_rotation(self):
