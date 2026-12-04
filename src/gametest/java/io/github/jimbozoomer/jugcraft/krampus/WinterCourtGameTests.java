@@ -77,6 +77,40 @@ public final class WinterCourtGameTests {
     }
 
     @GameTest(structure=ARENA)
+    public void partySizeIsFixedAtInvitation(GameTestHelper h) {
+        // The flat game-test server has no Hollow. Exercise the same invitation step
+        // in the arena. LongNightClientTests covers actual summons inside the dimension.
+        var w=h.getLevel();
+        var origin=Vec3.atBottomCenterOf(h.absolutePos(new BlockPos(16,2,16)));
+        var lead=TestPlayers.survivor(h);
+        var friend=TestPlayers.survivor(h);
+        var spectator=TestPlayers.mock(h);
+        var builder=TestPlayers.mock(h);
+        var far=TestPlayers.survivor(h);
+        spectator.setGameMode(net.minecraft.world.level.GameType.SPECTATOR);
+        builder.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+        for(var p:java.util.List.of(lead,friend,spectator,builder))p.snapTo(origin,0,0);
+        far.snapTo(origin.add(0,32,0),0,0);
+        var diva=CourtLord.DIVA.type.create(w,EntitySpawnReason.EVENT);
+        diva.snapTo(origin,0,0);
+        diva.prepare(lead,false);
+        h.assertTrue(diva.getMaxHealth()==144 && diva.getHealth()==144,"Only the nearby survival friend counts");
+        for(int i=0;i<4;i++)TestPlayers.survivor(h).snapTo(origin,0,0);
+        h.assertTrue(diva.getMaxHealth()==144,"Late arrivals cannot refill an active fight");
+        var king=CourtLord.KING.type.create(w,EntitySpawnReason.EVENT);
+        king.snapTo(origin,0,0);
+        king.prepare(lead,true);
+        h.assertTrue(king.crowned() && king.getMaxHealth()==840 && king.getHealth()==840,
+            "Six nearby survivors must hit the four extra player cap");
+        var save=TagValueOutput.createWithContext(ProblemReporter.DISCARDING,w.registryAccess());
+        king.saveWithoutId(save);
+        var restored=CourtLord.KING.type.create(w,EntitySpawnReason.LOAD);
+        restored.load(TagValueInput.create(ProblemReporter.DISCARDING,w.registryAccess(),save.buildResult()));
+        h.assertTrue(restored.crowned() && restored.getMaxHealth()==840,"Reload preserves the scaled fight");
+        h.succeed();
+    }
+
+    @GameTest(structure=ARENA)
     public void warningGeometry(GameTestHelper h) {
         var origin=new Vec3(-17.5,97,31);
         var halo=WinterRite.Zone.ring(origin,3,11);

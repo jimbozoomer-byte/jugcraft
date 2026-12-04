@@ -247,7 +247,7 @@ public final class WinterCourt extends Monster {
         }
     }
 
-    private void prepare(ServerPlayer summoner,boolean crown) {
+    void prepare(ServerPlayer summoner,boolean crown) {
         entityData.set(CROWNED,crown);
         int players=level().getEntitiesOfClass(ServerPlayer.class,getBoundingBox().inflate(22),
             p->p.isAlive() && !p.isCreative() && !p.isSpectator()).size();
