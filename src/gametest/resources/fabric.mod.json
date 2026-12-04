@@ -44,6 +44,7 @@
       "io.github.jimbozoomer.jugcraft.test.MarketClientTests",
       "io.github.jimbozoomer.jugcraft.test.CurrentHouseClientTests",
       "io.github.jimbozoomer.jugcraft.test.VesperClientTests",
+      "io.github.jimbozoomer.jugcraft.test.KettleClientTests",
       "io.github.jimbozoomer.jugcraft.test.DomeClientTests",
       "io.github.jimbozoomer.jugcraft.test.WildlifeGestureClientTests",
       "io.github.jimbozoomer.jugcraft.test.NurseryClientTests",

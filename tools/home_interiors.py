@@ -10,6 +10,7 @@ import home_dome
 import home_market
 import home_works
 import home_vesper
+import home_kettle
 import market_stock
 import home_fireside
 import home_entry
@@ -40,6 +41,7 @@ CATALOG = {
     **home_market.CATALOG,
     **home_works.CATALOG,
     **home_vesper.CATALOG,
+    **home_kettle.CATALOG,
     "basket_ribbon_fir": ("Ribbon Fir in a Woven Basket","spruce_sapling spruce_leaves white_wool red_dye gold_nugget wheat","axe",1,"tower3"),
     "divided_light_door": ("Walnut Divided-Light Door","dark_oak_door glass_pane glass_pane","axe",1,"door"),
     "paneled_entry_door": ("Paneled Entry Door","dark_oak_door glass_pane gold_nugget","axe",1,"door"),
@@ -165,7 +167,7 @@ def loot(name):
             "random_sequence":"jugcraft:blocks/"+name}
 
 
-ROOMS = (home_fireside, home_entry, home_tree, home_hall, home_kitchen, home_pantry, home_lounge, home_tv, home_loft, home_office, home_college, home_stable, home_oriel, home_dome, home_market, home_works, home_vesper)
+ROOMS = (home_fireside, home_entry, home_tree, home_hall, home_kitchen, home_pantry, home_lounge, home_tv, home_loft, home_office, home_college, home_stable, home_oriel, home_dome, home_market, home_works, home_vesper, home_kettle)
 
 
 def textures(assets):
@@ -231,6 +233,7 @@ def generate(write, assets, data):
     tool_tags(write,data)
     lang = assets/"lang/en_us.json"
     labels = json.loads(lang.read_bytes())
+    labels.update({"kettle.jugcraft."+k:v for k,v in home_kettle.MESSAGES.items()})
     labels.update({"vesper.jugcraft."+k:v for k,v in home_vesper.MESSAGES.items()})
     labels["encyclopedia.jugcraft.page.night_garden"] = "Styx’s Field Lessons"
     labels.update({"works.jugcraft."+k:v for k,v in home_works.MESSAGES.items()})

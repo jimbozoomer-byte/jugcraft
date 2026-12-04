@@ -3072,6 +3072,21 @@
     "jugcraft:vesper_pressboard",
     "jugcraft:vesper_journal",
     "jugcraft:vesper_palette",
-    "jugcraft:vesper_drying"
+    "jugcraft:vesper_drying",
+    "jugcraft:kettle_bakery",
+    "jugcraft:kettle_supper",
+    "jugcraft:kettle_sign",
+    "jugcraft:kettle_bar",
+    "jugcraft:kettle_corner",
+    "jugcraft:kettle_back",
+    "jugcraft:kettle_drawer",
+    "jugcraft:kettle_seat",
+    "jugcraft:kettle_booth",
+    "jugcraft:kettle_table",
+    "jugcraft:kettle_runner",
+    "jugcraft:kettle_keys",
+    "jugcraft:kettle_book",
+    "jugcraft:kettle_napkins",
+    "jugcraft:kettle_cover"
   ]
 }

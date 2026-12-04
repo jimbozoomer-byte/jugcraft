@@ -73,7 +73,7 @@ public class ShopMenu extends AbstractContainerMenu {
 
 	/** Opens a shopkeeper's shop for a player (server side). */
 	public static void open(ServerPlayer player, Townsfolk keeper) {
-		TownShops.Shop shop = TownShops.get().shop(keeper.shop());
+		TownShops.Shop shop = counter(keeper);
 		if (shop != null) {
 			open(player, keeper, shop, false, Component.translatable("shop.jugcraft." + shop.id()));
 		}
@@ -89,7 +89,7 @@ public class ShopMenu extends AbstractContainerMenu {
 
 	/** The server's menu for a keeper's shop, or (with {@code essentials}) for the essentials counter; null if none. */
 	public static @Nullable ShopMenu serve(int containerId, ServerPlayer player, Townsfolk keeper, boolean essentials) {
-		TownShops.Shop shop = essentials ? TownShops.get().essentialsShop() : TownShops.get().shop(keeper.shop());
+		TownShops.Shop shop = essentials ? TownShops.get().essentialsShop() : counter(keeper);
 		return shop == null || !serves(keeper, shop) ? null : new ShopMenu(containerId, player.getInventory(),
 				new Opening(shop.id(), TownDecor.theme(), keeper.getId(), essentials), balanceData(player.level().getServer(), player.getUUID()), keeper);
 	}
@@ -116,7 +116,19 @@ public class ShopMenu extends AbstractContainerMenu {
 		});
 	}
 
+	/** Keep the original resident IDs, work schedules and ordinary conversation. */
+	static TownShops.@Nullable Shop counter(Townsfolk keeper) {
+		String id = switch (keeper.role()) {
+			case "baker" -> "bakery_counter";
+			case "innkeeper" -> "tavern_supper";
+			default -> keeper.shop();
+		};
+		return TownShops.get().shop(id);
+	}
+
 	private static boolean serves(Townsfolk keeper, TownShops.Shop shop) {
+		if (shop.id().equals("bakery_counter")) return keeper.role().equals("baker");
+		if (shop.id().equals("tavern_supper")) return keeper.role().equals("innkeeper");
 		return !DeepsteadWares.isGuildShop(shop.id()) || keeper instanceof DeepsteadDwarf dwarf
 				&& dwarf.isMerchant() && shop.id().equals(keeper.shop());
 	}
@@ -175,8 +187,7 @@ public class ShopMenu extends AbstractContainerMenu {
 		}
 		double range = TownShops.get().tradeRange;
 		return keeper.isAlive() && keeper.level() == player.level() && !player.isSpectator()
-				&& (!DeepsteadWares.isGuildShop(opening.shop()) || keeper instanceof DeepsteadDwarf dwarf && dwarf.isMerchant()
-						&& opening.shop().equals(keeper.shop()))
+				&& shop() != null && serves(keeper, shop())
 				&& keeper.distanceToSqr(player) <= range * range;
 	}
 
@@ -210,7 +221,8 @@ public class ShopMenu extends AbstractContainerMenu {
 			List<TownShops.Offer> sales = sales();
 			if (id >= sales.size()) return false;
 			var offer = sales.get(id);
-			if (DeepsteadWares.isGuildShop(opening.shop()) && !roomFor(server, offer)) {
+			if ((DeepsteadWares.isGuildShop(opening.shop()) || opening.shop().equals("bakery_counter")
+					|| opening.shop().equals("tavern_supper")) && !roomFor(server, offer)) {
 				server.sendOverlayMessage(Component.translatable("message.jugcraft.guild_shop.full"));
 				return false;
 			}

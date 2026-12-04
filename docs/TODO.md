@@ -2,6 +2,8 @@
 
 ## December 3 — Further modeling
 
+- [x] Open the [Copper Kettle](features/copper-kettle.md) bakery and supper counters with 24 craftable inn pieces, live price boards and an optional furnished inn.
+
 - [x] Add [Vesper Garden](features/vesper-garden.md), 83 craftable pieces, four field lessons with Styx and eight more real florist stems.
 
 - [x] Build [Current House](features/current-house.md), 48 craftable furnishings, two guide boards, a comparator meter and a working charge-to-light demonstration.
@@ -883,8 +885,8 @@ behavior does not complete its checklist entry.
 - [ ] NPC quality: daytime work, evening tavern gatherings and night rest, with
   posted shop hours and an always-available essential-trade fallback.
 - [x] Give seven town jobs [work animations with distinct actions and rests](features/rose-and-rye.md#town-movement), including kneading, tending flowers and watching the gates.
-- [ ] NPC quality: local dialogue about their work, directions and recent events;
-  make bakery/tavern services real before advertising them as functional shops.
+- [x] Give the baker and innkeeper working food menus and update signs in new towns. See [Copper Kettle](features/copper-kettle.md).
+- [ ] Expand local dialogue about work, directions and recent events.
 - [ ] NPC quality: small civic commissions using Jugs and the existing contribution
   systems; rewards should introduce farming, technology and magic without gating them.
 - [ ] NPC quality: give repeated residents individual hairstyle/accessory variants

@@ -346,9 +346,9 @@ public class TownRoutineGameTests {
 		h.assertTrue(general != null && general.openAt(3000) && !general.openAt(500) && !general.openAt(12000) && !general.openAt(20000),
 				"The General Store keeps 7am to 6pm");
 		for (TownShops.Shop shop : TownShops.get().shops.values()) {
-			boolean mineShift = io.github.jimbozoomer.jugcraft.town.DeepsteadWares.isGuildShop(shop.id());
-			h.assertTrue(shop.openAt(6000) && shop.openAt(13000) == mineShift && shop.openAt(19000) == mineShift,
-					shop.name() + " observes its advertised surface hours or all-shift mine service");
+			boolean allDay = shop.id().equals("tavern_supper") || io.github.jimbozoomer.jugcraft.town.DeepsteadWares.isGuildShop(shop.id());
+			h.assertTrue(shop.openAt(6000) && shop.openAt(13000) == allDay && shop.openAt(19000) == allDay,
+					shop.name() + " observes its advertised hours");
 		}
 		h.assertTrue(TownShops.get().essentialsShop() == general && general.essentials().containsAll(
 				List.of("minecraft:torch", "minecraft:bread", "minecraft:cooked_beef", "minecraft:white_bed")),
@@ -385,6 +385,39 @@ public class TownRoutineGameTests {
 		ShopMenu.clear();
 		keeper.discard();
 		innkeeper.discard();
+		h.succeed();
+	}
+
+	@GameTest
+	public void bakeryClosesButSupperAndSuppliesRemainSeparate(GameTestHelper h) {
+		ServerLevel level = h.getLevel();
+		ServerPlayer p = h.makeMockServerPlayerInLevel();
+		p.setGameMode(GameType.SURVIVAL);
+		long[] clock = {1000};
+		Townsfolk baker = keeper(level, clock, "baker", null, p.position());
+		Townsfolk inn = keeper(level, clock, "innkeeper", null, p.position());
+		ShopMenu bread = ShopMenu.serve(1, p, baker, false);
+		ShopMenu supper = ShopMenu.serve(2, p, inn, false);
+		ShopMenu supplies = ShopMenu.serve(3, p, inn, true);
+		h.assertTrue(bread != null && supper != null && supplies != null, "All three counters available");
+		h.assertTrue(bread.purchases().isEmpty() && supper.purchases().isEmpty(), "No buyback");
+		Jugs.add(level.getServer(), p.getUUID(), 100);
+		long before = Jugs.balance(level.getServer(), p.getUUID());
+		int order = indexOf(bread.sales(), "minecraft:bread");
+		ShopMenu.clear();
+		h.assertTrue(bread.clickMenuButton(p, order) && p.getInventory().countItem(Items.BREAD) == 4, "Fresh bread");
+		clock[0] = 12000;
+		ShopMenu.clear();
+		h.assertTrue(!bread.clickMenuButton(p, order), "No pastry purchases after closing");
+		clock[0] = 20000;
+		ShopMenu.clear();
+		h.assertTrue(supper.clickMenuButton(p, indexOf(supper.sales(), "jugcraft:mint_tea")), "Late tea");
+		h.assertTrue(Jugs.balance(level.getServer(), p.getUUID()) == before - 7, "Only bread and tea charged");
+		h.assertTrue(supplies.sales().stream().noneMatch(o -> o.item().equals("jugcraft:mint_tea")), "Essentials unchanged");
+		inn.discard();
+		h.assertTrue(!supper.stillValid(p), "Supper needs the innkeeper");
+		baker.discard();
+		ShopMenu.clear();
 		h.succeed();
 	}
 

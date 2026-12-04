@@ -515,7 +515,9 @@ public class Townsfolk extends PathfinderMob {
 			io.github.jimbozoomer.jugcraft.academy.JugcraftAcademy.consult(server);
 			return InteractionResult.SUCCESS;
 		}
-		TownShops.Shop own = role.equals("shopkeeper") ? TownShops.get().shop(shop) : null;
+		boolean food = role.equals("baker") || role.equals("innkeeper");
+		TownShops.Shop own = role.equals("shopkeeper") || (food && player.isShiftKeyDown())
+				? ShopMenu.counter(this) : null;
 		if (own != null) {
 			if (own.openAt(clockTime())) {
 				ShopMenu.open(server, this);
@@ -536,6 +538,7 @@ public class Townsfolk extends PathfinderMob {
 				lastTalk = tickCount;
 				player.sendSystemMessage(Component.translatable("message.jugcraft.townsfolk.says", getDisplayName(), Component.translatable(greeting)));
 			}
+			server.sendSystemMessage(Component.translatable("message.jugcraft.shop.inn_hint"));
 			ShopMenu.openEssentials(server, this);
 			return InteractionResult.SUCCESS;
 		}
@@ -557,6 +560,7 @@ public class Townsfolk extends PathfinderMob {
 				: daily != null ? Component.translatable(daily)
 				: Component.translatable("message.jugcraft.townsfolk." + roleKey() + "." + theme + "." + line % 3);
 		player.sendSystemMessage(Component.translatable("message.jugcraft.townsfolk.says", getDisplayName(), said));
+		if (role.equals("baker")) player.sendSystemMessage(Component.translatable("message.jugcraft.shop.baker_hint"));
 		if (isGuard()) player.sendSystemMessage(Component.translatable("message.jugcraft.town.map_hint"));
 		level().playSound(null, blockPosition(), SoundEvents.VILLAGER_AMBIENT, SoundSource.NEUTRAL, 0.5F, 1.2F);
 		return InteractionResult.SUCCESS;

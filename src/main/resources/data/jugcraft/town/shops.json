@@ -1,5 +1,100 @@
 {
   "shops": {
+    "bakery_counter": {
+      "name": "The Bakery",
+      "sells": [
+        {
+          "item": "minecraft:bread",
+          "count": 4,
+          "price": 3
+        },
+        {
+          "item": "jugcraft:dinner_roll",
+          "count": 2,
+          "price": 3
+        },
+        {
+          "item": "minecraft:cookie",
+          "count": 4,
+          "price": 3
+        },
+        {
+          "item": "jugcraft:apple_cider_donut",
+          "count": 1,
+          "price": 4
+        },
+        {
+          "item": "jugcraft:apple_pie_slice",
+          "count": 1,
+          "price": 5
+        },
+        {
+          "item": "jugcraft:cranberry_pie_slice",
+          "count": 1,
+          "price": 5
+        },
+        {
+          "item": "jugcraft:coffee_cake_slice",
+          "count": 1,
+          "price": 5
+        },
+        {
+          "item": "minecraft:pumpkin_pie",
+          "count": 1,
+          "price": 6
+        }
+      ],
+      "buys": [],
+      "hours": [
+        1000,
+        12000
+      ]
+    },
+    "tavern_supper": {
+      "name": "Tavern Supper",
+      "sells": [
+        {
+          "item": "jugcraft:tomato_soup",
+          "count": 1,
+          "price": 6
+        },
+        {
+          "item": "jugcraft:mushroom_barley_soup",
+          "count": 1,
+          "price": 7
+        },
+        {
+          "item": "jugcraft:harvest_stew",
+          "count": 1,
+          "price": 8
+        },
+        {
+          "item": "jugcraft:dinner_roll",
+          "count": 2,
+          "price": 3
+        },
+        {
+          "item": "jugcraft:mint_tea",
+          "count": 1,
+          "price": 4
+        },
+        {
+          "item": "jugcraft:sweet_cider",
+          "count": 1,
+          "price": 5
+        },
+        {
+          "item": "jugcraft:apple_cider_donut",
+          "count": 1,
+          "price": 4
+        }
+      ],
+      "buys": [],
+      "hours": [
+        0,
+        24000
+      ]
+    },
     "western_tailor": {
       "name": "Winter Needlework",
       "sells": [

@@ -4,7 +4,7 @@ A pair of high street shops and 100 individually craftable pieces. There are 40 
 
 ## Set up a counter
 
-* **Florist's Window Box** or **Porcelain Flower Trough** holds four stems. Aim along the length of the box. Mix and repeat flowers freely. Twenty flowers have their own three-dimensional stems, from a little lily of the valley to a tall sunflower.
+* **Florist's Window Box** or **Porcelain Flower Trough** holds four stems. Aim along the length of the box. Mix and repeat flowers freely. Twenty original flowers and eight [Nightglass flowers](vesper-garden.md) have individual three-dimensional stems. Both planters take all 28.
 * **Tiered Pastry Display** or **Baker's Tasting Tray** holds four real portions. Aim at one of the four corners. The back two portions sit higher on the tiered model. The 44 choices include vanilla bread and cookies, pies, rolls, tarts and cake slices. They use the finished tabletop dishes at counter scale.
 * Use an empty hand to take an item back. A click on an empty part of the stand takes the nearest occupied slot. Comparators read 0, 3, 7, 11 or 15. Breaking the support releases the contents.
 * The corner cabinet, seed pigeonholes, linen drawers and flour bin store items. The velvet stool and spindle chair are seats. Ring the little brass counter bell with an empty hand.
