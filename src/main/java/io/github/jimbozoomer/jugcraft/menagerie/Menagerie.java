@@ -109,7 +109,7 @@ public final class Menagerie {
         if(s.habitat().equals("end"))return c.hasTag(BiomeTags.IS_END)||landscape(c,"end");
         // The landscape collection has none of vanilla's biome tags: its habitats are its own (tools/landscape_habitats.py).
         if(landscape(c,"overworld"))return switch(s.habitat()){
-            case "summoned","mushroom"->false;
+            case "summoned","mushroom","reward"->false;
             case "storm","cave"->!landscape(c,"ocean");
             case "snowy"->c.getBiome().getBaseTemperature()<.15F&&!landscape(c,"ocean");
             case "beach"->landscape(c,"beach")||s.aquatic()&&landscape(c,"ocean");
@@ -117,7 +117,7 @@ public final class Menagerie {
         };
         if(!c.hasTag(BiomeTags.IS_OVERWORLD))return false;
         return switch(s.habitat()){
-            case "summoned"->false;
+            case "summoned","reward"->false;
             case "storm"->!c.hasTag(BiomeTags.IS_OCEAN)&&!biome.contains("mushroom");
             case "mushroom"->biome.equals("mushroom_fields");
             case "ocean"->c.hasTag(BiomeTags.IS_OCEAN);case "deep_ocean"->c.hasTag(BiomeTags.IS_DEEP_OCEAN);
