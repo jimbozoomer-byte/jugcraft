@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:gold_ingot",
+    "minecraft:stone_button",
+    "minecraft:dark_oak_slab"
+  ],
+  "result": {
+    "id": "jugcraft:oriel_bell",
+    "count": 1
+  }
+}

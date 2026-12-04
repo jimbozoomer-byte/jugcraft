@@ -78,6 +78,7 @@ final class ConcordanceClient {
 		JugNouveauClient.register();
 		MenagerieClient.register();
 		JournalClient.register();
+		NightChartScreen.register();
 		ComposerClient.register();
 		PactClient.register();
 		RosterClient.register();

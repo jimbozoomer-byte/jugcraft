@@ -249,6 +249,8 @@ public final class HomeInteriors {
         MiddenFurnishings.register();
         PracticalFurnishings.register();
         StableFurnishings.register();
+        OrielFurnishings.register();
+        io.github.jimbozoomer.jugcraft.concordance.sky.NightLetters.register();
         Block oak=Blocks.DARK_OAK_PLANKS;
         for (String name:new String[]{"college_balustrade","college_ivory_rail"})
             ChristmasFurnishings.register(name,Blocks.IRON_BARS,net.minecraft.world.level.block.FenceBlock::new);
@@ -590,7 +592,7 @@ public final class HomeInteriors {
                 ? InteractionResult.PASS : InteractionResult.SUCCESS;
     }
 
-    private static final class Chair extends FacingDecorationBlock implements Seat.Sittable {
+    static final class Chair extends FacingDecorationBlock implements Seat.Sittable {
         private final double height;
 
         Chair(Properties p, double height, double[]... boxes) {

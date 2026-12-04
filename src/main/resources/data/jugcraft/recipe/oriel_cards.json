@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:amethyst_shard",
+    "minecraft:blue_dye",
+    "minecraft:gold_nugget"
+  ],
+  "result": {
+    "id": "jugcraft:oriel_cards",
+    "count": 1
+  }
+}

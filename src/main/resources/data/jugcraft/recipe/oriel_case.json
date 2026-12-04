@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:barrel",
+    "minecraft:amethyst_shard",
+    "minecraft:glass_pane"
+  ],
+  "result": {
+    "id": "jugcraft:oriel_case",
+    "count": 1
+  }
+}

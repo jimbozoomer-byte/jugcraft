@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:feather",
+    "minecraft:ink_sac",
+    "minecraft:cyan_dye",
+    "minecraft:glass_bottle"
+  ],
+  "result": {
+    "id": "jugcraft:oriel_ink",
+    "count": 1
+  }
+}

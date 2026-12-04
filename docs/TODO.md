@@ -2,6 +2,8 @@
 
 ## December 3 — Further modeling
 
+- [x] Add the [House of the Night Letter](features/night-letters.md), a working astrologer profession, eight-night illustrated calendar, nine readings, 60 craftable furnishings and an optional two-floor example shop.
+
 - [x] Give all eight schools [working practical classes and 80 craftable pieces](features/frostward-practicals.md). New College placements include the benches. Older worlds can craft them.
 
 - [x] Add the [stud farm](features/stud-farm.md), visible Angora and pig coats and [46 young wildlife paintings](features/young-wildlife.md#little-birds-and-coloured-coats).
@@ -464,7 +466,7 @@ chose star-bred lines first and it is designed; the others are not scoped yet.
 
   Phases: star-born animals and the Astrawand; the star rite; the gene lab; more kinds; star-bred crops (reconciled
   with the industrial crops' genes and the Concordance garden's grafts).
-- [ ] **Omens and horoscopes (magical side; the owner likes it).** Each night's sky shifts the world a little, and the
+- [x] **Omens and horoscopes.** [Night Letters](features/night-letters.md) give optional personal bonuses. Encounter and price ideas below remain proposals. Each night's sky shifts the world a little, and the
   forecast says how. Examples:
   - a Full Moon makes the Alpha Werewolf hunt harder and his loot richer;
   - a New Moon thickens Vesperine's souls;

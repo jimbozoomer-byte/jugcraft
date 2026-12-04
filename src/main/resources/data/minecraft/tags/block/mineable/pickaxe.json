@@ -5127,6 +5127,25 @@
     "jugcraft:college_lab_hollow",
     "jugcraft:college_medallion_hollow",
     "jugcraft:college_mirror_shards",
-    "jugcraft:college_veil"
+    "jugcraft:college_veil",
+    "jugcraft:oriel_armillary",
+    "jugcraft:oriel_orrery",
+    "jugcraft:oriel_sextant",
+    "jugcraft:oriel_quadrant",
+    "jugcraft:oriel_sundial",
+    "jugcraft:oriel_transit",
+    "jugcraft:oriel_chronometer",
+    "jugcraft:oriel_globe",
+    "jugcraft:oriel_moon_model",
+    "jugcraft:oriel_comet",
+    "jugcraft:oriel_eclipse",
+    "jugcraft:oriel_lens",
+    "jugcraft:oriel_meteor",
+    "jugcraft:oriel_balance",
+    "jugcraft:oriel_bell",
+    "jugcraft:oriel_lantern",
+    "jugcraft:oriel_sconce",
+    "jugcraft:oriel_pendant",
+    "jugcraft:oriel_mobile"
   ]
 }

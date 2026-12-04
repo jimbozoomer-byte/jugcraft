@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "jugcraft:arcade_cabinet",
-    "jugcraft:nouveau_arcane_poi"
+    "jugcraft:nouveau_arcane_poi",
+    "jugcraft:astrologer"
   ]
 }
