@@ -3029,6 +3029,19 @@
     "jugcraft:market_book",
     "jugcraft:market_napkins",
     "jugcraft:market_wall_rack",
-    "jugcraft:market_bread_clock"
+    "jugcraft:market_bread_clock",
+    "jugcraft:works_power",
+    "jugcraft:works_magic",
+    "jugcraft:works_drawer",
+    "jugcraft:works_cabinet",
+    "jugcraft:works_seat",
+    "jugcraft:works_desk",
+    "jugcraft:works_lectern",
+    "jugcraft:works_board",
+    "jugcraft:works_samples",
+    "jugcraft:works_schematic",
+    "jugcraft:works_notebook",
+    "jugcraft:works_chalk",
+    "jugcraft:works_kit"
   ]
 }

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:copper_ingot",
+    "minecraft:blue_dye",
+    "minecraft:glow_ink_sac"
+  ],
+  "result": {
+    "id": "jugcraft:works_schematic",
+    "count": 1
+  }
+}

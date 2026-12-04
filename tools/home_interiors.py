@@ -8,6 +8,7 @@ import home_stable
 import home_oriel
 import home_dome
 import home_market
+import home_works
 import market_stock
 import home_fireside
 import home_entry
@@ -36,6 +37,7 @@ CATALOG = {
     **home_oriel.CATALOG,
     **home_dome.CATALOG,
     **home_market.CATALOG,
+    **home_works.CATALOG,
     "basket_ribbon_fir": ("Ribbon Fir in a Woven Basket","spruce_sapling spruce_leaves white_wool red_dye gold_nugget wheat","axe",1,"tower3"),
     "divided_light_door": ("Walnut Divided-Light Door","dark_oak_door glass_pane glass_pane","axe",1,"door"),
     "paneled_entry_door": ("Paneled Entry Door","dark_oak_door glass_pane gold_nugget","axe",1,"door"),
@@ -106,6 +108,8 @@ def ref(name, facing="north"):
 
 
 def states(name, family):
+    if family=="meter":
+        return {"variants":{f"facing={f},band={i}":ref(name+("_"+str(i) if i else ""),f) for f in FACING_Y for i in range(6)}}
     if family=="sign":
         return {"variants":{f"facing={f},sign={i}":ref(name+("_"+str(i) if i else ""),f) for f in FACING_Y for i in range(4)}}
     if family=="balustrade":
@@ -159,7 +163,7 @@ def loot(name):
             "random_sequence":"jugcraft:blocks/"+name}
 
 
-ROOMS = (home_fireside, home_entry, home_tree, home_hall, home_kitchen, home_pantry, home_lounge, home_tv, home_loft, home_office, home_college, home_stable, home_oriel, home_dome, home_market)
+ROOMS = (home_fireside, home_entry, home_tree, home_hall, home_kitchen, home_pantry, home_lounge, home_tv, home_loft, home_office, home_college, home_stable, home_oriel, home_dome, home_market, home_works)
 
 
 def textures(assets):
@@ -225,6 +229,7 @@ def generate(write, assets, data):
     tool_tags(write,data)
     lang = assets/"lang/en_us.json"
     labels = json.loads(lang.read_bytes())
+    labels.update({"works.jugcraft."+k:v for k,v in home_works.MESSAGES.items()})
     labels.update({"dome.jugcraft."+k:v for k,v in home_dome.MESSAGES.items()})
     pieces = models()
     for name,m in pieces.items():

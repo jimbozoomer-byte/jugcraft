@@ -10,6 +10,7 @@ def topic(title, text, items=(), recipes=(), links=()):
 LESSONS = {
 "technology_start": [
  topic("Start here: your first working machine", [
+  "At the Current House? Choose topic 5, Share materials with magic, to turn the crank and light the lamp.",
   "Goal: power an Electric Furnace, then add a Crusher to process ore. You can start without magic, a boss kill or completing a quest.",
   "Use a crafting table and ordinary furnace first. Collect wood, stone, fuel, copper, tin, zinc and redstone. The recipe grids below come from this server; use them for exact quantities.",
   "The inventory counts are a checklist of what you carry now, not permanent quest completion. Trading for parts is an equally valid route."], links=[route("Browse all technology chapters", "technology")]),
@@ -33,7 +34,11 @@ LESSONS = {
   links=[route("Choose a technology specialty", "technology"), link("Digital storage and automation", "jimta_network")]),
  topic("5. Share materials with magic", [
   "Copper, glass, crops and storage are useful to magical workshops too. Trade surplus components rather than requiring every player to build both branches.",
-  "A Ley Pylon and compatible equipment connect workshop charge to magic. Read the relevant apparatus entry before building; electrical JE, Ley Charge and transmutation essence are different resources."],
+  "Try the Current House circuit. Put an Iron Shaft between a Hand Crank and a Dynamo. Point the crank into the shaft. Touch a Ley Pylon to the dynamo and face a Ley Charge Meter away from the pylon on its front.",
+  "Use the crank once with an empty hand. In an isolated line the crank runs for five seconds. The dynamo delivers 1,200 JE. Read the meter for one Ley Charge and 200 JE toward the next. Another consumer can take part of that electricity.",
+  "Place a Ley Inspection Lamp directly on the pylon. Crouch and use it empty-handed to spend one charge for five minutes of light. Check the meter again. The leftover electricity stays in the pylon.",
+  "If nothing moves, check the shaft axis and which way the crank drives. If the shaft spins but storage stays flat, check the dynamo connection, other loads and the pylon capacity."],
+  ["jugcraft:hand_crank", "jugcraft:iron_shaft", "jugcraft:dynamo", "jugcraft:ley_pylon", "jugcraft:works_meter", "jugcraft:works_lamp"],
   links=[link("Explore the magic branches", "magic_start"), link("Find a town mentor", "mentors")])],
 "magic_start": [
  topic("Start here: choose your kind of magic", [
@@ -47,6 +52,7 @@ LESSONS = {
   ["jugcraft:initiate_wand"], ["jugcraft:initiate_wand"], [link("Open First Light", "discover"), link("Open Spellcraft", "spellcraft")]),
  topic("2. Build a magical workshop", [
   "The Lampwright's Bench supports luminous research. Jug Nouveau offers another entry: a Novice Spell Book and Imbuement Chamber, then Source Gems and a Dominion Wand.",
+  "For a first Ley experiment, use one crank turn through a shaft and dynamo beside a Ley Pylon. Read the pylon after five seconds. The Start Technology lesson walks through the circuit. Ley Charge and Jug Nouveau Source are separate.",
   "An Imbuement Chamber works slowly without charge. Source Jars, Sourcelinks and Dominion Wand connections support powered workshops and helpers. Use the workshop guide for exact recipes, links and setup."],
   ["jugcraft:lampwright_bench", "jugcraft:nouveau_novice_spell_book"], ["jugcraft:lampwright_bench"], [link("Jug Nouveau: stations, helpers and glyphs", "nouveau")]),
  topic("3. Magic without casting", [

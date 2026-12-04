@@ -2,6 +2,8 @@
 
 ## December 3 — Further modeling
 
+- [x] Build [Current House](features/current-house.md), 48 craftable furnishings, two guide boards, a comparator meter and a working charge-to-light demonstration.
+
 - [x] Build [Rose & Rye](features/rose-and-rye.md) with 100 craftable shop pieces, rearrangeable flowers and pastry displays. Both shops are available together as an optional stocked template.
 
 - [x] Add the [public observatory](features/public-observatory.md), 50 craftable pieces, six working redstone clocks and a free forecast board. The dome is an optional template.
@@ -889,7 +891,7 @@ behavior does not complete its checklist entry.
   research and encyclopedia routes. Let Styx demonstrate botany/astronomy and a
   public workshop demonstrate electrical power charging a Ley Pylon; avoid a
   second mandatory quest gate or a duplicate magic progression system.
-- [ ] Proposed next slice: one public workshop demonstrating connected technology
+- [x] [Current House](features/current-house.md) provides one public workshop demonstrating connected technology
   and magic using existing machines, benches and encyclopedia guidance.
 - [ ] Design civic commissions, NPC routines and an outer player workshop/shop
   district using existing currency and protection hooks. Plot ownership still
