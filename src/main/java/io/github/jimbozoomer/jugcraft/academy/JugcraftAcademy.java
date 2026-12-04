@@ -45,6 +45,7 @@ public final class JugcraftAcademy {
 	}
 	public static void register() {
 		AcademySecrets.register();
+		AcademyPracticals.register();
 		var wardKey = ResourceKey.create(Registries.BLOCK, Jugcraft.id("academy_ward"));
 		WARD = Registry.register(BuiltInRegistries.BLOCK, wardKey,
 				new AcademyWardBlock(Block.Properties.ofFullCopy(Blocks.AMETHYST_BLOCK).setId(wardKey)));
@@ -63,6 +64,7 @@ public final class JugcraftAcademy {
 			out.line(Component.translatable("academy.jugcraft.lesson"));
 			AcademyFaculty.journal(p,out::line);
 			AcademySecrets.journal(p,out::line);
+			AcademyPracticals.journal(p,out::line);
 			if (p.getAttachedOrElse(COURTYARD_LORE, false)) out.line(Component.translatable("academy.jugcraft.lore"));
 		});
 		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.clientboundPlay().register(AcademyClimatePayload.TYPE, AcademyClimatePayload.CODEC);

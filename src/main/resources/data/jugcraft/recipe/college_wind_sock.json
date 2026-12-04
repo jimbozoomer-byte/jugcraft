@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:red_wool",
+    "minecraft:white_wool",
+    "minecraft:bamboo",
+    "minecraft:dark_oak_slab"
+  ],
+  "result": {
+    "id": "jugcraft:college_wind_sock",
+    "count": 1
+  }
+}

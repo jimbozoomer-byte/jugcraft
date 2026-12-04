@@ -137,6 +137,14 @@ class AcademyTests(unittest.TestCase):
                 self.assertIn((x+dx,y,z+dz),visited,"Residence landing or bedroom is cut off")
         for point in ((102,25,30),(122,25,38),(153,25,28),(112,25,44),(43,17,38)):
             self.assertTrue(point in visited,f"Clue or seal cannot be reached at {point}")
+        from academy_practicals import SITES
+        for school, (x,y,z,facing) in SITES.items():
+            dx,dz = {"east":(1,0),"west":(-1,0),"north":(0,-1),"south":(0,1)}[facing]
+            for offset in range(-2,3):
+                u,w = x+dz*offset,z-dx*offset
+                self.assertIn((u+dx,y,w+dz), visited, school)
+                self.assertEqual(self.block((u,y,w)), "jugcraft:college_bench_"+school)
+            self.assertEqual(self.block((x,y+1,z)), "jugcraft:college_lab_"+school)
         for name, pos in ROOMS.items():
             self.assertTrue(pos in visited, f"Unreachable room: {name} at {pos}")
         for pos in ((105, 35, 34), (112, 35, 27), (119, 35, 34)):
@@ -145,6 +153,24 @@ class AcademyTests(unittest.TestCase):
             x, y, z = pos
             self.assertTrue(any((x+dx, y, z+dz) in visited
                                 for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1))), name)
+
+    def test_practical_instruments_and_watered_bed(self):
+        from home_practical import DESIGNS
+        from academy_practicals import SITES
+        pieces = {"jugcraft:college_"+key for key,*_ in DESIGNS}
+        self.assertEqual(len(pieces),80)
+        self.assertFalse(pieces-{v["id"] for v in self.cells.values()})
+        x,y,z,_ = SITES["strata"]
+        self.assertEqual(self.block((x+1,y+1,z)), "jugcraft:college_arch_left")
+        self.assertEqual(self.block((x-1,y+1,z)), "jugcraft:college_arch_right")
+        x,y,z,_ = SITES["echo"]
+        for offset,part in zip((-2,-1,0,1,2),("note_low","note_mid","lab_echo","note_high","manual_echo")):
+            self.assertEqual(self.block((x,y+1,z+offset)), "jugcraft:college_"+part)
+        x,y,z,_ = SITES["verdance"]
+        self.assertEqual(self.block((x,y+1,z+3)), "minecraft:wheat")
+        self.assertEqual(self.block((x,y,z+3)), "minecraft:farmland")
+        for dx,dz in ((1,0),(-1,0),(0,1),(0,-1),(0,0)):
+            self.assertNotEqual(self.block((x+dx,y,z+4+dz)), "minecraft:air")
 
     def test_herbarium_has_a_roof_and_both_studies_have_exits(self):
         for x in range(21,34):

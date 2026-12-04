@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jugcraft:college_frost_flower"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "jugcraft:blocks/college_frost_flower"
+}

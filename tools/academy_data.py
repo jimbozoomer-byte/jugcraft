@@ -121,6 +121,10 @@ LANG = {
 }
 
 
+from academy_practicals import MESSAGES as PRACTICALS
+LANG.update({"academy.jugcraft.practice."+k:v for k,v in PRACTICALS.items()})
+
+
 def assets(root, write, lang):
     lang.update(LANG)
     write(root / "blockstates/academy_ward.json", {"variants": {"": {"model": "jugcraft:block/academy_ward"}}})

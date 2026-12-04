@@ -13,6 +13,7 @@ import io.github.jimbozoomer.jugcraft.concordance.starbound.Starbound;
 import java.io.IOException;
 import io.github.jimbozoomer.jugcraft.academy.AcademyFaculty;
 import io.github.jimbozoomer.jugcraft.academy.AcademySecrets;
+import io.github.jimbozoomer.jugcraft.academy.AcademyPracticals;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.server.level.ServerPlayer;
@@ -157,6 +158,52 @@ public class AcademyGameTests {
 	private static net.minecraft.world.level.block.state.BlockState piece(String key) {
 		return BuiltInRegistries.BLOCK.getValue(Jugcraft.id("college_"+key)).defaultBlockState()
 				.setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.NORTH);
+	}
+
+	@GameTest(maxTicks=160)
+	public void practicalsRespectSamplesOrientationAndSeparateStudents(GameTestHelper h) {
+		var l=h.getLevel();
+		var p=h.makeMockServerPlayerInLevel();
+		var other=h.makeMockServerPlayerInLevel();
+		var pos=h.absolutePos(new BlockPos(4,2,4));
+		p.setPos(Vec3.atCenterOf(pos.east(2)));
+		other.setPos(Vec3.atCenterOf(pos.east(2)));
+		var f=BlockStateProperties.HORIZONTAL_FACING;
+		l.setBlockAndUpdate(pos,piece("lab_radiance"));
+		p.setItemInHand(InteractionHand.OFF_HAND,new ItemStack(Items.STICK));
+		touch(h,p,pos);
+		h.assertTrue(AcademyPracticals.marks(p)==0,"A stick gives no light");
+		p.setItemInHand(InteractionHand.OFF_HAND,new ItemStack(Items.TORCH));
+		touch(h,p,pos);
+		h.assertTrue(AcademyPracticals.marks(p)==1 && p.getOffhandItem().is(Items.TORCH),"Measured light, sample retained");
+		l.setBlockAndUpdate(pos,piece("lab_ember"));
+		p.setItemInHand(InteractionHand.OFF_HAND,new ItemStack(Items.COAL));
+		touch(h,p,pos);
+		h.assertTrue(AcademyPracticals.marks(p)==3 && p.getOffhandItem().is(Items.COAL),"Actual fuel time");
+		l.setBlockAndUpdate(pos,piece("lab_strata").setValue(f,Direction.EAST));
+		l.setBlockAndUpdate(pos.south(),piece("arch_left").setValue(f,Direction.EAST));
+		l.setBlockAndUpdate(pos.north(),piece("arch_right"));
+		touch(h,p,pos);
+		h.assertTrue(AcademyPracticals.marks(p)==3,"Rotated springer rejected");
+		l.setBlockAndUpdate(pos.north(),piece("arch_right").setValue(f,Direction.EAST));
+		touch(h,p,pos);
+		h.assertTrue(AcademyPracticals.marks(p)==11,"East-facing arch accepted");
+		l.setBlockAndUpdate(pos,piece("lab_echo"));
+		l.setBlockAndUpdate(pos.south(),piece("note_mid"));
+		l.setBlockAndUpdate(pos.north(),piece("note_low"));
+		l.setBlockAndUpdate(pos.west(),piece("note_high"));
+		touch(h,p,pos);
+		touch(h,other,pos);
+		touch(h,p,pos.south());
+		touch(h,other,pos.north());
+		touch(h,p,pos.north());
+		touch(h,p,pos.west());
+		touch(h,p,pos.south());
+		h.assertTrue(AcademyPracticals.marks(p)==75 && AcademyPracticals.marks(other)==0,"Separate phrases and credit");
+		h.runAfterDelay(41,()->{
+			h.assertTrue(!l.getBlockState(pos).getValue(BlockStateProperties.LIT),"Last note ends the display");
+			h.succeed();
+		});
 	}
 
 	@GameTest(maxTicks=150)

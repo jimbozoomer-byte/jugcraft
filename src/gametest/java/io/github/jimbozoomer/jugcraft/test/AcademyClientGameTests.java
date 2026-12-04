@@ -329,6 +329,7 @@ public final class AcademyClientGameTests implements FabricClientGameTest {
 				if ((io.github.jimbozoomer.jugcraft.academy.AcademySecrets.discoveries(p)&114688)!=114688)
 					throw new AssertionError("Glass hearth and survey passage need all three entries");
 			});
+			practicals(context,server);
 			// Finish with portraits in the actual rooms. Only pose the staff after
 			// the unscripted campus walkthrough has finished.
 			for (var f:io.github.jimbozoomer.jugcraft.academy.AcademyFaculty.ALL) {
@@ -370,6 +371,33 @@ public final class AcademyClientGameTests implements FabricClientGameTest {
 			finally { p.setShiftKeyDown(false); }
 		});
 		context.waitTicks(7);
+	}
+
+	private static void practicals(ClientGameTestContext c,TestServerContext server) {
+		// Exercise the actual stations from their aisles, including the crop and open sky.
+		for (String row:new String[]{
+				"ember 62 242 24 0 5 coal", "rime 74 242 24 0 5 packed_ice",
+				"strata 62 242 42 0 -5 air","hollow 74 242 42 0 -5 water_bucket",
+				"radiance 53 264 37 3 0 torch","tempest 40 258 86 3 0 air",
+				"verdance 96 258 86 -3 0 air","echo 83 264 37 -3 0 air"}) {
+			var fields=row.split(" ");
+			var pos=new BlockPos(Integer.parseInt(fields[1]),Integer.parseInt(fields[2]),Integer.parseInt(fields[3]));
+			int dx=Integer.parseInt(fields[4]),dz=Integer.parseInt(fields[5]);
+			float yaw=dx>0?90:dx<0?-90:dz>0?180:0;
+			view(c,server,pos.getX()+.5+dx,pos.getY()+.23,pos.getZ()+.5+dz,yaw,dz==0?16:11);
+			server.runCommand("item replace entity @p weapon.offhand with minecraft:"+fields[6]);
+			touch(c,server,pos);
+			if (fields[0].equals("hollow")) touch(c,server,pos);
+			c.waitTicks(4);
+			c.takeScreenshot("practical_"+fields[0]);
+			if (fields[0].equals("echo")) {
+				for (int offset:new int[]{-1,-2,1,-1}) touch(c,server,pos.south(offset));
+			}
+		}
+		server.runOnServer(s -> {
+			int marks=io.github.jimbozoomer.jugcraft.academy.AcademyPracticals.marks(s.getPlayerList().getPlayers().getFirst());
+			if (marks!=255) throw new AssertionError("Missing practicals, marks="+marks);
+		});
 	}
 
 	private static void view(ClientGameTestContext context, TestServerContext server,

@@ -247,6 +247,7 @@ public final class HomeInteriors {
 
     private static void college() {
         MiddenFurnishings.register();
+        PracticalFurnishings.register();
         StableFurnishings.register();
         Block oak=Blocks.DARK_OAK_PLANKS;
         for (String name:new String[]{"college_balustrade","college_ivory_rail"})

@@ -2,6 +2,8 @@
 
 ## December 3 — Further modeling
 
+- [x] Give all eight schools [working practical classes and 80 craftable pieces](features/frostward-practicals.md). New College placements include the benches. Older worlds can craft them.
+
 - [x] Add the [stud farm](features/stud-farm.md), visible Angora and pig coats and [46 young wildlife paintings](features/young-wildlife.md#little-birds-and-coloured-coats).
 - [x] Finish the [Midden forge and hidden refuge](features/frostward-secrets.md#fire-and-the-hidden-passage) with 37 furnishings. Fresh Colleges now contain all twelve discoveries.
 
@@ -668,7 +670,7 @@ Do not promote each small addition separately. [Release sequence](SERVER_RELEASE
 - [x] [Furnish both college residences](features/frostward-residences.md), repair three stair treads, protect both landings in each tower and add 24 craftable pieces, a reading loft and a glazed herbarium. New placements only.
 - [x] [Furnish the teaching hall, archive, map gallery, study and private rooms](features/frostward-residences.md) with 20 more craftable pieces. The two sets total 44. New placements receive the layout.
 - [x] [Add a working bakehouse and a tiled bathhouse](features/frostward-residences.md) below the residences, with 24 craftable furnishings, lit stairs, signs and a shallow pool. All three collections total 68.
-- [x] Add six roaming teachers, modeled teaching pieces and optional personal [field lessons](features/frostward-field-lessons.md). The wider curriculum is still open.
+- [x] Add six roaming teachers, modeled teaching pieces and optional personal [field lessons](features/frostward-field-lessons.md). Follow with the [eight practical classes](features/frostward-practicals.md). Further curriculum work stays open.
 - [x] [Open the restricted stacks and wake the Relic Hand](features/frostward-secrets.md) with personal journal discoveries and 16 craftable pieces (S02 and S07).
 - [x] Add the apprentice sewing nook, lost glassworker and playable Echo Vault with 18 pieces, plus a carved knuckle for the Hand. See [Frostward secrets](features/frostward-secrets.md) for S03, S04 and S08.
 - [x] Guard public drop-offs on the outer terrace, teaching stairs and upper galleries. See [railings and remaining limits](features/frostward-residences.md#terraces-and-stair-rails).

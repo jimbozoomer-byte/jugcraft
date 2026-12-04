@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/home/college_ink_well"
+    },
+    "facing=east": {
+      "model": "jugcraft:block/home/college_ink_well",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/home/college_ink_well",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/home/college_ink_well",
+      "y": 270
+    }
+  }
+}

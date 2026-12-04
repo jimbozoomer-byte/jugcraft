@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/home/college_phial_bank"
+    },
+    "facing=east": {
+      "model": "jugcraft:block/home/college_phial_bank",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/home/college_phial_bank",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/home/college_phial_bank",
+      "y": 270
+    }
+  }
+}

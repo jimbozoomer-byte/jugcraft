@@ -15,6 +15,7 @@ def furnish(cells,put):
         name="college_"+key
         family=CATALOG[name][-1]
         extra={"lit":key.endswith("_lamp")} if family=="fire" else {"open":False} if family=="cabinet" else {}
+        if key=="lab_echo":extra["beat"]=0
         if family=="sign":extra={"sign":1 if key=="garden_sight" else 0}
         put(x,y,z,state("jugcraft:"+name,facing=f,**extra))
     def stand(x,y,z,top,f,base="writing_desk"):
@@ -121,3 +122,5 @@ def furnish(cells,put):
     furnish_wind(at,mc,prop,stand)
     from academy_midden import furnish as furnish_midden
     furnish_midden(at,mc,prop,stand)
+    from academy_practicals import furnish as practicals
+    practicals(at,mc,prop)
