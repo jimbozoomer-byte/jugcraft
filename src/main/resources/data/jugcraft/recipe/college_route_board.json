@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:red_dye",
+    "minecraft:string",
+    "minecraft:spruce_planks",
+    "minecraft:compass"
+  ],
+  "result": {
+    "id": "jugcraft:college_route_board",
+    "count": 1
+  }
+}

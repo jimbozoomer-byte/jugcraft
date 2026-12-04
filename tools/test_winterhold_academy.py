@@ -156,6 +156,21 @@ class AcademyTests(unittest.TestCase):
                 for y in (43,44,45):
                     self.assertEqual(self.block((x+dx,y,z+dz)),"minecraft:air")
 
+    def test_glass_hearth_and_survey_shortcut(self):
+        for x,name in enumerate(("foot_bellows","glass_hearth","star_mould"),41):
+            self.assertEqual(self.block((x,18,31)),"jugcraft:college_"+name)
+            self.assertEqual(self.cells[x,18,31]["properties"]["facing"],"south")
+        self.assertEqual(self.block((56,18,31)),"jugcraft:college_survey_map")
+        for x,z,side in ((86,38,"east"),(79,43,"west")):
+            for y in (17,18):
+                self.assertEqual(self.block((x,y,z)),"jugcraft:college_quiet_wall")
+                self.assertEqual(self.cells[x,y,z]["properties"]["facing"],side)
+        path=[(x,38) for x in range(83,90) if x!=86]+[(83,z) for z in range(39,44)]+[(x,43) for x in (78,80,81,82)]
+        for x,z in path:
+            self.assertNotEqual(self.block((x,16,z)),"minecraft:air")
+            self.assertIn(self.block((x,17,z)),("minecraft:air","minecraft:green_carpet","minecraft:cyan_carpet"))
+            self.assertEqual(self.block((x,18,z)),"minecraft:air")
+
     def test_readable_sky_row_and_bridge_trail(self):
         for x,sign in enumerate(("sail","hare","fir"),67):
             self.assertEqual(self.block((x,50,44)),"jugcraft:college_inlay_"+sign)

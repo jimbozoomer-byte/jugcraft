@@ -300,6 +300,35 @@ public final class AcademyClientGameTests implements FabricClientGameTest {
 				if ((io.github.jimbozoomer.jugcraft.academy.AcademySecrets.discoveries(p)&12288)!=12288)
 					throw new AssertionError("Missing wind lecture or sanctuary discovery");
 			});
+			view(context,server,42.5,241.2,35.6,180,5);
+			server.runOnServer(s -> {
+				var p=s.getPlayerList().getPlayers().getFirst();
+				p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.GLASS_BOTTLE));
+				p.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.AMETHYST_SHARD));
+			});
+			touch(context,server,new BlockPos(42,242,31));
+			server.runOnServer(s -> {
+				var p=s.getPlayerList().getPlayers().getFirst();
+				for(var hand:net.minecraft.world.InteractionHand.values()) p.setItemInHand(hand,net.minecraft.world.item.ItemStack.EMPTY);
+			});
+			context.waitTicks(5);
+			context.takeScreenshot("midden_hearth");
+			view(context,server,56.3,241.1,34.2,177,13);
+			touch(context,server,new BlockPos(56,242,31));
+			context.takeScreenshot("midden_survey");
+			view(context,server,89.1,241.1,38.4,90,18);
+			touch(context,server,new BlockPos(86,241,38));
+			context.waitTicks(6);
+			context.takeScreenshot("midden_door");
+			view(context,server,83.6,241.3,42.7,163,14);
+			context.takeScreenshot("midden_bunks");
+			view(context,server,82.1,241.1,43.3,90,10);
+			touch(context,server,new BlockPos(79,241,43));
+			server.runOnServer(s -> {
+				var p=s.getPlayerList().getPlayers().getFirst();
+				if ((io.github.jimbozoomer.jugcraft.academy.AcademySecrets.discoveries(p)&114688)!=114688)
+					throw new AssertionError("Glass hearth and survey passage need all three entries");
+			});
 			// Finish with portraits in the actual rooms. Only pose the staff after
 			// the unscripted campus walkthrough has finished.
 			for (var f:io.github.jimbozoomer.jugcraft.academy.AcademyFaculty.ALL) {

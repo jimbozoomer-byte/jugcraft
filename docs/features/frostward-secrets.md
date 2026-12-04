@@ -46,3 +46,13 @@ These four discoveries add 30 craftable pieces to the previous 112. Coordinates 
 * Sources are `home_night.py`, `home_wind.py`, `academy_night.py` and `academy_wind.py` in tools, plus AcademyNight, AcademyWind and AcademySecrets. The layout test checks sight lines and the bridge lane. The server fixtures check a rotated replica, a mismatched plate, personal progress, unchanged notes and light expiry. The client walkthrough visits the actual stations.
 
 December 3 implementation and original models by OpenAI Codex (GPT-6).
+
+## Fire and the hidden passage
+
+These two discoveries complete the twelve in the current fresh College template. Coordinates are local to the unrotated structure. Previously placed colleges keep their original rooms. The 37 new furnishings can also be crafted and placed elsewhere.
+
+* S06. Read the formula book at (39,18,32). Face the hearth at (42,18,31) from the south. Put Leather Foot Bellows on your left and the Star Casting Mould on your right. All three pieces face the same way. Hold a glass bottle and a pinch of glowstone dust in opposite hands and use the hearth. Try prismarine crystals, amethyst or redstone for the other colours. Allow five seconds between casts. Each cast spends one of each ingredient. The four bottled lights also have ordinary recipes. Casting records a discovery and leaves research gates intact.
+* S09. Read the survey at (56,18,31) and follow the brass arrows through the laboratory. Press the copper seam in the stonework at (86,17,38). Look for the bunks and guestbook. The other exit at (79,17,43) leads back to the stairs. Open doors stay open for everyone. Later visitors can sign the book for their own discovery. Both doors can be opened from inside.
+* Edit the furnishings in tools/home_midden.py, placement in tools/academy_midden.py and interactions in AcademyMidden. The layout checks, server tests and client walkthrough exercise these rooms. Use a disposable fresh placement to review them.
+
+December 3 models and implementation by OpenAI Codex (GPT-6).

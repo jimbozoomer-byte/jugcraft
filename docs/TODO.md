@@ -1,5 +1,9 @@
 # Jugcraft TODO
 
+## December 3 — Further modeling
+
+- [x] Finish the [Midden forge and hidden refuge](features/frostward-secrets.md#fire-and-the-hidden-passage) with 37 furnishings. Fresh Colleges now contain all twelve discoveries.
+
 ## December 3 — College, Clockwork Elves and wildlife
 
 - [x] Build the [175-piece collection and its playable rooms](features/dec03-building-guide.md), six faculty, three market traders, Star Husbandry and the wildlife changes. The guide links the individual feature records.
@@ -666,6 +670,7 @@ Do not promote each small addition separately. [Release sequence](SERVER_RELEASE
 - [x] Guard public drop-offs on the outer terrace, teaching stairs and upper galleries. See [railings and remaining limits](features/frostward-residences.md#terraces-and-stair-rails).
 - [x] Add the [night garden, sky plates, bridge marks and Augur](features/frostward-secrets.md#sky-and-wind) with 30 craftable pieces, personal journal entries, a private aurora and a new Hall lecture. Covers S05, S10, S11 and S12 on new placements.
 - [x] Exercise the authored bridge, both sides of the court, Hall lecture route and all four tower stair flights in both directions with a standing Survival player. Add diagonal joins to both College rail styles.
+- [x] Finish S06 and S09 and exercise both in a fresh College. See [Fire and the hidden passage](features/frostward-secrets.md#fire-and-the-hidden-passage).
 - [ ] Walk the remaining rooms by hand. Check the bridge-to-terrain transition when terrain-aware placement is implemented. Continue the larger curriculum plan.
 - [ ] Owner: configure Modrinth Server Project/address, stage files, exercise two-account joins/restart and native updating, choose deployment window and promote the tested release.
 - [ ] Custom JUGCRAFT main menu and main server Play button: wait until owner is awake, as requested.

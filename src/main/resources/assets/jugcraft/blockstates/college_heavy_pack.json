@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/home/college_heavy_pack"
+    },
+    "facing=east": {
+      "model": "jugcraft:block/home/college_heavy_pack",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/home/college_heavy_pack",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/home/college_heavy_pack",
+      "y": 270
+    }
+  }
+}

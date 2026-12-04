@@ -119,3 +119,5 @@ def furnish(cells,put):
     furnish_sky(at,mc,prop,stand)
     from academy_wind import furnish_wind
     furnish_wind(at,mc,prop,stand)
+    from academy_midden import furnish as furnish_midden
+    furnish_midden(at,mc,prop,stand)

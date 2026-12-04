@@ -3,6 +3,16 @@ import json
 from pathlib import Path
 
 LANG = {
+    "academy.jugcraft.secret.find_glass": "Look for the copper flues beside the Relic Hand. The glassworkers left a book of four colours near the hearth.",
+    "academy.jugcraft.secret.arrange_hearth": "Face all three pieces toward you. Put the Leather Foot Bellows immediately left of the Midden Glass Hearth and the Star Casting Mould immediately right, all at the same height.",
+    "academy.jugcraft.secret.formula": "Hold a glass bottle in one hand and a colour in the other. Glowstone dust catches dawn, prismarine crystals hold the tide, an amethyst shard gives dusk and redstone keeps an ember. Use the hearth once.",
+    "academy.jugcraft.secret.cooling": "The glass is cooling. Wait for the glow to fade.",
+    "academy.jugcraft.secret.cast": "Light under glass · The survey crews carried four colours underground to mark the hours. Your lamp will keep its light when you take it home.",
+    "academy.jugcraft.secret.find_map": "A surveyor rests between the forge and the shuttered laboratory. Read the map beside the little stone figure.",
+    "academy.jugcraft.secret.route": "The surveyor marked two doors with a copper notch. Follow the brass arrows east through the laboratory door, then turn right. Press the seam in the stone on your right. A second seam opens onto the court stairs.",
+    "academy.jugcraft.secret.shelter": "The surveyor’s refuge · Beneath the court the last crew kept two dry bunks, tea and a lamp for travellers. The notched western door leads back to the stairs.",
+    "academy.jugcraft.secret.surveyor": "A glassmaker carved this figure in memory of the surveyor who found the short way home. Look for a map beside it.",
+    "academy.jugcraft.secret.log": "Last entry · Leave the blue lamp burning. Anyone who comes down here in a storm can press either door from inside, even if they lost the map.",
     "academy.jugcraft.secret.find_marks": "Use the three snow-capped stones on the west rail of the entrance bridge. A gust makes the marks shine. You can brush away the snow yourself.",
     "academy.jugcraft.secret.breath": "Breath · A curled line. The wind enters the throat of the pass.",
     "academy.jugcraft.secret.feather": "Feather · A falling plume. The wind slips between the towers.",

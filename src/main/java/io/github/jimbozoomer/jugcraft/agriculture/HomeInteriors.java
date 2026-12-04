@@ -246,6 +246,7 @@ public final class HomeInteriors {
     }
 
     private static void college() {
+        MiddenFurnishings.register();
         Block oak=Blocks.DARK_OAK_PLANKS;
         for (String name:new String[]{"college_balustrade","college_ivory_rail"})
             ChristmasFurnishings.register(name,Blocks.IRON_BARS,net.minecraft.world.level.block.FenceBlock::new);

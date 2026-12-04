@@ -67,6 +67,7 @@ public final class AcademySecrets {
     public static void journal(ServerPlayer p,Consumer<Component> line) {
         int known=discoveries(p);
         AcademyWind.journal(known,line);
+        AcademyMidden.journal(known,line);
         line.accept(text((known&1)==0?"find_stacks":"stacks"));
         if ((known&1)!=0 || (known&2)!=0) line.accept(text((known&2)==0?"find_hand":"hand"));
         line.accept(text((known&ECHO.bit)==0?"find_echo":"echo"));
@@ -112,6 +113,10 @@ public final class AcademySecrets {
         @Override protected InteractionResult useWithoutItem(BlockState s,Level l,BlockPos pos,Player player,BlockHitResult hit) {
             if (player instanceof ServerPlayer p && allowed(p,pos)) {
                 switch (topic) {
+                    case "log" -> {
+                        if (AcademyMidden.knowsRoute(p)) AcademyMidden.opened(p);
+                        p.sendSystemMessage(text(topic));
+                    }
                     case "diary" -> remember(p,DIARY,topic);
                     case "desk" -> {
                         if ((discoveries(p)&LEAD)!=0) remember(p,DESK,topic);
@@ -217,8 +222,11 @@ public final class AcademySecrets {
     }
 
     public static final class Shelf extends FacingDecorationBlock {
-        public Shelf(Properties properties) {
+        private final boolean ashlar;
+        public Shelf(Properties properties) { this(properties,false); }
+        public Shelf(Properties properties,boolean ashlar) {
             super(properties.noOcclusion(),new double[]{0,0,0,16,16,16});
+            this.ashlar=ashlar;
             registerDefaultState(defaultBlockState().setValue(OPEN,false));
         }
         @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b) {
@@ -237,11 +245,16 @@ public final class AcademySecrets {
             if (l instanceof ServerLevel level && player instanceof ServerPlayer p && p.distanceToSqr(Vec3.atCenterOf(pos))<=64) {
                 var front=s.getValue(FACING);
                 // Always permit exit, including after a reload or when the academy is disabled.
-                if ((p.getX()-pos.getX()-.5)*front.getStepX()+(p.getZ()-pos.getZ()-.5)*front.getStepZ()<0) {
-                    setShelf(level,pos,front);
-                    setShelf(level,pos.above(),front);
-                    setShelf(level,pos.below(),front);
-                } else if (allowed(p,pos)) p.sendSystemMessage(text("find_stacks"));
+                boolean inside=(p.getX()-pos.getX()-.5)*front.getStepX()+(p.getZ()-pos.getZ()-.5)*front.getStepZ()<0;
+                boolean canRead=ashlar && allowed(p,pos);
+                if (inside || canRead && AcademyMidden.knowsRoute(p)) {
+                    for (BlockPos at:List.of(pos,pos.above(),pos.below())) {
+                        BlockState part=level.getBlockState(at);
+                        if (part.is(this) && part.getValue(FACING)==front && !part.getValue(OPEN))
+                            level.setBlockAndUpdate(at,part.setValue(OPEN,true));
+                    }
+                    if (canRead && AcademyMidden.knowsRoute(p)) AcademyMidden.opened(p);
+                } else if (canRead || !ashlar && allowed(p,pos)) p.sendSystemMessage(text(ashlar?"find_map":"find_stacks"));
             }
             return InteractionResult.SUCCESS;
         }
@@ -249,7 +262,7 @@ public final class AcademySecrets {
 
     private static boolean shelf(ServerLevel level,BlockPos pos,Direction front) {
         var state=level.getBlockState(pos);
-        return state.getBlock() instanceof Shelf && state.getValue(FACING)==front;
+        return state.getBlock() instanceof Shelf shelf && !shelf.ashlar && state.getValue(FACING)==front;
     }
     private static void setShelf(ServerLevel level,BlockPos pos,Direction front) {
         if (shelf(level,pos,front)) level.setBlockAndUpdate(pos,level.getBlockState(pos).setValue(OPEN,true));
