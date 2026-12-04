@@ -91,6 +91,28 @@ Crowned Krampus also drops **two more netherite ingots**, a miniature throne, a 
 
 Use the bridle on clear solid ground where you can build. The **Aurora Hart** arrives bonded and saddled and joins your Pet Journal. Ride with an empty hand, fit a chest for cargo and cross powder snow. A golden carrot restores 12 of its 60 health. A blocked placement leaves the bridle intact.
 
+### Reading the bells
+
+The first bell fixes the pattern in place. The second marks the halfway point. The third checks your position. The boss bar names the move, which helps if the color is hard to see. Follow the edges even when two patterns overlap. A single cast can hit you once. Jumping in place still leaves you inside its height range.
+
+These Minecraft captures use the actual warning patterns on a flat test stage. The gold armor stand marks the target. The stage exists only in the test world. Read the keeper pictures across each row, then the three blue patterns from left to right.
+
+![Petals, intersecting lanes, paired circles and false parcels](../images/long-night/keeper-bells.jpg)
+
+![Third toll around the boss, drifts around a player and the late hollow ring](../images/long-night/king-bells.jpg)
+
+| Boss bar | Where to move |
+| --- | --- |
+| Last waltz | Clear all three overlapping petals. A gap near one petal can still belong to another. |
+| Tin parade | Move diagonally into a corner of the cross. Each stripe reaches 1.7 blocks to either side of its center. |
+| Stolen warmth | Get more than 4¼ blocks from the marked feet and more than three from the Miser’s mark. |
+| False gifts | Leave your parcel and watch for the two smaller ones to its east and west. |
+| Third toll | Move more than six blocks from Krampus’s mark. |
+| Snowdrifts | Leave the marked feet. Divide the room with friends so the next circles have somewhere to go. |
+| Hollow ring | Stand strictly inside the three-block inner circle or beyond the eleven-block outer edge. The rim still counts. |
+
+At normal tick speed the three phases give **2.20, 1.95 and 1.70 seconds** from first bell to impact. Crowned gives **2.05, 1.80 and 1.55 seconds**. Those windows stay the same as your party grows. With six eligible players at the invitation, crowned Krampus reaches the cap of **840 health**. Joining or leaving afterward keeps the original health pool.
+
 ## Bringing the Hollow home
 
 The expansion adds **77 placeable items** to the original 25. There are 12 new building materials, four reusable masks, 24 local miniatures, four keeper figures, a throne, eleven camp pieces, four standards, sixteen roadside finds and a concert globe. Search for Krampus Hollow in Creative or inspect sources and recipes in JEI.
