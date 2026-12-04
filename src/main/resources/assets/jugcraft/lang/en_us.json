@@ -36661,5 +36661,22 @@
   "jei.jugcraft.acquire.krampus_runners_colors": "Defeat the Peppermint Runners captain in Krampus Hollow. Copy the standard between two Black Marks. These details apply with the default data.",
   "jei.jugcraft.acquire.krampus_tins_colors": "Defeat the Blue Tins captain in Krampus Hollow. Copy the standard between two Black Marks. These details apply with the default data.",
   "jei.jugcraft.acquire.krampus_choir_colors": "Defeat the Ember Choir captain in Krampus Hollow. Copy the standard between two Black Marks. These details apply with the default data.",
-  "jei.jugcraft.acquire.krampus_stars_colors": "Defeat the Plum Stars captain in Krampus Hollow. Copy the standard between two Black Marks. These details apply with the default data."
+  "jei.jugcraft.acquire.krampus_stars_colors": "Defeat the Plum Stars captain in Krampus Hollow. Copy the standard between two Black Marks. These details apply with the default data.",
+  "block.jugcraft.market_directory": "Market Directory",
+  "block.jugcraft.market_baker_book": "The Baker's Book",
+  "block.jugcraft.market_flour_scale": "Brass Flour Scale",
+  "block.jugcraft.market_seed_tray": "Window Seed Trial",
+  "block.jugcraft.market_windmill": "Millwright's Windmill",
+  "block.jugcraft.market_watch_book": "The Watch Handbook",
+  "block.jugcraft.market_gatehouse": "Market Gate Miniature",
+  "block.jugcraft.market_compass": "Watch Desk Compass",
+  "block.jugcraft.market_beacon": "Watchman's Desk Light",
+  "block.jugcraft.market_garden_book": "The Vesper Journal",
+  "block.jugcraft.market_specimen": "Starflower Study",
+  "block.jugcraft.market_orrery": "Moon Garden Orrery",
+  "block.jugcraft.market_press": "Botanist's Flower Press",
+  "block.jugcraft.market_power_book": "The Workshop Manual",
+  "block.jugcraft.market_dynamo": "Dynamo Demonstrator",
+  "block.jugcraft.market_winding": "Copper Winding Sample",
+  "block.jugcraft.market_pylon": "Tabletop Pylon"
 }

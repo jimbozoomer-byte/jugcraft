@@ -55,6 +55,10 @@ public class TownsfolkModel extends HumanoidModel<TownsfolkRenderer.State> {
 	}
 
 	public static LayerDefinition createLayer() {
+		return LayerDefinition.create(classicMesh(), 64, 64);
+	}
+
+	static MeshDefinition classicMesh() {
 		MeshDefinition mesh = new MeshDefinition();
 		PartDefinition root = mesh.getRoot();
 		CubeDeformation none = CubeDeformation.NONE;
@@ -83,7 +87,7 @@ public class TownsfolkModel extends HumanoidModel<TownsfolkRenderer.State> {
 				CubeListBuilder.create().texOffs(16, 48).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, none), PartPose.offset(1.9F, 12.0F, 0.0F));
 		leftLeg.addOrReplaceChild("left_pants",
 				CubeListBuilder.create().texOffs(0, 48).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, outer), PartPose.ZERO);
-		return LayerDefinition.create(mesh, 64, 64);
+		return mesh;
 	}
 
 	/**

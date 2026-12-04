@@ -118,12 +118,15 @@ public class ShopMenu extends AbstractContainerMenu {
 
 	/** Keep the original resident IDs, work schedules and ordinary conversation. */
 	static TownShops.@Nullable Shop counter(Townsfolk keeper) {
-		String id = switch (keeper.role()) {
+        return TownShops.get().shop(counterId(keeper.role(),keeper.shop()));
+    }
+
+    static String counterId(String role,String shop) {
+		return switch (role) {
 			case "baker" -> "bakery_counter";
 			case "innkeeper" -> "tavern_supper";
-			default -> keeper.shop();
+			default -> shop;
 		};
-		return TownShops.get().shop(id);
 	}
 
 	private static boolean serves(Townsfolk keeper, TownShops.Shop shop) {

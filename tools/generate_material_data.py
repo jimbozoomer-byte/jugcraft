@@ -2066,6 +2066,8 @@ def main():
     ice_skiffs.generate(write, ASSETS, RES / "data/jugcraft")
     import krampus_data
     krampus_data.generate(write, ASSETS, RES / "data/jugcraft")
+    import civic_studies
+    civic_studies.generate(write, ASSETS, RES / "data/jugcraft")
     import winter_shops
     winter_shops.generate(write, ASSETS, RES / "data/jugcraft")
     import ice_circuit

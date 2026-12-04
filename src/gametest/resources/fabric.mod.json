@@ -144,6 +144,8 @@
       "io.github.jimbozoomer.jugcraft.test.HollowClientTests",
       "io.github.jimbozoomer.jugcraft.test.LongNightClientTests",
       "io.github.jimbozoomer.jugcraft.test.HollowPatrolClientTests",
+      "io.github.jimbozoomer.jugcraft.test.MarketNeighborClientTests",
+      "io.github.jimbozoomer.jugcraft.test.MarketDirectoryClientTests",
       "io.github.jimbozoomer.jugcraft.test.AuroraHartClientTests",
       "io.github.jimbozoomer.jugcraft.test.IceSkiffClientTests",
       "io.github.jimbozoomer.jugcraft.test.CourseClientTests",

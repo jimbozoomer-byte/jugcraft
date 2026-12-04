@@ -61,6 +61,8 @@ public final class JugcraftClient implements ClientModInitializer {
 			(payload,context) -> payload.draw(context.client().level));
 		LanternHillBoardScreen.register();
 		RaceBoardScreen.register();
+        MarketDirectoryScreen.register();
+        MarketStudyScreen.register();
 		RaceEditorScreen.register();
 		RacePreviewRenderer.register();
 		if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("iris")) {

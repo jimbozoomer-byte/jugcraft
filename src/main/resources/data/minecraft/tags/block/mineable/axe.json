@@ -3213,6 +3213,23 @@
     "jugcraft:krampus_runners_colors",
     "jugcraft:krampus_tins_colors",
     "jugcraft:krampus_choir_colors",
-    "jugcraft:krampus_stars_colors"
+    "jugcraft:krampus_stars_colors",
+    "jugcraft:market_directory",
+    "jugcraft:market_baker_book",
+    "jugcraft:market_flour_scale",
+    "jugcraft:market_seed_tray",
+    "jugcraft:market_windmill",
+    "jugcraft:market_watch_book",
+    "jugcraft:market_gatehouse",
+    "jugcraft:market_compass",
+    "jugcraft:market_beacon",
+    "jugcraft:market_garden_book",
+    "jugcraft:market_specimen",
+    "jugcraft:market_orrery",
+    "jugcraft:market_press",
+    "jugcraft:market_power_book",
+    "jugcraft:market_dynamo",
+    "jugcraft:market_winding",
+    "jugcraft:market_pylon"
   ]
 }

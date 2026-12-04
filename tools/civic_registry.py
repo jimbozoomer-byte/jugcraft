@@ -2,6 +2,7 @@
 import bluebell_data
 import winter_shops
 import krampus_data
+import civic_studies
 import ice_skiffs
 import ice_circuit
 import christmas_furnishing_data
@@ -67,6 +68,7 @@ YEAR_ROUND_BLOCKS = {
 }
 YEAR_ROUND_BLOCKS.update("ice_race_"+k for k in ice_circuit.STRIPS)
 YEAR_ROUND_BLOCKS.update("krampus_"+k for k in krampus_data.TILES | krampus_data.gifts.PIECES)
+YEAR_ROUND_BLOCKS.update(civic_studies.PIECES)
 YEAR_ROUND_ITEMS = YEAR_ROUND_BLOCKS | SKIFFS | {"krampus_"+k for k in krampus_data.ITEMS} | SLEDS | {"tracked_snowbike_kit", "twin_ski_snowmobile_kit"}
 # The tall Witchlight uses the existing Witchlight lamp item.
 BLOCKS = MERIDIAN_BLOCKS | HOME_BLOCKS | TOWN_BLOCKS | WINTER_BLOCKS | SPRING_BLOCKS | YEAR_ROUND_BLOCKS | {"witchlight_boulevard_post"}

@@ -2,6 +2,8 @@
 
 ## December 4 — Winter requests and player reports
 
+- [x] [Meet the market](features/market-neighbors.md) adds 39 individual residents to the directory, directions, delivery news, relationships and 17 placeable study pieces. Existing towns keep their residents. Try `/neighbors`.
+
 See the [December workshop](features/december-workshop.md) and [first spell](features/jug-nouveau.md) instructions. These entries track local development.
 
 
@@ -908,14 +910,14 @@ behavior does not complete its checklist entry.
   portable copies from guards (crouch + use), and conversation pauses.
   See [town NPCs and wayfinding](features/town-npcs-and-wayfinding.md).
 - [ ] Owner review of NPC appearances, sign readability and map navigation.
-- [ ] NPC quality: daytime work, evening tavern gatherings and night rest, with
+- [x] [Market routines](features/market-neighbors.md) include daytime work, evening tavern gatherings and night rest, with
   posted shop hours and an always-available essential-trade fallback.
 - [x] Give seven town jobs [work animations with distinct actions and rests](features/rose-and-rye.md#town-movement), including kneading, tending flowers and watching the gates.
 - [x] Give the baker and innkeeper working food menus and update signs in new towns. See [Copper Kettle](features/copper-kettle.md).
-- [ ] Expand local dialogue about work, directions and recent events.
-- [ ] NPC quality: small civic commissions using Jugs and the existing contribution
+- [x] Expand local dialogue about work, directions and recent events.
+- [x] NPC quality: small civic commissions using Jugs and the existing contribution
   systems; rewards should introduce farming, technology and magic without gating them.
-- [ ] NPC quality: give repeated residents individual hairstyle/accessory variants
+- [x] NPC quality: give repeated residents individual hairstyle/accessory variants
   and relationships; preserve names, persistent identities and the approved Styx likeness.
 - [x] [Styx](features/vesper-garden.md) and [Current House](features/current-house.md) provide branch mentors with short, practical lessons using existing
   research and encyclopedia routes. Let Styx demonstrate botany/astronomy and a
@@ -923,10 +925,7 @@ behavior does not complete its checklist entry.
   second mandatory quest gate or a duplicate magic progression system.
 - [x] [Current House](features/current-house.md) provides one public workshop demonstrating connected technology
   and magic using existing machines, benches and encyclopedia guidance.
-- [ ] Design civic commissions, NPC routines and an outer player workshop/shop
-  district using existing currency and protection hooks. Plot ownership still
-  needs a design or compatible claim integration. These are proposals,
-  not implemented systems.
+- [ ] Design an outer player workshop and shop district using existing currency and protection hooks. Resolve plot ownership and claim integration. The [public commissions and resident routines](features/market-neighbors.md) are available locally.
 
 ## Selected technology completion queue — 14 October 2026
 

@@ -47,6 +47,7 @@ final class CoquetteDecor {
         var wool = Blocks.WOOL.pink();
         var wood = Blocks.SPRUCE_PLANKS;
         WinterMasonry.register();
+        MarketStudies.register();
         registerShops();
         // The Hollow souvenirs share placement, support and light behavior with the holiday collection.
         ChristmasFurnishings.register("krampus_toll_bell", wood, p -> new Chimes(p,2,1,2,14,16,14));
