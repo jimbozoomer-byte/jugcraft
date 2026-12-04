@@ -2031,6 +2031,8 @@ def main():
     # Separately authored importers also contribute to these shared resources;
     # preserve their enumerated additions after the final tag and atlas writers.
     owner_resource_patches.apply(phase='final')
+    import winter_furniture
+    winter_furniture.couch_ends(ASSETS)
     # Finished pharmacy maps own only their named items after the final shared model passes.
     import pharmacy_item_art
     pharmacy_item_art.write_all(write, ASSETS)
@@ -2058,6 +2060,14 @@ def main():
     christmas_guard_data.generate(write, ASSETS, RES / "data/jugcraft")
     import meridian_data
     meridian_data.generate(write, ASSETS, RES / "data/jugcraft")
+    import bluebell_data
+    bluebell_data.generate(write, ASSETS, RES / "data/jugcraft")
+    import ice_skiffs
+    ice_skiffs.generate(write, ASSETS, RES / "data/jugcraft")
+    import krampus_data
+    krampus_data.generate(write, ASSETS, RES / "data/jugcraft")
+    import winter_shops
+    winter_shops.generate(write, ASSETS, RES / "data/jugcraft")
     from generated_resource_cleanup import prune
     prune(RES, previous, WRITTEN_RESOURCES)
     # Include finished server recipes after removing obsolete generated recipes.

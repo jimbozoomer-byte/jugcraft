@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:terracotta",
+    "minecraft:purple_dye",
+    "minecraft:white_dye"
+  ],
+  "category": "building",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "result": {
+    "id": "jugcraft:bluebell_shingles",
+    "count": 4
+  }
+}

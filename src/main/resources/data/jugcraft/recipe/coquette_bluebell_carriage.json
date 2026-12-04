@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:cherry_planks",
+    "minecraft:iron_nugget",
+    "minecraft:light_blue_dye",
+    "minecraft:gold_nugget",
+    "minecraft:pink_wool"
+  ],
+  "category": "building",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "result": {
+    "id": "jugcraft:coquette_bluebell_carriage",
+    "count": 1
+  }
+}

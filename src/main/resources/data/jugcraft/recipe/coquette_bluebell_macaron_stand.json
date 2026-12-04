@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:sugar",
+    "minecraft:wheat",
+    "minecraft:pink_dye",
+    "minecraft:light_blue_dye",
+    "minecraft:gold_nugget",
+    "minecraft:clay_ball"
+  ],
+  "category": "building",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "result": {
+    "id": "jugcraft:coquette_bluebell_macaron_stand",
+    "count": 1
+  }
+}

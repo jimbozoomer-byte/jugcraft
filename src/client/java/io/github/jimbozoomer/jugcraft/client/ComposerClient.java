@@ -2,6 +2,7 @@ package io.github.jimbozoomer.jugcraft.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import io.github.jimbozoomer.jugcraft.concordance.Composing;
+import io.github.jimbozoomer.jugcraft.concordance.composer.OpenComposer;
 import io.github.jimbozoomer.jugcraft.concordance.compose.Draft;
 import io.github.jimbozoomer.jugcraft.concordance.compose.Grammar;
 import io.github.jimbozoomer.jugcraft.concordance.compose.Slot;
@@ -49,6 +50,10 @@ public final class ComposerClient {
 	}
 
 	static void register() {
+		ClientPlayNetworking.registerGlobalReceiver(OpenComposer.TYPE, (payload, context) -> {
+			Minecraft client = Minecraft.getInstance();
+			if (client.player != null && client.gui.screen() == null) open(client, null);
+		});
 		ClientPlayNetworking.registerGlobalReceiver(ComposerStatePayload.TYPE, (payload, context) -> received(payload));
 		ClientPlayNetworking.registerGlobalReceiver(ComposerResultPayload.TYPE, (payload, context) -> answered(payload));
 		// A composer belongs to the world it came from (forgotten on the client thread, at its next tick).

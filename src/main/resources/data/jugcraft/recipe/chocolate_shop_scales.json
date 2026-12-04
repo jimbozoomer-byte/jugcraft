@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jugcraft:chocolate_shop_dark",
+    "minecraft:gold_ingot",
+    "minecraft:iron_chain",
+    "minecraft:iron_nugget"
+  ],
+  "category": "building",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "result": {
+    "id": "jugcraft:chocolate_shop_scales",
+    "count": 1
+  }
+}

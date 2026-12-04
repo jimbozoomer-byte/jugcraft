@@ -79,6 +79,11 @@
     "jugcraft:diagonal_cavern_frosted_gingerbread_brick_wall",
     "jugcraft:diagonal_cavern_frosted_gingerbread_wall",
     "jugcraft:diagonal_cavern_gingerbread_brick_wall",
-    "jugcraft:diagonal_cavern_gingerbread_wall"
+    "jugcraft:diagonal_cavern_gingerbread_wall",
+    "jugcraft:ecology_snow_bricks",
+    "jugcraft:ecology_snow_brick_stairs",
+    "jugcraft:ecology_snow_brick_slab",
+    "jugcraft:ecology_snow_brick_wall",
+    "jugcraft:diagonal_ecology_snow_brick_wall"
   ]
 }

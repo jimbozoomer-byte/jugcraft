@@ -46,6 +46,38 @@ final class CoquetteDecor {
     static void register() {
         var wool = Blocks.WOOL.pink();
         var wood = Blocks.SPRUCE_PLANKS;
+        WinterMasonry.register();
+        registerShops();
+        // The Hollow souvenirs share placement, support and light behavior with the holiday collection.
+        ChristmasFurnishings.register("krampus_toll_bell", wood, p -> new Chimes(p,2,1,2,14,16,14));
+        ChristmasFurnishings.register("krampus_wreath", wood, p -> new Piece(p.noCollision(),Mount.WALL,2,0,12,14,16,16));
+        souvenir("letterbox",false,3,0,2,13,14,13);
+        souvenir("ledger",false,1,0,2,15,11,14);
+        souvenir("raven",false,3,0,2,13,13,14);
+        souvenir("spindle",false,1,0,3,15,13,13);
+        souvenir("imp",false,3,0,3,13,15,11);
+        souvenir("bent_fir",true,1,0,2,15,16,15);
+        souvenir("tower",true,2,0,2,14,16,14);
+        souvenir("candelabrum",true,1,0,4,15,15,12);
+        souvenir("king",false,3,0,3,13,16,13);
+        souvenir("sleigh",false,0,0,4,16,11,12);
+        souvenir("coal_sack",false,2,0,2,14,14,14);
+        piece("bluebell_theatre", wood, Mount.SURFACE, 0,0,4,16,16,12);
+        piece("bluebell_ballerina", wood, Mount.SURFACE, 3,0,3,13,16,13);
+        piece("bluebell_carriage", wood, Mount.SURFACE, 1,0,2,15,16,14);
+        piece("bluebell_polar_bear", wood, Mount.SURFACE, 2,0,3,14,15,13);
+        piece("bluebell_seal_pup", wood, Mount.SURFACE, 1,0,1,15,12,16);
+        piece("bluebell_piano", wood, Mount.SURFACE, 1,0,4,15,14,13);
+        piece("bluebell_macaron_stand", wood, Mount.SURFACE, 2,0,2,14,15,14);
+        piece("bluebell_cocoa_tray", wood, Mount.SURFACE, 1,0,1,15,8,15);
+        lamp("bluebell_porcelain_fir", Mount.SURFACE, 2,0,2,14,16,14);
+        lamp("bluebell_moon", Mount.BRANCH, 2,0,5,14,16,9);
+        piece("bluebell_snow_mobile", wood, Mount.BRANCH, 0,0,3,16,16,13);
+        lamp("bluebell_bells", Mount.BRANCH, 1,0,5,15,16,11);
+        piece("bluebell_stockings", wood, Mount.WALL, 1,0,12,15,16,17);
+        piece("bluebell_bunny_wreath", wood, Mount.WALL, 1,0,10,15,15,16);
+        piece("bluebell_cuckoo_chalet", wood, Mount.WALL, 2,0,11,14,16,16);
+        lamp("bluebell_toy_train", Mount.SURFACE, 1,0,4,15,14,11);
         piece("velvet_tree_bow", wool, Mount.WALL, 1, 1, 10, 15, 15, 16);
         piece("pearl_swag", wool, Mount.WALL, 0, 0, 10, 16, 14, 16);
         piece("ballet_stocking", wool, Mount.WALL, 1, 1, 10, 14, 16, 16);
@@ -90,6 +122,49 @@ final class CoquetteDecor {
         lamp("snow_cottage", Mount.SURFACE, 2,0,2,14,11,14);
         lamp("peppermint_lantern", Mount.SURFACE, 4,0,4,12,15,12);
         lamp("pearl_chandelier", Mount.BRANCH, 1,1,1,15,16,15);
+    }
+
+    private static void registerShops() {
+        shop("chocolate_shop_counter", Mount.SURFACE, false, 0,0,0,16,16,16);
+        shop("chocolate_shop_case", Mount.SURFACE, false, 0,0,0,16,16,16);
+        ChristmasFurnishings.register("chocolate_shop_chair", Blocks.SPRUCE_PLANKS, p -> new HomeInteriors.Chair(
+                p, 10, new double[]{1,0,2,15,10,14}, new double[]{1,10,12,15,15,15}));
+        shop("chocolate_shop_heart_box", Mount.SURFACE, false, 1,0,2,15,10,13);
+        shop("chocolate_shop_fountain", Mount.SURFACE, false, 1,0,1,15,16,15);
+        shop("chocolate_shop_bowl", Mount.SURFACE, false, 1,0,2,15,14,14);
+        shop("chocolate_shop_scales", Mount.SURFACE, false, 0,0,5,16,16,11);
+        shop("chocolate_shop_tins", Mount.SURFACE, false, 1,0,4,15,13,13);
+        shop("chocolate_shop_wafers", Mount.SURFACE, false, 3,0,3,13,15,13);
+        shop("chocolate_shop_fondue", Mount.SURFACE, false, 0,0,2,16,13,14);
+        shop("chocolate_shop_bars", Mount.SURFACE, false, 1,0,3,15,3,13);
+        shop("chocolate_shop_sign", Mount.WALL, false, 6,1,2,10,16,16);
+        shop("chocolate_shop_awning", Mount.WALL, false, 0,5,0,16,15,16);
+        shop("chocolate_shop_pendant", Mount.BRANCH, true, 3,1,3,13,16,13);
+        shop("chocolate_shop_till", Mount.SURFACE, true, 1,0,2,15,15,13);
+        shop("bluebell_counter", Mount.SURFACE, false, 0,0,0,16,16,16);
+        ChristmasFurnishings.register("bluebell_chair", Blocks.SPRUCE_PLANKS, p -> new HomeInteriors.Chair(
+                p, 10, new double[]{1,0,2,15,10,14}, new double[]{1,10,12,15,15,15}));
+        shop("bluebell_drummer", Mount.SURFACE, false, 3,0,3,13,16,13);
+        shop("bluebell_swan", Mount.SURFACE, false, 0,0,4,16,15,12);
+        shop("bluebell_dollhouse", Mount.SURFACE, true, 1,0,3,15,16,13);
+        shop("bluebell_globe", Mount.SURFACE, true, 1,0,3,15,16,13);
+        shop("bluebell_letters", Mount.SURFACE, false, 1,0,3,15,12,13);
+        shop("bluebell_parcels", Mount.SURFACE, false, 1,0,2,15,14,14);
+        shop("bluebell_crest", Mount.WALL, true, 3,1,11,13,14,16);
+        shop("bluebell_rail", Mount.WALL, false, 0,4,11,16,14,16);
+        shop("bluebell_reel", Mount.SURFACE, false, 0,0,2,16,9,12);
+        shop("bluebell_awning", Mount.WALL, false, 0,5,0,16,15,16);
+    }
+
+    private static void shop(String name, Mount mount, boolean lamp, double... bounds) {
+        ChristmasFurnishings.register(name, Blocks.SPRUCE_PLANKS, p -> {
+            if (mount != Mount.SURFACE) p.noCollision();
+            return lamp ? new Lamp(p,mount,bounds) : new Piece(p,mount,bounds);
+        });
+    }
+
+    private static void souvenir(String id, boolean lamp, double... bounds) {
+        shop("krampus_" + id, Mount.SURFACE, lamp, bounds);
     }
 
     private static void lamp(String name, Mount mount, double... bounds) {

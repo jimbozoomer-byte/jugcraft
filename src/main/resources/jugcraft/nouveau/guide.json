@@ -3,8 +3,8 @@
     "id": "start",
     "title": "Start a magical workshop",
     "icon": "nouveau_novice_spell_book",
-    "summary": "Craft a spellbook, an Imbuement Chamber, Source Gems and a Dominion Wand. Owning an instrument is enough to use it; the constellation editor presents its glyphs without a research prerequisite.",
-    "detail": "Sneak-use a spell instrument to compose. Choose delivery, effects and augments, then save. Casting spends Focus; workshop recipes spend shared Ley Charge. Source values from the original library are converted at 100 Source to one Ley Charge."
+    "summary": "Use a Novice Spell Book from your main hand while looking into open air. A blank book opens the Spell Composer. To edit a written book, sneak and use it. Choose Guide inside the Composer for a practice draft.",
+    "detail": "Try Self under Reach, Burst under Target and Conjure Magelight under Effect. Skip Refine. Read the preview, choose Inscribe, then close the screen and use the book normally. Capacity limits what fits. Casting spends personal Focus. Workshop machines use shared Ley Charge."
   },
   {
     "id": "source",

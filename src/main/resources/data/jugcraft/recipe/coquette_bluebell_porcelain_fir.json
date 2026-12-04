@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_sapling",
+    "minecraft:clay_ball",
+    "minecraft:light_blue_dye",
+    "minecraft:glowstone_dust"
+  ],
+  "category": "building",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "result": {
+    "id": "jugcraft:coquette_bluebell_porcelain_fir",
+    "count": 1
+  }
+}

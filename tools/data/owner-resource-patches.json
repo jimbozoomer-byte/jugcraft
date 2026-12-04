@@ -165872,13 +165872,26 @@
     {
       "file": "data/minecraft/tags/block/mineable/pickaxe.json",
       "phase": "final",
-      "provenance": "December 2 player-reported repair: the straight Ecology ice brick wall uses the same mining tool as its diagonal wall.",
+      "provenance": "Both winter masonry families take a pickaxe, including straight and diagonal walls.",
       "changes": [
         {
           "op": "append_values",
           "path": ["values"],
           "before": [],
-          "after": ["jugcraft:ecology_ice_brick_wall"]
+          "after": ["jugcraft:ecology_ice_brick_wall","jugcraft:ecology_ice_bricks","jugcraft:ecology_ice_brick_stairs","jugcraft:ecology_ice_brick_slab","jugcraft:diagonal_ecology_ice_brick_wall","jugcraft:ecology_snow_bricks","jugcraft:ecology_snow_brick_stairs","jugcraft:ecology_snow_brick_slab","jugcraft:ecology_snow_brick_wall","jugcraft:diagonal_ecology_snow_brick_wall"]
+        }
+      ]
+    },
+    {
+      "file": "data/minecraft/tags/block/mineable/shovel.json",
+      "phase": "final",
+      "provenance": "Snow masonry also takes a shovel, like snow blocks.",
+      "changes": [
+        {
+          "op": "append_values",
+          "path": ["values"],
+          "before": [],
+          "after": ["jugcraft:ecology_snow_bricks","jugcraft:ecology_snow_brick_stairs","jugcraft:ecology_snow_brick_slab","jugcraft:ecology_snow_brick_wall","jugcraft:diagonal_ecology_snow_brick_wall"]
         }
       ]
     }

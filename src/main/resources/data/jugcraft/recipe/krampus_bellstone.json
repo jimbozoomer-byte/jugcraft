@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "VV",
+    "VR"
+  ],
+  "key": {
+    "V": "minecraft:deepslate_bricks",
+    "R": "jugcraft:krampus_stolen_ribbon"
+  },
+  "result": {
+    "id": "jugcraft:krampus_bellstone",
+    "count": 4
+  }
+}

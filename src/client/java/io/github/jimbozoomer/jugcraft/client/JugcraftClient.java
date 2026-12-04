@@ -55,6 +55,8 @@ public final class JugcraftClient implements ClientModInitializer {
 		ApartmentTourScreen.register();
 		SnowVehicleRenderer.register();
 		HillSledRenderer.register();
+		IceSkiffRenderer.register();
+		WinterCourtRenderer.register();
 		LanternHillBoardScreen.register();
 		if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("iris")) {
 			io.github.jimbozoomer.jugcraft.client.compat.GeckoIrisCompat.register();

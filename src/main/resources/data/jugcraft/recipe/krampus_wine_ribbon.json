@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "VV",
+    "VR"
+  ],
+  "key": {
+    "V": "minecraft:red_wool",
+    "R": "jugcraft:krampus_stolen_ribbon"
+  },
+  "result": {
+    "id": "jugcraft:krampus_wine_ribbon",
+    "count": 4
+  }
+}

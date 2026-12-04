@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "found": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:krampus_stolen_ribbon"
+          }
+        ]
+      }
+    },
+    "known": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipes": [
+          "jugcraft:krampus_winter_seal"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "found",
+      "known"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "jugcraft:krampus_winter_seal"
+    ]
+  }
+}

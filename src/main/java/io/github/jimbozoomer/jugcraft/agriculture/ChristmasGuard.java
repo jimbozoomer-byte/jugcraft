@@ -2,6 +2,7 @@ package io.github.jimbozoomer.jugcraft.agriculture;
 
 import io.github.jimbozoomer.jugcraft.artillery.AutomatedDefense;
 import io.github.jimbozoomer.jugcraft.pets.Pets;
+import io.github.jimbozoomer.jugcraft.menagerie.RottenStorage;
 import java.util.EnumSet;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -108,7 +109,8 @@ public final class ChristmasGuard extends AbstractGolem {
 
     @Override public boolean canAttack(LivingEntity other) {
         return level() == other.level() && isWithinHome(position()) && isWithinHome(other.position())
-                && AutomatedDefense.hostile(other) && (!(other instanceof Mob mob) || Pets.owner(mob) == null)
+                && (other instanceof RottenStorage.HunterWolf wolf ? wolf.hunting() : AutomatedDefense.hostile(other))
+                && (!(other instanceof Mob mob) || Pets.owner(mob) == null)
                 && !isAlliedTo(other) && super.canAttack(other);
     }
 

@@ -48,7 +48,8 @@ public class ComposerScreen extends Screen {
         Identifier parsed = Identifier.tryParse(id);
         String name = Composition.shortName(id);
         if (parsed != null && parsed.getNamespace().equals("jugcraft"))
-            return Component.translatableWithFallback("ui.jugcraft.word." + name, name);
+            return name.startsWith("nouveau_") ? Component.translatableWithFallback("component.jugcraft." + name, name)
+                : Component.translatableWithFallback("ui.jugcraft.word." + name, name);
         return Component.translatableWithFallback("component." + (parsed == null ? "jugcraft." + name
             : parsed.getNamespace() + "." + parsed.getPath().replace('/', '.')), name);
     }
@@ -89,6 +90,8 @@ public class ComposerScreen extends Screen {
         mapW = sideX - x - 18; mapTop = y + 76; mapBottom = y + h - (paths ? 64 : 40);
         parts();
         if (!canStage(stage)) stage = has(Slot.DELIVERY) ? 1 : 0;
+        button("guide", x + w - 121, y + 11, 54, 18, ui("lesson.guide"), true,
+            () -> minecraft.gui.setScreen(new SpellLessonScreen(this)));
         button("back", x + w - 62, y + 11, 50, 18, ui("close"), true, () -> onClose());
         for (int i = 0; i < STAGES.length; i++) {
             int at = i, bw = (mapW - 8) / 4;

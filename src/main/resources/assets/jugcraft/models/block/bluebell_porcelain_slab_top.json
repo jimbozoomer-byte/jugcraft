@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "jugcraft:block/bluebell_porcelain",
+    "top": "jugcraft:block/bluebell_porcelain",
+    "side": "jugcraft:block/bluebell_porcelain"
+  }
+}

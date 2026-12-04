@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "jugcraft:block/bluebell_boards_slab"
+    },
+    "type=top": {
+      "model": "jugcraft:block/bluebell_boards_slab_top"
+    },
+    "type=double": {
+      "model": "jugcraft:block/bluebell_boards"
+    }
+  }
+}

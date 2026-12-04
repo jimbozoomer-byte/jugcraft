@@ -1,5 +1,7 @@
 package io.github.jimbozoomer.jugcraft.agriculture;
 
+import io.github.jimbozoomer.jugcraft.concordance.Authority;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -24,11 +26,7 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.Nullable;
 
-/**
- * The Pantry Shelf: an open oak cupboard with two shelves, for showing off jars of preserves
- * ({@link PantryShelfBlockEntity}). Use it holding a jar (or an empty Mason Jar) to put it up, three to a shelf; use it
- * with an empty hand to take down the last (holding anything else, nothing happens). Comparators read how full it is.
- */
+/** Two rows of three display positions. The hit is projected onto the rotated front of the shelf. */
 public class PantryShelfBlock extends BaseEntityBlock {
 	public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
 	private static final String MESSAGES = "message.jugcraft.pantry_shelf.";
@@ -48,14 +46,22 @@ public class PantryShelfBlock extends BaseEntityBlock {
 		return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
 	}
 
+	private static int slot(BlockState state, BlockPos pos, BlockHitResult hit) {
+		var local = hit.getLocation().subtract(net.minecraft.world.phys.Vec3.atCenterOf(pos));
+		Direction across = state.getValue(FACING).getClockWise();
+		double x = local.x * across.getStepX() + local.z * across.getStepZ();
+		return (local.y < 0 ? 3 : 0) + (x < -0.15 ? 0 : x > 0.15 ? 2 : 1);
+	}
+
 	@Override
 	protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand,
 			BlockHitResult hit) {
-		if (!PantryShelfBlockEntity.fits(stack)) {
+		if (stack.isEmpty()) {
 			return InteractionResult.TRY_WITH_EMPTY_HAND;
 		}
+		if (level instanceof ServerLevel server && !Authority.mayChange(server, player, pos)) return InteractionResult.FAIL;
 		if (!level.isClientSide() && level.getBlockEntity(pos) instanceof PantryShelfBlockEntity shelf) {
-			if (shelf.store(stack)) {
+			if (shelf.store(stack, slot(state, pos, hit))) {
 				stack.consume(1, player);
 				level.playSound(null, pos, SoundEvents.CHISELED_BOOKSHELF_INSERT, SoundSource.BLOCKS, 0.8F, 1.3F);
 				level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
@@ -71,8 +77,9 @@ public class PantryShelfBlock extends BaseEntityBlock {
 		if (!player.getMainHandItem().isEmpty()) {
 			return InteractionResult.PASS;
 		}
+		if (level instanceof ServerLevel server && !Authority.mayChange(server, player, pos)) return InteractionResult.FAIL;
 		if (!level.isClientSide() && level.getBlockEntity(pos) instanceof PantryShelfBlockEntity shelf) {
-			ItemStack jar = shelf.takeLast();
+			ItemStack jar = shelf.take(slot(state, pos, hit));
 			if (jar.isEmpty()) {
 				player.sendOverlayMessage(Component.translatable(MESSAGES + "empty"));
 			} else {

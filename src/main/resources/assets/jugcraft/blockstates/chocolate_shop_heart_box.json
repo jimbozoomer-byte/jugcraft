@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/chocolate_shop_heart_box",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "jugcraft:block/chocolate_shop_heart_box",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/chocolate_shop_heart_box",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/chocolate_shop_heart_box",
+      "y": 270
+    }
+  }
+}

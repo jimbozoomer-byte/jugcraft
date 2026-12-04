@@ -1,5 +1,26 @@
 # Jugcraft TODO
 
+## December 4 — Winter requests and player reports
+
+See the [December workshop](features/december-workshop.md) and [first spell](features/jug-nouveau.md) instructions. These entries track local development.
+
+
+- [x] Check ice and snow bricks, stairs, slabs and walls for effective tools, including diagonal connections. Straight ice walls had a local fix. Verify the whole families.
+- [x] Fix all Crafted couch arms on joins, splits and corners. Audit kitchen fronts in every direction, including sinks, cabinets and the Confection Oven.
+- [x] Make the Pantry Shelf an understandable six-position display for ordinary items. Keep existing preserves and saved contents.
+- [x] Have Toy Soldiers and Gingerbread Men intercept Hunter Wolves while protecting tame animals and respecting their posts.
+- [x] Reduce roaming Overworld surface pressure and make wild werewolves much rarer. Keep deliberate encounters available.
+- [x] Make creative inventory browsing and searches useful across the full catalog.
+- [x] Teach Jug Nouveau in game, including a worked first spell and help inside the Spell Composer.
+- [x] Model 15 light blue and pastel Girl Christmas decorations plus 15 coordinated building blocks.
+- [x] Expand the chocolate masonry collection with brickwork and related confectionery materials.
+- [x] Build ice racing boats with distinct, visible speed classes so track hosts can set a fair race pace.
+- [x] Build an optional [Krampus dimension](features/krampus-hollow.md) with a twisted Christmas landscape, hostile elves, places to explore, worthwhile rewards and a reliable route home.
+
+- [x] Add thirteen collectible Hollow decorations, a furnished toy shop and a chocolatier set with matching counters, chairs and lights.
+- [x] Build the optional Sugar Circuit and a searchable offline guide covering all 103 new placeable pieces.
+- [ ] Review the new sets, race handling and Hollow encounter balance with players before a future matched release.
+
 ## December 3 — Further modeling
 
 - [x] Assemble the optional [Winter Walk](features/winter-walk.md) exhibition with all 524 new craftable pieces. Existing builds stay in place.

@@ -1,4 +1,8 @@
 """Town, guild, bathhouse and seasonal registry entries used in resource validation."""
+import bluebell_data
+import winter_shops
+import krampus_data
+import ice_skiffs
 import christmas_furnishing_data
 import christmas_guard_data
 import christmas_toy_railway
@@ -40,8 +44,17 @@ TOWN_BLOCKS |= {
     "green_seam_crate", "patch_pane_lantern", "rope_bound_pile_sleeve", "riveted_knee_brace", "claim_tag_rail",
 }
 # These systems register directly from Jugcraft.onInitialize, independently of the feature switches.
+WINTER_BLOCKS.update(prefix+k for prefix,group in winter_shops.COLLECTIONS.items() for k in group)
+WINTER_BLOCKS.update("coquette_bluebell_"+k for k in bluebell_data.DECOR)
+for k,(_,shapes,_,_) in bluebell_data.TILES.items():
+    name=bluebell_data.tile_id(k)
+    WINTER_BLOCKS.add(name)
+    if shapes: WINTER_BLOCKS.update((name+"_stairs",name+"_slab"))
+    if k in bluebell_data.WALLED: WINTER_BLOCKS.add(name+"_wall")
+
+SKIFFS = {"ice_racing_boat_"+str(cc)+"cc" for cc in ice_skiffs.RACES}
 SLEDS = {"red_runner_sled", "wooden_toboggan", "standing_kicksled"}
-SNOW_VEHICLES = SLEDS | {"tracked_snowbike", "twin_ski_snowmobile"}
+SNOW_VEHICLES = SKIFFS | SLEDS | {"tracked_snowbike", "twin_ski_snowmobile"}
 YEAR_ROUND_BLOCKS = {
     *frosted_windows.FAMILIES, *(name + "_pane" for name in frosted_windows.FAMILIES),
     christmas_toy_railway.TRAIN, christmas_toy_railway.HOUSE,
@@ -50,7 +63,8 @@ YEAR_ROUND_BLOCKS = {
     "lantern_hill_slalom_flag", "lantern_hill_record_board", "snow_brick_mould", "snow_fort_wall",
     "snow_fort_corner", "snow_fort_tunnel", "snow_fort_battlement", "snow_fort_crawl_hatch",
 }
-YEAR_ROUND_ITEMS = YEAR_ROUND_BLOCKS | SLEDS | {"tracked_snowbike_kit", "twin_ski_snowmobile_kit"}
+YEAR_ROUND_BLOCKS.update("krampus_"+k for k in krampus_data.TILES | krampus_data.gifts.PIECES)
+YEAR_ROUND_ITEMS = YEAR_ROUND_BLOCKS | SKIFFS | {"krampus_"+k for k in krampus_data.ITEMS} | SLEDS | {"tracked_snowbike_kit", "twin_ski_snowmobile_kit"}
 # The tall Witchlight uses the existing Witchlight lamp item.
 BLOCKS = MERIDIAN_BLOCKS | HOME_BLOCKS | TOWN_BLOCKS | WINTER_BLOCKS | SPRING_BLOCKS | YEAR_ROUND_BLOCKS | {"witchlight_boulevard_post"}
 ITEMS = MERIDIAN_ITEMS | (BLOCKS - {"civic_gift_skirt", "witchlight_boulevard_post"}) | SPRING_KITS | WINTER_ITEMS | YEAR_ROUND_ITEMS | {

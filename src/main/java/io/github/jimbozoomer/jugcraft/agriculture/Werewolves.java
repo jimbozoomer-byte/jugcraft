@@ -28,7 +28,7 @@ import org.jspecify.annotations.Nullable;
 /**
  * Where werewolves ({@link Werewolf}) come from (fall addition 23), and what keeps them off: only on full-moon nights,
  * only in the Overworld's woods (biome tag {@code jugcraft:werewolf_haunts}). Every {@value #SPAWN_TICKS} ticks, for
- * each player, {@link #SPAWN_CHANCE} of the time the server looks at one spot {@value #MIN_DISTANCE} to
+ * each neighborhood, {@link #SPAWN_CHANCE} of the time the server looks at one spot {@value #MIN_DISTANCE} to
  * {@value #MAX_DISTANCE} blocks away in a loaded chunk; if it is open earth in werewolf country with no wolfsbane within
  * {@value #WARD_REACH} blocks, a werewolf steps out there, howling. Fewer than {@value #NEAR_CAP} may be near a player and
  * at most {@value #LEVEL_CAP} in the world; none come in peaceful, or while mobs don't spawn.
@@ -42,13 +42,13 @@ import org.jspecify.annotations.Nullable;
  * standing within {@value #WARD_REACH} blocks of a planted or potted one.
  */
 public final class Werewolves {
-	public static final int SPAWN_TICKS = 200;
-	public static final float SPAWN_CHANCE = 0.3F;
+	public static final int SPAWN_TICKS = 600;
+	public static final float SPAWN_CHANCE = 0.05F;
 	public static final int MIN_DISTANCE = 24;
 	public static final int MAX_DISTANCE = 40;
-	public static final int NEAR_CAP = 2;
-	public static final int NEAR_RANGE = 64;
-	public static final int LEVEL_CAP = 8;
+	public static final int NEAR_CAP = 1;
+	public static final int NEAR_RANGE = 112;
+	public static final int LEVEL_CAP = 4;
 	public static final int WARD_REACH = 6;
 	public static final String WOLFSBANE = "wolfsbane";
 	/** How long wolfsbane in suspicious stew poisons, in seconds. */
@@ -73,11 +73,21 @@ public final class Werewolves {
 				return;
 			}
 			int total = level.getEntities(JugcraftAgriculture.WEREWOLF, werewolf -> true).size();
-			for (ServerPlayer player : level.players()) {
+			// Rotate the representative so the same player doesn't get every attempt in a group.
+			var players = level.players();
+			if (players.isEmpty()) return;
+			int first = level.getRandom().nextInt(players.size());
+			var sampled = new java.util.ArrayList<BlockPos>();
+			for (int i = 0; i < players.size(); i++) {
+				ServerPlayer player = players.get((first + i) % players.size());
 				if (total >= LEVEL_CAP) {
 					return;
 				}
-				if (player.isAlive() && !player.isSpectator() && !player.isCreative() && level.getRandom().nextFloat() < SPAWN_CHANCE) {
+				if (!player.isAlive() || player.isSpectator() || player.isCreative()) continue;
+				BlockPos here = player.blockPosition();
+				if (sampled.stream().anyMatch(p -> p.distSqr(here) <= NEAR_RANGE * NEAR_RANGE)) continue;
+				sampled.add(here);
+				if (level.getRandom().nextFloat() < SPAWN_CHANCE) {
 					total += trySpawn(level, player.blockPosition(), level.getRandom());
 				}
 			}

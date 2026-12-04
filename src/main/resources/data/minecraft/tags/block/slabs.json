@@ -224,6 +224,12 @@
     {
       "id": "jugcraft:cottage_cranberry_slab",
       "required": false
-    }
+    },
+    "jugcraft:bluebell_porcelain_slab",
+    "jugcraft:bluebell_boards_slab",
+    "jugcraft:bluebell_shingles_slab",
+    "jugcraft:chocolate_shop_milk_slab",
+    "jugcraft:chocolate_shop_dark_slab",
+    "jugcraft:chocolate_shop_white_slab"
   ]
 }

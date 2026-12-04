@@ -65,7 +65,7 @@ KIND_PORTRAITS = {"familiar": "jugcraft:hearthling", "spirit": "", "construct": 
 # (tools/lairs.py LAIRS' display, as lair.jugcraft.<lair> says it, its "The" lower-cased mid-sentence) and a Planarium's
 # cells by the block's name (block.jugcraft.nouveau_planarium; the unit review, D8). check_roster holds it to
 # data/jugcraft/dimension.
-DIMENSIONS = {"jugcraft:meridian": "Meridian", "minecraft:overworld": "the Overworld", "minecraft:the_nether": "the Nether", "minecraft:the_end": "the End",
+DIMENSIONS = {"jugcraft:krampus_hollow": "Krampus Hollow", "jugcraft:meridian": "Meridian", "minecraft:overworld": "the Overworld", "minecraft:the_nether": "the Nether", "minecraft:the_end": "the End",
               **{f"{MOD}:{lair}": "t" + spec["display"][1:] if spec["display"].startswith("The ") else spec["display"]
                  for lair, spec in lairs.LAIRS.items()},
               f"{MOD}:nouveau_planarium": "a Planarium",

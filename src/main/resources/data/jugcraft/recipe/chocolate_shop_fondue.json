@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jugcraft:chocolate_shop_milk",
+    "minecraft:sweet_berries",
+    "minecraft:bowl",
+    "minecraft:cocoa_beans",
+    "minecraft:stick"
+  ],
+  "category": "building",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "result": {
+    "id": "jugcraft:chocolate_shop_fondue",
+    "count": 1
+  }
+}

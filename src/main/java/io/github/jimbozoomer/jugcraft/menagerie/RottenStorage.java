@@ -61,6 +61,8 @@ public final class RottenStorage {
     }
     public static final class HunterWolf extends Wolf {
         private UUID hunter;
+        // Spawn-egg wolves can be neutral. An escort on duty is hostile even between targets.
+        public boolean hunting() { return !isTame() && (hunter != null || getTarget() != null); }
         HunterWolf(EntityType<? extends Wolf> type,Level level){super(type,level);}
         @Override protected void customServerAiStep(ServerLevel level){
             super.customServerAiStep(level);

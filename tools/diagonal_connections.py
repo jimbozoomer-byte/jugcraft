@@ -72,6 +72,9 @@ JUGCRAFT_PANES += sorted(NEWEST_CONNECTIONS["pane"] | NEWEST_CONNECTIONS["bars"]
 DIAGONAL_WALL = "diagonal_{}"
 
 
+JUGCRAFT_WALLS += ["bluebell_porcelain_wall", "chocolate_shop_milk_wall", "chocolate_shop_dark_wall", "chocolate_shop_white_wall"]
+
+
 def all_walls():
     """(namespace, name) of every wall with a diagonal wall: vanilla's, then Jugcraft's."""
     return [("minecraft", name) for name in VANILLA_WALLS] + [(MOD, name) for name in JUGCRAFT_WALLS]
@@ -335,12 +338,7 @@ def write_all(write, assets_dir, minecraft_assets_dir):
             import sys
             write_wall(write, assets_dir, name, sys.modules[__name__])
             continue
-        low, tall = wall_arm_models(name)
-        write(models / f"{name}.json", {"parent": f"{namespace}:block/{name}_side", "elements": turned(own_elements(assets_dir, f"{namespace}:block/{name}_side")) if name in NEWEST_CONNECTIONS["wall"] and own_elements(assets_dir, f"{namespace}:block/{name}_side") else wall_arm()})
-        write(models / f"{name}_tall.json", {"parent": f"{namespace}:block/{name}_side_tall", "elements": turned(own_elements(assets_dir, f"{namespace}:block/{name}_side_tall")) if name in NEWEST_CONNECTIONS["wall"] and own_elements(assets_dir, f"{namespace}:block/{name}_side_tall") else wall_arm(16)})
-        write(assets_dir / "blockstates" / f"{DIAGONAL_WALL.format(name)}.json",
-              {"multipart": diagonal_wall(name, namespace) + diagonal_parts(low, True, {"tall": "false"})
-               + diagonal_parts(tall, True, {"tall": "true"})})
+        write_standard_wall(write, assets_dir, namespace, name)
     for name in jugcraft_fences():
         path = assets_dir / "blockstates" / f"{name}.json"
         state = _load(path)
@@ -380,3 +378,13 @@ def tags(tags):
     # treat them as walls.
     for _, name in all_walls():
         tags.add("block", "minecraft:walls", f"{MOD}:{DIAGONAL_WALL.format(name)}")
+
+
+def write_standard_wall(write, assets_dir, namespace, name):
+    models = assets_dir / "models" / "block" / "diagonal"
+    low, tall = wall_arm_models(name)
+    write(models / f"{name}.json", {"parent": f"{namespace}:block/{name}_side", "elements": turned(own_elements(assets_dir, f"{namespace}:block/{name}_side")) if name in NEWEST_CONNECTIONS["wall"] and own_elements(assets_dir, f"{namespace}:block/{name}_side") else wall_arm()})
+    write(models / f"{name}_tall.json", {"parent": f"{namespace}:block/{name}_side_tall", "elements": turned(own_elements(assets_dir, f"{namespace}:block/{name}_side_tall")) if name in NEWEST_CONNECTIONS["wall"] and own_elements(assets_dir, f"{namespace}:block/{name}_side_tall") else wall_arm(16)})
+    write(assets_dir / "blockstates" / f"{DIAGONAL_WALL.format(name)}.json",
+          {"multipart": diagonal_wall(name, namespace) + diagonal_parts(low, True, {"tall": "false"})
+           + diagonal_parts(tall, True, {"tall": "true"})})

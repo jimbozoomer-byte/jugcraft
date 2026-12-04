@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "jugcraft:block/chocolate_shop_neapolitan",
+    "top": "jugcraft:block/chocolate_shop_neapolitan",
+    "side": "jugcraft:block/chocolate_shop_neapolitan"
+  }
+}

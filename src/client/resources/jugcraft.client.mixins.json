@@ -5,6 +5,7 @@
     "BotanicalSoundMixin",
     "OwnerEnchantingScreenMixin",
     "CraftingScreenAccess",
+    "CreativeCatalogMixin",
     "JimtaRealmSkyMixin",
     "BloodMoonSkyMixin",
     "JimtaRealmSkyStateMixin",

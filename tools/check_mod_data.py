@@ -13812,6 +13812,10 @@ def check_acquisition(registered):
     # of #336, paid the old way, is not asked for any): the loot class its row names (an explicit path, as the Yeti
     # King's is lair/yeti/YetiKingLoot.java) rolls the table its pages describe, and that table gives what they say.
     tables_for = {key: set() for key in pages}
+    for key, routes in aq.hollow_sources().items():
+        tables_for[key] = {DATA / MOD / "loot_table" / f"{route}.json" for route in routes}
+        for missing in tables_for[key].difference(dropped.get(f"{MOD}:{key}", [])):
+            err(f"{missing.relative_to(DATA)} no longer gives {key} as described by its JEI page")
     for boss, info in aq.BOSSES.items():
         his, him = info["pronouns"]
         # Its trophy table: bosses/<its id>, or the row's own name for it (the Alpha Werewolf's is bosses/werewolf_alpha).
@@ -30121,7 +30125,10 @@ def check_encyclopedia(root, lang):
         source = text(ROOT / "src" / "client" / "java" / "io" / "github" / "jimbozoomer" / "jugcraft" / "mixin" / "client" / f"{mixin}.java")
         # Owner-requested recipe selector uses only left/top accessors, not encyclopedia rendering.
         recipe_accessor = mixin == "CraftingScreenAccess" and "@Accessor(\"leftPos\")" in source and "@Accessor(\"topPos\")" in source and "@Inject" not in source
-        if not recipe_accessor and re.search(r"@Mixin\([^)]*(InventoryScreen|AbstractContainerScreen|CreativeModeInventoryScreen|RecipeBook)", source):
+        # Creative filtering owns the vanilla search results. The encyclopedia must stay on Fabric events.
+        creative_filter = (mixin == "CreativeCatalogMixin" and "@Mixin(CreativeModeInventoryScreen.class)" in source
+                           and "refreshSearchResults" in source and "encyclopedia" not in source.lower())
+        if not (recipe_accessor or creative_filter) and re.search(r"@Mixin\([^)]*(InventoryScreen|AbstractContainerScreen|CreativeModeInventoryScreen|RecipeBook)", source):
             err(f"mixin/client/{mixin}.java: the encyclopedia's button needs no mixin on the inventory screens")
     if 'Jugcraft.id("encyclopedia/inventory_button")' not in client_files["EncyclopediaInventoryButton.java"] \
             or "textures/gui/sprites/encyclopedia/inventory_button.png" not in en.OWNER_FILES:
