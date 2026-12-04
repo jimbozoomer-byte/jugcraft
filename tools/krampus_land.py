@@ -49,7 +49,11 @@ def terrain(write, data):
     features=[[] for _ in range(11)]
     features[6]=["minecraft:ore_coal_upper","minecraft:ore_iron_middle","minecraft:ore_gold",
                  "minecraft:ore_redstone","minecraft:ore_diamond","minecraft:ore_lapis"]
-    features[9]=[KEY]
+    # Give the little discoveries first choice of clear ground, before trees and tents.
+    put("worldgen/feature",{"type":MOD+"lost_carols"},"lost_carols")
+    put("worldgen/placed_feature",{"feature":MOD+"lost_carols","placement":[
+        {"type":"minecraft:biome"}]},"lost_carols")
+    features[9]=[MOD+"lost_carols",KEY]
     features[10]=["minecraft:freeze_top_layer"]
     spawns={"monster":[{"type":MOD+"cinder_elf","count":3,"weight":8},
                        {"type":MOD+"bell_thief","count":1,"weight":4}],

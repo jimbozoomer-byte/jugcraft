@@ -49,3 +49,9 @@ def generate(write,data,lang):
     leaf("mantel","throne","A Very Full Mantel","Collect the four keeper figurines, Krampus, his wreath, his sleigh and his throne.",
          {k:have(k) for k in (*[h.effigy for h in HOUSES.values()],"king","wreath","sleigh","throne")},
          "crown","challenge",200)
+
+    from hollow_snowfall import GLOBES, FINALE
+    leaf("snowfall","sleigh_globe","Four Lost Carols","Find a musical snow globe in each of the four roadside caches. Copy each between two Black Marks before combining them.",
+         {k:have(k) for k in sorted(GLOBES-{FINALE})},"root","goal",120)
+    leaf("encore",FINALE,"An Encore Under the Lights","Combine the four globes around a Midnight Star. Use the result and stay within twelve blocks until the last note.",
+         {"concert":have(FINALE)},"snowfall","challenge",180)

@@ -22,6 +22,7 @@ See the [December workshop](features/december-workshop.md) and [first spell](fea
 - [x] Add thirteen collectible Hollow decorations, a furnished toy shop and a chocolatier set with matching counters, chairs and lights.
 - [x] Add [custom course tools](features/ice-racing.md) for player-built tracks, including editable 3D boundaries, overpasses, ordered timing gates and permanent per-course, per-class standings. Include all 115 placeable pieces in the offline guide.
 - [x] Expand [Krampus Hollow](features/krampus-hollow.md) with Sugarplum Theatre, Clockwork Fort, Hollow Waxworks, Crooked Depot, Blackpine Hall and camps. Give four roaming elf gangs uniforms, rally abilities and collectible standards.
+- [x] Scatter four Lost Carols sites through new Hollow terrain. Add sixteen collectibles, four tunes and a craftable concert globe that buffs nearby listeners.
 - [x] Build four invited keepers, phased ordinary and crowned Krampus fights, valuable strongboxes, reusable group gifts, a wearable crown, the rideable Aurora Hart and 60 more placeables. Add trail navigation, personal advancements and an illustrated offline collection guide.
 - [ ] Review the new sets, race handling and Hollow encounter balance with players before a future matched release. Check solo and group clear times, loot value and patrol spacing.
 

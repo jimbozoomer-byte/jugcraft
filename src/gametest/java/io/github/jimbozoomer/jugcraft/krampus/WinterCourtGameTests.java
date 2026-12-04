@@ -18,6 +18,41 @@ import net.minecraft.world.phys.Vec3;
 public final class WinterCourtGameTests {
     private static final String ARENA="jugcraft-test:tatterlace_arena";
 
+    @GameTest(structure=ARENA,maxTicks=210)
+    public void concertNeedsLastNoteAndNearbyListeners(GameTestHelper h) {
+        var w=h.getLevel();
+        var near=TestPlayers.survivor(h);
+        var far=TestPlayers.mock(h);
+        var pos=h.absolutePos(new BlockPos(16,2,18));
+        var center=Vec3.atCenterOf(pos);
+        near.setNoGravity(true);far.setNoGravity(true);
+        near.snapTo(center.add(4,0,0),0,0);
+        far.snapTo(center.add(10,0,10),0,0);
+        near.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
+        for (int i=0;i<5;i++) {
+            String name=new String[]{"aurora","village","fair","airship","sleigh"}[i];
+            var at=pos.east(i).north(i);
+            var block=net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(
+                io.github.jimbozoomer.jugcraft.Jugcraft.id("krampus_"+name+"_globe"));
+            w.setBlockAndUpdate(at.below(),Blocks.STONE.defaultBlockState());
+            w.setBlockAndUpdate(at,block.defaultBlockState());
+            var hit=new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(at),net.minecraft.core.Direction.UP,at,false);
+            for (int j=0;j<2;j++) w.getBlockState(at).useWithoutItem(w,near,hit);
+            h.assertTrue(w.getBlockState(at).getLightEmission()==14,"The melody lights the glass");
+        }
+        h.runAfterDelay(94,()->{
+            h.assertTrue(!near.hasEffect(MobEffects.HASTE),"No early bonus");
+            for (int i=1;i<5;i++) h.assertTrue(w.getBlockState(pos.east(i).north(i)).getLightEmission()==7,"Local carol has ended");
+        });
+        h.runAfterDelay(146,()->{
+            h.assertTrue(near.hasEffect(MobEffects.NIGHT_VISION) && near.hasEffect(MobEffects.SPEED)
+                && near.hasEffect(MobEffects.REGENERATION) && near.getEffect(MobEffects.HASTE).getAmplifier()==1,"Full concert bonus");
+            h.assertTrue(!far.hasEffect(MobEffects.HASTE),"Radius excludes the diagonal corner");
+            h.assertTrue(w.getBlockState(pos).getLightEmission()==7,"Concert came to rest");
+            h.succeed();
+        });
+    }
+
     @GameTest(structure=ARENA)
     public void warningGeometry(GameTestHelper h) {
         var origin=new Vec3(-17.5,97,31);

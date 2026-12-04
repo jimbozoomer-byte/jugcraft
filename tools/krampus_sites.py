@@ -286,5 +286,6 @@ def generate(data):
     dest.mkdir(exist_ok=True)
     from hollow_houses import HOUSES
     from blackpine_hall import hall
-    for name,fn in {"misfit_post":post,"ribbon_mill":mill,"silent_belfry":belfry,"blackpine_hall":hall,**HOUSES}.items():
+    from hollow_waysides import FINDS
+    for name,fn in {"misfit_post":post,"ribbon_mill":mill,"silent_belfry":belfry,"blackpine_hall":hall,**HOUSES,**FINDS}.items():
         (dest/(name+".nbt")).write_bytes(fn().encode())

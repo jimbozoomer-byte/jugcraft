@@ -45058,8 +45058,16 @@
       "key": "kings_ember"
     },
     {
+      "item": "jugcraft:krampus_airship_globe",
+      "key": "krampus_airship_globe"
+    },
+    {
       "item": "jugcraft:krampus_aurora_bridle",
       "key": "krampus_aurora_bridle"
+    },
+    {
+      "item": "jugcraft:krampus_balloon_model",
+      "key": "krampus_balloon_model"
     },
     {
       "item": "jugcraft:krampus_bent_fir",
@@ -45114,6 +45122,10 @@
       "key": "krampus_deer"
     },
     {
+      "item": "jugcraft:krampus_deer_bust",
+      "key": "krampus_deer_bust"
+    },
+    {
       "item": "jugcraft:krampus_dipper",
       "key": "krampus_dipper"
     },
@@ -45126,8 +45138,16 @@
       "key": "krampus_drum"
     },
     {
+      "item": "jugcraft:krampus_fair_globe",
+      "key": "krampus_fair_globe"
+    },
+    {
       "item": "jugcraft:krampus_false_stamp",
       "key": "krampus_false_stamp"
+    },
+    {
+      "item": "jugcraft:krampus_frost_lodge",
+      "key": "krampus_frost_lodge"
     },
     {
       "item": "jugcraft:krampus_gilt_bellstone",
@@ -45144,6 +45164,10 @@
     {
       "item": "jugcraft:krampus_harp",
       "key": "krampus_harp"
+    },
+    {
+      "item": "jugcraft:krampus_ice_garden",
+      "key": "krampus_ice_garden"
     },
     {
       "item": "jugcraft:krampus_imp",
@@ -45168,6 +45192,10 @@
     {
       "item": "jugcraft:krampus_letterbox",
       "key": "krampus_letterbox"
+    },
+    {
+      "item": "jugcraft:krampus_letters",
+      "key": "krampus_letters"
     },
     {
       "item": "jugcraft:krampus_living_wick",
@@ -45196,6 +45224,22 @@
     {
       "item": "jugcraft:krampus_parade_clock",
       "key": "krampus_parade_clock"
+    },
+    {
+      "item": "jugcraft:krampus_parcel_sack",
+      "key": "krampus_parcel_sack"
+    },
+    {
+      "item": "jugcraft:krampus_pavilion",
+      "key": "krampus_pavilion"
+    },
+    {
+      "item": "jugcraft:krampus_pony",
+      "key": "krampus_pony"
+    },
+    {
+      "item": "jugcraft:krampus_postal_rook",
+      "key": "krampus_postal_rook"
     },
     {
       "item": "jugcraft:krampus_raven",
@@ -45234,12 +45278,20 @@
       "key": "krampus_runners_colors"
     },
     {
+      "item": "jugcraft:krampus_skates",
+      "key": "krampus_skates"
+    },
+    {
       "item": "jugcraft:krampus_skull",
       "key": "krampus_skull"
     },
     {
       "item": "jugcraft:krampus_sleigh",
       "key": "krampus_sleigh"
+    },
+    {
+      "item": "jugcraft:krampus_sleigh_globe",
+      "key": "krampus_sleigh_globe"
     },
     {
       "item": "jugcraft:krampus_slippers",
@@ -45262,12 +45314,20 @@
       "key": "krampus_stars_colors"
     },
     {
+      "item": "jugcraft:krampus_stocking_boot",
+      "key": "krampus_stocking_boot"
+    },
+    {
       "item": "jugcraft:krampus_stolen_ribbon",
       "key": "krampus_stolen_ribbon"
     },
     {
       "item": "jugcraft:krampus_throne",
       "key": "krampus_throne"
+    },
+    {
+      "item": "jugcraft:krampus_tickets",
+      "key": "krampus_tickets"
     },
     {
       "item": "jugcraft:krampus_tins_colors",
@@ -45316,6 +45376,10 @@
     {
       "item": "jugcraft:krampus_vigil",
       "key": "krampus_vigil"
+    },
+    {
+      "item": "jugcraft:krampus_village_globe",
+      "key": "krampus_village_globe"
     },
     {
       "item": "jugcraft:krampus_wax_mask",

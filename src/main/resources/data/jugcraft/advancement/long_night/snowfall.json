@@ -1,0 +1,62 @@
+{
+  "display": {
+    "icon": {
+      "id": "jugcraft:krampus_sleigh_globe"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.jugcraft.long_night.snowfall.title"
+    },
+    "description": {
+      "translate": "advancements.jugcraft.long_night.snowfall.description"
+    }
+  },
+  "criteria": {
+    "airship_globe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:krampus_airship_globe"
+          }
+        ]
+      }
+    },
+    "fair_globe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:krampus_fair_globe"
+          }
+        ]
+      }
+    },
+    "sleigh_globe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:krampus_sleigh_globe"
+          }
+        ]
+      }
+    },
+    "village_globe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:krampus_village_globe"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "jugcraft:long_night/root",
+  "rewards": {
+    "experience": 120
+  }
+}

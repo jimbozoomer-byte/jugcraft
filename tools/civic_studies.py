@@ -286,7 +286,7 @@ def generate(write,assets,data):
         write(assets/f"blockstates/{name}.json",{"variants":{"facing="+f:{"model":loc,"y":y} for f,y in FACING_Y.items()}})
         write(assets/f"items/{name}.json",{"model":{"type":"minecraft:model","model":loc}})
         write(data/f"loot_table/blocks/{name}.json",{"type":"minecraft:block","pools":[{"rolls":1,
-            "conditions":[{"condition":"minecraft:survives_explosion"}],"entries":[{"type":"minecraft:item","name":item}]}]})
+            "condition":{"type":"minecraft:survives_explosion"},"entries":[{"type":"minecraft:item","name":item}]}]})
         write(data/f"recipe/{name}.json",{"type":"minecraft:crafting_shaped","category":"misc",
             "pattern":[" S ","FB ","PPP"],"key":{"S":"minecraft:"+ingredient,"F":"minecraft:feather",
             "B":"minecraft:book","P":"#minecraft:planks"},"result":{"id":item}})

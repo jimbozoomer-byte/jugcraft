@@ -81,16 +81,30 @@ Use the bridle on clear solid ground where you can build. The **Aurora Hart** ar
 
 ## Bringing the Hollow home
 
-The expansion adds **60 placeable items** to the original 25. There are 12 new building materials, four reusable masks, 24 local miniatures, four keeper figures, a throne, eleven camp pieces and four standards. Search for Krampus Hollow in Creative or inspect sources and recipes in JEI.
+The expansion adds **77 placeable items** to the original 25. There are 12 new building materials, four reusable masks, 24 local miniatures, four keeper figures, a throne, eleven camp pieces, four standards, sixteen roadside finds and a concert globe. Search for Krampus Hollow in Creative or inspect sources and recipes in JEI.
 
 ![Four local miniatures and the four keeper figurines](../images/long-night/souvenirs.jpg)
 
-To share a find, place a qualifying souvenir between two Black Marks in a horizontal row. The recipe returns two copies. It works on the nine original workshop souvenirs, all 24 local miniatures and four gang standards. Win another encounter for extra boss trophies.
+To share a find, place a qualifying souvenir between two Black Marks in a horizontal row. The recipe returns two copies. It works on the nine original workshop souvenirs, all 24 local miniatures, four gang standards and the sixteen roadside finds. Win another encounter for extra boss trophies.
+
+## Lost Carols
+
+Look between the marked landmarks. A **fallen sleigh**, **shattered snow globe**, **stranded mail balloon** and **silent carousel** can turn up in forest clearings. They are small discoveries you find by sight. Look inside each barrel for a musical globe, another local collectible, four Black Marks, ribbons and supplies. You can also take the little decorations on display.
+
+![Four clearings in freshly generated terrain](../images/long-night/carols.jpg)
+
+Each row below belongs to one clearing. Place a globe and use it with an empty hand to hear its tune. **Copy the four globes before combining them** if you want to keep a full set.
+
+![Each song globe beside its three souvenirs](../images/long-night/globes.jpg)
+
+Put a Midnight Star in the center of a crafting table. Surround it with the sleigh above, village left, balloon right and carousel below. This consumes all five ingredients. Play the **Aurora Concert Globe** and stay within 12 blocks through the final note for five minutes of Speed, Night Vision and Haste II, plus a short burst of Regeneration.
+
+![Aurora Concert Globe](../images/long-night/concert.jpg)
 
 ## Save compatibility and development
 
 * Use matching mod builds on client and server. Structure generation must be enabled. **New buildings and camps appear in newly generated terrain.** Already explored terrain and player builds stay intact. Travel farther if an old region predates the new sites. Back up before any upgrade. Keep the mod installed while saves depend on this dimension.
 * The Java `krampus` package handles travel, patrols and encounters. `WinterRite` shares geometry with the client warning effect. `menagerie/AuroraHart` reuses mount ownership and cargo. No independent player progression database is required.
 * `tools/krampus_data.py` joins the art, recipes, loot and advancements. `krampus_land.py`, `krampus_sites.py`, `hollow_houses.py` and `blackpine_hall.py` author terrain and rotated sites. Keep the spacing and exclusion checks when changing footprints.
-* Run `python tools/test_hollow_houses.py` and the dedicated `WinterCourtGameTests`. Client fixtures are `HollowClientTests`, `HollowPatrolClientTests`, `LongNightClientTests` and `AuroraHartClientTests`. Use the isolated private desktop runner for client checks.
+* Run `python tools/test_hollow_houses.py` and the dedicated `WinterCourtGameTests`. Client fixtures are `HollowClientTests`, `HollowPatrolClientTests`, `LongNightClientTests`, `AuroraHartClientTests` and `LostCarolsClientTests`. Use the isolated private desktop runner for client checks.
 * `python tools/long_night_guide.py OUTPUT.html CAPTURE_DIR ...` makes the offline illustrated guide. Pass original and new Minecraft screenshot directories. The last capture with a matching name wins. The checklist stays in the reader's browser. Advancements are the in-game record.

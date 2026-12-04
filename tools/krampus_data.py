@@ -10,6 +10,7 @@ import hollow_registry as reg
 import hollow_treasury as treasury
 import hollow_lords
 import hollow_journey
+import hollow_snowfall as snowfall
 
 TILES = {"wine_ribbon":"Mulled Ribbon", "ash_mint":"Ash Peppermint","black_icing":"Black Icing Shingles",
          "mourning_planks":"Mourning Fir Planks","black_parcel":"Coal Parcel","plum_parcel":"Damson Parcel",
@@ -54,6 +55,10 @@ for k,(_,_,mat) in treasury.CAMP.items():
 # One example teaches the pattern. Pay two marks for each additional copy.
 COPIES={k for group in (*treasury.SETS.values(),*gifts.GROUPS.values()) for k in group}
 COPIES.update(bands.FLAGS)
+COPIES.update(snowfall.PIECES.keys()-{snowfall.FINALE})
+RECIPES[snowfall.FINALE]=([" S ","VMA"," F "],dict(S="!sleigh_globe",V="!village_globe",M="!midnight_star",A="!airship_globe",F="!fair_globe"),1)
+MESSAGES.update(finds="Off the trails, look for a fallen sleigh, broken glass dome, mail balloon and silent carousel. Collect their musical snow globes. Copy one between two Black Marks before crafting the Aurora Concert Globe.",
+                encore="Aurora encore   •   Speed, Haste II and night vision for five minutes, plus a short heal.")
 for k in sorted(COPIES):
     RECIPES[k]=(["MVM"],dict(M="!black_mark",V="!"+k),2)
 
@@ -134,6 +139,7 @@ def generate(write,assets,data):
         if name in treasury.CAMP:hint="!black_mark"
         if name in COPIES:hint="!"+name
         if name=="royal_seal":hint="!winter_seal"
+        if name==snowfall.FINALE:hint="!midnight_star"
         for h in reg.HOUSES.values():
             if name==h.favor:hint="!"+h.token
         write(data/f"advancement/recipes/krampus/{key}.json",{"parent":"minecraft:recipes/root",
@@ -193,6 +199,12 @@ def generate(write,assets,data):
     write(data/"loot_table/chests/cinder_camp.json",{"type":"minecraft:chest","pools":[
         pool("!stolen_ribbon 2"),pool("!black_mark 2"),pool("baked_potato 5","golden_carrot 3","bread 5"),
         pool("iron_ingot 5","emerald 2","gold_ingot 3"),pool("torch 10","packed_ice 3","bell"),pool("!wayfinder")]})
+    for site,(_,pieces) in snowfall.SITES.items():
+        globe,*trinkets=pieces
+        write(data/f"loot_table/chests/{site}.json",{"type":"minecraft:chest","pools":[
+            pool("!"+globe),pool(*("!"+k for k in trinkets)),pool("!black_mark 4"),pool("!stolen_ribbon 2"),
+            pool("diamond 2","gold_block","emerald_block","echo_shard 2"),
+            pool("golden_apple 2","experience_bottle 12","golden_carrot 8","amethyst_shard 16")]})
     hollow_journey.generate(write,data,lang)
     write(path,lang)
     path.write_text(json.dumps(lang,ensure_ascii=False,indent=2)+"\n",encoding="utf8")

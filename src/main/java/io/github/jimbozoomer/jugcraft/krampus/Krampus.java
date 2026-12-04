@@ -42,6 +42,7 @@ public final class Krampus {
 
     public static void register() {
         Registry.register(BuiltInRegistries.FEATURE_TYPE,Jugcraft.id("crooked_grove"),CrookedGrove.CODEC);
+        Registry.register(BuiltInRegistries.FEATURE_TYPE,Jugcraft.id("lost_carols"),LostCarols.CODEC);
         for (String id : new String[]{"wine_ribbon","ash_mint","black_icing","mourning_planks","black_parcel","plum_parcel"})
             tile(id,Blocks.SPRUCE_PLANKS,0);
         for (String id : new String[]{"bellstone","gilt_bellstone","cloven_tiles","winter_ledger"})

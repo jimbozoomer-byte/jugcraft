@@ -17,6 +17,43 @@ DIRECTIONS=[(0,-1),(0,1),(-1,0),(1,0)]
 
 
 class Houses(unittest.TestCase):
+    def test_four_lost_carols(self):
+        import hollow_waysides as ways
+        import hollow_snowfall as art
+        self.assertEqual(set(art.SITES),set(ways.FINDS))
+        for site,build in ways.FINDS.items():
+            with self.subTest(site=site):
+                scene=build()
+                cells=scene.cells
+                floor=set(ways.octagon(6,3))
+                self.assertEqual({(x,z) for x,y,z in cells if y==0},floor)
+                self.assertTrue(all((x,z) in floor and y>=0 for x,y,z in cells))
+                self.assertEqual([v[1] for v in cells.values() if v[1]],[site])
+                self.assertEqual((DATA/f"structure/{site}.nbt").read_bytes(),scene.encode())
+                globe,*models=art.SITES[site][1]
+                for key in models:
+                    positions=[pos for pos,(name,_) in cells.items() if name.startswith("!"+key+"[")]
+                    self.assertEqual(len(positions),1,key)
+                    x,y,z=positions[0]
+                    self.assertIn((x,y-1,z),cells)
+                chest=json.loads((DATA/f"loot_table/chests/{site}.json").read_bytes())
+                self.assertEqual(chest["pools"][0]["entries"],[{"type":"minecraft:item","name":"jugcraft:krampus_"+globe}])
+                for key in [globe,*models]:
+                    self.assertEqual(data.RECIPES[key],(["MVM"],{"M":"!black_mark","V":"!"+key},2))
+        self.assertEqual(set(data.RECIPES[art.FINALE][1].values()),{"!"+k for k in art.GLOBES-{art.FINALE}}|{"!midnight_star"})
+        self.assertNotIn(art.FINALE,data.COPIES)
+
+    def test_crystal_and_collectibles(self):
+        import hollow_snowfall as art
+        from PIL import Image
+        for key,(_,fn) in art.PIECES.items():
+            for part in fn():
+                self.assertTrue(all(0<=lo<hi<=16 for lo,hi in zip(part["from"],part["to"])),key)
+        for band in ("foot","middle","top","lid"):
+            with Image.open(ASSETS/f"textures/block/hollow/crystal_{band}.png") as im:
+                self.assertEqual(im.getchannel("A").getextrema(),(0,255))
+                self.assertEqual(im.getpixel((16,16))[3],0)
+
     def test_walk_from_the_snow_to_both_rewards(self):
         for name,build in {**homes.HOUSES,"blackpine_hall":blackpine_hall.hall}.items():
             with self.subTest(name=name):

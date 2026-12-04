@@ -26,6 +26,7 @@ record CrookedGrove() implements Feature {
     }
 
     @Override public boolean place(WorldGenLevel world, ChunkGenerator generator, RandomSource random, BlockPos start) {
+        if (LostCarols.clearing(world.getSeed(),start)) return false;
         if (!ground(world.getBlockState(start.below()))) return false;
         // A structure reference can cover a whole hillside. Reserve the actual masonry and
         // entrance apron instead. The shape check below also keeps branches out of walls.

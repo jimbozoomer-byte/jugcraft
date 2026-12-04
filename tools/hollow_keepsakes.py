@@ -4,6 +4,7 @@ from home_art import color, noise, paint
 from blush_art import bar as b, cut, disk, mesh
 from model_writer import FACING_Y
 import hollow_treasury as treasury
+import hollow_snowfall as snowfall
 
 # Common dark grounds, small bright silhouettes, warm rims on the red wax and old brass.
 RAMPS = {
@@ -200,6 +201,7 @@ PIECES={k:v for group in GROUPS.values() for k,v in group.items()}
 PIECES.update(treasury.ALL)
 from hollow_bands import FLAGS
 PIECES.update(FLAGS)
+PIECES.update(snowfall.PIECES)
 PIECES["coal_sack"]=("Sack of Naughty Coal",coal_sack)
 LIGHTS={"bent_fir","tower","candelabrum"} | treasury.LIGHTS
 
@@ -210,6 +212,7 @@ def generate(write,assets,data,labels):
         def shade(x,y):
             return colors[min(3,(noise(x//2,y//2)+noise(x,y))//51)]
         save_rgba(paint(16,shade),assets/f"textures/block/hollow/{key}.png")
+    snowfall.glass(assets)
     for k,(title,fn) in PIECES.items():
         name="krampus_"+k
         labels["block.jugcraft."+name]=title
@@ -219,6 +222,10 @@ def generate(write,assets,data,labels):
             for mat in model["textures"].keys()-{"particle"}:
                 model["textures"][mat]="jugcraft:block/hollow/"+("bronze" if mat=="flame" and k in LIGHTS and not lit else mat)
             model["textures"]["particle"]="jugcraft:block/hollow/wine"
+            if k in snowfall.GLOBES:
+                for part in model["elements"]:
+                    if any(f["texture"] in ("#ice","#flame") or f["texture"].startswith("#crystal_") for f in part["faces"].values()):
+                        part["light_emission"]=9
             if lit:
                 for part in model["elements"]:
                     if any(f["texture"]=="#flame" for f in part["faces"].values()):part["light_emission"]=12

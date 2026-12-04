@@ -37,7 +37,7 @@ dialog::backdrop{background:#0b0710d9}dialog .split{grid-template-columns:.8fr 1
 footer{padding:28px 0 56px;color:var(--dim);font-size:.85rem}
 @media(max-width:800px){.split,dialog .split,.intro{grid-template-columns:1fr}.hero:before{background:linear-gradient(0deg,#211326 8%,#211326ef 45%,transparent 85%),var(--cover) center top/auto 67% no-repeat}.hero{padding-top:200px}header{position:static}header>div{padding:12px 0;gap:5px}nav{gap:14px}nav a{padding:2px 0}section{padding:32px 0}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card span{overflow-wrap:anywhere;padding:10px;font-size:.88rem}dialog img{max-width:220px;margin:auto}.intro{gap:18px}}
 </style></head>
-<body><header><div><a href="#top" class="brand"><b>✦</b> JUGCRAFT</a><nav aria-label="Expedition"><a href="#trails">Trails</a><a href="#king">Krampus</a><a href="#gifts">Gear</a><a href="#collection">Collection</a></nav></div></header>
+<body><header><div><a href="#top" class="brand"><b>✦</b> JUGCRAFT</a><nav aria-label="Expedition"><a href="#trails">Trails</a><a href="#carols">Carols</a><a href="#king">Krampus</a><a href="#gifts">Gear</a><a href="#collection">Collection</a></nav></div></header>
 <main id="top">
 <div class="hero" id="hero"><div class="eyebrow">Winter expedition &nbsp; / &nbsp; Krampus Hollow</div><h1>The Long<br>Night</h1><p>Follow the stolen ribbons through eight winter landmarks. Challenge four keepers and bring home the northern lights.</p><a class="btn primary" href="#trails">Choose a trail ↓</a></div>
 <section class="intro" aria-label="Travel basics">
@@ -49,6 +49,12 @@ footer{padding:28px 0 56px;color:var(--dim);font-size:.85rem}
 <p>Each keeper answers a Stolen Ribbon offered to the local mask. Use an empty hand on the stone for a hint. Bring a party for the harder fights.</p>
 <div id="stops" class="route"></div><div class="split"><figure><img id="view" class="land" alt=""><div id="views" class="route"></div></figure><div id="place" aria-live="polite"></div></div></section>
 <section class="split"><div><div class="eyebrow">Between the halls</div><h2>Four rival patrols</h2><p>A bell means the captain just rallied the gang. Red Peppermint Runners sprint. Blue Tins resist damage. The gold Ember Choir heals. Purple Plum Stars gain extra hearts. Bell Thieves can join any crew. Defeat the captain for the matching display standard.</p><p>Striped tents shelter a barrel with a compass and supplies. In each keeper hall, look high for a barrel on embossed brass. Each strongbox has two ancient debris, eight marks and two more prizes.</p></div><figure><img id="camp" class="land" alt=""><div id="crews" class="route"></div></figure></section>
+<section id="carols"><div class="eyebrow">Off the marked trails</div><h2>Four lost carols</h2>
+<p>Watch the gaps between halls in fresh terrain. Each scene hides a barrel with a musical globe, four Black Marks, ribbons, valuables and another souvenir. Pick up the other miniatures on display. Play a globe with an empty hand.</p>
+<div class="route" id="finds"></div><div class="split"><figure><img id="find" class="land" alt=""></figure>
+<div><h3 id="findTitle"></h3><p id="hint"></p><div id="findItems" class="route"></div>
+<p>Copy each globe between two Black Marks. Arrange one of each around a Midnight Star. Stay within twelve blocks for the final chord.</p>
+<button class="primary" id="encore">Make the Aurora Concert Globe</button></div></div></section>
 <section id="king"><div class="eyebrow">Blackpine Hall &nbsp; / &nbsp; Silent Belfry</div><h2>Listen for the third bell</h2>
 <div class="split"><img id="boss" class="land" alt="Krampus in his hall"><div><h3>Ordinary seal</h3><p>Use a <a href="#gifts" data-open="winter_seal">Seal of the Long Night</a> on Gilt Bellstone. Krampus starts at 360 health solo. Each extra nearby survival player adds 80 health, up to four extra players.</p><p>The marks stay where they first appear. Move before they turn red. For the hollow ring, run inside the small circle or past the large one. Solid cover breaks his line of sight. Expect reinforcements as his health falls.</p><p>Every victory earns netherite, diamonds, a trophy and a Rimeheart. Make a <a href="#gifts" data-open="midnight_star">Midnight Star</a> for your off hand.</p></div></div>
 <div class="split" style="margin-top:32px"><div><h3>The crowned fight</h3><p>Combine all four tokens with an ordinary seal to make the <a href="#gifts" data-open="royal_seal">Seal of the Four Houses</a>. The king starts at 520 health solo. He calls three waves and his final bells come faster.</p><p>Each victory adds a wearable crown, a miniature throne, two more netherite ingots and <strong>one Aurora Bridle for the group</strong>.</p><p>Use the bridle on open ground. Your saddled Hart can cross powder snow, carry a chest and recover health from golden carrots. Ride empty-handed and manage it in <code>/pets</code>.</p></div><img id="hart" class="land" alt="Aurora Hart with branching mint antlers"></div></section>
@@ -128,6 +134,16 @@ function patrol(i){
  $('camp').alt=i?'The '+crews[i][1]+' patrol and its captain':'A striped patrol camp in the snow'
  $('crews').replaceChildren(...crews.map((v,k)=>button(v[1],i===k,()=>patrol(k))))
 }
+const clues=['Climb the steps into the sleigh. Look beside the driver’s seat.','Enter through the break in the glass. Search the little chalet.','Board the basket and look under the model balloon.','Look at the foot of the center pole, behind the front pony.']
+function discovery(i){
+ const p=data.carols[i]
+ $('finds').replaceChildren(...data.carols.map((v,j)=>button(v.title,i===j,()=>discovery(j))))
+ $('find').src=data.art[p.photo];$('find').alt=p.title
+ $('findTitle').textContent=p.title;$('hint').textContent=clues[i]
+ $('findItems').replaceChildren(...[p.globe,...p.pieces].map(k=>{let b=el('button',all.get(k).title);b.onclick=()=>openItem(k);return b}))
+}
+$('encore').onclick=()=>openItem('aurora_globe')
+discovery(0)
 patrol(1);$('boss').src=data.art.krampus;$('hart').src=data.art.hart_hall
 $('gear').replaceChildren(...data.gear.map(card))
 for(const g of new Set(data.cards.map(v=>v.group)))$('group').add(new Option(g,g))

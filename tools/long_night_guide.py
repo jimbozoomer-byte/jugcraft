@@ -68,6 +68,12 @@ def recipe(k):
 
 
 def source(k):
+    from hollow_snowfall import SITES, GLOBES, FINALE
+    if k==FINALE:return "Lost carols","Copy your four globes before crafting. Play the concert with an empty hand. Finish within twelve blocks for five minutes of Speed, Haste II and night vision, plus a short heal."
+    for site,(title,pieces) in SITES.items():
+        if k in pieces:
+            tip="Its barrel always contains this musical snow globe. Use an empty hand to play it." if k in GLOBES else "Look for the miniature on display or as the extra souvenir in the barrel."
+            return title,"Explore the snowy gaps between halls for "+title+". "+tip
     for site,h in reg.HOUSES.items():
         if k==h.altar:return h.title,"Pick up this invitation stone in "+h.title+". Offer a Stolen Ribbon there or move the stone somewhere else in the Hollow."
         if k==h.effigy:return h.title,"Defeat "+h.title_lord+" for this guaranteed figurine."
@@ -114,7 +120,9 @@ def build(folders,out):
         art[k]=picture(ASSETS/f"textures/item/krampus_{k}.png","icon") if k!="long_night_crown" else picture(shots["royal"])
         gear.append(dict(key=k,title=name("jugcraft:krampus_"+k),tip=data.HINTS[k],recipe=recipe(k)))
     for k in ("hart_hall","camp1","royal","crew_runners","crew_tins","crew_choir","crew_stars"):photo(k)
-    payload=json.dumps(dict(art=art,places=places,cards=cards,gear=gear),ensure_ascii=False).replace("</","<\\/")
+    from hollow_snowfall import SITES
+    carols=[dict(photo=photo(key),title=title,globe=next(iter(pieces)),pieces=list(pieces)[1:]) for key,(title,pieces) in SITES.items()]
+    payload=json.dumps(dict(art=art,places=places,cards=cards,gear=gear,carols=carols),ensure_ascii=False).replace("</","<\\/")
     template=Path(__file__).with_suffix(".html").read_text(encoding="utf8")
     out.parent.mkdir(parents=True,exist_ok=True)
     out.write_text(template.replace("/*PAYLOAD*/null",payload),encoding="utf8")

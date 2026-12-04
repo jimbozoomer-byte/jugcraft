@@ -383,6 +383,10 @@ def hollow_sources():
     sources["wayfinder"]={"chests/cinder_camp"}
     from hollow_bands import FLAGS
     for key in FLAGS:sources[key]={"blocks/krampus_"+key}
+    from hollow_snowfall import SITES
+    for site,(_,pieces) in SITES.items():
+        for key in pieces:sources[key]={"blocks/krampus_"+key,"chests/"+site}
+        for key in ("black_mark","stolen_ribbon"):sources[key].add("chests/"+site)
     sources["throne"]={"blocks/krampus_throne"}
     for k in ("vigil","lantern","parade_clock","rose_cloche"):sources[k].add("chests/blackpine_hall")
     return {"krampus_" + key: routes for key, routes in sources.items()}
@@ -413,6 +417,13 @@ def _hollow_pages():
     from hollow_bands import CREWS
     for crew,(name,*_) in CREWS.items():
         pages[crew+"_colors"]="Defeat the "+name+" captain in Krampus Hollow. Copy the standard between two Black Marks."
+    from hollow_snowfall import SITES, GLOBES
+    for site,(title,pieces) in SITES.items():
+        for key in pieces:
+            pages[key]=f"Look between the large buildings in Krampus Hollow for {title}. "
+            pages[key]+= ("Its barrel always has this globe. Use it empty-handed for a carol. Save copies of all four to combine around a Midnight Star." if key in GLOBES
+                          else "Collect this miniature on site or try the barrel for a bonus souvenir.")
+            pages[key]+=" Place one between two Black Marks to make a copy."
     pages["throne"]="Defeat crowned Krampus with a Seal of the Four Houses. Only that encounter drops the miniature throne."
     for site,h in HOUSES.items():
         directions=f"In Krampus Hollow use /krampus trail {h.trail} to find {h.title}. Offer a Stolen Ribbon to the mask to challenge {h.title_lord}."

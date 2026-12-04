@@ -73,6 +73,7 @@ public final class Crossing {
                 .withStyle(s->s.withColor(net.minecraft.ChatFormatting.AQUA)
                     .withClickEvent(new net.minecraft.network.chat.ClickEvent.RunCommand(cmd))));
         }
+        tell(p,"finds");
         tell(p,"finale");
         tell(p,"escape");
         return 1;
