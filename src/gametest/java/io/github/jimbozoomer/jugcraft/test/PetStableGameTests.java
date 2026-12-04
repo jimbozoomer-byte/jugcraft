@@ -21,6 +21,27 @@ public class PetStableGameTests {
         return e;
     }
 
+    @GameTest public void recallOnlyTargetsTheExactMenu(GameTestHelper h) {
+        var player=h.makeMockServerPlayerInLevel();
+        var first=EntityTypes.HORSE.create(h.getLevel(),EntitySpawnReason.COMMAND);
+        var other=EntityTypes.HORSE.create(h.getLevel(),EntitySpawnReason.COMMAND);
+        var items=new net.minecraft.world.SimpleContainer(27);
+        var inv=player.getInventory();
+        try {
+            player.containerMenu=net.minecraft.world.inventory.ChestMenu.threeRows(1,inv,items);
+            h.assertTrue(!Pets.viewing(player,first),"An ordinary chest stays open");
+            for(int rows:new int[]{1,3}) {
+                player.containerMenu=new io.github.jimbozoomer.jugcraft.pets.PetCargoMenu(2,inv,items,rows,first);
+                h.assertTrue(Pets.viewing(player,first) && !Pets.viewing(player,other),"Only these saddlebags");
+            }
+            player.containerMenu=new net.minecraft.world.inventory.HorseInventoryMenu(3,inv,items,other,0);
+            h.assertTrue(!Pets.viewing(player,first) && Pets.viewing(player,other),"Only this vanilla mount");
+        } finally {
+            player.containerMenu=player.inventoryMenu;
+        }
+        h.succeed();
+    }
+
     @GameTest public void completeJournalFiltersAndLocatesAcrossTheWholeCollection(GameTestHelper h) {
         var p=h.makeMockServerPlayerInLevel();
         var roster=PetRoster.get(p.level().getServer());

@@ -252,7 +252,7 @@ public class MenagerieAnimal extends Animal implements GeoEntity {
                 if(player instanceof ServerPlayer p){var previous=getItemBySlot(EquipmentSlot.BODY);setItemSlotAndDropWhenKilled(EquipmentSlot.BODY,held.copyWithCount(1));held.consume(1,p);if(!previous.isEmpty()&&!p.getInventory().add(previous))spawnAtLocation(p.level(),previous);getAttribute(Attributes.ARMOR).setBaseValue(switch(armor()){case "diamond"->11;case "golden"->7;case "iron"->5;default->3;});}return InteractionResult.SUCCESS;
             }
             if(carriesCargo()&&chested()&&player.isShiftKeyDown()&&held.is(Items.STICK)){
-                if(player instanceof ServerPlayer p)p.openMenu(new SimpleMenuProvider((id,inv,who)->new net.minecraft.world.inventory.ChestMenu(net.minecraft.world.inventory.MenuType.GENERIC_9x3,id,inv,cargo,3){
+                if(player instanceof ServerPlayer p)p.openMenu(new SimpleMenuProvider((id,inv,who)->new io.github.jimbozoomer.jugcraft.pets.PetCargoMenu(id,inv,cargo,3,MenagerieAnimal.this){
                     @Override public boolean stillValid(Player who){return isAlive()&&ownedBy(who)&&who.distanceToSqr(MenagerieAnimal.this)<64&&who instanceof ServerPlayer server&&Authority.mayChange(server.level(),server,blockPosition());}
                 },Component.literal(species.name()+" · Saddlebags")));return InteractionResult.SUCCESS;
             }

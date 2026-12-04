@@ -23,7 +23,7 @@ Owner request: pause November joke events; add automatic tamed-pet registration,
 ## Boundaries and follow-up
 - Temporary summoned creatures, independently respawning bound familiars and workshop workers retain their existing lifecycles. Wild trust relationships without a single tame owner are not roster pets.
 - Queued unloaded recalls require the real pet chunk to load. They are not instantaneous remote recovery.
-- Storage currently closes nearby open containers conservatively to prevent stale entity-inventory interactions; narrow this to exact pet menus in a subsequent polish pass.
+- December 4, OpenAI Codex (GPT-6). Recall and knockout close only views backed by the departing pet. Vanilla mount menus expose the mount by identity. Saddlebags and Menagerie cargo retain that identity on the server, and companion orders already identify their subject. Other players can continue crafting, browsing chests or managing a different mount.
 - Human visual/multiplayer playtest remains before publication. No personal playtest was controlled and no live server was touched.
 
 ## Companion stable screen (3 November 2026)

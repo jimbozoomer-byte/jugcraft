@@ -1475,7 +1475,8 @@ none of this continuation has been compiled or launched. Preserve local-only wor
 ## Persistent companion inventory (owner request, November 2)
 - [x] Locally implement and validate pet roster, knockout/recall/resummon, ownership adapters, modes, levels and abilities (84 server tests and disposable client walkthrough). See [local record](features/pet-inventory-nov2.md). November joke events are on hold. Keep this work local.
 
-- [ ] Pet inventory: owner multiplayer/visual playtest before publication; refine conservative nearby-container closure to exact pet menus.
+- [x] Close only the stored pet’s own inventory or orders menu on recall and knockout.
+- [ ] Pet inventory owner multiplayer and visual playtest before publication.
 
 ## Server utilities and custom NPCs (November 2, local)
 - [x] Public warp/spawn and nearby mutually confirmed held-item trading; OP warp management, god mode and read-only inventory inspection.

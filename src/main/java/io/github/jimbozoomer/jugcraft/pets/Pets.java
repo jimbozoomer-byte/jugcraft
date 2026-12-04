@@ -137,15 +137,24 @@ public final class Pets {
         String incarnation = "jugcraft_pet_" + UUID.randomUUID(); mob.addTag(incarnation); entry.putString("incarnation", incarnation);
         roster.entries.put(mob.getUUID(), entry); roster.setDirty(); return entry;
     }
+    public static boolean viewing(ServerPlayer viewer, Mob mob) {
+        var menu = viewer.containerMenu;
+        if (menu instanceof PetCargoMenu cargo) return cargo.mount == mob;
+        if (menu instanceof io.github.jimbozoomer.jugcraft.mixin.MountMenuAccess riding)
+            return riding.jugcraft$mount() == mob;
+        return menu instanceof local.peepo.CompanionMenu orders && orders.companion(viewer) == mob;
+    }
+
     public static boolean store(Mob mob, CompoundTag entry, boolean knockedOut) {
         if (!knockedOut && (mob.isVehicle() || mob.isPassenger() || mob.getLeashData() != null)) return false;
         if(knockedOut){mob.ejectPassengers();mob.stopRiding();if(mob.isLeashed())mob.dropLeash();}
+        // Finish actual viewers before taking the snapshot, including a stale viewer who moved away.
+        // Unrelated crafting, chest and other mount sessions must keep their cursor and inputs.
+        for (var viewer : mob.level().getServer().getPlayerList().getPlayers())
+            if (viewing(viewer, mob)) viewer.closeContainer();
         if (mob instanceof local.peepo.PeepoEntity pet) pet.preparePetStorage();
         var output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, mob.registryAccess());
         if (!mob.save(output)) return false;
-        // Close nearby entity inventories before removing their backing entity.
-        for (var viewer : mob.level().getServer().getPlayerList().getPlayers())
-            if (viewer.level() == mob.level() && viewer.distanceToSqr(mob) < 1024 && viewer.containerMenu != viewer.inventoryMenu) viewer.closeContainer();
         entry.put("entity", output.buildResult()); entry.putString("state", knockedOut ? "KNOCKED_OUT" : "STORED");
         // For the stable screen: how it was when it went in (a stored entity is not rebuilt just to read its health).
         entry.putFloat("health", mob.getHealth()); entry.putFloat("max_health", mob.getMaxHealth());
