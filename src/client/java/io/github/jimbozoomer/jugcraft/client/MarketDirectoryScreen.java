@@ -32,7 +32,18 @@ public final class MarketDirectoryScreen extends Screen {
         GOLD=0xffedbc68, GREEN=0xff28564c, PALE=0xfffff3d9, LINE=0xffc5a87a;
     private static final String ART="textures/entity/market_neighbors/";
     private static final Identifier STREET=Jugcraft.id(ART+"street.png");
-    private static Entry pinned;
+    // One compass line serves both directories. Shop offers keep their own dimension.
+    private record Pin(int slot,String trade,net.minecraft.core.BlockPos work,
+                       net.minecraft.resources.ResourceKey<Level> dimension) {}
+    private static Pin pinned;
+    static boolean shopPinned(net.minecraft.core.BlockPos pos) {
+        var world=Minecraft.getInstance().level;
+        return world!=null && pinned!=null && pinned.slot()==-1 && pinned.dimension()==world.dimension() && pinned.work().equals(pos);
+    }
+    static void toggleShop(net.minecraft.core.BlockPos pos,String name) {
+        var world=Minecraft.getInstance().level;
+        if(world!=null) pinned=shopPinned(pos)?null:new Pin(-1,name,pos,world.dimension());
+    }
     private final MarketDirectory.View book;
     private final List<Entry> matches=new ArrayList<>();
     private final List<Control> rows=new ArrayList<>();
@@ -63,7 +74,7 @@ public final class MarketDirectoryScreen extends Screen {
         ClientPlayConnectionEvents.DISCONNECT.register((h,mc)->pinned=null);
         HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR,Jugcraft.id("market_directions"),(g,delta)->{
             var mc=Minecraft.getInstance();
-            if (pinned==null || mc.level==null || mc.player==null || mc.gui.hud.isHidden() || mc.level.dimension()!=Level.OVERWORLD) return;
+            if (pinned==null || mc.level==null || mc.player==null || mc.gui.hud.isHidden() || mc.level.dimension()!=pinned.dimension()) return;
             double dx=pinned.work().getX()+.5-mc.player.getX(),dz=pinned.work().getZ()+.5-mc.player.getZ();
             int distance=(int)Math.round(Math.hypot(dx,dz));
             int rise=pinned.work().getY()-mc.player.blockPosition().getY();
@@ -71,7 +82,7 @@ public final class MarketDirectoryScreen extends Screen {
             String dir=Math.abs(turn)<12?"Ahead":Math.abs(turn)>150?"Behind":turn<0?"Left":"Right";
             String aim=distance<=4 ? (Math.abs(rise)<=3?"At the post":Math.abs(rise)+(rise>0?" up":" down"))
                 :dir+"  "+distance+" m";
-            String label=aim+"   /   "+pinned.trade();
+            String label=mc.font.plainSubstrByWidth(aim+"   /   "+pinned.trade(),mc.getWindow().getGuiScaledWidth()-26);
             int a=6,b=7;
             g.fill(a,b,a+mc.font.width(label)+13,b+16,0xe628202a);
             g.fill(a,b,a+2,b+16,GOLD);
@@ -118,7 +129,7 @@ public final class MarketDirectoryScreen extends Screen {
         }
         other=add(new Control(detailX,bottom-16,detailW,16,"",()->false,this::follow));
         track=add(new Control(x+w-95,y+h-24,87,17,"",this::tracked,()->{
-            pinned=tracked()?null:current;
+            pinned=tracked()?null:new Pin(current.slot(),current.trade(),current.work(),Level.OVERWORLD);
             onClose();
         }));
         filter(query);

@@ -265,11 +265,21 @@ LIGHTS={"market_beacon","market_pylon","market_orrery"}
 
 def generate(write,assets,data):
     palette(assets)
+    fittings(write,assets,data,PIECES,LIGHTS,"book",study_recipe)
+
+
+def study_recipe(ingredient):
+    return [" S ","FB ","PPP"],{"S":"minecraft:"+ingredient,"F":"minecraft:feather",
+                                "B":"minecraft:book","P":"#minecraft:planks"}
+
+
+def fittings(write,assets,data,pieces,lights,unlock,recipe):
+    """Shared wood palette, rotating model, drops and recipe-book entry for market furnishings."""
     path=assets/"lang/en_us.json"
     lang=json.loads(path.read_bytes())
     tag=data.parent/"minecraft/tags/block/mineable/axe.json"
     tools=json.loads(tag.read_bytes())
-    for name,(section,title,fn,ingredient) in PIECES.items():
+    for name,(section,title,fn,ingredient) in pieces.items():
         lang["block.jugcraft."+name]=title
         item="jugcraft:"+name
         if item not in tools["values"]:tools["values"].append(item)
@@ -278,7 +288,7 @@ def generate(write,assets,data):
             key="oak" if mat=="particle" else mat
             assert key in PALETTE,key
             model["textures"][mat]="jugcraft:block/market_study_"+key
-        if name in LIGHTS:
+        if name in lights:
             for part in model["elements"]:
                 if any(f["texture"]=="#glow" for f in part["faces"].values()):part["light_emission"]=11
         loc="jugcraft:block/"+name
@@ -287,11 +297,11 @@ def generate(write,assets,data):
         write(assets/f"items/{name}.json",{"model":{"type":"minecraft:model","model":loc}})
         write(data/f"loot_table/blocks/{name}.json",{"type":"minecraft:block","pools":[{"rolls":1,
             "condition":{"type":"minecraft:survives_explosion"},"entries":[{"type":"minecraft:item","name":item}]}]})
+        pattern,key=recipe(ingredient)
         write(data/f"recipe/{name}.json",{"type":"minecraft:crafting_shaped","category":"misc",
-            "pattern":[" S ","FB ","PPP"],"key":{"S":"minecraft:"+ingredient,"F":"minecraft:feather",
-            "B":"minecraft:book","P":"#minecraft:planks"},"result":{"id":item}})
+            "pattern":pattern,"key":key,"result":{"id":item}})
         write(data/f"advancement/recipes/market/{name}.json",{"parent":"minecraft:recipes/root",
-            "criteria":{"found":{"trigger":"minecraft:inventory_changed","conditions":{"items":[{"items":"minecraft:book"}]}},
+            "criteria":{"found":{"trigger":"minecraft:inventory_changed","conditions":{"items":[{"items":"minecraft:"+unlock}]}},
                         "known":{"trigger":"minecraft:recipe_unlocked","conditions":{"recipes":[item]}}},
             "requirements":[["found","known"]],"rewards":{"recipes":[item]}})
     write(tag,tools)

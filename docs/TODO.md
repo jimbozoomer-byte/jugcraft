@@ -926,7 +926,8 @@ behavior does not complete its checklist entry.
   second mandatory quest gate or a duplicate magic progression system.
 - [x] [Current House](features/current-house.md) provides one public workshop demonstrating connected technology
   and magic using existing machines, benches and encyclopedia guidance.
-- [ ] Design an outer player workshop and shop district using existing currency and protection hooks. Resolve plot ownership and claim integration. The [public commissions and resident routines](features/market-neighbors.md) are available locally.
+- [x] Design the [Merchant Yard](features/merchant-yard.md) with four printable shops, a central pavilion, 24 craftable furnishings, plot alignment and searchable local offers. Each owner uses a separate existing land claim. Jugs sales stay in the Exchange.
+- [ ] Choose an actual site with the players before laying out any shared street. Check trades between two different landowners alongside the [public commissions and resident routines](features/market-neighbors.md).
 
 ## Selected technology completion queue — 14 October 2026
 

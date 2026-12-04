@@ -48,6 +48,7 @@ final class CoquetteDecor {
         var wood = Blocks.SPRUCE_PLANKS;
         WinterMasonry.register();
         MarketStudies.register();
+        MerchantFittings.register();
         CarolGlobe.register();
         registerShops();
         // The Hollow souvenirs share placement, support and light behavior with the holiday collection.
