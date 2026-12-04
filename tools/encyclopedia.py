@@ -26,6 +26,7 @@ PAGES = {
     "magic_start": "Start Magic",
     "alchemy_start": "Transmutation & Equipment",
     "mentors": "Town Mentors",
+    "night_garden": "Styx’s Field Lessons",
     "discover": "Discover",
     "spellcraft": "Spellcraft",
     "expedition": "Expeditions",
@@ -45,7 +46,7 @@ PAGES = {
     "route_magic": "Magic Route Map",
     "keys": "Keys",
 }
-SERVER_PAGES = ["technology_start", "magic_start", "alchemy_start", "mentors", "discover", "spellcraft", "expedition", "inspect", "nouveau", "botanical", "botanical_flowers", "menagerie", "woodland", "household", "habitats", "beasts", "caverns", "jimta_network", "jimta_guides", "route_technology", "route_magic"]
+SERVER_PAGES = ["technology_start", "magic_start", "alchemy_start", "mentors", "night_garden", "discover", "spellcraft", "expedition", "inspect", "nouveau", "botanical", "botanical_flowers", "menagerie", "woodland", "household", "habitats", "beasts", "caverns", "jimta_network", "jimta_guides", "route_technology", "route_magic"]
 
 # Where a step of a route stands for a player (EncyclopediaPayload.StepState, NONE aside), in words.
 STATES = {

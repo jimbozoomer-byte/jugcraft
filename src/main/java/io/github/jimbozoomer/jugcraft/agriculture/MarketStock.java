@@ -35,6 +35,14 @@ final class MarketStock {
         put(FLOWERS, "minecraft:torchflower");
         put(FLOWERS, "minecraft:white_tulip");
         put(FLOWERS, "minecraft:wither_rose");
+        put(FLOWERS, "jugcraft:amethyst_mourningbell");
+        put(FLOWERS, "jugcraft:astral_verbena");
+        put(FLOWERS, "jugcraft:eclipse_camellia");
+        put(FLOWERS, "jugcraft:inkvein_helleborine");
+        put(FLOWERS, "jugcraft:ravenquill_lupine");
+        put(FLOWERS, "jugcraft:stolas_starflower");
+        put(FLOWERS, "jugcraft:violet_lanternbloom");
+        put(FLOWERS, "jugcraft:witchglass_orchid");
         put(PASTRIES, "jugcraft:apple_cake_slice");
         put(PASTRIES, "jugcraft:apple_cider_donut");
         put(PASTRIES, "jugcraft:apple_pie_slice");

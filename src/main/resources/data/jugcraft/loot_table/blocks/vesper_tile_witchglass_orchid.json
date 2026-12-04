@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jugcraft:vesper_tile_witchglass_orchid"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "jugcraft:blocks/vesper_tile_witchglass_orchid"
+}

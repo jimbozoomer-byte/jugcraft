@@ -2,6 +2,7 @@
 import json,re
 from pathlib import Path
 from home_art import model
+from home_vesper import SPECIES,stem,D
 from home_market import STEMS,flower,M
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -32,7 +33,7 @@ final class MarketStock {
     }
 
     static {
-"""+group(["minecraft:"+n for n in sorted(STEMS)],"FLOWERS")+group(pastries(),"PASTRIES")+"    }\n}\n"
+"""+group(["minecraft:"+n for n in sorted(STEMS)],"FLOWERS")+group(["jugcraft:"+n for n in sorted(SPECIES)],"FLOWERS")+group(pastries(),"PASTRIES")+"    }\n}\n"
 
 def generate(write,assets):
     def item(path,art):
@@ -41,6 +42,10 @@ def generate(write,assets):
         path="market_stock/"+name
         write(assets/("models/block/"+path+".json"),model(flower(name),M))
         item("minecraft/"+name,path)
+    for name in SPECIES:
+        path="market_stock/"+name
+        write(assets/("models/block/"+path+".json"),model(stem(name),D))
+        item("jugcraft/"+name,path)
     for id in pastries():
         path=id.replace(":","/")
         item(path,"food_serving/"+path)

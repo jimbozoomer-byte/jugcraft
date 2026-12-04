@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:green_dye",
+    "minecraft:stone_bricks",
+    "minecraft:smooth_stone"
+  ],
+  "result": {
+    "id": "jugcraft:vesper_base",
+    "count": 4
+  }
+}

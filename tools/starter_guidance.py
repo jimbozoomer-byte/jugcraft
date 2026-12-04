@@ -80,7 +80,27 @@ LESSONS = {
  topic("Choose an upgrade", [
   "Collectors and relays supply essence; condensers create an allowed selected output. Matter tools and utility artifacts provide different jobs. Start with a useful building supply or one tool rather than trying to complete the whole collection.",
   "Consult Ivo at Curios for this lesson. Learning from a mentor costs nothing and never consumes inventory."], links=[link("Back to magic choices", "magic_start")])],
+"night_garden": [
+ topic("1. Keep a second cutting", [
+  "Speak to me normally with eight empty inventory slots. You can collect my eight flowers once per world. Save a living copy before you make a mosaic, lamp or frame.",
+  "Set a cutting on grass or dirt. Ravenquill Lupine needs two blocks of height. Give a small flower bone meal until it blooms, then feed it once more. Pick up the spare cutting. The parent stays planted.",
+  "In the Vesper Garden try the beds beside the central path. At home you can do this anywhere."],
+  ["minecraft:bone_meal","jugcraft:stolas_starflower","jugcraft:ravenquill_lupine"]),
+ topic("2. Compare two plants", [
+  "Leave one flower in the light and shade the other. Stand a Garden Light Reader immediately beside each plant at flower height. Face its dial away from the flower and use it with an empty hand.",
+  "Small cuttings have three stages. At growth light 9 or above they can advance naturally on random ticks. The reader uses the same light calculation, including sky access. A slow flower may just need time.",
+  "The reader works on planted Nightglass flowers. Display stems in a florist box keep their items but cannot grow."],
+  ["jugcraft:vesper_reader"],["jugcraft:vesper_reader"]),
+ topic("3. Plan a night outside", [
+  "Use a Moon Phase Teaching Model or Public Forecast Board with an empty hand. Find a pattern coming up tonight. Check the season and any clear-weather requirement before you head out.",
+  "For a first watch, look for the New Moon. It comes around every eight days and tolerates cloud. Forecasts help you plan. You still need to witness the sky to earn an observation."],
+  ["jugcraft:vesper_lunar","jugcraft:dome_board"],["jugcraft:vesper_lunar"]),
+ topic("4. Record what you saw", [
+  "Use an Orrery Observatory under open sky with an empty hand while your pattern is visible. If the sky is quiet, compare the date, weather and overhead clearance with your forecast.",
+  "Following the Binding Arts? Check Pacts in your journal for your own observation and next step with Stolas. Come back to me for a hint. You can follow the garden lessons independently."],
+  ["jugcraft:observatory"],links=[link("Explore magic","magic_start"),link("Other town mentors","mentors")])],
 "mentors": [
+ topic("Styx - Nightglass Observatory", ["Crouch and talk with an empty hand for a field lesson. Speak normally for cuttings or conversation. A Field Lectern also opens his lessons."], links=[link("Grow cuttings and observe the night sky","night_garden")]),
  topic("Free help, no new unlock requirements", [
   "Town mentors open these same Encyclopedia lessons. You can read them anywhere with the Encyclopedia key or inventory button; visiting town is optional.",
   "At participating shops, click Ask mentor. Sneak-interact with the resident for the lesson without opening their shop. Sleeping residents rest; the Encyclopedia remains available at all hours." ]),

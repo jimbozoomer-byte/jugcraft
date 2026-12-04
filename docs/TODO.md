@@ -2,6 +2,8 @@
 
 ## December 3 — Further modeling
 
+- [x] Add [Vesper Garden](features/vesper-garden.md), 83 craftable pieces, four field lessons with Styx and eight more real florist stems.
+
 - [x] Build [Current House](features/current-house.md), 48 craftable furnishings, two guide boards, a comparator meter and a working charge-to-light demonstration.
 
 - [x] Build [Rose & Rye](features/rose-and-rye.md) with 100 craftable shop pieces, rearrangeable flowers and pastry displays. Both shops are available together as an optional stocked template.
@@ -887,7 +889,7 @@ behavior does not complete its checklist entry.
   systems; rewards should introduce farming, technology and magic without gating them.
 - [ ] NPC quality: give repeated residents individual hairstyle/accessory variants
   and relationships; preserve names, persistent identities and the approved Styx likeness.
-- [ ] NPC quality: branch mentors with short, practical lessons using existing
+- [x] [Styx](features/vesper-garden.md) and [Current House](features/current-house.md) provide branch mentors with short, practical lessons using existing
   research and encyclopedia routes. Let Styx demonstrate botany/astronomy and a
   public workshop demonstrate electrical power charging a Ley Pylon; avoid a
   second mandatory quest gate or a duplicate magic progression system.

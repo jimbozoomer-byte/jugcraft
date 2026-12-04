@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/home/vesper_climber"
+    },
+    "facing=east": {
+      "model": "jugcraft:block/home/vesper_climber",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/home/vesper_climber",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/home/vesper_climber",
+      "y": 270
+    }
+  }
+}
