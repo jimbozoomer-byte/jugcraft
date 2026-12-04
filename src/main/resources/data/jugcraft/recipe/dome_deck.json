@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:iron_ingot",
+    "minecraft:polished_deepslate",
+    "minecraft:copper_ingot"
+  ],
+  "result": {
+    "id": "jugcraft:dome_deck",
+    "count": 1
+  }
+}

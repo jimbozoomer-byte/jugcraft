@@ -2953,6 +2953,12 @@
     "jugcraft:oriel_phase_4",
     "jugcraft:oriel_phase_5",
     "jugcraft:oriel_phase_6",
-    "jugcraft:oriel_phase_7"
+    "jugcraft:oriel_phase_7",
+    "jugcraft:dome_seat",
+    "jugcraft:dome_negative",
+    "jugcraft:dome_hood",
+    "jugcraft:dome_log",
+    "jugcraft:dome_poster",
+    "jugcraft:dome_board"
   ]
 }

@@ -6,6 +6,7 @@ import home_art
 import home_college
 import home_stable
 import home_oriel
+import home_dome
 import home_fireside
 import home_entry
 import home_tree
@@ -31,6 +32,7 @@ CATALOG = {
     **home_college.CATALOG,
     **home_stable.CATALOG,
     **home_oriel.CATALOG,
+    **home_dome.CATALOG,
     "basket_ribbon_fir": ("Ribbon Fir in a Woven Basket","spruce_sapling spruce_leaves white_wool red_dye gold_nugget wheat","axe",1,"tower3"),
     "divided_light_door": ("Walnut Divided-Light Door","dark_oak_door glass_pane glass_pane","axe",1,"door"),
     "paneled_entry_door": ("Paneled Entry Door","dark_oak_door glass_pane gold_nugget","axe",1,"door"),
@@ -154,7 +156,7 @@ def loot(name):
             "random_sequence":"jugcraft:blocks/"+name}
 
 
-ROOMS = (home_fireside, home_entry, home_tree, home_hall, home_kitchen, home_pantry, home_lounge, home_tv, home_loft, home_office, home_college, home_stable, home_oriel)
+ROOMS = (home_fireside, home_entry, home_tree, home_hall, home_kitchen, home_pantry, home_lounge, home_tv, home_loft, home_office, home_college, home_stable, home_oriel, home_dome)
 
 
 def textures(assets):
@@ -220,6 +222,7 @@ def generate(write, assets, data):
     tool_tags(write,data)
     lang = assets/"lang/en_us.json"
     labels = json.loads(lang.read_bytes())
+    labels.update({"dome.jugcraft."+k:v for k,v in home_dome.MESSAGES.items()})
     pieces = models()
     for name,m in pieces.items():
         write(assets/"models/block/home"/(name+".json"),m)

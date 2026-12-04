@@ -41,6 +41,7 @@
       "io.github.jimbozoomer.jugcraft.test.YoungWildlifeClientTests",
       "io.github.jimbozoomer.jugcraft.test.WildlifeMusicTests",
       "io.github.jimbozoomer.jugcraft.test.NightLetterClientTests",
+      "io.github.jimbozoomer.jugcraft.test.DomeClientTests",
       "io.github.jimbozoomer.jugcraft.test.WildlifeGestureClientTests",
       "io.github.jimbozoomer.jugcraft.test.NurseryClientTests",
       "io.github.jimbozoomer.jugcraft.test.FleeceClientTests",

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:spyglass",
+    "minecraft:lightning_rod",
+    "minecraft:iron_nugget"
+  ],
+  "result": {
+    "id": "jugcraft:dome_finder",
+    "count": 1
+  }
+}

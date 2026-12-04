@@ -250,6 +250,7 @@ public final class HomeInteriors {
         PracticalFurnishings.register();
         StableFurnishings.register();
         OrielFurnishings.register();
+        DomeFurnishings.register();
         io.github.jimbozoomer.jugcraft.concordance.sky.NightLetters.register();
         Block oak=Blocks.DARK_OAK_PLANKS;
         for (String name:new String[]{"college_balustrade","college_ivory_rail"})

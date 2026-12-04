@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:leather",
+    "minecraft:brown_wool",
+    "minecraft:armor_stand"
+  ],
+  "result": {
+    "id": "jugcraft:dome_hood",
+    "count": 1
+  }
+}

@@ -2,6 +2,8 @@
 
 ## December 3 — Further modeling
 
+- [x] Add the [public observatory](features/public-observatory.md), 50 craftable pieces, six working redstone clocks and a free forecast board. The dome is an optional template.
+
 - [x] Add the [House of the Night Letter](features/night-letters.md), a working astrologer profession, eight-night illustrated calendar, nine readings, 60 craftable furnishings and an optional two-floor example shop.
 
 - [x] Give all eight schools [working practical classes and 80 craftable pieces](features/frostward-practicals.md). New College placements include the benches. Older worlds can craft them.
@@ -477,8 +479,7 @@ chose star-bred lines first and it is designed; the others are not scoped yet.
 - [ ] **Sky-tuned engineering (astronomy, tech-focused; needs refining).** Astronomy as the technology branch's tool,
   not magic. Starting ideas:
   - tidal generators that surge at full and new moon;
-  - astronomical clocks that give redstone signals when a pattern rises, as automation timers;
-  - a town observatory dome (dieselpunk, real-life size) that gives everyone the forecast;
+  - [x] [Pattern clocks and a public observatory dome](features/public-observatory.md) are available locally. Town siting remains open.
   - rocket launch windows to Mars at planetary alignments, so astronomy plans space travel.
 
   Needs refining into a tech-first design before it is scoped.
