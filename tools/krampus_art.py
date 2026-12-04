@@ -1,5 +1,6 @@
 """Plum, charcoal, gilt and candlelight. Small original pixel motifs for the winter court."""
 import random
+import hollow_insignia as insignia
 from PIL import Image, ImageDraw
 
 GOLD="#efac43"
@@ -63,7 +64,8 @@ def symbol(d,key):
 
 def icon(key):
     im=Image.new("RGBA",(16,16))
-    symbol(ImageDraw.Draw(im),key)
+    if key in insignia.BADGES: insignia.draw_badge(ImageDraw.Draw(im),key,insignia.BADGES[key])
+    else: symbol(ImageDraw.Draw(im),key)
     out=im.copy()
     for x in range(16):
         for y in range(16):
@@ -74,6 +76,7 @@ def icon(key):
 
 
 def tile(key):
+    if key in insignia.MASKS or key in insignia.PAIRS:return insignia.tile(key)
     im=Image.new("RGB",(16,16),INK)
     d=ImageDraw.Draw(im)
     if key in ("wine_ribbon","ash_mint"):

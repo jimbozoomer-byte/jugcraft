@@ -20,16 +20,23 @@ record CrookedGrove() implements Feature {
     static final MapCodec<CrookedGrove> CODEC = MapCodec.unit(CrookedGrove::new);
     @Override public MapCodec<CrookedGrove> codec() { return CODEC; }
 
+    static boolean ground(BlockState state) {
+        return state.is(Blocks.GRASS_BLOCK) || state.is(BlockTags.DIRT) || state.is(Blocks.SNOW_BLOCK)
+            || state.is(Blocks.STONE);
+    }
+
     @Override public boolean place(WorldGenLevel world, ChunkGenerator generator, RandomSource random, BlockPos start) {
-        var ground = world.getBlockState(start.below());
-        if (!(ground.is(Blocks.GRASS_BLOCK) || ground.is(BlockTags.DIRT) || ground.is(Blocks.SNOW_BLOCK) || ground.is(Blocks.STONE))) return false;
-        // Leave a clearing around the workshops. Structure references are already local
-        // to these decoration chunks, including the stair apron at the front of each hall.
-        for (int dx : new int[]{-4,4}) for (int dz : new int[]{-4,4}) {
-            if (!world.getChunk(start.offset(dx,0,dz)).getAllReferences().isEmpty()) return false;
+        if (!ground(world.getBlockState(start.below()))) return false;
+        // A structure reference can cover a whole hillside. Reserve the actual masonry and
+        // entrance apron instead. The shape check below also keeps branches out of walls.
+        boolean nearHall=!world.getChunk(start).getAllReferences().isEmpty();
+        if (nearHall) for (int dx=-2;dx<=2;dx++) for (int dz=-2;dz<=2;dz++) {
+            var floor=world.getBlockState(start.offset(dx,-1,dz));
+            if (!floor.isAir() && !ground(floor) && !floor.is(Blocks.SNOW)) return false;
         }
         Map<BlockPos,BlockState> shape = new LinkedHashMap<>();
         Direction bend = Direction.from2DDataValue(random.nextInt(4));
+        if (!nearHall && random.nextInt(18)==0 && PatrolCamp.place(world,start,bend,random)) return true;
         int kind = random.nextInt(12);
         if (kind < 2) {
             int h = 4 + random.nextInt(4);

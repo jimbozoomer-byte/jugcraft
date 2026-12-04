@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "jugcraft:krampus_glass_slippers"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.jugcraft.long_night.glass_slippers.title"
+    },
+    "description": {
+      "translate": "advancements.jugcraft.long_night.glass_slippers.description"
+    }
+  },
+  "criteria": {
+    "favor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:krampus_glass_slippers"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "jugcraft:long_night/theatre",
+  "rewards": {
+    "experience": 60
+  }
+}

@@ -1,4 +1,5 @@
 """The Long Night. Rolling snowy uplands, shallow frozen basins and isolated holiday structures."""
+from hollow_registry import HOUSES
 from pathlib import Path
 import json
 
@@ -50,14 +51,15 @@ def terrain(write, data):
                  "minecraft:ore_redstone","minecraft:ore_diamond","minecraft:ore_lapis"]
     features[9]=[KEY]
     features[10]=["minecraft:freeze_top_layer"]
-    spawns={"monster":[{"type":MOD+"cinder_elf","count":2,"weight":8},
+    spawns={"monster":[{"type":MOD+"cinder_elf","count":3,"weight":8},
                        {"type":MOD+"bell_thief","count":1,"weight":4}],
             "creature":[{"type":"minecraft:rabbit","count":2,"weight":6},{"type":"minecraft:fox","count":1,"weight":2}]}
     put("worldgen/biome", {"has_precipitation":True,"temperature":-.75,"downfall":.95,
         "carvers":["minecraft:cave"],"effects":{"water_color":"#414268"},"features":features,
         "attributes":{"minecraft:visual/sky_color":"#29143f","minecraft:gameplay/natural_mob_spawns":{
             "modifier":"overlay","argument":{"spawn_costs":{},"spawns_by_category":spawns}}}})
-    for name in SITES:
+    venues=(*HOUSES,"blackpine_hall")
+    for name in (*SITES,*venues):
         rid=MOD+name
         put("worldgen/template_pool", {"name":rid,"fallback":"minecraft:empty","elements":[
             {"weight":1,"element":{"element_type":"minecraft:single_pool_element","location":rid,
@@ -69,4 +71,10 @@ def terrain(write, data):
             "terrain_adaptation":"beard_thin","use_expansion_hack":False},name)
     put("worldgen/structure_set",{"placement":{"type":"minecraft:random_spread","salt":7012419,
         "separation":5,"spacing":11},"structures":[{"structure":MOD+k,"weight":w} for k,w in zip(SITES,(4,3,2))]})
-    put("tags/worldgen/structure",{"values":[MOD+k for k in SITES]})
+    # Jigsaws rotate around a corner. The 47-block hall and 26-block belfry can extend
+    # toward one another. Their starts need five chunks (80 blocks) of clearance.
+    # New sites already have six chunks between starts in their own set.
+    put("worldgen/structure_set",{"placement":{"type":"minecraft:random_spread","salt":7012453,
+        "separation":5,"spacing":10,"exclusion_zone":{"other_set":KEY,"chunk_count":4}},
+        "structures":[{"structure":MOD+k,"weight":1 if k=="blackpine_hall" else 2} for k in venues]},"winter_houses")
+    put("tags/worldgen/structure",{"values":[MOD+k for k in (*SITES,*venues)]})

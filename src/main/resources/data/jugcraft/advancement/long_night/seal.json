@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "jugcraft:krampus_winter_seal"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.jugcraft.long_night.seal.title"
+    },
+    "description": {
+      "translate": "advancements.jugcraft.long_night.seal.description"
+    }
+  },
+  "criteria": {
+    "seal": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:krampus_winter_seal"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "jugcraft:long_night/root"
+}

@@ -355,7 +355,9 @@ def hollow_sources():
     from hollow_keepsakes import GROUPS
     elves = {"entities/cinder_elf", "entities/bell_thief"}
     boss = "entities/krampus"
-    sites = {"chests/misfit_post", "chests/ribbon_mill", "chests/silent_belfry"}
+    from hollow_registry import HOUSES
+    from hollow_treasury import SETS
+    sites = {"chests/misfit_post", "chests/ribbon_mill", "chests/silent_belfry"} | {"chests/"+k for k in HOUSES}
     sources = {
         "stolen_ribbon": elves | sites | {boss},
         "winter_seal": {"chests/silent_belfry"},
@@ -366,6 +368,23 @@ def hollow_sources():
     for group, items in GROUPS.items():
         for key in items:
             sources[key] = {boss if group == "krampus" else "chests/" + group, "blocks/krampus_" + key}
+    for k in ("winter_seal","stolen_ribbon","tower","toll_bell","candelabrum"):
+        sources[k].add("chests/blackpine_hall")
+    sources["black_mark"]=elves | sites | {boss,"chests/hollow_strongbox","chests/blackpine_hall"}
+    for site,h in HOUSES.items():
+        enemy="entities/"+h.lord
+        sources["black_mark"].add(enemy)
+        sources[h.altar]={"blocks/krampus_"+h.altar}
+        sources[h.token]={enemy}
+        sources[h.effigy]={enemy,"blocks/krampus_"+h.effigy}
+        for key in SETS[site]:
+            sources[key]={enemy,"chests/"+site,"blocks/krampus_"+key}
+    for key in ("stolen_ribbon","black_mark"):sources[key].add("chests/cinder_camp")
+    sources["wayfinder"]={"chests/cinder_camp"}
+    from hollow_bands import FLAGS
+    for key in FLAGS:sources[key]={"blocks/krampus_"+key}
+    sources["throne"]={"blocks/krampus_throne"}
+    for k in ("vigil","lantern","parade_clock","rose_cloche"):sources[k].add("chests/blackpine_hall")
     return {"krampus_" + key: routes for key, routes in sources.items()}
 
 
@@ -385,6 +404,22 @@ def _hollow_pages():
         source = "Krampus drops" if group == "krampus" else f"Each {group.replace('_', ' ').title()} chest in Krampus Hollow holds"
         for key in items:
             pages[key] = f"{source} one of these three keepsakes. {names}."
+    from hollow_registry import HOUSES, HINTS
+    from hollow_treasury import SETS
+    pages.update(HINTS)
+    pages["wayfinder"]+=" Craft it or search the barrel beneath the little striped tents between halls."
+    pages["stolen_ribbon"]+=" Use one on a keeper's mask in the Hollow. See /krampus guide for all eight destinations."
+    pages["gilt_bellstone"]+=" Find one in the Silent Belfry or Blackpine Hall. Krampus drops two."
+    from hollow_bands import CREWS
+    for crew,(name,*_) in CREWS.items():
+        pages[crew+"_colors"]="Defeat the "+name+" captain in Krampus Hollow. Copy the standard between two Black Marks."
+    pages["throne"]="Defeat crowned Krampus with a Seal of the Four Houses. Only that encounter drops the miniature throne."
+    for site,h in HOUSES.items():
+        directions=f"In Krampus Hollow use /krampus trail {h.trail} to find {h.title}. Offer a Stolen Ribbon to the mask to challenge {h.title_lord}."
+        pages[h.token]+=" "+directions
+        pages[h.effigy]=directions+" A victory always awards this figurine."
+        for key in SETS[site]:
+            pages[key]=directions+" Search the main chest or defeat the keeper for a chance. Craft one between two Black Marks to make a second copy."
     return {"krampus_" + key: text + " These details apply " + DEFAULT + "." for key, text in pages.items()}
 
 

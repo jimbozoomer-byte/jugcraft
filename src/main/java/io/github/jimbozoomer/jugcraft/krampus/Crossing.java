@@ -18,6 +18,10 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.TagKey;
+import net.minecraft.core.GlobalPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.ItemLore;
+import net.minecraft.world.item.component.LodestoneTracker;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -25,7 +29,9 @@ import net.minecraft.world.phys.Vec3;
 /** The return address belongs to the visitor. Losing or lending a bell cannot strand someone. */
 public final class Crossing {
     private enum Landmark {
-        POST("post", "misfit_post"), MILL("mill", "ribbon_mill"), BELFRY("belfry", "silent_belfry");
+        POST("post", "misfit_post"), MILL("mill", "ribbon_mill"), BELFRY("belfry", "silent_belfry"),
+        THEATRE("theatre","sugarplum_theatre"), FORT("fort","clockwork_fort"),
+        WAXWORKS("waxworks","hollow_waxworks"), DEPOT("depot","crooked_depot"), HALL("hall","blackpine_hall");
 
         final String command;
         final String structure;
@@ -51,9 +57,25 @@ public final class Crossing {
                     .executes(c -> trail(c.getSource().getPlayerOrException(), site) ? 1 : 0));
             }
             dispatcher.register(Commands.literal("krampus")
+                .then(Commands.literal("guide").executes(c->guide(c.getSource().getPlayerOrException())))
                 .then(Commands.literal("home").executes(c->back(c.getSource().getPlayerOrException()) ? 1 : 0))
                 .then(trails));
         });
+    }
+
+    static int guide(ServerPlayer p) {
+        String prefix="message.jugcraft.krampus.";
+        p.sendSystemMessage(Component.translatable(prefix+"guide").withStyle(net.minecraft.ChatFormatting.GOLD));
+        tell(p,"how");
+        for (var site:Landmark.values()) {
+            String cmd="/krampus trail "+site.command;
+            p.sendSystemMessage(Component.translatable(prefix+site.command).append("   "+cmd)
+                .withStyle(s->s.withColor(net.minecraft.ChatFormatting.AQUA)
+                    .withClickEvent(new net.minecraft.network.chat.ClickEvent.RunCommand(cmd))));
+        }
+        tell(p,"finale");
+        tell(p,"escape");
+        return 1;
     }
 
     private static boolean tell(ServerPlayer p,String key,Object... args) {
@@ -114,7 +136,7 @@ public final class Crossing {
             var key = ResourceKey.create(Registries.STRUCTURE, Jugcraft.id(site.structure));
             var holder = world.registryAccess().lookupOrThrow(Registries.STRUCTURE).get(key);
             if (holder.isEmpty()) return tell(p, "quiet");
-            target = world.findNearestMapStructure(HolderSet.direct(holder.get()), origin, 5, false);
+            target = world.findNearestMapStructure(HolderSet.direct(holder.get()), origin, site==Landmark.HALL?12:9, false);
         }
         if (target == null) return tell(p, "quiet");
         chime(p);
@@ -123,8 +145,17 @@ public final class Crossing {
         String bearing = distance < 8 ? "nearby"
             : BEARINGS[Math.floorMod((int)Math.round(Math.atan2(dz, dx) * 4 / Math.PI), 8)];
         String prefix = "message.jugcraft.krampus.";
-        tell(p, "trail", Component.translatable(prefix + (site == null ? "landmark" : site.command)),
-            distance, Component.translatable(prefix + bearing), target.getX(), target.getZ());
+        var name=Component.translatable(prefix + (site == null ? "landmark" : site.command));
+        tell(p, "trail", name, distance, Component.translatable(prefix + bearing), target.getX(), target.getZ());
+        var compass=p.getMainHandItem().is(Krampus.item("wayfinder")) ? p.getMainHandItem() : p.getOffhandItem();
+        if (compass.is(Krampus.item("wayfinder"))) {
+            // Fixed across travel and saves. A landmark has no physical lodestone to validate.
+            compass.set(DataComponents.LODESTONE_TRACKER,new LodestoneTracker(java.util.Optional.of(
+                GlobalPos.of(world.dimension(),target)),false));
+            compass.set(DataComponents.LORE,new ItemLore(java.util.List.of(
+                Component.translatable(prefix+"destination",name,target.getX(),target.getZ()))));
+            tell(p,"bound",name);
+        }
         return true;
     }
 }

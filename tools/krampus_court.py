@@ -100,4 +100,23 @@ def figure(name):
             torso(0,-7,6,2,7,7,"brass")
             torso(0,-4,6,8,2,7,"brass")
             for x in (-1.5,1.5): torso(x,-9,6,3,2,2,"brass")
+    if king:
+        m.joint("crown","head",(0,-11,0))
+        for z in (-6,6): b("crown",0,-2,z,15,2,1,"brass")
+        for s in (-1,1):
+            b("crown",s*7,-2,0,1,2,11,"brass")
+            b("crown",s*5,-5,-6,2,3,1,"brass")
+            b("crown",s*5,-5,-6.8,1,2,1,"mint")
+        b("crown",0,-7,-6,3,6,2,"brass")
+        b("crown",0,-5,-7.4,3,3,1,"berry")
+    elif not thief:
+        m.joint("standard","body",(5,-6,6))
+        b("standard",0,-29,0,1,29,1,"edge")
+        b("standard",0,-31,0,2,2,2,"brass")
+        b("standard",5,-28,0,10,7,1,"lacquer")
+        b("standard",11,-28,0,3,3,1,"lacquer")
+        b("standard",11,-24,0,3,3,1,"lacquer")
+    if not king:
+        import hollow_bands
+        hollow_bands.accessories(m)
     return pack(m,(512,256))[:2]

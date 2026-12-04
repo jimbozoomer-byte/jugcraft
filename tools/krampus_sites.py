@@ -101,7 +101,7 @@ class House:
         blocks=[]
         for xyz,(key,loot) in sorted(self.cells.items(),key=lambda q:(q[0][1],q[0][0],q[0][2])):
             entry={"pos":(9,(3,[v-m for v,m in zip(xyz,mins)])),"state":(3,palette.setdefault(key,len(palette)))}
-            if loot:entry["nbt"]=(10,{"id":(8,"minecraft:chest"),"LootTable":(8,"jugcraft:chests/"+loot)})
+            if loot:entry["nbt"]=(10,{"id":(8,"minecraft:"+key.partition("[")[0]),"LootTable":(8,"jugcraft:chests/"+loot)})
             blocks.append(entry)
         states=[]
         for key in palette:
@@ -284,5 +284,7 @@ def belfry():
 def generate(data):
     dest=data/"structure"
     dest.mkdir(exist_ok=True)
-    for name,fn in [("misfit_post",post),("ribbon_mill",mill),("silent_belfry",belfry)]:
+    from hollow_houses import HOUSES
+    from blackpine_hall import hall
+    for name,fn in {"misfit_post":post,"ribbon_mill":mill,"silent_belfry":belfry,"blackpine_hall":hall,**HOUSES}.items():
         (dest/(name+".nbt")).write_bytes(fn().encode())

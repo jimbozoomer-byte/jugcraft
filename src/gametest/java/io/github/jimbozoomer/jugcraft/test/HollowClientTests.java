@@ -30,6 +30,8 @@ import net.minecraft.world.phys.Vec3;
 
 /** Exercises the actual dimension registry, surface structures, loot, seal and a lost-bell return. */
 public final class HollowClientTests implements FabricClientGameTest {
+    private static final java.util.List<net.minecraft.world.level.block.Block> MASKS=java.util.stream.Stream
+        .of("rose_mask","clockwork_mask","wax_mask","coal_mask").map(Krampus::block).toList();
     public record Site(BoundingBox bounds,BlockPos chest,float front,BlockPos altar) {}
 
     public static Site find(ServerLevel world,String id) {
@@ -59,12 +61,18 @@ public final class HollowClientTests implements FabricClientGameTest {
                                 && (switch (id) {
                                     case "misfit_post" -> java.util.Set.of("ledger","letterbox","raven");
                                     case "ribbon_mill" -> java.util.Set.of("spindle","imp","bent_fir");
-                                    default -> java.util.Set.of("tower","toll_bell","candelabrum");
+                                    case "silent_belfry","blackpine_hall" -> java.util.Set.of("tower","toll_bell","candelabrum");
+                                    case "sugarplum_theatre" -> java.util.Set.of("rose_cloche","vanity","slippers","toy_stage","harp","opera_cake");
+                                    case "clockwork_fort" -> java.util.Set.of("parade_clock","drum","turnkey","toy_train","toy_fort","rocker");
+                                    case "hollow_waxworks" -> java.util.Set.of("vigil","lantern","dipper","organ","toy_abbey","skull");
+                                    case "crooked_depot" -> java.util.Set.of("trap","sorter","chimney","deer","toy_depot","stampdesk");
+                                    default -> throw new AssertionError(id);
                                 }).contains(net.minecraft.core.registries.BuiltInRegistries.BLOCK
                                         .getKey(b.getBlock()).getPath().replaceFirst("^krampus_",""))) souvenir=true;
                     }
-                    check(ribbon && souvenir,"Cache loot missing in "+id);
+                    check(ribbon && souvenir,"Cache loot missing in "+id+" at "+at+" ribbon="+ribbon+" souvenir="+souvenir);
                 }
+                for (var mask:MASKS) if (state.is(mask)) altar=at;
                 if (state.is(Krampus.block("gilt_bellstone")) && world.getBlockState(at.below()).is(Krampus.block("cloven_tiles")))
                     altar=at;
             }
@@ -86,13 +94,17 @@ public final class HollowClientTests implements FabricClientGameTest {
             c.getInput().pressMouse(InputConstants.MOUSE_BUTTON_RIGHT);
             c.waitFor(mc -> mc.player!=null && mc.player.level().dimension().equals(Krampus.HOLLOW),600);
             world.getConnection().waitForChunksRender();
-            for (String suffix : java.util.List.of("", " post", " mill", " belfry")) {
+            host.runCommand("item replace entity @a weapon.offhand with jugcraft:krampus_wayfinder");
+            for (String suffix : java.util.List.of("", " post", " mill", " belfry", " theatre", " fort", " waxworks", " depot", " hall")) {
                 host.runOnServer(server -> {
                     var visitor = server.getPlayerList().getPlayers().getFirst();
                     try {
                         var commands = server.getCommands().getDispatcher();
                         int found = commands.execute("krampus trail" + suffix, visitor.createCommandSourceStack());
                         check(found == 1, "No directions for trail" + suffix);
+                        var tracker=visitor.getOffhandItem().get(net.minecraft.core.component.DataComponents.LODESTONE_TRACKER);
+                        check(tracker!=null && !tracker.tracked() && tracker.target().orElseThrow().dimension().equals(Krampus.HOLLOW),
+                            "Held Wayfinder must remember this Hollow landmark");
                     } catch (com.mojang.brigadier.exceptions.CommandSyntaxException ex) {
                         throw new AssertionError("Missing trail command", ex);
                     }
@@ -123,6 +135,7 @@ public final class HollowClientTests implements FabricClientGameTest {
                 }
                 find(w,"misfit_post");
                 find(w,"ribbon_mill");
+                check(find(w,"blackpine_hall").altar()!=null,"Royal hall bellstone");
                 var site=find(w,"silent_belfry");
                 var altar=site.altar();
                 check(altar!=null,"Missing bellstone dais");

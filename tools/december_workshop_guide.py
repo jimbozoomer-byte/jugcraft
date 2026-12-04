@@ -127,7 +127,7 @@ def placement(key):
 
 def recipe(key):
     path = DATA / "recipe" / (key+".json")
-    if not path.exists():
+    if not path.exists() or key.startswith("krampus_") and key[8:] in gifts.PIECES:
         return dict(source=LANG[acquisition.PREFIX+"."+key].split(" These details apply")[0])
     doc = json.loads(path.read_bytes())
     shaped = "pattern" in doc
@@ -141,11 +141,19 @@ def recipe(key):
                 ingredients=[dict(id=k, name=label(k), n=n) for k,n in Counter(filter(None,grid)).items()])
 
 
+ORIGINAL_HOLLOW={"wine_ribbon","ash_mint","black_icing","mourning_planks","black_parcel","plum_parcel",
+                 "bellstone","gilt_bellstone","cloven_tiles","winter_ledger","ember_glass","ghostlight","coal_sack",
+                 *(k for group in gifts.GROUPS.values() for k in group)}
+
+
 def build(folders, output):
     images = {re.sub(r"^\d+_", "", f.stem):f for folder in folders for f in sorted(folder.glob("*.png"))}
     cards = []
     for path in sorted((ART/"blockstates").glob("*.json")):
         key = path.stem
+        # This dated guide uses the original workshop capture set. The later court has its own tour.
+        if key.startswith("krampus_") and key[8:] not in ORIGINAL_HOLLOW:
+            continue
         if not key.startswith(PREFIXES):
             continue
         cards.append(dict(key=key, name=label("jugcraft:"+key), group=category(key),

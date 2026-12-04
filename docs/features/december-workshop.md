@@ -42,7 +42,7 @@ Place on a clear, solid surface and use an empty hand to board. Move forward to 
 
 The toy boutique adds 12 matching pieces and the chocolatier adds 15. Each gets a counter, working chair and shopfront trim. The toy boutique includes a little lit dollhouse and snow globe. Look for a fountain, scales, boxed chocolates and a lighted till in the chocolatier. See `tools/winter_shops.py` for the models and recipes.
 
-Together these collections add 78 craftable pieces. [Krampus Hollow](krampus-hollow.md) adds another 12 building blocks and 13 collectible decorations. The total of 103 counts placeable inventory items once each. Boat classes, technical wall forms and non-placeable rewards are separate.
+Together these collections add 78 craftable pieces. This workshop count covers the original 12 building blocks and 13 collectible decorations in [Krampus Hollow](krampus-hollow.md). The later Long Night expansion adds 60 more placeable items and has a separate guide. The total of 103 counts placeable inventory items once each. Boat classes, technical wall forms and non-placeable rewards are separate.
 
 ## Custom courses and the field guide
 

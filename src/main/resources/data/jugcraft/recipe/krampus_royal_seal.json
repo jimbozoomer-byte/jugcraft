@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " R ",
+    "KSW",
+    " P "
+  ],
+  "key": {
+    "R": "jugcraft:krampus_glass_rose",
+    "K": "jugcraft:krampus_brass_key",
+    "S": "jugcraft:krampus_winter_seal",
+    "W": "jugcraft:krampus_living_wick",
+    "P": "jugcraft:krampus_false_stamp"
+  },
+  "result": {
+    "id": "jugcraft:krampus_royal_seal",
+    "count": 1
+  }
+}

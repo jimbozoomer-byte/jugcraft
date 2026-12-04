@@ -57,6 +57,8 @@ public final class JugcraftClient implements ClientModInitializer {
 		HillSledRenderer.register();
 		IceSkiffRenderer.register();
 		WinterCourtRenderer.register();
+		ClientPlayNetworking.registerGlobalReceiver(io.github.jimbozoomer.jugcraft.krampus.CourtWarning.TYPE,
+			(payload,context) -> payload.draw(context.client().level));
 		LanternHillBoardScreen.register();
 		RaceBoardScreen.register();
 		RaceEditorScreen.register();

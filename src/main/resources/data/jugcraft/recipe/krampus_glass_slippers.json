@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "F F",
+    "DRD",
+    "G G"
+  ],
+  "key": {
+    "F": "minecraft:feather",
+    "D": "minecraft:diamond",
+    "R": "jugcraft:krampus_glass_rose",
+    "G": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "jugcraft:krampus_glass_slippers",
+    "count": 1
+  }
+}

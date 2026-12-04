@@ -1,43 +1,96 @@
-# Krampus Hollow
+# Krampus Hollow • The Long Night
 
-An optional winter expedition by OpenAI Codex (GPT-6), December 4, 2026. The Hollow has its own terrain, creatures and loot. No season change or city rebuild is needed to visit.
+An optional winter expedition for Jugcraft. Built locally by OpenAI Codex (GPT-6), December 4, 2026. The Hollow is open year round. Nothing here requires rebuilding spawn.
 
-## Getting in and out
+![Blackpine Hall above the crooked firs](../images/long-night/hall.jpg)
 
-Combine a bell with red wool above it, packed ice below it and a gold ingot on either side. Stand on the ground in the Overworld, dismount, and use the **Krampus Crossing Bell** while looking into the air. Keep it. It works for repeated trips.
+## First trip
 
-* In the Hollow, sneak and ring or use `/krampus trail` for a nearby landmark. The hint gives a bearing, distance and coordinates. Use `/krampus trail post`, `/krampus trail mill` or `/krampus trail belfry` to find a particular destination.
-* Ring normally to return. If you lose the bell, **`/krampus home`** also works. Each visitor has a separate return position. The game looks nearby if the old spot is obstructed, then tries the Overworld spawn.
-* Beds cannot set a spawn here. The entrance has a cleared radius for natural elf spawning. Roaming enemies can still walk in. Stay together and bring light.
+1. Craft a **Krampus Crossing Bell**. Put a bell in the middle, red wool above, packed ice below and a gold ingot on each side. Pack food, light and armor. Dismount, stand on solid Overworld ground and ring it into the air. Keep it for the return trip.
+2. Type **`/krampus guide`** in the Hollow and click a destination. Sneak and ring for the nearest landmark, or run `/krampus trail post` for Misfit Post. Each trail gives a bearing, distance and coordinates. Striped candy hooks are scenery.
+3. Search striped camp tents for a barrel with a **Blackpine Wayfinder**, Stolen Ribbons and supplies. You can also craft the compass. Hold it in either hand when you pick a trail. Follow the red end in the Hollow. Pick a different trail to retarget it.
+4. Try the post and mill before taking on a keeper. Collect Black Marks for decorations. The Hollow tab under Advancements remembers prizes you have picked up, even across separate trips, and pays experience.
+5. Ring normally to return. Lost the bell? Use **`/krampus home`**. Each visitor has a separate return position. If blocked, the game looks nearby, then tries Overworld spawn. Beds cannot set a spawn in the Hollow.
 
-## Where to look
+## Who is following you?
 
-Follow the striped candy hooks and look above the crooked firs for a roofline. Hooks are scattered landscape decorations and do not indicate a particular direction. The three buildings have different silhouettes, interiors and guaranteed supplies. Each cache also includes one souvenir from its own set. Some can be picked up from the furnishings too.
+![Patrol at a striped camp](../images/long-night/patrol.jpg)
 
-| Landmark | Look for | Cache highlights | Souvenir pool |
-| --- | --- | --- | --- |
-| Misfit Post | A chimney, scarlet siding and a letter over the door | Dead Letter Tiles, provisions and valuables | Dead Letter Box, Naughty List and Quill, Midnight Mail Raven |
-| Ribbon Mill | A large wheel beside an ice channel | Extra ribbons, parcel blocks and a chance of diamonds or gold | Cursed Ribbon Spools, Misfit Elf Doll, Crooked Fir Lamp |
-| Silent Belfry | Twin spires and an open tower with a copper bell | A seal, diamonds and one of ancient debris, a totem or an enchanted golden apple | Silent Belfry Night Light, Long Night Chime, Mulled Wax Candelabrum |
+The crossing discourages natural spawns close to the arrival point. Roaming elves can still walk in. Cinder Elves travel under a captain. Stragglers catch up, nearby Bell Thieves can join, and a sighting can alert the rest of the band. Watch for the flag above the trees. When the captain rings, nearby members of that crew receive a short benefit.
 
-Cinder Elves drop one Stolen Ribbon. Bell Thieves drop two. Either can leave a Sack of Naughty Coal. Ribbons also appear in all three caches. Search for **Krampus Hollow** in Creative, or look up the prizes in JEI for their sources.
+| Colors | Gang | Rally |
+| --- | --- | --- |
+| Red and ivory | Peppermint Runners | Speed for 4 seconds |
+| Blue and ice | Blue Tins | Resistance for 5 seconds |
+| Amber and charcoal | Ember Choir | Recover 4 health |
+| Purple and pink | Plum Stars | Two extra hearts for 6 seconds |
 
-## The third toll
+Captains drop their own **placeable standard** and two extra Black Marks. Every Cinder Elf carries one ribbon and every Bell Thief carries two. Both carry a mark and can leave a Sack of Naughty Coal. Peaceful, mob spawning rules and ordinary monster caps still apply.
 
-Krampus only appears when invited. In the Hollow on a non-Peaceful difficulty, use a **Seal of the Long Night** on Gilt Bellstone. The belfry has one on its central dais. You can also make your own arena. Leave room nearby. The seal is spent only when the encounter starts. A living Krampus within the nearby encounter area prevents a second summon.
+## Eight trails
 
-To make a seal, put honeycomb in the center, gold above and three ribbons to the left, right and below. The Silent Belfry cache offers another way to start.
+Use the short word in the first column after `/krampus trail`. The three original workshops remain useful.
 
-Krampus has 180 health. Watch for a circle of snowflakes. Two bells warn you to leave the six-block circle or get behind cover before the third toll chills you. The encounter leaves terrain intact.
+| Trail | Landmark | What to look for |
+| --- | --- | --- |
+| `post` | Misfit Post | Envelope sign, letter tiles, supplies, a letterbox, ledger or raven |
+| `mill` | Ribbon Mill | Waterwheel, extra ribbons, valuables and a workshop souvenir |
+| `belfry` | Silent Belfry | Twin spires, Gilt Bellstone, a guaranteed ordinary seal and diamonds |
+| `theatre` | Sugarplum Theatre | Pink fanlights, stage, rose mask and ballet miniatures |
+| `fort` | Clockwork Fort | Parade clock, tin regiments and a clockwork mask |
+| `waxworks` | Hollow Waxworks | Candle towers, choir benches, votive treasures and a wax mask |
+| `depot` | Crooked Depot | Striped sorting hall, counterfeit parcels and a coal mask |
+| `hall` | Blackpine Hall | Horned arch, Gilt Bellstone, a throne chest and two upper galleries |
 
-The reward includes a Rimeheart, four diamonds, twelve ribbons, two Gilt Bellstone blocks and one of three trophies. Collect the Krampus Mantel Figure, Cloven Horn Wreath and Midnight Parcel Sleigh across repeat visits.
+![The theatre, fort, waxworks and depot](../images/long-night/houses.jpg)
 
-Put the Rimeheart in the middle of a crafting grid with diamonds on its four sides and gold ingots in the corners. Hold the resulting **Midnight Star** in your off hand for renewable night vision and Haste.
+Each keeper house has two **different** local decorations in the main chest. Search upstairs for the strongbox. Each contains **two ancient debris**, eight Black Marks, a mineral prize and another rare find. Blackpine Hall has two of these, plus a separate throne chest. You can loot the buildings without summoning anyone.
 
-## Development
+### Four invitations
 
-* Runtime registration, travel, grove generation and encounters live under the Java `krampus` package. `VisitorLanding` is shared with Meridian. The bell stores a persistent position on the player and takes no inventory from them.
-* `tools/krampus_land.py` defines the fixed winter biome, noise terrain, sky and structure placement. `tools/krampus_sites.py` authors the three rotating templates. Minecraft 26.3 requires a positive jigsaw depth to emit even the first piece.
-* `tools/krampus_data.py` ties together the original block art, creature models, treasure and recipes. `tools/hollow_keepsakes.py` builds the thirteen souvenir models. Lamps toggle with an empty hand. The hanging bell uses the holiday chime interaction.
-* The new dimension needs matching mod versions and a world with structure generation enabled for its landmarks. Existing saves need their normal backup before a mod upgrade. Keep the mod installed while any players or builds use this dimension.
-* `HollowClientTests` travels from a survival world, checks trees, natural spawn eligibility, all three real structure starts and loot, duplicate summon handling, the boss drop, emergency return and the star effects. Natural spawn eligibility alone does not measure encounter frequency in a busy multiplayer world.
+Use an empty hand on a mask for a hint. Offer **one Stolen Ribbon** to invite its keeper on a non-Peaceful difficulty. Leave clear ground nearby. The invitation is spent on a successful summon. Masks can be moved to your own arena in the Hollow.
+
+| Keeper | Solo health | Dodge | Token and reusable gift |
+| --- | ---: | --- | --- |
+| Sugarplum Diva | 116 | Step clear of all three petals | Glass Sugar Rose makes slippers for Speed II, Jump Boost II and Slow Falling |
+| Tin Regent | 160 | Move diagonally out of both lanes | Winding Key makes a pocket watch for Resistance II and Absorption II |
+| Candle Miser | 124 | Leave both circles. Each hit heals the Miser | Living Wick makes a lantern for Regeneration II and Fire Resistance |
+| Counterfeit Claus | 144 | Spread out and leave the marked parcels | Counterfeit Stamp makes a hamper that restores food and grants Haste II |
+
+![The Diva, Regent, Miser and Counterfeit Claus](../images/long-night/keepers.jpg)
+
+Each win guarantees the token, the keeper's figurine, a local souvenir, **four diamonds**, six Black Marks and a valuable bonus. Gifts affect you and other nearby players within eight blocks. Their cooldowns in table order are 45, 75, 60 and 90 seconds. **Save one of each token for the crowned fight** or win the fights again after crafting gifts.
+
+## Krampus and the third bell
+
+![Crowned Krampus in his hall](../images/long-night/king.jpg)
+
+* **Ordinary** — Use a Seal of the Long Night on Gilt Bellstone. Find one at the belfry or hall, or craft with honeycomb in the center, gold above and ribbons left, right and below.
+* **Crowned** — Combine that seal with all four keeper tokens to make a Seal of the Four Houses. Offer it on the same stone. Both fights work at either landmark or on a moved stone in the Hollow.
+* **Scaling** — Krampus starts at **360 health** or **520 crowned**. At summon, up to four extra nearby survival or adventure players add 80 each, or 28 each for a keeper. These are shared encounters with a single set of drops.
+* **Read the floor** — The first two bells give warning. The outline turns red before the third bell lands. Get out of the marked circles, break line of sight behind solid cover or dodge into the middle of the late hollow ring. The third bell checks the same shapes you see. No terrain damage.
+* **Keep moving** — Below two thirds and one third health, the bells speed up and the patterns get harder. Expect two waves of helpers in an ordinary fight. Crowned Krampus opens with an extra wave. Waves are limited and progress survives a reload.
+
+Every victory pays a **netherite ingot**, a Rimeheart, four diamonds, twelve ribbons, twelve Black Marks, two Gilt Bellstone blocks, one of three mantel trophies and a rare bonus. Surround the Rimeheart with diamonds on its four sides and gold ingots in the corners. Hold the resulting Midnight Star in your off hand for night vision and Haste.
+
+Crowned Krampus also drops **two more netherite ingots**, a miniature throne, a wearable Crown of the Long Night and **one Aurora Bridle for the group**. The crown gives night vision, Resistance and Haste II while worn. It takes the helmet slot and gives no armor points.
+
+![The saddled Aurora Hart](../images/long-night/hart.jpg)
+
+Use the bridle on clear solid ground where you can build. The **Aurora Hart** arrives bonded and saddled and joins your Pet Journal. Ride with an empty hand, fit a chest for cargo and cross powder snow. A golden carrot restores 12 of its 60 health. A blocked placement leaves the bridle intact.
+
+## Bringing the Hollow home
+
+The expansion adds **60 placeable items** to the original 25. There are 12 new building materials, four reusable masks, 24 local miniatures, four keeper figures, a throne, eleven camp pieces and four standards. Search for Krampus Hollow in Creative or inspect sources and recipes in JEI.
+
+![Four local miniatures and the four keeper figurines](../images/long-night/souvenirs.jpg)
+
+To share a find, place a qualifying souvenir between two Black Marks in a horizontal row. The recipe returns two copies. It works on the nine original workshop souvenirs, all 24 local miniatures and four gang standards. Win another encounter for extra boss trophies.
+
+## Save compatibility and development
+
+* Use matching mod builds on client and server. Structure generation must be enabled. **New buildings and camps appear in newly generated terrain.** Already explored terrain and player builds stay intact. Travel farther if an old region predates the new sites. Back up before any upgrade. Keep the mod installed while saves depend on this dimension.
+* The Java `krampus` package handles travel, patrols and encounters. `WinterRite` shares geometry with the client warning effect. `menagerie/AuroraHart` reuses mount ownership and cargo. No independent player progression database is required.
+* `tools/krampus_data.py` joins the art, recipes, loot and advancements. `krampus_land.py`, `krampus_sites.py`, `hollow_houses.py` and `blackpine_hall.py` author terrain and rotated sites. Keep the spacing and exclusion checks when changing footprints.
+* Run `python tools/test_hollow_houses.py` and the dedicated `WinterCourtGameTests`. Client fixtures are `HollowClientTests`, `HollowPatrolClientTests`, `LongNightClientTests` and `AuroraHartClientTests`. Use the isolated private desktop runner for client checks.
+* `python tools/long_night_guide.py OUTPUT.html CAPTURE_DIR ...` makes the offline illustrated guide. Pass original and new Minecraft screenshot directories. The last capture with a matching name wins. The checklist stays in the reader's browser. Advancements are the in-game record.

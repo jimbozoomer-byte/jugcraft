@@ -2,9 +2,14 @@
 import json
 import krampus_art as art
 import krampus_court as court
+import hollow_bands as bands
 import hollow_keepsakes as gifts
 import krampus_land as land
 import krampus_sites as sites
+import hollow_registry as reg
+import hollow_treasury as treasury
+import hollow_lords
+import hollow_journey
 
 TILES = {"wine_ribbon":"Mulled Ribbon", "ash_mint":"Ash Peppermint","black_icing":"Black Icing Shingles",
          "mourning_planks":"Mourning Fir Planks","black_parcel":"Coal Parcel","plum_parcel":"Damson Parcel",
@@ -37,6 +42,33 @@ for k,v in zip(TILES,["red_wool","quartz_block","deepslate_tiles","spruce_planks
                       "deepslate_bricks","gold_ingot","bone_block","paper","glowstone","sea_lantern"]):
     RECIPES[k]=(["VV","VR"],dict(V=v,R="!stolen_ribbon"),4)
 
+TILES.update(reg.STONES)
+TILES.update({k:title for k,(title,_) in reg.MASONRY.items()})
+ITEMS.update(reg.ITEMS)
+HINTS.update(reg.HINTS)
+HINTS["stolen_ribbon"]="Use on one of the four masks in Krampus Hollow to challenge a keeper. Also used for crafting."
+MESSAGES.update(reg.MESSAGES)
+RECIPES.update(reg.RECIPES)
+for k,(_,_,mat) in treasury.CAMP.items():
+    RECIPES[k]=([" M ","RVR"," M "],dict(M="!black_mark",R="!stolen_ribbon",V=mat),1)
+# One example teaches the pattern. Pay two marks for each additional copy.
+COPIES={k for group in (*treasury.SETS.values(),*gifts.GROUPS.values()) for k in group}
+COPIES.update(bands.FLAGS)
+for k in sorted(COPIES):
+    RECIPES[k]=(["MVM"],dict(M="!black_mark",V="!"+k),2)
+
+
+def crown():
+    model=gifts.mesh(treasury.diadem())
+    for mat in model["textures"]:
+        model["textures"][mat]="jugcraft:block/hollow/"+("brass" if mat=="particle" else mat)
+    model["display"]={
+        "head":{"translation":[0,17,0],"scale":[1.24]*3},
+        "gui":{"rotation":[22,207,0],"translation":[0,2,0],"scale":[.93]*3},
+        "ground":{"translation":[0,3,0],"scale":[.48]*3},
+    }
+    return model
+
 
 def rid(name):
     return "jugcraft:krampus_"+name[1:] if name.startswith("!") else "minecraft:"+name
@@ -62,6 +94,8 @@ def generate(write,assets,data):
     lang["tag.item.jugcraft.concordance.instrument"]="Jug Nouveau Instruments"
     for k,v in HINTS.items():lang["hint.jugcraft.krampus."+k]=v
     for k,v in MESSAGES.items():lang["message.jugcraft.krampus."+k]=v
+    import aurora_hart
+    aurora_hart.generate(write,assets,data,lang)
     gifts.generate(write,assets,data,lang)
     tools={"axe":["jugcraft:krampus_"+name for name in gifts.PIECES],"pickaxe":[]}
     for k,title in (TILES|ITEMS).items():
@@ -77,7 +111,12 @@ def generate(write,assets,data):
             write(assets/f"blockstates/{key}.json",{"variants":{"":{"model":model}}})
             write(data/f"loot_table/blocks/{key}.json",{"type":"minecraft:block",
                 "pools":[dict(pool("!"+k),condition={"type":"minecraft:survives_explosion"})]})
-            tools["pickaxe" if k in ("bellstone","gilt_bellstone","cloven_tiles","winter_ledger") else "axe"].append("jugcraft:"+key)
+            tools["pickaxe" if k in reg.STONES or k in reg.MASONRY or k in ("bellstone","gilt_bellstone","cloven_tiles","winter_ledger") else "axe"].append("jugcraft:"+key)
+        elif k=="wayfinder":
+            import hollow_compass
+            hollow_compass.generate(write,assets,key)
+        elif k=="long_night_crown":
+            write(assets/f"models/item/{key}.json",crown())
         else:
             art.icon(k).save(assets/f"textures/item/{key}.png")
             write(assets/f"models/item/{key}.json",{"parent":"minecraft:item/generated","textures":{"layer0":model}})
@@ -92,6 +131,11 @@ def generate(write,assets,data):
         write(data/f"recipe/{key}.json",{"type":"minecraft:crafting_shaped","category":"building" if name in TILES else "equipment",
             "pattern":pattern,"key":{k:rid(v) for k,v in ingredients.items()},"result":{"id":item,"count":count}})
         hint="bell" if name=="crossing_bell" else "!rimeheart" if name=="midnight_star" else "!stolen_ribbon"
+        if name in treasury.CAMP:hint="!black_mark"
+        if name in COPIES:hint="!"+name
+        if name=="royal_seal":hint="!winter_seal"
+        for h in reg.HOUSES.values():
+            if name==h.favor:hint="!"+h.token
         write(data/f"advancement/recipes/krampus/{key}.json",{"parent":"minecraft:recipes/root",
             "criteria":{"found":{"trigger":"minecraft:inventory_changed","conditions":{"items":[{"items":rid(hint)}]}},
                         "known":{"trigger":"minecraft:recipe_unlocked","conditions":{"recipes":[item]}}},
@@ -102,18 +146,53 @@ def generate(write,assets,data):
         ("krampus","Krampus",[pool("!rimeheart"),pool("!stolen_ribbon 12"),pool("diamond 4"),pool("!gilt_bellstone 2")])]:
         if name=="krampus":loot.append(pool(*("!"+k for k in gifts.GROUPS[name])))
         else:loot.append(dict(pool("!coal_sack"),condition={"type":"minecraft:random_chance","chance":.06}))
+        if name=="krampus":
+            loot.extend([pool("netherite_ingot"),pool("enchanted_golden_apple","totem_of_undying","diamond_block"),pool("!black_mark 12")])
+        else:loot.append(pool("!black_mark"))
         model,atlas=court.figure(name)
         write(assets/f"wildlife_models/{name}.json",model)
         atlas.save(assets/f"textures/entity/{name}.png",optimize=True)
+        if name in ("cinder_elf","bell_thief"):
+            lang["crew.jugcraft.captain"]="%s Captain"
+            for crew,spec in bands.CREWS.items():
+                bands.dress(model,atlas,crew,name=="bell_thief").save(assets/f"textures/entity/{name}_{crew}.png",optimize=True)
+                lang["crew.jugcraft."+crew]=spec[0]
+                lang["hint.jugcraft.krampus."+crew+"_colors"]="Defeat the captain of the "+spec[0]+". The bell grants "+spec[5]+" to nearby members."
         lang["entity.jugcraft."+name]=title
         write(data/f"loot_table/entities/{name}.json",{"type":"minecraft:entity","pools":loot})
     rewards={
         "misfit_post":[pool("!winter_ledger 4"),pool("name_tag","golden_apple","diamond 2","emerald 6",rolls=2)],
         "ribbon_mill":[pool("!plum_parcel 4"),pool("!stolen_ribbon 8"),pool("diamond 3","gold_block","experience_bottle 12",rolls=2)],
         "silent_belfry":[pool("!winter_seal"),pool("diamond 4"),pool("enchanted_golden_apple","totem_of_undying","ancient_debris 2")]}
+    for name,h in reg.HOUSES.items():
+        model,atlas=hollow_lords.figure(h.lord)
+        write(assets/f"wildlife_models/{h.lord}.json",model)
+        atlas.save(assets/f"textures/entity/{h.lord}.png",optimize=True)
+        lang["entity.jugcraft."+h.lord]=h.title_lord
+        write(data/f"loot_table/entities/{h.lord}.json",{"type":"minecraft:entity","pools":[
+            pool("!"+h.token),pool("!"+h.effigy),pool("!black_mark 6"),pool("diamond 4"),
+            pool("ancient_debris 2","enchanted_golden_apple","totem_of_undying","gold_block 3"),
+            pool(*("!"+k for k in treasury.SETS[name]))]})
+        rewards[name]=[pool("diamond 3"),pool("emerald_block","gold_block","experience_bottle 16","golden_apple 3",rolls=2)]
     for name,bonus in rewards.items():
-        bonus.append(pool(*("!"+k for k in gifts.GROUPS[name])))
+        if name in treasury.SETS:
+            # Split the shelf in two so the guaranteed pair is always distinct.
+            picks=list(treasury.SETS[name])
+            for group in (picks[:3],picks[3:]):bonus.append(pool(*("!"+k for k in group)))
+        else:bonus.append(pool(*("!"+k for k in gifts.GROUPS[name])))
+        bonus.append(pool("!black_mark 4"))
         write(data/f"loot_table/chests/{name}.json",{"type":"minecraft:chest","pools":[pool("!stolen_ribbon 4"),
             pool("golden_carrot 5","pumpkin_pie 3","torch 16",rolls=2),*bonus]})
+    write(data/"loot_table/chests/blackpine_hall.json",{"type":"minecraft:chest","pools":[
+        pool("!winter_seal"),pool("!stolen_ribbon 8"),pool("!black_mark 10"),pool("diamond 6"),
+        pool("enchanted_golden_apple","totem_of_undying","ancient_debris 3",rolls=2),
+        pool("!tower","!toll_bell","!candelabrum"),pool("!vigil","!lantern","!parade_clock","!rose_cloche")]})
+    write(data/"loot_table/chests/hollow_strongbox.json",{"type":"minecraft:chest","pools":[
+        pool("!black_mark 8"),pool("ancient_debris 2"),pool("diamond_block","emerald_block 3","gold_block 4"),
+        pool("enchanted_golden_apple","totem_of_undying","echo_shard 4","heart_of_the_sea")]})
+    write(data/"loot_table/chests/cinder_camp.json",{"type":"minecraft:chest","pools":[
+        pool("!stolen_ribbon 2"),pool("!black_mark 2"),pool("baked_potato 5","golden_carrot 3","bread 5"),
+        pool("iron_ingot 5","emerald 2","gold_ingot 3"),pool("torch 10","packed_ice 3","bell"),pool("!wayfinder")]})
+    hollow_journey.generate(write,data,lang)
     write(path,lang)
     path.write_text(json.dumps(lang,ensure_ascii=False,indent=2)+"\n",encoding="utf8")

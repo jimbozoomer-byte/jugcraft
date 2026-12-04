@@ -57,6 +57,15 @@
         "type": "minecraft:random_chance",
         "chance": 0.06
       }
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jugcraft:krampus_black_mark"
+        }
+      ]
     }
   ]
 }

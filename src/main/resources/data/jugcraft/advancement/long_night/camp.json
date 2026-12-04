@@ -1,0 +1,62 @@
+{
+  "display": {
+    "icon": {
+      "id": "jugcraft:krampus_standard"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.jugcraft.long_night.camp.title"
+    },
+    "description": {
+      "translate": "advancements.jugcraft.long_night.camp.description"
+    }
+  },
+  "criteria": {
+    "standard": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:krampus_standard"
+          }
+        ]
+      }
+    },
+    "fire": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:krampus_fire"
+          }
+        ]
+      }
+    },
+    "bedroll": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:krampus_bedroll"
+          }
+        ]
+      }
+    },
+    "pack": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:krampus_pack"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "jugcraft:long_night/payday",
+  "rewards": {
+    "experience": 75
+  }
+}

@@ -11,7 +11,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.FluidTags;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -36,6 +36,10 @@ public final class Krampus {
     public static Block block(String name) { return BLOCKS.get(name); }
     public static Item item(String name) { return ITEMS.get(name); }
 
+    static Item tribute(String name) {
+        return BuiltInRegistries.ITEM.getValue(Jugcraft.id("krampus_"+name));
+    }
+
     public static void register() {
         Registry.register(BuiltInRegistries.FEATURE_TYPE,Jugcraft.id("crooked_grove"),CrookedGrove.CODEC);
         for (String id : new String[]{"wine_ribbon","ash_mint","black_icing","mourning_planks","black_parcel","plum_parcel"})
@@ -44,26 +48,56 @@ public final class Krampus {
             tile(id,Blocks.DEEPSLATE_BRICKS,0);
         tile("ember_glass",Blocks.SHROOMLIGHT,13);
         tile("ghostlight",Blocks.SHROOMLIGHT,12);
+        for (var lord:CourtLord.ALL) if (lord!=CourtLord.KING) tile(lord.altar,Blocks.CHISELED_DEEPSLATE,8);
+        for (String id:new String[]{"plum_velvet","rose_marble","sugar_lattice","tin_livery","regiment_check","clockwork_brass",
+                "honey_wax","votive_tile","smoked_amber","pine_livery","coal_checker","midnight_post"})
+            tile(id,Blocks.DEEPSLATE_TILES,id.equals("smoked_amber")?12:0);
         item("crossing_bell",p->new CrossingBell(p.stacksTo(1).rarity(Rarity.UNCOMMON)));
-        item("stolen_ribbon",Item::new);
-        item("winter_seal",p->new Seal(p.rarity(Rarity.RARE)));
+        item("stolen_ribbon",p->new Seal(p,false,false));
+        item("winter_seal",p->new Seal(p.rarity(Rarity.RARE),true,false));
         item("rimeheart",p->new Item(p.rarity(Rarity.RARE)));
         item("midnight_star",p->new Star(p.stacksTo(1).rarity(Rarity.EPIC)));
+        item("royal_seal",p->new Seal(p.rarity(Rarity.EPIC),true,true));
+        item("black_mark",Item::new);
+        item("wayfinder",p->new Item(p.stacksTo(1).rarity(Rarity.UNCOMMON)) {
+            @Override public InteractionResult use(Level level,Player user,InteractionHand hand) {
+                if (user instanceof ServerPlayer sp) Crossing.guide(sp);
+                return InteractionResult.SUCCESS;
+            }
+        });
+        item("aurora_bridle",p->new io.github.jimbozoomer.jugcraft.menagerie.AuroraHart.Bridle(p.stacksTo(1).rarity(Rarity.EPIC)));
+        for (String id:new String[]{"glass_rose","brass_key","living_wick","false_stamp"})
+            item(id,p->new Item(p.rarity(Rarity.RARE)));
+        for (var gift:CourtGifts.Favor.values()) item(gift.id,p->new CourtGifts(p,gift));
+        item("long_night_crown",CourtGifts.Crown::new);
         ELF = creature("cinder_elf",.65F,1.46F,1.12F,28,.26,4);
         THIEF = creature("bell_thief",.65F,1.46F,1.12F,22,.32,3);
-        KING = creature("krampus",1.24F,3.1F,2.39F,180,.26,9);
+        for (var lord:CourtLord.ALL)
+            lord.type=creature(lord.id,lord.width,lord.height,lord.height*.78f,lord.health,lord.speed,lord.damage);
+        KING=CourtLord.KING.type;
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS)
             .register(out -> BLOCKS.values().forEach(b -> out.accept(b)));
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
             .register(out -> ITEMS.values().forEach(i -> out.accept(i)));
+        CourtWarning.register();
         Crossing.register();
     }
 
     private static void tile(String name, Block template, int light) {
         var id = Jugcraft.id("krampus_"+name);
         var key = ResourceKey.create(Registries.BLOCK,id);
-        var b = Registry.register(BuiltInRegistries.BLOCK,key,new Block(BlockBehaviour.Properties.ofFullCopy(template)
-            .lightLevel(s->light).setId(key)));
+        var settings=BlockBehaviour.Properties.ofFullCopy(template).lightLevel(s->light).setId(key);
+        boolean invitation=java.util.Arrays.stream(CourtLord.ALL).anyMatch(l->l.altar.equals(name));
+        var b=Registry.register(BuiltInRegistries.BLOCK,key,invitation ? new Block(settings) {
+            @Override protected InteractionResult useWithoutItem(net.minecraft.world.level.block.state.BlockState state,
+                    Level world,net.minecraft.core.BlockPos pos,Player p,net.minecraft.world.phys.BlockHitResult hit) {
+                if (!p.getMainHandItem().isEmpty() || p.getOffhandItem().getItem() instanceof Seal)
+                    return InteractionResult.PASS;
+                if (p instanceof ServerPlayer sp)
+                    sp.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("hint.jugcraft.krampus."+name));
+                return InteractionResult.SUCCESS;
+            }
+        } : new Block(settings));
         BLOCKS.put(name,b);
         var ik = ResourceKey.create(Registries.ITEM,id);
         Registry.register(BuiltInRegistries.ITEM,ik,new BlockItem(b,new Item.Properties().useBlockDescriptionPrefix().setId(ik)));
@@ -80,7 +114,7 @@ public final class Krampus {
             EntityType.Builder.<WinterCourt>of(WinterCourt::new,MobCategory.MONSTER).sized(w,h)
                 .eyeHeight(eyes).clientTrackingRange(10).build(key));
         FabricDefaultAttributeRegistry.register(type,WinterCourt.attributes(hp,speed,damage));
-        if (!name.equals("krampus")) SpawnPlacements.register(type,SpawnPlacementTypes.ON_GROUND,
+        if (name.equals("cinder_elf") || name.equals("bell_thief")) SpawnPlacements.register(type,SpawnPlacementTypes.ON_GROUND,
             Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,(t,world,reason,pos,random) ->
                 world.getLevel().dimension().equals(HOLLOW) && pos.getY()>=58
                 && (Math.abs(pos.getX())>=24 || Math.abs(pos.getZ())>=24)
@@ -97,11 +131,13 @@ public final class Krampus {
     }
 
     private static final class Seal extends Item {
-        Seal(Properties p) { super(p); }
+        private final boolean king, crowned;
+        Seal(Properties p,boolean king,boolean crowned) { super(p); this.king=king; this.crowned=crowned; }
         @Override public InteractionResult useOn(UseOnContext c) {
-            if (!c.getLevel().getBlockState(c.getClickedPos()).is(block("gilt_bellstone"))) return InteractionResult.PASS;
+            var lord=CourtLord.invitedBy(c.getLevel().getBlockState(c.getClickedPos()).getBlock());
+            if (lord==null || king!=(lord==CourtLord.KING)) return InteractionResult.PASS;
             if (c.getPlayer() instanceof net.minecraft.server.level.ServerPlayer p) {
-                if (!WinterCourt.call(p,c.getClickedPos())) return InteractionResult.FAIL;
+                if (!WinterCourt.call(p,c.getClickedPos(),lord,crowned)) return InteractionResult.FAIL;
                 c.getItemInHand().consume(1,p);
             }
             return InteractionResult.SUCCESS;

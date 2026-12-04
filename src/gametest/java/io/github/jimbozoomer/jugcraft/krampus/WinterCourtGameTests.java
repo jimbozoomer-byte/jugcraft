@@ -1,0 +1,153 @@
+package io.github.jimbozoomer.jugcraft.krampus;
+
+import io.github.jimbozoomer.jugcraft.test.TestPlayers;
+import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.ProblemReporter;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.storage.TagValueInput;
+import net.minecraft.world.level.storage.TagValueOutput;
+import net.minecraft.world.phys.Vec3;
+
+public final class WinterCourtGameTests {
+    private static final String ARENA="jugcraft-test:tatterlace_arena";
+
+    @GameTest(structure=ARENA)
+    public void warningGeometry(GameTestHelper h) {
+        var origin=new Vec3(-17.5,97,31);
+        var halo=WinterRite.Zone.ring(origin,3,11);
+        h.assertTrue(!halo.contains(origin) && halo.contains(origin.add(3,0,0))
+            && halo.contains(origin.add(0,0,-11)) && !halo.contains(origin.add(0,0,11.01)),"Halo has two safe sides");
+        var lane=WinterRite.Zone.lane(origin,.6,.8,11);
+        h.assertTrue(lane.contains(origin.add(6,0,8)) && !lane.contains(origin.add(1.6,0,-1.2))
+            && !lane.contains(origin.add(9,0,12)) && !lane.contains(origin.add(0,4,0)),"Parade rotates, ends and respects height");
+        h.succeed();
+    }
+
+    @GameTest(structure=ARENA)
+    public void warningRoundTrip(GameTestHelper h) {
+        var packet=new CourtWarning(WinterRite.Pattern.PARADE,java.util.List.of(
+            WinterRite.Zone.lane(new Vec3(-21.25,80.125,888),.6,-.8,11),
+            WinterRite.Zone.ring(new Vec3(10,75,-51.5),3,11)),true);
+        var b=new net.minecraft.network.RegistryFriendlyByteBuf(io.netty.buffer.Unpooled.buffer(),h.getLevel().registryAccess());
+        try {
+            CourtWarning.CODEC.encode(b,packet);
+            h.assertTrue(packet.equals(CourtWarning.CODEC.decode(b)) && !b.isReadable(),"Client receives exact server geometry");
+        } finally { b.release(); }
+        h.succeed();
+    }
+
+    @GameTest(structure=ARENA,maxTicks=120)
+    public void shelterAndSteppingAway(GameTestHelper h) {
+        var w=h.getLevel();
+        var p=TestPlayers.survivor(h);
+        var origin=h.absolutePos(new BlockPos(20,2,20));
+        var boss=Krampus.KING.create(w,EntitySpawnReason.EVENT);
+        boss.snapTo(Vec3.atBottomCenterOf(origin),0,0);
+        boss.setNoAi(true);
+        w.addFreshEntity(boss);
+        p.setNoGravity(true);
+        p.snapTo(Vec3.atBottomCenterOf(origin.south(5)),180,0);
+        h.runAfterDelay(75,()->verifyCover(h,w,p,boss,origin));
+    }
+
+    private static void verifyCover(GameTestHelper h,ServerLevel w,net.minecraft.server.level.ServerPlayer p,WinterCourt boss,BlockPos origin) {
+        boss.setTarget(p);
+        var frost=WinterRite.plan(boss,w,1,1,false);
+        p.snapTo(Vec3.atBottomCenterOf(origin.east(4)),0,0);
+        frost.resolve(w,boss);
+        h.assertTrue(p.getHealth()==20,"A mark cannot follow the player");
+        p.snapTo(Vec3.atBottomCenterOf(origin.south(5)),180,0);
+        for (int y=0;y<4;y++) w.setBlockAndUpdate(origin.south(2).above(y),Blocks.STONE.defaultBlockState());
+        frost.resolve(w,boss);
+        h.assertTrue(p.getHealth()==20,"Cover blocks the rite");
+        for (int y=0;y<4;y++) w.setBlockAndUpdate(origin.south(2).above(y),Blocks.AIR.defaultBlockState());
+        h.assertTrue(boss.hasLineOfSight(p) && !p.isInvulnerableTo(w,boss.damageSources().mobAttack(boss)),"Open sight and expired login protection "+w.getDifficulty());
+        frost.resolve(w,boss);
+        h.assertTrue(p.getHealth()<20 && p.hasEffect(MobEffects.SLOWNESS),"The same mark hits in the open");
+        h.succeed();
+    }
+
+    @GameTest(structure=ARENA)
+    public void shareNearbyOnly(GameTestHelper h) {
+        var w=h.getLevel();
+        var a=TestPlayers.survivor(h);
+        var b=TestPlayers.mock(h);
+        var origin=Vec3.atBottomCenterOf(h.absolutePos(new BlockPos(12,2,12)));
+        a.snapTo(origin,0,0);
+        b.snapTo(origin.add(7,0,0),0,0);
+        var gift=new ItemStack(Krampus.item("kindly_wick"));
+        a.setItemInHand(InteractionHand.MAIN_HAND,gift);
+        gift.getItem().use(w,a,InteractionHand.MAIN_HAND);
+        h.assertTrue(a.hasEffect(MobEffects.REGENERATION) && b.hasEffect(MobEffects.REGENERATION),"Near friend receives warmth");
+        b.snapTo(origin.add(7,0,7),0,0);
+        gift=new ItemStack(Krampus.item("regent_watch"));
+        a.setItemInHand(InteractionHand.MAIN_HAND,gift);
+        gift.getItem().use(w,a,InteractionHand.MAIN_HAND);
+        h.assertTrue(a.hasEffect(MobEffects.RESISTANCE) && !b.hasEffect(MobEffects.RESISTANCE),"Eight-block radius is circular");
+        h.succeed();
+    }
+
+    private static WinterCourt elf(ServerLevel w,BlockPos pos) {
+        var e=Krampus.ELF.create(w,EntitySpawnReason.NATURAL);
+        e.snapTo(Vec3.atBottomCenterOf(pos),0,0);
+        return e;
+    }
+
+    @GameTest(structure=ARENA)
+    public void captainColorsAndGifts(GameTestHelper h) {
+        var w=h.getLevel();
+        for (var crew:ElfCrew.values()) {
+            var pos=h.absolutePos(new BlockPos(5+crew.ordinal()*10,4,10));
+            var leader=elf(w,pos);
+            leader.captain(true);
+            leader.crew(crew);
+            w.addFreshEntity(leader);
+            var scout=elf(w,pos.north());
+            scout.setHealth(5);
+            crew.rally(w,leader,scout);
+            boolean active=switch (crew) {
+                case RUNNERS -> scout.hasEffect(MobEffects.SPEED);
+                case TINS -> scout.hasEffect(MobEffects.RESISTANCE);
+                case CHOIR -> scout.getHealth()==9;
+                case STARS -> scout.getAbsorptionAmount()>0;
+            };
+            h.assertTrue(active,"Distinct rally for "+crew);
+            leader.hurtServer(w,leader.damageSources().generic(),999f);
+            var flags=w.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+                leader.getBoundingBox().inflate(3),e->e.getItem().is(Krampus.tribute(crew.standard()).asItem()));
+            h.assertTrue(flags.size()==1,"One matching pennant for "+crew);
+        }
+        h.succeed();
+    }
+
+    @GameTest(structure=ARENA,maxTicks=220)
+    public void patrolRegroups(GameTestHelper h) {
+        var w=h.getLevel();
+        for (var at:BlockPos.betweenClosed(new BlockPos(1,1,1),new BlockPos(46,1,46))) h.setBlock(at,Blocks.STONE);
+        var origin=h.absolutePos(new BlockPos(24,2,24));
+        var captain=elf(w,origin);
+        var scout=elf(w,origin.east(13));
+        var group=captain.finalizeSpawn(w,w.getCurrentDifficultyAt(origin),EntitySpawnReason.NATURAL,null);
+        scout.finalizeSpawn(w,w.getCurrentDifficultyAt(origin),EntitySpawnReason.NATURAL,group);
+        h.assertTrue(captain.isCaptain() && !scout.isCaptain() && scout.patrolFollows(captain.getUUID()),"One pennant per group");
+        var out=TagValueOutput.createWithContext(ProblemReporter.DISCARDING,w.registryAccess());
+        scout.saveWithoutId(out);
+        var restored=elf(w,origin);
+        restored.load(TagValueInput.create(ProblemReporter.DISCARDING,w.registryAccess(),out.buildResult()));
+        h.assertTrue(captain.crew()!=null && restored.crew()==captain.crew(),"Retain the crew uniform");
+        h.assertTrue(restored.patrolFollows(captain.getUUID()),"Keep the leader over reload");
+        captain.setNoAi(true);
+        captain.setPersistenceRequired();
+        restored.setPersistenceRequired();
+        w.addFreshEntity(captain);
+        w.addFreshEntity(restored);
+        h.succeedWhen(()->h.assertTrue(restored.distanceToSqr(captain)<25,"Straggler returns to its leader"));
+    }
+}

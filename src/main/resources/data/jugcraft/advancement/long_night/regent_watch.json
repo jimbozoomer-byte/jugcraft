@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "jugcraft:krampus_regent_watch"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.jugcraft.long_night.regent_watch.title"
+    },
+    "description": {
+      "translate": "advancements.jugcraft.long_night.regent_watch.description"
+    }
+  },
+  "criteria": {
+    "favor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:krampus_regent_watch"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "jugcraft:long_night/fort",
+  "rewards": {
+    "experience": 60
+  }
+}

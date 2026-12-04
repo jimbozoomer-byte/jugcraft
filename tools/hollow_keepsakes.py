@@ -3,6 +3,7 @@ from asset_png import save_rgba
 from home_art import color, noise, paint
 from blush_art import bar as b, cut, disk, mesh
 from model_writer import FACING_Y
+import hollow_treasury as treasury
 
 # Common dark grounds, small bright silhouettes, warm rims on the red wax and old brass.
 RAMPS = {
@@ -19,6 +20,9 @@ RAMPS = {
     "bronze":"53322c 75412b 995331 b86a35",
     "bone":"dad0cb e6e0dd f6efee ffffff",
 }
+
+
+RAMPS.update(treasury.COLORS)
 
 
 def foot(r=6):
@@ -193,8 +197,11 @@ GROUPS={
                "sleigh":("Midnight Parcel Sleigh",sleigh)},
 }
 PIECES={k:v for group in GROUPS.values() for k,v in group.items()}
+PIECES.update(treasury.ALL)
+from hollow_bands import FLAGS
+PIECES.update(FLAGS)
 PIECES["coal_sack"]=("Sack of Naughty Coal",coal_sack)
-LIGHTS={"bent_fir","tower","candelabrum"}
+LIGHTS={"bent_fir","tower","candelabrum"} | treasury.LIGHTS
 
 
 def generate(write,assets,data,labels):

@@ -45058,12 +45058,48 @@
       "key": "kings_ember"
     },
     {
+      "item": "jugcraft:krampus_aurora_bridle",
+      "key": "krampus_aurora_bridle"
+    },
+    {
       "item": "jugcraft:krampus_bent_fir",
       "key": "krampus_bent_fir"
     },
     {
+      "item": "jugcraft:krampus_black_mark",
+      "key": "krampus_black_mark"
+    },
+    {
+      "item": "jugcraft:krampus_bottomless_hamper",
+      "key": "krampus_bottomless_hamper"
+    },
+    {
+      "item": "jugcraft:krampus_brass_key",
+      "key": "krampus_brass_key"
+    },
+    {
       "item": "jugcraft:krampus_candelabrum",
       "key": "krampus_candelabrum"
+    },
+    {
+      "item": "jugcraft:krampus_chimney",
+      "key": "krampus_chimney"
+    },
+    {
+      "item": "jugcraft:krampus_choir_colors",
+      "key": "krampus_choir_colors"
+    },
+    {
+      "item": "jugcraft:krampus_claus_figure",
+      "key": "krampus_claus_figure"
+    },
+    {
+      "item": "jugcraft:krampus_clockwork_mask",
+      "key": "krampus_clockwork_mask"
+    },
+    {
+      "item": "jugcraft:krampus_coal_mask",
+      "key": "krampus_coal_mask"
     },
     {
       "item": "jugcraft:krampus_coal_sack",
@@ -45074,16 +45110,56 @@
       "key": "krampus_crossing_bell"
     },
     {
+      "item": "jugcraft:krampus_deer",
+      "key": "krampus_deer"
+    },
+    {
+      "item": "jugcraft:krampus_dipper",
+      "key": "krampus_dipper"
+    },
+    {
+      "item": "jugcraft:krampus_diva_figure",
+      "key": "krampus_diva_figure"
+    },
+    {
+      "item": "jugcraft:krampus_drum",
+      "key": "krampus_drum"
+    },
+    {
+      "item": "jugcraft:krampus_false_stamp",
+      "key": "krampus_false_stamp"
+    },
+    {
       "item": "jugcraft:krampus_gilt_bellstone",
       "key": "krampus_gilt_bellstone"
+    },
+    {
+      "item": "jugcraft:krampus_glass_rose",
+      "key": "krampus_glass_rose"
+    },
+    {
+      "item": "jugcraft:krampus_glass_slippers",
+      "key": "krampus_glass_slippers"
+    },
+    {
+      "item": "jugcraft:krampus_harp",
+      "key": "krampus_harp"
     },
     {
       "item": "jugcraft:krampus_imp",
       "key": "krampus_imp"
     },
     {
+      "item": "jugcraft:krampus_kindly_wick",
+      "key": "krampus_kindly_wick"
+    },
+    {
       "item": "jugcraft:krampus_king",
       "key": "krampus_king"
+    },
+    {
+      "item": "jugcraft:krampus_lantern",
+      "key": "krampus_lantern"
     },
     {
       "item": "jugcraft:krampus_ledger",
@@ -45094,28 +45170,108 @@
       "key": "krampus_letterbox"
     },
     {
+      "item": "jugcraft:krampus_living_wick",
+      "key": "krampus_living_wick"
+    },
+    {
+      "item": "jugcraft:krampus_long_night_crown",
+      "key": "krampus_long_night_crown"
+    },
+    {
       "item": "jugcraft:krampus_midnight_star",
       "key": "krampus_midnight_star"
+    },
+    {
+      "item": "jugcraft:krampus_miser_figure",
+      "key": "krampus_miser_figure"
+    },
+    {
+      "item": "jugcraft:krampus_opera_cake",
+      "key": "krampus_opera_cake"
+    },
+    {
+      "item": "jugcraft:krampus_organ",
+      "key": "krampus_organ"
+    },
+    {
+      "item": "jugcraft:krampus_parade_clock",
+      "key": "krampus_parade_clock"
     },
     {
       "item": "jugcraft:krampus_raven",
       "key": "krampus_raven"
     },
     {
+      "item": "jugcraft:krampus_regent_figure",
+      "key": "krampus_regent_figure"
+    },
+    {
+      "item": "jugcraft:krampus_regent_watch",
+      "key": "krampus_regent_watch"
+    },
+    {
       "item": "jugcraft:krampus_rimeheart",
       "key": "krampus_rimeheart"
+    },
+    {
+      "item": "jugcraft:krampus_rocker",
+      "key": "krampus_rocker"
+    },
+    {
+      "item": "jugcraft:krampus_rose_cloche",
+      "key": "krampus_rose_cloche"
+    },
+    {
+      "item": "jugcraft:krampus_rose_mask",
+      "key": "krampus_rose_mask"
+    },
+    {
+      "item": "jugcraft:krampus_royal_seal",
+      "key": "krampus_royal_seal"
+    },
+    {
+      "item": "jugcraft:krampus_runners_colors",
+      "key": "krampus_runners_colors"
+    },
+    {
+      "item": "jugcraft:krampus_skull",
+      "key": "krampus_skull"
     },
     {
       "item": "jugcraft:krampus_sleigh",
       "key": "krampus_sleigh"
     },
     {
+      "item": "jugcraft:krampus_slippers",
+      "key": "krampus_slippers"
+    },
+    {
+      "item": "jugcraft:krampus_sorter",
+      "key": "krampus_sorter"
+    },
+    {
       "item": "jugcraft:krampus_spindle",
       "key": "krampus_spindle"
     },
     {
+      "item": "jugcraft:krampus_stampdesk",
+      "key": "krampus_stampdesk"
+    },
+    {
+      "item": "jugcraft:krampus_stars_colors",
+      "key": "krampus_stars_colors"
+    },
+    {
       "item": "jugcraft:krampus_stolen_ribbon",
       "key": "krampus_stolen_ribbon"
+    },
+    {
+      "item": "jugcraft:krampus_throne",
+      "key": "krampus_throne"
+    },
+    {
+      "item": "jugcraft:krampus_tins_colors",
+      "key": "krampus_tins_colors"
     },
     {
       "item": "jugcraft:krampus_toll_bell",
@@ -45124,6 +45280,50 @@
     {
       "item": "jugcraft:krampus_tower",
       "key": "krampus_tower"
+    },
+    {
+      "item": "jugcraft:krampus_toy_abbey",
+      "key": "krampus_toy_abbey"
+    },
+    {
+      "item": "jugcraft:krampus_toy_depot",
+      "key": "krampus_toy_depot"
+    },
+    {
+      "item": "jugcraft:krampus_toy_fort",
+      "key": "krampus_toy_fort"
+    },
+    {
+      "item": "jugcraft:krampus_toy_stage",
+      "key": "krampus_toy_stage"
+    },
+    {
+      "item": "jugcraft:krampus_toy_train",
+      "key": "krampus_toy_train"
+    },
+    {
+      "item": "jugcraft:krampus_trap",
+      "key": "krampus_trap"
+    },
+    {
+      "item": "jugcraft:krampus_turnkey",
+      "key": "krampus_turnkey"
+    },
+    {
+      "item": "jugcraft:krampus_vanity",
+      "key": "krampus_vanity"
+    },
+    {
+      "item": "jugcraft:krampus_vigil",
+      "key": "krampus_vigil"
+    },
+    {
+      "item": "jugcraft:krampus_wax_mask",
+      "key": "krampus_wax_mask"
+    },
+    {
+      "item": "jugcraft:krampus_wayfinder",
+      "key": "krampus_wayfinder"
     },
     {
       "item": "jugcraft:krampus_winter_seal",

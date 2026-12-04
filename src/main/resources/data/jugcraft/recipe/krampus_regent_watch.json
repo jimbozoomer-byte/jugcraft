@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " G ",
+    "DKD",
+    " C "
+  ],
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "D": "minecraft:diamond",
+    "K": "jugcraft:krampus_brass_key",
+    "C": "minecraft:clock"
+  },
+  "result": {
+    "id": "jugcraft:krampus_regent_watch",
+    "count": 1
+  }
+}
