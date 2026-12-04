@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:packed_ice",
+    "minecraft:yellow_dye",
+    "minecraft:black_dye",
+    "minecraft:stick",
+    "minecraft:stick"
+  ],
+  "category": "building",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "result": {
+    "id": "jugcraft:ice_race_right",
+    "count": 1
+  }
+}

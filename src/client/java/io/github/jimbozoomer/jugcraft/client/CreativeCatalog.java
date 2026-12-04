@@ -87,7 +87,13 @@ public final class CreativeCatalog {
             if (chocolate) keys.append(" candy confection bakery chocolate shop");
             if (path.startsWith("krampus_")) keys.append(" krampus hollow evil christmas");
             if (chocolate) keys.append(" chocolatier chocolate shop cocoa");
-            if (path.startsWith("ice_racing_boat_")) keys.append(" kart cc racer speed");
+            if (path.startsWith("ice_racing_boat_") || path.startsWith("ice_race_")) {
+                groups.add(Group.TRAVEL);
+                keys.append(" ice race racing track circuit boat");
+                if (path.startsWith("ice_racing_boat_")) keys.append(" kart cc racer speed");
+                if (path.equals("ice_race_start") || path.equals("ice_race_split")) keys.append(" checkered stripe checkpoint track marking");
+                if (path.endsWith("_cup")) keys.append(" trophy podium");
+            }
             for (var aliases : ALIASES) {
                 if (!Collections.disjoint(tokens,aliases)) for (String alias : aliases) keys.append(' ').append(alias);
             }

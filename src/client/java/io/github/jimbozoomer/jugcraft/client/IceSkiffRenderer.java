@@ -8,6 +8,10 @@ import com.geckolib.renderer.base.RenderPassInfo;
 import io.github.jimbozoomer.jugcraft.Jugcraft;
 import io.github.jimbozoomer.jugcraft.snowmobile.IceSkiff;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.resources.Identifier;
@@ -23,6 +27,22 @@ final class IceSkiffRenderer extends GeoEntityRenderer<IceSkiff,IceSkiffRenderer
     static void register() {
         for (var race : IceSkiff.Race.values())
             EntityRendererRegistry.register(race.type(), c -> new IceSkiffRenderer(c, race.id));
+        ItemTooltipCallback.EVENT.register((stack, context, flags, lines) -> {
+            var id = BuiltInRegistries.ITEM.getKey(stack.getItem());
+            if (!id.getNamespace().equals("jugcraft")) return;
+            switch (id.getPath()) {
+                case "ice_race_start", "ice_race_split", "ice_race_signal" ->
+                    lines.add(Component.translatable("hint.jugcraft." + id.getPath()).withStyle(ChatFormatting.GRAY));
+                case "ice_racing_boat_50cc", "ice_racing_boat_100cc", "ice_racing_boat_150cc" -> {
+                    for (var race : IceSkiff.Race.values()) if (stack.is(race.item())) {
+                        lines.add(Component.translatable("hint.jugcraft.ice_skiff", race.cc, race.blocksPerSecond)
+                            .withStyle(ChatFormatting.AQUA));
+                        lines.add(Component.translatable("hint.jugcraft.circuit.how").withStyle(ChatFormatting.GRAY));
+                        break;
+                    }
+                }
+            }
+        });
     }
     @Override public State createRenderState(IceSkiff boat, Void context) { return new State(); }
     @Override public void captureDefaultRenderState(IceSkiff boat, Void context, State state, float partial) {

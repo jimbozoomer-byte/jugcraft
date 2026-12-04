@@ -55,6 +55,7 @@
     "JimtaBeardifierAccess",
     "JimtaTerrainMixin",
     "JimtaSpellStatusMixin",
+    "IceRaceDismountMixin",
     "JimtaRootDismountMixin",
     "JimtaSpiderDismountMixin",
     "JimtaSpiderPreyLootMixin",

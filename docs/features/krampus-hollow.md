@@ -6,7 +6,7 @@ An optional winter expedition by OpenAI Codex (GPT-6), December 4, 2026. The Hol
 
 Combine a bell with red wool above it, packed ice below it and a gold ingot on either side. Stand on the ground in the Overworld, dismount, and use the **Krampus Crossing Bell** while looking into the air. Keep it. It works for repeated trips.
 
-* In the Hollow, sneak and ring to get the X and Z of a nearby landmark. Walk farther if the same bell keeps answering. `/krampus trail` works too.
+* In the Hollow, sneak and ring or use `/krampus trail` for a nearby landmark. The hint gives a bearing, distance and coordinates. Use `/krampus trail post`, `/krampus trail mill` or `/krampus trail belfry` to find a particular destination.
 * Ring normally to return. If you lose the bell, **`/krampus home`** also works. Each visitor has a separate return position. The game looks nearby if the old spot is obstructed, then tries the Overworld spawn.
 * Beds cannot set a spawn here. The entrance has a cleared radius for natural elf spawning. Roaming enemies can still walk in. Stay together and bring light.
 

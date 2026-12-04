@@ -18,7 +18,7 @@ See the [December workshop](features/december-workshop.md) and [first spell](fea
 - [x] Build an optional [Krampus dimension](features/krampus-hollow.md) with a twisted Christmas landscape, hostile elves, places to explore, worthwhile rewards and a reliable route home.
 
 - [x] Add thirteen collectible Hollow decorations, a furnished toy shop and a chocolatier set with matching counters, chairs and lights.
-- [x] Build the optional Sugar Circuit and a searchable offline guide covering all 103 new placeable pieces.
+- [x] Add [custom course tools](features/ice-racing.md) for player-built tracks, including editable 3D boundaries, overpasses, ordered timing gates and permanent per-course, per-class standings. Include all 115 placeable pieces in the offline guide.
 - [ ] Review the new sets, race handling and Hollow encounter balance with players before a future matched release.
 
 ## December 3 — Further modeling

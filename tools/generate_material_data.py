@@ -2068,6 +2068,8 @@ def main():
     krampus_data.generate(write, ASSETS, RES / "data/jugcraft")
     import winter_shops
     winter_shops.generate(write, ASSETS, RES / "data/jugcraft")
+    import ice_circuit
+    ice_circuit.generate(write, ASSETS, RES / "data/jugcraft")
     from generated_resource_cleanup import prune
     prune(RES, previous, WRITTEN_RESOURCES)
     # Include finished server recipes after removing obsolete generated recipes.

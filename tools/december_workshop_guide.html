@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sugar Circuit · Jugcraft winter field guide</title>
+<title>Jugcraft · Winter field guide</title>
 <style>
 :root{--ink:#1d2934;--blue:#225470;--muted:#536674;--red:#a32b41;--paper:#faf7ef;--line:#d4d6cf;--ice:#daebf0}
 *{box-sizing:border-box}
@@ -74,13 +74,13 @@ footer{border-top:1px solid var(--line)}
 </style>
 <header id="top"><strong>Jugcraft</strong><nav><a href="#tour">Field notes</a><a href="#catalog">Item index</a></nav><small>04 Dec 2026</small></header>
 <main>
-<div class="hero"><div class="intro"><div class="eyebrow">Winter workshop &nbsp; / &nbsp; Local preview</div><h1>Sugar<br>Circuit</h1><p>Tour the toy shop, take a lap on the ice and ring the bell into Krampus Hollow.</p><a href="#catalog">Browse the collection ↓</a></div><img id="cover" alt="Winter market in Minecraft"></div>
+<div class="hero"><div class="intro"><div class="eyebrow">Jugcraft &nbsp; / &nbsp; December preview</div><h1>Winter<br>workshop</h1><p>Time a race on your own track, furnish a winter shop and follow the bells into Krampus Hollow.</p><a href="#catalog">Browse the collection ↓</a></div><img id="cover" alt="Surveyed lanes at two heights in a Minecraft test world"></div>
 <section id="tour"><div class="eyebrow">01 &nbsp; / &nbsp; Field notes</div><h2 id="chapter"></h2><p id="sub"></p>
 <div id="tabs" class="row" aria-label="Chapters"></div>
 <div class="tour"><button class="shot" aria-label="Enlarge screenshot"><img id="scene" alt=""></button>
 <div class="story"><small id="number" class="accent"></small><h3 id="caption" aria-live="polite"></h3><p id="description"></p><div id="command"></div><div class="row"><button id="prev" aria-label="Previous photograph">←</button><span id="position"></span><button id="next" aria-label="Next photograph">→</button><button id="large">Enlarge</button></div></div></div></section>
 <section id="catalog"><div class="eyebrow">02 &nbsp; / &nbsp; Item index</div><h2>Inside the collection</h2>
-<p>Open a piece for its crafting grid or treasure source. Select a blue ingredient name to see how to make it. The coordinates are offsets from where you placed the exhibition.</p>
+<p>Open a piece for its crafting grid or treasure source. Select a blue ingredient name to see how to make it.</p>
 <div class="search"><input type="search" id="query" placeholder="Search by name, material, ingredient or source" aria-label="Search the collection"><button id="clear">Reset</button></div>
 <div id="filters" class="row" aria-label="Collections"></div><p id="total" role="status"></p><div id="grid"></div></section>
 </main>
@@ -88,13 +88,13 @@ footer{border-top:1px solid var(--line)}
 <dialog id="detail" aria-label="Item details"><div class="bar"><button id="back">Back</button><button data-close>Close ×</button></div><div id="content"></div></dialog>
 <dialog id="viewer" aria-label="Full photograph"><div class="bar"><strong id="photoTitle"></strong><button data-close>Close ×</button></div><img id="full" alt=""></dialog>
 <script>
-const {cards,chapters}=/*GUIDE*/null;
+const {cards,chapters,cover}=/*GUIDE*/null;
 const $=id=>document.getElementById(id);
 function make(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
 function button(text,fn){const e=make('button',text);e.onclick=fn;return e}
 function image(src,alt){const e=make('img');e.alt=alt;e.loading='lazy';e.src=src;return e}
 let chapter=0,slide=0,group='All',trail=[];
-$('cover').src=chapters[0].slides[0].image;
+$('cover').src=cover;
 chapters.forEach((c,i)=>$('tabs').append(button(c.title,()=>{chapter=i;slide=0;show()})));
 function show(){
  const c=chapters[chapter],s=c.slides[slide];
@@ -127,7 +127,6 @@ function details(c,push=true){
   c.ingredients.forEach((v,i)=>{const row=make('div'),text=v.n+' × '+v.name;row.append(make('span',i+1,'badge'),byId.has(v.id)?button(text,()=>details(byId.get(v.id))):document.createTextNode(text));list.append(row)});
   line.append(grid,list);copy.append(line);
  }
- copy.append(make('small','Exhibition offset · X / Y / Z'),make('p',c.loc.map(n=>(n>0?'+':'')+n).join('  /  '),'muted'));
  $('content').replaceChildren(wrap);
  if(!$('detail').open)$('detail').showModal();
  $('detail').scrollTop=0;$('detail').querySelector('[data-close]').focus({preventScroll:true});

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:packed_ice",
+    "minecraft:copper_ingot",
+    "minecraft:smooth_stone",
+    "minecraft:gold_nugget"
+  ],
+  "category": "building",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "result": {
+    "id": "jugcraft:ice_race_bronze_cup",
+    "count": 1
+  }
+}

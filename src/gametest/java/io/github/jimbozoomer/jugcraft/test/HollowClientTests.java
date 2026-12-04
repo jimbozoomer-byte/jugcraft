@@ -75,7 +75,7 @@ public final class HollowClientTests implements FabricClientGameTest {
     }
 
     @Override public void runTest(ClientGameTestContext c) {
-        try (var world=c.worldBuilder().adjustSettings(s -> s.setGenerateStructures(true)).create()) {
+        try (var world=c.worldBuilder().adjustSettings(s -> { s.setSeed("42"); s.setGenerateStructures(true); }).create()) {
             var host=world.getServer();
             host.runCommand("difficulty normal");
             host.runCommand("gamemode survival @a");
@@ -86,7 +86,19 @@ public final class HollowClientTests implements FabricClientGameTest {
             c.getInput().pressMouse(InputConstants.MOUSE_BUTTON_RIGHT);
             c.waitFor(mc -> mc.player!=null && mc.player.level().dimension().equals(Krampus.HOLLOW),600);
             world.getConnection().waitForChunksRender();
-            host.runCommand("execute as @a at @s run krampus trail");
+            for (String suffix : java.util.List.of("", " post", " mill", " belfry")) {
+                host.runOnServer(server -> {
+                    var visitor = server.getPlayerList().getPlayers().getFirst();
+                    try {
+                        var commands = server.getCommands().getDispatcher();
+                        int found = commands.execute("krampus trail" + suffix, visitor.createCommandSourceStack());
+                        check(found == 1, "No directions for trail" + suffix);
+                    } catch (com.mojang.brigadier.exceptions.CommandSyntaxException ex) {
+                        throw new AssertionError("Missing trail command", ex);
+                    }
+                });
+                c.waitTicks(102);
+            }
             host.runOnServer(s->{
                 var w=s.getLevel(Krampus.HOLLOW);
                 var p=s.getPlayerList().getPlayers().getFirst();

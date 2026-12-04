@@ -67,6 +67,7 @@ public final class IceSkiff extends Entity implements GeoEntity {
     }
 
     static void register() {
+        IceCircuit.register();
         for (Race r : Race.values()) {
             var key = ResourceKey.create(Registries.ENTITY_TYPE, Jugcraft.id(r.id));
             r.type = Registry.register(BuiltInRegistries.ENTITY_TYPE, key,

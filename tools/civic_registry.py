@@ -3,6 +3,7 @@ import bluebell_data
 import winter_shops
 import krampus_data
 import ice_skiffs
+import ice_circuit
 import christmas_furnishing_data
 import christmas_guard_data
 import christmas_toy_railway
@@ -45,6 +46,7 @@ TOWN_BLOCKS |= {
 }
 # These systems register directly from Jugcraft.onInitialize, independently of the feature switches.
 WINTER_BLOCKS.update(prefix+k for prefix,group in winter_shops.COLLECTIONS.items() for k in group)
+WINTER_BLOCKS.update("ice_race_"+k for k in ice_circuit.PROPS)
 WINTER_BLOCKS.update("coquette_bluebell_"+k for k in bluebell_data.DECOR)
 for k,(_,shapes,_,_) in bluebell_data.TILES.items():
     name=bluebell_data.tile_id(k)
@@ -63,6 +65,7 @@ YEAR_ROUND_BLOCKS = {
     "lantern_hill_slalom_flag", "lantern_hill_record_board", "snow_brick_mould", "snow_fort_wall",
     "snow_fort_corner", "snow_fort_tunnel", "snow_fort_battlement", "snow_fort_crawl_hatch",
 }
+YEAR_ROUND_BLOCKS.update("ice_race_"+k for k in ice_circuit.STRIPS)
 YEAR_ROUND_BLOCKS.update("krampus_"+k for k in krampus_data.TILES | krampus_data.gifts.PIECES)
 YEAR_ROUND_ITEMS = YEAR_ROUND_BLOCKS | SKIFFS | {"krampus_"+k for k in krampus_data.ITEMS} | SLEDS | {"tracked_snowbike_kit", "twin_ski_snowmobile_kit"}
 # The tall Witchlight uses the existing Witchlight lamp item.

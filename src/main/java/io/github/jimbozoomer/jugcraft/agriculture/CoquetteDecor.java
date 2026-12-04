@@ -154,6 +154,13 @@ final class CoquetteDecor {
         shop("bluebell_rail", Mount.WALL, false, 0,4,11,16,14,16);
         shop("bluebell_reel", Mount.SURFACE, false, 0,0,2,16,9,12);
         shop("bluebell_awning", Mount.WALL, false, 0,5,0,16,15,16);
+
+        for (String sign : new String[]{"lagoon_board", "citrus_board", "comet_board", "left", "right"})
+            shop("ice_race_" + sign, Mount.SURFACE, false, 0,0,5,16,15,11);
+        for (String metal : new String[]{"gold", "silver", "bronze"})
+            shop("ice_race_" + metal + "_cup", Mount.SURFACE, false, 2,0,4,14,14,12);
+        shop("ice_race_flag", Mount.SURFACE, false, 1,0,5,15,16,11);
+        shop("ice_race_signal", Mount.SURFACE, true, 1,0,5,15,16,11);
     }
 
     private static void shop(String name, Mount mount, boolean lamp, double... bounds) {

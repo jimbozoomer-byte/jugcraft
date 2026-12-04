@@ -12,7 +12,7 @@ TILES = {"wine_ribbon":"Mulled Ribbon", "ash_mint":"Ash Peppermint","black_icing
          "winter_ledger":"Dead Letter Tile","ember_glass":"Emberlight Glass","ghostlight":"Ghostlight Glass"}
 ITEMS = {"crossing_bell":"Krampus Crossing Bell","stolen_ribbon":"Stolen Ribbon","winter_seal":"Seal of the Long Night",
          "rimeheart":"Rimeheart","midnight_star":"Midnight Star"}
-HINTS = {"crossing_bell":"Ring outdoors to visit Krampus Hollow. Ring again to go home. Sneak and ring there to find a landmark.",
+HINTS = {"crossing_bell":"Ring in the Overworld to visit Krampus Hollow. Ring again to go home. Sneak and ring there for directions or type /krampus trail.",
          "stolen_ribbon":"Weave this into Hollow building materials or a winter seal.",
          "winter_seal":"Use on Gilt Bellstone in Krampus Hollow to call Krampus. Leave space around the stone.",
          "rimeheart":"A frozen heart from Krampus. Surround it with four diamonds and four gold ingots to make a Midnight Star.",
@@ -20,10 +20,12 @@ HINTS = {"crossing_bell":"Ring outdoors to visit Krampus Hollow. Ring again to g
 MESSAGES = {"stand":"Ring the bell on foot in the Overworld with room to stand.",
             "missing":"Krampus Hollow is unavailable on this server.",
             "blocked":"No safe landing. Try again after clearing space at the crossing or world spawn.",
-            "welcome":"Welcome to Krampus Hollow. Sneak and ring your bell to hear the nearest landmark. Ring normally or use /krampus home to return.",
+            "welcome":"Welcome to Krampus Hollow. Sneak and ring for the nearest landmark. Choose a destination with /krampus trail post, mill or belfry. Ring normally or use /krampus home to return.",
             "outside":"This command works inside Krampus Hollow.",
             "quiet":"No bells answer nearby. Travel farther and listen again.",
-            "trail":"A distant bell answers near X %s, Z %s.",
+            "trail":"%s  •  %s blocks  •  %s  •  X %s, Z %s",
+            "landmark":"Hollow landmark", "post":"Misfit Post", "mill":"Ribbon Mill", "belfry":"Silent Belfry",
+            **{k:k.title() for k in ("north","northeast","east","southeast","south","southwest","west","northwest","nearby")},
             "unavailable":"The seal needs Krampus Hollow, a non-Peaceful world and no Krampus nearby.",
             "room":"Clear a level space around the stone with at least four blocks of headroom."}
 RECIPES = {

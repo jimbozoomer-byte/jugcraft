@@ -3159,6 +3159,16 @@
     "jugcraft:bluebell_crest",
     "jugcraft:bluebell_rail",
     "jugcraft:bluebell_reel",
-    "jugcraft:bluebell_awning"
+    "jugcraft:bluebell_awning",
+    "jugcraft:ice_race_lagoon_board",
+    "jugcraft:ice_race_citrus_board",
+    "jugcraft:ice_race_comet_board",
+    "jugcraft:ice_race_gold_cup",
+    "jugcraft:ice_race_silver_cup",
+    "jugcraft:ice_race_bronze_cup",
+    "jugcraft:ice_race_left",
+    "jugcraft:ice_race_right",
+    "jugcraft:ice_race_flag",
+    "jugcraft:ice_race_signal"
   ]
 }

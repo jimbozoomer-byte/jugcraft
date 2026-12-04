@@ -27,7 +27,7 @@ Art and recipe sources live in `tools/bluebell_art.py`, `tools/winter_tiles.py` 
 
 ## Ice racing
 
-Craft an oak boat between two iron ingots with dye above and packed ice below. Choose the allowed class before the race. Color, hull details, stripe count and permanent numbers on both sides and the stern identify each class. The server ties the speed ceiling to the actual boat. Renaming it cannot change the class. There is no automatic race disqualification.
+Craft an oak boat between two iron ingots with dye above and packed ice below. Choose the allowed class before the race. Color, hull details, stripe count and permanent numbers on both sides and the stern identify each class. The server ties the speed ceiling to the actual boat. Renaming it cannot change the class. [Survey an existing course](ice-racing.md) to enable track limits, timed runs and separate standings for each class.
 
 | Class | Dye and shape | Straight ice maximum | Handling |
 | --- | --- | ---: | --- |
@@ -44,16 +44,10 @@ The toy boutique adds 12 matching pieces and the chocolatier adds 15. Each gets 
 
 Together these collections add 78 craftable pieces. [Krampus Hollow](krampus-hollow.md) adds another 12 building blocks and 13 collectible decorations. The total of 103 counts placeable inventory items once each. Boat classes, technical wall forms and non-placeable rewards are separate.
 
-## Optional Sugar Circuit exhibition
+## Custom courses and the field guide
 
-Run `python tools/export_sugar_circuit.py <output>/Sugar-Circuit.zip`. The archive contains a single structure and pack metadata. There are no load functions. Use a spare Creative Superflat world with commands, the matching mod and all features enabled.
+The [ice racing guide](ice-racing.md) explains the survey wand, editor, crossings and saved standings. The twelve optional track pieces include three class boards, three cups, two arrows, a flag, a manual signal and two painted ice blocks. This brings the collection to 115 placeable pieces. Players can race on their own roads without placing any of them.
 
-1. Put the ZIP in that world's datapacks folder and run `/reload`.
-2. Stand at the centre of clear, level land, with space for 127 blocks east to west, 91 north to south and 24 high including the floor. The command replaces blocks. Avoid existing builds.
-3. Run `/place template sugar_circuit:exhibition ~-63 ~-1 ~-45`. Keep the centre loaded. If the outer chunks are unavailable, increase the local view distance and wait for the ground to load.
-4. Walk west to the toy shop, east to the chocolatier or south to see the Hollow display. Bring your own boats to the starting line 33 blocks south of centre. Face east for the first bend.
-5. Removing the pack leaves placed blocks in the world. Discard the spare test world when finished.
+To regenerate the offline catalog run `python tools/december_workshop_guide.py <output.html> <screenshots-folder> ...` with the local review capture folders. Each piece uses a Minecraft `piece_<block id>.png` photograph. The chapter captures are named in that script, including `bridge_example.png` for the crossing demonstration. Numeric test prefixes are ignored. Later folders take precedence. Rebuild after changing recipes or acquisition pages.
 
-`python tools/test_sugar_circuit.py` checks the pack, model states, inventory coverage, aisles and ice lane. To regenerate the searchable offline guide run `python tools/sugar_circuit_guide.py <output.html> <screenshots-folder> ...` with the local review capture folders. Each piece uses a real Minecraft `piece_<block id>.png` photograph. The chapter captures are named in that script. Numeric test prefixes are ignored. Later folders take precedence. Rebuild after changing recipes, acquisition pages or the plot.
-
-For the [Jug Nouveau lesson](jug-nouveau.md), open a blank book and select Guide. The optional exhibition is independent of ordinary play.
+For the [Jug Nouveau lesson](jug-nouveau.md), open a blank book and select Guide.

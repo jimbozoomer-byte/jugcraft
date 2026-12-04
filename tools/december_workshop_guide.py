@@ -1,7 +1,7 @@
 """Build the self-contained December field guide from Minecraft captures and game data."""
 import argparse
 import base64
-from collections import Counter, defaultdict
+from collections import Counter
 import io
 import json
 from pathlib import Path
@@ -11,7 +11,6 @@ from PIL import Image
 
 import acquisition
 import bluebell_data as blue
-import export_sugar_circuit as circuit
 import hollow_keepsakes as gifts
 import winter_shops as shops
 
@@ -19,30 +18,26 @@ ROOT = Path(__file__).resolve().parents[1] / "src/main/resources"
 ART = ROOT / "assets/jugcraft"
 DATA = ROOT / "data/jugcraft"
 LANG = json.loads((ART / "lang/en_us.json").read_bytes())
-PREFIXES = ("bluebell_", "coquette_bluebell_", "chocolate_shop_", "krampus_")
+PREFIXES = ("bluebell_", "coquette_bluebell_", "chocolate_shop_", "krampus_", "ice_race_")
 
 CHAPTERS = [
-    ("The winter market", "Build both shops, visit the pavilion and take a lap on blue ice.",
+    ("Time your own track", "Add gates and a leaderboard to the ice your players already built.",
      [
-        ("circuit_market", "Sugar Circuit", "The optional Sugar-Circuit.zip contains the market, stands and track. Put the ZIP in the datapacks folder of a spare Creative Superflat world running this build. Enable commands and run /reload. Nothing builds automatically."),
-        ("circuit_overhead", "Place the exhibition", "Stand on level ground at the centre of a clear 127 × 91 area. Allow 24 blocks of height including the floor. Placement replaces blocks inside the build. Keep this out of valued saves.", "/place template sugar_circuit:exhibition ~-63 ~-1 ~-45"),
-        ("circuit_toyshop_dusk", "West · Bluebell", "Look for the blue roof. Inside are the ballet, winter toys and a miniature railway. The building itself displays the matching pastel materials."),
-        ("circuit_cocoa_dusk", "East · The chocolatier", "Visit the counter for chocolates, a fountain and scales. Look up close for caramel seams, wafer layers and the different brick finishes."),
-        ("circuit_pavilion_dusk", "South · Krampus pavilion", "See all the Hollow pieces without leaving the exhibition. Each catalog entry gives one location relative to where you stood when you placed the market."),
-        ("circuit_grid", "Starting line", "Bring your own boats. Place them on the southern straight, about 33 blocks south of the centre, facing east. Boats in these photographs were added for the race.")
-     ]),
-    ("Race the ice", "Three numbered classes. Pick a color at the start line.",
-     [
-        ("boat_rear", "Agree on a class", "The number is visible on the sides and stern. The server sets the limit from the hull, even after renaming. Hosts check the grid themselves. To craft one, put an oak boat between two iron ingots, dye above and packed ice below."),
+        ("course_survey", "Mark the start", "An operator can create a course with the command below. Equip the survey wand. Face the direction of travel and use the ice at the left edge, then at the right. Repeat along the track. White arrows show the driving direction. The blue lines mark the edges. The wand leaves the road intact.", "/icerace create harbor"),
+        ("course_editor", "Edit from the track", "Use the wand in the air. Select a gate, move either edge, flip the arrow or insert a gate around a bend. Lower or raise the ceiling in half-block steps. A loop returns to gate 1. A sprint ends at the last gate. Choose the lap count, then Publish and Confirm. The command below resumes a layout for editing.", "/icerace edit harbor"),
+        ("bridge_example", "Cross above and below", "This isolated test crossing shows two heights on the same route. Mark pairs on the lower ice before, under and after the bridge. Continue driving, then mark the upper road when you reach it. Keep the lower ceiling below the upper ice. Limits follow the current lane between gates. Use /icerace hide to clear the private outlines.", "/icerace show harbor"),
+        ("course_board", "Give the track a leaderboard", "Look at a sign within six blocks and run the command below. Its lettering stays intact. Players can use it empty-handed or run /icerace board harbor. Each class shows ten leaders and your rank. Changed courses get a new edition. Use /icerace board harbor 1 for the original.", "/icerace bind harbor"),
+        ("boat_front", "Race together", "Use /icerace list to find starts. Cross in the arrow direction and stay in your boat. The server times each driver separately. If tracks share a start, select one first. Use /icerace auto to clear your selection and /icerace stop to end a run.", "/icerace select harbor"),
+        ("boat_rear", "Choose a class", "The number is visible on the sides and stern. To craft a skiff, put an oak boat between two iron ingots, dye above and packed ice below. Ordinary boats and chest boats have their own standings. Painted ice, flags, lights and cups are optional."),
         ("boat_lagoon", "Lagoon · 50 cc", "Cyan dye. Up to 12 blocks per second on straight ice. Start here for technical tracks. Place on clear ground and board with an empty hand."),
         ("boat_citrus", "Citrus · 100 cc", "Orange dye. Up to 20 blocks per second. Steer into bends early. Release forward to coast, hold back to slow and reverse, or hold Jump to brake."),
         ("boat_comet", "Comet · 150 cc", "Purple dye. Up to 28 blocks per second. Leave room to slide. Sneak to dismount. The owner can sneak-use the stationary empty boat with a free hand to pack it up.")
      ]),
     ("Krampus Hollow", "Follow the bells through crooked firs. Bring back a little of the long night.",
      [
-        ("misfit_post", "Make a crossing bell", "Place red wool above a bell, packed ice below and a gold ingot on each side. Stand on solid Overworld ground, dismount and ring into the air. In the Hollow, sneak and ring to find a landmark. Ring normally to return. Lost the bell? Use /krampus home."),
+        ("misfit_post", "Make a crossing bell", "Place red wool above a bell, packed ice below and a gold ingot on each side. Stand on solid Overworld ground, dismount and ring into the air. In the Hollow, sneak and ring to find a landmark. Ring normally to return. Use /krampus trail post, mill or belfry for a bearing. Lost the bell? Use /krampus home."),
         ("misfit_post_inside", "Misfit Post", "Look for the letter above the door. Search the post for supplies, ledger tiles and a souvenir. All three landmark caches contain ribbons. The striped candy hooks are scenery."),
-        ("ribbon_mill", "Ribbon Mill", "Follow the wheel to the mill. Its cache holds extra ribbons, parcels and a chance at diamonds or gold. Use /krampus trail if you lose your bearings."),
+        ("ribbon_mill", "Ribbon Mill", "Follow the wheel to the mill. Its cache holds extra ribbons, parcels and a chance at diamonds or gold. Use /krampus trail mill for the mill, /krampus trail post for the post or /krampus trail belfry for the tower. Each gives a direction, distance and coordinates."),
         ("ribbon_mill_inside", "Stolen Ribbon", "Cinder Elves carry one ribbon and Bell Thieves carry two. Either can drop the little coal sack. Save three ribbons for a Seal of the Long Night."),
         ("silent_belfry", "Silent Belfry", "Look for two spires. The chest holds a seal, diamonds and a rare prize. The gilt bellstone is on the dais."),
         ("silent_belfry_inside", "Call the court", "Use a seal on Gilt Bellstone inside the Hollow on a difficulty above Peaceful. Make room nearby. Leave the snowflake circle before the third toll."),
@@ -89,16 +84,26 @@ def photo(path, card=False):
 
 
 def category(key):
+    if key.startswith("ice_race_"):
+        return "Race equipment"
     if key.startswith("krampus_"):
-        return "Hollow keepsakes" if key[8:] in gifts.PIECES or key == "krampus_coal_sack" else "Hollow building"
+        return "Hollow keepsakes" if key[8:] in gifts.PIECES else "Hollow building"
     if key.startswith("coquette_"):
         return "Bluebell decorations"
     if key.startswith("bluebell_"):
         return "Toy boutique" if key[9:] in shops.TOYS else "Bluebell building"
-    return "Chocolatier" if key[15:] in shops.COCOA else "Chocolate masonry"
+    return "Chocolatier" if key.removeprefix("chocolate_shop_") in shops.COCOA else "Chocolate masonry"
 
 
 def placement(key):
+    if key == "ice_race_start":
+        return "Optional start marking. Survey the actual gate with /icerace."
+    if key == "ice_race_split":
+        return "Optional checkpoint marking. Use /icerace show with the course name to see the surveyed line."
+    if key == "ice_race_signal":
+        return "Use an empty hand to change red to green. The marshal controls this signal by hand."
+    if key.startswith("ice_race_"):
+        return "Place beside the lane. The race clock runs on the two ice strips."
     if key.startswith("coquette_bluebell_"):
         stem, wall, hang, lamps = key.removeprefix("coquette_bluebell_"), blue.WALL, blue.HANG, blue.LIGHTS
     elif key.startswith("krampus_"):
@@ -138,23 +143,16 @@ def recipe(key):
 
 def build(folders, output):
     images = {re.sub(r"^\d+_", "", f.stem):f for folder in folders for f in sorted(folder.glob("*.png"))}
-    plot = circuit.Plot()
-    plot.build()
-    locations = defaultdict(list)
-    for (x,y,z), (block,props) in plot.cells.items():
-        if block.startswith("jugcraft:"):
-            locations[block[9:]].append((x-63, y-1, z-45))
     cards = []
     for path in sorted((ART/"blockstates").glob("*.json")):
         key = path.stem
         if not key.startswith(PREFIXES):
             continue
-        coord = min(locations[key], key=lambda p:sum(v*v for v in p))
-        cards.append(dict(key=key, name=label("jugcraft:"+key), group=category(key), loc=coord,
+        cards.append(dict(key=key, name=label("jugcraft:"+key), group=category(key),
                           tip=placement(key), image=photo(images["piece_"+key], True), **recipe(key)))
     chapters = [dict(title=t, sub=s, slides=[dict(name=n, body=b, cmd=cmd[0] if cmd else "",
                  image=photo(images[k])) for k,n,b,*cmd in slides]) for t,s,slides in CHAPTERS]
-    payload = json.dumps(dict(cards=cards,chapters=chapters),ensure_ascii=False).replace("</", "<\\/")
+    payload = json.dumps(dict(cards=cards,chapters=chapters,cover=photo(images["bridge_example"])),ensure_ascii=False).replace("</", "<\\/")
     template = Path(__file__).with_suffix(".html").read_text(encoding="utf8")
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(template.replace("/*GUIDE*/null", payload), encoding="utf8")
