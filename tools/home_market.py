@@ -36,7 +36,7 @@ FLOWER=[
  ("parcel","Wrapped Flower Order","paper pink_tulip string"),
  ("buckets","Nested Zinc Pails","bucket iron_nugget gray_dye"),
  ("can","Long Spout Watering Can","bucket green_dye copper_ingot"),
- ("mister","Brass Plant Mister","glass_bottle gold_nugget green_dye"),
+ ("mister","Florist’s Brass Mister","glass_bottle gold_nugget green_dye"),
  ("pots","Stack of Nursery Pots","flower_pot flower_pot brick"),
  ("twine","Garden Twine Ball","string string stick brown_dye"),
  ("labels","Plant Label Pot","flower_pot oak_sign paper"),

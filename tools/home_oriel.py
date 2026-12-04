@@ -34,7 +34,7 @@ DESIGNS=[
  ("cushion","Stargazer's Floor Cushion","purple_carpet yellow_dye feather"),
  ("curtain","Tasseled Night Curtain","purple_wool blue_dye string gold_nugget stick"),
  ("sign","Hanging Crescent Shop Sign","dark_oak_hanging_sign clock yellow_dye"),
- ("armillary","Brass Armillary Sphere","clock copper_ingot gold_ingot"),
+ ("armillary","Astrologer’s Armillary Sphere","clock copper_ingot gold_ingot"),
  ("orrery","Tabletop Orrery","clock lapis_lazuli copper_ingot"),
  ("telescope","Tripod Star Telescope","spyglass spruce_fence gold_nugget"),
  ("sextant","Navigator's Sextant","compass copper_ingot glass_pane"),

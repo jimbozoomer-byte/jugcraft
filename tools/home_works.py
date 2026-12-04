@@ -59,7 +59,7 @@ DESIGNS=[
  ("samples","Material Sample Drawer","copper_ingot amethyst_shard oak_slab paper"),
  ("schematic","Generator Section Drawing","paper copper_ingot blue_dye glow_ink_sac"),
  ("notebook","Practical Exercise Book","book feather purple_dye"),
- ("chalk","Chalk and Felt Eraser","white_dye black_wool oak_slab"),
+ ("chalk","Workshop Chalk and Eraser","white_dye black_wool oak_slab"),
  ("kit","Apprentice Tool Chest","chest copper_ingot blue_dye leather")]
 STORAGE={"drawer","cabinet","kit"}
 LIGHT={"rose":9,"lancet":11,"transom":11,"bullseye":14,"globe":15,"paired":14}

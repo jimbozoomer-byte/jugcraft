@@ -818,7 +818,7 @@ def check_machine_recipe_files(registered):
 # Jugcraft entries of registries other than blocks and items that tags may name.
 # Vanilla 26.3's damage types that Jugcraft's damage type tags name (the electric harm the Grounding Strap halves).
 VANILLA_DAMAGE_TYPES = {"minecraft:lightning_bolt", "minecraft:thorns"}
-OTHER_ENTRIES = {"worldgen": {"pixel_hollows", al.BIOME, al.VILLAGE} | set(bm.BIOMES), "point_of_interest_type": {"arcade_cabinet"},
+OTHER_ENTRIES = {"worldgen": {"pixel_hollows", al.BIOME, al.VILLAGE} | set(bm.BIOMES), "point_of_interest_type": {"arcade_cabinet", "astrologer"},
                  "villager_trade": {f"retro_trader/{name}" for name in ph.TRADES},
                  "spell": set(concordance.INVOCATIONS) | {"composed"}}
 
@@ -19087,12 +19087,16 @@ def check_pixel_hollows():
     for name, java in (("radius", "RADIUS"), ("step", "STEP"), ("vertical_step", "VERTICAL_STEP"), ("start_y", "START_Y")):
         if f"{java} = {ph.MAP_SEARCH[name]};" not in maps:
             err(f"PixelHollowsMaps.{java} differs from MAP_SEARCH in tools/pixel_hollows.py")
+    # This directory is shared by retro traders and astrologers. The latter also
+    # sell furnishings registered outside the agriculture material generator.
+    import home_interiors
+    trade_items = (set(all_items()) | set(ph.blocks()) | set(ph.items()) | set(ag.all_blocks())
+                   | set(ag.all_items()) | set(home_interiors.CATALOG) | {"night_letter"})
     for path in sorted((DATA / MOD / "villager_trade").rglob("*.json")):
         trade = load(path) or {}
         for key in ("wants", "additional_wants", "gives"):
             ref = trade.get(key, {}).get("id", "")
-            if split(ref)[0] == MOD and split(ref)[1] not in (set(all_items()) | set(ph.blocks()) | set(ph.items())
-                                                   | set(ag.all_blocks()) | set(ag.all_items())):
+            if split(ref)[0] == MOD and split(ref)[1] not in trade_items:
                 err(f"villager_trade {path.stem}: unknown item {ref}")
 
     # Cheapest shard sale: a discount can bring the price down to 1 emerald. Best buyback: price multiplier 0 means no
