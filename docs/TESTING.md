@@ -1,5 +1,9 @@
 # Testing and release evidence
 
+## Windows background game tests
+
+Keep automated Minecraft windows off the owner's desktop. From an isolated test instance run `python <checkout>/scripts/windows_game_test.py game.log <jdk>/bin/java.exe @java.args` with the normal Fabric test arguments and absolute tool paths. This needs Python with pywin32. The launcher creates a separate desktop for that process, waits, records its exit code and never switches the interactive desktop. Use windowed settings in the test instance and capture frames with the game test screenshot API. Leave the player's launcher, saves and options alone. If setup fails, investigate using logs and headless checks before trying another isolated run.
+
 ## Current foundation
 
 For delayed server test stages, register callbacks before they execute. Minecraft 26.3's `GameTestInfo` invokes callbacks while iterating its live Fastutil map; nested `runAfterDelay`, `runAtTickTime` or `onEachTick` registration can invalidate that iterator and crash the test server. Queue later stages at the equivalent absolute offsets during fixture setup, retaining references to entities created by an earlier stage as needed. Preserve all input ticks, checks and timeouts. The November 14 combined run exposed this in horse, Pegasus, gun and pirate fixtures; the fix is test-only and does not replace the game's scheduler.
