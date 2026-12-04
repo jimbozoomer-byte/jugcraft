@@ -35,6 +35,8 @@ public final class RecoveredWildlifeRenderer extends MobRenderer<MenagerieAnimal
         int segmentIndex;
         int slimeHeads=1;
         long visualSeed;
+        float rest,startled,strike;
+        boolean still,alert;
         float slimeSize=1.2F,sourceHeight,sourceYaw,propeller,charge,combat,jump,squish,flap,swoop,motionPitch;
         Identifier texture, dye;
         com.google.gson.JsonArray skinLayers=new com.google.gson.JsonArray();
@@ -199,6 +201,12 @@ public final class RecoveredWildlifeRenderer extends MobRenderer<MenagerieAnimal
         state.powered=entity.level().isThundering();
         state.onGround=entity.onGround();state.running=entity.isSprinting();state.sleeping=entity.isSleeping();
         state.musicBlend=entity.musicBlend(partialTick);
+        var gestures=entity.gestures();
+        state.rest=gestures==null?0:gestures.rest(partialTick);
+        state.startled=gestures==null?-1:gestures.startled(partialTick);
+        state.still=gestures!=null && gestures.still();
+        state.strike=entity.getSwingAnimation(partialTick);
+        state.alert=entity.isAggressive() || entity.hurtTime>0;
         state.action = entity.recoveredAction();
         state.actionTime = entity.recoveredActionTime(partialTick);
         state.sitProgress = entity.recoveredSitProgress(partialTick);
@@ -221,6 +229,8 @@ public final class RecoveredWildlifeRenderer extends MobRenderer<MenagerieAnimal
 
     @Override protected void scale(State state, PoseStack poses) {
         poses.scale(sourceScale[0],sourceScale[1],sourceScale[2]);
+        // The imported shell spans 25 model pixels. Its adult footprint is half a block.
+        if (state.model.equals("clam")) poses.scale(.32f,.32f,.32f);
         // Authored baby layers already have infant proportions and size. Only
         // species sharing their adult layer need an additional age transform.
         if (state.isBaby && model.young != null) model.young.scale(poses);

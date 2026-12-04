@@ -14,6 +14,19 @@ MODELS = ASSET / 'wildlife_models'
 
 
 class RecoveredWildlifeTests(unittest.TestCase):
+    def test_archived_gestures_use_their_own_layers(self):
+        from wildlife_gestures import ARCHIVE, selected
+        archive = json.loads(ARCHIVE.read_bytes())
+        pairs = 0
+        for file in MODELS.glob("*.json"):
+            model = json.loads(file.read_bytes())
+            for action, clip in selected(file.stem,model,archive).items():
+                pairs += 1
+                self.assertEqual(model["actions"][action], clip, (file.stem,action))
+                bones = {p["name"] for p in model["parts"]}
+                self.assertTrue(any(c["bone"] in bones for c in clip["channels"]), (file.stem,action))
+        self.assertEqual(pairs,45)
+
     def test_all_registered_wildlife_have_compatible_base_and_overlay_atlases(self):
         catalog = json.loads((ROOT / 'src/main/resources/jugcraft/menagerie/catalog.json').read_text())
         bindings = json.loads((MODELS / 'bindings.json').read_text())

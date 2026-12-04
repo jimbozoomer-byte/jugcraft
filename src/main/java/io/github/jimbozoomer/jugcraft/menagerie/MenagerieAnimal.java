@@ -115,7 +115,15 @@ public class MenagerieAnimal extends Animal implements GeoEntity {
         return net.minecraft.util.Mth.lerp(partial,previousDance,dance);
     }
 
-    @Override public void tick(){super.tick();if(level().isClientSide())tickMusic();previousRecoveredSit=recoveredSit;recoveredSit=net.minecraft.util.Mth.clamp(recoveredSit+(sitting()?.2F:-.2F),0,1);RecoveredCreaturePart.update(this,recoveredParts);
+    private WildlifeGestures gestures;
+    public @Nullable WildlifeGestures gestures(){return gestures;}
+    @Override public void tick(){super.tick();if(level().isClientSide()){
+        tickMusic();
+        if(WildlifeGestures.tracks(species.id())){
+            if(gestures==null)gestures=new WildlifeGestures();
+            gestures.tick(this);
+        }
+    }previousRecoveredSit=recoveredSit;recoveredSit=net.minecraft.util.Mth.clamp(recoveredSit+(sitting()?.2F:-.2F),0,1);RecoveredCreaturePart.update(this,recoveredParts);
         recoveredBirdMotion();recoveredSquish=Math.max(0,recoveredSquish-.15F);if(onGround()&&!previousGround)recoveredSquish=.5F;previousGround=onGround();
         if(species.id().equals("cavern_notor")){previousPropeller=propeller;if(!onGround())propeller+=(float)Math.max(getDeltaMovement().horizontalDistance()*10,3)*20;else propeller=net.minecraft.util.Mth.approachDegrees(propeller,0,15);}
     }
@@ -225,6 +233,8 @@ public class MenagerieAnimal extends Animal implements GeoEntity {
     @Override public InteractionResult mobInteract(Player player,InteractionHand hand){
         ItemStack held=player.getItemInHand(hand);
         if(player instanceof ServerPlayer p&&!Authority.mayChange(p.level(),p,blockPosition()))return InteractionResult.FAIL;
+        var taste=WildlifeGestures.offer(this,player,hand);
+        if(taste.consumesAction())return taste;
         if(MenagerieItems.capture(this,player,hand))return InteractionResult.SUCCESS;
         var grove=GroveCreatures.interact(this,player,hand);if(grove.consumesAction())return grove;
         var companion=CompanionCreatures.interact(this,player,hand);if(companion.consumesAction())return companion;

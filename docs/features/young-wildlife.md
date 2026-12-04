@@ -25,3 +25,16 @@ The young bird now uses the supplied infant shape with eight newly painted speci
 Use tools/wildlife_nursery.py through the normal recovery generator. It adds the runtime choices after recording what was actually recovered. NurseryClientTests shows all the choices in small groups. Check eyes from the front, wing bands and collars from the side, then age the animal and compare its adult colours.
 
 December 3 UV artwork and integration by OpenAI Codex (GPT-6).
+
+## Rest, treats and shell reactions
+
+OpenAI Codex (GPT-6), December 3 local build. The importer now connects 45 more model and animation pairs to the archived curves. Some share a motion name across different adult and young rigs.
+
+* Watch settled bears, big cats, capybaras, rats, snakes and adult hippos at night. Individuals settle at different times. Movement, riding or daylight brings them out of the pose. This is visual. A sleeping animal can still notice you and act.
+* Crouch and use sweet berries or a honey bottle on a calm adult brown or black bear. It takes one taste, returns the bottle in Survival and will finish before accepting another. The pose lasts four seconds. Treats confer no taming, breeding or healing. Existing ownership and land checks apply.
+* A startled hedgehog or giant isopod rolls up. Snails and tortoises tuck in, crabs peek, and clams close and reopen. These short reactions confer no invulnerability. The clam mesh now fits its half-block footprint.
+* Look for deer grazing, sniffing bears, tongue flicks and other quiet gestures. Rattlesnakes use the wide eye strip. Shared meshes reset between animals so a closed shell, sticky paw or sleepy face stays with its owner.
+
+Rest and startle are local visual transitions. Two observers arriving at different times can see different phases. The server times treats with the existing action channel. There are no new animal save fields. Other specialized behaviors and equipment remain separate work.
+
+Regenerate the links with `python tools/wildlife_gestures.py` after a source recovery. Run `scripts/tests/test_recovered_wildlife.py`, WildlifeGestureGameTests and WildlifeGestureClientTests. Inspect both animals in each comparison, particularly the rolled isopod and the clam's size.

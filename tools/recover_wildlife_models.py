@@ -228,6 +228,8 @@ def main():
     })
     from wildlife_nursery import apply
     apply(bindings, unavailable)
+    from wildlife_gestures import apply as gestures
+    gestures()
     write(OUT / 'bindings.json', bindings)
     print(f'Recovered {len(models)} model layers and {len(all_clips)} animation curves for {len(bindings)} species.')
 
