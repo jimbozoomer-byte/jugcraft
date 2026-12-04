@@ -18,6 +18,9 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.function.Function;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.world.phys.AABB;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
@@ -170,6 +173,9 @@ public final class Lineage {
 	public static AttachmentType<Line> LINE;
 	/** The game time a gift coat was last shorn. */
 	public static AttachmentType<Long> SHORN;
+	// Derived on load. Only outward appearance travels to tracking clients.
+	// Absence means plain, -1 means never clipped, otherwise the last clip tick.
+	private static AttachmentType<Long> FLEECE;
 	public static Item ASTRAWAND;
 
 	private Lineage() {
@@ -179,6 +185,8 @@ public final class Lineage {
 		// Before any world or entity loads (Fabric reads attachments as entities load).
 		LINE = AttachmentRegistry.<Line>builder().persistent(Saved.versioned("lineage", Line.CODEC)).copyOnDeath()
 				.buildAndRegister(Jugcraft.id("lineage"));
+		FLEECE = AttachmentRegistry.<Long>builder().syncWith(ByteBufCodecs.VAR_LONG, AttachmentSyncPredicate.all())
+				.buildAndRegister(Jugcraft.id("visible_fleece"));
 		SHORN = AttachmentRegistry.<Long>builder().persistent(Codec.LONG).copyOnDeath().buildAndRegister(Jugcraft.id("lineage_shorn"));
 		ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Jugcraft.id("astrawand"));
 		ASTRAWAND = Registry.register(BuiltInRegistries.ITEM, key,
@@ -352,6 +360,7 @@ public final class Lineage {
 	 * most health, its health keeps the same share of it, so an animal at full health stays full and never looks hurt.
 	 */
 	public static void applyVigour(Animal animal, Line line) {
+		updateCoat(animal,line);
 		int points = line.points(Trait.VIGOUR);
 		float most = animal.getMaxHealth();
 		modify(animal.getAttribute(Attributes.MAX_HEALTH), VIGOUR_HEALTH, HEALTH_PER_POINT * points);
@@ -505,17 +514,43 @@ public final class Lineage {
 				|| !(entity instanceof Animal animal) || !bred(animal) || animal.isBaby()) {
 			return InteractionResult.PASS;
 		}
-		Gift coat = coat(animal.getType());
-		if (coat == null || !line(animal).shows(coat) || !grown(animal, level.getGameTime())) {
-			return InteractionResult.PASS;
-		}
-		animal.setAttached(SHORN, level.getGameTime());
-		((CompanionShearingInvoker) animal).jugcraft$collectShearing(level, COATS.get(coat), shears,
-				(where, stack) -> animal.spawnAtLocation(where, stack));
+		if (!clip(level,animal,shears,player)) return InteractionResult.PASS;
 		shears.hurtAndBreak(1, player, hand.asEquipmentSlot());
-		level.playSound(null, animal, SoundEvents.SHEEP_SHEAR, SoundSource.PLAYERS, 1.0F, 1.0F);
-		animal.gameEvent(GameEvent.SHEAR, player);
 		return InteractionResult.SUCCESS;
+	}
+
+	private static void updateCoat(Animal animal, Line line) {
+		Gift gift=coat(animal.getType());
+		if (gift!=null && line.shows(gift)) animal.setAttached(FLEECE,animal.getAttachedOrElse(SHORN,-1L));
+		else if (animal.getAttached(FLEECE)!=null) animal.removeAttached(FLEECE);
+	}
+
+	public static boolean visibleCoat(Animal animal) {
+		if (animal.isBaby() || FLEECE==null) return false;
+		Long clipped=animal.getAttached(FLEECE);
+		long now=animal.level().getGameTime();
+		return clipped!=null && (clipped<0 || now<clipped || now-clipped>=REGROW_TICKS);
+	}
+
+	/** Called only after vanilla declined the block and every vanilla shearable in front. */
+	public static boolean dispenseShears(ServerLevel level,BlockPos at,ItemStack shears) {
+		if (!enabled() || !shears.is(Items.SHEARS)) return false;
+		for (Animal animal:level.getEntitiesOfClass(Animal.class,new AABB(at))) {
+			if (animal.isAlive() && !animal.isBaby() && bred(animal) && clip(level,animal,shears,null)) return true;
+		}
+		return false;
+	}
+
+	private static boolean clip(ServerLevel level, Animal animal, ItemStack shears, @Nullable Player player) {
+		Gift gift=coat(animal.getType());
+		if (gift==null || !line(animal).shows(gift) || !grown(animal,level.getGameTime())) return false;
+		animal.setAttached(SHORN,level.getGameTime());
+		updateCoat(animal,line(animal));
+		((CompanionShearingInvoker)animal).jugcraft$collectShearing(level,COATS.get(gift),shears,
+				(where,stack) -> animal.spawnAtLocation(where,stack));
+		level.playSound(null,animal,SoundEvents.SHEEP_SHEAR,SoundSource.PLAYERS,1.0F,1.0F);
+		animal.gameEvent(GameEvent.SHEAR,player);
+		return true;
 	}
 
 	/** Whether a coat has grown back: never shorn, or shorn {@value #REGROW_TICKS} ticks ago or more. */

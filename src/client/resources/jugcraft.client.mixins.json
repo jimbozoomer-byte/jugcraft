@@ -18,6 +18,8 @@
     "ArmsItemInHandLayerMixin",
     "ArmsRenderStateMixin",
     "NutcrackerRenderStateMixin",
+    "GoatFleeceMixin",
+    "PigFleeceMixin",
     "ClientLevelSeasonMixin",
     "DiagonalParticlesMixin",
     "ChannelAccessor",

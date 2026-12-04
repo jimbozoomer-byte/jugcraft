@@ -443,6 +443,7 @@ Observatory's Astral Resonance and the Astrolabe's short attunements
 chose star-bred lines first and it is designed; the others are not scoped yet.
 
 - [x] Star-bred livestock, read-only Astrawand and [Star Husbandry and the Star Manger](features/star-manger.md). Six visible offerings, paired readings, witnessed mastery and shared recall.
+- [x] Model [Angora and woolly pig coats](features/star-bred-lines.md) with clipping, timed regrowth, saddle clearance and dispenser support.
 - [ ] **Star-bred lines, later phases.** Continue the remaining technology, species and crop work. The plan is
   [star-bred-lines-2026-10-28.md](plans/star-bred-lines-2026-10-28.md). Farm animals carry a line: four numbers anyone
   can read (Yield, Vigour, Fertility, Hardiness) and hidden gifts found by breeding. A baby born under a pattern takes

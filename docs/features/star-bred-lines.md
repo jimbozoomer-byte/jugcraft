@@ -273,12 +273,9 @@ so no season gates a trait, and what was bred stays after the season ends.
 - **Phase 1's limits:**
   - Chicks hatched from thrown eggs are wild (an egg has no father).
   - The Menagerie's animals, horses and their kin carry no line yet.
-  - A shorn Angora goat or Woolly Coat pig looks the same as before (no coat model yet).
-  - Dispensers do not shear the gift coats.
-- **Star Husbandry.** The plan's research moves to phase 2, with the star rite that needs it. Phase 1's deeper readings
-  follow Celestial Attunement, which Starwatchers already learn.
+- **Visible coats, December 3.** Adults with Angora have long ivory locks. Woolly pigs have shorter chestnut curls that flatten under a saddle. Shear by hand or point a dispenser with shears at the animal. Vanilla shearing targets get priority. The coat vanishes for 24,000 game ticks and returns on its own. Babies and single-copy carriers keep their usual appearance. A tracking client gets only the coat timestamp. Edit the three rigs and original paintings in tools/lineage_fleece.py. FleeceClientTests compares grown, clipped and regrown animals. Models and code by OpenAI Codex (GPT-6).
+- **Star Husbandry.** See the [playable rite and research](star-manger.md).
 - **Next phases** ([the plan](../plans/star-bred-lines-2026-10-28.md#delivery)):
-  - the star rite;
   - the gene lab;
   - more kinds;
   - star-bred crops.

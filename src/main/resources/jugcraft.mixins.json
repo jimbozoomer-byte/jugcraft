@@ -65,6 +65,7 @@
     "AlchemicalItemAccess",
     "CompanionGateMixin",
     "CompanionShearingInvoker",
+    "GiftShearsMixin",
     "CompanionLootMixin",
     "DiagonalBlockMixin",
     "DiagonalPathMixin",
