@@ -2,6 +2,9 @@
 
 ## December 3 — Further modeling
 
+- [x] Assemble the optional [Winter Walk](features/winter-walk.md) exhibition with all 524 new craftable pieces. Existing builds stay in place.
+- [ ] Owner review of the exhibition, village services, flight camera and animal movement before a matched release.
+
 - [x] Open the [Copper Kettle](features/copper-kettle.md) bakery and supper counters with 24 craftable inn pieces, live price boards and an optional furnished inn.
 
 - [x] Add [Vesper Garden](features/vesper-garden.md), 83 craftable pieces, four field lessons with Styx and eight more real florist stems.
