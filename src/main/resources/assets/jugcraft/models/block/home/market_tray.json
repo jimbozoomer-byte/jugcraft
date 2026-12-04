@@ -1,0 +1,146 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "cream": "jugcraft:block/home/cream",
+    "oak": "jugcraft:block/home/oak",
+    "particle": "jugcraft:block/home/walnut"
+  },
+  "elements": [
+    {
+      "from": [
+        0.0,
+        0,
+        0.0
+      ],
+      "to": [
+        16.0,
+        1,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#oak",
+          "uv": [
+            0.0,
+            15,
+            16.0,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#oak",
+          "uv": [
+            0.0,
+            15,
+            16.0,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#oak",
+          "uv": [
+            0.0,
+            15,
+            16.0,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#oak",
+          "uv": [
+            0.0,
+            15,
+            16.0,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#oak",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#oak",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0.1,
+        1,
+        0.1
+      ],
+      "to": [
+        15.9,
+        1.25,
+        15.9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cream",
+          "uv": [
+            0.1,
+            14.75,
+            15.9,
+            15.0
+          ]
+        },
+        "south": {
+          "texture": "#cream",
+          "uv": [
+            0.1,
+            14.75,
+            15.9,
+            15.0
+          ]
+        },
+        "west": {
+          "texture": "#cream",
+          "uv": [
+            0.1,
+            14.75,
+            15.9,
+            15.0
+          ]
+        },
+        "east": {
+          "texture": "#cream",
+          "uv": [
+            0.1,
+            14.75,
+            15.9,
+            15.0
+          ]
+        },
+        "up": {
+          "texture": "#cream",
+          "uv": [
+            0.1,
+            0.1,
+            15.9,
+            15.9
+          ]
+        },
+        "down": {
+          "texture": "#cream",
+          "uv": [
+            0.1,
+            0.1,
+            15.9,
+            15.9
+          ]
+        }
+      }
+    }
+  ]
+}

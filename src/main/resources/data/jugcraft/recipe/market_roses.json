@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:rose_bush",
+    "minecraft:bucket",
+    "minecraft:pink_dye"
+  ],
+  "result": {
+    "id": "jugcraft:market_roses",
+    "count": 1
+  }
+}

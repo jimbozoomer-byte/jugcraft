@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:azalea_leaves",
+    "minecraft:string",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "jugcraft:market_sprig",
+    "count": 1
+  }
+}

@@ -141,6 +141,11 @@ public final class HomeInteriors {
         ((FabricBlockEntityType) JugcraftAgriculture.KITCHEN_CABINET_ENTITY).addValidBlock(block(name));
     }
 
+    static void marketDisplay(String name, Block material, MarketDisplay.Style style) {
+        ChristmasFurnishings.register(name,material,p -> new MarketDisplay(p.dynamicShape(),style));
+        ((FabricBlockEntityType) JugcraftAgriculture.FOOD_DISPLAY_ENTITY).addValidBlock(block(name));
+    }
+
     private static void switched(String name,int light,double... bounds) {
         ChristmasFurnishings.register(name,Blocks.OAK_PLANKS,p -> new ToggleLight(
                 p.lightLevel(s -> s.getValue(BlockStateProperties.LIT) ? light : 0),true,bounds));
@@ -251,6 +256,7 @@ public final class HomeInteriors {
         StableFurnishings.register();
         OrielFurnishings.register();
         DomeFurnishings.register();
+        MarketFurnishings.register();
         io.github.jimbozoomer.jugcraft.concordance.sky.NightLetters.register();
         Block oak=Blocks.DARK_OAK_PLANKS;
         for (String name:new String[]{"college_balustrade","college_ivory_rail"})

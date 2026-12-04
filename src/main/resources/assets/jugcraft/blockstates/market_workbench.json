@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/home/market_workbench"
+    },
+    "facing=east": {
+      "model": "jugcraft:block/home/market_workbench",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/home/market_workbench",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/home/market_workbench",
+      "y": 270
+    }
+  }
+}

@@ -188,31 +188,57 @@ public class TownsfolkModel extends HumanoidModel<TownsfolkRenderer.State> {
 		float t = state.ageInTicks + state.phase * 20.0F;
 		switch (state.activity) {
 			case SERVE -> {
-				float gesture = Math.max(0.0F, Mth.sin(t * 0.08F)) * 0.35F;
-				pose(rightArm, w, -0.45F - gesture, -0.25F, 0.0F);
-				pose(leftArm, w, -0.45F, 0.25F, 0.0F);
+				// Offer, give the customer a moment, then indicate the goods to one side.
+				float beat = t % 174, offer = hold(beat, 15, 30, 54, 67), point = hold(beat, 74, 85, 100, 113);
+				pose(rightArm, w, -.28F - offer * .95F, -.12F - offer * .16F, 0);
+				pose(leftArm, w, -.23F - point, .1F - point * .74F, -.04F);
+				head.xRot += w * hold(beat, 35, 41, 42, 49) * .16F;
+				head.yRot -= w * point * .36F;
 			}
 			case KNEAD -> {
-				float press = Mth.sin(t * 0.45F) * 0.22F;
-				pose(rightArm, w, -0.95F + press, -0.3F, 0.0F);
-				pose(leftArm, w, -0.95F - press, 0.3F, 0.0F);
-				head.xRot = Mth.lerp(w, head.xRot, 0.45F);
+				// Fold, push with both shoulders, release. Pause after the second press to check the loaf.
+				float beat = t % 144;
+				float fold = hold(beat, 0, 12, 16, 26) + hold(beat, 41, 50, 54, 64);
+				float press = hold(beat, 17, 28, 34, 43) + hold(beat, 55, 66, 75, 87);
+				float inspect = hold(beat, 86, 101, 114, 129);
+				float work = hold(beat, 0, 13, 81, 97);
+				pose(rightArm, w, -.4F - .56F * work - .29F * fold - 1.23F * inspect, -.25F - .16F * fold, -.06F);
+				pose(leftArm, w, -.35F - .64F * work - .18F * fold - .63F * inspect, .26F + .19F * fold, .04F);
+				lean(w * press * .22F);
+				rightArm.z += w * (.9F * fold - press);
+				head.xRot = Mth.lerp(w * Math.max(work, inspect), head.xRot, .47F + press * .12F - inspect * .37F);
+				head.zRot += w * inspect * .1F;
 			}
 			case COUNT -> {
-				pose(rightArm, w, -0.7F - Math.abs(Mth.sin(t * 0.35F)) * 0.25F, -0.2F, 0.0F);
-				pose(leftArm, w, -0.6F, 0.25F, 0.0F);
-				head.xRot = Mth.lerp(w, head.xRot, 0.35F);
+				// Three transfers between two piles, then a longer check of the total.
+				float beat = t % 137, work = hold(beat, 2, 13, 98, 114);
+				float tap = hold(beat, 14, 20, 22, 32) + hold(beat, 35, 41, 43, 53) + hold(beat, 56, 62, 64, 74);
+				float read = hold(beat, 74, 83, 96, 106);
+				pose(rightArm, w, -.22F - .77F * work + .17F * tap, -.05F - .54F * tap, 0);
+				pose(leftArm, w, -.23F - .64F * work - .39F * read, .28F, 0);
+				head.xRot = Mth.lerp(w * work, head.xRot, .44F + read * .16F);
+				head.yRot = Mth.lerp(w * work, head.yRot, .18F - .4F * tap);
 			}
 			case TEND -> {
-				pose(rightArm, w, -0.9F + Mth.sin(t * 0.2F) * 0.2F, -0.1F, 0.0F);
-				pose(leftArm, w, -0.7F, 0.1F, 0.0F);
-				head.xRot = Mth.lerp(w, head.xRot, 0.5F);
+				// Set a stem, spread the leaves with the free hand, lift the next bloom into view.
+				float beat = t % 163, reach = hold(beat, 6, 20, 37, 51);
+				float spread = hold(beat, 31, 45, 56, 69), lift = hold(beat, 81, 99, 117, 136);
+				pose(rightArm, w, -.47F - .49F * reach - 1.22F * lift, -.18F - .2F * reach, -.04F);
+				pose(leftArm, w, -.44F - .61F * spread - .17F * reach, .18F - .44F * spread, .03F);
+				rightArm.y += w * reach * 1.1F;
+				head.xRot = Mth.lerp(w, head.xRot, .28F + .28F * Math.max(reach, spread) - .27F * lift);
+				head.yRot = Mth.lerp(w, head.yRot, .08F - .38F * spread + .18F * lift);
+				head.zRot -= w * lift * .14F;
 			}
 			case SWEEP -> {
-				float sway = Mth.sin(t * 0.22F) * 0.45F;
-				pose(rightArm, w, -0.55F, -0.35F + sway, 0.0F);
-				pose(leftArm, w, -0.75F, 0.35F + sway, 0.0F);
-				head.xRot = Mth.lerp(w, head.xRot, 0.3F);
+				float beat = t % 125;
+				float push = hold(beat, 7, 23, 26, 37) + hold(beat, 39, 56, 61, 72);
+				float work = hold(beat, 0, 12, 69, 85);
+				pose(rightArm, w, -.28F - .48F * work, -.35F + push * .54F, 0);
+				pose(leftArm, w, -.28F - .56F * work, .24F + push * .54F, 0);
+				head.xRot = Mth.lerp(w * work, head.xRot, .38F);
+				head.yRot += w * (push - work * .5F) * .43F;
+				lean(w * push * .12F);
 			}
 			case CARRY -> {
 				float bob = Mth.sin(t * 0.3F) * 0.04F;
@@ -220,9 +246,10 @@ public class TownsfolkModel extends HumanoidModel<TownsfolkRenderer.State> {
 				pose(leftArm, w, -1.15F + bob, 0.18F, 0.0F);
 			}
 			case LIGHT -> {
-				pose(rightArm, w, -2.7F + Mth.sin(t * 0.15F) * 0.08F, 0.0F, 0.1F);
-				pose(leftArm, w, -0.2F, 0.0F, -0.1F);
-				head.xRot = Mth.lerp(w, head.xRot, -0.55F);
+				float beat = t % 186, raise = hold(beat, 22, 46, 87, 109);
+				pose(rightArm, w, -.39F - raise * 2.24F, -.06F, .09F);
+				pose(leftArm, w, -.2F, 0, -.1F);
+				head.xRot = Mth.lerp(w * raise, head.xRot, -.48F);
 			}
 			case PLAY -> {
 				pose(leftArm, w, -1.95F, 0.55F, 0.0F);
@@ -231,9 +258,13 @@ public class TownsfolkModel extends HumanoidModel<TownsfolkRenderer.State> {
 				head.zRot = Mth.lerp(w, head.zRot, 0.22F);
 			}
 			case WATCH -> {
-				pose(leftArm, w, 0.45F, 0.0F, 0.1F);
-				pose(rightArm, w, -0.15F, 0.0F, 0.05F);
-				head.yRot = Mth.lerp(w, head.yRot, head.yRot + Mth.sin(t * 0.025F) * 0.6F);
+				float beat = t % 240;
+				float left = hold(beat, 28, 49, 83, 103), right = hold(beat, 136, 153, 188, 204);
+				pose(leftArm, w, .33F, 0, .1F);
+				pose(rightArm, w, -.15F, 0, .05F);
+				// Respect the current look target even at the extreme of the scan.
+				head.yRot = Mth.lerp(w, head.yRot, Mth.clamp(head.yRot + (left - right) * .7F, -1.3F, 1.3F));
+				head.xRot -= w * right * .12F;
 			}
 			case PREACH -> {
 				pose(rightArm, w, -0.85F, -0.35F, 0.0F);
@@ -264,6 +295,24 @@ public class TownsfolkModel extends HumanoidModel<TownsfolkRenderer.State> {
 			default -> {
 			}
 		}
+	}
+
+	/** Ease into an action, hold it, then ease out. Outside this interval the worker can rest. */
+	private static float hold(float t, float start, float in, float out, float end) {
+		if (t <= start || t >= end) return 0;
+		if (t >= in && t <= out) return 1;
+		float u = t < in ? (t - start) / (in - start) : (end - t) / (end - out);
+		return u * u * (3 - 2 * u);
+	}
+
+	/** Tilt about the hips. Move neck and shoulders with the torso so the sleeves stay attached. */
+	private void lean(float angle) {
+		float shift = 12 * Mth.sin(angle);
+		body.xRot += angle;
+		body.z -= shift;
+		head.z -= shift;
+		leftArm.z -= shift * .84F;
+		rightArm.z -= shift * .84F;
 	}
 
 	/** Moves a limb from its walking pose towards a held one by {@code w}. */

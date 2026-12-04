@@ -2,6 +2,8 @@
 
 ## December 3 — Further modeling
 
+- [x] Build [Rose & Rye](features/rose-and-rye.md) with 100 craftable shop pieces, rearrangeable flowers and pastry displays. Both shops are available together as an optional stocked template.
+
 - [x] Add the [public observatory](features/public-observatory.md), 50 craftable pieces, six working redstone clocks and a free forecast board. The dome is an optional template.
 
 - [x] Add the [House of the Night Letter](features/night-letters.md), a working astrologer profession, eight-night illustrated calendar, nine readings, 60 craftable furnishings and an optional two-floor example shop.
@@ -876,8 +878,7 @@ behavior does not complete its checklist entry.
 - [ ] Owner review of NPC appearances, sign readability and map navigation.
 - [ ] NPC quality: daytime work, evening tavern gatherings and night rest, with
   posted shop hours and an always-available essential-trade fallback.
-- [ ] NPC quality: role-specific idle/work animations (baker kneading, florist
-  tending, guards watching gates), prioritizing readable actions over constant motion.
+- [x] Give seven town jobs [work animations with distinct actions and rests](features/rose-and-rye.md#town-movement), including kneading, tending flowers and watching the gates.
 - [ ] NPC quality: local dialogue about their work, directions and recent events;
   make bakery/tavern services real before advertising them as functional shops.
 - [ ] NPC quality: small civic commissions using Jugs and the existing contribution

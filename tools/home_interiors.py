@@ -7,6 +7,8 @@ import home_college
 import home_stable
 import home_oriel
 import home_dome
+import home_market
+import market_stock
 import home_fireside
 import home_entry
 import home_tree
@@ -33,6 +35,7 @@ CATALOG = {
     **home_stable.CATALOG,
     **home_oriel.CATALOG,
     **home_dome.CATALOG,
+    **home_market.CATALOG,
     "basket_ribbon_fir": ("Ribbon Fir in a Woven Basket","spruce_sapling spruce_leaves white_wool red_dye gold_nugget wheat","axe",1,"tower3"),
     "divided_light_door": ("Walnut Divided-Light Door","dark_oak_door glass_pane glass_pane","axe",1,"door"),
     "paneled_entry_door": ("Paneled Entry Door","dark_oak_door glass_pane gold_nugget","axe",1,"door"),
@@ -156,7 +159,7 @@ def loot(name):
             "random_sequence":"jugcraft:blocks/"+name}
 
 
-ROOMS = (home_fireside, home_entry, home_tree, home_hall, home_kitchen, home_pantry, home_lounge, home_tv, home_loft, home_office, home_college, home_stable, home_oriel, home_dome)
+ROOMS = (home_fireside, home_entry, home_tree, home_hall, home_kitchen, home_pantry, home_lounge, home_tv, home_loft, home_office, home_college, home_stable, home_oriel, home_dome, home_market)
 
 
 def textures(assets):
@@ -269,4 +272,5 @@ def generate(write, assets, data):
               "parent":"minecraft:recipes/root","fabric:load_conditions":LOAD_CONDITIONS,
               "criteria":{"material":{"trigger":"minecraft:inventory_changed","conditions":{"items":[{"items":ingredients[0]}]}}},
               "rewards":{"recipes":["jugcraft:"+name]}})
+    market_stock.generate(write,assets)
     write(lang,labels)
