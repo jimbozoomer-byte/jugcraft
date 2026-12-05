@@ -2078,6 +2078,8 @@ def main():
     field_journal.generate(write, ASSETS, RES / "data/jugcraft")
     import winter_fair
     winter_fair.generate(write, ASSETS, RES / "data/jugcraft")
+    import tideworks
+    tideworks.generate(write, ASSETS, RES / "data/jugcraft")
     import winter_shops
     winter_shops.generate(write, ASSETS, RES / "data/jugcraft")
     import ice_circuit

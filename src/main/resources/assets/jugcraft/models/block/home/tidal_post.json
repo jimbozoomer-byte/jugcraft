@@ -1,0 +1,352 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "gilt": "jugcraft:block/home/gilt",
+    "tide_ink": "jugcraft:block/home/tide_ink",
+    "tide_navy": "jugcraft:block/home/tide_navy",
+    "tide_salt": "jugcraft:block/home/tide_salt",
+    "particle": "jugcraft:block/home/walnut"
+  },
+  "elements": [
+    {
+      "from": [
+        5.65,
+        0,
+        5.65
+      ],
+      "to": [
+        10.35,
+        1.35,
+        10.35
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tide_ink",
+          "uv": [
+            5.65,
+            14.65,
+            10.35,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#tide_ink",
+          "uv": [
+            5.65,
+            14.65,
+            10.35,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#tide_ink",
+          "uv": [
+            5.65,
+            14.65,
+            10.35,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#tide_ink",
+          "uv": [
+            5.65,
+            14.65,
+            10.35,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#tide_ink",
+          "uv": [
+            5.65,
+            5.65,
+            10.35,
+            10.35
+          ]
+        },
+        "down": {
+          "texture": "#tide_ink",
+          "uv": [
+            5.65,
+            5.65,
+            10.35,
+            10.35
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.46,
+        1.35,
+        6.46
+      ],
+      "to": [
+        9.54,
+        14.52,
+        9.54
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tide_navy",
+          "uv": [
+            6.46,
+            1.48,
+            9.54,
+            14.65
+          ]
+        },
+        "south": {
+          "texture": "#tide_navy",
+          "uv": [
+            6.46,
+            1.48,
+            9.54,
+            14.65
+          ]
+        },
+        "west": {
+          "texture": "#tide_navy",
+          "uv": [
+            6.46,
+            1.48,
+            9.54,
+            14.65
+          ]
+        },
+        "east": {
+          "texture": "#tide_navy",
+          "uv": [
+            6.46,
+            1.48,
+            9.54,
+            14.65
+          ]
+        },
+        "up": {
+          "texture": "#tide_navy",
+          "uv": [
+            6.46,
+            6.46,
+            9.54,
+            9.54
+          ]
+        },
+        "down": {
+          "texture": "#tide_navy",
+          "uv": [
+            6.46,
+            6.46,
+            9.54,
+            9.54
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5.95,
+        14.52,
+        5.95
+      ],
+      "to": [
+        10.05,
+        16.0,
+        10.05
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gilt",
+          "uv": [
+            5.95,
+            0.0,
+            10.05,
+            1.48
+          ]
+        },
+        "south": {
+          "texture": "#gilt",
+          "uv": [
+            5.95,
+            0.0,
+            10.05,
+            1.48
+          ]
+        },
+        "west": {
+          "texture": "#gilt",
+          "uv": [
+            5.95,
+            0.0,
+            10.05,
+            1.48
+          ]
+        },
+        "east": {
+          "texture": "#gilt",
+          "uv": [
+            5.95,
+            0.0,
+            10.05,
+            1.48
+          ]
+        },
+        "up": {
+          "texture": "#gilt",
+          "uv": [
+            5.95,
+            5.95,
+            10.05,
+            10.05
+          ]
+        },
+        "down": {
+          "texture": "#gilt",
+          "uv": [
+            5.95,
+            5.95,
+            10.05,
+            10.05
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.36,
+        4,
+        6.36
+      ],
+      "to": [
+        9.64,
+        5.7,
+        9.64
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tide_salt",
+          "uv": [
+            6.385,
+            10.3,
+            9.615,
+            12.0
+          ]
+        },
+        "south": {
+          "texture": "#tide_salt",
+          "uv": [
+            6.385,
+            10.3,
+            9.615,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#tide_salt",
+          "uv": [
+            6.385,
+            10.3,
+            9.615,
+            12.0
+          ]
+        },
+        "east": {
+          "texture": "#tide_salt",
+          "uv": [
+            6.385,
+            10.3,
+            9.615,
+            12.0
+          ]
+        },
+        "up": {
+          "texture": "#tide_salt",
+          "uv": [
+            6.385,
+            6.385,
+            9.615,
+            9.615
+          ]
+        },
+        "down": {
+          "texture": "#tide_salt",
+          "uv": [
+            6.385,
+            6.385,
+            9.615,
+            9.615
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.36,
+        7.4,
+        6.36
+      ],
+      "to": [
+        9.64,
+        9.1,
+        9.64
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tide_salt",
+          "uv": [
+            6.385,
+            6.9,
+            9.615,
+            8.6
+          ]
+        },
+        "south": {
+          "texture": "#tide_salt",
+          "uv": [
+            6.385,
+            6.9,
+            9.615,
+            8.6
+          ]
+        },
+        "west": {
+          "texture": "#tide_salt",
+          "uv": [
+            6.385,
+            6.9,
+            9.615,
+            8.6
+          ]
+        },
+        "east": {
+          "texture": "#tide_salt",
+          "uv": [
+            6.385,
+            6.9,
+            9.615,
+            8.6
+          ]
+        },
+        "up": {
+          "texture": "#tide_salt",
+          "uv": [
+            6.385,
+            6.385,
+            9.615,
+            9.615
+          ]
+        },
+        "down": {
+          "texture": "#tide_salt",
+          "uv": [
+            6.385,
+            6.385,
+            9.615,
+            9.615
+          ]
+        }
+      }
+    }
+  ]
+}

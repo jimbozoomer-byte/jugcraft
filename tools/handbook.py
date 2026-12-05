@@ -1299,4 +1299,6 @@ def build():
     chapters.append({"title": "Powered Ore Surveys", "icon": "jugcraft:jimta_ore_scanner", "pages": powered_equipment.SCANNER_PAGES})
     import winter_fair
     chapters.append(winter_fair.chapter())
+    import tideworks
+    chapters.append(tideworks.chapter())
     return {"chapters": chapters}

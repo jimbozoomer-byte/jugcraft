@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "ingredients": [
+    "jugcraft:machine_casing",
+    "jugcraft:copper_cable",
+    "minecraft:prismarine_shard",
+    "minecraft:prismarine_shard",
+    "minecraft:redstone",
+    "minecraft:gold_ingot",
+    "minecraft:copper_ingot"
+  ],
+  "result": {
+    "id": "jugcraft:tidal_generator",
+    "count": 1
+  }
+}

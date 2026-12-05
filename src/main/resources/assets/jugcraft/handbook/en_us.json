@@ -2508,7 +2508,7 @@
           "icon": "jugcraft:sterile_filler",
           "text": [
             "Install the matching reusable sterile Formula Plate. Two prepared stock, one Sterile Carrier, four Sterile Vials and 250 mB water make four medicines in 200 ticks at 96 JE/t. The plate stays installed. Vials also serve as internal cartridges in injectors, inhalers and sprays; using a medicine returns one ordinary empty glass container.",
-            "Stock and carrier enter at the upper front; vials enter at the marked right side. Medicine leaves at lower front-right. Power is lower front-left and water at the rear. The process conditions its own water; no additional sterile-fluid chore. Construction replaces one of the Autoclave\u2019s four plates with a piston.",
+            "Stock and carrier enter at the upper front; vials enter at the marked right side. Medicine leaves at lower front-right. Power is lower front-left and water at the rear. The process conditions its own water; no additional sterile-fluid chore. Construction replaces one of the Autoclave’s four plates with a piston.",
             "Bootstrap each formula by analyzing its prepared stock with a Blank Formula Plate and 250 mB water in the existing Laboratory Analyzer. A finished medicine is never required to unlock its own manufacture."
           ]
         },
@@ -2526,7 +2526,7 @@
           "title": "Sterile Medicine Effects",
           "icon": "jugcraft:penicillin",
           "text": [
-            "Penicillin: 20 minutes, 5-second onset, 15 strain. Recovery II gives 50% more natural healing with proportional food cost. It shares Paracetamol\u2019s family. No infections or injury conditions are added.",
+            "Penicillin: 20 minutes, 5-second onset, 15 strain. Recovery II gives 50% more natural healing with proportional food cost. It shares Paracetamol’s family. No infections or injury conditions are added.",
             "Lidocaine: 10 minutes, 5-second onset, 10 strain. Grants four absorption hearts once per dose and 25% knockback resistance. A spent shield never refills each second. Vanilla Absorption takes priority.",
             "Adrenaline: 45 seconds immediately, 35 strain. Speed II and Strength II, followed by 60 seconds of Fatigue: 10% slower movement and 15% slower mining. A new dose replaces the old benefit for a full strain charge. Strain decays independently of recovery. Charcoal clears Fatigue without resetting recovery.",
             "Salbutamol (Albuterol): 15 minutes immediately, 15 strain. Halves ground-sprint exhaustion and improves water movement acceleration by 15%. Salts and sprint savings use the better discount. No water breathing or discount on combat, mining or natural healing.",
@@ -2551,8 +2551,8 @@
           "icon": "jugcraft:methylphenidate",
           "text": [
             "Methylphenidate: 20 minutes, 20-second onset, 35 strain. Haste II, 25% less aimed-gun hand sway and 25% tighter aimed firearm spread; activity exhaustion costs 20% more. Hip fire is unchanged. Amphetamine: 15 minutes, 20-second onset, 55 strain. Haste III and Speed II; activity exhaustion costs 50% more and natural expiry gives two minutes of Stimulant Fatigue. Modafinil: 40 minutes, 20-second onset, 25 strain. Haste I, 15% less aimed-gun hand sway and 15% less activity hunger. It holds the native phantom rest counter at zero while active; it does not force sleep or grant night vision.",
-            "These three share caffeine\u2019s stimulant family, full-cost family replacement, 75%/50% repeat duration and 30-online-minute tolerance. Replacing caffeine or Stimulant retains that tolerance and restarts onset. Methylphenidate tightens supported aimed firearm errors after the strongest strain/drug spread drawback; flame coverage and arc acquisition cones stay unchanged. Modafinil and Salts use the better activity discount rather than multiplying.",
-            "Fentanyl: eight minutes, five-second onset, 55 strain. 40% applicable damage reduction and 75% knockback resistance, with movement/mining 20% slower. Shares Morphine\u2019s opioid family/tolerance; full-cost replacement and decaying strain. Existing Naloxone cancels the opioid benefit and Drowsiness without freeing strain or tolerance. Charcoal does not remove opioid Drowsiness. Stronger native potion protection wins without multiplying defenses.",
+            "These three share caffeine’s stimulant family, full-cost family replacement, 75%/50% repeat duration and 30-online-minute tolerance. Replacing caffeine or Stimulant retains that tolerance and restarts onset. Methylphenidate tightens supported aimed firearm errors after the strongest strain/drug spread drawback; flame coverage and arc acquisition cones stay unchanged. Modafinil and Salts use the better activity discount rather than multiplying.",
+            "Fentanyl: eight minutes, five-second onset, 55 strain. 40% applicable damage reduction and 75% knockback resistance, with movement/mining 20% slower. Shares Morphine’s opioid family/tolerance; full-cost replacement and decaying strain. Existing Naloxone cancels the opioid benefit and Drowsiness without freeing strain or tolerance. Charcoal does not remove opioid Drowsiness. Stronger native potion protection wins without multiplying defenses.",
             "Ketamine: up to 30 seconds immediately, 40 strain. Begin while grounded, unmounted and with no open menu or other remote view. Echo View scouts within 24 blocks through ordinary open space. The body HUD shows its relative direction, distance and height even with cosmetics off. The body stays put and vulnerable; damage, cancellation, cleansing, menus, logout, death or dimension changes end the view. Normal solid walls and hidden ores stay hidden, and the view cannot attack, use blocks or move inventory. A new dose pays its full strain cost. Cancellation ends the view without erasing strain or tolerance.",
             "Overlapping a different alcohol, opioid or Ketamine family adds 25 strain per new dose. Ended doses do not create a surcharge or block use. New effects never create injury, infection or combat-triggered ailments. Fentanyl patches and Masterwork Reserve remain Batch 5."
           ]
@@ -2898,7 +2898,7 @@
           "title": "Range Module",
           "icon": "jugcraft:range_module",
           "text": [
-            "Unlocks selectable 5\u00d75 mining and doubles the vein limit (drill only). Open the charging station menu, place the equipment in either bay, then use + to fit a module from your inventory or - to recover one. Discharge before reducing capacity."
+            "Unlocks selectable 5×5 mining and doubles the vein limit (drill only). Open the charging station menu, place the equipment in either bay, then use + to fit a module from your inventory or - to recover one. Discharge before reducing capacity."
           ],
           "craft": {
             "grid": [
@@ -7270,6 +7270,211 @@
             {
               "item": "jugcraft:fair_snail_rug",
               "label": "Bound Rug"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Harbor Tideworks",
+      "icon": "jugcraft:tidal_generator",
+      "pages": [
+        {
+          "title": "Read the tide",
+          "icon": "jugcraft:tidal_gauge",
+          "text": [
+            "Use a Harbor Tide Gauge, High Water Bell or Tidal Generator with an empty hand to open the eight-day almanac. Hover the chart to read a time. Each day runs from dawn to dawn. +1 means after the next dawn.",
+            "Blue tracks water height. Gold tracks potential power. Water runs fastest between high and low. Full and new moons bring the strongest currents. The tide is simulated. Shorelines and builds stay put."
+          ]
+        },
+        {
+          "title": "Build an intake",
+          "icon": "jugcraft:tidal_generator",
+          "text": [
+            "In the Overworld, make a three by three pool of still water. Give the center a second source underneath. Place the generator just above the middle. A roof is fine. Leave all ten intake spaces free of solid blocks.",
+            "Take JE from any face. Copper cable works. The front rotor spins while the station runs. An inland pond makes 5 to 48 JE per tick. Ocean and beach biomes produce half again as much, up to 72.",
+            "The buffer holds 24,000 JE. Read its fill with a comparator. A redstone signal pauses generation within a second. Stored energy can still leave. Reopen the forecast for a fresh site report."
+          ]
+        },
+        {
+          "title": "Wire a harbor",
+          "icon": "jugcraft:tidal_bell",
+          "text": [
+            "A comparator behind a blue gauge reads tide height from zero to fifteen. Crouch and use the gauge empty-handed for gold current mode. This estimates output against the best possible moon, so it works inland and at sea.",
+            "The bell lights, rings once and powers nearby redstone when high water begins. Power lasts throughout high water. Try a pier light or an arrival sign. Instruments work anywhere in the Overworld."
+          ]
+        },
+        {
+          "title": "Dress the pier",
+          "icon": "jugcraft:tidal_lighthouse",
+          "text": [
+            "Stack striped posts under the port, starboard and leading lights. Set out channel buoys and rope pilings. Hang signal flags above painted pier boards. Furnish the chart room with a usable stool and a navigator's collection.",
+            "The instruments on the chart furniture, coils, catch and ship fittings are display pieces. The tide gauge, bell and generator provide working readings."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:tidal_port",
+              "label": "Port Light"
+            },
+            {
+              "item": "jugcraft:tidal_starboard",
+              "label": "Starboard Light"
+            },
+            {
+              "item": "jugcraft:tidal_leading",
+              "label": "Harbor Leading Light"
+            },
+            {
+              "item": "jugcraft:tidal_lighthouse",
+              "label": "Lightkeeper's Model Lighthouse"
+            },
+            {
+              "item": "jugcraft:tidal_buoy",
+              "label": "Lit Channel Buoy"
+            },
+            {
+              "item": "jugcraft:tidal_post",
+              "label": "Striped Pier Lamp Post"
+            },
+            {
+              "item": "jugcraft:tidal_bollard",
+              "label": "Rope-bound Wharf Piling"
+            },
+            {
+              "item": "jugcraft:tidal_cleat",
+              "label": "Iron Mooring Cleat"
+            },
+            {
+              "item": "jugcraft:tidal_coil",
+              "label": "Coil of Dock Rope"
+            },
+            {
+              "item": "jugcraft:tidal_capstan",
+              "label": "Harbor Capstan"
+            },
+            {
+              "item": "jugcraft:tidal_ring",
+              "label": "Life Ring"
+            },
+            {
+              "item": "jugcraft:tidal_floats",
+              "label": "Hanging Lobster Floats"
+            },
+            {
+              "item": "jugcraft:tidal_glass",
+              "label": "Glass Fishing Floats"
+            },
+            {
+              "item": "jugcraft:tidal_pot",
+              "label": "Crab Pot"
+            },
+            {
+              "item": "jugcraft:tidal_catch",
+              "label": "Pail of Herring"
+            },
+            {
+              "item": "jugcraft:tidal_boots",
+              "label": "Yellow Deck Boots"
+            },
+            {
+              "item": "jugcraft:tidal_shells",
+              "label": "Scallop Shell Tray"
+            },
+            {
+              "item": "jugcraft:tidal_gull",
+              "label": "Carved Herring Gull"
+            },
+            {
+              "item": "jugcraft:tidal_pelican",
+              "label": "Carved Pelican"
+            },
+            {
+              "item": "jugcraft:tidal_whale",
+              "label": "Blue Whale Statuette"
+            },
+            {
+              "item": "jugcraft:tidal_sailboat",
+              "label": "Model Regatta Sloop"
+            },
+            {
+              "item": "jugcraft:tidal_wheel",
+              "label": "Ship's Wheel on Stand"
+            },
+            {
+              "item": "jugcraft:tidal_chart",
+              "label": "Harbormaster's Chart Table"
+            },
+            {
+              "item": "jugcraft:tidal_drawers",
+              "label": "Harbormaster's Chart Drawers"
+            },
+            {
+              "item": "jugcraft:tidal_stool",
+              "label": "Captain's Padded Stool"
+            },
+            {
+              "item": "jugcraft:tidal_clock",
+              "label": "Cabin Chronometer"
+            },
+            {
+              "item": "jugcraft:tidal_compass",
+              "label": "Brass Compass Display"
+            },
+            {
+              "item": "jugcraft:tidal_globe",
+              "label": "Navigator's Globe"
+            },
+            {
+              "item": "jugcraft:tidal_sextant",
+              "label": "Brass Sextant on Stand"
+            },
+            {
+              "item": "jugcraft:tidal_scope",
+              "label": "Harbor Telescope"
+            },
+            {
+              "item": "jugcraft:tidal_logs",
+              "label": "Stack of Ship's Logs"
+            },
+            {
+              "item": "jugcraft:tidal_boards_blue",
+              "label": "Deep Blue Pier Boards"
+            },
+            {
+              "item": "jugcraft:tidal_boards_green",
+              "label": "Sea Green Pier Boards"
+            },
+            {
+              "item": "jugcraft:tidal_boards_white",
+              "label": "Salt White Pier Boards"
+            },
+            {
+              "item": "jugcraft:tidal_boards_red",
+              "label": "Oxide Red Pier Boards"
+            },
+            {
+              "item": "jugcraft:tidal_flag_pilot",
+              "label": "Pilot Jack"
+            },
+            {
+              "item": "jugcraft:tidal_flag_diver",
+              "label": "Diver Pennant"
+            },
+            {
+              "item": "jugcraft:tidal_flag_check",
+              "label": "Checkered Harbor Flag"
+            },
+            {
+              "item": "jugcraft:tidal_flag_sun",
+              "label": "Rising Sun Flag"
+            },
+            {
+              "item": "jugcraft:tidal_flag_cross",
+              "label": "Signal Cross Flag"
+            },
+            {
+              "item": "jugcraft:tidal_flag_shoal",
+              "label": "Shoal Flag"
             }
           ]
         }

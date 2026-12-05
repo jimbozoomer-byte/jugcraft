@@ -82,6 +82,24 @@ public final class CreativeCatalog {
                 for (Group group : groups) if (group.terms.contains(part)) family = part;
             }
             StringBuilder keys = new StringBuilder(text);
+            if (path.startsWith("fair_")) {
+                keys.append(" county fair animal show farm livestock star bred");
+                groups.add(Group.GARDEN);
+                if (path.endsWith("_toy")) keys.append(" plush stuffed");
+                if (path.endsWith("_rosette")) keys.append(" prize ribbon");
+                if (path.endsWith("_weave")) groups.add(Group.BUILD);
+                else groups.add(Group.HOME);
+            }
+            if (path.startsWith("tidal_")) {
+                keys.append(" harbor harbour coast nautical maritime dock pier seaside tideworks");
+                groups.add(Group.BUILD);
+                if (Set.of("tidal_generator","tidal_gauge","tidal_bell").contains(path)) {
+                    groups.add(Group.TECH);
+                    keys.append(" tide moon forecast almanac");
+                } else groups.add(Group.HOME);
+                if (Set.of("tidal_buoy","tidal_port","tidal_starboard","tidal_leading","tidal_lighthouse").contains(path))
+                    groups.add(Group.LIGHT);
+            }
             if (pastel) keys.append(" girl christmas pastel xmas holiday coquette");
             if (tokens.contains("bluebell")) keys.append(" light blue powder blue");
             if (chocolate) keys.append(" candy confection bakery chocolate shop");

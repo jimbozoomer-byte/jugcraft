@@ -5384,6 +5384,18 @@
     "jugcraft:fair_scale",
     "jugcraft:fair_bell",
     "jugcraft:fair_light",
-    "jugcraft:fair_champion"
+    "jugcraft:fair_champion",
+    "jugcraft:tidal_generator",
+    "jugcraft:tidal_gauge",
+    "jugcraft:tidal_bell",
+    "jugcraft:tidal_port",
+    "jugcraft:tidal_starboard",
+    "jugcraft:tidal_leading",
+    "jugcraft:tidal_lighthouse",
+    "jugcraft:tidal_buoy",
+    "jugcraft:tidal_cleat",
+    "jugcraft:tidal_catch",
+    "jugcraft:tidal_sextant",
+    "jugcraft:tidal_scope"
   ]
 }

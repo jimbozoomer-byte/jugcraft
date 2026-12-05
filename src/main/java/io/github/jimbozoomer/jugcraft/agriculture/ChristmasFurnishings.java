@@ -31,6 +31,7 @@ public final class ChristmasFurnishings {
         CoquetteDecor.register();
         HomeInteriors.register();
         WinterFair.register();
+        Tideworks.register();
         ChristmasGuards.register();
         register("top_hat_snowman", Blocks.SNOW_BLOCK, p -> new TallDecorationBlock(
                 p, Block.box(2,0,2,14,16,14), Block.box(3,0,3,13,14,13)));
@@ -83,10 +84,15 @@ public final class ChristmasFurnishings {
     }
 
     static void register(String name, Block material, Function<Properties, Block> factory) {
+        register(name,material,factory,BlockItem::new);
+    }
+
+    static void register(String name, Block material, Function<Properties, Block> factory,
+                         java.util.function.BiFunction<Block, Item.Properties, BlockItem> makeItem) {
         var block = registerBlock(name,material,factory);
         var itemKey = ResourceKey.create(Registries.ITEM, Jugcraft.id(name));
         var item = Registry.register(BuiltInRegistries.ITEM, itemKey,
-                new BlockItem(block, new Item.Properties().setId(itemKey).useBlockDescriptionPrefix()));
+                makeItem.apply(block, new Item.Properties().setId(itemKey).useBlockDescriptionPrefix()));
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(out -> out.accept(item));
     }
 }

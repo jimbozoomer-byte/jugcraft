@@ -1,6 +1,8 @@
 # Jugcraft TODO
 
-## December 4 — Field guide and farm follow-up
+## December 4 — Field guide, farms and tide power
+
+- [x] [Harbor Tideworks](features/harbor-tideworks.md) adds the working tidal generator, eight-day almanac, comparator gauge, high-water bell and 41 matching harbor pieces.
 
 - [x] [Search, saved pages and tracked goals](features/field-journal.md) in the inventory book. The local build links live topics, both route maps, the Handbook and the Hollow atlas. It follows 91 existing advancements across 20 optional paths.
 - [x] [Winter County Fair](features/winter-county-fair.md) with judging, local standings, reusable personal awards, 16 more animal kinds, family eggs and four brushable materials. The 60 modeled pieces include four matching textile sets.
@@ -523,11 +525,11 @@ chose star-bred lines first and it is designed; the others are not scoped yet.
   never gates: core progression must not wait for the right night.
 - [ ] **Sky-tuned engineering (astronomy, tech-focused; needs refining).** Astronomy as the technology branch's tool,
   not magic. Starting ideas:
-  - tidal generators that surge at full and new moon;
+  - [x] [Tidal generators](features/harbor-tideworks.md) surge at full and new moon. Inland basins work year round and coastal sites produce 50% more.
   - [x] [Pattern clocks and a public observatory dome](features/public-observatory.md) are available locally. Town siting remains open.
   - rocket launch windows to Mars at planetary alignments, so astronomy plans space travel.
 
-  Needs refining into a tech-first design before it is scoped.
+  Space travel timing still needs a design.
 - [ ] **Star-signs: constellations on gear and spells (needs more thought).** Learned constellations inscribed on gear
   or spells, waxing and waning with their pattern: a blade sharper under the Full Moon, a Lance stronger while the
   Winter Crown is up, a star forge that works only at alignments. Needs thinking through before any design.

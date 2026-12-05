@@ -387,6 +387,10 @@ def feature_of(entry_id):
     if entry_id in tank_display.BLOCKS:
         return FEATURE
     import agriculture
+    if entry_id.startswith("tidal_"):
+        import tideworks
+        if entry_id in tideworks.names():
+            return "machines"
     if entry_id.startswith("fair_"):
         import winter_fair
         if entry_id in winter_fair.names():
