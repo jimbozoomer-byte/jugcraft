@@ -44,6 +44,13 @@ public final class ExampleLines {
     private static final String SHAFT="Run the shaft straight out from the turbine into the next machine.";
     private static final String CELL="Send from the front. Other faces take charge. Start at zero reserve.";
 
+    private static Block mill(String key) {
+        return net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValueOrThrow(
+                net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK,
+                        io.github.jimbozoomer.jugcraft.Jugcraft.id("millworks_"+key)));
+    }
+    private static final String METER="Face the dial away from storage. Read it with an empty hand.";
+    private static final String LOW="Point the top arrow away from the dial. Keep Power when low and 3 / 12.";
     public static List<Line> all() {
         return List.of(
             new Line("Sun furnace","Leave the panel under open sky. Wait for daylight and charge the battery.",
@@ -108,6 +115,36 @@ public final class ExampleLines {
                 p(4,0,0,JugcraftKinetics.IRON_SHAFT,EAST,"Connect the two drive faces. Keep the signal away from the heat equipment."),
                 p(5,0,0,WorkshopEngines.BLOCKS.get("kinetic_dynamo"),EAST,"Rear shaft in, front charge out. Needs redstone and operator. Converts 85% with carry."),
                 p(6,0,0,MachineKind.BATTERY_BOX,EAST,"Receiver. Leave space in the battery."),
-                p(5,1,0,Blocks.REDSTONE_BLOCK,null,"Switch on the workshop dynamo from above."))));
+                p(5,1,0,Blocks.REDSTONE_BLOCK,null,"Switch on the workshop dynamo from above."))),
+            new Line("Tank alarm","Keep the relay on its starting limits. An empty tank sounds the bell once.",
+                    "Fill the tank until the signal reaches 12. Drain to 3. Listen for one fresh ring.",List.of(
+                p(0,0,0,JugcraftFluids.GLASS_TANK,null,"Take a reading before filling the tank."),
+                p(1,0,0,mill("tank_meter"),EAST,METER),
+                p(2,0,0,io.github.jimbozoomer.jugcraft.agriculture.StockRelay.BLOCK,EAST,LOW),
+                p(3,0,0,mill("shift"),SOUTH,"The bell rings on the rising edge. Use an empty hand to test the sound."))),
+            new Line("Full store","Use Power when high and Full. Load the barrel with stock.",
+                    "Every slot must be full for signal 15. Remove stock down to 10 to extinguish the lamp.",List.of(
+                p(0,0,0,Blocks.BARREL,null,"Fill this barrel. The stock meter reads the comparator level."),
+                p(1,0,0,mill("stock_meter"),EAST,METER),
+                p(2,0,0,io.github.jimbozoomer.jugcraft.agriculture.StockRelay.BLOCK,EAST,"Choose Power when high and Full (10 / 15)."),
+                p(3,0,0,mill("green_beacon"),SOUTH,"Green means the store reached capacity."))),
+            new Line("Cell warning","Start with an empty battery. Leave the switch at 3 / 12.",
+                    "The red light stays on until the battery meter reaches 12. Drain the battery to 3 to light it again.",List.of(
+                p(0,0,0,MachineKind.BATTERY_BOX,EAST,"Charge from a different face. The meter draws no energy."),
+                p(1,0,0,mill("energy_meter"),EAST,METER),
+                p(2,0,0,io.github.jimbozoomer.jugcraft.agriculture.StockRelay.BLOCK,EAST,LOW),
+                p(3,0,0,mill("red_beacon"),SOUTH,"Red means the battery is running low."))),
+            new Line("Auto refill","Line the spring hole. Set the pump to Signal on. Charge the battery last.",
+                    "Water goes around the back. At 12 the pump rests. Draw down to 3 and the relay starts it again.",List.of(
+                p(0,0,0,Blocks.WATER,null,"Place still water in a lined hole. Leave the top open for the pump."),
+                p(0,1,0,JugcraftFluids.ELECTRIC_PUMP,null,"Choose Signal on. Leave the intake open and the rear pipe outlet enabled."),
+                p(-3,1,0,JugcraftFluids.GLASS_TANK,null,"Leave room to draw water with a bucket."),
+                p(-2,1,0,mill("tank_meter"),EAST,METER),
+                p(-1,1,0,io.github.jimbozoomer.jugcraft.agriculture.StockRelay.BLOCK,EAST,LOW),
+                p(0,1,-1,JugcraftFluids.BRONZE_FLUID_PIPE,null,"Take water from the pump."),
+                p(-1,1,-1,JugcraftFluids.BRONZE_FLUID_PIPE,null,"Run behind the relay."),
+                p(-2,1,-1,JugcraftFluids.BRONZE_FLUID_PIPE,null,"Pass behind the dial."),
+                p(-3,1,-1,JugcraftFluids.BRONZE_FLUID_PIPE,null,"Join the tank."),
+                p(1,1,0,MachineKind.BATTERY_BOX,WEST,"Charge the battery. Aim output at the pump."))));
     }
 }

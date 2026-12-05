@@ -603,6 +603,9 @@ def machine_assets(lang):
         lang[f"container.{MOD}.{machine}"] = info["display"]
     for part, display in PARTS.items():
         lang[f"block.{MOD}.{part}"] = display
+    import stock_relay
+    lang[f"block.{MOD}.stock_relay"] = "Stock Relay"
+    stock_relay.generate(write, ASSETS, RES / "data/jugcraft")
     for block, info in FLUID_BLOCKS.items():
         lang[f"block.{MOD}.{block}"] = info["display"]
     model_writer.WRITERS[model_writer.DEFAULT_STYLE](ASSETS, MACHINES, PARTS, FLUID_BLOCKS)

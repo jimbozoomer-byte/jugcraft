@@ -25,6 +25,6 @@ Use the same drawing in the guide, machine panel and probe. In the pump panel pu
 
 ## Useful combinations to prototype
 
-* **Shift change.** A tank comparator drives the existing coloured lamps and bell. Add a two-threshold relay only if existing controls cannot hold a low-stock warning steady through a batch.
+* **Shift change.** Implemented the [Stock Relay](../features/factory-utilities.md#shift-change) to hold a warning until a second threshold. Four working drawings cover the bell, store, cell and automatic pump.
 * **Maintenance walk.** [Fluid outlet tracing](../features/factory-utilities.md#walk-a-fluid-line) is implemented. Other networks still have local readings only.
 * **Construction orders** are [implemented](../features/factory-lines.md#start-from-a-field-guide-build-list). They remain a worksheet. No inventory reservations are implied.

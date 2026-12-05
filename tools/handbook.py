@@ -1287,6 +1287,12 @@ def build():
                 "Open a pump or sneak and use a Workshop Diagnostic Probe on a processor outlet. Choose Connections, the outgoing face and Trace fluid. The arrows below the reading page through destinations.",
                 "Pin route and hold the probe. Follow blue arrows to the framed joint. Red means blocked, green means space, amber needs checking. The reading has a timestamp. Use the probe in air to clear it.",
                 "Refresh after changes. Scans stop at inaccessible edges and cover up to 48 pipes and 12 results. They check known receivers. Check power, priorities, other mods and actual flow separately under Sent here."]},
+            {"title": "One bell per shortage", "icon": f"{MOD}:stock_relay", "text": [
+                "Point a tank meter away from a glass tank. Put a Stock Relay behind the meter's arrow tip, pointing the same way. Finish with a Shift Bell at the gold arrow. Open the relay with an empty hand.",
+                "Leave Power when low at 3 and 12. Drain to 3 to ring. The signal stays on through small deliveries. Refill to 12 to arm the next warning. A missing input shuts it off."]},
+            {"title": "Refill while away", "icon": f"{MOD}:stock_relay", "text": [
+                "Open Build guides from a relay. In Alerts choose Refill. Rotate the drawing, pin the source at your feet and hold the probe to check placement.",
+                "The meter watches the tank. The relay switches a powered pump set to Signal on. Pipes take the long way back to the tank. Try the Store and Cell drawings for a full barrel light and a low battery warning."]},
             {"title": "Reuse a machine", "icon": f"{MOD}:pulverizer", "text": [
                 "The Pulverizer covers ordinary Crusher jobs. Compare the two on ore. Some inputs make different products.",
                 "The Metal Press can flatten spare casings in pairs and laminate several dense plates in nines. Keep the Compressor for dense steel and lead, storage blocks and high compression.",

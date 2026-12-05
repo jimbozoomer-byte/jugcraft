@@ -84,3 +84,13 @@ Open the pump or sneak and use a Workshop Diagnostic Probe on a processing outle
 * **Pin route** copies this reading. Close the meter, hold the probe and follow the arrows to the end frame. It shows how old the reading is. **Refresh** at the source after changing anything. A replacement path may need a fresh pin. Use the probe in air and choose **Clear route**. The mark expires after ten minutes of game time and clears on disconnect.
 
 Only an explicit click starts a scan. It checks at most 48 pipe positions and returns at most twelve results in breadth-first order. A loop visits each pipe once. The server checks access and loaded chunks before following each edge. It respects directional joins and the delivery filter at the last pipe. It can read native joined tanks and processor inputs including rotated formed ports. It never calls external storage providers, makes trial transfers, routes contents, loads distant chunks or predicts the share a branch will receive. Inspect unfamiliar equipment locally. A small accessible subset of a bank cannot certify the whole bank.
+
+## Shift change
+
+A single threshold can ring the Shift Bell repeatedly as deliveries cross the same mark. The Stock Relay remembers which limit it last crossed. Point a stock, tank or battery meter into its back. A comparator or redstone dust also works. The brass arrow sends strength 15 only out the front while on. The needle follows the input. Removing the source clears the output even in low mode. A connected zero counts as empty. An unloaded neighboring chunk is treated as absent and sampled again when available.
+
+Open with an empty hand. In low mode 3 starts a refill and 12 ends it. In high mode 15 can light a full store and 10 clear it. Presets change limits only. Inside the band the output keeps its previous state, including after edits. Both limits, mode and output survive a save. Editing requires local build access.
+
+Under **Build guides → Alerts**, try Bell, Store, Cell and Refill. Each can rotate and pin. The refill drawing powers the pump from a tank reading, routes liquid behind the switch and uses separate JE. It needs a water source. Try drawing down and filling again while watching the needle.
+
+OpenAI Codex (GPT-6). RelayGameTests exercises real circuits and boundary values. RelayReview covers both extremes, the guide and the placed housing at compact size. Rebuild the gauge, its 17 needle positions and the two power states through tools/stock_relay.py in material generation. No per-frame renderer is needed.

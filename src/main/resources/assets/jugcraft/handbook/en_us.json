@@ -6201,6 +6201,22 @@
           ]
         },
         {
+          "title": "One bell per shortage",
+          "icon": "jugcraft:stock_relay",
+          "text": [
+            "Point a tank meter away from a glass tank. Put a Stock Relay behind the meter's arrow tip, pointing the same way. Finish with a Shift Bell at the gold arrow. Open the relay with an empty hand.",
+            "Leave Power when low at 3 and 12. Drain to 3 to ring. The signal stays on through small deliveries. Refill to 12 to arm the next warning. A missing input shuts it off."
+          ]
+        },
+        {
+          "title": "Refill while away",
+          "icon": "jugcraft:stock_relay",
+          "text": [
+            "Open Build guides from a relay. In Alerts choose Refill. Rotate the drawing, pin the source at your feet and hold the probe to check placement.",
+            "The meter watches the tank. The relay switches a powered pump set to Signal on. Pipes take the long way back to the tank. Try the Store and Cell drawings for a full barrel light and a low battery warning."
+          ]
+        },
+        {
           "title": "Reuse a machine",
           "icon": "jugcraft:pulverizer",
           "text": [

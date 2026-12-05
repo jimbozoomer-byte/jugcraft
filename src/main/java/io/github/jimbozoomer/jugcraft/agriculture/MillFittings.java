@@ -123,6 +123,7 @@ final class MillFittings {
             super.createBlockStateDefinition(b);
             b.add(READING);
         }
+        static int reading(BlockState s){return s.getValue(READING)-1;}
         private static int strength(long stored,long capacity) {
             if (stored<=0) return 0;
             if (stored>=capacity) return 15;

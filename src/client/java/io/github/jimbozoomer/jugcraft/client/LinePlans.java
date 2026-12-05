@@ -77,11 +77,11 @@ public final class LinePlans extends FactoryPage {
         int end=Math.min(group+4,plans.size());
         int strip=w-16-52;
         int next=end==plans.size()?0:end;
-        key(w-57,28,50,19,group==0?"Drives >":"< Basics",()->{page=next;turn=Rotation.NONE;select(0);})
-                .tip(group==0?"Motor drive, Magnet link, Coal shaft and Loss bench":"Sun furnace, Spring tank, Coal to wire and Steam cascade");
+        key(w-57,28,50,19,next==4?"Drives >":next==8?"Alerts >":"< Basics",()->{page=next;turn=Rotation.NONE;select(0);})
+                .tip(next==4?"Motor drive, Magnet link, Coal shaft and Loss bench":next==8?"Tank alarm, Full store, Cell warning and Auto refill":"Sun furnace, Spring tank, Coal to wire and Steam cascade");
         for(int i=group;i<end;i++) {
             int n=i,a=7+strip*(i-group)/(end-group);
-            String label=w<375?List.of("Sun","Spring","Wire","Steam","Motor","Magnet","Coal","Loss").get(i):plans.get(i).name();
+            String label=w<375?List.of("Sun","Spring","Wire","Steam","Motor","Magnet","Coal","Loss","Bell","Store","Cell","Refill").get(i):plans.get(i).name();
             var k=key(a,28,7+strip*(i-group+1)/(end-group)-a-2,19,label,()->{page=n;turn=Rotation.NONE;select(0);});
             k.chosen=i==page;
             k.tip(plans.get(i).name()+"\n"+plans.get(i).start());

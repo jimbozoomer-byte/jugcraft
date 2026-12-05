@@ -379,6 +379,8 @@ ALT_CRAFTING = {
 }
 
 CRAFTING = {
+    "stock_relay": ([" C ", "RTR", "III"], {"C": "minecraft:comparator", "T": "minecraft:redstone_torch",
+                                          "R": "minecraft:redstone", "I": "minecraft:copper_ingot"}, 1),
     "machine_casing": (["BZB", "Z Z", "BZB"], {"B": "#c:ingots/bronze", "Z": "#c:ingots/zinc"}, 1),
     "copper_cable": (["CTC"], {"C": "#c:ingots/copper", "T": "#c:ingots/tin"}, 4),
     # Faster cables: silver wire (wire drawer), then aluminum wire armored with steel.
@@ -1083,7 +1085,7 @@ def _arc_dusts():
 def machine_blocks():
     from drones import drone_blocks
     from tower import tower_blocks
-    return (list(MACHINES) + list(PARTS) + list(CABLES) + list(PIPES) + list(FLUID_BLOCKS)
+    return (["stock_relay"] + list(MACHINES) + list(PARTS) + list(CABLES) + list(PIPES) + list(FLUID_BLOCKS)
             + list(ITEM_PIPES) + list(LOGISTICS_BLOCKS) + list(STORAGE_BLOCKS) + list(KINETIC_BLOCKS) + list(TOOL_BLOCKS)
             + list(SLOPE_BLOCKS) + list(ELECTRONICS_BLOCKS) + list(FARMING_BLOCKS) + list(CROPS)
             + drone_blocks() + tower_blocks() + list(__import__('blueprints').STAKE) + __import__('power_lines').blocks()

@@ -61,6 +61,8 @@ Open **Factory lines → Build guides**, or hold the **Workshop Diagnostic Probe
 | Coal to wire | Point the heater and Stirling at each other. Feed its power through a battery and two cables. Follow the press, drawer and barrel instructions above. |
 | Steam cascade | Stack a tank, two turbines and a boiler. Use a separate iron shaft and load on each turbine. Connect a coal heater to the boiler's front. Select Superheated with an empty outlet, enable Auto down on all three stages, then add water and fuel. In a test with free capacity, 100 mB came back as 100 mB of water and the two loads received 400 and 200 JE. Keep both loads working. |
 
+These four basic drawings share controls with the four [drive drawings](factory-utilities.md#measure-a-conversion) and four [alert circuits](factory-utilities.md#shift-change). All twelve can be pinned.
+
 Stand where the first numbered block belongs, turn the drawing and choose **Pin at my feet**. Hold the probe in either hand within 48 blocks in that dimension. Gold outlines need parts, red indicates an obstruction or wrong facing, green fits. Blue shows front or shaft axis. The next requested position appears on the HUD. **Parts** groups repeated components, credits matching nearby placements and inventory, and opens known crafting recipes. **Copy list** includes startup notes. Manually check settings, supply and access. A pin never places or turns a block. Pin again to move or rotate the marks. Stowing the probe hides them. Clear the pin in the guide or disconnect.
 
 ## Read a running line

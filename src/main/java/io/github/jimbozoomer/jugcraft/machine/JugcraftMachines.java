@@ -17,6 +17,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
+import io.github.jimbozoomer.jugcraft.agriculture.StockRelay;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -44,6 +45,8 @@ public final class JugcraftMachines {
 	}
 
 	public static void register() {
+		StockRelay.register((StockRelay)block("stock_relay",new StockRelay(properties("stock_relay",
+                BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.5F).sound(SoundType.COPPER).noOcclusion()))));
 		MachineRecipeTypes.register();
 		FluidRecipes.register();
 		MachineUpgrades.register();
