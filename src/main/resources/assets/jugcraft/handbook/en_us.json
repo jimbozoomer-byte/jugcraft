@@ -7586,7 +7586,7 @@
             },
             {
               "item": "jugcraft:railway_desk_bell",
-              "label": "Brass Counter Bell"
+              "label": "Railway Ticket Bell"
             },
             {
               "item": "jugcraft:railway_column",
@@ -7701,6 +7701,361 @@
             {
               "item": "jugcraft:railway_poster_express",
               "label": "Winter Express Travel Poster"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Falling Stars",
+      "icon": "jugcraft:starfall_basin",
+      "pages": [
+        {
+          "title": "Catch a falling star",
+          "icon": "jugcraft:starfall_basin",
+          "text": [
+            "Combine a cauldron, spyglass, copper ingot and amethyst shard. Set the Starfall Basin outdoors in the Overworld. Leave air above it. Use it empty-handed to read the next eight nights. Select a stone or use the arrow keys.",
+            "Between 18:00 and 06:00 choose tonight and watch the fall. Look up over the bowl. Stay within nine blocks for five seconds. Snow and rain are fine. Friends can watch, then take their own turns. Nothing breaks on landing."
+          ]
+        },
+        {
+          "title": "Keep a collection",
+          "icon": "jugcraft:starfall_orrery",
+          "text": [
+            "Receive the night's specimen, four star iron and four sky glass. Echo Comet nights double both materials. Night Letters also name the shower. Everyone gets one catch per new world night, even across different basins.",
+            "Green marks record your own finds. Trading away a sample keeps the mark. Record all eight for a musical orrery. Use it to play the tune. Crouch and use it to check your album. Craft extras with a clock and a physical set."
+          ]
+        },
+        {
+          "title": "Use spare stones",
+          "icon": "jugcraft:starfall_dial",
+          "text": [
+            "Place samples as exhibits. Use a spare with paper for a print, calcite for eight moon mosaics, an iron nugget for four star iron or glass for four sky glass. These crafts spend the sample. Duplicate prints with paper.",
+            "Use the Shower Signal Dial to cycle to a night. Crouch to go back. It powers nearby redstone during that shower, even under a roof. Pair it with a lamp so you know when to visit the basin."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:starfall_sample_crown",
+              "label": "Sun Crown Specimen"
+            },
+            {
+              "item": "jugcraft:starfall_print_crown",
+              "label": "Sun Crown Observatory Print"
+            },
+            {
+              "item": "jugcraft:starfall_mosaic_crown",
+              "label": "Sun Crown Moon Mosaic"
+            },
+            {
+              "item": "jugcraft:starfall_sample_petal",
+              "label": "Rose Flurry Specimen"
+            },
+            {
+              "item": "jugcraft:starfall_print_petal",
+              "label": "Rose Flurry Observatory Print"
+            },
+            {
+              "item": "jugcraft:starfall_mosaic_petal",
+              "label": "Rose Flurry Moon Mosaic"
+            },
+            {
+              "item": "jugcraft:starfall_sample_sail",
+              "label": "Azure Sail Specimen"
+            },
+            {
+              "item": "jugcraft:starfall_print_sail",
+              "label": "Azure Sail Observatory Print"
+            },
+            {
+              "item": "jugcraft:starfall_mosaic_sail",
+              "label": "Azure Sail Moon Mosaic"
+            },
+            {
+              "item": "jugcraft:starfall_sample_pine",
+              "label": "Aurora Pines Specimen"
+            },
+            {
+              "item": "jugcraft:starfall_print_pine",
+              "label": "Aurora Pines Observatory Print"
+            },
+            {
+              "item": "jugcraft:starfall_mosaic_pine",
+              "label": "Aurora Pines Moon Mosaic"
+            },
+            {
+              "item": "jugcraft:starfall_sample_eclipse",
+              "label": "Violet Eclipse Specimen"
+            },
+            {
+              "item": "jugcraft:starfall_print_eclipse",
+              "label": "Violet Eclipse Observatory Print"
+            },
+            {
+              "item": "jugcraft:starfall_mosaic_eclipse",
+              "label": "Violet Eclipse Moon Mosaic"
+            },
+            {
+              "item": "jugcraft:starfall_sample_ember",
+              "label": "Ember Trail Specimen"
+            },
+            {
+              "item": "jugcraft:starfall_print_ember",
+              "label": "Ember Trail Observatory Print"
+            },
+            {
+              "item": "jugcraft:starfall_mosaic_ember",
+              "label": "Ember Trail Moon Mosaic"
+            },
+            {
+              "item": "jugcraft:starfall_sample_drift",
+              "label": "Silver Drift Specimen"
+            },
+            {
+              "item": "jugcraft:starfall_print_drift",
+              "label": "Silver Drift Observatory Print"
+            },
+            {
+              "item": "jugcraft:starfall_mosaic_drift",
+              "label": "Silver Drift Moon Mosaic"
+            },
+            {
+              "item": "jugcraft:starfall_sample_twin",
+              "label": "Twin Lanterns Specimen"
+            },
+            {
+              "item": "jugcraft:starfall_print_twin",
+              "label": "Twin Lanterns Observatory Print"
+            },
+            {
+              "item": "jugcraft:starfall_mosaic_twin",
+              "label": "Twin Lanterns Moon Mosaic"
+            }
+          ]
+        },
+        {
+          "title": "Fit out the museum",
+          "icon": "jugcraft:starfall_cabinet",
+          "text": [
+            "Try specimen drawers under the prints, plinths for stones and stools at a brass study table. Storage and seating work. The book, transit telescope and lens are displays. Each pendant and standing lantern lights the room."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:starfall_iron",
+              "label": "Star Iron Ingots"
+            },
+            {
+              "item": "jugcraft:starfall_glass",
+              "label": "Sky Glass Shards"
+            },
+            {
+              "item": "jugcraft:starfall_cabinet",
+              "label": "Astronomer's Specimen Drawers"
+            },
+            {
+              "item": "jugcraft:starfall_plinth",
+              "label": "Velvet Mineral Plinth"
+            },
+            {
+              "item": "jugcraft:starfall_table",
+              "label": "Brass Inlay Study Table"
+            },
+            {
+              "item": "jugcraft:starfall_stool",
+              "label": "Plum Observatory Stool"
+            },
+            {
+              "item": "jugcraft:starfall_loupe",
+              "label": "Mineralogist's Lens"
+            },
+            {
+              "item": "jugcraft:starfall_logbook",
+              "label": "Illustrated Meteor Journal"
+            },
+            {
+              "item": "jugcraft:starfall_scope",
+              "label": "Brass Transit Telescope"
+            },
+            {
+              "item": "jugcraft:starfall_moon_lamp",
+              "label": "Lunar Halo Lamp"
+            },
+            {
+              "item": "jugcraft:starfall_chandelier",
+              "label": "Eight Nights Chandelier"
+            }
+          ]
+        },
+        {
+          "title": "Glaze the dome",
+          "icon": "jugcraft:starfall_glass_aurora",
+          "text": [
+            "Combine sky glass shards with ordinary glass and dye. Corners meet in stars. Two matching blocks give eight panes. Pane edges can meet diagonally. Each color has matching lights."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:starfall_glass_glacier",
+              "label": "Glacier Sky Glass"
+            },
+            {
+              "item": "jugcraft:starfall_glass_glacier_pane",
+              "label": "Glacier Sky Glass Pane"
+            },
+            {
+              "item": "jugcraft:starfall_lamp_glacier",
+              "label": "Glacier Star Lantern"
+            },
+            {
+              "item": "jugcraft:starfall_drop_glacier",
+              "label": "Glacier Pendant Star Lantern"
+            },
+            {
+              "item": "jugcraft:starfall_glass_rose",
+              "label": "Rose Sky Glass"
+            },
+            {
+              "item": "jugcraft:starfall_glass_rose_pane",
+              "label": "Rose Sky Glass Pane"
+            },
+            {
+              "item": "jugcraft:starfall_lamp_rose",
+              "label": "Rose Star Lantern"
+            },
+            {
+              "item": "jugcraft:starfall_drop_rose",
+              "label": "Rose Pendant Star Lantern"
+            },
+            {
+              "item": "jugcraft:starfall_glass_violet",
+              "label": "Violet Sky Glass"
+            },
+            {
+              "item": "jugcraft:starfall_glass_violet_pane",
+              "label": "Violet Sky Glass Pane"
+            },
+            {
+              "item": "jugcraft:starfall_lamp_violet",
+              "label": "Violet Star Lantern"
+            },
+            {
+              "item": "jugcraft:starfall_drop_violet",
+              "label": "Violet Pendant Star Lantern"
+            },
+            {
+              "item": "jugcraft:starfall_glass_honey",
+              "label": "Honey Sky Glass"
+            },
+            {
+              "item": "jugcraft:starfall_glass_honey_pane",
+              "label": "Honey Sky Glass Pane"
+            },
+            {
+              "item": "jugcraft:starfall_lamp_honey",
+              "label": "Honey Star Lantern"
+            },
+            {
+              "item": "jugcraft:starfall_drop_honey",
+              "label": "Honey Pendant Star Lantern"
+            },
+            {
+              "item": "jugcraft:starfall_glass_aurora",
+              "label": "Aurora Sky Glass"
+            },
+            {
+              "item": "jugcraft:starfall_glass_aurora_pane",
+              "label": "Aurora Sky Glass Pane"
+            },
+            {
+              "item": "jugcraft:starfall_lamp_aurora",
+              "label": "Aurora Star Lantern"
+            },
+            {
+              "item": "jugcraft:starfall_drop_aurora",
+              "label": "Aurora Pendant Star Lantern"
+            },
+            {
+              "item": "jugcraft:starfall_glass_pearl",
+              "label": "Pearl Sky Glass"
+            },
+            {
+              "item": "jugcraft:starfall_glass_pearl_pane",
+              "label": "Pearl Sky Glass Pane"
+            },
+            {
+              "item": "jugcraft:starfall_lamp_pearl",
+              "label": "Pearl Star Lantern"
+            },
+            {
+              "item": "jugcraft:starfall_drop_pearl",
+              "label": "Pearl Pendant Star Lantern"
+            }
+          ]
+        },
+        {
+          "title": "Build the gallery",
+          "icon": "jugcraft:starfall_ashlar",
+          "text": [
+            "Combine star iron with basalt, deepslate bricks, calcite or cyan terracotta. Each craft makes sixteen building blocks. Add matching stairs and slabs, moon mosaics and columns with gilded capitals."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:starfall_basalt",
+              "label": "Night Basalt"
+            },
+            {
+              "item": "jugcraft:starfall_basalt_slab",
+              "label": "Night Basalt Slab"
+            },
+            {
+              "item": "jugcraft:starfall_basalt_stairs",
+              "label": "Night Basalt Stairs"
+            },
+            {
+              "item": "jugcraft:starfall_ashlar",
+              "label": "Star Iron Ashlar"
+            },
+            {
+              "item": "jugcraft:starfall_ashlar_slab",
+              "label": "Star Iron Ashlar Slab"
+            },
+            {
+              "item": "jugcraft:starfall_ashlar_stairs",
+              "label": "Star Iron Ashlar Stairs"
+            },
+            {
+              "item": "jugcraft:starfall_ivory",
+              "label": "Moonstone Courses"
+            },
+            {
+              "item": "jugcraft:starfall_ivory_slab",
+              "label": "Moonstone Courses Slab"
+            },
+            {
+              "item": "jugcraft:starfall_ivory_stairs",
+              "label": "Moonstone Courses Stairs"
+            },
+            {
+              "item": "jugcraft:starfall_peacock",
+              "label": "Peacock Observatory Tile"
+            },
+            {
+              "item": "jugcraft:starfall_peacock_slab",
+              "label": "Peacock Observatory Tile Slab"
+            },
+            {
+              "item": "jugcraft:starfall_peacock_stairs",
+              "label": "Peacock Observatory Tile Stairs"
+            },
+            {
+              "item": "jugcraft:starfall_column_foot",
+              "label": "Astrarium Column Base"
+            },
+            {
+              "item": "jugcraft:starfall_column_shaft",
+              "label": "Astrarium Column Shaft"
+            },
+            {
+              "item": "jugcraft:starfall_column_head",
+              "label": "Astrarium Column Capital"
             }
           ]
         }

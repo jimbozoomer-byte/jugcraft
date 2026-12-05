@@ -343,7 +343,7 @@ LIST=[
  ("news","Station News Rack","bookshelf paper green_dye rail","prop",news),
  ("sacks","Railway Mail Sacks","string paper brown_wool rail","prop",lambda:mailbag(4,8,12,H)+mailbag(11.6,7,8,L)),
  ("postbox","Scarlet Platform Postbox","iron_ingot paper red_dye rail","iron",mail_slot),
- ("desk_bell","Brass Counter Bell","gold_nugget spruce_slab iron_nugget rail","counter_bell",bell),
+ ("desk_bell","Railway Ticket Bell","gold_nugget spruce_slab iron_nugget rail","counter_bell",bell),
  ("column","Platform Canopy Column","iron_ingot green_dye stone_slab rail","iron",lambda:pillar(False)),
  ("truss","Platform Canopy Truss","iron_ingot green_dye iron_bars rail","iron",lambda:pillar(True)),
  ("roof","Mint Standing Seam Canopy","copper_ingot cyan_dye iron_nugget rail","iron",awning),

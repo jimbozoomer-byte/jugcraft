@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "concordance"
+    }
+  ],
+  "ingredients": [
+    "minecraft:cauldron",
+    "minecraft:amethyst_shard",
+    "minecraft:copper_ingot",
+    "minecraft:spyglass"
+  ],
+  "result": {
+    "id": "jugcraft:starfall_basin",
+    "count": 1
+  }
+}

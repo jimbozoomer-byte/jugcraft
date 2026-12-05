@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "concordance"
+    }
+  ],
+  "ingredients": [
+    "jugcraft:starfall_lamp_aurora",
+    "minecraft:iron_nugget"
+  ],
+  "result": {
+    "id": "jugcraft:starfall_drop_aurora",
+    "count": 1
+  }
+}

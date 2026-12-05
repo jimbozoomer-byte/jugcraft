@@ -1303,4 +1303,6 @@ def build():
     chapters.append(tideworks.chapter())
     import railway_station
     chapters.append(railway_station.chapter())
+    import starfall
+    chapters.append(starfall.chapter())
     return {"chapters": chapters}

@@ -527,6 +527,12 @@
     "jugcraft:bluebell_porcelain_wall",
     "jugcraft:chocolate_shop_milk_wall",
     "jugcraft:chocolate_shop_dark_wall",
-    "jugcraft:chocolate_shop_white_wall"
+    "jugcraft:chocolate_shop_white_wall",
+    "jugcraft:starfall_glass_glacier_pane",
+    "jugcraft:starfall_glass_rose_pane",
+    "jugcraft:starfall_glass_violet_pane",
+    "jugcraft:starfall_glass_honey_pane",
+    "jugcraft:starfall_glass_aurora_pane",
+    "jugcraft:starfall_glass_pearl_pane"
   ]
 }

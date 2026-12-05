@@ -108,6 +108,8 @@ public final class NightChartScreen extends Screen {
         g.text(font,r.benefit(),x+124,y+148,RUST,false);
         lines(g,hint(),x+10,y+170,286,PAPER);
         lines(g,text("buy"),x+10,y+193,286,PALE);
+        g.text(font,"Starfall Basin   /   "+io.github.jimbozoomer.jugcraft.concordance.sky.FallingStars.shower(chart.date(day)).title
+                +(chart.at(day)==NightLetters.Reading.COMET?"   /   Double yield":""),x+10,y+205,GOLD,false);
         super.extractRenderState(g,mx,my,delta);
     }
 }

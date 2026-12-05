@@ -3392,6 +3392,19 @@
     "jugcraft:railway_poster_alpine",
     "jugcraft:railway_poster_hollow",
     "jugcraft:railway_poster_harbor",
-    "jugcraft:railway_poster_express"
+    "jugcraft:railway_poster_express",
+    "jugcraft:starfall_cabinet",
+    "jugcraft:starfall_plinth",
+    "jugcraft:starfall_table",
+    "jugcraft:starfall_stool",
+    "jugcraft:starfall_logbook",
+    "jugcraft:starfall_print_crown",
+    "jugcraft:starfall_print_petal",
+    "jugcraft:starfall_print_sail",
+    "jugcraft:starfall_print_pine",
+    "jugcraft:starfall_print_eclipse",
+    "jugcraft:starfall_print_ember",
+    "jugcraft:starfall_print_drift",
+    "jugcraft:starfall_print_twin"
   ]
 }

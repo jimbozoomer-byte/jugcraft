@@ -90,6 +90,13 @@ public final class CreativeCatalog {
                 if (path.endsWith("_weave")) groups.add(Group.BUILD);
                 else groups.add(Group.HOME);
             }
+            if (path.startsWith("starfall_")) {
+                keys.append(" falling stars meteor meteorite shower astronomy observatory mineral museum stargazing sky glass star iron");
+                groups.add(Group.BUILD);
+                groups.add(Group.MAGIC);
+                if (path.contains("_lamp") || path.contains("_drop_") || path.endsWith("_chandelier") || path.endsWith("_orrery"))
+                    groups.add(Group.LIGHT);
+            }
             if (path.startsWith("railway_")) {
                 keys.append(" train railroad station platform depot rail travel timetable");
                 groups.add(Group.BUILD);

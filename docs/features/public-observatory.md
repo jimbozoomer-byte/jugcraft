@@ -2,6 +2,8 @@
 
 Anyone can use the **Public Forecast Board** with an empty hand. Pick any of the next eight nights to see the sky. The board is free and works without research or a resident. For a villager who sells readings see the [House of the Night Letter](night-letters.md).
 
+The board also lists each [meteor shower](falling-stars.md). Use a Starfall Basin outdoors to collect the forecast specimen.
+
 ## Wire a night light
 
 1. Combine a clock, redstone dust, a copper ingot and one dye in any order.

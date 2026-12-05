@@ -2,6 +2,8 @@
 
 ## December 4 — Field guide, farms, tide power and travel
 
+- [x] [Falling Stars](features/falling-stars.md) adds eight forecast showers, a personal specimen album, a musical completion reward and 77 placeable pieces.
+
 - [x] [Railway stations](features/railway-stations.md) with boarding, timetables, redstone holds, wagon transfers and 47 placeable pieces.
 
 - [x] [Harbor Tideworks](features/harbor-tideworks.md) adds the working tidal generator, eight-day almanac, comparator gauge, high-water bell and 41 matching harbor pieces.
@@ -535,8 +537,7 @@ chose star-bred lines first and it is designed; the others are not scoped yet.
 - [ ] **Star-signs: constellations on gear and spells (needs more thought).** Learned constellations inscribed on gear
   or spells, waxing and waning with their pattern: a blade sharper under the Full Moon, a Lance stronger while the
   Winter Crown is up, a star forge that works only at alignments. Needs thinking through before any design.
-- Also floated, not discussed further yet: meteor falls charted by the forecast, with star-iron and sky-glass as new
-  materials.
+- [x] [Forecast meteor falls, star iron and sky glass](features/falling-stars.md). A placed basin brings the event to a chosen spot without craters.
 - [ ] Regenerate `alchemy/values.json` with `tools/build_alchemy_values.py --minecraft-jar` and confirm the hand-computed sand records (10 November audit), then run the new sand game tests in a Gradle build.
 
 ## Local cosmetic costume — October 26

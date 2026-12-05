@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "concordance"
+    }
+  ],
+  "ingredients": [
+    "jugcraft:starfall_iron",
+    "minecraft:purple_wool",
+    "minecraft:smooth_stone"
+  ],
+  "result": {
+    "id": "jugcraft:starfall_plinth",
+    "count": 4
+  }
+}
