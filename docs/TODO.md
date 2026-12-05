@@ -2,6 +2,8 @@
 
 ## December 5 — Factories, castles and the deeper Meridian
 
+[Workshop and Reverie play review](plans/workshop-play-review.md) covers the packaged server, wide and compact clients, paired duet and remaining player checks.
+
 - [x] [Factory lines](features/factory-lines.md) unifies recipe lookup, supply planning, item routing and connection maps. The mill and press share 60 additional jobs. Four full-size machines show their working parts.
 - [x] [Four guided factory builds](features/factory-lines.md#follow-a-working-example) include a parts list, rotatable placement outlines and startup checks. The probe compares sockets, charts stores and measures delivered power, fluid and shaft work. Fourteen utility housings, clearer heat controls and optional automatic outlets connect the steam stages.
 - [x] [Pump house and machine sockets](features/factory-utilities.md) adds pump controls, bank readings, battery reserve memory and a recipe-aware port map with world markers. [Nine factory measurements](plans/factory-measurements.md) cover different viewer counts, chunk edges and protected receivers.

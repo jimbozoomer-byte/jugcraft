@@ -77,6 +77,8 @@ Compare runs on the same hardware with the same settings. CI clients using softw
 
 ## Full-suite memory
 
+The later [packaged workshop check](../plans/workshop-play-review.md) passed all 4,523 required tests with the same 6 GiB budget. The November 4 GB notes below describe the older configuration.
+
 December local check by OpenAI Codex (GPT-6). Both Gradle game test tasks now set a 6 GiB maximum heap and stop on exhaustion. In a fresh isolated world, the Java 25 dedicated test harness ran the complete registered server set at that budget. All 4,508 required tests passed with normal retries in 6 minutes 39 seconds of game test time. The GC log reached 5,676 MiB of committed heap and reported up to 5,372 MiB used immediately before collection. Allow separate room for native memory and the build process. The run used locally compiled classes and an isolated launcher. Hosted CI remains to be confirmed. The November notes below describe the earlier budget.
 
 The [TODO](../TODO.md) records that the complete local server sweep needed a 6 GB heap and that the default 4 GB run ran out in the large nuclear fixtures. PRs 607 and 608 log out the mocks made by vanilla's helper and `TestPlayers`, and close their fake transports when each test ends. Reading the code on 12 November 2026 (Claude Opus 5.5) found three causes they did not reach, and this change fixes them. It is written, not run: whether the unmodified 4 GB suite now passes is for a Java 25 run to show.
