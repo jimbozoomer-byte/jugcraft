@@ -123,7 +123,8 @@ public class MachineBlockEntity extends BaseContainerBlockEntity implements Worl
     public static final int DATA_FRONT=DATA_BLADE_INSTALLED+1;
     public static final int DATA_SIZE=DATA_FRONT+1;
     public static final int DATA_FILTERED=DATA_SIZE+1;
-    public static final int DATA_COUNT=DATA_FILTERED+1;
+    public static final int DATA_ANCHOR=DATA_FILTERED+1;
+    public static final int DATA_COUNT=DATA_ANCHOR+MachineAnchor.WORDS;
 	/** Fluid processors push their output tanks into pipes and neighbouring tanks every this many ticks... */
 	public static final int FLUID_PUSH_INTERVAL = 4;
 	/** ...up to this many mB from each output tank. */
@@ -277,8 +278,9 @@ public class MachineBlockEntity extends BaseContainerBlockEntity implements Worl
 				case DATA_BATTERY_PRIORITY -> batteryPriority + 1;
 				case DATA_BATTERY_OUTPUT -> batteryOutput;
 				case DATA_BATTERY_MODULES -> flowPairs() + (batteryAvailable() ? 0 : 16)
-					+ (batteryRate() > kind.maxInput ? 32 : 0);
-				default -> tanks != null && index >= DATA_TANKS && index < DATA_TANKS + 2 * tanks.size()
+					+ (batteryRate() > kind.maxInput ? 32 : 0) + (kind.isBattery() && !reserveReady() ? 64 : 0);
+				default -> index>=DATA_ANCHOR ? MachineAnchor.word(worldPosition,index-DATA_ANCHOR)
+                        : tanks != null && index >= DATA_TANKS && index < DATA_TANKS + 2 * tanks.size()
 						? tanks.data(index - DATA_TANKS) : 0;
 			};
 		}
@@ -392,7 +394,7 @@ public class MachineBlockEntity extends BaseContainerBlockEntity implements Worl
 	public @Nullable Storage<FluidVariant> fluidFor(@Nullable Direction side) {
 		if (tanks != null) {
 			if (kind == MachineKind.CHEMICAL_REACTOR) {
-				if (side == Direction.UP) return new net.fabricmc.fabric.api.transfer.v1.storage.base.CombinedStorage<>(List.of(tanks.input(2), tanks.input(0), tanks.input(1), tanks.output(0)));
+				if (MachineSockets.offered(kind,2,side)) return new net.fabricmc.fabric.api.transfer.v1.storage.base.CombinedStorage<>(List.of(tanks.input(2), tanks.input(0), tanks.input(1), tanks.output(0)));
 				return new net.fabricmc.fabric.api.transfer.v1.storage.base.CombinedStorage<>(List.of(tanks.input(0), tanks.input(1), tanks.output(0)));
 			}
 			return tanks.exposed();
@@ -908,7 +910,9 @@ public class MachineBlockEntity extends BaseContainerBlockEntity implements Worl
 	private boolean tickBattery(ServerLevel level, BlockPos pos, BlockState state) {
 		Direction front = state.getValue(MachineBlock.FACING);
 		Footprint footprint = footprint(state);
-		((BatteryEnergyStorage) energy).tickPolicy();
+		boolean ready=reserveReady();
+        ((BatteryEnergyStorage) energy).tickPolicy();
+        if(ready!=reserveReady()) setChanged();
 		long budget = batteryRate() * batteryOutput / 100;
 		for (int part = 0; part < footprint.size() && budget > 0; part++) {
 			budget -= EnergyNetworks.pushToNeighbors(level, footprint.partPos(pos, facing(state), part), energy, budget, List.of(front));
@@ -2267,6 +2271,8 @@ public class MachineBlockEntity extends BaseContainerBlockEntity implements Worl
 		companionPort.load(input);
 		batteryMode = Math.clamp(input.getIntOr("batteryMode", 0), 0, 3);
 		batteryReserve = Math.clamp(input.getIntOr("batteryReserve", 0), 0, 90);
+        if(energy instanceof BatteryEnergyStorage battery)
+            battery.restoreReady(input.getBooleanOr("batteryReady",false));
 		batteryPriority = Math.clamp(input.getIntOr("batteryPriority", 0), -1, 1);
 		int savedOutput = input.getIntOr("batteryOutput", 100);
 		batteryOutput = savedOutput == 25 || savedOutput == 50 ? savedOutput : 100;
@@ -2310,6 +2316,7 @@ public class MachineBlockEntity extends BaseContainerBlockEntity implements Worl
 		if (kind.isBattery()) {
 			output.putInt("batteryMode", batteryMode);
 			output.putInt("batteryReserve", batteryReserve);
+            output.putBoolean("batteryReady",reserveReady());
 			output.putInt("batteryPriority", batteryPriority);
 			output.putInt("batteryOutput", batteryOutput);
 		}

@@ -1,0 +1,7 @@
+{
+  "parent": "jugcraft:block/pump/jimta_factory_pump",
+  "textures": {
+    "send": "jugcraft:block/pump/send_on",
+    "draw": "jugcraft:block/pump/draw_on"
+  }
+}

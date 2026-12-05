@@ -121,7 +121,7 @@ public final class FactoryScreen extends FactoryPage {
         home=key(w-70,31,63,18,"At station",()->go(new Filter(station,null,false,"")));
         source=key(w-131,53,57,16,"Makes",()->direction(true));
         use=key(w-70,53,63,16,"Uses",()->direction(false));
-        map=key(0,53,61,16,"Port map",()->minecraft.gui.setScreen(new FactoryMapScreen(this,mapped,
+        map=key(0,53,61,16,"Port map",()->minecraft.gui.setScreen(new FactoryMapScreen(this,mapped,book,current(),
                 station!=null && station.equals(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(mapped))?menu:null)));
         map.tip("See the footprint and connection faces, one layer at a time");
         output=key(split+5,h-25,88,17,"Output filter",()->{

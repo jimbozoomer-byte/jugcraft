@@ -30,6 +30,12 @@ public final class TankGroup extends CombinedStorage<FluidVariant, SingleFluidSt
 
 	/** The tanks joined to the tank at {@code start}, lowest first (just that one if it stands alone). */
 	public static List<FluidTankBlockEntity> tanks(Level level, BlockPos start) {
+		return tanks(level,start,p -> true);
+    }
+
+    /** A meter may only traverse tanks its viewer can inspect. Apply this before branching. */
+    public static List<FluidTankBlockEntity> tanks(Level level, BlockPos start, java.util.function.Predicate<BlockPos> visible) {
+        if(!visible.test(start)) return List.of();
 		List<FluidTankBlockEntity> found = new ArrayList<>();
 		Set<BlockPos> seen = new HashSet<>();
 		ArrayDeque<BlockPos> queue = new ArrayDeque<>();
@@ -43,8 +49,10 @@ public final class TankGroup extends CombinedStorage<FluidVariant, SingleFluidSt
 			found.add(tank);
 			for (Direction direction : Direction.values()) {
 				BlockPos next = pos.relative(direction);
-				if (seen.add(next) && io.github.jimbozoomer.jugcraft.finance.ClaimTransfers.allowed(level,pos,next)
-						&& level.getBlockEntity(next) instanceof FluidTankBlockEntity) {
+				if (seen.add(next) && level.isInWorldBounds(next) && level.hasChunkAt(next)
+                        && level.getBlockState(next).getBlock() instanceof FluidTankBlock
+                        && io.github.jimbozoomer.jugcraft.finance.ClaimTransfers.allowed(level,pos,next)
+                        && visible.test(next)) {
 					queue.add(next);
 				}
 			}

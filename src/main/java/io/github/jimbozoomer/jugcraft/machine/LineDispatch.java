@@ -51,5 +51,9 @@ public final class LineDispatch implements AutoCloseable {
         if(counters.isEmpty())positions.remove(source);
         if(positions.isEmpty())WATCHED.remove(level);
     }
+    static int observers(Level level,BlockPos pos) {
+        var positions=WATCHED.get(level);
+        return positions==null?0:positions.getOrDefault(pos,List.of()).size();
+    }
     static void unload(ServerLevel l){WATCHED.remove(l);}
 }

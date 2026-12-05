@@ -1,0 +1,53 @@
+# Pump house and machine sockets
+
+OpenAI Codex (GPT-6), local Jugcraft development. Use the same build on both sides. Start with [Factory lines](factory-lines.md) or the new pages in the Engineer’s Handbook.
+
+## Fill a tank
+
+1. Place a still water source under an Electric Pump. Put an empty tank above it and feed JE from the side. **Build guide** in either panel opens a drawing you can rotate and pin.
+2. Open the pump with an empty hand. The center of the compass is the pump. North, east, south, west and up are eligible outlets. Each button shows whether that outlet is enabled. Hover to identify its neighbor. The blue intake is underneath. The brass collars indicate possible outlets. In the detailed machine pack the small rotors turn after successful strokes and coast for up to 12 ticks.
+3. For a quick amount, sneak with an empty hand. Use buckets directly on tanks as before. Sneak with a Workshop Diagnostic Probe to take readings without changing settings. **Sent here** counts completed network pushes during this visit. Pulls by other machines and passing pipe traffic are excluded.
+4. **Always** ignores redstone. **Signal on** and **Signal off** require the corresponding redstone state. **Paused** stops the pump. All four settings leave external extraction available. **Intake open** switches to **Drain only**, so the pump can finish delivering its buffer before you change liquids. Leave power on, wait for **Drained**, change the source, then reopen the intake. Closing an automatic outlet does not lock the tank or block independent pulls.
+5. The workshop tube checks a loaded path up to 32 blocks down every five ticks. The operator needs access along that path. Legacy unbound tube pumps offer **Bind to me**. Opening the screen does not take ownership. Supply power and check that the operator can act if the tube does not extend.
+
+| Pump | Storage | Ordinary transfer per stroke | JE per productive stroke |
+| --- | ---: | ---: | ---: |
+| Electric | 4 buckets | 100 mB | 8 |
+| Heavy | 16 buckets | 1,000 mB | 40 |
+| Workshop tube | 4 buckets | 100 mB | 8 |
+
+A water source remains in place. A finite source such as lava requires room for a full bucket and has a cooldown after collection. Moving both in and out on one stroke costs once. Existing saves default to all five outlets enabled, intake open and continuous operation.
+
+### When flow stops
+
+| Reading | What to try |
+| --- | --- |
+| Tank full | Draw from the indicated bank, extend it with another tank or enable a different outlet. |
+| Different liquid | Check the indicated receiver. Route the buffer to a compatible bank before changing feeds. |
+| External pull only | Open a delivery face or use a separate extractor. |
+| Intake idle | Check that the source is directly below an ordinary pump. Check access, fluid type and the source block. |
+| Waiting for power signal | Redstone operates the switch. The motor also needs JE. |
+
+A pump can identify a directly touching full or mismatched receiver. It cannot diagnose the far end of an arbitrary pipe run. Inspect that end separately. The stroke display reports the last amounts and may read zero between draws. Use the history and delivery tabs to look over a longer interval.
+
+## Read storage
+
+**Tanks** compares the visible bank with an individual tank. Select a row to see the block position, liquid and amount. Hover for exact droplets. The list follows fill order, lowest first. Extraction starts at the highest. A tank keeps its own share when broken. A mixed group is labelled as mixed. Separate it or draw off the unwanted liquid. Each reading covers up to 64 loaded tanks connected along permitted faces. The meter stops at cells the viewer cannot inspect.
+
+**Batteries** now show the actual reserve latch. At Keep 10%, discharge stops at 10% and restarts at 15%. A bank at 13% may be available or waiting, depending on the last crossing. Both states survive saving. Older saves without this bit use the previous startup default. With no reserve, any available charge may leave. Check the output direction, rate limit, priority, mode and any missing flow modules. A net rate of zero can mean supply matches demand.
+
+## Connect a large machine
+
+Open **Factory lines** at the machine. Choose the recipe you want to run and select **Port map**. The drawing faces you. The front is the near edge. Choose a row or tap a marked square. Repeated taps cycle through sockets sharing the same casing. The amounts are for one batch of the highlighted recipe. Browsing leaves the running job unchanged.
+
+* Formed machines have exact ports. Inputs and outputs count separately. The live reading includes reserved output space where the menu exposes it. Check the machine's own status for venting, drain rules, other lanes and recipe locks.
+* On ordinary fluid processors, **Other face** cycles through candidate exposed positions. Input 3 of the Chemical Reactor needs the top. The distillation tower suggests the delivery layer for each product. Suggested positions do not check whether another block occupies the adjoining space.
+* Choose **Pin face**, close the menus and hold the probe. A frame outlines the selected face and an arrow follows the flow. The second coordinate is where a neighbor connects. Walk around to see the face. The marker respects depth and is local to the nearby loaded installation. Use the probe in air and choose **Clear socket** to reveal any previous build drawing.
+* A catalog preview has no installed position. It can turn the drawing. Reopen at the actual machine to pin a face.
+
+## Implementation and art
+
+* The existing meter owns the subscription. A direct opening can edit only its original pump. Server checks cover reach, visibility, build access, menu identity, controller replacement, rate and command bounds. The probe remains read-only. Opening a meter neither enumerates the pipe graph nor attempts a transfer. The client stores at most 61 samples.
+* The first packet carries the complete reading. Later ordered updates omit unchanged fields. A 64-bit row mask covers a changing subset of a bank. Idle readings advance graphs with just a header. Controller coordinates use four signed menu words plus a validity flag. Pins read only local loaded blocks and clear on disconnect.
+* Regenerate the new native block models with `python tools/utility_housings.py`. The standard generators also call it. New castings, enamel, gauges, rims and rotor frames are original procedural pixel art. The workshop variant retains its supplied side, top and moving tube from the existing Jimtafacts import in `tools/jimtafacts_factory.py` under `block/jimtafacts/factory/pump`. Its original model remains in Classic Machines. The owner library’s general machinery pump faces informed the contrasting intake and outlet marks. No originals were changed. Only a working-state transition rebuilds a mesh for rotor activity.
+* Regression coverage lives in UtilityGameTests, UtilityReview, SocketGameTests, SocketReview and FactoryLoadGameTests. The benchmark uses simulated readers and an isolated server. See the [factory measurements](../plans/factory-measurements.md).

@@ -2,7 +2,11 @@ package io.github.jimbozoomer.jugcraft.client;
 
 import io.github.jimbozoomer.jugcraft.machine.LineMeter;
 import io.github.jimbozoomer.jugcraft.machine.LineMeter.*;
+import io.github.jimbozoomer.jugcraft.machine.LineStation.*;
+import io.github.jimbozoomer.jugcraft.fluid.FluidNetworks;
+import io.github.jimbozoomer.jugcraft.fluid.PumpControl;
 import java.util.Locale;
+import net.minecraft.core.BlockPos;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
@@ -20,13 +24,17 @@ public final class LineMeterScreen extends AbstractContainerScreen<LineMeter> im
     private static final int BASE=0xff102027,DARK=0xff0a151b,TILE=0xff20353e,RULE=0xff365059,
             WHITE=0xfff2f5eb,DIM=0xffb0c9cd,GOLD=0xffffcb78,GREEN=0xff8ce9bd,BLUE=0xff80cdfc;
     private int face=-1,channel,offset;
-    private boolean graph,flow;
+    private boolean graph,flow,overview,initialized;
+    private Key summary,guide,intake,bind,earlier,later;
+    private final Key[] modes=new Key[4],outlets=new Key[6],tanks=new Key[5];
+    private int first=-1;
+    private BlockPos selectedTank;
     private Key ports,stores,sent,up,down;
     private final Key[] rows=new Key[6];
 
     static void register() {
         MenuScreens.register(LineMeter.TYPE,LineMeterScreen::new);
-        ClientPlayNetworking.registerGlobalReceiver(Sample.ID,(sample,ctx)->{
+        ClientPlayNetworking.registerGlobalReceiver(Update.ID,(sample,ctx)->{
             var p=ctx.client().player;
             if (p!=null && p.containerMenu instanceof LineMeter menu) menu.accept(sample);
         });
@@ -63,8 +71,8 @@ public final class LineMeterScreen extends AbstractContainerScreen<LineMeter> im
                 g.fill(a+4,b+height-4,a+width-4,b+height-2,DARK);
                 g.fill(a+4,b+height-4,a+4+bar,b+height-2,BLUE);
             }
-            int pad=value.isEmpty()?5:45;
-            String s=ScreenKit.fit(font,getMessage().getString(),width-2*pad+Math.max(0,pad-6));
+            int reserve=value.isEmpty()?0:font.width(value)+5;
+            String s=ScreenKit.fit(font,getMessage().getString(),width-10-reserve);
             int start=width<100?a+(width-font.width(s))/2:a+5;
             g.text(font,s,start,b+(height-8)/2-(bar>=0?2:0),!active?DIM:selected?GREEN:WHITE,false);
             if (!value.isEmpty())g.text(font,value,a+width-5-font.width(value),b+4,GOLD,false);
@@ -76,9 +84,9 @@ public final class LineMeterScreen extends AbstractContainerScreen<LineMeter> im
     @Override protected void init() {
         super.init();
         key(289,6,19,16,"×",this::onClose);
-        ports=key(8,71,96,18,"Connections",()->{flow=false;graph=false;sync();});
-        stores=key(108,71,103,18,"Stored amounts",()->{flow=false;graph=true;sync();});
-        sent=key(215,71,93,18,"Sent here",()->{flow=true;graph=false;sync();});
+        ports=key(8,71,96,18,"Connections",()->{overview=false;flow=false;graph=false;sync();});
+        stores=key(108,71,103,18,"Stored amounts",()->{overview=false;flow=false;graph=true;sync();});
+        sent=key(215,71,93,18,"Sent here",()->{overview=false;flow=true;graph=false;sync();});
         sent.setTooltip(Tooltip.create(Component.literal("Completed power, fluid and shaft pushes from this block. Inspect the sender, even when a long cable or pipe connects it.")));
         for(int i=0;i<6;i++) {
             int n=i;
@@ -89,17 +97,21 @@ public final class LineMeterScreen extends AbstractContainerScreen<LineMeter> im
         }
         up=key(127,195,20,17,"<",()->{offset=Math.max(0,offset-6);channel=offset;sync();});
         down=key(150,195,20,17,">",()->{offset+=6;channel=offset;sync();});
+        initStation();
         sync();
     }
+    private Sample shown;
     private void sync() {
         Sample s=menu.latest();
+        shown=s;
         if (face<0 && s!=null) face=s.face().ordinal();
+        syncStation(s);
         stores.active=s!=null && !s.gauges().isEmpty();
         graph&=stores.active;
         sent.active=s!=null && s.sent()!=null;
         flow&=sent.active;
         sent.selected=flow;
-        ports.selected=!graph && !flow;
+        ports.selected=!overview && !graph && !flow;
         stores.selected=graph;
         up.visible=down.visible=graph && s.gauges().size()>6;
         if (graph) {
@@ -110,7 +122,7 @@ public final class LineMeterScreen extends AbstractContainerScreen<LineMeter> im
         }
         for(int i=0;i<6;i++) {
             Key k=rows[i];
-            k.visible=s!=null && (!graph || offset+i<s.gauges().size());
+            k.visible=!overview && s!=null && (!graph || offset+i<s.gauges().size());
             if (!k.visible) continue;
             if (graph) {
                 var v=s.gauges().get(offset+i);
@@ -132,7 +144,7 @@ public final class LineMeterScreen extends AbstractContainerScreen<LineMeter> im
         }
     }
     @Override public void extractRenderState(GuiGraphicsExtractor g,int mx,int my,float delta) {
-        sync();
+        if(menu.latest()!=shown)sync();
         extractBackground(g,mx,my,delta);
         super.extractRenderState(g,mx,my,delta);
         extractTooltip(g,mx,my);
@@ -143,7 +155,8 @@ public final class LineMeterScreen extends AbstractContainerScreen<LineMeter> im
         g.outline(a,b,316,222,RULE);
         g.fill(a+8,b+27,a+308,b+66,DARK);
         g.fill(a+8,b+27,a+10,b+66,GOLD);
-        g.fill(a+125,b+95,a+308,b+214,DARK);
+        if(overview) g.fill(a+8,b+94,a+308,b+214,DARK);
+        else g.fill(a+125,b+95,a+308,b+214,DARK);
     }
     private void line(GuiGraphicsExtractor g,String s,int a,int b,int w,int color) {
         g.text(font,ScreenKit.fit(font,s,w),a,b,color,false);
@@ -157,12 +170,14 @@ public final class LineMeterScreen extends AbstractContainerScreen<LineMeter> im
     }
     @Override protected void extractLabels(GuiGraphicsExtractor g,int mx,int my) {
         Sample s=menu.latest();
-        line(g,title.getString(),10,11,184,WHITE);
+        line(g,title.getString(),10,11,summary.visible?113:184,WHITE);
         if (s==null) { line(g,"Reading instrument…",15,33,250,GOLD);return; }
-        line(g,s.pos().toShortString(),198,11,89,DIM);
+        line(g,s.pos().toShortString(),summary.visible?126:198,11,89,DIM);
         line(g,s.state().getString(),15,32,287,GOLD);
         wrap(g,s.remedy().getString(),15,45,287,2,WHITE);
-        if (flow) transfers(g,s);
+        if(overview && s.station() instanceof Pump pump) drawPump(g,s,pump);
+        else if(overview && s.station() instanceof Bank bank) drawBank(g,s,bank);
+        else if (flow) transfers(g,s);
         else if (graph) plot(g,s,mx-leftPos,my-topPos);
         else {
             Face f=s.faces().get(face);
@@ -174,6 +189,154 @@ public final class LineMeterScreen extends AbstractContainerScreen<LineMeter> im
             wrap(g,f.there(),132,155,169,2,WHITE);
             wrap(g,f.tip(),132,178,169,3,GREEN);
         }
+    }
+    private void command(int id) {
+        if(minecraft.gameMode!=null) minecraft.gameMode.handleInventoryButtonClick(menu.containerId,id);
+    }
+    private void initStation() {
+        summary=key(8,71,74,18,"Overview",()->{overview=true;graph=flow=false;sync();});
+        guide=key(218,6,68,16,"Build guide",()->{
+            onClose();
+            minecraft.gui.setScreen(LinePlans.spring());
+        });
+        guide.setTooltip(Tooltip.create(Component.literal("Close this meter and open the spring tank drawing. You can pin its parts in the world.")));
+        for(var m:PumpControl.Mode.values()) {
+            int i=m.ordinal();
+            modes[i]=key(12+69*(i%2),174+19*(i/2),67,17,m.label,()->command(i));
+            modes[i].setTooltip(Tooltip.create(Component.literal(switch(m) {
+                case ALWAYS -> "Run with or without a redstone signal.";
+                case HIGH -> "Run only with a redstone signal.";
+                case LOW -> "Run only without a redstone signal.";
+                case STOP -> "Pause intake and automatic delivery. External pulls can still drain the buffer.";
+            })));
+        }
+        for(var d:Direction.values()) {
+            if(d==Direction.DOWN) continue;
+            int x=switch(d){case EAST,UP->257;case WEST->157;default->207;};
+            int y=switch(d){case NORTH,UP->111;case SOUTH->151;default->131;};
+            outlets[d.ordinal()]=key(x,y,47,18,"",()->{
+                if(menu.latest().station() instanceof Pump p) command(PumpControl.outlet(d,!p.control().sends(d)));
+            });
+        }
+        intake=key(157,172,147,18,"",()->{
+            if(menu.latest().station() instanceof Pump p) command(PumpControl.intake(!p.control().drain()));
+        });
+        bind=key(157,193,147,17,"Bind to me",()->command(PumpControl.BIND));
+        bind.setTooltip(Tooltip.create(Component.literal("Use your access to check the tube and draw sources. Only available on an unbound tube pump.")));
+        for(int i=0;i<tanks.length;i++) {
+            int row=i;
+            tanks[i]=key(151,95+19*i,156,18,"",()->{
+                if(menu.latest().station() instanceof Bank b && first+row<b.cells().size())
+                    selectedTank=b.cells().get(first+row).pos();
+            });
+        }
+        earlier=key(151,192,26,19,"<",()->{first=Math.max(0,first-5);selectedTank=null;sync();});
+        later=key(281,192,26,19,">",()->{first+=5;selectedTank=null;sync();});
+    }
+    private void syncStation(Sample s) {
+        boolean pump=s!=null && s.station() instanceof Pump;
+        boolean bank=s!=null && s.station() instanceof Bank;
+        boolean direct=pump||bank;
+        if(s!=null && !initialized) { overview=direct;initialized=true; }
+        summary.visible=guide.visible=direct;
+        summary.selected=overview;
+        summary.describe(pump?"Controls":"Tanks",pump?"Set automatic outlets, intake and redstone mode.":"Inspect each visible tank in fill order.");
+        if(direct) {
+            ports.setX(leftPos+85);ports.setWidth(78);
+            stores.setX(leftPos+166);stores.setWidth(63);
+            stores.setMessage(Component.literal("History"));
+            sent.setX(leftPos+232);sent.setWidth(76);
+        }
+        for(Key k:modes) k.visible=overview && pump;
+        for(Key k:outlets) if(k!=null) k.visible=overview && pump;
+        intake.visible=overview && pump;
+        bind.visible=false;
+        for(Key k:tanks) k.visible=false;
+        earlier.visible=later.visible=false;
+        if(!overview || s==null) return;
+        if(s.station() instanceof Pump p) {
+            var control=p.control();
+            for(int i=0;i<modes.length;i++) modes[i].selected=i==control.mode().ordinal();
+            for(var d:Direction.values()) {
+                if(d==Direction.DOWN) continue;
+                int i=d.ordinal();
+                var f=s.faces().get(i);
+                boolean send=control.sends(d);
+                var k=outlets[i];
+                k.selected=send;
+                String side=d==Direction.UP?"Up":name(d).substring(0,1);
+                k.describe(side+(send?" On":" Off"),name(d)+" · "+f.neighbor()+"\n"+f.tip()+"\nTurn automatic delivery "+(send?"off":"on")+". External pulls remain possible.");
+            }
+            intake.selected=!control.drain();
+            intake.describe(control.drain()?"Below   /   Drain only":"Below   /   Intake open",
+                    "Below · "+s.faces().get(0).neighbor()+"\n"+(control.drain()?"Reopen intake.":"Close intake and let the buffer empty before switching liquids."));
+            bind.visible=p.unbound();
+        } else if(s.station() instanceof Bank b) syncBank(s,b);
+    }
+    private static final long MB=FluidNetworks.DROPLETS_PER_MB;
+    private static String amount(long drops) {
+        return drops%MB==0?number(drops/MB):decimal((double)drops/MB);
+    }
+    private void syncBank(Sample s,Bank b) {
+        var cells=b.cells();
+        if(selectedTank==null && first<0) selectedTank=s.pos();
+        int index=-1;
+        for(int i=0;i<cells.size();i++) if(cells.get(i).pos().equals(selectedTank)) index=i;
+        if(index<0) index=Math.min(Math.max(0,first),cells.size()-1);
+        selectedTank=cells.get(index).pos();
+        first=index/5*5;
+        earlier.visible=later.visible=true;
+        earlier.active=first>0;
+        later.active=first+5<cells.size();
+        for(int i=0;i<tanks.length && first+i<cells.size();i++) {
+            var k=tanks[i];
+            var v=cells.get(first+i);
+            k.visible=true;
+            k.selected=v.pos().equals(selectedTank);
+            k.value=Math.round(100.0*v.amount()/v.capacity())+"%";
+            k.bar=(int)(148*v.amount()/v.capacity());
+            k.describe((v.pos().equals(s.pos())?"Here":"Y "+v.pos().getY())+"   "+v.fluid(),
+                    v.pos().toShortString()+" · "+v.fluid()+"\n"+amount(v.amount())+" / "+amount(v.capacity())+" mB\n"+number(v.amount())+" droplets");
+        }
+    }
+    private void strip(GuiGraphicsExtractor g,int y,String caption,long value,long max,int tint) {
+        line(g,caption,13,y,135,WHITE);
+        g.fill(13,y+11,146,y+15,RULE);
+        if(value>0)g.fill(13,y+11,13+(int)Math.clamp(Math.round(133.0*value/max),1L,133L),y+15,tint);
+    }
+    private void drawPump(GuiGraphicsExtractor g,Sample s,Pump p) {
+        var buffer=s.gauges().get(0);
+        var power=s.gauges().get(1);
+        strip(g,99,number(power.value())+" / "+number(power.capacity())+" JE",power.value(),power.capacity(),GOLD);
+        strip(g,119,p.fluid()+"   "+amount(p.drops())+" / "+number(buffer.capacity())+" mB",p.drops(),buffer.capacity()*MB,BLUE);
+        line(g,"Last draw   "+number(s.gauges().get(2).value())+" mB",13,139,133,DIM);
+        line(g,"Last sent   "+number(s.gauges().get(3).value())+" mB",13,150,133,DIM);
+        line(g,"Redstone   /   "+(p.signal()?"present":"absent"),13,163,135,GOLD);
+        g.fill(152,98,153,210,RULE);
+        line(g,"Automatic outlets",158,99,144,BLUE);
+        if(minecraft.level!=null)g.item(new net.minecraft.world.item.ItemStack(minecraft.level.getBlockState(s.pos()).getBlock()),222,132);
+        if(!p.unbound()) {
+            line(g,p.cost()+" JE   /   "+number(p.rate())+" mB max",158,193,144,DIM);
+            line(g,p.tube()?"Tube depth "+p.depth()+"   /   5 tick cycle":"External pull on any face",158,203,144,DIM);
+        }
+    }
+    private void drawBank(GuiGraphicsExtractor g,Sample s,Bank b) {
+        long total=0,capacity=0;
+        Cell selected=b.cells().getFirst();
+        for(var v:b.cells()) {
+            total+=v.amount();
+            capacity+=v.capacity();
+            if(v.pos().equals(selectedTank)) selected=v;
+        }
+        line(g,"Visible bank",13,99,132,BLUE);
+        strip(g,112,amount(total)+" / "+amount(capacity)+" mB",total,capacity,BLUE);
+        line(g,amount(capacity-total)+" mB free",13,132,131,DIM);
+        g.fill(13,147,144,148,RULE);
+        line(g,selected.pos().equals(s.pos())?"This tank":"Selected tank",13,154,132,GREEN);
+        line(g,selected.pos().toShortString(),13,166,132,DIM);
+        strip(g,179,amount(selected.amount())+" / "+amount(selected.capacity())+" mB",selected.amount(),selected.capacity(),GREEN);
+        line(g,selected.fluid(),13,199,132,WHITE);
+        line(g,(first+1)+"–"+Math.min(first+5,b.cells().size())+" of "+b.cells().size()+" · low first",182,198,97,DIM);
     }
     private static String decimal(double value) {
         return String.format(Locale.ROOT,"%,.2f",value).replaceFirst("\\.?0+$","");

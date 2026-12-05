@@ -29,6 +29,14 @@ public final class LinePlans extends FactoryPage {
         }
     }
 
+    static LinePlans spring() {
+        var screen=new LinePlans(null);
+        screen.page=1;
+        screen.step=0;
+        screen.turn=Rotation.NONE;
+        return screen;
+    }
+
     static ItemStack icon(Part part) {
         return part.block()==Blocks.WATER?new ItemStack(Items.WATER_BUCKET):new ItemStack(part.block());
     }
@@ -58,6 +66,8 @@ public final class LinePlans extends FactoryPage {
     @Override protected void init() {
         w=Math.min(462,width-8); h=Math.min(296,height-8);
         x=(width-w)/2; y=(height-h)/2; split=w*46/100;
+        if(SocketPin.get()!=null)key(w-210,7,80,17,"Clear socket",()->{SocketPin.set(null);rebuildWidgets();})
+                .tip(SocketPin.get().label()+" · "+SocketPin.get().cell().toShortString());
         key(7,7,42,17,parent==null?"Done":"Back",this::onClose);
         key(w-127,7,47,17,"Parts",()->minecraft.gui.setScreen(new LineParts(this,line())));
         key(w-77,7,70,17,testing?"Placement":"Start + test",()->{testing=!testing;rebuildWidgets();});
@@ -144,7 +154,7 @@ public final class LinePlans extends FactoryPage {
         super.extractBackground(g,mx,my,dt);
         g.fill(x,y,x+w,y+h,BG);
         g.outline(x,y,w,h,FACE);
-        text(g,"Build guides",x+57,y+12,GOLD,w-188);
+        text(g,"Build guides",x+57,y+12,GOLD,SocketPin.get()==null?w-188:w-272);
         if(!testing) {
             text(g,"Level "+(pos(part()).getY()+1),x+split/2-16,y+55,WHITE,55);
             text(g,"↑  North",x+split/2-19,y+69,SKY,64);

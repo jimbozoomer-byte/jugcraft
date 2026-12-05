@@ -36,7 +36,8 @@ def generate(shared=True):
   if ident=='jimta_glass_tank':entry['modifier']={'type':'minecraft:copy_components','source':'block_entity','include':['jugcraft:stored_fluid']}
   dump(RES/f'data/jugcraft/loot_table/blocks/{ident}.json',{'type':'minecraft:block','pools':[{'rolls':1,'entries':[entry],'condition':{'type':'minecraft:survives_explosion'}}]})
   lang['block.jugcraft.'+ident]={'jimta_glass_tank':'Workshop Glass Tank','jimta_factory_pump':'Workshop Fluid Pump','jimta_chute':'Workshop Chute'}[ident]
- dump(RES/'assets/jugcraft/blockstates/jimta_factory_pump.json',{'variants':{'':{'model':'jugcraft:block/jimtafacts/factory/pump'}}})
+ import utility_housings
+ utility_housings.workshop(RES)
  dump(RES/'assets/jugcraft/blockstates/jimta_glass_tank.json',{'variants':{f'joined_below={str(joined).lower()}':{'model':'jugcraft:block/jimtafacts/factory/tank'+('_joined_below' if joined else '')} for joined in (False,True)}})
  # Native FACING names the narrow output end; the source property named the wide intake instead.
  rotations={'down':(0,0),'up':(180,0),'north':(90,180),'south':(90,0),'west':(90,90),'east':(90,270)}

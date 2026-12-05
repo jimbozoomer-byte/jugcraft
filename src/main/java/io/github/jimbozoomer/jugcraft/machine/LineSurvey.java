@@ -20,11 +20,14 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** One inspected part and its six immediate neighbors. Never enumerate an inventory,
- * traverse a network, match recipes, or make even a speculative resource transfer. */
+ * trace pipes, match recipes, or make even a speculative resource transfer.
+ * Tank readings follow the same bounded group as a bucket, filtered by viewer access. */
 public final class LineSurvey {
     private LineSurvey() {}
     private static final long MB=FluidNetworks.DROPLETS_PER_MB;
     private final List<Gauge> gauges=new ArrayList<>();
+    private LineStation station=LineStation.None.INSTANCE;
+    private boolean direct;
     private Component state=Component.literal("Local connections");
     private Component remedy=Component.literal("Select a face to compare it with the touching block.");
 
@@ -54,18 +57,19 @@ public final class LineSurvey {
         return !(controller(l,p) instanceof MachineBlockEntity m && m.companionLocked());
     }
     public static Sample read(ServerPlayer viewer,BlockPos p,Direction side,int menu) {
-        return read(viewer,p,side,menu,null);
+        return read(viewer,p,side,menu,null,false);
     }
-    static Sample read(ServerPlayer viewer,BlockPos p,Direction side,int menu,LineDispatch.Reading sent) {
+    static Sample read(ServerPlayer viewer,BlockPos p,Direction side,int menu,LineDispatch.Reading sent,boolean direct) {
         if (!allowed(viewer,p)) throw new IllegalArgumentException("Unavailable instrument");
         var l=viewer.level();
         var s=l.getBlockState(p);
         Object node=controller(l,p);
         var report=new LineSurvey();
+        report.direct=direct;
         report.measure(viewer,p,s,node);
         List<Face> faces=new ArrayList<>();
         for (Direction d:Direction.values()) faces.add(connection(viewer,p,s,node,d));
-        return new Sample(menu,l.getGameTime(),p,side,report.state,report.remedy,List.copyOf(report.gauges),List.copyOf(faces),sent);
+        return new Sample(menu,l.getGameTime(),p,side,report.state,report.remedy,List.copyOf(report.gauges),List.copyOf(faces),sent,report.station);
     }
     private void advise(String title,String next) {
         state=Component.literal(title);
@@ -101,12 +105,9 @@ public final class LineSurvey {
             tanks(m.tanks());
         } else if (node instanceof MachineBlockEntity m) machine(m);
         else if (node instanceof IndustrialHeat.Node m) heat(viewer,p,m);
-        else if (node instanceof ElectricPumpBlockEntity pump) pump(pump);
+        else if (node instanceof ElectricPumpBlockEntity pump) pump(viewer,p,pump);
         else if (node instanceof FluidTankBlockEntity t) {
-            long amount=t.storage.getAmount(), cap=t.storage.getCapacity();
-            gauge(fluid(t.storage.variant),"mB",amount/MB,cap/MB);
-            advise(amount==0?"Tank empty":amount>=cap?"Tank full":"Fluid in storage",
-                    "Reading this block. To draw fluid, put a pump above a tank or connect an extracting outlet.");
+            bank(viewer,p,t);
         } else if (s.getBlock() instanceof CableBlock cable) {
             advise(cable.conducts(s)?"Cable open":"Cable closed", "Local limit "+cable.transferRate(s)+" JE/t. Inspect both ends for source direction, reserve and demand.");
         } else if (s.getBlock() instanceof FluidPipeBlock pipe) {
@@ -118,21 +119,91 @@ public final class LineSurvey {
                     "Align the ends with a drive and a receiver. Select a face to see the joint.");
         } else advise("Missing controller","Check that all parts are present and loaded.");
     }
-    private void pump(ElectricPumpBlockEntity m) {
+    private static List<FluidTankBlockEntity> visibleTanks(ServerPlayer viewer,BlockPos p) {
+        return TankGroup.tanks(viewer.level(),p,next->access(viewer,next));
+    }
+    private void bank(ServerPlayer viewer,BlockPos p,FluidTankBlockEntity local) {
+        var cells=new ArrayList<LineStation.Cell>();
+        var kinds=new HashSet<FluidVariant>();
+        long amount=0,capacity=0;
+        for(var tank:visibleTanks(viewer,p)) {
+            var store=tank.storage;
+            if(store.amount>0) kinds.add(store.variant);
+            amount+=store.amount;
+            capacity+=store.getCapacity();
+            cells.add(new LineStation.Cell(tank.getBlockPos(),clip(fluid(store.variant),90),store.amount,store.getCapacity()));
+        }
+        if(direct && !cells.isEmpty()) station=new LineStation.Bank(List.copyOf(cells));
+        String contents=kinds.isEmpty()?"Empty":kinds.size()>1?"Mixed":fluid(kinds.iterator().next());
+        gauge("Here · "+fluid(local.storage.variant),"mB",local.storage.amount/MB,local.storage.getCapacity()/MB);
+        gauge("Joined · "+contents,"mB",amount/MB,capacity/MB);
+        if(kinds.size()>1) advise("Different liquids joined","Separate the tanks or drain one liquid before refilling. Select each tank to check what it holds.");
+        else if(amount>=capacity) advise(contents+" · bank full","Use an empty bucket or extract from any joined tank. A pump above can draw into a new line.");
+        else advise(contents+" · "+cells.size()+" visible tank"+(cells.size()==1?"":"s"),
+                "Use a bucket on any tank. The bank fills from the bottom and drains from the top. Breaking one keeps its share.");
+    }
+
+    private void pump(ServerPlayer viewer,BlockPos p,ElectricPumpBlockEntity m) {
         var t=m.tier();
-        gauge("Buffer · "+fluid(m.bufferedFluid()),"mB",m.bufferedMb(),t.bufferBuckets()*1000);
+        var control=m.control();
+        var level=viewer.level();
+        String liquid=fluid(m.bufferedFluid());
+        if(direct) station=new LineStation.Pump(control,level.hasNeighborSignal(p),m.factoryPump(),m.factoryPump()&&m.owner==null,
+                m.intakeDepth(),t.energyPerTick(),t.pumpMbPerTick(),clip(liquid,90),m.bufferedDrops());
+        gauge("Buffer · "+liquid,"mB",m.bufferedMb(),t.bufferBuckets()*1000);
         power(m.energy());
         gauge("Last intake","mB",m.intakeMb(),Math.max(1000,t.pumpMbPerTick()));
         gauge("Last delivery","mB",m.deliveryMb(),t.pumpMbPerTick());
-        String path=m.factoryPump()?"The tube checks up to 32 blocks down every five ticks.":"Place the source or tank immediately below.";
-        if (m.deliveryMb()>0 || m.intakeMb()>0)
-            advise(m.deliveryMb()>0?"Pumping":"Buffer filling", "Last stroke took "+m.intakeMb()+" and sent "+m.deliveryMb()+" mB. Output goes up or sideways.");
-        else if (m.energy().getAmount()<t.energyPerTick())
+        String path=m.factoryPump()?"Clear the tube path up to 32 blocks down. The owner needs access.":"Place water, a lava source or a filled tank immediately below.";
+        if(!m.running(level)) {
+            switch(control.mode()) {
+                case STOP -> advise("Paused","Select a running mode at the pump. External equipment can still draw from the buffer.");
+                case HIGH -> advise("Waiting for power signal","Apply redstone or select Always. JE supplies energy separately.");
+                default -> advise("Held by redstone","Remove the signal or select Always to resume.");
+            }
+        } else if(control.drain() && m.bufferedDrops()==0)
+            advise("Drained","Intake is closed. Change the source safely, then reopen intake.");
+        else if(m.energy().getAmount()<t.energyPerTick())
             advise("Pump needs charge","Supply at least "+t.energyPerTick()+" JE per working stroke. Connect power on any face.");
-        else if (m.sourceDelay()>0 && m.bufferedMb()==0) advise("Between draws","Waiting for the next source draw. "+path);
-        else if (m.bufferedMb()>0) advise("Fluid waiting","Check a matching receiver above or beside the pump. Empty its buffer before changing fluids.");
-        else if (m.factoryPump() && m.intakeDepth()==0) advise("No reachable intake","Check the owner's access and a clear path. "+path);
-        else advise("Intake idle",path+" Check supply, source depth and permission to transfer.");
+        else if(m.deliveryMb()>0)
+            advise("Pumping","Last stroke took "+m.intakeMb()+" and sent "+m.deliveryMb()+" mB. Select Sent here to measure delivery by face.");
+        else if(m.bufferedDrops()>0) {
+            if(control.mask()==0) advise(liquid+" · external pull only","All automatic outlets are off. Enable an outlet at the pump or use an extractor.");
+            else if(!blockedReceiver(viewer,p,m)) advise(liquid+" waiting","Check the enabled outlets. Connect a matching tank or check pipe direction and room at the far end.");
+        } else if(m.factoryPump() && m.owner==null)
+            advise("Tube needs an operator","Open this pump with an empty hand and choose Bind to me. Inspection alone leaves ownership unchanged.");
+        else if(m.sourceDelay()>0) advise("Between source draws","A source takes one bucket at a time. Next draw in up to "+m.sourceDelay()+" ticks.");
+        else if(m.factoryPump() && m.intakeDepth()==0) advise("No reachable intake",path);
+        else if(!m.factoryPump() && allowed(viewer,p.below()) && ClaimTransfers.allowed(level,p,p.below())
+                && level.getBlockEntity(p.below()) instanceof FluidTankBlockEntity
+                && visibleTanks(viewer,p.below()).stream().noneMatch(tank->tank.storage.amount>0))
+            advise("Supply tank empty","Fill the tank below with a bucket or feed it from a pipe.");
+        else advise("Intake idle",path+" Check supply and access.");
+    }
+    private boolean blockedReceiver(ServerPlayer viewer,BlockPos p,ElectricPumpBlockEntity pump) {
+        var level=viewer.level();
+        for(var d:Direction.values()) {
+            var next=p.relative(d);
+            if(!pump.control().sends(d) || !level.hasChunkAt(next)
+                    || !(level.getBlockEntity(next) instanceof FluidTankBlockEntity)
+                    || !allowed(viewer,next) || !ClaimTransfers.allowed(level,p,next)
+                    || !io.github.jimbozoomer.jugcraft.jimtafacts.industry.TransportAttachments.openEdge(level,p,d)) continue;
+            var group=visibleTanks(viewer,next);
+            String where=d==Direction.UP?"above":"to the "+d.getName();
+            String liquid=fluid(pump.bufferedFluid());
+            for(var cell:group) if(cell.storage.amount>0) {
+                if(!pump.bufferedFluid().equals(cell.storage.variant)) {
+                    advise(liquid+" waiting · different liquid","The tank "+where+" holds "+fluid(cell.storage.variant)+". Drain it or open a matching outlet.");
+                    return true;
+                }
+                break;
+            }
+            if(!group.isEmpty() && group.stream().allMatch(t->t.storage.amount>=t.storage.getCapacity())) {
+                advise(liquid+" waiting · tank full","The tank "+where+" is full. Draw from it, add a joined tank or open another outlet.");
+                return true;
+            }
+        }
+        return false;
     }
     private void machine(MachineBlockEntity m) {
         var k=m.kind();
@@ -144,14 +215,14 @@ public final class LineSurvey {
         if (r!=null) gauge("Store · "+fluid(r.variant),"mB",r.getAmount()/MB,r.getCapacity()/MB);
         if (k.isBattery()) {
             int floor=m.reservePercent();
-            long limit=e.getCapacity()*floor/100;
+            long limit=BatteryEnergyStorage.cutoff(e.getCapacity(),floor);
             String front=word(m.getBlockState().getValue(MachineBlock.FACING).getName());
             if (!m.batteryAvailable()) advise("Missing tank capacity","Restore the matched flow modules or remove surplus electrolyte.");
             else if (m.policy()==3) advise("Battery isolated","Change operating mode to enable charging or discharge.");
             else if (m.policy()==1) advise("Charge only","Enable discharge to feed the "+front+" face. Charge enters through the other faces.");
             else if (e.getCapacity()==0) advise("No capacity","Check the electrolyte and matched tank modules.");
             else if (!m.reserveReady() || e.getAmount()<=limit) {
-                long resume=limit+(floor==0?1:e.getCapacity()*5/100);
+                long resume=BatteryEnergyStorage.restart(e.getCapacity(),floor);
                 advise(floor==0?"Out of charge":"Reserve holding at "+floor+"%",
                         (m.policy()==2?"Enable charging. ":"")+"Recharge to "+resume+" JE"+(floor==0?".":" or lower the reserve. The restart band is five percentage points."));
             } else advise(m.policy()==2?"Discharge only":"Battery available",front+" sends up to "+m.outputLimit()+" JE/t. Reserve "+floor+"%. "+(m.policy()==2?"Enable charging to refill.":"Charge through another face."));
@@ -255,10 +326,10 @@ public final class LineSurvey {
                 v.parts.add(m.sending()?"Auto down":"Pull needed");
             if (m.hasFluids()) v.channel(LIQUID,d!=Direction.DOWN,d==Direction.DOWN && !k.equals("fluid_heat_generator"));
             if (m.usesFuel()) v.channel(ITEMS,true,false);
-        } else if (node instanceof ElectricPumpBlockEntity) {
+        } else if (node instanceof ElectricPumpBlockEntity pump) {
             v.channel(JE,true,false);
             v.channel(LIQUID,d==Direction.DOWN,true);
-            v.parts.add(d==Direction.DOWN?"Draw below, external pull only":"Pump pushes");
+            v.parts.add(d==Direction.DOWN?"Draw below, external pull only":pump.control().sends(d)?"Auto outlet + pull":"External pull only");
         } else if (node instanceof FluidTankBlockEntity) v.channel(LIQUID,true,true);
         else if (s.getBlock() instanceof CableBlock cable && cable.conducts(s)) v.channel(JE,true,true);
         else if (s.getBlock() instanceof FluidPipeBlock pipe && pipe.carries(s)) v.channel(LIQUID,true,true);

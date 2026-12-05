@@ -1063,6 +1063,10 @@ def write_steampunk(root, machines, parts, fluid_blocks):
             out.model(block, tank_model(block == "vacuum_insulated_tank"))
             out.item(block, rid(f"block/{block}"))
             continue
+        if block in ("electric_pump","heavy_pump"):
+            from utility_housings import detailed
+            detailed(Path(root),[block])
+            continue
         from machine_connections import exterior_ports
         sockets = legacy_ports(block, [(0, 0, 0)]) or [(p, f, "fluid") for p, f, _ in exterior_ports()]
         elements = with_sockets(MODELS[block], sockets)

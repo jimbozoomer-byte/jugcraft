@@ -1251,6 +1251,22 @@ def build():
                 "Choose Build guides in Factory lines, or use the Workshop Diagnostic Probe in the air. Pick a drawing. Stand where part 1 belongs. Turn the drawing if needed and pin it.",
                 "Hold the probe in either hand to see nearby outlines. Gold needs a block, red needs a correction, green fits. Blue marks the front or shaft axis.",
                 "Parts counts what to bring and opens known recipes. Use a brass wrench to turn a small machine. Check fuel and settings with Start + test. Clear the pin in the guide or leave the game."]},
+            {"title": "Run a pump", "icon": f"{MOD}:electric_pump", "text": [
+                "Put water below an Electric Pump and a tank above. Supply JE on any face. Open the pump with an empty hand. Build guide shows a complete example.",
+                "Select Always, run with a signal, run without one, or pause. Switch individual outlets on or off. These settings control automatic delivery. Another machine can still pull from the buffer.",
+                "To change liquids, select Intake open to close the intake. Keep power connected until the panel reads Drained. Change the supply and reopen intake."]},
+            {"title": "Read joined tanks", "icon": f"{MOD}:glass_tank", "text": [
+                "Use a bucket to fill or empty a tank. Use an empty hand to inspect it. The left side compares the visible bank with one selected tank. Here marks the block you opened.",
+                "The lowest tanks fill first. The highest drain first. One reading covers up to 64 connected, loaded tanks you may inspect. Breaking a tank keeps its own share.",
+                "If different liquids touch, separate the groups or drain one liquid before refilling."]},
+            {"title": "Read a reserve", "icon": f"{MOD}:battery_box", "text": [
+                "The front sends charge. Other faces receive it. Keep sets the share held back. Out limits the rate. Charge chooses priority when several banks compete for supply.",
+                "At Keep 10%, a bank stops sending at 10% and waits until 15% to restart. In between, read Reserve held or Output ready. The bank remembers which mark it crossed. Keep 0% removes the restart band.",
+                "Net measures the change in stored energy. A steady level can mean equal supply and demand. Use Sent here on the probe to measure actual pushes."]},
+            {"title": "Mark a machine socket", "icon": f"{MOD}:brine_concentrator", "text": [
+                "At an installed machine, open Factory lines and select a recipe. Open Port map. Each marked liquid shows its share of one batch. Keep means the recipe needs the liquid present and leaves it in place.",
+                "Choose a connection. On a shared casing, Other face cycles through exposed alternatives. Pin face and return to the world. Hold the Workshop Diagnostic Probe to see a frame, a flow arrow and the coordinates for the adjoining pipe.",
+                "Use the probe in air and select Clear socket to return to your build drawing. The mark is personal. It never rotates the machine or changes a pipe."]},
             {"title": "Reuse a machine", "icon": f"{MOD}:pulverizer", "text": [
                 "The Pulverizer covers ordinary Crusher jobs. Compare the two on ore. Some inputs make different products.",
                 "The Metal Press can flatten spare casings in pairs and laminate several dense plates in nines. Keep the Compressor for dense steel and lead, storage blocks and high compression.",

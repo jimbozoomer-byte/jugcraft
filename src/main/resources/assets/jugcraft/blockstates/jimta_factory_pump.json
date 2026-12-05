@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
-      "model": "jugcraft:block/jimtafacts/factory/pump"
+    "lit=false": {
+      "model": "jugcraft:block/pump/jimta_factory_pump"
+    },
+    "lit=true": {
+      "model": "jugcraft:block/pump/jimta_factory_pump_on"
     }
   }
 }

@@ -57,7 +57,7 @@ final class LineOutlines {
                 && !mc.gui.hud.isHidden() && mc.gui.screen()==null;
     }
     static void register() {
-        ClientPlayConnectionEvents.DISCONNECT.register((handler,mc)->clear());
+        ClientPlayConnectionEvents.DISCONNECT.register((handler,mc)->{clear();SocketPin.set(null);});
         UseItemCallback.EVENT.register((player,level,hand)->{
             if(!level.isClientSide() || hand!=InteractionHand.MAIN_HAND || player.isSpectator()
                     || !player.getMainHandItem().is(FactoryDiagnostics.DEBUGGER))return InteractionResult.PASS;
@@ -73,6 +73,8 @@ final class LineOutlines {
         });
         HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR,Jugcraft.id("line_plan"),(g,dt)->{
             var mc=Minecraft.getInstance();
+            var socket=SocketPin.visible(mc);
+            if(socket!=null){socket.hud(mc,g);return;}
             if(!show(mc))return;
             int step=active.next(),count=0;
             for(int i=0;i<active.line.parts().size();i++)if(active.color(i)==MATCH)count++;
@@ -92,6 +94,14 @@ final class LineOutlines {
         });
         LevelRenderEvents.COLLECT_SUBMITS.register(ctx->{
             var mc=Minecraft.getInstance();
+            var socket=SocketPin.visible(mc);
+            if(socket!=null) {
+                var eye=ctx.levelState().cameraRenderState.pos;
+                float width=mc.gameRenderer.gameRenderState().windowRenderState.appropriateLineWidth;
+                ctx.submitNodeCollector().submitCustomGeometry(ctx.poseStack(),RenderTypes.lines(),
+                        (pose,out)->socket.draw(pose,out,eye,width));
+                return;
+            }
             if(!show(mc))return;
             var pin=active;
             var eye=ctx.levelState().cameraRenderState.pos;
@@ -126,7 +136,7 @@ final class LineOutlines {
     private static Vec3 corner(Vec3 c,int n) {
         return c.add((n&1)==0?-.505:.505,(n&2)==0?-.505:.505,(n&4)==0?-.505:.505);
     }
-    private static void edge(PoseStack.Pose pose,VertexConsumer out,Vec3 a,Vec3 b,int color,float width) {
+    static void edge(PoseStack.Pose pose,VertexConsumer out,Vec3 a,Vec3 b,int color,float width) {
         Vec3 n=b.subtract(a).normalize();
         point(pose,out,a,n,color,width);
         point(pose,out,b,n,color,width);

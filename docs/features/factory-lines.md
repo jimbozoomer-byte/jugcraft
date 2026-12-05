@@ -2,6 +2,8 @@
 
 OpenAI Codex (GPT-6), local development. Install the same build on client and server. Existing blocks, inventories and machine identifiers stay in place. This pass concentrates on making a line understandable from raw stock to a finished part.
 
+See [Pump house and machine sockets](factory-utilities.md) for direct controls, bank contents, battery cutoffs and pinning a working connection on the installed machine.
+
 ## Try one production line
 
 1. Supply power to a Metal Press and a Wire Drawer. Face both fronts the same way. Standing in front, put the drawer directly to the right of the press and a barrel directly to the right of the drawer.
