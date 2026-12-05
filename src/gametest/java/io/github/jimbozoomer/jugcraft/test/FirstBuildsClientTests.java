@@ -57,6 +57,29 @@ public final class FirstBuildsClientTests implements FabricClientGameTest {
             shot(c,"foundry");
             press(c,"Next step");
             press(c,"Packing list");
+            press(c,"Cable");
+            press(c,"Build a small kiln");
+            shot(c,"kiln");
+            press(c,"Circuits");
+            press(c,"Jobs");
+            shot(c,"jobs");
+            press(c,"Placed");
+            shot(c,"placed");
+            press(c,"Stock");
+            press(c,"1 × Charcoal");
+            shot(c,"charcoal");
+            close(c);
+            press(c,"Pump for silicon");
+            shot(c,"silicon");
+            press(c,"Casting");
+            press(c,"Attach a basin");
+            shot(c,"basin");
+            press(c,"Press");
+            press(c,"Install the press");
+            shot(c,"press");
+            press(c,"Packing list");
+            press(c,"Full kit");
+            shot(c,"press_kit");
             press(c,"Back");
             close(c);
             c.runOnClient(mc->{
@@ -65,7 +88,9 @@ public final class FirstBuildsClientTests implements FabricClientGameTest {
                 screen.showRoute(0);
             });
             shot(c,"entry");
-            press(c,"First builds");
+            boolean compact=c.computeOnClient(mc->mc.gui.screen().children().stream()
+                    .anyMatch(w->w instanceof Button b && b.getMessage().getString().equals("Builds")));
+            press(c,compact?"Builds":"First builds");
             press(c,"Power");
             press(c,"Light the line");
             shot(c,"wiring");

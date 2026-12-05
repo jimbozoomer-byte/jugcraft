@@ -521,7 +521,8 @@ Owner authorized publishing this update on October 31 with unfinished work kept 
 - [x] Give existing General Store, Florist and Curios residents free Ask mentor lessons; mayor opens the mentor directory. Preserve shop transactions, NPC identities and the city blueprint.
 - [x] Complete combined local server/client validation and rendered review: 28 server tests, three client test classes and a focused recipe-grid render check passed. Keep this batch local until owner approval. See [implementation and evidence](features/encyclopedia-mentors-oct29.md).
 - [x] [Route tracing, personal quests and cosmetic rewards](features/field-journal.md) are available locally.
-- [ ] Extend [Find items](features/field-journal.md#find-items) beyond the first 126 notes and Blackpine Atlas links. More biome harvests and specialist stations remain.
+- [x] Extend [Find items](features/field-journal.md#find-items) to 187 local notes plus Blackpine Atlas links. Includes 48 harvest entries and more starting materials.
+- [ ] Continue specialist station and regional sourcing coverage.
 
 ## Outstanding player-reported visual bugs — October 29
 
@@ -1167,7 +1168,8 @@ The [initial proposal](features/jugcraft-encyclopedia.md#first-slice-entry-point
 ## Progression and balance
 
 - [ ] Tune the minimum fresh-world route to first electricity toward **2–4 active hours when following known recipes**, excluding optional building detours. This is an approximate playtest target, not a timed gate or a measured result.
-- [ ] Extend the [tested electricity and parallel steel starts](features/first-builds.md) through the wider ceramics, mechanical workshop and electrical component branches.
+- [x] Extend the [tested electricity and parallel steel starts](features/first-builds.md) through ceramic insulation, circuits, casting and shaft pressing. Six working baskets now have stock, fuel, jobs and installed equipment views.
+- [ ] Time the six paths in multiplayer survival and extend them to later ceramics and electrical parts.
 - [ ] Place substantial construction, agricultural, mineral and recovery choices beside the essential route; do not require completing every specialty before moving to another capability.
 - [ ] Validate the route in representative solo and trade scenarios, then adjust material quantities, processing time and power costs from actual playtest evidence.
 

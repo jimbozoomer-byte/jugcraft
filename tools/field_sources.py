@@ -134,7 +134,10 @@ def basics(rows):
         ("Clay beds", "Look underwater in rivers, shallow lakes or lush caves. Break clay without Silk Touch for clay balls. Fire individual balls for bricks.", "clay clay_ball brick"),
         ("Glass", "Collect sand on beaches or in deserts. Smelt it for glass. Use Silk Touch to recover placed glass.", "sand glass"),
         ("Loose gravel", "Dig gravel near rivers or underground. Without Silk Touch, some gravel drops flint.", "gravel flint"),
-        ("First fuel", "Look for dark flecks on exposed hillsides. A wooden pickaxe works for coal. Smelt logs for charcoal when only fuel is needed.", "coal coal_ore charcoal"),
+        ("First fuel", "Look for dark flecks on exposed hillsides. A wooden pickaxe works for coal. Set some aside for the coke oven.", "coal coal_ore"),
+        ("Charcoal", "Smelt a log in an ordinary furnace. Reserve charcoal as an ingredient for silicon. Put separate fuel in the fuel slot.", "charcoal"),
+        ("Sand", "Look on beaches, river banks or in deserts. Bring ordinary sand for the fireclay and die blanks.", "sand"),
+        ("Cobblestone", "Mine ordinary stone with a pickaxe without Silk Touch. Smelt cobblestone for stone, then fire stone again for smooth stone.", "cobblestone stone smooth_stone"),
         ("Iron", "Mine tan-flecked ore with a stone pickaxe or better. Smelt raw iron for ingots. Check mountain faces as well as caves.", "raw_iron iron_ore deepslate_iron_ore iron_ingot"),
         ("Copper", "Explore dripstone caves for copper. Mine with a stone pickaxe or better and smelt the raw pieces.", "raw_copper copper_ore deepslate_copper_ore copper_ingot"),
         ("Gold", "Badlands have extra gold. Use an iron pickaxe or better on Overworld ore and smelt the raw gold.", "raw_gold gold_ore deepslate_gold_ore gold_ingot"),
@@ -211,6 +214,32 @@ def pressing(rows):
         [m + "_plate" for m in ("iron", "copper", "tin", "zinc", "lead", "bronze", "brass", "steel")], "workshop_bench")
 
 
+def first_builds(rows):
+    for title, icon, items, text in [
+        ("Fire the first pottery", "small_ceramic_kiln", "small_ceramic_kiln ceramic_crucible unfired_ceramic_crucible basic_ceramic_lining unfired_ceramic_lining",
+         "Surround a furnace on four sides with brick blocks for a small kiln. Shape seven clay balls into a pot or four in a T for a lining. Fire each blank with fuel."),
+        ("Kiln insulation", "ceramic_insulator", "unfired_insulator ceramic_insulator copper_cable",
+         "One clay ball crafts two unfired insulators. Fire both in a Small Ceramic Kiln. Craft both with six copper wires and one tin ingot for eight cables."),
+        ("Cut copper wire", "wire_cutters", "wire_cutters copper_wire",
+         "Craft two iron ingots above two sticks, leaving the middle column empty. Fit these cutters at the bench and work one copper ingot into three wires."),
+        ("Fit the hot crucible", "small_crucible_furnace", "small_crucible_furnace crucible_heat_insert silicon",
+         "Fit a basic lining and pot. Combine a second lining with two brick blocks for the insert. Add bellows. Pump while heating one Nether quartz with one charcoal to make silicon."),
+        ("Air at the nozzle", "crucible_bellows", "crucible_bellows",
+         "Craft four planks, two leather and an iron shaft together. Place beside a crucible or casting basin with the nozzle pointing in. Start pumping in the station menu or drive from behind."),
+        ("Tin and lead solder", "solder_ingot", "solder_ingot",
+         "Heat one tin ingot and one lead ingot together in a fitted Small Crucible Furnace. One batch gives two solder bars. This job needs no bellows."),
+        ("Solder at the bench", "basic_circuit", "basic_circuit soldering_tool",
+         "Craft a copper ingot, stick and clay ball into the soldering tool. Fit it at the bench. Work one silicon, three wires and one solder with heat for four basic circuits."),
+        ("Hand drive", "hand_crank", "iron_shaft hand_crank",
+         "Craft two iron ingots vertically for four shafts. A plank to the left of a shaft makes a crank. Point the shaft along the drive and turn the crank on its free end."),
+        ("Steel before power", "steel_foundry", "steel_ingot steel_block coke coke_oven steel_foundry",
+         "Bake coal in the coke oven. Feed one coke and one iron ingot to the steel foundry. Nine steel ingots make a block. First builds has a complete shopping list."),
+        ("Upgrade the foundry", "bulk_steel_foundry", "bulk_steel_foundry",
+         "Save three steel blocks before picking up the ordinary foundry. Reuse it with two blast furnaces, two brick blocks, a hopper and the steel blocks. Leave five wide, six deep and six high."),
+    ]:
+        add(rows, "Workshop", title, text, items.split(), icon)
+
+
 def pattern_shop(rows):
     import pattern_shop as kit
     import builders_yard
@@ -238,12 +267,15 @@ def pattern_shop(rows):
 def build():
     rows = []
     ores(rows)
-    treasure(rows)
     seasons(rows)
     basics(rows)
     casting(rows)
     pressing(rows)
+    first_builds(rows)
     pattern_shop(rows)
+    from harvest_sources import harvest
+    harvest(rows, DATA, add, drops, pretty)
+    treasure(rows)
     return json.dumps(rows, ensure_ascii=False, indent=2) + "\n"
 
 

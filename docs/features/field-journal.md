@@ -20,7 +20,9 @@ Ore pages mark the usual height range for the start of a vein and your current O
 
 Follow a Hollow entry into the Blackpine Atlas. Use **Recipes** for server-shared crafting and **Factory** for the connected job list. The first learned recipe links to its ingredients. Click a shopping row or grid ingredient to compare all acceptable items. Returning keeps your existing plan unless you explicitly replaced or cleared it.
 
-Run `python tools/field_sources.py --check` after changing deposits or chest tables. Regenerate without the flag. Check the illustrated route with ItemSourcesReview. OpenAI Codex (GPT-6) added this directory.
+The 187 notes now include wild crops, orchard fruit, trellises and everyday ingredients. Try `tomato seeds` or `clay ball`. First builds links directly to these notes from its shopping lists.
+
+Run `python tools/field_sources.py --check` after changing deposits, harvests or chest tables. Regenerate without the flag. Check the illustrated route with ItemSourcesReview. OpenAI Codex (GPT-6) added this directory.
 
 ## Stamps and titles
 
