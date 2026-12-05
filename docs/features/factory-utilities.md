@@ -28,7 +28,7 @@ A water source remains in place. A finite source such as lava requires room for 
 | Intake idle | Check that the source is directly below an ordinary pump. Check access, fluid type and the source block. |
 | Waiting for power signal | Redstone operates the switch. The motor also needs JE. |
 
-A pump can identify a directly touching full or mismatched receiver. It cannot diagnose the far end of an arbitrary pipe run. Inspect that end separately. The stroke display reports the last amounts and may read zero between draws. Use the history and delivery tabs to look over a longer interval.
+The automatic hint covers directly touching tanks. Use [Trace fluid](#walk-a-fluid-line) for longer runs. The stroke display reports the last amounts and may read zero between draws. Use the history and delivery tabs to look over a longer interval.
 
 ## Read storage
 
@@ -73,3 +73,14 @@ The meter counts completed conversions only while someone is watching. It does n
 * The first packet carries the complete reading. Later ordered updates omit unchanged fields. A 64-bit row mask covers a changing subset of a bank. Idle readings advance graphs with just a header. Controller coordinates use four signed menu words plus a validity flag. Pins read only local loaded blocks and clear on disconnect.
 * Regenerate the new native block models with `python tools/utility_housings.py`. The standard generators also call it. New castings, enamel, gauges, rims and rotor frames are original procedural pixel art. The workshop variant retains its supplied side, top and moving tube from the existing Jimtafacts import in `tools/jimtafacts_factory.py` under `block/jimtafacts/factory/pump`. Its original model remains in Classic Machines. The owner library’s general machinery pump faces informed the contrasting intake and outlet marks. No originals were changed. Only a working-state transition rebuilds a mesh for rotor activity.
 * Regression coverage lives in UtilityGameTests, UtilityReview, SocketGameTests, SocketReview and FactoryLoadGameTests. The benchmark uses simulated readers and an isolated server. See the [factory measurements](../plans/factory-measurements.md).
+
+## Walk a fluid line
+
+Open the pump or sneak and use a Workshop Diagnostic Probe on a processing outlet. Under **Connections**, select the outgoing face and press **Trace fluid**. Try the pipe itself if you are partway along a run. Use the arrows below the report to switch destinations.
+
+* **Space** means a known receiver has room for this product. Power, redstone, scheduled strokes and competing outlets can still affect delivery. Check **Sent here** at the sender for measured deliveries.
+* **Blocked** points to a mismatch, covered joint, closed pipe, outlet filter or full receiver. For example, a tank with lava stops a water line even with plenty of headroom.
+* **Check** means the reader needs more information. A dry pipe has no product to compare unless the final filter specifies one. **Partial scan** means the reader reached a limit or an edge it could not inspect.
+* **Pin route** copies this reading. Close the meter, hold the probe and follow the arrows to the end frame. It shows how old the reading is. **Refresh** at the source after changing anything. A replacement path may need a fresh pin. Use the probe in air and choose **Clear route**. The mark expires after ten minutes of game time and clears on disconnect.
+
+Only an explicit click starts a scan. It checks at most 48 pipe positions and returns at most twelve results in breadth-first order. A loop visits each pipe once. The server checks access and loaded chunks before following each edge. It respects directional joins and the delivery filter at the last pipe. It can read native joined tanks and processor inputs including rotated formed ports. It never calls external storage providers, makes trial transfers, routes contents, loads distant chunks or predicts the share a branch will receive. Inspect unfamiliar equipment locally. A small accessible subset of a bank cannot certify the whole bank.

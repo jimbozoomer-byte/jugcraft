@@ -108,6 +108,67 @@ public final class UtilityGameTests {
         });
     }
     @GameTest(structure=ROOM)
+    public void traceBranchWithoutMovingWater(GameTestHelper h) {
+        var v=TestPlayers.survivor(h);
+        var start=h.absolutePos(P);
+        var pump=pump(h);
+        tank(h,P.below(),WATER,B);
+        pump.configure(new PumpControl(PumpControl.Mode.ALWAYS,false,0));
+        h.runAfterDelay(14,()->{
+            h.assertTrue(pump.bufferedDrops()==B,"One bucket held");
+            h.setBlock(P.east(),JugcraftFluids.BRONZE_FLUID_PIPE);
+            h.setBlock(P.east(2),JugcraftFluids.STEEL_FLUID_PIPE);
+            h.setBlock(P.east().north(),JugcraftFluids.STEEL_FLUID_PIPE);
+            h.setBlock(P.east(2).north(),JugcraftFluids.STEEL_FLUID_PIPE);
+            var full=tank(h,P.east(3),WATER,0);
+            fill(full,WATER,full.storage.getCapacity());
+            var clear=tank(h,P.east().north(2),WATER,0);
+            var wrong=tank(h,P.east(2).south(),FluidVariant.of(Fluids.LAVA),B);
+            var shut=PipeWalk.read(v,start,Direction.EAST,12);
+            h.assertTrue(shut.ends().getFirst().steps().isEmpty(),"Manual cutoff ends at source");
+            pump.configure(new PumpControl(PumpControl.Mode.STOP,true,62));
+            var r=PipeWalk.read(v,start,Direction.EAST,12);
+            h.assertTrue(r.ends().size()==3,"Loop terminates and reports three destinations "+r);
+            for(var e:r.ends()) {
+                var at=e.last(start);
+                h.assertTrue(at.equals(clear.getBlockPos())?e.state()==PipeWalk.State.SPACE:
+                        e.state()==PipeWalk.State.STOP && (at.equals(full.getBlockPos())?e.detail().contains("Full"):
+                                at.equals(wrong.getBlockPos()) && e.detail().contains("lava")),"Correct path and diagnosis "+e);
+            }
+            var buf=new RegistryFriendlyByteBuf(Unpooled.buffer(),h.getLevel().registryAccess());
+            try {
+                PipeWalk.Report.CODEC.encode(buf,r);
+                h.assertTrue(buf.readableBytes()<1024 && PipeWalk.Report.CODEC.decode(buf).equals(r),"Bounded report round trip");
+            } finally {buf.release();}
+            h.assertTrue(pump.bufferedDrops()==B && clear.storage.amount==0 && wrong.storage.amount==B,"No speculative transfer");
+            var extra=tank(h,P.east(3).above(),WATER,0);
+            var joined=PipeWalk.read(v,start,Direction.EAST,12);
+            h.assertTrue(joined.ends().stream().filter(e->e.state()==PipeWalk.State.SPACE).count()==2,"New room on the far bank");
+            var hidden=TankGroup.inspect(h.getLevel(),full.getBlockPos(),p->!p.equals(extra.getBlockPos()));
+            h.assertTrue(!hidden.complete() && hidden.cells().equals(List.of(full)),"Hidden tank cannot contribute or certify a reading");
+            h.succeed();
+        });
+    }
+
+    @GameTest(structure=ROOM)
+    public void traceFilterAndValve(GameTestHelper h) {
+        var v=TestPlayers.survivor(h);
+        var pos=h.absolutePos(P);
+        h.setBlock(P,JugcraftFluids.STEEL_FLUID_PIPE);
+        h.setBlock(P.east(),JugcraftFluids.FLUID_FILTER);
+        tank(h,P.east(2),WATER,0);
+        var unset=PipeWalk.read(v,pos,Direction.EAST,1).ends().getFirst();
+        h.assertTrue(unset.state()==PipeWalk.State.STOP && unset.last(pos).equals(pos.east()),"Point to the filter");
+        h.getBlockEntity(P.east(),FluidFilterBlockEntity.class).setFilter(WATER);
+        h.assertTrue(PipeWalk.read(v,pos,Direction.EAST,1).ends().getFirst().state()==PipeWalk.State.SPACE,"Filter gives product");
+        h.setBlock(P.east(),JugcraftFluids.FLUID_VALVE);
+        h.setBlock(P.east().above(),Blocks.REDSTONE_BLOCK);
+        var closed=PipeWalk.read(v,pos,Direction.EAST,1).ends().getFirst();
+        h.assertTrue(closed.state()==PipeWalk.State.STOP && closed.last(pos).equals(pos.east()),"Closed valve blocks the route");
+        h.succeed();
+    }
+
+    @GameTest(structure=ROOM)
     public void diagnoseRealOutlet(GameTestHelper h) {
         var v=TestPlayers.survivor(h);
         var pos=h.absolutePos(P);

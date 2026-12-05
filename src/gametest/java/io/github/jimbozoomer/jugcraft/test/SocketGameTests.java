@@ -2,6 +2,7 @@ package io.github.jimbozoomer.jugcraft.test;
 
 import io.github.jimbozoomer.jugcraft.chemistry.PetroFluids;
 import io.github.jimbozoomer.jugcraft.machine.*;
+import io.github.jimbozoomer.jugcraft.fluid.*;
 import io.github.jimbozoomer.jugcraft.machine.form.*;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.fabricmc.fabric.api.transfer.v1.fluid.*;
@@ -83,6 +84,12 @@ public final class SocketGameTests {
             }
             var node=(FormMachineBlockEntity)l.getBlockEntity(origin);
             h.assertTrue(node.tanks().input(0).millibuckets()==1000,"Exactly one bucket arrived");
+            var from=port.relative(face);
+            l.setBlockAndUpdate(from,JugcraftFluids.FLUID_FILTER.defaultBlockState());
+            ((FluidFilterBlockEntity)l.getBlockEntity(from)).setFilter(water);
+            var result=PipeWalk.read(TestPlayers.survivor(h),from,face.getOpposite(),3).ends().getFirst();
+            h.assertTrue(result.last(from).equals(port) && result.state()==PipeWalk.State.SPACE,"Trace agrees with the real rotated inlet "+result);
+            h.assertTrue(node.tanks().input(0).millibuckets()==1000,"An inspection changes no contents");
         }
         h.succeed();
     }

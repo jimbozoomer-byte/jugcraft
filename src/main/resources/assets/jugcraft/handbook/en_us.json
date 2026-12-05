@@ -6192,6 +6192,15 @@
           ]
         },
         {
+          "title": "Walk a fluid line",
+          "icon": "jugcraft:bronze_fluid_pipe",
+          "text": [
+            "Open a pump or sneak and use a Workshop Diagnostic Probe on a processor outlet. Choose Connections, the outgoing face and Trace fluid. The arrows below the reading page through destinations.",
+            "Pin route and hold the probe. Follow blue arrows to the framed joint. Red means blocked, green means space, amber needs checking. The reading has a timestamp. Use the probe in air to clear it.",
+            "Refresh after changes. Scans stop at inaccessible edges and cover up to 48 pipes and 12 results. They check known receivers. Check power, priorities, other mods and actual flow separately under Sent here."
+          ]
+        },
+        {
           "title": "Reuse a machine",
           "icon": "jugcraft:pulverizer",
           "text": [

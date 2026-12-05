@@ -121,6 +121,40 @@ public final class UtilityReview implements FabricClientGameTest {
             c.waitForScreen(LineMeterScreen.class);
             c.runOnClient(mc->check(((LineMeter)mc.player.containerMenu).latest().state().getString().contains("full"),"Full receiver identified"));
             shot(c,"full");
+            server.runOnServer(s->{
+                var l=s.overworld();
+                l.setBlockAndUpdate(P.east(),JugcraftFluids.BRONZE_FLUID_PIPE.defaultBlockState());
+                l.setBlockAndUpdate(P.east(2),JugcraftFluids.STEEL_FLUID_PIPE.defaultBlockState());
+                l.setBlockAndUpdate(P.east(3),JugcraftFluids.GLASS_TANK.defaultBlockState());
+                var t=(FluidTankBlockEntity)l.getBlockEntity(P.east(3));
+                UtilityGameTests.fill(t,FluidVariant.of(Fluids.LAVA),FluidConstants.BUCKET);
+            });
+            press(c,"Connections");
+            press(c,"East");
+            press(c,"Trace fluid");
+            press(c,"Pin route");
+            shot(c,"trace");
+            press(c,"Refresh");
+            press(c,"Unpin");
+            press(c,"Pin route");
+            close(c);
+            server.runOnServer(s->{
+                var p=s.getPlayerList().getPlayers().getFirst();
+                p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(io.github.jimbozoomer.jugcraft.jimtafacts.industry.FactoryDiagnostics.DEBUGGER));
+            });
+            server.runCommand("tp @p 2.0 130 5.4 180 13");
+            c.waitTicks(20);
+            c.runOnClient(mc->mc.gui.hud.getChat().clearMessages(true));
+            shot(c,"trail");
+            server.runOnServer(s->{
+                var l=s.overworld();
+                s.getPlayerList().getPlayers().getFirst().setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
+                for(int i=1;i<=3;i++)l.setBlockAndUpdate(P.east(i),Blocks.AIR.defaultBlockState());
+            });
+            server.runCommand("tp @p 0.5 130 3.5 180 20");
+            c.waitTicks(16);
+            use(c,P);
+            c.waitForScreen(LineMeterScreen.class);
             press(c,"Paused");
             press(c,"Up On");
             press(c,"Intake open");

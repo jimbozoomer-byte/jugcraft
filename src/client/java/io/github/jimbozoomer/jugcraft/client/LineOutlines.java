@@ -57,7 +57,7 @@ final class LineOutlines {
                 && !mc.gui.hud.isHidden() && mc.gui.screen()==null;
     }
     static void register() {
-        ClientPlayConnectionEvents.DISCONNECT.register((handler,mc)->{clear();SocketPin.set(null);});
+        ClientPlayConnectionEvents.DISCONNECT.register((handler,mc)->{clear();SocketPin.set(null);PipeTrail.clear();});
         UseItemCallback.EVENT.register((player,level,hand)->{
             if(!level.isClientSide() || hand!=InteractionHand.MAIN_HAND || player.isSpectator()
                     || !player.getMainHandItem().is(FactoryDiagnostics.DEBUGGER))return InteractionResult.PASS;
@@ -73,6 +73,8 @@ final class LineOutlines {
         });
         HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR,Jugcraft.id("line_plan"),(g,dt)->{
             var mc=Minecraft.getInstance();
+            var walk=PipeTrail.visible(mc);
+            if(walk!=null){walk.hud(mc,g);return;}
             var socket=SocketPin.visible(mc);
             if(socket!=null){socket.hud(mc,g);return;}
             if(!show(mc))return;
@@ -94,6 +96,14 @@ final class LineOutlines {
         });
         LevelRenderEvents.COLLECT_SUBMITS.register(ctx->{
             var mc=Minecraft.getInstance();
+            var walk=PipeTrail.visible(mc);
+            if(walk!=null) {
+                var eye=ctx.levelState().cameraRenderState.pos;
+                float width=mc.gameRenderer.gameRenderState().windowRenderState.appropriateLineWidth;
+                ctx.submitNodeCollector().submitCustomGeometry(ctx.poseStack(),RenderTypes.lines(),
+                        (pose,out)->walk.draw(pose,out,eye,width));
+                return;
+            }
             var socket=SocketPin.visible(mc);
             if(socket!=null) {
                 var eye=ctx.levelState().cameraRenderState.pos;

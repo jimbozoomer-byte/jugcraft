@@ -66,7 +66,9 @@ public final class LinePlans extends FactoryPage {
     @Override protected void init() {
         w=Math.min(462,width-8); h=Math.min(296,height-8);
         x=(width-w)/2; y=(height-h)/2; split=w*46/100;
-        if(SocketPin.get()!=null)key(w-210,7,80,17,"Clear socket",()->{SocketPin.set(null);rebuildWidgets();})
+        if(PipeTrail.get()!=null)key(w-210,7,80,17,"Clear route",()->{PipeTrail.clear();rebuildWidgets();})
+                .tip("Last reading at "+PipeTrail.get().target());
+        else if(SocketPin.get()!=null)key(w-210,7,80,17,"Clear socket",()->{SocketPin.set(null);rebuildWidgets();})
                 .tip(SocketPin.get().label()+" · "+SocketPin.get().cell().toShortString());
         key(7,7,42,17,parent==null?"Done":"Back",this::onClose);
         key(w-127,7,47,17,"Parts",()->minecraft.gui.setScreen(new LineParts(this,line())));
@@ -161,7 +163,7 @@ public final class LinePlans extends FactoryPage {
         super.extractBackground(g,mx,my,dt);
         g.fill(x,y,x+w,y+h,BG);
         g.outline(x,y,w,h,FACE);
-        text(g,"Build guides",x+57,y+12,GOLD,SocketPin.get()==null?w-188:w-272);
+        text(g,"Build guides",x+57,y+12,GOLD,SocketPin.get()==null && PipeTrail.get()==null?w-188:w-272);
         if(!testing) {
             text(g,"Level "+(pos(part()).getY()+1),x+split/2-16,y+55,WHITE,55);
             text(g,"↑  North",x+split/2-19,y+69,SKY,64);

@@ -35,6 +35,19 @@ public final class TankGroup extends CombinedStorage<FluidVariant, SingleFluidSt
 
     /** A meter may only traverse tanks its viewer can inspect. Apply this before branching. */
     public static List<FluidTankBlockEntity> tanks(Level level, BlockPos start, java.util.function.Predicate<BlockPos> visible) {
+        return collect(level,start,visible,null);
+    }
+
+    /** A maintenance snapshot also needs to know whether the *whole* bank was visible.
+     * Test access before checking block type, so a protected neighbor reveals nothing. */
+    public record Inspection(List<FluidTankBlockEntity> cells,boolean complete) {}
+    public static Inspection inspect(Level level,BlockPos start,java.util.function.Predicate<BlockPos> visible) {
+        boolean[] gap={false};
+        var cells=collect(level,start,visible,gap);
+        return new Inspection(cells,!cells.isEmpty() && !gap[0]);
+    }
+
+    private static List<FluidTankBlockEntity> collect(Level level,BlockPos start,java.util.function.Predicate<BlockPos> visible,boolean[] gap) {
         if(!visible.test(start)) return List.of();
 		List<FluidTankBlockEntity> found = new ArrayList<>();
 		Set<BlockPos> seen = new HashSet<>();
@@ -49,14 +62,17 @@ public final class TankGroup extends CombinedStorage<FluidVariant, SingleFluidSt
 			found.add(tank);
 			for (Direction direction : Direction.values()) {
 				BlockPos next = pos.relative(direction);
-				if (seen.add(next) && level.isInWorldBounds(next) && level.hasChunkAt(next)
+				if (!seen.add(next) || !level.isInWorldBounds(next)) continue;
+                if(gap!=null && (!level.hasChunkAt(next) || !visible.test(next))) {gap[0]=true;continue;}
+				if (level.hasChunkAt(next)
                         && level.getBlockState(next).getBlock() instanceof FluidTankBlock
                         && io.github.jimbozoomer.jugcraft.finance.ClaimTransfers.allowed(level,pos,next)
-                        && visible.test(next)) {
+                        && (gap!=null || visible.test(next))) {
 					queue.add(next);
 				}
 			}
 		}
+        if(gap!=null && !queue.isEmpty())gap[0]=true;
 		found.sort(Comparator.comparingInt((FluidTankBlockEntity tank) -> tank.getBlockPos().getY())
 				.thenComparingLong(tank -> tank.getBlockPos().asLong()));
 		return found;

@@ -16,7 +16,7 @@ import net.minecraft.world.phys.Vec3;
 record SocketPin(ResourceKey<Level> dimension,MachineBlock block,BlockPos master,Direction front,
                  BlockPos cell,Direction side,String label,String job,boolean output) {
     private static SocketPin active;
-    static void set(SocketPin pin) { active=pin; }
+    static void set(SocketPin pin) { if(pin!=null)PipeTrail.clear();active=pin; }
     static SocketPin get() { return active; }
     private static final int GOLD=0xffffc778,BLUE=0xff70dcff;
     private int color(){return output?GOLD:BLUE;}

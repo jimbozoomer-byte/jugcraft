@@ -1,6 +1,7 @@
 package io.github.jimbozoomer.jugcraft.client;
 
 import io.github.jimbozoomer.jugcraft.machine.LineMeter;
+import io.github.jimbozoomer.jugcraft.machine.PipeWalk;
 import io.github.jimbozoomer.jugcraft.machine.LineMeter.*;
 import io.github.jimbozoomer.jugcraft.machine.LineStation.*;
 import io.github.jimbozoomer.jugcraft.fluid.FluidNetworks;
@@ -29,11 +30,19 @@ public final class LineMeterScreen extends AbstractContainerScreen<LineMeter> im
     private final Key[] modes=new Key[4],outlets=new Key[6],tanks=new Key[5];
     private int first=-1;
     private BlockPos selectedTank;
-    private Key ports,stores,sent,up,down;
+    private Key ports,stores,sent,up,down,trace,prevEnd,nextEnd,mark,back;
+    private PipeWalk.Report walk;
+    private int end;
+    private int pending=-1;
     private final Key[] rows=new Key[6];
 
     static void register() {
         MenuScreens.register(LineMeter.TYPE,LineMeterScreen::new);
+        ClientPlayNetworking.registerGlobalReceiver(PipeWalk.Report.ID,(report,ctx)->{
+            if(ctx.client().gui.screen() instanceof LineMeterScreen s && s.menu.containerId==report.menu()
+                    && report.face().ordinal()==s.pending && s.face==s.pending && s.menu.latest()!=null
+                    && s.menu.latest().pos().equals(report.start()))s.receive(report);
+        });
         ClientPlayNetworking.registerGlobalReceiver(Update.ID,(sample,ctx)->{
             var p=ctx.client().player;
             if (p!=null && p.containerMenu instanceof LineMeter menu) menu.accept(sample);
@@ -91,12 +100,22 @@ public final class LineMeterScreen extends AbstractContainerScreen<LineMeter> im
         for(int i=0;i<6;i++) {
             int n=i;
             rows[i]=key(8,95+20*i,111,19,"",()->{
-                if (graph) channel=offset+n; else face=n;
+                if (graph) channel=offset+n; else if(face!=n){face=n;walk=null;pending=-1;}
                 sync();
             });
         }
         up=key(127,195,20,17,"<",()->{offset=Math.max(0,offset-6);channel=offset;sync();});
         down=key(150,195,20,17,">",()->{offset+=6;channel=offset;sync();});
+        trace=key(225,97,77,16,"Trace fluid",()->{pending=face;command(PipeWalk.FIRST+face);});
+        prevEnd=key(131,194,18,17,"<",()->{if(end>0)end--;sync();});
+        nextEnd=key(152,194,18,17,">",()->{if(walk!=null && end+1<walk.ends().size())end++;sync();});
+        mark=key(174,194,75,17,"Pin route",()->{
+            if(walk==null)return;
+            var e=walk.ends().get(end);
+            if(PipeTrail.marked(walk,e))PipeTrail.clear();else PipeTrail.pin(minecraft.level,walk,e);
+            sync();
+        });
+        back=key(253,194,49,17,"Back",()->{walk=null;pending=-1;sync();});
         initStation();
         sync();
     }
@@ -112,6 +131,17 @@ public final class LineMeterScreen extends AbstractContainerScreen<LineMeter> im
         flow&=sent.active;
         sent.selected=flow;
         ports.selected=!overview && !graph && !flow;
+        trace.visible=ports.selected && s!=null;
+        boolean walking=trace.visible && walk!=null;
+        trace.describe(walking?"Refresh":"Trace fluid","Check one outgoing fluid path from this face. Readings are snapshots. Refresh after a change.");
+        prevEnd.visible=nextEnd.visible=mark.visible=back.visible=walking;
+        if(walking) {
+            var e=walk.ends().get(end);
+            prevEnd.active=end>0;
+            nextEnd.active=end+1<walk.ends().size();
+            mark.active=!e.steps().isEmpty();
+            mark.describe(PipeTrail.marked(walk,e)?"Unpin":"Pin route",e.detail()+"\nHold the Workshop Diagnostic Probe to follow the arrows. Use it in air to clear.");
+        }
         stores.selected=graph;
         up.visible=down.visible=graph && s.gauges().size()>6;
         if (graph) {
@@ -180,10 +210,11 @@ public final class LineMeterScreen extends AbstractContainerScreen<LineMeter> im
         else if(overview && s.station() instanceof Exchange e) drawConversion(g,s,e);
         else if (flow) transfers(g,s);
         else if (graph) plot(g,s,mx-leftPos,my-topPos);
+        else if(walk!=null)drawWalk(g);
         else {
             Face f=s.faces().get(face);
             Direction d=Direction.values()[face];
-            line(g,"Here   /   "+name(d),132,101,169,BLUE);
+            line(g,"Here   /   "+name(d),132,101,90,BLUE);
             wrap(g,f.here(),132,114,169,2,WHITE);
             g.fill(132,136,301,137,RULE);
             line(g,f.neighbor()+"   /   "+name(d.getOpposite()),132,142,169,BLUE);
@@ -191,6 +222,39 @@ public final class LineMeterScreen extends AbstractContainerScreen<LineMeter> im
             wrap(g,f.tip(),132,178,169,3,GREEN);
         }
     }
+    private void receive(PipeWalk.Report report) {
+        pending=-1;
+        var previous=walk;
+        var old=previous==null?null:previous.ends().get(end);
+        var pin=PipeTrail.get();
+        if(pin!=null && pin.report.start().equals(report.start()) && pin.report.face()==report.face()) {
+            previous=pin.report;
+            old=pin.end;
+        }
+        walk=report;
+        end=0;
+        boolean pinned=old!=null && PipeTrail.marked(previous,old);
+        if(pinned)PipeTrail.clear();
+        if(old!=null)for(int i=0;i<walk.ends().size();i++) {
+            var e=walk.ends().get(i);
+            if(e.steps().equals(old.steps()) && e.name().equals(old.name())) {
+                end=i;
+                if(pinned)PipeTrail.pin(minecraft.level,walk,e);
+                break;
+            }
+        }
+        sync();
+    }
+    private void drawWalk(GuiGraphicsExtractor g) {
+        var e=walk.ends().get(end);
+        int color=PipeTrail.color(e.state());
+        line(g,name(walk.face())+"   "+(end+1)+" / "+walk.ends().size(),132,101,90,BLUE);
+        line(g,PipeTrail.status(e.state())+"   ·   "+e.name(),132,118,170,color);
+        line(g,e.last(walk.start()).toShortString()+"   /   "+e.steps().size()+" blocks",132,131,170,WHITE);
+        wrap(g,e.detail(),132,144,170,3,WHITE);
+        line(g,(walk.partial()?"Partial scan":"Known outlets")+"   ·   "+PipeTrail.age(minecraft.level,walk)+"s ago",132,180,170,walk.partial()?GOLD:DIM);
+    }
+
     private void drawConversion(GuiGraphicsExtractor g,Sample s,Exchange e) {
         var k=e.kind();
         long age=e.lastTick()<0?0:Math.max(0,s.tick()-e.lastTick());

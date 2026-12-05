@@ -129,6 +129,11 @@ public final class FactoryLoadGameTests {
                 charge(p.west(),300000);
                 // Use the same four stationary observers for every run. Only the number reading changes.
                 var v=i==0?owner:TestPlayers.mock(h);
+                if(i==0 && denied) {
+                    var trace=PipeWalk.read(v,p,Direction.EAST,7);
+                    h.assertTrue(trace.partial() && trace.ends().size()==1 && trace.ends().getFirst().steps().isEmpty()
+                            && trace.ends().getFirst().state()==PipeWalk.State.CHECK,"No reading or path into the other plot");
+                }
                 people.add(v);
                 v.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,ItemStack.EMPTY);
                 double dx=(i-1.5)*.32;

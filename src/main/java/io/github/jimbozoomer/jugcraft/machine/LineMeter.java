@@ -138,6 +138,7 @@ public final class LineMeter extends AbstractContainerMenu {
                 new MenuType<>((id,inventory)->new LineMeter(id,null,null,false),FeatureFlags.DEFAULT_FLAGS));
         net.fabricmc.fabric.api.event.lifecycle.v1.ServerLevelEvents.UNLOAD.register((server,level)->LineDispatch.unload(level));
         PayloadTypeRegistry.clientboundPlay().register(Update.ID,Update.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(PipeWalk.Report.ID,PipeWalk.Report.CODEC);
         UseBlockCallback.EVENT.register((player,level,hand,hit)->{
             if (hand!=InteractionHand.MAIN_HAND || !player.isShiftKeyDown() || !player.getMainHandItem().is(FactoryDiagnostics.DEBUGGER)
                     || !level.hasChunkAt(hit.getBlockPos()) || !LineSurvey.supported(level,hit.getBlockPos())) return InteractionResult.PASS;
@@ -203,6 +204,12 @@ public final class LineMeter extends AbstractContainerMenu {
                 && world.getBlockState(target.getBlockPos()).is(original) && controller==LineSurvey.controller(world,target.getBlockPos());
     }
     @Override public boolean clickMenuButton(Player p,int id) {
+        if(id>=PipeWalk.FIRST && id<PipeWalk.FIRST+6) {
+            if(viewer==null || p!=viewer || viewer.containerMenu!=this || !stillValid(viewer)
+                    || !RateGate.allow(viewer,"pipe_walk",8))return false;
+            ServerPlayNetworking.send(viewer,PipeWalk.read(viewer,target.getBlockPos(),Direction.values()[id-PipeWalk.FIRST],containerId));
+            return true;
+        }
         if(!direct || viewer==null || p!=viewer || viewer.containerMenu!=this || !stillValid(viewer)
                 || !viewer.mayBuild() || !(controller instanceof ElectricPumpBlockEntity pump)
                 || !RateGate.allow(viewer,"pump_controls",2)) return false;

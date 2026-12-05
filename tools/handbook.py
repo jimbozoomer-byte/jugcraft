@@ -1283,6 +1283,10 @@ def build():
                 "Suppose a step makes three plates and you need two. A later step can use the spare. Earlier moves the selected branch ahead of its neighbor so you control which step gets first choice.",
                 "Only guaranteed output counts. For interchangeable materials, select a source or pick Exact only in Use stock to draw that variant. Tools and retained liquid stay set aside.",
                 "Gather lists the shortfall. Balance shows how much of each store was used and what extra production remains. Run order starts with dependencies."]},
+            {"title": "Walk a fluid line", "icon": f"{MOD}:bronze_fluid_pipe", "text": [
+                "Open a pump or sneak and use a Workshop Diagnostic Probe on a processor outlet. Choose Connections, the outgoing face and Trace fluid. The arrows below the reading page through destinations.",
+                "Pin route and hold the probe. Follow blue arrows to the framed joint. Red means blocked, green means space, amber needs checking. The reading has a timestamp. Use the probe in air to clear it.",
+                "Refresh after changes. Scans stop at inaccessible edges and cover up to 48 pipes and 12 results. They check known receivers. Check power, priorities, other mods and actual flow separately under Sent here."]},
             {"title": "Reuse a machine", "icon": f"{MOD}:pulverizer", "text": [
                 "The Pulverizer covers ordinary Crusher jobs. Compare the two on ore. Some inputs make different products.",
                 "The Metal Press can flatten spare casings in pairs and laminate several dense plates in nines. Keep the Compressor for dense steel and lead, storage blocks and high compression.",
