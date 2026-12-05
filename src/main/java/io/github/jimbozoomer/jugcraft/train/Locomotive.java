@@ -70,6 +70,7 @@ public class Locomotive extends TrainCar {
 	private static final EntityDataAccessor<Integer> NOTCH = SynchedEntityData.defineId(Locomotive.class, EntityDataSerializers.INT);
 
 	private final List<UUID> cars = new ArrayList<>();
+	private final StationCall station = new StationCall();
 	private double speed;
 	private int fuel;
 	private int burnTicks;
@@ -190,7 +191,8 @@ public class Locomotive extends TrainCar {
 			rate = BRAKING; // Reversing: brake to a stand first.
 		}
 		speed = speed < target ? Math.min(target, speed + rate) : Math.max(target, speed - rate);
-		if (Math.abs(speed) > 1.0E-4) {
+		speed = station.limit(level, this, speed);
+		if (Math.abs(speed) > 1.0E-6) {
 			double moved = run(level, speed);
 			if (Math.abs(moved) < Math.abs(speed) - 1.0E-6) {
 				speed = 0;
@@ -202,8 +204,9 @@ public class Locomotive extends TrainCar {
 		} else {
 			speed = 0;
 		}
+		if (station.arrived(level, this)) speed = 0;
 		entityData.set(NOTCH, notch);
-		if (notch != 0 && fuel > 0 && ++burnTicks >= 20) {
+		if (notch != 0 && fuel > 0 && (speed != 0 || station.message().isEmpty()) && ++burnTicks >= 20) {
 			burnTicks = 0;
 			fuel = Math.max(0, fuel - FUEL_PER_NOTCH_SECOND * Math.abs(notch));
 			if (fuel == 0 && driver instanceof Player player) {
@@ -211,7 +214,7 @@ public class Locomotive extends TrainCar {
 			}
 		}
 		if (driver instanceof Player player && (tickCount % 40 == 0 || speed != 0 && tickCount % 10 == 0)) {
-			player.sendOverlayMessage(status());
+			player.sendOverlayMessage(station.message().isEmpty() ? status() : Component.literal(station.message()));
 		}
 		if (Math.abs(speed) > 0.02 && tickCount % 10 == 0) {
 			level.playSound(null, getX(), getY(), getZ(), SoundEvents.MINECART_RIDING, SoundSource.NEUTRAL, 0.5F, 0.6F);
@@ -360,6 +363,7 @@ public class Locomotive extends TrainCar {
 	@Override
 	protected void readAdditionalSaveData(ValueInput input) {
 		super.readAdditionalSaveData(input);
+		station.read(input);
 		cars.clear();
 		cars.addAll(input.read("cars", UUIDUtil.CODEC.listOf()).orElse(List.of()));
 		speed = input.getDoubleOr("speed", 0.0);
@@ -370,6 +374,7 @@ public class Locomotive extends TrainCar {
 	@Override
 	protected void addAdditionalSaveData(ValueOutput output) {
 		super.addAdditionalSaveData(output);
+		station.save(output);
 		output.store("cars", UUIDUtil.CODEC.listOf(), List.copyOf(cars));
 		output.putDouble("speed", speed);
 		output.putInt("fuel", fuel);

@@ -5396,6 +5396,21 @@
     "jugcraft:tidal_cleat",
     "jugcraft:tidal_catch",
     "jugcraft:tidal_sextant",
-    "jugcraft:tidal_scope"
+    "jugcraft:tidal_scope",
+    "jugcraft:railway_station_bed",
+    "jugcraft:railway_signal",
+    "jugcraft:railway_board",
+    "jugcraft:railway_loader",
+    "jugcraft:railway_unloader",
+    "jugcraft:railway_clock",
+    "jugcraft:railway_postbox",
+    "jugcraft:railway_desk_bell",
+    "jugcraft:railway_column",
+    "jugcraft:railway_truss",
+    "jugcraft:railway_roof",
+    "jugcraft:railway_lamp",
+    "jugcraft:railway_pendant",
+    "jugcraft:railway_edge",
+    "jugcraft:railway_slate"
   ]
 }

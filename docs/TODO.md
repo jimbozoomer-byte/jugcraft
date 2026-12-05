@@ -1,6 +1,8 @@
 # Jugcraft TODO
 
-## December 4 — Field guide, farms and tide power
+## December 4 — Field guide, farms, tide power and travel
+
+- [x] [Railway stations](features/railway-stations.md) with boarding, timetables, redstone holds, wagon transfers and 47 placeable pieces.
 
 - [x] [Harbor Tideworks](features/harbor-tideworks.md) adds the working tidal generator, eight-day almanac, comparator gauge, high-water bell and 41 matching harbor pieces.
 
@@ -1246,7 +1248,8 @@ Owner-requested 7 October 2026. Independent briefs: [industrial chemistry and fu
 
 - [x] The train framework: a diesel locomotive, a passenger coach, a cargo wagon and the Coupler, on any rails ([trains.md](features/trains.md)). Implemented; CI pending, not yet played in a client.
 - [ ] The armoured train on the framework: an armoured locomotive and a turret car reusing the Landship's cannon ([raiders.md](features/raiders.md), idea 4).
-- [ ] Later, if wanted: signals and stations, timetables, a goods loader, longer curves.
+- [x] [Signals, stations, timetables and goods loading](features/railway-stations.md) for Jugcraft trains.
+- [ ] Longer curves remain a possible extension.
 
 ## Reference gallery
 

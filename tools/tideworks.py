@@ -1,10 +1,8 @@
 """Tideworks. Original harbor joinery and hand-charted instrument faces. Coordinates face north."""
-import json
 import math
 from PIL import Image, ImageDraw
 from home_art import box, color, model, noise, paint, panel, stamp
 from blush_art import bar as b, disk
-from winter_fair import bounds
 
 def beam(x,y,z,w,h,d,mat,axis,angle):
     # Every piece is centered, so quarter turns only exchange its dimensions.
@@ -475,56 +473,17 @@ def generate(write,assets,data):
     art.mkdir(parents=True,exist_ok=True)
     for name,img in textures().items():img.save(art/(name+".png"))
     write(art/"tide_turning.png.mcmeta",{"animation":{"frametime":3}})
-    lang_path=assets/"lang/en_us.json"
-    lang=json.loads(lang_path.read_bytes())
-    defs=[]
-    tags={}
-    gate=[{"condition":"jugcraft:feature_enabled","feature":"machines"}]
-    for key,title,recipe,kind,build in LIST:
-        name="tidal_"+key
-        filename=name+".json"
-        item="jugcraft:"+name
-        parts=build()
-        lang["block.jugcraft."+name]=title
-        defs.append(dict(id=name,kind=kind,box=bounds(parts)))
-        tool="pickaxe" if kind in ("station","dial","bell","iron","beacon") else "axe"
-        if kind!="flag":tags.setdefault(tool,[]).append(item)
-        def save(suffix,elements):
-            loc="block/home/"+name+suffix
-            obj=model(elements,W)
-            if kind=="boards":obj["textures"]["particle"]="jugcraft:block/home/tide_"+key
-            write(assets/("models/"+loc+".json"),obj)
-            return "jugcraft:"+loc
-        base=save("",parts)
-        states={}
-        def facing(suffix,loc):
-            for i,d in enumerate(("north","east","south","west")):
-                states["facing="+d+suffix]={"model":loc,"y":90*i}
-        if kind=="boards":states[""]={"model":base}
-        elif kind=="dial":
-            for current in (False,True):
-                for n in range(16):
-                    loc=base if n==0 and not current else save(("_gold_" if current else "_blue_")+str(n),gauge(n,current))
-                    facing(",reading="+str(n)+",current="+str(current).lower(),loc)
-        elif kind in ("station","bell"):
-            facing(",lit=false",base)
-            facing(",lit=true",save("_lit",(engine if kind=="station" else bell)(True)))
-        else:facing("",base)
-        write(assets/"blockstates"/filename,{"variants":states})
-        write(assets/"items"/filename,{"model":{"type":"minecraft:model","model":base}})
-        write(data/"loot_table/blocks"/filename,{"type":"minecraft:block","pools":[{"rolls":1,
-            "condition":{"type":"minecraft:survives_explosion"},"entries":[{"type":"minecraft:item","name":item}]}]})
-        ingredients=["jugcraft:"+s[1:] if s.startswith("@") else "minecraft:"+s for s in recipe.split()]
-        write(data/"recipe"/filename,{"type":"minecraft:crafting_shapeless","category":"misc",
-            "fabric:load_conditions":gate,"ingredients":ingredients,"result":{"id":item,"count":4 if kind=="boards" else 1}})
-        write(data/"advancement/recipes/misc"/filename,{"parent":"minecraft:recipes/root","fabric:load_conditions":gate,
-            "criteria":{"material":{"trigger":"minecraft:inventory_changed","conditions":{"items":[{"items":ingredients[0]}]}}},
-            "rewards":{"recipes":[item]}})
-    assert len(defs)==len(names())
-    for tool,items in tags.items():
-        path=data.parent/("minecraft/tags/block/mineable/"+tool+".json")
-        tag=json.loads(path.read_bytes())
-        tag["values"]=[v for v in tag["values"] if v not in items]+items
-        write(path,tag)
-    write(data/"tideworks.json",defs)
-    write(lang_path,lang)
+    import transport_sets
+    transport_sets.generate(write,assets,data,LIST,"tidal_","tideworks",variants)
+
+def variants(key,kind,states,facing,base,save):
+    if kind=="boards":states[""]={"model":base}
+    elif kind=="dial":
+        for current in (False,True):
+            for n in range(16):
+                loc=base if n==0 and not current else save(("_gold_" if current else "_blue_")+str(n),gauge(n,current))
+                facing(",reading="+str(n)+",current="+str(current).lower(),loc)
+    elif kind in ("station","bell"):
+        facing(",lit=false",base)
+        facing(",lit=true",save("_lit",(engine if kind=="station" else bell)(True)))
+    else:facing("",base)

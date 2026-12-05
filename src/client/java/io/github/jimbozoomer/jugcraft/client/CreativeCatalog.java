@@ -90,6 +90,15 @@ public final class CreativeCatalog {
                 if (path.endsWith("_weave")) groups.add(Group.BUILD);
                 else groups.add(Group.HOME);
             }
+            if (path.startsWith("railway_")) {
+                keys.append(" train railroad station platform depot rail travel timetable");
+                groups.add(Group.BUILD);
+                groups.add(Group.TRAVEL);
+                if (Set.of("railway_station_bed","railway_signal","railway_loader","railway_unloader","railway_board","railway_clock").contains(path))
+                    groups.add(Group.TECH);
+                else groups.add(Group.HOME);
+                if (path.equals("railway_lamp") || path.equals("railway_pendant")) groups.add(Group.LIGHT);
+            }
             if (path.startsWith("tidal_")) {
                 keys.append(" harbor harbour coast nautical maritime dock pier seaside tideworks");
                 groups.add(Group.BUILD);

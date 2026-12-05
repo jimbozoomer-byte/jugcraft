@@ -602,7 +602,7 @@ public final class HomeInteriors {
                 ? InteractionResult.PASS : InteractionResult.SUCCESS;
     }
 
-    static final class Chair extends FacingDecorationBlock implements Seat.Sittable {
+    static class Chair extends FacingDecorationBlock implements Seat.Sittable {
         private final double height;
 
         Chair(Properties p, double height, double[]... boxes) {

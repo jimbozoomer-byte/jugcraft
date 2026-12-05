@@ -1,0 +1,68 @@
+{
+  "variants": {
+    "facing=north,aspect=0": {
+      "model": "jugcraft:block/home/railway_signal",
+      "y": 0
+    },
+    "facing=east,aspect=0": {
+      "model": "jugcraft:block/home/railway_signal",
+      "y": 90
+    },
+    "facing=south,aspect=0": {
+      "model": "jugcraft:block/home/railway_signal",
+      "y": 180
+    },
+    "facing=west,aspect=0": {
+      "model": "jugcraft:block/home/railway_signal",
+      "y": 270
+    },
+    "facing=north,aspect=1": {
+      "model": "jugcraft:block/home/railway_signal_1",
+      "y": 0
+    },
+    "facing=east,aspect=1": {
+      "model": "jugcraft:block/home/railway_signal_1",
+      "y": 90
+    },
+    "facing=south,aspect=1": {
+      "model": "jugcraft:block/home/railway_signal_1",
+      "y": 180
+    },
+    "facing=west,aspect=1": {
+      "model": "jugcraft:block/home/railway_signal_1",
+      "y": 270
+    },
+    "facing=north,aspect=2": {
+      "model": "jugcraft:block/home/railway_signal_2",
+      "y": 0
+    },
+    "facing=east,aspect=2": {
+      "model": "jugcraft:block/home/railway_signal_2",
+      "y": 90
+    },
+    "facing=south,aspect=2": {
+      "model": "jugcraft:block/home/railway_signal_2",
+      "y": 180
+    },
+    "facing=west,aspect=2": {
+      "model": "jugcraft:block/home/railway_signal_2",
+      "y": 270
+    },
+    "facing=north,aspect=3": {
+      "model": "jugcraft:block/home/railway_signal_3",
+      "y": 0
+    },
+    "facing=east,aspect=3": {
+      "model": "jugcraft:block/home/railway_signal_3",
+      "y": 90
+    },
+    "facing=south,aspect=3": {
+      "model": "jugcraft:block/home/railway_signal_3",
+      "y": 180
+    },
+    "facing=west,aspect=3": {
+      "model": "jugcraft:block/home/railway_signal_3",
+      "y": 270
+    }
+  }
+}

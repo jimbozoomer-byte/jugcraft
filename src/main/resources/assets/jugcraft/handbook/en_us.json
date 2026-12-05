@@ -7479,6 +7479,232 @@
           ]
         }
       ]
+    },
+    {
+      "title": "Railway Stations",
+      "icon": "jugcraft:railway_station_bed",
+      "pages": [
+        {
+          "title": "Make a stop",
+          "icon": "jugcraft:railway_station_bed",
+          "text": [
+            "Put a Railway Station Bed directly under a level rail. Use its side with an empty hand to name the stop and set boarding time. A moving locomotive stops here from either direction. Give it a straight approach.",
+            "The default is ten seconds, then automatic departure. A parked engine still needs a driver. Set boarding to signal only for a through line. Power the bed to hold traffic."
+          ]
+        },
+        {
+          "title": "Set departures",
+          "icon": "jugcraft:railway_board",
+          "text": [
+            "Choose a service interval and the first departure by quarter hour. Trains wait for boarding to finish and the next matching world time. With a frozen sky, use on demand.",
+            "Put a board or signal one to four blocks directly north, east, south or west of the bed, at rail height or one block higher. Keep the nearest stop unambiguous. Use either to read or edit the schedule."
+          ]
+        },
+        {
+          "title": "Read the platform",
+          "icon": "jugcraft:railway_signal",
+          "text": [
+            "Dark means there is no usable connection. Green means clear, amber means boarding and red means hold. These show the local stop only. Leave room between trains.",
+            "The wall clock follows world time in quarter hours. Use it for the exact railway time. Set a matching clock over each platform."
+          ]
+        },
+        {
+          "title": "Move goods",
+          "icon": "jugcraft:railway_loader",
+          "text": [
+            "Crouch and use either freight machine on a cargo wagon to allow automatic transfers. Repeat to turn them off. Align the stopped wagon two blocks in front of the machine. Place the machine at rail height or one higher.",
+            "Put storage against the back. Green loads the wagon. Red unloads it. Allow a second per sixteen items and extra time for mixed goods. Power pauses the machine."
+          ]
+        },
+        {
+          "title": "Sort deliveries",
+          "icon": "jugcraft:railway_unloader",
+          "text": [
+            "Use an item on the machine to filter by item type. Crouch with an empty hand to clear. Check the setting with an empty hand. Leave room in the destination.",
+            "Position each machine for the wagon when the engine sits over the bed. Test with a few items before setting a timetable."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:railway_bench",
+              "label": "Connecting Station Bench"
+            },
+            {
+              "item": "jugcraft:railway_clock",
+              "label": "Brass Station Clock"
+            },
+            {
+              "item": "jugcraft:railway_cases",
+              "label": "Stacked Travel Cases"
+            },
+            {
+              "item": "jugcraft:railway_suitcase",
+              "label": "Leather Suitcase"
+            },
+            {
+              "item": "jugcraft:railway_hatbox",
+              "label": "Mint Hatbox"
+            },
+            {
+              "item": "jugcraft:railway_trolley",
+              "label": "Porter's Luggage Trolley"
+            },
+            {
+              "item": "jugcraft:railway_parcels",
+              "label": "Express Parcels"
+            },
+            {
+              "item": "jugcraft:railway_cap",
+              "label": "Stationmaster's Cap"
+            },
+            {
+              "item": "jugcraft:railway_tickets",
+              "label": "Ticket Roll and Punch"
+            },
+            {
+              "item": "jugcraft:railway_counter",
+              "label": "Ticket Counter"
+            },
+            {
+              "item": "jugcraft:railway_grille",
+              "label": "Brass Ticket Grille"
+            },
+            {
+              "item": "jugcraft:railway_scale",
+              "label": "Parcel Scale"
+            },
+            {
+              "item": "jugcraft:railway_news",
+              "label": "Station News Rack"
+            },
+            {
+              "item": "jugcraft:railway_sacks",
+              "label": "Railway Mail Sacks"
+            },
+            {
+              "item": "jugcraft:railway_postbox",
+              "label": "Scarlet Platform Postbox"
+            },
+            {
+              "item": "jugcraft:railway_desk_bell",
+              "label": "Brass Counter Bell"
+            },
+            {
+              "item": "jugcraft:railway_column",
+              "label": "Platform Canopy Column"
+            },
+            {
+              "item": "jugcraft:railway_truss",
+              "label": "Platform Canopy Truss"
+            },
+            {
+              "item": "jugcraft:railway_roof",
+              "label": "Mint Standing Seam Canopy"
+            },
+            {
+              "item": "jugcraft:railway_lamp",
+              "label": "Platform Post Lamp"
+            },
+            {
+              "item": "jugcraft:railway_pendant",
+              "label": "Hanging Platform Lamp"
+            }
+          ]
+        },
+        {
+          "title": "Furnish a station",
+          "icon": "jugcraft:railway_bench",
+          "text": [
+            "Join benches facing the same way. Raise green columns under trusses and mint roofing. Mark the boarding side with yellow edging. Hang numbered signs and a pair of lamps above each exit.",
+            "Make a ticket window with a counter and grille. Give the parcels office a trolley, scales and mail sacks. Tickets, mail, luggage and posters are scenery."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:railway_edge",
+              "label": "Yellow Line Platform Edge"
+            },
+            {
+              "item": "jugcraft:railway_slate",
+              "label": "Platform Slate Setts"
+            },
+            {
+              "item": "jugcraft:railway_cream",
+              "label": "Clotted Cream Matchboard"
+            },
+            {
+              "item": "jugcraft:railway_green",
+              "label": "Station Green Matchboard"
+            },
+            {
+              "item": "jugcraft:railway_red",
+              "label": "Carriage Red Matchboard"
+            },
+            {
+              "item": "jugcraft:railway_sign_1",
+              "label": "Platform 1 Enamel Sign"
+            },
+            {
+              "item": "jugcraft:railway_sign_2",
+              "label": "Platform 2 Enamel Sign"
+            },
+            {
+              "item": "jugcraft:railway_sign_3",
+              "label": "Platform 3 Enamel Sign"
+            },
+            {
+              "item": "jugcraft:railway_sign_4",
+              "label": "Platform 4 Enamel Sign"
+            },
+            {
+              "item": "jugcraft:railway_sign_5",
+              "label": "Platform 5 Enamel Sign"
+            },
+            {
+              "item": "jugcraft:railway_sign_6",
+              "label": "Platform 6 Enamel Sign"
+            },
+            {
+              "item": "jugcraft:railway_sign_exit",
+              "label": "Exit Enamel Sign"
+            },
+            {
+              "item": "jugcraft:railway_sign_mail",
+              "label": "Mail Enamel Sign"
+            },
+            {
+              "item": "jugcraft:railway_sign_express",
+              "label": "Express Enamel Sign"
+            },
+            {
+              "item": "jugcraft:railway_sign_tickets",
+              "label": "Tickets Enamel Sign"
+            },
+            {
+              "item": "jugcraft:railway_sign_cafe",
+              "label": "Cafe Enamel Sign"
+            },
+            {
+              "item": "jugcraft:railway_sign_local",
+              "label": "Local Enamel Sign"
+            },
+            {
+              "item": "jugcraft:railway_poster_alpine",
+              "label": "Meridian Peaks Travel Poster"
+            },
+            {
+              "item": "jugcraft:railway_poster_hollow",
+              "label": "The Hollow Travel Poster"
+            },
+            {
+              "item": "jugcraft:railway_poster_harbor",
+              "label": "Harbor Crossing Travel Poster"
+            },
+            {
+              "item": "jugcraft:railway_poster_express",
+              "label": "Winter Express Travel Poster"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

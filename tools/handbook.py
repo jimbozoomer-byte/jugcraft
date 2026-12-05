@@ -1301,4 +1301,6 @@ def build():
     chapters.append(winter_fair.chapter())
     import tideworks
     chapters.append(tideworks.chapter())
+    import railway_station
+    chapters.append(railway_station.chapter())
     return {"chapters": chapters}

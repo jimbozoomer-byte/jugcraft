@@ -1,0 +1,68 @@
+{
+  "variants": {
+    "facing=north,clockwise=false,counterclockwise=false": {
+      "model": "jugcraft:block/home/railway_bench",
+      "y": 0
+    },
+    "facing=east,clockwise=false,counterclockwise=false": {
+      "model": "jugcraft:block/home/railway_bench",
+      "y": 90
+    },
+    "facing=south,clockwise=false,counterclockwise=false": {
+      "model": "jugcraft:block/home/railway_bench",
+      "y": 180
+    },
+    "facing=west,clockwise=false,counterclockwise=false": {
+      "model": "jugcraft:block/home/railway_bench",
+      "y": 270
+    },
+    "facing=north,clockwise=false,counterclockwise=true": {
+      "model": "jugcraft:block/home/railway_bench_01",
+      "y": 0
+    },
+    "facing=east,clockwise=false,counterclockwise=true": {
+      "model": "jugcraft:block/home/railway_bench_01",
+      "y": 90
+    },
+    "facing=south,clockwise=false,counterclockwise=true": {
+      "model": "jugcraft:block/home/railway_bench_01",
+      "y": 180
+    },
+    "facing=west,clockwise=false,counterclockwise=true": {
+      "model": "jugcraft:block/home/railway_bench_01",
+      "y": 270
+    },
+    "facing=north,clockwise=true,counterclockwise=false": {
+      "model": "jugcraft:block/home/railway_bench_10",
+      "y": 0
+    },
+    "facing=east,clockwise=true,counterclockwise=false": {
+      "model": "jugcraft:block/home/railway_bench_10",
+      "y": 90
+    },
+    "facing=south,clockwise=true,counterclockwise=false": {
+      "model": "jugcraft:block/home/railway_bench_10",
+      "y": 180
+    },
+    "facing=west,clockwise=true,counterclockwise=false": {
+      "model": "jugcraft:block/home/railway_bench_10",
+      "y": 270
+    },
+    "facing=north,clockwise=true,counterclockwise=true": {
+      "model": "jugcraft:block/home/railway_bench_11",
+      "y": 0
+    },
+    "facing=east,clockwise=true,counterclockwise=true": {
+      "model": "jugcraft:block/home/railway_bench_11",
+      "y": 90
+    },
+    "facing=south,clockwise=true,counterclockwise=true": {
+      "model": "jugcraft:block/home/railway_bench_11",
+      "y": 180
+    },
+    "facing=west,clockwise=true,counterclockwise=true": {
+      "model": "jugcraft:block/home/railway_bench_11",
+      "y": 270
+    }
+  }
+}
