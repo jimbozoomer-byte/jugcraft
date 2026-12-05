@@ -50,7 +50,7 @@ public final class PowerWalk {
         if(ends.size()>=PipeWalk.RESULTS-1) {partial=true;return;}
         var steps=new ArrayList<>(path(from));
         if(last!=null)steps.add(last);
-        ends.add(new End(state,title,hint,List.copyOf(steps)));
+        ends.add(End.straight(state,title,hint,List.copyOf(steps)));
     }
     private void rate(BlockPos pos,long amount) {
         if(smallest==null || amount<limit) {limit=amount;smallest=pos;}
@@ -100,7 +100,7 @@ public final class PowerWalk {
             for(var side:Direction.values())visit(p,side);
         }
         if(ends.isEmpty())say(start,null,State.CHECK,"No mapped receiver","Check the cable end, loaded chunks, permissions and receiving face.");
-        if(smallest!=null) ends.add(new End(State.CHECK,"Lowest cable seen",
+        if(smallest!=null) ends.add(End.straight(State.CHECK,"Lowest cable seen",
                 limit+" JE/t per push here. Even a side branch can limit the network. Compare Sent under load.",path(smallest)));
     }
 

@@ -33,6 +33,7 @@ public final class LineSurvey {
 
     static boolean supported(Level l,BlockPos p) {
         Block b=l.getBlockState(p).getBlock();
+        if (b instanceof FlywheelBlock || b instanceof SteamEngineBlock || b instanceof HandCrankBlock) return true;
         if (ItemWalk.supports(b) || b instanceof MachineBlock || b instanceof CableBlock || b instanceof FluidPipeBlock || b instanceof ShaftBlock || b instanceof GearboxBlock) return true;
         var node=l.getBlockEntity(p);
         return Conversion.of(node)!=null || node instanceof IndustrialHeat.Node || node instanceof ElectricPumpBlockEntity || node instanceof FluidTankBlockEntity;
@@ -132,8 +133,17 @@ public final class LineSurvey {
             advise(cable.conducts(s)?"Cable open":"Cable closed", "Local limit "+cable.transferRate(s)+" JE/t. Inspect both ends for source direction, reserve and demand.");
         } else if (s.getBlock() instanceof FluidPipeBlock pipe) {
             advise(pipe.carries(s)?"Pipe open":"Pipe closed", "Local limit "+pipe.transferRate()/MB+" mB per tick per push. Check valve direction and the receiving tank.");
+        } else if (node instanceof FlywheelBlockEntity wheel) {
+            gauge("Stored rotation","KE",wheel.stored(),FlywheelBlockEntity.CAPACITY);
+            advise("Flywheel","The marked face sends stored rotation. Feed any other face. Some work is lost to friction.");
+        } else if (s.getBlock() instanceof SteamEngineBlock) {
+            advise("Steam engine","Trace the rear shaft under Connections. Check fuel, water and room at the receiver.");
+        } else if (s.getBlock() instanceof HandCrankBlock) {
+            advise("Hand crank","Follow the output under Connections. Turn the crank and compare the receiver before and after.");
         } else if (ItemWalk.supports(s.getBlock())) {
             advise("Follow an item","Hold a sample off hand. In Connections choose an output, then Items. You keep the sample.");
+        } else if (node instanceof BeltPulleyBlockEntity pulley) {
+            advise(pulley.link()==null?"Unlinked pulley":"Belt pulley","Trace from the drive to include the belt. Starting here checks the selected axle end.");
         } else if (s.getBlock() instanceof GearboxBlock) {
             advise("Gearbox","All six faces can turn or branch a shaft line. A receiver must have room for work.");
         } else if (s.getBlock() instanceof ShaftBlock) {
@@ -364,6 +374,11 @@ public final class LineSurvey {
         } else if (node instanceof FluidTankBlockEntity) v.channel(LIQUID,true,true);
         else if (s.getBlock() instanceof CableBlock cable && cable.conducts(s)) v.channel(JE,true,true);
         else if (s.getBlock() instanceof FluidPipeBlock pipe && pipe.carries(s)) v.channel(LIQUID,true,true);
+        else if (s.getBlock() instanceof FlywheelBlock) {
+            boolean sends=d==s.getValue(FlywheelBlock.FACING);
+            v.channel(SHAFT,!sends,sends);
+        } else if (s.getBlock() instanceof SteamEngineBlock) v.channel(SHAFT,false,d==s.getValue(SteamEngineBlock.FACING).getOpposite());
+        else if (s.getBlock() instanceof HandCrankBlock) v.channel(SHAFT,false,d==s.getValue(HandCrankBlock.FACING));
         else if (s.getBlock() instanceof GearboxBlock) v.channel(SHAFT,true,true);
         else if (s.getBlock() instanceof ShaftBlock && s.getValue(RotatedPillarBlock.AXIS)==d.getAxis()) v.channel(SHAFT,true,true);
         else if (s.getBlock() instanceof io.github.jimbozoomer.jugcraft.logistics.ItemPipeBlock) v.channel(ITEMS,true,true);
@@ -376,6 +391,10 @@ public final class LineSurvey {
         }
         else if (s.getBlock() instanceof BarrelBlock || s.getBlock() instanceof ChestBlock) v.channel(ITEMS,true,true);
         return v;
+    }
+    static boolean shaftSide(BlockState s,Object node,Direction face,boolean out) {
+        Port v=port(s,node,face);
+        return ((out?v.out:v.in)&SHAFT)!=0;
     }
     static boolean itemSide(BlockState s,Object node,Direction face,boolean out) {
         Port v=port(s,node,face);

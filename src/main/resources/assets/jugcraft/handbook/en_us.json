@@ -2734,6 +2734,7 @@
           "title": "Strain and Redosing",
           "icon": "jugcraft:caffeine_drink",
           "text": [
+            "At 112 strain, waiting with no new effects brings you back to Stable in one to two online minutes. The rate doubles when the last pending or active effect ends. Hover a formulation to see the wait for your current strain separately from the next-use preview. Logging out pauses both clocks.",
             "100 strain is a safe threshold, not a consumption cap. Every new dose immediately adds its full strain cost, including replacements. Strain falls by 6 points per online minute during onset or an active dose, and by 12 per minute when no doses remain active. Long benefits can outlast their strain.",
             "Above 100 through 125: Strained, activity food cost +15% and firearm spread +10%. Above 125 through 150: Overloaded, movement/mining -10%, food cost +25% and spread +20%.",
             "Above 150 through 200: Severe, movement -20%, mining -25%, attack speed -15%, food cost +40% and spread +35%. Above 200: Critical, movement -30%, mining -40%, attack speed -25%, food cost +60% and spread +50%. Matching drug and strain penalties use the stronger value rather than multiplying.",
@@ -6232,6 +6233,15 @@
             "In Connections choose the sending face of a generator, battery or cable and press Power. Page through the results and pin a receiver or the slowest cable.",
             "Even a short side branch can lower the rate. Compare the lowest rating with Sent here under load. Free space and priority describe demand at the instant you checked.",
             "A partial scan can miss slower branches. Move the probe closer. Check reserve, switches and charge at the source before replacing wire. Refresh to inspect the changed line."
+          ]
+        },
+        {
+          "title": "Follow rotation",
+          "icon": "jugcraft:flywheel",
+          "text": [
+            "Start at the drive. Sneak and use the probe. Choose Connections, the sending face and Shaft. A steam engine drives from the back. A crank pushes along its handle axis.",
+            "Straight shafts only pass work along their axis. Fit a gearbox to turn a corner. Pin a load to follow arrows across a linked belt, even on an incline.",
+            "A flywheel takes work on any unmarked side. Its marked face starts a separate line. Trace again there. Some rotation is lost to friction."
           ]
         },
         {

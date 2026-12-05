@@ -28,7 +28,7 @@ final class PipeTrail {
         this.end=end;
         var pos=report.start();
         path.add(pos);
-        for(var d:end.steps()){pos=pos.relative(d);path.add(pos);}
+        for(var d:end.steps()){pos=pos.offset(d);path.add(pos);}
         for(var cell:path)blocks.add(level.hasChunkAt(cell)?level.getBlockState(cell).getBlock():null);
     }
     static void pin(Level l,Report r,End e) {if(!e.steps().isEmpty())active=new PipeTrail(l,r,e);}
@@ -72,9 +72,10 @@ final class PipeTrail {
             int color=last?color(end.state()):0xff79cffa;
             // Four arrows travel just outside the pipe. End frames sit
             // outside the full cube, so a buried run never draws through the wall.
-            Direction d=last?end.steps().getLast():end.steps().get(i);
-            Vec3 n=new Vec3(d.getStepX(),d.getStepY(),d.getStepZ());
-            Vec3 u=d.getAxis().isHorizontal()?new Vec3(0,1,0):new Vec3(0,0,1);
+            Vec3 delta=last?new Vec3(1,0,0):Vec3.atLowerCornerOf(end.steps().get(i));
+            Vec3 n=delta.normalize();
+            Vec3 up=Math.abs(n.y)>.95?new Vec3(0,0,1):new Vec3(0,1,0);
+            Vec3 u=n.cross(up).cross(n).normalize();
             Vec3 v=n.cross(u);
             if(last || i==0){
                 for(Vec3 axis:List.of(n,u,v)){
@@ -86,6 +87,18 @@ final class PipeTrail {
                 }
             }
             if(last)break;
+            if(delta.lengthSqr()>1) {
+                // Put arrows on the belt itself. Only the endpoints are inspected.
+                int count=(int)Math.ceil(delta.length());
+                for(int k=0;k<count;k++) {
+                    Vec3 tip=center.add(delta.scale((k+.75)/count)).add(u.scale(.38));
+                    Vec3 base=tip.subtract(n.scale(.24));
+                    LineOutlines.edge(pose,out,tip,base.add(v.scale(.14)),color,width+1);
+                    LineOutlines.edge(pose,out,tip,base.subtract(v.scale(.14)),color,width+1);
+                    LineOutlines.edge(pose,out,tip,tip.subtract(n.scale(.5)),color,width+1);
+                }
+                continue;
+            }
             for(Vec3 side:List.of(u,u.scale(-1),v,v.scale(-1))){
                 Vec3 tip=center.add(side.scale(.52)).add(n.scale(.21)), across=n.cross(side).scale(.14);
                 Vec3 base=tip.subtract(n.scale(.22));

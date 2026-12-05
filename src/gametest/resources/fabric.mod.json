@@ -934,6 +934,7 @@
       "io.github.jimbozoomer.jugcraft.test.RelayGameTests",
       "io.github.jimbozoomer.jugcraft.test.ItemWalkGameTests",
       "io.github.jimbozoomer.jugcraft.test.PowerWalkGameTests",
+      "io.github.jimbozoomer.jugcraft.test.ShaftWalkGameTests",
       "io.github.jimbozoomer.jugcraft.test.UtilityGameTests",
       "io.github.jimbozoomer.jugcraft.test.SocketGameTests",
       "io.github.jimbozoomer.jugcraft.machine.FactoryLoadGameTests",

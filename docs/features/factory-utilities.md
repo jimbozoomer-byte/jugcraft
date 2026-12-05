@@ -104,3 +104,11 @@ Sneak and use the Workshop Diagnostic Probe, open **Connections**, select the ou
 * A scan is a snapshot with up to 48 network steps or states and 12 findings. A loop can send the same sample through one pipe in different colours. Private or unloaded edges can shorten the report. Missing or unsupported branches can change the real result. The probe never reserves space, moves a sample, opens loot, loads a distant chunk or continuously polls the route.
 
 ItemWalkGameTests and PowerWalkGameTests compare inspection with real deliveries. FactoryLoadGameTests covers denied access. ItemWalkReview visits the controls and world trails. OpenAI Codex (GPT-6), local December follow-up.
+
+## Follow rotation
+
+Choose **Shaft** in Connections. Start at the drive and follow a selected branch through straight shafts, gearboxes and linked pulleys. A steam engine pushes behind its front. A crank pushes along its facing. A pulley inspected on its own starts at the chosen axle end. Begin upstream to include its belt. Arrows span inclined belts in a straight line. A hop counts the whole span once, regardless of length.
+
+A flywheel ends one delivery and starts another. The marked face sends rotation. Check its stored work, then trace again from that face. For unfamiliar loads inspect the local setup. A turning texture alone cannot tell you how much work arrived. The scan checks at most 48 transmission parts and 12 results and applies the same access limits as the other readings. Heat passes between neighbors. Check the touching faces in **Connections** and the heat unit's local reading.
+
+ShaftWalkGameTests compares the report with real delivery across an inclined belt, including a reversed wheel, a full wheel, a misplaced axle and a gearbox corner. The client walkthrough pins the distant wheel. Only the two pulley blocks count as route members along a belt.

@@ -204,11 +204,13 @@ public final class LineMeter extends AbstractContainerMenu {
                 && world.getBlockState(target.getBlockPos()).is(original) && controller==LineSurvey.controller(world,target.getBlockPos());
     }
     @Override public boolean clickMenuButton(Player p,int id) {
-        if(id>=PipeWalk.FIRST && id<PipeWalk.POWER+6) {
+        if(id>=PipeWalk.FIRST && id<PipeWalk.SHAFT+6) {
             if(viewer==null || p!=viewer || viewer.containerMenu!=this || !stillValid(viewer)
                     || !RateGate.allow(viewer,"pipe_walk",8))return false;
             Direction side=Direction.values()[(id-PipeWalk.FIRST)%6];
-            ServerPlayNetworking.send(viewer,id>=PipeWalk.POWER
+            ServerPlayNetworking.send(viewer,id>=PipeWalk.SHAFT
+                    ? ShaftWalk.read(viewer,target.getBlockPos(),side,containerId)
+                    : id>=PipeWalk.POWER
                     ? PowerWalk.read(viewer,target.getBlockPos(),side,containerId)
                     : id>=PipeWalk.ITEMS
                     ? ItemWalk.read(viewer,target.getBlockPos(),side,containerId)

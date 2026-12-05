@@ -30,7 +30,7 @@ public final class LineMeterScreen extends AbstractContainerScreen<LineMeter> im
     private final Key[] modes=new Key[4],outlets=new Key[6],tanks=new Key[5];
     private int first=-1;
     private BlockPos selectedTank;
-    private Key ports,stores,sent,up,down,trace,items,charge,prevEnd,nextEnd,mark,back;
+    private Key ports,stores,sent,up,down,trace,items,charge,shaft,prevEnd,nextEnd,mark,back;
     private PipeWalk.Report walk;
     private int end;
     private int pending=-1;
@@ -107,9 +107,10 @@ public final class LineMeterScreen extends AbstractContainerScreen<LineMeter> im
         }
         up=key(127,195,20,17,"<",()->{offset=Math.max(0,offset-6);channel=offset;sync();});
         down=key(150,195,20,17,">",()->{offset+=6;channel=offset;sync();});
-        trace=key(132,97,60,16,"Fluid",()->request(walk==null?PipeWalk.Kind.FLUID:walk.kind()));
-        items=key(195,97,58,16,"Items",()->request(PipeWalk.Kind.ITEM));
-        charge=key(256,97,46,16,"Power",()->request(PipeWalk.Kind.POWER));
+        trace=key(132,97,39,16,"Fluid",()->request(walk==null?PipeWalk.Kind.FLUID:walk.kind()));
+        items=key(173,97,40,16,"Items",()->request(PipeWalk.Kind.ITEM));
+        shaft=key(260,97,42,16,"Shaft",()->request(PipeWalk.Kind.SHAFT));
+        charge=key(215,97,43,16,"Power",()->request(PipeWalk.Kind.POWER));
 
         prevEnd=key(131,194,18,17,"<",()->{if(end>0)end--;sync();});
         nextEnd=key(152,194,18,17,">",()->{if(walk!=null && end+1<walk.ends().size())end++;sync();});
@@ -137,7 +138,9 @@ public final class LineMeterScreen extends AbstractContainerScreen<LineMeter> im
         ports.selected=!overview && !graph && !flow;
         trace.visible=ports.selected && s!=null;
         boolean walking=trace.visible && walk!=null;
-        items.visible=charge.visible=trace.visible && !walking;
+        trace.setWidth(walking?60:39);
+        shaft.visible=items.visible=charge.visible=trace.visible && !walking;
+        shaft.describe("Shaft","Follow rotation through shafts, gearboxes and linked belts. Check the load at the far end.");
         charge.describe("Power","Trace the selected JE output. Check charge demand and find the lowest cable rating in view.");
         items.describe("Items","Hold a sample in your off hand. Check this outgoing path, filters and storage space. The sample stays in your hand.");
         trace.describe(walking?"Refresh":"Fluid",walking?"Read this route again after a change.":"Check one outgoing fluid path from this face.");
@@ -234,6 +237,7 @@ public final class LineMeterScreen extends AbstractContainerScreen<LineMeter> im
             case FLUID -> PipeWalk.FIRST;
             case ITEM -> PipeWalk.ITEMS;
             case POWER -> PipeWalk.POWER;
+            case SHAFT -> PipeWalk.SHAFT;
         };
         command(base+face);
     }
@@ -265,9 +269,9 @@ public final class LineMeterScreen extends AbstractContainerScreen<LineMeter> im
         int color=PipeTrail.color(e.state());
         line(g,name(walk.face())+"   "+(end+1)+" / "+walk.ends().size(),222,101,80,BLUE);
         line(g,PipeTrail.status(e.state())+"   ·   "+e.name(),132,118,170,color);
-        line(g,e.last(walk.start()).toShortString()+"   /   "+e.steps().size()+" blocks",132,131,170,WHITE);
+        line(g,e.last(walk.start()).toShortString()+"   /   "+e.steps().size()+" hops",132,131,170,WHITE);
         wrap(g,e.detail(),132,144,170,3,WHITE);
-        line(g,(walk.partial()?"Partial scan":switch(walk.kind()){case FLUID->"Fluid path";case ITEM->"Item path";case POWER->"Power path";})+"   ·   "+PipeTrail.age(minecraft.level,walk)+"s ago",132,180,170,walk.partial()?GOLD:DIM);
+        line(g,(walk.partial()?"Partial scan":switch(walk.kind()){case FLUID->"Fluid path";case ITEM->"Item path";case POWER->"Power path";case SHAFT->"Shaft path";})+"   ·   "+PipeTrail.age(minecraft.level,walk)+"s ago",132,180,170,walk.partial()?GOLD:DIM);
     }
 
     private void drawConversion(GuiGraphicsExtractor g,Sample s,Exchange e) {

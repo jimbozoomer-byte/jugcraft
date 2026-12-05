@@ -18250,6 +18250,8 @@
   "tooltip.jugcraft.storable_bipropellant_motor": "Fueled assembly: replaces one ordinary motor in survey, weather, delivery or line rocket crafting. Same payload range.",
   "tooltip.jugcraft.stored_fluid": "%s: %s mB",
   "tooltip.jugcraft.stormglass": "A relic. Held in the main hand under the open sky, it quickens your step. It cannot be installed.",
+  "tooltip.jugcraft.strain_now": "Now %s strain, falling %s per online minute",
+  "tooltip.jugcraft.strain_wait": "Without more, Stable in about %s online (min:sec)",
   "tooltip.jugcraft.strain_forecast": "Next dose: +%s strain → %s · %s",
   "tooltip.jugcraft.structure_reach": "Places up to %s blocks further than a block (in the main hand)",
   "tooltip.jugcraft.study_canvas": "One canvas pays for one successful lesson. Wrong symbols reset the attempt without consuming it.",

@@ -26,5 +26,5 @@ Use the same drawing in the guide, machine panel and probe. In the pump panel pu
 ## Useful combinations to prototype
 
 * **Shift change.** Implemented the [Stock Relay](../features/factory-utilities.md#shift-change) to hold a warning until a second threshold. Four working drawings cover the bell, store, cell and automatic pump.
-* **Maintenance walk.** [Fluid outlet tracing](../features/factory-utilities.md#walk-a-fluid-line) is implemented. [Cargo and power](../features/factory-utilities.md#follow-cargo-and-power) also support on-foot tracing. Heat and shaft readings remain local.
+* **Maintenance walk.** [Fluid outlet tracing](../features/factory-utilities.md#walk-a-fluid-line) is implemented. [Cargo and power](../features/factory-utilities.md#follow-cargo-and-power) also support on-foot tracing. [Rotation tracing](../features/factory-utilities.md#follow-rotation) crosses inclined belts and stops at flywheel buffers. Direct heat exchange uses the adjacent face reading.
 * **Construction orders** are [implemented](../features/factory-lines.md#start-from-a-field-guide-build-list). They remain a worksheet. No inventory reservations are implied.

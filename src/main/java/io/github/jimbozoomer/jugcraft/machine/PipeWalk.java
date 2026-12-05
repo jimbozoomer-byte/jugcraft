@@ -19,13 +19,18 @@ import net.minecraft.world.level.block.state.BlockState;
 /** One explicit maintenance reading. Never transact, even speculatively. Third-party storages
  * can have side effects during lookup. Follow known pipe edges and read native buffers only. */
 public final class PipeWalk {
-    public static final int FIRST=96, ITEMS=FIRST+6, POWER=ITEMS+6;
-    public enum Kind { FLUID, ITEM, POWER }
+    public static final int FIRST=96, ITEMS=FIRST+6, POWER=ITEMS+6, SHAFT=POWER+6;
+    public enum Kind { FLUID, ITEM, POWER, SHAFT }
     static final int PIPES=48, RESULTS=12;
     public enum State { SPACE, STOP, CHECK }
-    public record End(State state,String name,String detail,List<Direction> steps) {
+    // Most steps cross a single face. A belt crosses directly between two pulleys,
+    // possibly on a diagonal. Never invent intervening pipe blocks along its span.
+    public record End(State state,String name,String detail,List<Vec3i> steps) {
+        static End straight(State state,String name,String detail,List<Direction> path) {
+            return new End(state,name,detail,path.stream().map(Direction::getUnitVec3i).toList());
+        }
         public BlockPos last(BlockPos start) {
-            for(var d:steps) start=start.relative(d);
+            for(var d:steps) start=start.offset(d);
             return start;
         }
     }
@@ -38,7 +43,7 @@ public final class PipeWalk {
             for(var e:r.ends) {
                 b.writeEnum(e.state);b.writeUtf(e.name,160);b.writeUtf(e.detail,260);
                 b.writeVarInt(e.steps.size());
-                for(var d:e.steps)b.writeEnum(d);
+                for(var d:e.steps)b.writeByte(d.getX()).writeByte(d.getY()).writeByte(d.getZ());
             }
         },b->{
             int menu=b.readVarInt();
@@ -51,8 +56,13 @@ public final class PipeWalk {
             for(int i=count(b,1,RESULTS);i>0;i--) {
                 var state=b.readEnum(State.class);
                 var name=b.readUtf(160);var detail=b.readUtf(260);
-                var steps=new ArrayList<Direction>();
-                for(int n=count(b,0,PIPES+1);n>0;n--)steps.add(b.readEnum(Direction.class));
+                var steps=new ArrayList<Vec3i>();
+                for(int n=count(b,0,PIPES+1);n>0;n--) {
+                    var step=new Vec3i(b.readByte(),b.readByte(),b.readByte());
+                    double length=step.distSqr(Vec3i.ZERO);
+                    if(length<1 || length>(kind==Kind.SHAFT?256:1))throw new IllegalArgumentException("Invalid route step");
+                    steps.add(step);
+                }
                 ends.add(new End(state,name,detail,List.copyOf(steps)));
             }
             return new Report(menu,pos,side,time,kind,partial,List.copyOf(ends));
@@ -186,7 +196,7 @@ public final class PipeWalk {
             path.addFirst(d);
             from=from.relative(d.getOpposite());
         }
-        ends.add(new End(state,shorten(name,160),shorten(detail,260),List.copyOf(path)));
+        ends.add(End.straight(state,shorten(name,160),shorten(detail,260),List.copyOf(path)));
     }
     private static String shorten(String s,int n){return s.length()<=n?s:s.substring(0,n-1)+"…";}
     private static String name(FluidVariant v) {

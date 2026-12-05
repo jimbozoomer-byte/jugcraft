@@ -59,7 +59,7 @@ public final class ItemWalk {
     private void say(List<Direction> steps,State state,String title,String detail) {
         if(ends.size()>=PipeWalk.RESULTS) {partial=true;return;}
         if(!reported.add(steps))return;
-        ends.add(new End(state,title,name.isEmpty()?detail:name+" / "+detail,steps));
+        ends.add(End.straight(state,title,name.isEmpty()?detail:name+" / "+detail,steps));
     }
     private void inspect(Direction side) {
         var s=level.getBlockState(start);

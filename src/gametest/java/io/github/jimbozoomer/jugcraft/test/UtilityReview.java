@@ -30,13 +30,16 @@ public final class UtilityReview implements FabricClientGameTest {
         c.waitTicks(7);
     }
     static void shot(ClientGameTestContext c,String name) {
-        c.runOnClient(mc->mc.gui.toastManager().clear());
+        c.runOnClient(mc->{mc.gui.toastManager().clear();mc.gui.hud.getChat().clearMessages(true);});
         c.waitTicks(4);
         c.takeScreenshot("utility_"+name);
     }
     static void use(ClientGameTestContext c,BlockPos at) {
+        use(c,at,.5);
+    }
+    static void use(ClientGameTestContext c,BlockPos at,double south) {
         c.runOnClient(mc->mc.gameMode.useItemOn(mc.player,InteractionHand.MAIN_HAND,
-                new BlockHitResult(Vec3.atCenterOf(at).add(0,0,.5),Direction.SOUTH,at,false)));
+                new BlockHitResult(Vec3.atCenterOf(at).add(0,0,south),Direction.SOUTH,at,false)));
         c.waitTicks(15);
     }
     static void close(ClientGameTestContext c) {

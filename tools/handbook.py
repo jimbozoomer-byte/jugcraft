@@ -1301,6 +1301,10 @@ def build():
                 "In Connections choose the sending face of a generator, battery or cable and press Power. Page through the results and pin a receiver or the slowest cable.",
                 "Even a short side branch can lower the rate. Compare the lowest rating with Sent here under load. Free space and priority describe demand at the instant you checked.",
                 "A partial scan can miss slower branches. Move the probe closer. Check reserve, switches and charge at the source before replacing wire. Refresh to inspect the changed line."]},
+            {"title": "Follow rotation", "icon": f"{MOD}:flywheel", "text": [
+                "Start at the drive. Sneak and use the probe. Choose Connections, the sending face and Shaft. A steam engine drives from the back. A crank pushes along its handle axis.",
+                "Straight shafts only pass work along their axis. Fit a gearbox to turn a corner. Pin a load to follow arrows across a linked belt, even on an incline.",
+                "A flywheel takes work on any unmarked side. Its marked face starts a separate line. Trace again there. Some rotation is lost to friction."]},
             {"title": "Reuse a machine", "icon": f"{MOD}:pulverizer", "text": [
                 "The Pulverizer covers ordinary Crusher jobs. Compare the two on ore. Some inputs make different products.",
                 "The Metal Press can flatten spare casings in pairs and laminate several dense plates in nines. Keep the Compressor for dense steel and lead, storage blocks and high compression.",

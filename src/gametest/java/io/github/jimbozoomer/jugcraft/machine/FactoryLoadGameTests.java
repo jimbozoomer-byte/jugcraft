@@ -145,6 +145,10 @@ public final class FactoryLoadGameTests {
                     var volts=PowerWalk.read(v,branch,Direction.EAST,7);
                     h.assertTrue(volts.partial() && volts.ends().stream().allMatch(e->e.steps().isEmpty()),
                             "No cable reading or path into the other plot");
+                    put(branch,io.github.jimbozoomer.jugcraft.kinetic.JugcraftKinetics.BRASS_GEARBOX);
+                    var drive=ShaftWalk.read(v,branch,Direction.EAST,7);
+                    h.assertTrue(drive.partial() && drive.ends().stream().allMatch(e->e.steps().isEmpty()),
+                            "No shaft reading or path into the other plot");
                 }
                 people.add(v);
                 v.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,ItemStack.EMPTY);

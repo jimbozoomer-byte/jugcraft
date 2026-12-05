@@ -40,7 +40,9 @@ public final class ItemWalkReview implements FabricClientGameTest {
                     .setItem(0,new ItemStack(Items.APPLE)));
             press(c,"Refresh");press(c,"Pin route");shot(c,"cargo_sorted");
             close(c);
-            photo(c,w,"cargo_path","3.3 130.3 4.8 201 18");
+            server.runCommand("fill -10 129 7 10 129 12 polished_deepslate");
+            server.runCommand("setblock 4 130 5 polished_deepslate");
+            photo(c,w,"cargo_path","4.5 131 5.5 152 20");
             server.runCommand("tp @p 0.5 130 3.5 180 20");
             server.runOnServer(s->PowerWalkGameTests.line(s.overworld(),P));
             c.waitTicks(15);
@@ -52,7 +54,20 @@ public final class ItemWalkReview implements FabricClientGameTest {
             press(c,">");shot(c,"power_store");
             press(c,">");press(c,"Pin route");shot(c,"power_branch");
             close(c);
-            photo(c,w,"power_path","3.3 132.3 4.8 201 35");
+            server.runCommand("fill -2 130 4 -2 132 4 polished_deepslate");
+            photo(c,w,"power_path","-1.5 133 4.5 216 37");
+            server.runCommand("tp @p 0.5 130 3.5 180 20");
+            server.runOnServer(s->ShaftWalkGameTests.line(s.overworld(),P));
+            c.waitTicks(15);
+            c.getInput().holdKey(o->o.keyShift);
+            c.waitTicks(6);use(c,P,5.0/16); // The crank face is recessed three pixels.
+            c.waitForScreen(LineMeterScreen.class);
+            c.getInput().releaseKey(o->o.keyShift);
+            press(c,"Connections");press(c,"East");press(c,"Shaft");
+            press(c,"Pin route");shot(c,"shaft_belt");
+            close(c);
+            server.runCommand("fill 6 130 7 6 131 7 polished_deepslate");
+            photo(c,w,"shaft_path","6.5 132 7.5 142 20");
         }
     }
 }
