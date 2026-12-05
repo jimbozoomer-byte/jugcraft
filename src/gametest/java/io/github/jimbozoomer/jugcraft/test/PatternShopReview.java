@@ -126,6 +126,7 @@ public final class PatternShopReview implements FabricClientGameTest {
             photo(c,w,"floor",13,101,-6,1,102.2,2.6);
             server.runCommand("time set midnight");
             photo(c,w,"night",-12,100.7,-6,-3,102.6,2.2);
+            server.runOnServer(s->WorkshopTemplateChecks.copy(s.overworld(),"pattern_shop_review",new BlockPos(-15,99,-12)));
             c.getInput().pressKey(InputConstants.KEY_F1);
         }
     }

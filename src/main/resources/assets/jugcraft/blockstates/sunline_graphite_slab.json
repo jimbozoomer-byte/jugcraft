@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=double": {
+      "model": "jugcraft:block/sunline_graphite"
+    },
+    "type=bottom": {
+      "model": "jugcraft:block/sunline_graphite_slab"
+    },
+    "type=top": {
+      "model": "jugcraft:block/sunline_graphite_slab_top"
+    }
+  }
+}

@@ -1429,6 +1429,374 @@
     "band": null
   },
   {
+    "category": "Workshop",
+    "title": "Satin Aluminum Skin and trim",
+    "note": "Craft 4 with Aluminum Plate, Smooth Stone. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_skin",
+      "jugcraft:sunline_skin_slab",
+      "jugcraft:sunline_skin_stairs"
+    ],
+    "icon": "jugcraft:sunline_skin",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Porcelain White Aluminum and trim",
+    "note": "Craft 4 with 4 Satin Aluminum Skin, White Dye. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_milk",
+      "jugcraft:sunline_milk_slab",
+      "jugcraft:sunline_milk_stairs"
+    ],
+    "icon": "jugcraft:sunline_milk",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Lagoon Aluminum and trim",
+    "note": "Craft 4 with 4 Satin Aluminum Skin, Cyan Dye. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_lagoon",
+      "jugcraft:sunline_lagoon_slab",
+      "jugcraft:sunline_lagoon_stairs"
+    ],
+    "icon": "jugcraft:sunline_lagoon",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Graphite Ribbed Aluminum and trim",
+    "note": "Craft 4 with 4 Satin Aluminum Skin, Black Dye. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_graphite",
+      "jugcraft:sunline_graphite_slab",
+      "jugcraft:sunline_graphite_stairs"
+    ],
+    "icon": "jugcraft:sunline_graphite",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Vertical Marquee Light",
+    "note": "Craft 1 with Recessed Light Strip, Glass. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_tube"
+    ],
+    "icon": "jugcraft:sunline_tube",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Enameled Flower Box",
+    "note": "Craft 2 with Lagoon Aluminum, Azalea, Poppy. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_planter"
+    ],
+    "icon": "jugcraft:sunline_planter",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Lane Signal",
+    "note": "Craft 1 with Graphite Ribbed Aluminum, Redstone Torch, Green Dye. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_lane"
+    ],
+    "icon": "jugcraft:sunline_lane",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Corner Picture Window",
+    "note": "Craft 2 with Sunline Picture Window, Satin Aluminum Skin. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_bend"
+    ],
+    "icon": "jugcraft:sunline_bend",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Sunline Picture Window",
+    "note": "Craft 4 with Satin Aluminum Skin, 2 Glass Pane. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_view"
+    ],
+    "icon": "jugcraft:sunline_view",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Sunline Reeded Window",
+    "note": "Craft 4 with Satin Aluminum Skin, 2 Glass Pane, Iron Bars. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_reed"
+    ],
+    "icon": "jugcraft:sunline_reed",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Sunline Skylight",
+    "note": "Craft 4 with Satin Aluminum Skin, 2 Glass. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_roof"
+    ],
+    "icon": "jugcraft:sunline_roof",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Sunline Wired Skylight",
+    "note": "Craft 4 with Satin Aluminum Skin, 2 Glass, Iron Bars. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_wire"
+    ],
+    "icon": "jugcraft:sunline_wire",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Sliding Transom",
+    "note": "Craft 1 with Sunline Picture Window, Redstone, Iron Nugget. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_vent"
+    ],
+    "icon": "jugcraft:sunline_vent",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Sunline Glass Door",
+    "note": "Craft 1 with Lagoon Aluminum, Sunline Picture Window, Iron Nugget. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_door"
+    ],
+    "icon": "jugcraft:sunline_door",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Speed Stripe",
+    "note": "Craft 4 with Porcelain White Aluminum, Lagoon Aluminum, Gold Nugget. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_stripe"
+    ],
+    "icon": "jugcraft:sunline_stripe",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Rounded Speed Stripe",
+    "note": "Craft 1 with Speed Stripe, Clay Ball. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_arc"
+    ],
+    "icon": "jugcraft:sunline_arc",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Lit Entrance Canopy",
+    "note": "Craft 4 with Lagoon Aluminum, Satin Aluminum Skin, Glowstone Dust. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_porch"
+    ],
+    "icon": "jugcraft:sunline_porch",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Rounded Canopy End",
+    "note": "Craft 1 with Lit Entrance Canopy, Clay Ball. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_tip"
+    ],
+    "icon": "jugcraft:sunline_tip",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Fluted Aluminum Pier",
+    "note": "Craft 4 with Graphite Ribbed Aluminum, Satin Aluminum Skin. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_pier"
+    ],
+    "icon": "jugcraft:sunline_pier",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Aluminum Roof Truss",
+    "note": "Craft 4 with Aluminum Magnesium Plate, Iron Bars. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_truss"
+    ],
+    "icon": "jugcraft:sunline_truss",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Aluminum Knee Brace",
+    "note": "Craft 2 with Aluminum Roof Truss, Lagoon Aluminum. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_brace"
+    ],
+    "icon": "jugcraft:sunline_brace",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Aluminum Tie Beam",
+    "note": "Craft 4 with Aluminum Plate, Iron Bars, Iron Nugget. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_tie"
+    ],
+    "icon": "jugcraft:sunline_tie",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Aluminum Return Grille",
+    "note": "Craft 4 with Graphite Ribbed Aluminum, Iron Bars. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_louver"
+    ],
+    "icon": "jugcraft:sunline_louver",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Vertical Sun Fin",
+    "note": "Craft 4 with Lagoon Aluminum, Satin Aluminum Skin, Iron Nugget. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_fin"
+    ],
+    "icon": "jugcraft:sunline_fin",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Louvered Sunshade",
+    "note": "Craft 2 with Vertical Sun Fin, Iron Bars. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_shade"
+    ],
+    "icon": "jugcraft:sunline_shade",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Aluminum Drip Sill",
+    "note": "Craft 4 with Satin Aluminum Skin, Smooth Stone Slab. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_sill"
+    ],
+    "icon": "jugcraft:sunline_sill",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Recessed Light Strip",
+    "note": "Craft 4 with Graphite Ribbed Aluminum, Glowstone Dust. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_strip"
+    ],
+    "icon": "jugcraft:sunline_strip",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Sunline Wall Sconce",
+    "note": "Craft 3 with Lagoon Aluminum, Glowstone Dust, Glass. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_lamp"
+    ],
+    "icon": "jugcraft:sunline_lamp",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Amber Tower Lens",
+    "note": "Craft 2 with Satin Aluminum Skin, Orange Stained Glass, Glowstone Dust. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_tower"
+    ],
+    "icon": "jugcraft:sunline_tower",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Winged Sunrise Emblem",
+    "note": "Craft 1 with Porcelain White Aluminum, Gold Ingot, Glowstone Dust. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_wings"
+    ],
+    "icon": "jugcraft:sunline_wings",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Illuminated Bay Selector",
+    "note": "Craft 1 with Graphite Ribbed Aluminum, Comparator, Glowstone Dust. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_number"
+    ],
+    "icon": "jugcraft:sunline_number",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Sunline Shift Clock",
+    "note": "Craft 1 with Lagoon Aluminum, Clock, Glowstone Dust. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_clock"
+    ],
+    "icon": "jugcraft:sunline_clock",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Oxblood Waiting Chair",
+    "note": "Craft 2 with Satin Aluminum Skin, Red Wool. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_chair"
+    ],
+    "icon": "jugcraft:sunline_chair",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Dispatch File Drawers",
+    "note": "Craft 1 with Lagoon Aluminum, Barrel, Paper. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_cabinet"
+    ],
+    "icon": "jugcraft:sunline_cabinet",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Dispatch Counter",
+    "note": "Craft 2 with Lagoon Aluminum, Porcelain White Aluminum Slab. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_counter"
+    ],
+    "icon": "jugcraft:sunline_counter",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Dispatch Timetable",
+    "note": "Craft 1 with Lagoon Aluminum, Paper, Black Dye. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_board"
+    ],
+    "icon": "jugcraft:sunline_board",
+    "band": null
+  },
+  {
     "category": "Foraging",
     "title": "Wild Corn",
     "note": "Look in Overworld plains or savanna biomes. Break the wild plant without shears for Corn Kernels. Plant on farmland and let the crop mature. Ornamental kernels are a separate possible find.",

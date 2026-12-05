@@ -242,7 +242,7 @@ public class YardGameTests {
         var errors=new java.util.ArrayList<String>();
         for(var id:BuiltInRegistries.ITEM.keySet()) {
             if(!id.getNamespace().equals("jugcraft") ||
-                    !(id.getPath().startsWith("citadel_") || id.getPath().startsWith("millworks_") || id.getPath().startsWith("patternshop_")))continue;
+                    !(id.getPath().startsWith("citadel_") || id.getPath().startsWith("millworks_") || id.getPath().startsWith("patternshop_") || id.getPath().startsWith("sunline_")))continue;
             try(var in=YardGameTests.class.getResourceAsStream("/data/jugcraft/recipe/"+id.getPath()+".json")) {
                 var obj=com.google.gson.JsonParser.parseString(new String(in.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
                 var stacks=new java.util.ArrayList<ItemStack>();
@@ -265,7 +265,7 @@ public class YardGameTests {
                 count++;
             }
         }
-        h.assertTrue(count==240 && errors.isEmpty(),"Checked "+count+" recipes. "+errors);
+        h.assertTrue(count==284 && errors.isEmpty(),"Checked "+count+" recipes. "+errors);
         h.succeed();
     }
 
@@ -287,7 +287,7 @@ public class YardGameTests {
         int walls=0;
         for (var id:BuiltInRegistries.BLOCK.keySet()) {
             String name=id.getPath();
-            if (!id.getNamespace().equals("jugcraft") || !(name.startsWith("citadel_") || name.startsWith("millworks_") || name.startsWith("patternshop_"))) continue;
+            if (!id.getNamespace().equals("jugcraft") || !(name.startsWith("citadel_") || name.startsWith("millworks_") || name.startsWith("patternshop_") || name.startsWith("sunline_"))) continue;
             var b=block(name);
             if (!(b instanceof WallBlock || b instanceof SlabBlock || b instanceof StairBlock)) continue;
             h.assertTrue(b.defaultBlockState().is(BlockTags.MINEABLE_WITH_PICKAXE),"Missing pickaxe on "+name);

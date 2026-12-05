@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "jugcraft:sunline_graphite",
+    "minecraft:iron_bars"
+  ],
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "result": {
+    "id": "jugcraft:sunline_louver",
+    "count": 4
+  }
+}

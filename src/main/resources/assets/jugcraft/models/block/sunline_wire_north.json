@@ -1,0 +1,146 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "sunline_1": "jugcraft:block/home/sunline_1",
+    "sunline_skin": "jugcraft:block/home/sunline_skin",
+    "particle": "jugcraft:block/home/sunline_skin"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        13.1,
+        0
+      ],
+      "to": [
+        16,
+        15.92,
+        1.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sunline_skin",
+          "uv": [
+            0,
+            0.08,
+            16,
+            2.9
+          ]
+        },
+        "south": {
+          "texture": "#sunline_skin",
+          "uv": [
+            0,
+            0.08,
+            16,
+            2.9
+          ]
+        },
+        "west": {
+          "texture": "#sunline_skin",
+          "uv": [
+            0,
+            0.08,
+            1.5,
+            2.9
+          ]
+        },
+        "east": {
+          "texture": "#sunline_skin",
+          "uv": [
+            14.5,
+            0.08,
+            16.0,
+            2.9
+          ]
+        },
+        "up": {
+          "texture": "#sunline_skin",
+          "uv": [
+            0,
+            0,
+            16,
+            1.5
+          ]
+        },
+        "down": {
+          "texture": "#sunline_skin",
+          "uv": [
+            0,
+            14.5,
+            16,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        15.92,
+        0.55
+      ],
+      "to": [
+        16,
+        16.02,
+        1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sunline_1",
+          "uv": [
+            0,
+            0,
+            16,
+            0.08
+          ]
+        },
+        "south": {
+          "texture": "#sunline_1",
+          "uv": [
+            0,
+            0,
+            16,
+            0.08
+          ]
+        },
+        "west": {
+          "texture": "#sunline_1",
+          "uv": [
+            0.55,
+            0,
+            1.0,
+            0.08
+          ]
+        },
+        "east": {
+          "texture": "#sunline_1",
+          "uv": [
+            15,
+            0,
+            15.45,
+            0.08
+          ]
+        },
+        "up": {
+          "texture": "#sunline_1",
+          "uv": [
+            0,
+            0.55,
+            16,
+            1.0
+          ]
+        },
+        "down": {
+          "texture": "#sunline_1",
+          "uv": [
+            0,
+            15,
+            16,
+            15.45
+          ]
+        }
+      }
+    }
+  ]
+}

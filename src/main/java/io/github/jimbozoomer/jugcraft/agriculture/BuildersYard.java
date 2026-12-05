@@ -80,6 +80,10 @@ final class BuildersYard {
             case "standard" -> new Standard(p.noCollision(),piece.boxes);
             case "cloth" -> new FacingDecorationBlock(p.noCollision(),piece.boxes);
             case "chair" -> new HomeInteriors.Chair(p,8,piece.boxes);
+            case "skylight" -> new Sunline.Roof(p);
+            case "transom" -> new Sunline.Vent(p,piece.boxes);
+            case "bay" -> new Sunline.Number(p,piece.boxes);
+            case "swing" -> new Sunline.Door(p.pushReaction(PushReaction.POPPED));
             case "window" -> new MillFittings.Sash(p,piece.boxes);
             case "shutter" -> new io.github.jimbozoomer.jugcraft.building.OwnerGarageDoor(p);
             case "ladder" -> new LadderBlock(p);

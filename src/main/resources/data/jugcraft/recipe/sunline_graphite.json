@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "jugcraft:sunline_skin",
+    "minecraft:black_dye",
+    "jugcraft:sunline_skin",
+    "jugcraft:sunline_skin",
+    "jugcraft:sunline_skin"
+  ],
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "result": {
+    "id": "jugcraft:sunline_graphite",
+    "count": 4
+  }
+}

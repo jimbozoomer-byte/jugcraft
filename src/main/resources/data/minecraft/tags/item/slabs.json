@@ -107,6 +107,10 @@
     "jugcraft:millworks_siding_slab",
     "jugcraft:millworks_oxide_slab",
     "jugcraft:patternshop_firebrick_slab",
-    "jugcraft:patternshop_engineer_slab"
+    "jugcraft:patternshop_engineer_slab",
+    "jugcraft:sunline_skin_slab",
+    "jugcraft:sunline_milk_slab",
+    "jugcraft:sunline_lagoon_slab",
+    "jugcraft:sunline_graphite_slab"
   ]
 }

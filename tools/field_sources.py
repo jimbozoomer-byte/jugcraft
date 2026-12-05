@@ -240,9 +240,9 @@ def first_builds(rows):
         add(rows, "Workshop", title, text, items.split(), icon)
 
 
-def pattern_shop(rows):
-    import pattern_shop as kit
+def building_kit(rows,kit):
     import builders_yard
+    chapter=kit.chapter()["title"]
     # Derive the ingredients from the same definitions as the crafting recipes.
     from collections import Counter
     labels = read(ROOT / "assets/jugcraft/lang/en_us.json")
@@ -255,7 +255,7 @@ def pattern_shop(rows):
         return pretty(key)
     def entry(key, title, ingredients, count, items):
         parts = ", ".join((str(n)+" " if n > 1 else "") + label(i) for i,n in Counter(ingredients.split()).items())
-        add(rows, "Workshop", title, f"Craft {count} with {parts}. See Pattern Shop in the handbook for placement.",
+        add(rows, "Workshop", title, f"Craft {count} with {parts}. See {chapter} in the handbook for placement.",
             items, kit.PREFIX + key)
     for k,(title,_,_,ingredients,_) in kit.STONE.items():
         items = [i for i in builders_yard.members(kit) if i.startswith(kit.PREFIX + k)]
@@ -272,7 +272,8 @@ def build():
     casting(rows)
     pressing(rows)
     first_builds(rows)
-    pattern_shop(rows)
+    import pattern_shop, sunline
+    for kit in (pattern_shop,sunline):building_kit(rows,kit)
     from harvest_sources import harvest
     harvest(rows, DATA, add, drops, pretty)
     treasure(rows)

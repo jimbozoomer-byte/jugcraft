@@ -3688,5 +3688,733 @@
     ],
     "light": 0,
     "base": ""
+  },
+  {
+    "id": "sunline_skin",
+    "kind": "cube",
+    "material": "metal",
+    "boxes": [],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_skin_slab",
+    "kind": "slab",
+    "material": "metal",
+    "boxes": [],
+    "light": 0,
+    "base": "sunline_skin"
+  },
+  {
+    "id": "sunline_skin_stairs",
+    "kind": "stairs",
+    "material": "metal",
+    "boxes": [],
+    "light": 0,
+    "base": "sunline_skin"
+  },
+  {
+    "id": "sunline_milk",
+    "kind": "cube",
+    "material": "metal",
+    "boxes": [],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_milk_slab",
+    "kind": "slab",
+    "material": "metal",
+    "boxes": [],
+    "light": 0,
+    "base": "sunline_milk"
+  },
+  {
+    "id": "sunline_milk_stairs",
+    "kind": "stairs",
+    "material": "metal",
+    "boxes": [],
+    "light": 0,
+    "base": "sunline_milk"
+  },
+  {
+    "id": "sunline_lagoon",
+    "kind": "cube",
+    "material": "metal",
+    "boxes": [],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_lagoon_slab",
+    "kind": "slab",
+    "material": "metal",
+    "boxes": [],
+    "light": 0,
+    "base": "sunline_lagoon"
+  },
+  {
+    "id": "sunline_lagoon_stairs",
+    "kind": "stairs",
+    "material": "metal",
+    "boxes": [],
+    "light": 0,
+    "base": "sunline_lagoon"
+  },
+  {
+    "id": "sunline_graphite",
+    "kind": "cube",
+    "material": "metal",
+    "boxes": [],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_graphite_slab",
+    "kind": "slab",
+    "material": "metal",
+    "boxes": [],
+    "light": 0,
+    "base": "sunline_graphite"
+  },
+  {
+    "id": "sunline_graphite_stairs",
+    "kind": "stairs",
+    "material": "metal",
+    "boxes": [],
+    "light": 0,
+    "base": "sunline_graphite"
+  },
+  {
+    "id": "sunline_tube",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        5,
+        0,
+        10.9,
+        11,
+        16,
+        16
+      ]
+    ],
+    "light": 14,
+    "base": ""
+  },
+  {
+    "id": "sunline_planter",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        0.5,
+        0,
+        0.5,
+        15.5,
+        15.9,
+        15.5
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_lane",
+    "kind": "beacon",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        1,
+        10.75,
+        16,
+        15,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_bend",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        7,
+        4,
+        16,
+        9
+      ],
+      [
+        4,
+        0,
+        8,
+        6,
+        16,
+        10
+      ],
+      [
+        6,
+        0,
+        10,
+        8,
+        16,
+        12
+      ],
+      [
+        7,
+        0,
+        12,
+        9,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_view",
+    "kind": "window",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        6,
+        16,
+        16,
+        10
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_reed",
+    "kind": "window",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        6,
+        16,
+        16,
+        10
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_roof",
+    "kind": "skylight",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        13,
+        0,
+        16,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_wire",
+    "kind": "skylight",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        13,
+        0,
+        16,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_vent",
+    "kind": "transom",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        6,
+        16,
+        16,
+        10
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_door",
+    "kind": "swing",
+    "material": "metal",
+    "boxes": [
+      [
+        4.0,
+        0,
+        6,
+        12.0,
+        16,
+        10.1
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_stripe",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_arc",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        0,
+        6,
+        16,
+        16
+      ],
+      [
+        6,
+        0,
+        1,
+        10,
+        16,
+        16
+      ],
+      [
+        10,
+        0,
+        3,
+        13,
+        16,
+        16
+      ],
+      [
+        13,
+        0,
+        6,
+        15,
+        16,
+        16
+      ],
+      [
+        15,
+        0,
+        10,
+        16,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_porch",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        10,
+        0,
+        16,
+        16,
+        16
+      ]
+    ],
+    "light": 13,
+    "base": ""
+  },
+  {
+    "id": "sunline_tip",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        10,
+        0,
+        6,
+        16,
+        16
+      ],
+      [
+        6,
+        10,
+        1,
+        10,
+        16,
+        16
+      ],
+      [
+        10,
+        10,
+        3,
+        13,
+        16,
+        16
+      ],
+      [
+        13,
+        10,
+        6,
+        15,
+        16,
+        16
+      ],
+      [
+        15,
+        10,
+        10,
+        16,
+        16,
+        16
+      ]
+    ],
+    "light": 13,
+    "base": ""
+  },
+  {
+    "id": "sunline_pier",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        3,
+        0,
+        3,
+        13,
+        16,
+        13
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_truss",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        5,
+        16,
+        16,
+        11
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_brace",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        5,
+        16,
+        16,
+        11
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_tie",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        5,
+        5,
+        16,
+        11,
+        11
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_louver",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        9,
+        16,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_fin",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        6,
+        0,
+        0,
+        10,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_shade",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        10,
+        0,
+        16,
+        15,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_sill",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        0.9,
+        16,
+        4,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_strip",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        11,
+        4.9,
+        16,
+        16,
+        11
+      ]
+    ],
+    "light": 15,
+    "base": ""
+  },
+  {
+    "id": "sunline_lamp",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        4.7,
+        1,
+        8.7,
+        11.3,
+        15,
+        16
+      ]
+    ],
+    "light": 14,
+    "base": ""
+  },
+  {
+    "id": "sunline_tower",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        3,
+        0,
+        3,
+        13,
+        16,
+        13
+      ]
+    ],
+    "light": 15,
+    "base": ""
+  },
+  {
+    "id": "sunline_wings",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        3,
+        10.7,
+        16,
+        12.3,
+        16
+      ]
+    ],
+    "light": 10,
+    "base": ""
+  },
+  {
+    "id": "sunline_number",
+    "kind": "bay",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        11,
+        16,
+        16,
+        16
+      ]
+    ],
+    "light": 10,
+    "base": ""
+  },
+  {
+    "id": "sunline_clock",
+    "kind": "clock",
+    "material": "metal",
+    "boxes": [
+      [
+        0.5,
+        0.5,
+        10.8,
+        15.5,
+        15.5,
+        16
+      ]
+    ],
+    "light": 8,
+    "base": ""
+  },
+  {
+    "id": "sunline_chair",
+    "kind": "chair",
+    "material": "metal",
+    "boxes": [
+      [
+        2,
+        0,
+        2,
+        14,
+        15,
+        15
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_cabinet",
+    "kind": "coffer",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_counter",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_board",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        1,
+        0,
+        4,
+        15,
+        16,
+        12
+      ]
+    ],
+    "light": 0,
+    "base": ""
   }
 ]

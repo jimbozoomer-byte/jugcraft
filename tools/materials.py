@@ -388,10 +388,10 @@ def feature_of(entry_id):
     if entry_id in tank_display.BLOCKS:
         return FEATURE
     import agriculture
-    if entry_id.startswith(("citadel_","millworks_","patternshop_")):
+    if entry_id.startswith(("citadel_","millworks_","patternshop_","sunline_")):
         import builders_yard
         if entry_id in builders_yard.names():
-            return "machines" if entry_id.startswith(("millworks_","patternshop_")) else "agriculture"
+            return "machines" if entry_id.startswith(("millworks_","patternshop_","sunline_")) else "agriculture"
     if entry_id.startswith("starfall_"):
         import starfall
         if entry_id in starfall.names():

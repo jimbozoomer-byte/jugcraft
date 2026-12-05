@@ -9206,6 +9206,196 @@
           ]
         }
       ]
+    },
+    {
+      "title": "Sunline Works",
+      "icon": "jugcraft:sunline_wings",
+      "pages": [
+        {
+          "title": "Build a daylight hall",
+          "icon": "jugcraft:sunline_skin",
+          "text": [
+            "Craft four skins from one aluminum plate and smooth stone. Dye four together for matching finishes. Cut each into stairs and slabs. Use a magnesium alloy plate and bars for roof trusses.",
+            "Start with piers six blocks apart. Face the front to run a truss left to right. Turn around to reverse a knee brace. Use tie beams across the other axis."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:sunline_skin",
+              "label": "Satin Aluminum Skin"
+            },
+            {
+              "item": "jugcraft:sunline_milk",
+              "label": "Porcelain White Aluminum"
+            },
+            {
+              "item": "jugcraft:sunline_lagoon",
+              "label": "Lagoon Aluminum"
+            },
+            {
+              "item": "jugcraft:sunline_graphite",
+              "label": "Graphite Ribbed Aluminum"
+            },
+            {
+              "item": "jugcraft:sunline_pier",
+              "label": "Fluted Aluminum Pier"
+            },
+            {
+              "item": "jugcraft:sunline_truss",
+              "label": "Aluminum Roof Truss"
+            },
+            {
+              "item": "jugcraft:sunline_tie",
+              "label": "Aluminum Tie Beam"
+            },
+            {
+              "item": "jugcraft:sunline_brace",
+              "label": "Aluminum Knee Brace"
+            }
+          ]
+        },
+        {
+          "title": "Let in light",
+          "icon": "jugcraft:sunline_view",
+          "text": [
+            "Stack picture windows into a large clear opening. Matching edges disappear even if you work from opposite sides. Switch to reeded glass for a divider. Roof lights join in both directions and sit flush with the roof above.",
+            "Try an empty hand or a redstone signal on the sliding transom. Its glass pulls up under the header. Pair glass doors like ordinary doors. The return grille is fixed."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:sunline_view",
+              "label": "Sunline Picture Window"
+            },
+            {
+              "item": "jugcraft:sunline_bend",
+              "label": "Corner Picture Window"
+            },
+            {
+              "item": "jugcraft:sunline_reed",
+              "label": "Sunline Reeded Window"
+            },
+            {
+              "item": "jugcraft:sunline_roof",
+              "label": "Sunline Skylight"
+            },
+            {
+              "item": "jugcraft:sunline_wire",
+              "label": "Sunline Wired Skylight"
+            },
+            {
+              "item": "jugcraft:sunline_vent",
+              "label": "Sliding Transom"
+            },
+            {
+              "item": "jugcraft:sunline_door",
+              "label": "Sunline Glass Door"
+            },
+            {
+              "item": "jugcraft:sunline_louver",
+              "label": "Aluminum Return Grille"
+            },
+            {
+              "item": "jugcraft:sunline_sill",
+              "label": "Aluminum Drip Sill"
+            }
+          ]
+        },
+        {
+          "title": "Round the street corner",
+          "icon": "jugcraft:sunline_tip",
+          "text": [
+            "Stand outside facing the front. Run the speed stripe to the left corner. Place a rounded stripe facing you there. For a right corner, place from the right side. Corner picture windows turn the same way. Repeat with canopy ends over the entrance.",
+            "Shade upper windows with fins or louvers. Use strip lights inside, sconces beside the door and a stack of amber lenses at the highest point."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:sunline_stripe",
+              "label": "Speed Stripe"
+            },
+            {
+              "item": "jugcraft:sunline_arc",
+              "label": "Rounded Speed Stripe"
+            },
+            {
+              "item": "jugcraft:sunline_porch",
+              "label": "Lit Entrance Canopy"
+            },
+            {
+              "item": "jugcraft:sunline_tip",
+              "label": "Rounded Canopy End"
+            },
+            {
+              "item": "jugcraft:sunline_shade",
+              "label": "Louvered Sunshade"
+            },
+            {
+              "item": "jugcraft:sunline_fin",
+              "label": "Vertical Sun Fin"
+            },
+            {
+              "item": "jugcraft:sunline_lamp",
+              "label": "Sunline Wall Sconce"
+            },
+            {
+              "item": "jugcraft:sunline_strip",
+              "label": "Recessed Light Strip"
+            },
+            {
+              "item": "jugcraft:sunline_tube",
+              "label": "Vertical Marquee Light"
+            },
+            {
+              "item": "jugcraft:sunline_tower",
+              "label": "Amber Tower Lens"
+            },
+            {
+              "item": "jugcraft:sunline_wings",
+              "label": "Winged Sunrise Emblem"
+            }
+          ]
+        },
+        {
+          "title": "Number the bays",
+          "icon": "jugcraft:sunline_number",
+          "text": [
+            "Use an empty hand to advance the lit number from 01 through 12. Crouch to go backwards. A comparator reads the displayed number, even after you leave. Power a lane signal to change its stop bar to a bright arrow.",
+            "Use the clock to read the actual shift time. Its painted hands stay fixed. Sit on a waiting chair and store shipments in file drawers. The timetable and counter are decorations."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:sunline_number",
+              "label": "Illuminated Bay Selector"
+            },
+            {
+              "item": "jugcraft:sunline_lane",
+              "label": "Lane Signal"
+            },
+            {
+              "item": "jugcraft:sunline_clock",
+              "label": "Sunline Shift Clock"
+            },
+            {
+              "item": "jugcraft:sunline_counter",
+              "label": "Dispatch Counter"
+            },
+            {
+              "item": "jugcraft:sunline_chair",
+              "label": "Oxblood Waiting Chair"
+            },
+            {
+              "item": "jugcraft:sunline_cabinet",
+              "label": "Dispatch File Drawers"
+            },
+            {
+              "item": "jugcraft:sunline_board",
+              "label": "Dispatch Timetable"
+            },
+            {
+              "item": "jugcraft:sunline_planter",
+              "label": "Enameled Flower Box"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

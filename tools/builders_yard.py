@@ -1,4 +1,4 @@
-"""Shared survival, block, collision and guide output for Citadel, Millworks and the Pattern Shop."""
+"""Shared survival, block, collision and guide output for architectural sets."""
 from dataclasses import dataclass
 from collections import defaultdict
 import json
@@ -23,8 +23,8 @@ def members(kit):
         yield kit.PREFIX+p.key
 
 def kits():
-    import citadel, millworks, pattern_shop
-    return citadel,millworks,pattern_shop
+    import citadel, millworks, pattern_shop, sunline
+    return citadel,millworks,pattern_shop,sunline
 
 from functools import cache
 
@@ -135,13 +135,13 @@ def generate(write,assets,data):
             register(name,p.title,p.material,p.kind,state,boxes=p.boxes or [bounds(parts)],light=p.light)
             craft(name,p.ingredients,p.count)
             if p.kind=="ladder":tag("minecraft/tags/block/climbable",name)
-            if p.kind in ("gate","shutter"):
+            if p.kind in ("gate","swing","shutter"):
                 table=data/("loot_table/blocks/"+name+".json")
                 obj=json.loads(table.read_bytes())
                 obj["pools"][0]["entries"][0]["condition"]={
-                    "type":"minecraft:match_block","blocks":"jugcraft:"+name,"state":{"half":"lower"} if p.kind=="gate" else {"part":"top"}}
+                    "type":"minecraft:match_block","blocks":"jugcraft:"+name,"state":{"half":"lower"} if p.kind in ("gate","swing") else {"part":"top"}}
                 write(table,obj)
-                if p.kind=="gate":
+                if p.kind in ("gate","swing"):
                     for reg in ("block","item"):tag("minecraft/tags/"+reg+"/doors",name)
         for target,source in getattr(kit,"REORIENT",()):
             item="jugcraft:"+pre+source

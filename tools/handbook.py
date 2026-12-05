@@ -1397,4 +1397,6 @@ def build():
     chapters.append(millworks.chapter())
     import pattern_shop
     chapters.append(pattern_shop.chapter())
+    import sunline
+    chapters.append(sunline.chapter())
     return {"chapters": chapters}

@@ -1,0 +1,196 @@
+{
+  "variants": {
+    "facing=north,bay=1": {
+      "model": "jugcraft:block/sunline_number",
+      "y": 0
+    },
+    "facing=east,bay=1": {
+      "model": "jugcraft:block/sunline_number",
+      "y": 90
+    },
+    "facing=south,bay=1": {
+      "model": "jugcraft:block/sunline_number",
+      "y": 180
+    },
+    "facing=west,bay=1": {
+      "model": "jugcraft:block/sunline_number",
+      "y": 270
+    },
+    "facing=north,bay=2": {
+      "model": "jugcraft:block/sunline_number_2",
+      "y": 0
+    },
+    "facing=east,bay=2": {
+      "model": "jugcraft:block/sunline_number_2",
+      "y": 90
+    },
+    "facing=south,bay=2": {
+      "model": "jugcraft:block/sunline_number_2",
+      "y": 180
+    },
+    "facing=west,bay=2": {
+      "model": "jugcraft:block/sunline_number_2",
+      "y": 270
+    },
+    "facing=north,bay=3": {
+      "model": "jugcraft:block/sunline_number_3",
+      "y": 0
+    },
+    "facing=east,bay=3": {
+      "model": "jugcraft:block/sunline_number_3",
+      "y": 90
+    },
+    "facing=south,bay=3": {
+      "model": "jugcraft:block/sunline_number_3",
+      "y": 180
+    },
+    "facing=west,bay=3": {
+      "model": "jugcraft:block/sunline_number_3",
+      "y": 270
+    },
+    "facing=north,bay=4": {
+      "model": "jugcraft:block/sunline_number_4",
+      "y": 0
+    },
+    "facing=east,bay=4": {
+      "model": "jugcraft:block/sunline_number_4",
+      "y": 90
+    },
+    "facing=south,bay=4": {
+      "model": "jugcraft:block/sunline_number_4",
+      "y": 180
+    },
+    "facing=west,bay=4": {
+      "model": "jugcraft:block/sunline_number_4",
+      "y": 270
+    },
+    "facing=north,bay=5": {
+      "model": "jugcraft:block/sunline_number_5",
+      "y": 0
+    },
+    "facing=east,bay=5": {
+      "model": "jugcraft:block/sunline_number_5",
+      "y": 90
+    },
+    "facing=south,bay=5": {
+      "model": "jugcraft:block/sunline_number_5",
+      "y": 180
+    },
+    "facing=west,bay=5": {
+      "model": "jugcraft:block/sunline_number_5",
+      "y": 270
+    },
+    "facing=north,bay=6": {
+      "model": "jugcraft:block/sunline_number_6",
+      "y": 0
+    },
+    "facing=east,bay=6": {
+      "model": "jugcraft:block/sunline_number_6",
+      "y": 90
+    },
+    "facing=south,bay=6": {
+      "model": "jugcraft:block/sunline_number_6",
+      "y": 180
+    },
+    "facing=west,bay=6": {
+      "model": "jugcraft:block/sunline_number_6",
+      "y": 270
+    },
+    "facing=north,bay=7": {
+      "model": "jugcraft:block/sunline_number_7",
+      "y": 0
+    },
+    "facing=east,bay=7": {
+      "model": "jugcraft:block/sunline_number_7",
+      "y": 90
+    },
+    "facing=south,bay=7": {
+      "model": "jugcraft:block/sunline_number_7",
+      "y": 180
+    },
+    "facing=west,bay=7": {
+      "model": "jugcraft:block/sunline_number_7",
+      "y": 270
+    },
+    "facing=north,bay=8": {
+      "model": "jugcraft:block/sunline_number_8",
+      "y": 0
+    },
+    "facing=east,bay=8": {
+      "model": "jugcraft:block/sunline_number_8",
+      "y": 90
+    },
+    "facing=south,bay=8": {
+      "model": "jugcraft:block/sunline_number_8",
+      "y": 180
+    },
+    "facing=west,bay=8": {
+      "model": "jugcraft:block/sunline_number_8",
+      "y": 270
+    },
+    "facing=north,bay=9": {
+      "model": "jugcraft:block/sunline_number_9",
+      "y": 0
+    },
+    "facing=east,bay=9": {
+      "model": "jugcraft:block/sunline_number_9",
+      "y": 90
+    },
+    "facing=south,bay=9": {
+      "model": "jugcraft:block/sunline_number_9",
+      "y": 180
+    },
+    "facing=west,bay=9": {
+      "model": "jugcraft:block/sunline_number_9",
+      "y": 270
+    },
+    "facing=north,bay=10": {
+      "model": "jugcraft:block/sunline_number_10",
+      "y": 0
+    },
+    "facing=east,bay=10": {
+      "model": "jugcraft:block/sunline_number_10",
+      "y": 90
+    },
+    "facing=south,bay=10": {
+      "model": "jugcraft:block/sunline_number_10",
+      "y": 180
+    },
+    "facing=west,bay=10": {
+      "model": "jugcraft:block/sunline_number_10",
+      "y": 270
+    },
+    "facing=north,bay=11": {
+      "model": "jugcraft:block/sunline_number_11",
+      "y": 0
+    },
+    "facing=east,bay=11": {
+      "model": "jugcraft:block/sunline_number_11",
+      "y": 90
+    },
+    "facing=south,bay=11": {
+      "model": "jugcraft:block/sunline_number_11",
+      "y": 180
+    },
+    "facing=west,bay=11": {
+      "model": "jugcraft:block/sunline_number_11",
+      "y": 270
+    },
+    "facing=north,bay=12": {
+      "model": "jugcraft:block/sunline_number_12",
+      "y": 0
+    },
+    "facing=east,bay=12": {
+      "model": "jugcraft:block/sunline_number_12",
+      "y": 90
+    },
+    "facing=south,bay=12": {
+      "model": "jugcraft:block/sunline_number_12",
+      "y": 180
+    },
+    "facing=west,bay=12": {
+      "model": "jugcraft:block/sunline_number_12",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "top": "jugcraft:block/home/sunline_lagoon",
+    "bottom": "jugcraft:block/home/sunline_lagoon",
+    "side": "jugcraft:block/home/sunline_lagoon"
+  }
+}

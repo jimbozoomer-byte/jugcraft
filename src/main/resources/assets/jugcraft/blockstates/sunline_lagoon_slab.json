@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=double": {
+      "model": "jugcraft:block/sunline_lagoon"
+    },
+    "type=bottom": {
+      "model": "jugcraft:block/sunline_lagoon_slab"
+    },
+    "type=top": {
+      "model": "jugcraft:block/sunline_lagoon_slab_top"
+    }
+  }
+}
