@@ -197,6 +197,7 @@ public final class JugcraftClient implements ClientModInitializer {
 		EntityRendererRegistry.register(io.github.jimbozoomer.jugcraft.train.JugcraftTrains.CARGO_WAGON, context -> new TrainRenderer<>(context,
 				"train_cargo_wagon", io.github.jimbozoomer.jugcraft.train.CargoWagon.LENGTH, 16.0F, -16.0F));
 		TrainClient.register();
+		RailBenderScreen.register();
 		EntityRendererRegistry.register(io.github.jimbozoomer.jugcraft.artillery.JugcraftArtillery.SIEGE_MORTAR, ArtilleryRenderers.Mortar::new);
 		EntityRendererRegistry.register(io.github.jimbozoomer.jugcraft.artillery.JugcraftArtillery.HOWITZER, ArtilleryRenderers.Howitzer::new);
 		EntityRendererRegistry.register(io.github.jimbozoomer.jugcraft.artillery.JugcraftArtillery.FLAK_GUN, ArtilleryRenderers.Flak::new);

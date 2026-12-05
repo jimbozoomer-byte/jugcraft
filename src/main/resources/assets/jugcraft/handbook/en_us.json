@@ -7703,6 +7703,15 @@
               "label": "Winter Express Travel Poster"
             }
           ]
+        },
+        {
+          "title": "Lay a broad curve",
+          "icon": "jugcraft:rail_bender",
+          "text": [
+            "Use a Rail Bender on the first support. North is up on the survey. Change the heading, turn and size until the gold start and both exits line up. A 5 by 5 bend uses nine ordinary rails. A 9 by 9 bend uses seventeen.",
+            "Provide solid support under the highlighted cells and leave them empty. Connect straight track at both ends. Leave clearance for the car bodies. Put stops on straight track.",
+            "Breaking a piece returns one rail. Repair from the original start with the same heading, size and turn. The bender fills only gaps. Jugcraft trains follow the smooth curve. Ordinary carts use the underlying rail directions."
+          ]
         }
       ]
     },

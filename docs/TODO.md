@@ -2,6 +2,8 @@
 
 ## December 4 — Field guide, farms, tide power and travel
 
+- [x] [Rail Bender](features/railway-stations.md#broad-curves) lays a 5×5 or 9×9 quarter turn from ordinary rails.
+
 - [x] [First builds](features/first-builds.md) walks through a working generator line and an independent first steel heat. Tested both starting baskets and the trade shortcuts locally. Survival timing remains open.
 
 - [x] [Build list](features/field-journal.md#planning-a-build) in the Field Guide. Look up ingredients or results, choose which parts to make and pin an inventory-aware shopping list.
@@ -1254,7 +1256,7 @@ Owner-requested 7 October 2026. Independent briefs: [industrial chemistry and fu
 - [x] The train framework: a diesel locomotive, a passenger coach, a cargo wagon and the Coupler, on any rails ([trains.md](features/trains.md)). Implemented; CI pending, not yet played in a client.
 - [ ] The armoured train on the framework: an armoured locomotive and a turret car reusing the Landship's cannon ([raiders.md](features/raiders.md), idea 4).
 - [x] [Signals, stations, timetables and goods loading](features/railway-stations.md) for Jugcraft trains.
-- [ ] Longer curves remain a possible extension.
+- [x] [Rail Bender](features/railway-stations.md#broad-curves) for two radii, reversible placement previews, partial repairs and smooth train movement.
 
 ## Reference gallery
 

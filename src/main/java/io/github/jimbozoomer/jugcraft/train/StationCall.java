@@ -23,9 +23,10 @@ final class StationCall {
     private Approach find(ServerLevel level, TrackPoint at, double limit) {
         double start=0;
         for (int i=0;i<9 && start<=limit;i++) {
-            var ends=TrackPoint.ends(level.getBlockState(at.rail()));
+            var state=level.getBlockState(at.rail());
+            var ends=TrackPoint.ends(state);
             if (ends==null || !ends.has(at.from()) || !ends.has(at.to())) break;
-            double length=TrackPoint.end(at.rail(),ends,at.from()).distanceTo(TrackPoint.end(at.rail(),ends,at.to()));
+            double length=at.length(state,ends);
             double distance=start+(.5-at.t())*length;
             BlockPos below=at.rail().below();
             if (distance>=-EPSILON && distance<=limit && !below.equals(platform)
@@ -33,7 +34,7 @@ final class StationCall {
                 return new Approach(below,stop,Math.max(0,distance));
             start+=(1-at.t())*length;
             if (start>limit || !level.hasChunkAt(at.rail().relative(at.to()))) break;
-            at=TrackPoint.next(level,at.rail(),at.to(),ends.rise(at.to()));
+            at=TrackPoint.next(level,at.rail(),at.to(),ends.rise(at.to()),state);
             if (at==null) break;
         }
         return null;

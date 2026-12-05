@@ -1,0 +1,74 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "minecraft:block/rail",
+    "ties": "jugcraft:block/railway/sweeping_rail_19_ties",
+    "steel": "jugcraft:block/railway/sweeping_rail_19_steel"
+  },
+  "elements": [
+    {
+      "from": [
+        -8,
+        0.5499999999999999,
+        -8
+      ],
+      "to": [
+        24,
+        0.6,
+        24
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#ties"
+        },
+        "down": {
+          "uv": [
+            0,
+            16,
+            16,
+            0
+          ],
+          "texture": "#ties"
+        }
+      }
+    },
+    {
+      "from": [
+        -8,
+        0.95,
+        -8
+      ],
+      "to": [
+        24,
+        1,
+        24
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        },
+        "down": {
+          "uv": [
+            0,
+            16,
+            16,
+            0
+          ],
+          "texture": "#steel"
+        }
+      }
+    }
+  ]
+}

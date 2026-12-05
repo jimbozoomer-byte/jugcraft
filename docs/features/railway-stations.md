@@ -27,3 +27,16 @@ The 47 pieces include numbered hanging signs, exit, mail, express, local, ticket
 Existing train IDs and track geometry are unchanged. The server follows connected rail ends at their actual elevation over the short braking distance. A saved call remembers the bed, dwell deadline, departure clock and release state. Removing the bed releases the call. An unloaded railway still needs loaded chunks to run. The station stores its plan locally. Saving checks reach, sight, permissions, dimension, current link, previous plan and rate limit. A stale editor must reopen the board.
 
 Source lives under `train`, `agriculture/RailwayFurnishings` and `client/StationBoardScreen`. Regenerate assets through `tools/generate_material_data.py`, which uses `railway_station.py` and `transport_sets.py`. Exercise `RailwayGameTests`, `TrainGameTests` and `RailwayClientTests` on matched builds. Review a busy multiplayer junction and claim edges before publishing.
+
+
+## Broad curves
+
+OpenAI Codex (GPT-6), December 4 local work. Pick up an ordinary rail to learn the Rail Bender recipe. In the crafting grid put copper at top middle and middle left, iron at top right and center, and a stick at bottom right.
+
+Use the bender on top of the first support. The survey always puts north up. Choose the initial travel direction, which way to turn, and either a 5×5 footprint (nine ordinary rails) or a 9×9 footprint (seventeen). Only the highlighted cells need a track bed. The gold outline stays on the clicked start. Leave space beside the line for car overhang. Continue straight from each end and use straight approaches to stations.
+
+A red cell blocks the entire placement. Point at it for the reason and coordinates. The server rechecks the player's aim, tool, inventory, loaded ground, world border and build permissions. It leaves existing blocks alone. Breaking a segment returns one ordinary rail. To repair, aim at the first piece or its support with the original settings. Matching segments stay and only gaps cost rails. A different bend requires clearing the old pieces by hand.
+
+The bender targets flat, dry ground. Jugcraft cars follow a circular path with radii of 4.5 and 8.5 blocks. Each piece keeps the ordinary rail direction for connectivity. Vanilla carts can follow the underlying directions in short straight steps. Place junctions and powered rails outside the bend. No changes to old straight tracks or corners are needed.
+
+The two-layer artwork and survey icon are original pixel models from `tools/sweeping_rail.py`. The server and generator split the same quarter circle at cell boundaries. The station scanner, wheel path and survey use the same distances. Run `SweepingRailGameTests`, `TrainGameTests`, `RailwayGameTests` and `RailBenderClientTests` after changing that geometry.

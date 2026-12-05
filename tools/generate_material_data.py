@@ -2080,6 +2080,8 @@ def main():
     winter_fair.generate(write, ASSETS, RES / "data/jugcraft")
     import railway_station
     railway_station.generate(write, ASSETS, RES / "data/jugcraft")
+    import sweeping_rail
+    sweeping_rail.generate(write, ASSETS, RES / "data/jugcraft")
     import starfall
     starfall.generate(write, ASSETS, RES / "data/jugcraft")
     import tideworks
