@@ -331,7 +331,7 @@ public final class FactoryScreen extends FactoryPage {
             String time=String.format(Locale.ROOT,"%.2f",j.ticks()*(double)batches/20.0).replaceAll("0+$","").replaceAll("\\.$","")+" s";
             String rate=j.draw()==0?requirement(j):String.format(Locale.ROOT,"%,d JE",j.draw()*j.ticks()*batches);
             String stats=time+"   "+rate+(j.lanes()>1?"   × "+j.lanes()+" lanes":"");
-            String tip=m.name()+"\n"+j.draw()+" JE/t at base speed. Totals assume one lane, before boosts or upgrades."
+            String tip=m.name()+"\n"+runningCost(j,batches)+"\nOne lane at base speed, before boosts or upgrades."
                     +(j.heat()>0?"\nHeat required   "+j.heat():"")+(j.blade()>0?"\nBlade hardness   "+j.blade():"")
                     +"\nShow this machine's jobs\n"+j.recipe();
             machine.label(m.name(),stats,tip,m.icon(),GOLD);
@@ -360,12 +360,24 @@ public final class FactoryScreen extends FactoryPage {
         }
     }
 
+    static String runningCost(Job j,int batches) {
+        var load=FactoryPlan.Load.of(j,batches);
+        var parts=new java.util.StringJoiner("   ·   ");
+        if(load.je()>0)parts.add(j.draw()+" JE/t");
+        else parts.add(requirement(j));
+        if(load.shaft()>0)parts.add(load.shaft()+" KE");
+        if(load.heat()>0)parts.add(load.heat()+" fuel ticks (~"+load.coal()+" coal from cold)");
+        if(load.air()>0)parts.add("Pump by hand or supply "+load.air()+" KE");
+        return parts.toString();
+    }
+
     static String requirement(Job j) {
         return switch(j.work()) {
             case HAND -> "Hand work";
+            case HEATED_HAND -> "Hand + fuel";
             case FUEL -> "Furnace fuel";
             case BELLOWS -> "High heat";
-            case SHAFT -> "16 KE/t";
+            case SHAFT -> j.work().shaftRate()+" KE/t";
             case PASSIVE -> "Wait";
             case MACHINE -> j.heat()>0?"Heat "+j.heat():j.blade()>0?"Blade "+j.blade():"Batches";
         };
@@ -373,6 +385,7 @@ public final class FactoryScreen extends FactoryPage {
 
     static String hint(Job j) {
         return switch(j.work()) {
+            case HEATED_HAND -> "Add furnace fuel as well as the parts and tool. Start work at the bench and stay nearby.";
             case HAND -> "Choose the job at the bench, load the shown parts and tool, then press Work. Stay nearby.";
             case FUEL -> "Load furnace fuel and the listed materials. Clear the result slot to keep batches moving.";
             case SHAFT -> "Fit the pictured die. Facing the controls, feed a shaft into the brass socket on the bottom left. A crank, flywheel or motor can supply 16 KE per working tick.";

@@ -14,7 +14,28 @@ public final class FactoryPlanChecks {
     private static Job job(String id,List<Part> inputs,Part out) {
         return new Job(Jugcraft.id("metal_press"),Jugcraft.id(id),inputs,List.of(out),20,5,1,0,0);
     }
+    private static FactoryPlan.Step run(String station,Work mode,int ticks,long draw,int runs) {
+        return new FactoryPlan.Step(new Job(Jugcraft.id(station),Jugcraft.id("sample"),List.of(),List.of(),
+                ticks,draw,1,0,0,mode),runs);
+    }
+
+    private static void checkPower(){
+        var u=FactoryPlan.Utilities.count(List.of(
+                run("workshop_bench",Work.HAND,80,0,1),run("workshop_bench",Work.HEATED_HAND,400,0,2),
+                run("workshop_bench",Work.HEATED_HAND,400,0,2),run("casting_basin",Work.BELLOWS,10,0,3),
+                run("batch_metal_press",Work.SHAFT,30,0,4),run("electric_furnace",Work.MACHINE,60,40,2),
+                run("electric_furnace",Work.MACHINE,20,80,1),run("small_ceramic_kiln",Work.FUEL,1,0,1)));
+        var v=u.total();
+        if(v.je()!=6400 || v.peakJe()!=80 || v.shaft()!=1920 || v.air()!=240 || v.hand()!=1680 || v.heat()!=1631
+                || u.coal()!=3 || v.ticks()!=1971 || u.stations().size()!=5)throw new AssertionError("Mixed power "+u);
+        try {
+            FactoryPlan.Load.of(run("press",Work.SHAFT,20,0,1).job(),Long.MAX_VALUE/20);
+            throw new AssertionError("Shaft overflow accepted");
+        } catch(ArithmeticException expected){}
+    }
+
     public static void verify() {
+        checkPower();
         Part stock=item("iron_ingot",1), feed=item("iron_nugget",2);
         Part water=new Part(Role.RETAINED,List.of(Identifier.withDefaultNamespace("water")),250,1,0,false);
         Part tool=new Part(Role.TOOL,List.of(Identifier.withDefaultNamespace("bucket")),1,1,-1,false);

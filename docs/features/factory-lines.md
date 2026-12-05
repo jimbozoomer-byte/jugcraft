@@ -97,3 +97,15 @@ Start with the last machine that received anything. Sneak and use the Workshop D
 - Run FactoryGameTests, MachineConsolidationGameTests, MachineMotionGameTests, JimtaDiagnosticsGameTests and JimtaProductionGameTests. FactoryClientTests exercises the browser, quantities, supply tree, filters, maps and menu return. FactoryDriveClientTests checks moving, idle, compact and alternate housings and restores the selected resource packs.
 - Run LineGameTests, JimtaHeatGameTests and LineReview for the four drawings, transfer counters, pressure, sight checks, real boiler and probe clicks, diagrams and housing views. ExampleLines supplies the drawings and the tested block arrangements. Keep changes to the drawings and their instructions together. Regenerate utility art through jimtafacts_heat and thermal_housings.
 - The [utility controls and trace guides](factory-utilities.md) and earlier guaranteed surplus are implemented. Next compare a populated workshop with the [isolated measurements](../plans/factory-measurements.md). Check the latest tank updates, several real viewers, an unloaded boundary and the effect of moving an assigned stack to another step. Keep placed equipment, settings and inventories intact when combining jobs.
+
+## Budget the utilities
+
+Choose **Plan → Utilities** after assigning suppliers. The list follows only jobs still required. It reports one lane at base rates, in sequence. The peak electrical draw is the largest single step. Parallel machines, upgrades, transmission losses and setup time can change actual demand. The worksheet does not start equipment.
+
+* A Batch Metal Press needs shaft power. Sixteen five-second plate batches take 25,600 KE at the socket. A motor's electrical input depends on the drive you actually build.
+* Pump bellows by hand or supply the separate optional shaft amount. The heating fuel is required either way. Heated bench work also needs fuel.
+* Coal is a comparison at 1,600 working ticks per piece. Fractions carry between jobs at the same station type. The estimate rounds up separately for each station. Bring extra when splitting work. Coal used as an ingredient stays in Gather.
+* Select an item on **Gather** to check where to find it. Return to keep the worksheet. A crucible job lists reusable fittings alongside its feed. A saved plan can reserve tools separately for multiple steps. Check what you can move between them.
+* **Copy list** includes the budget. The new heated bench mode uses the updated shared factory index. Use matching client and server builds.
+
+OpenAI Codex (GPT-6), December 5. FactoryPlanChecks exercises mixed work, pooled fuel, optional pumping and overflow. FactoryClientTests follows the shopping link and checks electric, shaft and casting plans.

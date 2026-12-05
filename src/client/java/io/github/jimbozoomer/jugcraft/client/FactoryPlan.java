@@ -24,8 +24,39 @@ final class FactoryPlan {
         Part exact(){return material==null?part:one(material,part.role());}
     }
     record Step(Job job,long runs) {}
-    record Bill(List<Request> rows,Map<Stock,Long> supplies,List<Step> order,long energy,long ticks,
-                Map<Key,Long> surplus,Map<Key,Long> used) {}
+    // Base work on one lane. Heat stays in the station between jobs. A manual
+    // bellows stroke replaces its entire shaft cost, so never charge it as mandatory.
+    record Load(long ticks,long je,long peakJe,long shaft,long air,long heat,long hand) {
+        static final Load ZERO=new Load(0,0,0,0,0,0,0);
+        Load plus(Load a){
+            return new Load(Math.addExact(ticks,a.ticks),Math.addExact(je,a.je),Math.max(peakJe,a.peakJe),
+                    Math.addExact(shaft,a.shaft),Math.addExact(air,a.air),Math.addExact(heat,a.heat),Math.addExact(hand,a.hand));
+        }
+        static Load of(Job j,long runs){
+            long t=Math.multiplyExact(runs,j.ticks());
+            return new Load(t,Math.multiplyExact(t,j.draw()),j.draw(),Math.multiplyExact(t,j.work().shaftRate()),
+                    Math.multiplyExact(t,j.work().optionalAirRate()),j.work().burnsFuel()?t:0,j.work().needsHands()?t:0);
+        }
+        long coal(){return Math.ceilDiv(heat,1600L);}
+    }
+    record Utilities(Map<Identifier,Load> stations,Load total,long coal) {
+        static Utilities count(List<Step> steps){
+            var map=new LinkedHashMap<Identifier,Load>();
+            for(var step:steps)map.merge(step.job.station(),Load.of(step.job,step.runs),Load::plus);
+            Load total=Load.ZERO;
+            long coal=0;
+            for(var load:map.values()){
+                total=total.plus(load);
+                coal=Math.addExact(coal,load.coal());
+            }
+            return new Utilities(Collections.unmodifiableMap(map),total,coal);
+        }
+    }
+    record Bill(List<Request> rows,Map<Stock,Long> supplies,List<Step> order,Utilities utilities,
+                Map<Key,Long> surplus,Map<Key,Long> used) {
+        long energy(){return utilities.total.je;}
+        long ticks(){return utilities.total.ticks;}
+    }
 
     final FactoryBook book;
     final Job job;
@@ -160,7 +191,7 @@ final class FactoryPlan {
         var b=new Builder();
         if(order==null)b.visit("",job,batches);
         else b.inputs("",order.goals());
-        return new Bill(List.copyOf(b.rows),frozen(b.supplies),List.copyOf(b.steps),b.energy,b.ticks,
+        return new Bill(List.copyOf(b.rows),frozen(b.supplies),List.copyOf(b.steps),Utilities.count(b.steps),
                 frozen(b.extra),frozen(b.used));
     }
     private final class Builder {
@@ -168,12 +199,8 @@ final class FactoryPlan {
         final Map<Stock,Long> supplies=new LinkedHashMap<>();
         final Map<Key,Long> extra=new LinkedHashMap<>(),used=new LinkedHashMap<>();
         final List<Step> steps=new ArrayList<>();
-        long energy,ticks;
 
         void visit(String path,Job operation,long runs) {
-            long time=Math.multiplyExact(runs,operation.ticks());
-            ticks=Math.addExact(ticks,time);
-            energy=Math.addExact(energy,Math.multiplyExact(time,operation.draw()));
             var needs=new ArrayList<Goal>();
             for(var p:operation.in()) {
                 boolean held=p.role()==Role.TOOL || p.role()==Role.RETAINED;

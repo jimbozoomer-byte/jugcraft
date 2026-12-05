@@ -60,6 +60,13 @@ public final class FactoryGameTests {
         h.assertTrue(!index.partial() && rows.equals(index.jobs()),"Default pack fits and all choices, quantities and rates survive");
         h.assertTrue(rows.stream().anyMatch(j->j.station().equals(FactoryRoutes.station(MachineKind.ORE_WASHER)) &&
                 j.in().stream().anyMatch(p->p.fluid() && p.amount()==MachineKind.WASHER_WATER_PER_OPERATION)),"Show wash water");
+        h.assertTrue(index.jobs().stream().anyMatch(j->j.work()==FactoryRoutes.Work.HEATED_HAND),"Heated bench work survives transfer");
+        h.assertTrue(index.jobs().stream().anyMatch(j->j.work()==FactoryRoutes.Work.SHAFT && j.work().shaftRate()==16),"Paid shaft work");
+        var silicon=index.jobs().stream().filter(j->j.work()==FactoryRoutes.Work.BELLOWS &&
+                j.station().getPath().equals("small_crucible_furnace")).findFirst().orElseThrow();
+        for(String fitting:List.of("basic_ceramic_lining","ceramic_crucible","crucible_heat_insert","crucible_bellows"))
+            h.assertTrue(silicon.in().stream().anyMatch(p->p.role()==FactoryRoutes.Role.TOOL &&
+                p.choices().contains(io.github.jimbozoomer.jugcraft.Jugcraft.id(fitting))),"Missing "+fitting);
         h.assertTrue(rows.stream().anyMatch(j->j.work()==FactoryRoutes.Work.HAND),"Hand work indexed");
         h.assertTrue(rows.stream().anyMatch(j->j.work()==FactoryRoutes.Work.BELLOWS),"High heat indexed");
         h.assertTrue(rows.stream().anyMatch(j->j.lanes()>1 && j.draw()>0),"Include parallel forms");

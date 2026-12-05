@@ -22,7 +22,15 @@ public final class FactoryRoutes {
     public record Part(Role role, List<Identifier> choices, int amount, float chance, int tank, boolean more) {
         public boolean fluid() { return role==Role.FLUID || role==Role.RETAINED; }
     }
-    public enum Work { MACHINE, HAND, FUEL, BELLOWS, PASSIVE, SHAFT }
+    // Ordinals travel in the factory index. Append new work modes.
+    public enum Work {
+        MACHINE, HAND, FUEL, BELLOWS, PASSIVE, SHAFT, HEATED_HAND;
+
+        public boolean burnsFuel(){return this==FUEL || this==BELLOWS || this==HEATED_HAND;}
+        public boolean needsHands(){return this==HAND || this==HEATED_HAND;}
+        public int shaftRate(){return this==SHAFT?BatchPressEntity.COST:0;}
+        public int optionalAirRate(){return this==BELLOWS?BellowsBlockEntity.COST:0;}
+    }
     public record Job(Identifier station, Identifier recipe, List<Part> in, List<Part> out,
                       int ticks, long draw, int lanes, int heat, int blade, Work work) {
         public Job(Identifier station, Identifier recipe, List<Part> in, List<Part> out,
@@ -94,11 +102,20 @@ public final class FactoryRoutes {
                 var in=new ArrayList<Part>();
                 for(var part:r.parts())in.add(ingredient(part.ingredient(),part.count(),Role.ITEM));
                 if(!r.toolStack().isEmpty())in.add(ingredient(Ingredient.of(r.toolStack().getItem()),1,Role.TOOL));
-                if(r.station()==CastingBasin.STATION) {
-                    for(String fitting:List.of("fired_fireclay_lining","crucible_bellows","bulk_steel_foundry"))
-                        in.add(new Part(Role.TOOL,List.of(io.github.jimbozoomer.jugcraft.Jugcraft.id(fitting)),1,1f,-1,false));
+                var fittings=new ArrayList<String>();
+                if(r.station()==CastingBasin.STATION)fittings.addAll(List.of("fired_fireclay_lining","bulk_steel_foundry"));
+                if(r.station()==2){
+                    fittings.addAll(List.of("basic_ceramic_lining","ceramic_crucible"));
+                    if(r.highHeat())fittings.add("crucible_heat_insert");
                 }
-                var work=r.station()==BatchPress.STATION?Work.SHAFT:r.highHeat()?Work.BELLOWS:r.station()==0?Work.HAND:r.heated()?Work.FUEL:Work.PASSIVE;
+                if(r.highHeat())fittings.add("crucible_bellows");
+                for(String fitting:fittings)
+                    in.add(new Part(Role.TOOL,List.of(io.github.jimbozoomer.jugcraft.Jugcraft.id(fitting)),1,1f,-1,false));
+                Work work;
+                if(r.station()==BatchPress.STATION)work=Work.SHAFT;
+                else if(r.highHeat())work=Work.BELLOWS;
+                else if(r.station()==0)work=r.heated()?Work.HEATED_HAND:Work.HAND;
+                else work=r.heated()?Work.FUEL:Work.PASSIVE;
                 rows.add(new Job(BuiltInRegistries.BLOCK.getKey(JugcraftWorkshop.BLOCKS[r.station()]),id,in,
                         List.of(product(r.result().create(),1)),r.time(),0,1,0,0,work));
             } else if(recipe instanceof MachineRecipe r) {

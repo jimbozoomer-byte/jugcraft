@@ -9,7 +9,7 @@ import net.minecraft.world.item.ItemStack;
 
 /** Session-local worksheet. Choosing a source edits a single branch and never sends a machine command. */
 public final class FactoryPlanScreen extends FactoryPage {
-    private enum Tab { ROUTE, STOCK, ORDER, BALANCE }
+    private enum Tab { ROUTE, STOCK, ORDER, BALANCE, UTILITIES }
     private final FactoryScreen parent;
     private final FactoryPlan plan;
     private final FactoryBook book;
@@ -60,11 +60,48 @@ public final class FactoryPlanScreen extends FactoryPage {
         for(var p:job.out())out.add(book.label(p)+(p.chance()<1?" ("+FactoryBook.chance(p)+")":""));
         return line+" → "+out;
     }
-    private String time() {
-        long t=plan.bill().ticks();
+    private static String time(long t) {
         return n(t/1200)+"m "+(t/20%60)+"s"+(t%20==0?"":" "+(t%20)+"t");
     }
-    private String totals() { return n(plan.bill().energy())+" JE   ·   "+time()+" in sequence"; }
+    private String totals() {
+        var u=plan.bill().utilities();
+        var a=u.total();
+        var text=new StringJoiner("   ·   ");
+        text.add(time(a.ticks())+" in sequence");
+        if(a.je()>0)text.add(n(a.je())+" JE");
+        if(a.shaft()>0)text.add(n(a.shaft())+" KE");
+        if(u.coal()>0)text.add("~"+n(u.coal())+" coal");
+        if(a.air()>0)text.add("pump or +"+n(a.air())+" KE");
+        return text.toString();
+    }
+
+    private record Line(String title,String detail,ItemStack icon,int colour){}
+    private List<Line> utilities=List.of();
+    private List<Line> utilityLines() {
+        var u=plan.bill().utilities();
+        var a=u.total();
+        var lines=new ArrayList<Line>();
+        if(u.stations().isEmpty())return lines;
+        lines.add(new Line("Whole plan   /   "+time(a.ticks()),"One lane at base speed. Steps run in sequence.",ItemStack.EMPTY,GOLD));
+        if(a.je()>0)lines.add(new Line(n(a.je())+" JE electric",n(a.peakJe())+" JE/t peak for one step, before upgrades.",ItemStack.EMPTY,SKY));
+        if(a.shaft()>0)lines.add(new Line(n(a.shaft())+" KE shaft work","At the machine socket. Allow for losses upstream.",ItemStack.EMPTY,SKY));
+        if(u.coal()>0)lines.add(new Line("About "+n(u.coal())+" coal for heat",n(a.heat())+" fuel ticks. Bring this in addition to Gather.",ItemStack.EMPTY,GOLD));
+        if(a.hand()>0)lines.add(new Line(time(a.hand())+" bench work","Already in the total. Work at the bench or use a helper.",ItemStack.EMPTY,MINT));
+        if(a.air()>0)lines.add(new Line("Pump by hand or add "+n(a.air())+" KE","Optional shaft power replaces hand pumping.",ItemStack.EMPTY,MINT));
+        u.stations().forEach((id,v)->{
+            var m=book.machine(id);
+            String title=m.name()+"   /   "+time(v.ticks());
+            var details=new ArrayList<String>();
+            if(v.je()>0)details.add(n(v.je())+" JE   ·   up to "+n(v.peakJe())+" JE/t");
+            if(v.shaft()>0)details.add(n(v.shaft())+" KE   ·   "+Work.SHAFT.shaftRate()+" KE/t at the socket");
+            if(v.heat()>0)details.add(n(v.heat())+" heat ticks   ·   ~"+n(v.coal())+" coal from cold");
+            if(v.air()>0)details.add("Pump or supply "+n(v.air())+" KE   ·   "+Work.BELLOWS.optionalAirRate()+" KE/t");
+            if(v.hand()>0)details.add(time(v.hand())+" of bench work");
+            if(details.isEmpty())details.add("No separate power or fuel listed");
+            for(String detail:details)lines.add(new Line(title,detail,m.icon(),SKY));
+        });
+        return lines;
+    }
     private String heading() {
         return plan.order!=null?plan.order.title()+"   /   Missing supplies":
                 n(plan.batches)+" × "+station(plan.job)+"   /   "+book.label(plan.job.out().getFirst())+" per batch";
@@ -84,7 +121,9 @@ public final class FactoryPlanScreen extends FactoryPage {
     }
     private String copy() {
         var s=new StringBuilder("Jugcraft supply plan\n").append(heading()).append("\n").append(totals())
-                .append(" at base rates. Allow extra fuel and tool wear.\n\nGather\n");
+                .append(" at base rates. Allow extra fuel and tool wear.\n\nUtilities\n");
+        for(var line:utilities)s.append(line.title()).append("   ").append(line.detail()).append('\n');
+        s.append("Fuel assumes one station of each type, 1,600 ticks per coal. Ingredient coal is separate.\n\nGather\n");
         plan.bill().supplies().forEach((k,v)->s.append(supply(k,v)).append(" (").append(held(k.role())).append(")\n"));
         s.append("\nAllocation by input\n");
         for(var r:plan.bill().rows())s.append("  ".repeat(r.path().split("/").length-2)).append(requested(r))
@@ -130,14 +169,17 @@ public final class FactoryPlanScreen extends FactoryPage {
             minecraft.keyboardHandler.setClipboard(copy());
             note="Supply list and work order copied.";
         }).tip("Copy the supplies, energy and ordered steps to your clipboard");
-        for(var t:Tab.values())key(7+t.ordinal()*65,29,63,17,switch(t) {
-            case ROUTE -> "Sources"; case STOCK -> "Gather"; case ORDER -> "Run order"; case BALANCE -> "Balance";
+        utilities=utilityLines();
+        int pitch=Math.min(65,(w-12)/Tab.values().length);
+        for(var t:Tab.values())key(7+t.ordinal()*pitch,29,pitch-2,17,switch(t) {
+            case ROUTE -> "Sources"; case STOCK -> "Gather"; case ORDER -> "Run order"; case BALANCE -> "Balance"; case UTILITIES -> "Utilities";
         },()->change(t)).chosen=tab==t;
         leftSize=switch(tab) {
             case ROUTE -> bill.rows().size();
             case STOCK -> bill.supplies().size();
             case ORDER -> bill.order().size();
             case BALANCE -> balance.size();
+            case UTILITIES -> utilities.size();
         };
         first=Math.clamp(first,0,Math.max(0,leftSize-capacity));
         rightSize=0;
@@ -209,15 +251,24 @@ public final class FactoryPlanScreen extends FactoryPage {
             long runs=Math.ceilDiv(plan.previewNeed(r,option),option.yield());
             String name=runs==0?"Covered   ·   "+station(j):n(runs)+" × "+station(j);
             String feed=j.in().isEmpty()?FactoryScreen.requirement(j):book.label(j.in().getFirst());
-            String tip=name+"\nUse "+book.names(FactoryPlan.one(new FactoryBook.Key(r.part().fluid(),option.product()),r.part().role()))+"\nPer batch   "+description(j)+"\n"+FactoryScreen.requirement(j)+"   ·   "+j.draw()+" JE/t\n"+j.recipe();
+            String tip=name+"\nUse "+book.names(FactoryPlan.one(new FactoryBook.Key(r.part().fluid(),option.product()),r.part().role()))+"\nPer batch   "+description(j)+"\n"+FactoryScreen.runningCost(j,1)+"\n"+j.recipe();
             button.label(name,feed,tip,book.machine(j.station()).icon(),GOLD);
         }
     }
     private void summary() {
         var entries=List.copyOf(plan.bill().supplies().entrySet());
         for(int i=first;i<Math.min(leftSize,first+capacity);i++) {
-            var row=key(7,68+28*(i-first),w-14,27,"",()->{});
-            if(tab==Tab.BALANCE) {
+            var stock=tab==Tab.STOCK?entries.get(i).getKey():null;
+            boolean find=stock!=null && (stock.role()==Role.ITEM || stock.role()==Role.TOOL);
+            var row=key(7,68+28*(i-first),w-14,27,"",()->{
+                if(find)minecraft.gui.setScreen(new ItemSourcesScreen(this,stock.choices().stream()
+                        .map(net.minecraft.core.registries.BuiltInRegistries.ITEM::getValue).toList()));
+            });
+            if(tab==Tab.UTILITIES) {
+                var line=utilities.get(i);
+                row.label(line.title(),line.detail(),line.title()+"\n"+line.detail()+
+                        "\nHeat assumes one of each station and 1,600 ticks per coal. Ingredient coal is separate.",line.icon(),line.colour());
+            } else if(tab==Tab.BALANCE) {
                 var k=balance.get(i);
                 var p=unit(k);
                 String name=book.names(p),detail=balance(k);
@@ -228,7 +279,8 @@ public final class FactoryPlanScreen extends FactoryPage {
                 var part=new Part(s.role(),s.choices(),1,1,-1,s.more());
                 String name=supply(s,entry.getValue());
                 String detail=held(s.role())+(s.choices().size()>1?"   ·   Choose among listed alternatives":"");
-                row.label(name,detail,name+"\n"+detail,book.first(part).icon(),SKY);
+                if(find)row.tail="Find ›";
+                row.label(name,detail,name+"\n"+detail+(find?"\nOpen Find items":"") ,book.first(part).icon(),SKY);
             } else {
                 var step=plan.bill().order().get(i);
                 var j=step.job();
@@ -236,7 +288,7 @@ public final class FactoryPlanScreen extends FactoryPage {
                 String desc=description(j);
                 row.label(label,desc,label+"\nPer batch   "+desc+"\n"+FactoryScreen.hint(j),book.machine(j.station()).icon(),GOLD);
             }
-            row.active=false;
+            row.active=find;
         }
     }
 
@@ -250,7 +302,7 @@ public final class FactoryPlanScreen extends FactoryPage {
         g.fill(x,y,x+w,y+h,BG); g.fill(x,y,x+w,y+2,GOLD);
         text(g,heading(),
                 x+55,y+11,GOLD,w-125);
-        if(w>=470)text(g,totals(),x+273,y+34,MINT,w-282);
+        if(w>=480)text(g,totals(),x+337,y+34,MINT,w-346);
         String tip;
         if(tab==Tab.ROUTE) {
             if(split>=220)text(g,"Inputs",x+8,y+53,SKY,split-150);
@@ -258,12 +310,12 @@ public final class FactoryPlanScreen extends FactoryPage {
             range(g,split/2,first,leftSize); range(g,split+w/4,choices,rightSize);
             tip=plan.order==null?"Earlier surplus counts automatically. Use stock assigns your own supplies.":"Snapshot after pack credit. Assign only extra stock. Reopen from your list to compare.";
         } else {
-            text(g,tab==Tab.STOCK?"Still needed after assigned stores and earlier surplus":tab==Tab.BALANCE?"Used / stored and leftover production":"Run these steps in order. Amounts below each step are per batch.",
+            text(g,tab==Tab.UTILITIES?"Fuel is extra. Allow 1,600 ticks per coal per station.":tab==Tab.STOCK?"Select an item to look it up. See Utilities for heating fuel.":tab==Tab.BALANCE?"Used / stored and leftover production":"Run these steps in order. Amounts below each step are per batch.",
                     x+8,y+53,SKY,w-16);
             range(g,w/2,first,leftSize);
-            if(leftSize==0)text(g,tab==Tab.STOCK?"Nothing left to gather.":tab==Tab.BALANCE?"No assigned stores or extra output yet.":"Choose a machine in Sources to add a step.",x+8,y+80,MINT,w-16);
+            if(leftSize==0)text(g,tab==Tab.UTILITIES?"No machine work scheduled.":tab==Tab.STOCK?"Nothing left to gather.":tab==Tab.BALANCE?"No assigned stores or extra output yet.":"Choose a machine in Sources to add a step.",x+8,y+80,MINT,w-16);
             tip="One lane at base rates. Allow extra fuel and wear. Chance drops are excluded.";
         }
-        text(g,note.isEmpty()?(w<470?totals():tip):note,x+8,y+h-15,note.isEmpty()?DIM:GOLD,w-16);
+        text(g,note.isEmpty()?(w<480?totals():tip):note,x+8,y+h-15,note.isEmpty()?DIM:GOLD,w-16);
     }
 }
