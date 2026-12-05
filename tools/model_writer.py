@@ -977,7 +977,12 @@ def write_classic(root, machines, parts, fluid_blocks):
             out.model(block, tank_model(block == "vacuum_insulated_tank"))
             out.item(block, rid(f"block/{block}"))
             continue
-        out.single_variant(block, rid(f"block/{block}"))
+        if block in ("electric_pump", "heavy_pump"):
+            # Both running states retain the original flat housing in Classic.
+            out.blockstate(block, {"variants": {f"lit={key}": {"model": rid(f"block/{block}")}
+                                                for key in ("false", "true")}})
+        else:
+            out.single_variant(block, rid(f"block/{block}"))
         out.model(block, {
             "parent": "minecraft:block/cube_bottom_top",
             "textures": {"top": rid(f"block/{block}_top"), "side": rid(f"block/{block}_side"),
