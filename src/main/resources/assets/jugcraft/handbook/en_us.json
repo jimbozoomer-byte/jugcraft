@@ -2648,6 +2648,38 @@
           ]
         },
         {
+          "title": "Reverie Workshop",
+          "icon": "jugcraft:dream_folio",
+          "text": [
+            "Place the instruments in the Overworld. Carry a Dream Folio. Use the book while looking into the air for prints, clues and your eight latest wool layouts. Use an empty main hand to preview your work. Use a Study Canvas to keep it.",
+            "The stage is private and fades after 45 seconds. Walk more than 16 blocks away to close it. A failed study keeps your supplies."
+          ]
+        },
+        {
+          "title": "The Underchoir",
+          "icon": "minecraft:red_mushroom",
+          "text": [
+            "During Dream Sight or stronger put a log, moss and leaves in a row against the back of a Listening Stump, level with it. Mushroom blocks work in place of moss.",
+            "Change their order for six different singers. Print their chimes and lay a musical path. Walk through or use one for a note and a redstone signal. Sneak to pass quietly."
+          ]
+        },
+        {
+          "title": "Collect a sky",
+          "icon": "minecraft:spyglass",
+          "text": [
+            "Use a Sky Prism in the open during Resonance. Each printed lantern keeps an illustrated miniature. Use it later for a private layered projection, even outside the vision. Use again to close.",
+            "Look for dawn, dusk, stars and a snowy night. Try daylight in snow, desert, ocean and meadow. Catch rain and thunder where rain falls for the last two."
+          ]
+        },
+        {
+          "title": "Weave your own tiles",
+          "icon": "minecraft:loom",
+          "text": [
+            "During Pattern Sight or deeper, lay nine wool blocks in a square touching the back of a Folding Loom at loom height. The far left becomes the first corner. Mirrors fill the rest. Hold a feather off hand for a pinwheel.",
+            "One canvas prints eight matching panels for walls, ceilings or floors. The wool stays. Copy later with a panel off hand and a canvas in your main hand. Copies need no vision or folio."
+          ]
+        },
+        {
           "title": "Meridian Market",
           "icon": "jugcraft:dream_folio",
           "text": [

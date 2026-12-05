@@ -187,6 +187,18 @@ def handbook_pages():
         'Craft a Dream Folio from a book, compass and amethyst. Craft a Dream Study Plinth from three stone, two copper, a book and amethyst. Carry the folio and use the plinth to record one of up to 16 Overworld sites. The last 16 physically visited sites persist in the folio; no chunks are force-loaded.',
         'At the plinth, Memory repeats the visible sequence, Mirror reverses it, and Reverie advances each symbol through Sun, Wave, Leaf, Star. These layers require Psilocybin or stronger, LSD or DMT, and DMT respectively. Three correct symbols consume one Study Canvas and award one Lucid, Pattern or Oneiric Imprint. Four canvases craft from three paper, lapis and amethyst. Wrong input simply restarts; no combat or injury debuff is created.',
         'Reopen the plinth to start another paid study. Clues are private and remain readable with reduced magic visuals. Studying uses your own carried canvas and ordinary inventory; Censer expeditions remain their own activity. All four psychedelics share family tolerance and decaying strain; THC has its own family. New doses replace their family for a full strain charge. All use the same strain, online timers, milk and death rules.',
+    ]}, {'title': 'Reverie Workshop', 'icon': 'jugcraft:dream_folio', 'text': [
+        'Place the instruments in the Overworld. Carry a Dream Folio. Use the book while looking into the air for prints, clues and your eight latest wool layouts. Use an empty main hand to preview your work. Use a Study Canvas to keep it.',
+        'The stage is private and fades after 45 seconds. Walk more than 16 blocks away to close it. A failed study keeps your supplies.',
+    ]}, {'title': 'The Underchoir', 'icon': 'minecraft:red_mushroom', 'text': [
+        'During Dream Sight or stronger put a log, moss and leaves in a row against the back of a Listening Stump, level with it. Mushroom blocks work in place of moss.',
+        'Change their order for six different singers. Print their chimes and lay a musical path. Walk through or use one for a note and a redstone signal. Sneak to pass quietly.',
+    ]}, {'title': 'Collect a sky', 'icon': 'minecraft:spyglass', 'text': [
+        'Use a Sky Prism in the open during Resonance. Each printed lantern keeps an illustrated miniature. Use it later for a private layered projection, even outside the vision. Use again to close.',
+        'Look for dawn, dusk, stars and a snowy night. Try daylight in snow, desert, ocean and meadow. Catch rain and thunder where rain falls for the last two.',
+    ]}, {'title': 'Weave your own tiles', 'icon': 'minecraft:loom', 'text': [
+        'During Pattern Sight or deeper, lay nine wool blocks in a square touching the back of a Folding Loom at loom height. The far left becomes the first corner. Mirrors fill the rest. Hold a feather off hand for a pinwheel.',
+        'One canvas prints eight matching panels for walls, ceilings or floors. The wool stays. Copy later with a panel off hand and a canvas in your main hand. Copies need no vision or folio.',
     ]}, {'title': 'Meridian Market', 'icon': 'jugcraft:dream_folio', 'text': [
         'Earn an Oneiric Imprint in Reverie. Craft a Dream Dial with a clock, amethyst above, the imprint below and brass ingots at the sides.',
         'Use it on solid Overworld ground during Clockwork vision. You have up to three minutes. Take amethyst, emeralds and spare imprints to the three shops.',

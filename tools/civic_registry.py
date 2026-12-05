@@ -14,6 +14,7 @@ import christmas_toy_railway
 import coquette_decor
 import home_interiors
 import meridian_data
+import reverie_workshop
 import cottage_data
 import frosted_windows
 import gingerbread_storefront
@@ -86,7 +87,8 @@ YEAR_ROUND_BLOCKS.update(looking_glass.PIECES)
 YEAR_ROUND_BLOCKS.add("blackpine_atlas")
 YEAR_ROUND_ITEMS = YEAR_ROUND_BLOCKS | SKIFFS | {"krampus_"+k for k in krampus_data.ITEMS} | SLEDS | {"tracked_snowbike_kit", "twin_ski_snowmobile_kit"}
 # The tall Witchlight uses the existing Witchlight lamp item.
-BLOCKS = MERIDIAN_BLOCKS | HOME_BLOCKS | TOWN_BLOCKS | WINTER_BLOCKS | SPRING_BLOCKS | YEAR_ROUND_BLOCKS | {"witchlight_boulevard_post", "sweeping_rail"}
+REVERIE_BLOCKS = {"reverie_"+k for k in reverie_workshop.LABELS}
+BLOCKS = REVERIE_BLOCKS | MERIDIAN_BLOCKS | HOME_BLOCKS | TOWN_BLOCKS | WINTER_BLOCKS | SPRING_BLOCKS | YEAR_ROUND_BLOCKS | {"witchlight_boulevard_post", "sweeping_rail"}
 ITEMS = MERIDIAN_ITEMS | (BLOCKS - {"civic_gift_skirt", "witchlight_boulevard_post", "sweeping_rail"}) | SPRING_KITS | WINTER_ITEMS | YEAR_ROUND_ITEMS | {
     "addressed_winter_gift", *tailoring.STOCK, *deepstead_wares.TOOLS, *guild.TOOLS, *guild.FOODS,
 }

@@ -1648,6 +1648,8 @@ def main():
     christmas_guard_art.textures(TEX.parent)
     import meridian_data
     meridian_data.textures(TEX.parent)
+    import reverie_workshop
+    reverie_workshop.textures(TEX.parent)
 
 
 def fluorite_assets(assets):

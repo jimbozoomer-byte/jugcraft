@@ -78,6 +78,10 @@ def extend(root, edge, evidence, items):
         route(java + 'pharmacology/DreamStudyMenu.java',
               ['dream_study_plinth', 'dream_folio', 'study_canvas', doses], [reward],
               'complete_authorized_overworld_dream_lesson')
+    import reverie_workshop as workshop
+    for name in sorted(workshop.LABELS.keys()-workshop.RECIPES.keys()):
+        station,vision=('folding_loom','lsd') if name=='folded_weave' else ('sky_prism','mescaline') if name.endswith('_lantern') else ('listening_stump','psilocybin')
+        route(java+'pharmacology/DreamWorkshop.java',['dream_folio','study_canvas','reverie_'+station,vision],['reverie_'+name],'reverie_'+name)
     import meridian_data as meridian
     visit = ['meridian_dial', 'dmt']
     merchant = java + 'clockwork/ClockworkElf.java'

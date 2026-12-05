@@ -3427,6 +3427,14 @@
     "jugcraft:millworks_bench",
     "jugcraft:millworks_drawing",
     "jugcraft:millworks_clipboard",
-    "jugcraft:millworks_spool"
+    "jugcraft:millworks_spool",
+    "jugcraft:reverie_listening_stump",
+    "jugcraft:reverie_folding_loom",
+    "jugcraft:reverie_morel_chime",
+    "jugcraft:reverie_bonnet_chime",
+    "jugcraft:reverie_chanterelle_chime",
+    "jugcraft:reverie_inkcap_chime",
+    "jugcraft:reverie_oyster_chime",
+    "jugcraft:reverie_puffball_chime"
   ]
 }

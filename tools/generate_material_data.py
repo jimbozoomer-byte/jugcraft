@@ -2064,6 +2064,8 @@ def main():
     christmas_guard_data.generate(write, ASSETS, RES / "data/jugcraft")
     import meridian_data
     meridian_data.generate(write, ASSETS, RES / "data/jugcraft")
+    import reverie_workshop
+    reverie_workshop.generate(write, ASSETS, RES / "data/jugcraft")
     import bluebell_data
     bluebell_data.generate(write, ASSETS, RES / "data/jugcraft")
     import ice_skiffs

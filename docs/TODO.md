@@ -7,7 +7,7 @@
 - [x] [Millworks](features/builders-yard.md#the-mill) adds 120 factory and base pieces, including working shutters, meters and shift signals.
 - [x] [Citadel](features/builders-yard.md#the-three-banners) adds 80 medieval pieces. The gatehouse and great hall exercise joined standards, tables, windows and the portcullis.
 - [x] [The Thirteenth Hour](features/meridian.md#the-thirteenth-hour) opens below the existing market. Three towering peaceful keepers, personal puzzles, a mirrored skyline and 15 placeable instruments and inlays.
-- [ ] Give more fictional in-game effects distinct uses, discoveries and encounters. Plan additional experiences that feel different from ordinary status bonuses.
+- [x] [Reverie Workshop](features/reverie-workshop.md) adds three playable studies, an illustrated folio and 20 placeables. Tide memories, shadow theatre and duets remain ideas.
 
 ## December 4 — Field guide, farms, tide power and travel
 

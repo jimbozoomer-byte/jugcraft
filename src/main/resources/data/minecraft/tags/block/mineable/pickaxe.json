@@ -5682,6 +5682,17 @@
     "jugcraft:meridian_thirteenth_box",
     "jugcraft:meridian_chord_i",
     "jugcraft:meridian_chord_ii",
-    "jugcraft:meridian_chord_iii"
+    "jugcraft:meridian_chord_iii",
+    "jugcraft:reverie_sky_prism",
+    "jugcraft:reverie_first_light_lantern",
+    "jugcraft:reverie_open_meadow_lantern",
+    "jugcraft:reverie_high_dunes_lantern",
+    "jugcraft:reverie_salt_coast_lantern",
+    "jugcraft:reverie_snow_peaks_lantern",
+    "jugcraft:reverie_amber_evening_lantern",
+    "jugcraft:reverie_star_field_lantern",
+    "jugcraft:reverie_polar_veil_lantern",
+    "jugcraft:reverie_rain_garden_lantern",
+    "jugcraft:reverie_storm_front_lantern"
   ]
 }
