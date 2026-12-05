@@ -126,6 +126,10 @@ public final class BuildListScreen extends Screen {
     }
     @Override public boolean isPauseScreen() { return false; }
     @Override public void onClose() { minecraft.gui.setScreen(parent); }
+    static Catalog learned(Minecraft mc) {
+        project.refresh(mc);
+        return project.catalog;
+    }
     private void back() {
         if(choosing!=null)openList(branch);
         else if(list&&branch.parent!=null)openList(branch.parent);
@@ -188,7 +192,8 @@ public final class BuildListScreen extends Screen {
     @Override protected void init() {
         if(minecraft.player==null)return;
         project.refresh(minecraft);
-        if(edition!=project.edition) {
+        // A nested source lookup can replace or clear the shared plan while this page is closed.
+        if(edition!=project.edition || branch!=null && (project.result==null || !project.result.steps().containsKey(branch))) {
             edition=project.edition;
             layout=false; choosing=null; branch=project.root; selected=null; replace=false;
             list=list&&branch!=null;
@@ -202,7 +207,7 @@ public final class BuildListScreen extends Screen {
         for(int i=0;i<capacity;i++) {
             int n=i;
             rows.add(row(l,start+i*rowH,span,rowH-1,()->pick(n)));
-            if(list)supplies.add(row(r,start+i*rowH,span,rowH-1,()->{}));
+            if(list)supplies.add(row(r,start+i*rowH,span,rowH-1,()->sources(project.result.shopping().get(shoppingFirst+n).choice())));
         }
         prev=row(l,foot-20,21,17,()->page(false,-1)).label("<","Previous page");
         next=row(l+span-21,foot-20,21,17,()->page(false,1)).label(">","Next page");
@@ -230,6 +235,10 @@ public final class BuildListScreen extends Screen {
             });
             row(l,foot,span/2-2,18,this::back).label(branch.parent==null?"Book":"Up",branch.parent==null?"Return to the book":"Parent recipe");
         } else {
+            row(r+span-49,y+10,49,18,()->{
+                Item item=selected!=null?selected.item():held;
+                minecraft.gui.setScreen(item==null?new ItemSourcesScreen(this):new ItemSourcesScreen(this,List.of(item)));
+            }).label("Sources","Find gathering notes and factory jobs");
             search=addRenderableWidget(new EditBox(font,l,y+29,span,18,Component.literal("Search learned recipes")));
             search.setMaxLength(70);
             search.setHint(Component.literal("Search learned recipes"));
@@ -256,7 +265,9 @@ public final class BuildListScreen extends Screen {
         int qtyY=list?y+35:y+119;
         int a=list?l:r;
         for(int i=0;i<9;i++) {
-            grid.add(row((list?l:r)+(i%3)*19,y+(list?80:56)+(i/3)*19,18,18,()->{}));
+            int slot=i;
+            grid.add(row((list?l:r)+(i%3)*19,y+(list?80:56)+(i/3)*19,18,18,
+                    ()->sources((list?branch.recipe:selected).grid().get(slot))));
         }
         minus=row(a,qtyY,19,17,()->quantity(-1)).label("−","One fewer");
         plus=row(a+21,qtyY,19,17,()->quantity(1)).label("+","One more");
@@ -290,6 +301,9 @@ public final class BuildListScreen extends Screen {
         update();
     }
     private Step step() { return project.result.steps().get(branch); }
+    private void sources(Choice choice) {
+        minecraft.gui.setScreen(new ItemSourcesScreen(this,choice.items()));
+    }
     private void pick(int i) {
         if(!list) {
             selected=matches.get(first+i);
@@ -301,6 +315,7 @@ public final class BuildListScreen extends Screen {
         var child=branch.parts.get(c);
         if(child!=null)openList(child);
         else if(project.catalog.canMake(branch,c))browse(c);
+        else sources(c);
     }
     private static int clampPage(int first,int size,int capacity) {
         return Math.clamp(first,0,Math.max(0,(size-1)/capacity*capacity));
@@ -344,8 +359,8 @@ public final class BuildListScreen extends Screen {
             row.visible=c!=null;
             if(c!=null) {
                 row.icon=c.icon().getDefaultInstance();
-                row.label("",c.detail());
-                row.active=false;
+                row.label("",c.detail()+"\nFind sources");
+                row.active=true;
             }
         }
         minus.active=count>1;plus.active=eight.active=count<WorkshopPlan.MAX_GOAL;
@@ -367,17 +382,17 @@ public final class BuildListScreen extends Screen {
                     var line=ingredients.get(i+partsFirst);
                     var c=line.choice();
                     boolean child=branch.parts.containsKey(c),can=child||project.catalog.canMake(branch,c);
-                    String action=child?"Open step":can?"Make part":"Gather";
+                    String action=child?"Open step":can?"Make part":"Find sources";
                     a.label((can?"› ":"")+line.required()+" "+c.label(),action+"\n"+c.detail()+
                             "\nCovered "+line.covered()+" / "+line.required());
                     a.detail=action+"    "+line.covered()+" / "+line.required();
-                    a.icon=c.icon().getDefaultInstance();a.highlight=child;a.active=can;
+                    a.icon=c.icon().getDefaultInstance();a.highlight=child;a.active=true;
                 }
                 if(b.visible) {
                     var line=shopping.get(i+shoppingFirst);
                     String amount=line.missing()>0?"Need "+line.missing():"Ready";
-                    b.label(amount+"  "+line.choice().label(),line.choice().detail()+"\n"+line.covered()+" of "+line.required()+" covered");
-                    b.icon=line.choice().icon().getDefaultInstance(); b.highlight=line.missing()==0;b.active=false;
+                    b.label(amount+"  "+line.choice().label(),line.choice().detail()+"\n"+line.covered()+" of "+line.required()+" covered\nFind sources");
+                    b.icon=line.choice().icon().getDefaultInstance(); b.highlight=line.missing()==0;b.active=true;
                     b.detail=line.covered()+" / "+line.required()+" covered";
                 }
             }
@@ -446,10 +461,10 @@ public final class BuildListScreen extends Screen {
             pageLabel(g,l,first,matches.size());
             if(matches.isEmpty())lines(g,l,y+84,"No matching learned recipes. Try another name, switch Makes and Uses, or collect more ingredients to unlock recipes.",foot-23);
             if(selected==null) {
-                text(g,r,y+17,"BUILD LIST",INK,span);
+                text(g,r,y+17,"BUILD LIST",INK,span-51);
                 lines(g,r,y+41,"Choose a recipe to see its layout. Set how many finished items you want in your pack. Expand a part to make it yourself, or leave it on the shopping list. The plan lasts until disconnect.",foot);
             } else {
-                text(g,r,y+17,selected.title(),INK,span);
+                text(g,r,y+17,selected.title(),INK,span-51);
                 text(g,r,y+34,WorkshopPlan.name(selected.station())+"   /   "+selected.method(),MUTED,span);
                 drawGrid(g,r,y+56,selected);
                 long owned=project.stock.getOrDefault(selected.item(),0L);

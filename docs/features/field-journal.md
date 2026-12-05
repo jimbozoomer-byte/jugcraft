@@ -1,6 +1,6 @@
 # Finding a project in the Jugcraft Field Guide
 
-Open the inventory scroll or press **B** by default. If the book opened on a block, choose **Contents**. You do not need to carry a book. The left page has five shortcuts.
+Open the inventory scroll or press **B** by default. If the book opened on a block, choose **Contents**. You do not need to carry a book. The left page has six shortcuts.
 
 * **Quests** shows the illustrated paths and the individual things you still need to find. See [following a quest](#following-a-quest).
 
@@ -11,6 +11,16 @@ Open the inventory scroll or press **B** by default. If the book opened on a blo
 * **Build list** plans a recipe you have learned. Search by result with **Makes**, switch to **Uses** to look up an ingredient, or use **In hand** for an exact match. Set the total you want to own, up to 4,096. Choose **Build a list** and select a marked part to make it from another recipe. **Up** goes to its parent and **Gather** turns the part back into a shopping item. **Grid** shows the current step. **Pin supplies** tracks up to three shortages on the HUD. **Clear** asks before dropping the plan.
 
 Use the wheel over the list to turn result pages, or over the description for longer text. With the search box focused, Up and Down select a result, Enter opens the reading, and Escape clears the query first. Buttons also work by keyboard. Hover for full titles on small displays.
+
+## Find items
+
+Choose **Find items** on the contents spread. Search a name, registry ID, place, moon or activity. Try `raw tin`, `waning crescent` or `Sugarplum Theatre`. Switch between field notes and the full enabled item registry, or hold a material and choose **In hand**. Scroll the left page for more matches and the right page for longer readings.
+
+Ore pages mark the usual height range for the start of a vein and your current Overworld height. Check the surface biome too. The notes describe standard generation and possible finds. They never scan terrain or inventories in nearby chunks. Packs, feature switches and existing terrain can differ.
+
+Follow a Hollow entry into the Blackpine Atlas. Use **Recipes** for server-shared crafting and **Factory** for the connected job list. The first learned recipe links to its ingredients. Click a shopping row or grid ingredient to compare all acceptable items. Returning keeps your existing plan unless you explicitly replaced or cleared it.
+
+Run `python tools/field_sources.py --check` after changing deposits or chest tables. Regenerate without the flag. Check the illustrated route with ItemSourcesReview. OpenAI Codex (GPT-6) added this directory.
 
 ## Stamps and titles
 

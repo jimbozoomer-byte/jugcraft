@@ -176,8 +176,8 @@ final class QuestScreen extends Screen {
             for(var part:checklist.parts()){
                 var item=BuiltInRegistries.ITEM.getValue(Identifier.parse(part.item()));
                 var label=item.getDefaultInstance().getHoverName().getString();
-                at=link(at,(part.done()?"Done   ":"Find   ")+label,"Look up "+label+" in learned recipes. Some items come from exploration.",part.item(),
-                        ()->minecraft.gui.setScreen(new BuildListScreen(this,item,1)));
+                at=link(at,(part.done()?"Done   ":"Find   ")+label,"Look up "+label+" in field notes, learned recipes and factory jobs.",part.item(),
+                        ()->minecraft.gui.setScreen(new ItemSourcesScreen(this,List.of(item))));
             }
         }
         var reading=index.reading(path,goal);

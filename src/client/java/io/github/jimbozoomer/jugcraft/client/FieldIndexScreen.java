@@ -257,6 +257,14 @@ public final class FieldIndexScreen extends Screen {
         openReading(this, parent.back(), destination);
     }
 
+    static void openAtlas(Screen caller, BlackpineAtlas.Page page) {
+        var counts = BlackpineAtlas.contents().goals().stream().map(p -> {
+            Goal g = FieldJournal.goal("long_night/" + p.goal());
+            return g == null ? -1 : FieldJournalClient.notes().count(g);
+        }).toList();
+        net.minecraft.client.Minecraft.getInstance().gui.setScreen(BlackpineAtlasScreen.fromIndex(caller, page, counts));
+    }
+
     static void openReading(Screen caller, EncyclopediaScreen.Back back, Entry destination) {
         var minecraft = net.minecraft.client.Minecraft.getInstance();
         if (destination == null) return;
@@ -274,13 +282,7 @@ public final class FieldIndexScreen extends Screen {
                 minecraft.gui.setScreen(reader);
                 reader.showMap(m.route());
             }
-            case Atlas a -> {
-                var counts = BlackpineAtlas.contents().goals().stream().map(p -> {
-                    Goal g = FieldJournal.goal("long_night/" + p.goal());
-                    return g == null ? -1 : FieldJournalClient.notes().count(g);
-                }).toList();
-                minecraft.gui.setScreen(BlackpineAtlasScreen.fromIndex(caller, a.page(), counts));
-            }
+            case Atlas a -> openAtlas(caller, a.page());
             default -> { }
         }
     }

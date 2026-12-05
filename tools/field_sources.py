@@ -1,0 +1,201 @@
+"""Build the Field Guide's default-world notes from Jugcraft's own deposits and public chest tables."""
+from pathlib import Path
+import argparse
+import json
+
+ROOT = Path(__file__).resolve().parents[1] / "src/main/resources"
+DATA = ROOT / "data/jugcraft"
+OUT = ROOT / "assets/jugcraft/encyclopedia/sources.json"
+
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def drops(node):
+    """Only explicitly named item entries. Do not infer odds, follow arbitrary references or award loot."""
+    if isinstance(node, list):
+        for child in node:
+            yield from drops(child)
+    elif isinstance(node, dict):
+        if node.get("type") == "minecraft:item":
+            yield node["name"]
+        for field in ("pools", "entries", "children"):
+            yield from drops(node.get(field))
+
+
+def pretty(name):
+    return name.split(":")[-1].replace("_", " ").title()
+
+
+def places(key, feature):
+    if "surface_biomes" in feature:
+        tag = feature["surface_biomes"].split(":")[1]
+        values = read(DATA / f"tags/worldgen/biome/{tag}.json")["values"]
+        return "Check the surface biome first. Look in " + ", ".join(map(pretty, values)) + "."
+    return {
+        "bauxite": "Look in jungle, savanna or badlands biomes.",
+        "oil_sand": "Look in deserts and badlands.",
+        "tincal": "Check desert and badlands sand.",
+        "thallite_rich": "Look for additional pockets in Lush Caves and Glowcap Grotto.",
+    }.get(key, "Search underground in the Overworld.")
+
+
+def add(rows, category, title, note, items, icon, band=None):
+    def full(item):
+        return item if ":" in item else "jugcraft:" + item
+    ids = sorted(set(map(full, items)))
+    if not ids:
+        raise ValueError(title)
+    rows.append(dict(category=category, title=title, note=note, items=ids, icon=full(icon), band=band))
+
+
+def tools():
+    root = DATA.parent / "minecraft/tags/block"
+    def ids(tag):
+        return {v if isinstance(v, str) else v["id"] for v in read(root / (tag + ".json"))["values"]}
+    result = {}
+    for name in ("pickaxe", "shovel"):
+        for k in ids("mineable/" + name):
+            result[k] = name
+    for tier in ("stone", "iron", "diamond"):
+        for k in ids("needs_" + tier + "_tool"):
+            if k in result:
+                result[k] = tier + " " + result[k]
+    return result
+
+
+def ores(rows):
+    tool = tools()
+    for path in sorted((DATA / "worldgen/placed_feature").glob("ore_*.json")):
+        key = path.stem.removeprefix("ore_")
+        placement = read(path)
+        feature = read(DATA / ("worldgen/feature/" + placement["feature"].split(":")[1] + ".json"))
+        note = places(key, feature)
+        band = None
+        if "sand" in feature:
+            blocks = [feature["sand"]]
+            note = f"Search near the surface, under up to {feature['max_cover']} blocks of cover. " + note
+        else:
+            blocks = list(dict.fromkeys(t["state"] for t in feature.get("ore", feature)["targets"]))
+            height = next(p["height"] for p in placement["placement"] if "height" in p)
+            band = [height[k + "_inclusive"]["absolute"] for k in ("min", "max")]
+            if height["type"] == "minecraft:trapezoid" and not height.get("plateau"):
+                note = f"Start near Y {(band[0] + band[1]) // 2}, the middle of the placement range. " + note
+        items = set(blocks)
+        for block in blocks:
+            items.update(drops(read(DATA / ("loot_table/blocks/" + block.split(":")[1] + ".json"))))
+        if blocks[0] in tool:
+            note += " Bring a " + tool[blocks[0]] + " or better." if not tool[blocks[0]].startswith("iron") else " Bring an iron pickaxe or better."
+        if len(items) > len(blocks):
+            note += " Use Silk Touch for the intact block. Leave it off to gather the material."
+        add(rows, "Mining", pretty(key).replace(" Secondary", " · second zone").replace(" Rich", " · rich seams"),
+            note, items, blocks[0], band)
+
+
+def treasure(rows):
+    for chest, clue in {
+        "misfit_post": "Look for the envelope above the post office.",
+        "ribbon_mill": "Follow the waterwheel to the mill.",
+        "silent_belfry": "Look between the twin spires.",
+        "sugarplum_theatre": "Look for pink fanlights and a stage.",
+        "clockwork_fort": "Find the parade clock.",
+        "hollow_waxworks": "Look for candle towers and choir benches.",
+        "crooked_depot": "Find the striped sorting hall.",
+        "blackpine_hall": "Search the hall with the horned arch.",
+        "hollow_strongbox": "Search upstairs at the theatre, fort, waxworks or depot. Blackpine Hall has two.",
+    }.items():
+        items = drops(read(DATA / f"loot_table/chests/{chest}.json"))
+        add(rows, "Treasure", pretty(chest), "Krampus Hollow. " + clue +
+            " Check the chest. Its contents can vary.", items, "minecraft:chest")
+
+
+    for chest, where in {
+        "cavern_gingerbread_town": "Candy Cavity",
+        "cavern_licowitch_tower": "Candy Cavity",
+        "cavern_abyssal_ruins": "Abyssal Chasm",
+        "cavern_magnetic_ruins": "Magnetic Caves",
+        "cavern_toxic_ruins": "Toxic Caves",
+        "cavern_caveman_house": "Primordial Caves",
+        "cavern_underground_cabin": "the underground cave network",
+        "landscape_keep_loot_table": "an Overworld keep",
+        "landscape_camp_loot_table": "an Overworld camp",
+    }.items():
+        title = pretty(chest.removeprefix("cavern_").removeprefix("landscape_").removesuffix("_loot_table"))
+        add(rows, "Treasure", title, f"Search the structure chests in {where}. This is a possible find.",
+            drops(read(DATA / f"loot_table/chests/{chest}.json")), "minecraft:chest")
+
+
+def basics(rows):
+    for title, note, words in [
+        ("Timber", "Chop a tree and turn its logs into planks. Stack two planks vertically for four sticks. Dead bushes can also drop sticks.",
+         "stick oak_log spruce_log birch_log jungle_log acacia_log dark_oak_log oak_planks spruce_planks birch_planks jungle_planks acacia_planks dark_oak_planks"),
+        ("First stone", "Mine ordinary stone with a pickaxe for cobblestone. Smelt it back into stone, or collect stone directly with Silk Touch.", "cobblestone stone"),
+        ("Clay beds", "Look underwater in rivers, shallow lakes or lush caves. Break clay without Silk Touch for clay balls. Fire individual balls for bricks.", "clay clay_ball brick"),
+        ("Glass", "Collect sand on beaches or in deserts. Smelt it for glass. Use Silk Touch to recover placed glass.", "sand glass"),
+        ("Loose gravel", "Dig gravel near rivers or underground. Without Silk Touch, some gravel drops flint.", "gravel flint"),
+        ("First fuel", "Look for dark flecks on exposed hillsides. A wooden pickaxe works for coal. Smelt logs for charcoal when only fuel is needed.", "coal coal_ore charcoal"),
+        ("Iron", "Mine tan-flecked ore with a stone pickaxe or better. Smelt raw iron for ingots. Check mountain faces as well as caves.", "raw_iron iron_ore deepslate_iron_ore iron_ingot"),
+        ("Copper", "Explore dripstone caves for copper. Mine with a stone pickaxe or better and smelt the raw pieces.", "raw_copper copper_ore deepslate_copper_ore copper_ingot"),
+        ("Gold", "Badlands have extra gold. Use an iron pickaxe or better on Overworld ore and smelt the raw gold.", "raw_gold gold_ore deepslate_gold_ore gold_ingot"),
+        ("Deep stone", "Search deep below the surface for pale blue flecks. Bring an iron pickaxe or better.", "diamond diamond_ore deepslate_diamond_ore"),
+        ("Redstone", "Look for red flecks in deep caves. Use an iron pickaxe or better without Silk Touch for dust.", "redstone redstone_ore deepslate_redstone_ore"),
+        ("Amethyst geodes", "Search for hollow pockets lined with purple crystals. Harvest full clusters with an iron pickaxe or better. Leave budding blocks in place for regrowth.", "amethyst_shard amethyst_cluster amethyst_block"),
+        ("Nether quartz", "Look for white veins in netherrack. Mine with a pickaxe without Silk Touch for quartz.", "quartz nether_quartz_ore"),
+        ("Ancient debris", "Search underground in the Nether with a diamond pickaxe or better. Smelt the debris for scrap.", "ancient_debris netherite_scrap"),
+        ("River cane", "Look along water edges for sugar cane. Leave the bottom stalk planted and harvest the tops. Three cane in a row make paper.", "sugar_cane paper"),
+        ("Leather", "Cows can drop leather. Four rabbit hides also make one leather.", "leather rabbit_hide"),
+        ("String", "Spiders can drop string. Breaking cobwebs with a suitable tool is another source.", "string"),
+        ("Honeycomb", "Use shears on a full bee nest or hive with a lit campfire below it. Keep the smoke path clear.", "honeycomb"),
+    ]:
+        items = ["minecraft:" + word for word in words.split()]
+        add(rows, "Gather", title, note, items, items[0])
+
+
+def seasons(rows):
+    watch = ("Use a Starfall Basin under open Overworld sky at night. Choose Watch the fall, "
+             "follow the streak and stay within nine blocks for five seconds. One catch per player each night.")
+    add(rows, "Sky", "Any shower", watch + " Collect both materials with the specimen. Echo Comets double the materials.",
+        ["starfall_iron", "starfall_glass"], "starfall_basin")
+    for phase, code in zip(("Full moon", "Waning gibbous", "Last quarter", "Waning crescent",
+                            "New moon", "Waxing crescent", "First quarter", "Waxing gibbous"),
+                           "crown petal sail pine eclipse ember drift twin".split(), strict=True):
+        add(rows, "Sky", phase, "Read the basin forecast for this moon. " + watch,
+            ["starfall_sample_" + code], "starfall_basin")
+    add(rows, "Sky", "Eight nights", "Personally catch all eight different showers at a Starfall Basin. "
+        "Trading specimens helps with the crafting route but only personal catches mark the album.",
+        ["starfall_orrery"], "starfall_basin")
+    for grade in ("yield", "vigour", "fertility", "hardiness", "champion"):
+        requirement = "8 in every class on the same animal" if grade == "champion" else "6 in " + grade.title()
+        add(rows, "Fair", "County fair", "Bring an adult with a family line within five blocks of a Judging Desk. "
+            "Enter it with a grade of at least " + requirement + ". Replace earned awards with a gold ingot at any desk.",
+            ["fair_champion" if grade == "champion" else "fair_" + grade + "_rosette"], "fair_desk")
+    for material, animals in {
+        "winter_velvet": "reindeer, moose or deer", "hearth_fleece": "highland yak, bison, boar, hedgehog, ferret or otter",
+        "sunny_down": "duck, ostrich or turkey", "pearl_flake": "wildlife tortoise or snail",
+    }.items():
+        add(rows, "Fair", "Brush a show animal", "Use the Astrawand to check an adult " + animals +
+            " for the showing gift. Crouch and brush once per game day. Yield affects how many bundles you get.",
+            ["fair_" + material], "minecraft:brush")
+
+
+def build():
+    rows = []
+    ores(rows)
+    treasure(rows)
+    seasons(rows)
+    basics(rows)
+    return json.dumps(rows, ensure_ascii=False, indent=2) + "\n"
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    data = build()
+    if args.check:
+        if OUT.read_text(encoding="utf-8") != data:
+            raise SystemExit("Refresh the guide with python tools/field_sources.py")
+    else:
+        OUT.write_text(data, encoding="utf-8", newline="\n")
+    print(len(json.loads(data)), "field notes")

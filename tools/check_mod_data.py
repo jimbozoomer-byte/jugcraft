@@ -4503,6 +4503,15 @@ def check_journal_prints_and_client_sources():
 
 def check_guide_projects(registered):
     """Stable search keys and readings must survive recipe, chapter and goal edits."""
+    import field_sources
+    sources = load(ASSETS / "encyclopedia/sources.json") or []
+    if sources != json.loads(field_sources.build()):
+        err("Stale gathering notes. Run python tools/field_sources.py")
+    for source in sources:
+        for key in [source["icon"], *source["items"]]:
+            ns, item = split(key)
+            if ns not in (MOD, "minecraft") or (ns == MOD and item not in registered):
+                err(f"Unknown field source item {key}")
     rows = load(ASSETS / "encyclopedia/projects.json") or []
     if {p["route"] for p in rows} != {"technology", "magic"}:
         err("Field projects need both collections")

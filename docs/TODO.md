@@ -1,5 +1,9 @@
 # Jugcraft TODO
 
+## December 5 — Finding materials
+
+- [x] [Find items](features/field-journal.md#find-items) connects shopping rows, grid alternatives and quest finds to ore depths, public treasure notes, seasonal rewards, learned recipes and factory jobs.
+
 ## December 5 — Personal quests and bulk steel
 
 - [x] [Personal quests and route tracing](features/field-journal.md#following-a-quest) cover 91 objectives across 20 paths. Pinned collections suggest missing items.
@@ -514,7 +518,7 @@ Owner authorized publishing this update on October 31 with unfinished work kept 
 - [x] Give existing General Store, Florist and Curios residents free Ask mentor lessons; mayor opens the mentor directory. Preserve shop transactions, NPC identities and the city blueprint.
 - [x] Complete combined local server/client validation and rendered review: 28 server tests, three client test classes and a focused recipe-grid render check passed. Keep this batch local until owner approval. See [implementation and evidence](features/encyclopedia-mentors-oct29.md).
 - [x] [Route tracing, personal quests and cosmetic rewards](features/field-journal.md) are available locally.
-- [ ] Extend per-item coverage for remaining recipes and exploration sources.
+- [ ] Extend [Find items](features/field-journal.md#find-items) beyond the first 84 notes and Blackpine Atlas links. More biome harvests and specialist stations remain.
 
 ## Outstanding player-reported visual bugs — October 29
 

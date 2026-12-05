@@ -227,22 +227,22 @@ public class EncyclopediaScreen extends Screen {
         return ids;
     }
 
-    private int shortcutHeight() { return Math.min(37, Math.max(18, (bookHeight - 104) / 5)); }
+    private int shortcutHeight() { return Math.min(37, Math.max(18, (bookHeight - 97) / 6)); }
 
     private void initHome() {
         int h = shortcutHeight();
-        var quests = new BookArt.Tab(bookLeft + 19, bookTop + bookHeight - 27 - 5 * h,
+        var quests = new BookArt.Tab(bookLeft + 19, bookTop + bookHeight - 27 - 6 * h,
                 pageWidth - 4, h - 2, Component.literal("Quests"), Component.literal("Choose a path and see what you still need"),
                 "minecraft:map", true, false, unused -> minecraft.gui.setScreen(new QuestScreen(this, "")));
         addRenderableWidget(keyed("quests", quests));
-        String[] labels = {pageWidth < 135 ? "Search guides" : "Search all guides", "Goals", "Saved pages", "Build list"};
-        String[] hints = {"Items, recipes and topics", "Choose a path or pin a goal", "Your reading list", "Recipes and supplies"};
-        String[] icons = {"minecraft:spyglass", "minecraft:compass", "minecraft:writable_book", "minecraft:crafting_table"};
+        String[] labels = {pageWidth < 135 ? "Search guides" : "Search all guides", "Goals", "Saved pages", "Build list", "Find items"};
+        String[] hints = {"Items, recipes and topics", "Choose a path or pin a goal", "Your reading list", "Recipes and supplies", "Ore depths, rewards and recipes"};
+        String[] icons = {"minecraft:spyglass", "minecraft:compass", "minecraft:writable_book", "minecraft:crafting_table", "minecraft:raw_gold"};
         for (int i = 0; i < labels.length; i++) {
             int tab = i;
-            var shortcut = new BookArt.Tab(bookLeft + 19, bookTop + bookHeight - 27 - (4 - i) * h,
+            var shortcut = new BookArt.Tab(bookLeft + 19, bookTop + bookHeight - 27 - (5 - i) * h,
                     pageWidth - 4, h - 2, Component.literal(labels[i]), Component.literal(hints[i]), icons[i],
-                    false, false, unused -> { if (tab == 3) minecraft.gui.setScreen(new BuildListScreen(this)); else index(tab); });
+                    false, false, unused -> { if (tab == 3) minecraft.gui.setScreen(new BuildListScreen(this)); else if (tab == 4) minecraft.gui.setScreen(new ItemSourcesScreen(this)); else index(tab); });
             addRenderableWidget(keyed("index:" + i, shortcut));
         }
         chapters.clear(); chapters.addAll(chapterIds());
@@ -579,7 +579,7 @@ public class EncyclopediaScreen extends Screen {
         if (!home) g.text(font, ui("book.topic", section + 1, Math.max(1, sections.size())), left, bookTop + 21, BookArt.INK, false);
         BookArt.rule(g, left, bookTop + 36, pageWidth - 2);
         if (home) {
-            int space = bookHeight - 70 - 5 * shortcutHeight();
+            int space = bookHeight - 70 - 6 * shortcutHeight();
             int cx = bookLeft + 18 + pageWidth / 2, cy = bookTop + 42 + space / 2;
             int r = Math.min(54, Math.max(16, space / 2 - 9));
             BookArt.circle(g, cx, cy, r, 0x80876D43);
