@@ -30,6 +30,9 @@ public final class BatteryEnergyStorage extends SimpleEnergyStorage {
 		else if (getAmount() >= floor + getCapacity() * 5 / 100) dischargeReady = true;
 	}
 
+	/** Read the same latch that extraction uses, including its five point restart band. */
+	public boolean aboveReserve() { return reserve.getAsInt()==0 || dischargeReady; }
+
 	@Override public int chargePriority() { return priority.getAsInt(); }
 	@Override public boolean supportsInsertion() { return available.getAsBoolean() && (mode.getAsInt() == 0 || mode.getAsInt() == 1); }
 	@Override public boolean supportsExtraction() { return available.getAsBoolean() && (mode.getAsInt() == 0 || mode.getAsInt() == 2); }

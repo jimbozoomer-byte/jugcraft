@@ -162,7 +162,15 @@ public class MachineBlockEntity extends BaseContainerBlockEntity implements Worl
 			: BatteryInstallation.pairs(level, worldPosition, facing(getBlockState()));
 	}
 	private long flowPhysicalMb() { return (1L + flowPairs()) * MachineKind.FLOW_BATTERY_TANK; }
-	private boolean batteryAvailable() {
+	// The local meter reads the last normal work decision. Never run a second
+	// recipe search, redstone scan or simulated transfer just to paint a screen.
+	String lastWork() { return companionStatus.name(); }
+	int reservePercent() { return batteryReserve; }
+	int policy() { return batteryMode; }
+	long outputLimit() { return batteryRate()*batteryOutput/100; }
+	boolean reserveReady() { return ((BatteryEnergyStorage)energy).aboveReserve(); }
+
+	boolean batteryAvailable() {
 		return kind != MachineKind.FLOW_BATTERY || reservoir == null
 			|| reservoir.amount <= flowPhysicalMb() * FluidNetworks.DROPLETS_PER_MB;
 	}

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "jugcraft:block/jimta_stirling_generator"
+    "model": "jugcraft:block/thermal/stirling_generator"
   }
 }

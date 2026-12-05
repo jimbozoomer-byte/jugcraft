@@ -120,6 +120,10 @@ public final class BuildListScreen extends Screen {
         this.parent=parent;
         list=project.root!=null;
     }
+    BuildListScreen(LineParts parent,Item item,int count) {
+        this(parent);
+        held=item; quantity=count; list=false;
+    }
     @Override public boolean isPauseScreen() { return false; }
     @Override public void onClose() { minecraft.gui.setScreen(parent); }
     private void back() {
@@ -301,6 +305,7 @@ public final class BuildListScreen extends Screen {
         return super.keyPressed(e);
     }
     @Override public void tick() {
+        if(parent instanceof LineParts parts)parts.tick();
         if(minecraft.player==null)return;
         project.refresh(minecraft);
         if(edition!=project.edition) { rebuildWidgets(); return; }

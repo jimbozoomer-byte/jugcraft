@@ -1235,6 +1235,22 @@ def build():
                 "Use Port map for the connection layer and compass face. Touch that face with the Workshop Diagnostic Probe to check it. Check power, redstone and room for bonus drops.",
                 "Two jobs use the same input? On an idle item processor, choose the job in Factory lines and set its Output filter. This also guides helpers.",
                 "Clear the filter to switch back. Use companion settings for stock targets and longer lists."]},
+            {"title": "Read a running line", "icon": f"{MOD}:copper_cable", "text": [
+                "Sneak and use the Workshop Diagnostic Probe on a machine, pipe, cable, shaft, tank or electric pump. Pick a compass face to compare both ends of that joint. Move away to close.",
+                "Stored amounts plots the last 30 seconds while open. A flat line can mean steady production. Check the receiving store too. Matching directions still need space, permission and compatible contents."]},
+            {"title": "Power a wire line", "icon": f"{MOD}:battery_box", "text": [
+                "Face a Solid Heat Generator and a Stirling Generator toward each other. Feed coal to the heater. Put a Battery Box against the back of the Stirling with the battery front pointing away.",
+                "Cable the battery front to the press and drawer. Route plates and wires with Layouts. Below reserve, recharge five percentage points above the setting before discharge resumes. At zero reserve there is no restart band."]},
+            {"title": "Stack a steam line", "icon": f"{MOD}:bronze_fluid_pipe", "text": [
+                "Point a heat source into the front of a heat-fed Steam Generator. Pipe water into a side. Place a Steam Kinetic Generator below with its front aimed along a shaft toward a load.",
+                "Switch the boiler outlet to Auto down. It can also send through a pipe. Use a second turbine for superheated exhaust. Feed ordinary condensate down to a tank. Redstone pauses sending. Switch back to Pull only for an external extractor."]},
+            {"title": "Measure delivery", "icon": f"{MOD}:battery_box", "text": [
+                "Sneak and use the probe on the sending block. Choose Sent here and pick a face. Watch delivered charge, fluid and shaft work, even when the storage level stays flat.",
+                "Totals start when you open the probe. Rates average the last five game seconds. Only standard network pushes count. Inspect the source, since passing lines, pulls and item transfers do not register."]},
+            {"title": "Build a first line", "icon": f"{MOD}:pulverizer", "text": [
+                "Choose Build guides in Factory lines, or use the Workshop Diagnostic Probe in the air. Pick a drawing. Stand where part 1 belongs. Turn the drawing if needed and pin it.",
+                "Hold the probe in either hand to see nearby outlines. Gold needs a block, red needs a correction, green fits. Blue marks the front or shaft axis.",
+                "Parts counts what to bring and opens known recipes. Use a brass wrench to turn a small machine. Check fuel and settings with Start + test. Clear the pin in the guide or leave the game."]},
             {"title": "Reuse a machine", "icon": f"{MOD}:pulverizer", "text": [
                 "The Pulverizer covers ordinary Crusher jobs. Compare the two on ore. Some inputs make different products.",
                 "The Metal Press can flatten spare casings in pairs and laminate several dense plates in nines. Keep the Compressor for dense steel and lead, storage blocks and high compression.",

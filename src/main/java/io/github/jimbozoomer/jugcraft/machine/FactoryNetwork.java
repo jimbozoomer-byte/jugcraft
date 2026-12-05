@@ -47,6 +47,7 @@ public final class FactoryNetwork {
     }
 
     public static void register() {
+        LineMeter.register();
         FactoryOutput.register();
         PayloadTypeRegistry.serverboundPlay().register(Request.TYPE,Request.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(Reply.TYPE,Reply.CODEC);

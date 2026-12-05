@@ -75,6 +75,13 @@ public class ElectricPumpBlockEntity extends BlockEntity {
         oldTubeLength=tubeLength(0);tubeDepth=depth;tubeChangedAt=level==null?0:level.getGameTime();setChanged();
         if(level!=null&&!level.isClientSide())level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
     }
+    // Last real stroke. Reading the instrument must never scan the intake again.
+    private long lastIntake,lastDelivery;
+    public long intakeMb(){return lastIntake/FluidNetworks.DROPLETS_PER_MB;}
+    public long deliveryMb(){return lastDelivery/FluidNetworks.DROPLETS_PER_MB;}
+    public int intakeDepth(){return scannedDepth;}
+    public int sourceDelay(){return lavaCooldown;}
+    public FluidVariant bufferedFluid(){return buffer.variant;}
     public boolean factoryPump(){return getBlockState().is(JugcraftFluids.JIMTA_PUMP);}
     /** Source pump reach adapted to shared fluids: a loaded 32-block tube and a bounded connected pool scan. */
     private BlockPos findFactoryIntake(ServerLevel level){
@@ -142,11 +149,11 @@ public class ElectricPumpBlockEntity extends BlockEntity {
             if(level.getGameTime()<nextScan)return;
             nextScan=level.getGameTime()+5;factoryIntake=findFactoryIntake(level);intake=factoryIntake;setTubeDepth(scannedDepth);
         }
+        lastIntake=lastDelivery=0;
         if (energy.getAmount() < tier.energyPerTick()) return;
-		long moved = intake==null?0:pull(level, intake);
-		if (buffer.amount > 0) {
-			moved += FluidNetworks.pushToNeighbors(level, pos, buffer, pumpRate, OUTPUTS);
-		}
+        lastIntake=intake==null?0:pull(level,intake);
+        if (buffer.amount>0) lastDelivery=FluidNetworks.pushToNeighbors(level,pos,buffer,pumpRate,OUTPUTS);
+        long moved=lastIntake+lastDelivery;
 		if (moved > 0) {
 			energy.setAmount(energy.getAmount() - tier.energyPerTick());
 			setChanged();

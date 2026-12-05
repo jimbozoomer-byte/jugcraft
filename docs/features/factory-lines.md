@@ -37,9 +37,35 @@ This edits the existing companion product filter. It selects a possible product,
 
 The detailed Crusher flywheels, Metal Press ram, Wire Drawer reels and Pulverizer drum animate on the client while powered work lights the controller. They coast to rest. The raised press clears its bed. Compact and alternate housings keep their own models. The animation adds no ticking entity or stream of packets.
 
+## Follow a working example
+
+Open **Factory lines → Build guides**, or hold the **Workshop Diagnostic Probe** in your main hand and use it while looking at open sky. Choose a line. The drawing looks down with north up. Use **+** and **−** to change floors, select a numbered square for setup, and read **Start + test** before loading anything.
+
+| Guide | Build and check |
+| --- | --- |
+| Sun furnace | Leave sky above the solar panel. Point the battery at the electric furnace. Wait for daylight and try raw iron. |
+| Spring tank | Line a one-block hole and add still water. Put the pump over the spring, the tank over the pump, and feed the pump from a solar battery. The source stays. |
+| Coal to wire | Point the heater and Stirling at each other. Feed its power through a battery and two cables. Follow the press, drawer and barrel instructions above. |
+| Steam cascade | Stack a tank, two turbines and a boiler. Use a separate iron shaft and load on each turbine. Connect a coal heater to the boiler's front. Select Superheated with an empty outlet, enable Auto down on all three stages, then add water and fuel. In a test with free capacity, 100 mB came back as 100 mB of water and the two loads received 400 and 200 JE. Keep both loads working. |
+
+Stand where the first numbered block belongs, turn the drawing and choose **Pin at my feet**. Hold the probe in either hand within 48 blocks in that dimension. Gold outlines need parts, red indicates an obstruction or wrong facing, green fits. Blue shows front or shaft axis. The next requested position appears on the HUD. **Parts** groups repeated components, credits matching nearby placements and inventory, and opens known crafting recipes. **Copy list** includes startup notes. Manually check settings, supply and access. A pin never places or turns a block. Pin again to move or rotate the marks. Stowing the probe hides them. Clear the pin in the guide or disconnect.
+
+## Read a running line
+
+Use the probe normally for a quick reading. Sneak and use it for a live panel. Stay nearby, keep it in the main hand and keep the inspected block in sight. A protected neighbor can be unavailable. Each open panel samples twice per game second.
+
+- **Connections** compares the two faces at a joint. A direction match is a starting point. Check contents, capacity, filters, controls, claims and specialist adapters separately.
+- **Stored amounts** graphs up to thirty game seconds of levels. A level can stay flat under load.
+- **Sent here** counts completed standard network pushes from the exact source block, by face. Check the source itself. Totals run from opening the meter. Rates cover up to the last five game seconds. Fluid volume combines all fluids. A zero can mean a pull, an item move, a different part of a large machine, a pass-through cable, a transfer outside the standard networks, or an actual stall. Closing the panel ends that viewer's counts.
+
+Open a heat device with an empty hand. The manual crank works directly. The other panels show the relevant stores, directions, operating advice and a **How it works** page. A normal brass wrench click turns a heat device in place, including a filled boiler. Sneaking with that wrench on a heat device does nothing. Take care around other wrench targets where sneaking dismantles them.
+
+The exchanger, boiler and steam turbine start in **Pull only**. **Auto down** sends up to 320 mB per tick through the ordinary transfer path. A blocked outlet keeps its contents and retries. Redstone pauses sending. The setting survives reload. All fourteen devices have detailed housings, with the existing alternate machines pack available for the original look.
+
 ## Maintenance and next decisions
 
 - The server projects loaded recipes in `FactoryRoutes`. The index is requested on demand and reused until recipe reload. Hand and powered jobs share display code. The client sends no arbitrary stacks. Port geometry comes from placement data.
 - `tools/machines.py` shares a reviewed subset at generation time. Rerun material generation after changing the independent industry packs. Custom server recipes remain independently editable. Keep input multiplicity in the guide, recipe viewer, audit and actual JSON.
 - Run FactoryGameTests, MachineConsolidationGameTests, MachineMotionGameTests, JimtaDiagnosticsGameTests and JimtaProductionGameTests. FactoryClientTests exercises the browser, quantities, supply tree, filters, maps and menu return. FactoryDriveClientTests checks moving, idle, compact and alternate housings and restores the selected resource packs.
-- Next compare specialist utility panels, particularly heat, battery direction, pumps and storage. Show a real cause and one remedy when a network stalls. Review large fluid ports against a running pipe line. Consider crediting surplus between worksheet branches only when the production order makes it available. Test a populated multiplayer factory before any retirement or conversion of placed equipment.
+- Run LineGameTests, JimtaHeatGameTests and LineReview for the four drawings, transfer counters, pressure, sight checks, real boiler and probe clicks, diagrams and housing views. ExampleLines supplies the drawings and the tested block arrangements. Keep changes to the drawings and their instructions together. Regenerate utility art through jimtafacts_heat and thermal_housings.
+- Next review large fluid ports, specialist adapters, storage panels and pump controls. Compare real factories with several active viewers. Consider crediting worksheet surplus only when production order makes it available. Keep placed equipment, settings and inventories intact when combining jobs.

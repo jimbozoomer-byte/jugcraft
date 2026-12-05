@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "jugcraft:block/jimta_liquid_heat_exchanger"
+    "model": "jugcraft:block/thermal/liquid_heat_exchanger"
   }
 }

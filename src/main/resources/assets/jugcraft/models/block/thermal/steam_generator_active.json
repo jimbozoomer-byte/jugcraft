@@ -1,0 +1,7 @@
+{
+  "parent": "jugcraft:block/thermal/steam_generator",
+  "textures": {
+    "panel": "jugcraft:block/thermal/steam_generator_active",
+    "particle": "#panel"
+  }
+}

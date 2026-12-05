@@ -37316,5 +37316,7 @@
   "message.jugcraft.reverie.find_6": "Night outside the snow, after twilight.",
   "message.jugcraft.reverie.find_7": "Night in a snowy place, after twilight.",
   "message.jugcraft.reverie.find_8": "Stand where rain falls during an ordinary shower.",
-  "message.jugcraft.reverie.find_9": "Stand where rain falls in a thunderstorm."
+  "message.jugcraft.reverie.find_9": "Stand where rain falls in a thunderstorm.",
+  "block.jugcraft.jimta_steam": "Steam",
+  "block.jugcraft.jimta_superheated_steam": "Superheated Steam"
 }

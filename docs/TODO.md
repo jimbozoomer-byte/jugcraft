@@ -3,7 +3,8 @@
 ## December 5 — Factories, castles and the deeper Meridian
 
 - [x] [Factory lines](features/factory-lines.md) unifies recipe lookup, supply planning, item routing and connection maps. The mill and press share 60 additional jobs. Four full-size machines show their working parts.
-- [ ] Continue the [industrial review](features/factory-lines.md#maintenance-and-next-decisions) on specialist utilities, storage, heat and pumps. Improve stall explanations and models, test connected lines, and preserve old installations when combining jobs.
+- [x] [Four guided factory builds](features/factory-lines.md#follow-a-working-example) include a parts list, rotatable placement outlines and startup checks. The probe compares sockets, charts stores and measures delivered power, fluid and shaft work. Fourteen utility housings, clearer heat controls and optional automatic outlets connect the steam stages.
+- [ ] Continue the [industrial review](features/factory-lines.md#maintenance-and-next-decisions) on storage, pumps, specialist adapters and large fluid ports. Compare performance in a populated factory and preserve placed installations as more jobs are combined.
 - [x] [Millworks](features/builders-yard.md#the-mill) adds 120 factory and base pieces, including working shutters, meters and shift signals.
 - [x] [Citadel](features/builders-yard.md#the-three-banners) adds 80 medieval pieces. The gatehouse and great hall exercise joined standards, tables, windows and the portcullis.
 - [x] [The Thirteenth Hour](features/meridian.md#the-thirteenth-hour) opens below the existing market. Three towering peaceful keepers, personal puzzles, a mirrored skyline and 15 placeable instruments and inlays.

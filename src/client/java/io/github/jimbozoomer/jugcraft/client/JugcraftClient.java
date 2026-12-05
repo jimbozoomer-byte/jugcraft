@@ -72,6 +72,8 @@ public final class JugcraftClient implements ClientModInitializer {
         BuildListScreen.register();
         FirstBuildsScreen.register();
         FactoryScreen.register();
+        LineMeterScreen.register();
+        LineOutlines.register();
         MarketStudyScreen.register();
 		RaceEditorScreen.register();
 		RacePreviewRenderer.register();

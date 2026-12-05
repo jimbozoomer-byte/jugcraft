@@ -84,6 +84,8 @@ public final class IndustrialHeat {
         static final BooleanProperty LIT=BlockStateProperties.LIT;final String kind;
         Device(Properties p,String kind){super(p);this.kind=kind;registerDefaultState(defaultBlockState().setValue(FACING,Direction.NORTH).setValue(LIT,false));}
         @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(FACING,LIT);}
+        @Override protected BlockState rotate(BlockState state,Rotation turn){return state.setValue(FACING,turn.rotate(state.getValue(FACING)));}
+        @Override protected BlockState mirror(BlockState state,Mirror mirror){return state.rotate(mirror.getRotation(state.getValue(FACING)));}
         @Override public BlockState getStateForPlacement(BlockPlaceContext c){return defaultBlockState().setValue(FACING,c.getHorizontalDirection().getOpposite());}
         @Override public BlockEntity newBlockEntity(BlockPos p,BlockState s){return new Node(p,s);}
         @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level l,BlockState s,BlockEntityType<T> type){return !l.isClientSide()&&type==TYPE?(world,p,state,e)->((Node)e).step((ServerLevel)world):null;}
@@ -91,6 +93,9 @@ public final class IndustrialHeat {
         @Override protected void onPlace(BlockState s,Level l,BlockPos p,BlockState old,boolean moved){if(!s.is(old.getBlock()))KineticNetworks.invalidate(l);}
         @Override protected void affectNeighborsAfterRemoval(BlockState s,ServerLevel l,BlockPos p,boolean moved){KineticNetworks.invalidate(l);EnergyNetworks.invalidate(l);}
         @Override protected InteractionResult useItemOn(ItemStack stack,BlockState state,Level level,BlockPos pos,Player player,InteractionHand hand,BlockHitResult hit){
+            // Only the empty-hand result calls useWithoutItem in this game version.
+            // Leave the held tool or building block its normal use action.
+            if(stack.isEmpty())return InteractionResult.TRY_WITH_EMPTY_HAND;
             if(level.getBlockEntity(pos) instanceof Node n&&n.hasFluids()){
                 var held=FluidStorage.ITEM.find(stack,net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext.withConstant(stack));
                 if(held!=null){
@@ -108,9 +113,8 @@ public final class IndustrialHeat {
         }
         @Override protected InteractionResult useWithoutItem(BlockState state,Level level,BlockPos pos,Player player,BlockHitResult hit){
             if(player instanceof ServerPlayer p&&level.getBlockEntity(pos) instanceof Node n&&Authority.mayChange(level,p,pos)){
-                if(kind.equals("manual_kinetic_generator"))n.crank(p);
+                if(kind.equals("manual_kinetic_generator")){n.crank(p);p.sendOverlayMessage(Component.literal(n.description()));}
                 else p.openMenu(n);
-                p.sendOverlayMessage(Component.literal(n.description()));
             }return InteractionResult.SUCCESS;
         }
     }
@@ -119,8 +123,17 @@ public final class IndustrialHeat {
         public final SimpleEnergyStorage energy;
         public final FluidTank input,output;private int kineticCredit;public int visibleRotor=-1;private long lastRotorCheck=Long.MIN_VALUE;private int rotorRate;
         private final ContainerData data=new ContainerData(){
-            public int get(int id){return switch(id){case 0->KINDS.indexOf(kind());case 1->heat;case 2->(int)(energy.getAmount()/10);case 3->burn;case 4->input.millibuckets();case 5->output.millibuckets();case 6->getBlockState().getValue(Device.LIT)?1:0;case 7->level!=null&&level.hasNeighborSignal(worldPosition)?1:0;case 8->superheated?1:0;case 9->input.variant.isOf(SUPERHEATED_STEAM.fluid())?1:0;default->0;};}
-            public void set(int id,int value){}public int getCount(){return 10;}
+            public int get(int id){return switch(id){case 0->KINDS.indexOf(kind());case 1->heat;case 2->(int)(energy.getAmount()/10);case 3->burn;case 4->input.millibuckets();case 5->output.millibuckets();case 6->getBlockState().getValue(Device.LIT)?1:0;case 7->pausedBySignal?1:0;case 8->superheated?1:0;case 9->input.variant.isOf(SUPERHEATED_STEAM.fluid())?1:0;
+                case 10->io.github.jimbozoomer.jugcraft.machine.HeatAdvice.read(Node.this).ordinal();
+                case 11->facing().ordinal();
+                case 12->kineticCredit;
+                case 13->rotorRate;
+                case 14->(int)(energy.getAmount()%10);
+                case 15->BuiltInRegistries.FLUID.getId(input.variant.getFluid());
+                case 16->BuiltInRegistries.FLUID.getId(output.variant.getFluid());
+                case 17->sendDown?1:0;
+                default->0;};}
+            public void set(int id,int value){}public int getCount(){return 18;}
         };
         @Override public Component getDisplayName(){return Component.translatable("block.jugcraft.jimta_"+kind());}
         @Override public BlockPos getScreenOpeningData(ServerPlayer player){return worldPosition;}
@@ -155,8 +168,57 @@ public final class IndustrialHeat {
             return Math.max(FluidFuels.jePerMb(MachineKind.DIESEL_GENERATOR,v.getFluid()),FluidFuels.jePerMb(MachineKind.GAS_TURBINE,v.getFluid()));
         }
         public String kind(){return ((Device)getBlockState().getBlock()).kind;}
-        private Direction facing(){return getBlockState().getValue(Device.FACING);}
-        private boolean heatSource(){return switch(kind()){case "solid_heat_generator","electric_heat_generator","fluid_heat_generator","liquid_heat_exchanger","radioisotope_heat_generator"->true;default->false;};}
+        private static final java.util.List<Direction> OUTLET=java.util.List.of(Direction.DOWN);
+        private boolean sendDown;
+        private long nextPush;
+        public boolean sending(){return sendDown;}
+        private boolean hasOutlet(){return hasFluids() && !kind().equals("fluid_heat_generator");}
+        private void sendOutput(ServerLevel l){
+            if(!sendDown || output.amount<=0 || l.getGameTime()<nextPush || !hasOutlet())return;
+            // One normal boiler stroke. Use the existing pipe budget, masks and claims.
+            long moved=io.github.jimbozoomer.jugcraft.fluid.FluidNetworks.pushToNeighbors(l,worldPosition,output,
+                    320*io.github.jimbozoomer.jugcraft.fluid.FluidNetworks.DROPLETS_PER_MB,OUTLET,java.util.Set.of(worldPosition));
+            nextPush=l.getGameTime()+(moved==0?10:1);
+        }
+        /** Turning is an in-place state change. Keep both stores, ownership and paid shaft work. */
+        public InteractionResult turnWithWrench(Player player) {
+            if(player==null || player.isSpectator() || player.isSecondaryUseActive())return InteractionResult.FAIL;
+            if(level instanceof ServerLevel server) {
+                if(!Authority.mayChange(server,player,worldPosition))return InteractionResult.FAIL;
+                var next=getBlockState().rotate(Rotation.CLOCKWISE_90);
+                if(!server.setBlockAndUpdate(worldPosition,next))return InteractionResult.FAIL;
+                lastRotorCheck=Long.MIN_VALUE;
+                rotorRate=0;
+                checked=false;
+                KineticNetworks.invalidate(server);
+                EnergyNetworks.invalidate(server);
+                player.sendOverlayMessage(Component.literal("Front   "+next.getValue(Device.FACING).getName()));
+            }
+            return InteractionResult.SUCCESS;
+        }
+        public boolean active(){return getBlockState().getValue(Device.LIT);}
+        public boolean hotSteam(){return superheated;}
+        public int shaftCredit(){return kineticCredit;}
+        public int rotorRate(){return rotorRate;}
+        // Transient facts from the actual tick. Reading either UI cannot trigger a second network scan.
+        private boolean checked,operatorReady,pausedBySignal,heatLinked,enoughHeat;
+        public boolean checked(){return checked;}
+        public boolean operatorReady(){return operatorReady;}
+        public boolean pausedBySignal(){return pausedBySignal;}
+        public boolean heatLinked(){return heatLinked;}
+        public boolean enoughHeat(){return enoughHeat;}
+        public boolean outputCompatible() {
+            if(output.variant.isBlank())return true;
+            var expected=switch(kind()){
+                case "liquid_heat_exchanger" -> cooledFluid(input.variant);
+                case "steam_generator" -> superheated?SUPERHEATED_STEAM.fluid():STEAM.fluid();
+                case "steam_kinetic_generator" -> input.variant.isOf(SUPERHEATED_STEAM.fluid())?STEAM.fluid():Fluids.WATER;
+                default -> null;
+            };
+            return expected!=null && output.variant.isOf(expected);
+        }
+        public Direction facing(){return getBlockState().getValue(Device.FACING);}
+        public boolean heatSource(){return switch(kind()){case "solid_heat_generator","electric_heat_generator","fluid_heat_generator","liquid_heat_exchanger","radioisotope_heat_generator"->true;default->false;};}
         private Node heatInput(ServerLevel l){
             var at=worldPosition.relative(facing());
             if(l.hasChunkAt(at)&&l.getBlockEntity(at) instanceof Node source&&source.heatSource()&&source.facing()==facing().getOpposite()&&source.permitted(l)&&ClaimTransfers.allowed(l,at,worldPosition))return source;
@@ -165,7 +227,11 @@ public final class IndustrialHeat {
         private boolean permitted(ServerLevel l){var p=Authority.answering(l,owner);return p!=null&&Authority.mayChange(l,p,worldPosition);}
         public void step(ServerLevel l){
             boolean active=false;
-            if(permitted(l)&&!l.hasNeighborSignal(worldPosition)){
+            checked=true;
+            operatorReady=permitted(l);
+            pausedBySignal=operatorReady && l.hasNeighborSignal(worldPosition);
+            heatLinked=enoughHeat=false;
+            if(operatorReady && !pausedBySignal){
                 if(kind().equals("solid_heat_generator")&&heat<=4096-8){
                     if(burn==0&&GeneratorFuels.burnTicks(fuel)>0){burn=GeneratorFuels.burnTicks(fuel);fuel.shrink(1);}
                     if(burn>0){burn--;heat+=8;active=true;}
@@ -185,6 +251,7 @@ public final class IndustrialHeat {
                     if(cooled!=null&&count>0&&output.fits(cooled,count)){input.drain(count);output.fill(cooled,count);heat+=count*perMb;active=true;}
                 }else if(kind().equals("steam_generator")){
                     Node source=heatInput(l);
+                    heatLinked=source!=null;
                     int heatCost=superheated?12:4;var produced=superheated?SUPERHEATED_STEAM.fluid():STEAM.fluid();
                     // Native pressure interlock: leave 5% gas headroom instead of venting or exploding builds.
                     int count=source==null?0:Math.max(0,Math.min(32,Math.min(source.heat/heatCost,Math.min(input.millibuckets(),(output.capacityMb()*95/100-output.millibuckets())/10))));
@@ -211,14 +278,17 @@ public final class IndustrialHeat {
                     long available=Math.min(64,energy.getAmount()*4/5);long accepted=KineticNetworks.push(l,worldPosition,facing(),available);
                     if(accepted>0){energy.setAmount(energy.getAmount()-(accepted*5+3)/4);active=true;}
                 }else if(kind().startsWith("stirling_")){
-                    var at=worldPosition.relative(facing());
-                    if(l.hasChunkAt(at)&&l.getBlockEntity(at) instanceof Node source&&source.heatSource()&&source.facing()==facing().getOpposite()&&source.permitted(l)&&ClaimTransfers.allowed(l,at,worldPosition)){
+                    Node source=heatInput(l);
+                    if(source!=null){
+                        heatLinked=true;
+                        enoughHeat=source.heat>=2;
                         int available=Math.min(64,source.heat/2);long accepted;
                         if(kind().equals("stirling_generator")){accepted=Math.min(available,energy.getCapacity()-energy.getAmount());energy.setAmount(energy.getAmount()+accepted);}
                         else accepted=KineticNetworks.push(l,worldPosition,facing().getOpposite(),available);
                         if(accepted>0){source.heat-=Math.toIntExact(accepted*2);source.setChanged();active=true;}
                     }
                 }
+                sendOutput(l);
                 if(kind().equals("stirling_generator")||kind().equals("radioisotope_generator"))EnergyNetworks.pushToNeighbors(l,worldPosition,energy,128,EnumSet.complementOf(EnumSet.of(facing())));
             }
             if(kind().equals("manual_kinetic_generator"))active=crankedAt!=Long.MIN_VALUE&&l.getGameTime()-crankedAt<5;
@@ -287,18 +357,28 @@ public final class IndustrialHeat {
         @Override public boolean canPlaceItemThroughFace(int slot,ItemStack stack,Direction side){return canPlaceItem(slot,stack);}
         @Override public boolean canTakeItemThroughFace(int slot,ItemStack stack,Direction side){return false;}
         @Override public void preRemoveSideEffects(BlockPos pos,BlockState state){if(level!=null&&!level.isClientSide())Containers.dropContents(level,pos,this);clearContent();}
-        @Override protected void saveAdditional(ValueOutput out){super.saveAdditional(out);out.putBoolean("superheated",superheated);out.store("fuel",ItemStack.OPTIONAL_CODEC,fuel);if(owner!=null)out.store("owner",UUIDUtil.CODEC,owner);input.writeValue(out.child("fluid_input"));output.writeValue(out.child("fluid_output"));out.putInt("kinetic_credit",kineticCredit);out.putInt("heat",heat);out.putInt("burn",burn);out.putLong("energy",energy.getAmount());}
-        @Override protected void loadAdditional(ValueInput in){if(in.getBooleanOr("render_only",false)){visibleRotor=Math.clamp(in.getIntOr("rotor",-1),-1,3);return;}super.loadAdditional(in);superheated=in.getBooleanOr("superheated",false);fuel=in.read("fuel",ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY);owner=in.read("owner",UUIDUtil.CODEC).orElse(null);input.readValue(in.childOrEmpty("fluid_input"));output.readValue(in.childOrEmpty("fluid_output"));kineticCredit=Math.clamp(in.getIntOr("kinetic_credit",0),0,64);heat=Math.clamp(in.getIntOr("heat",0),0,4096);burn=Math.clamp(in.getIntOr("burn",0),0,16000);energy.setAmount(in.getLongOr("energy",0));}
+        @Override protected void saveAdditional(ValueOutput out){super.saveAdditional(out);out.putBoolean("superheated",superheated);out.putBoolean("send_down",sendDown);out.store("fuel",ItemStack.OPTIONAL_CODEC,fuel);if(owner!=null)out.store("owner",UUIDUtil.CODEC,owner);input.writeValue(out.child("fluid_input"));output.writeValue(out.child("fluid_output"));out.putInt("kinetic_credit",kineticCredit);out.putInt("heat",heat);out.putInt("burn",burn);out.putLong("energy",energy.getAmount());}
+        @Override protected void loadAdditional(ValueInput in){if(in.getBooleanOr("render_only",false)){visibleRotor=Math.clamp(in.getIntOr("rotor",-1),-1,3);return;}super.loadAdditional(in);superheated=in.getBooleanOr("superheated",false);sendDown=in.getBooleanOr("send_down",false)&&hasOutlet();fuel=in.read("fuel",ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY);owner=in.read("owner",UUIDUtil.CODEC).orElse(null);input.readValue(in.childOrEmpty("fluid_input"));output.readValue(in.childOrEmpty("fluid_output"));kineticCredit=Math.clamp(in.getIntOr("kinetic_credit",0),0,64);heat=Math.clamp(in.getIntOr("heat",0),0,4096);burn=Math.clamp(in.getIntOr("burn",0),0,16000);energy.setAmount(in.getLongOr("energy",0));}
     }
     public static final class Menu extends AbstractContainerMenu {
         private final Container node;public final BlockPos pos;public final ContainerData data;
-        public Menu(int id,Inventory inv,BlockPos pos){this(id,inv,pos,new SimpleContainer(1),new SimpleContainerData(10));}
+        public Menu(int id,Inventory inv,BlockPos pos){this(id,inv,pos,new SimpleContainer(1),new SimpleContainerData(18));}
         Menu(int id,Inventory inv,BlockPos pos,Container node,ContainerData data){super(MENU,id);this.node=node;this.pos=pos;this.data=data;addDataSlots(data);
             addSlot(new Slot(node,0,20,59){@Override public boolean mayPlace(ItemStack s){return acceptsFuel(s);}@Override public boolean isActive(){return data.get(0)==0||data.get(0)>=10;}});
             for(int row=0;row<3;row++)for(int col=0;col<9;col++)addSlot(new Slot(inv,9+row*9+col,8+col*18,143+row*18));for(int col=0;col<9;col++)addSlot(new Slot(inv,col,8+col*18,201));
         }
         private boolean acceptsFuel(ItemStack s){return data.get(0)==0?GeneratorFuels.burnTicks(s)>0:(data.get(0)==10||data.get(0)==13)?s.is(CompactReactor.PARTS.get("jimta_rtg_pellet")):(data.get(0)==11||data.get(0)==12)&&s.getItem() instanceof Rotor rotor&&(data.get(0)!=12||rotor.tier>0);}
         @Override public boolean clickMenuButton(Player p,int id){
+            if(id==1){
+                if(!(p instanceof ServerPlayer user)||user.containerMenu!=this||user.isSpectator()||!stillValid(user)
+                        ||!(node instanceof Node source)||!source.hasOutlet()
+                        ||!io.github.jimbozoomer.jugcraft.concordance.RateGate.allow(user,"heat_outlet",4))return false;
+                source.sendDown=!source.sendDown;
+                source.nextPush=0;
+                source.setChanged();
+                broadcastChanges();
+                return true;
+            }
             if(id!=0||!(p instanceof ServerPlayer player)||!stillValid(p)||!(node instanceof Node boiler)||!boiler.kind().equals("steam_generator")
                     ||!io.github.jimbozoomer.jugcraft.concordance.RateGate.allow(player,"jimta_boiler_mode",4))return false;
             if(boiler.output.millibuckets()>0){player.sendOverlayMessage(Component.literal("Drain the output before changing steam mode."));return false;}

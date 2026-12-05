@@ -102,6 +102,7 @@ public final class FactoryScreen extends FactoryPage {
         w=Math.min(550,width-8); h=Math.min(338,height-8);
         x=(width-w)/2; y=(height-h)/2; split=w*42/100;
         back=key(7,7,39,17,"Back",this::back);
+        key(50,7,Math.min(83,w-227),17,"Build guides",()->minecraft.gui.setScreen(new LinePlans(this)));
         key(w-51,7,44,17,"Done",this::onClose);
         plan=key(w-115,7,61,17,"Plan",this::plan);
         resume=key(w-174,7,56,17,"Resume",()->minecraft.gui.setScreen(new FactoryPlanScreen(this,saved)));
@@ -346,7 +347,7 @@ public final class FactoryScreen extends FactoryPage {
         g.fill(x,y,x+w,y+h,BG);
         g.fill(x,y,x+w,y+2,GOLD);
         g.fill(x+split,y+72,x+w-5,y+h-29,PANEL);
-        text(g,"FACTORY LINES",x+55,y+12,GOLD,100);
+
         if(book!=null && w>=426)text(g,book.partial?"Limited index":book.rows.size()+" server jobs",x+151,y+12,DIM,w-330);
         if(book==null) {
             text(g,message,x+9,y+56,DIM,w-18);
