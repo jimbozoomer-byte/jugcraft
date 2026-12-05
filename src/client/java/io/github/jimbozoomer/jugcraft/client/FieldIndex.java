@@ -2,8 +2,8 @@ package io.github.jimbozoomer.jugcraft.client;
 
 import com.google.gson.JsonElement;
 import io.github.jimbozoomer.jugcraft.agriculture.BlackpineAtlas;
-import io.github.jimbozoomer.jugcraft.guide.encyclopedia.FieldJournal;
-import io.github.jimbozoomer.jugcraft.guide.encyclopedia.FieldJournal.Goal;
+import io.github.jimbozoomer.jugcraft.guide.FieldJournal;
+import io.github.jimbozoomer.jugcraft.guide.FieldJournal.Goal;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 import net.minecraft.core.registries.BuiltInRegistries;

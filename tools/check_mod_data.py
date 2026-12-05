@@ -1047,6 +1047,9 @@ def check_tags():
             # These entity IDs have no same-named item. Derive them from actual registrations.
             scary = (JAVA_ROOT / "creatures" / "scary" / "ScaryMod.java").read_text(encoding="utf-8")
             known |= set(re.findall(r'Registry\.register\(BuiltInRegistries\.ENTITY_TYPE,\s*id\("([a-z_]+)"\)', scary))
+            reindeer = (JAVA_ROOT / "agriculture" / "Reindeer.java").read_text(encoding="utf-8")
+            if "Registry.register(BuiltInRegistries.ENTITY_TYPE, typeKey," in reindeer:
+                known.update(re.findall(r'typeKey = ResourceKey\.create\(Registries\.ENTITY_TYPE, Jugcraft\.id\("([a-z_]+)"\)\)', reindeer))
             # The lairs' bosses and creatures, and the agriculture branch's (the Headless Horseman): their registrations name them.
             for java in [*(JAVA_ROOT / "lair").rglob("*.java"), JAVA_ROOT / "agriculture" / "JugcraftAgriculture.java"]:
                 known |= set(re.findall(r'entity\("([a-z_]+)",\s*EntityType\.Builder', java.read_text(encoding="utf-8")))

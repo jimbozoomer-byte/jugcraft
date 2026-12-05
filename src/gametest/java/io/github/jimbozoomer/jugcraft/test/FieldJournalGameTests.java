@@ -2,8 +2,8 @@ package io.github.jimbozoomer.jugcraft.test;
 
 import io.github.jimbozoomer.jugcraft.Jugcraft;
 import io.github.jimbozoomer.jugcraft.agriculture.BlackpineAtlas;
-import io.github.jimbozoomer.jugcraft.guide.encyclopedia.FieldJournal;
-import io.github.jimbozoomer.jugcraft.guide.encyclopedia.FieldJournal.Edit;
+import io.github.jimbozoomer.jugcraft.guide.FieldJournal;
+import io.github.jimbozoomer.jugcraft.guide.FieldJournal.Edit;
 import java.util.HashSet;
 import java.util.UUID;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;

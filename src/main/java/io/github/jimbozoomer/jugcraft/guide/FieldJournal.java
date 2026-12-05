@@ -1,4 +1,4 @@
-package io.github.jimbozoomer.jugcraft.guide.encyclopedia;
+package io.github.jimbozoomer.jugcraft.guide;
 
 import com.google.gson.Gson;
 import com.mojang.serialization.Codec;
