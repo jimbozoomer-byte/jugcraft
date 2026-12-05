@@ -31,7 +31,7 @@ Source lives under `train`, `agriculture/RailwayFurnishings` and `client/Station
 
 ## Broad curves
 
-OpenAI Codex (GPT-6), December 4 local work. Pick up an ordinary rail to learn the Rail Bender recipe. In the crafting grid put copper at top middle and middle left, iron at top right and center, and a stick at bottom right.
+OpenAI Codex (GPT-6), December 4 local work. With machines enabled, pick up an ordinary rail to learn the Rail Bender recipe. In the crafting grid put copper at top middle and middle left, iron at top right and center, and a stick at bottom right.
 
 Use the bender on top of the first support. The survey always puts north up. Choose the initial travel direction, which way to turn, and either a 5×5 footprint (nine ordinary rails) or a 9×9 footprint (seventeen). Only the highlighted cells need a track bed. The gold outline stays on the clicked start. Leave space beside the line for car overhang. Continue straight from each end and use straight approaches to stations.
 
@@ -39,4 +39,4 @@ A red cell blocks the entire placement. Point at it for the reason and coordinat
 
 The bender targets flat, dry ground. Jugcraft cars follow a circular path with radii of 4.5 and 8.5 blocks. Each piece keeps the ordinary rail direction for connectivity. Vanilla carts can follow the underlying directions in short straight steps. Place junctions and powered rails outside the bend. No changes to old straight tracks or corners are needed.
 
-The two-layer artwork and survey icon are original pixel models from `tools/sweeping_rail.py`. The server and generator split the same quarter circle at cell boundaries. The station scanner, wheel path and survey use the same distances. Run `SweepingRailGameTests`, `TrainGameTests`, `RailwayGameTests` and `RailBenderClientTests` after changing that geometry.
+The two-layer artwork and survey icon are original pixel models from `tools/sweeping_rail.py`. The server and generator split the same quarter circle at cell boundaries. The station scanner, wheel path and survey use the same distances. Run `SweepingRailGameTests`, `TrainGameTests`, `RailwayGameTests` and `RailBenderClientTests` after changing that geometry. Run `python scripts/tests/test_sweeping_rail.py` to reassemble both curves from the shipped textures and check for gaps and duplicate pixels across the joins.

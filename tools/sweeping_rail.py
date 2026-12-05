@@ -6,7 +6,7 @@ The timber below and metal above meet the next model even across a chunk boundar
 """
 import json
 import math
-from PIL import Image, ImageDraw
+from PIL import Image
 
 MOD = "jugcraft"
 
@@ -61,27 +61,33 @@ def paint(piece):
 
 
 def tool():
-    # A brass survey quadrant, three dark rollers and an oak crank.
-    im = Image.new("RGBA", (32,32))
-    d = ImageDraw.Draw(im)
-    for box, color in [((1,1,53,53),"#251e20"),((3,3,51,51),"#93552a"),((4,4,50,50),"#f6c55c"),
-                       ((6,6,48,48),"#cf8731"),((9,9,45,45),"#302528"),((11,11,43,43),(0,0,0,0))]:
-        d.pieslice(box,180,270,fill=color)
-    for i in range(1,12):
-        a=i*math.pi/24
-        point=lambda r:(round(27-r*math.cos(a)),round(27-r*math.sin(a)))
-        d.line([point(19),point(22 if i%3 else 23)],"#71432d")
-    for w,c in [(6,"#211e25"),(4,"#77767b"),(2,"#cdd0c1")]:
-        d.line([(10,11),(25,26)],c,w)
-    for x,y in ((6,22),(12,12),(22,6)):
-        for r,c in ((4,"#24212a"),(3,"#504d51"),(2,"#a3a6a3"),(1,"#44362e")):
-            d.ellipse((x-r,y-r,x+r,y+r),fill=c)
-        d.point((x-1,y-2),"#fff8cf")
-        d.point((x,y),"#efa735")
-    for w,c in ((8,"#241f25"),(6,"#7a3928"),(3,"#c46c3c")):
-        d.line([(20,21),(27,28)],c,w)
-    d.line([(23,18),(17,24)],"#efbb4d",2)
-    d.line([(26,25),(23,22)],"#eb9854")
+    # Brass quadrant, steel rollers with copper hubs and a wrapped crank.
+    rows = (
+        ".........######.",
+        "......###HHH###.",
+        "....##YYBsWWsB#.",
+        "...#YBOB#WCOsO#.",
+        "..#YOB###sSs###.",
+        "..#B#WWs#..#....",
+        ".#YO#WCsS#......",
+        ".#BO#ssSWH#.....",
+        ".#YO.##SHWH#Y#..",
+        "#H##...#SH#YO#..",
+        "#YWs#...##YOr#..",
+        "#BWC#...#YOrRr#.",
+        "#YsS#..#YO#rRrr#",
+        "#O##....#..#rRr#",
+        "####........#rr#",
+        ".............##.",
+    )
+    colors = dict(zip("#HYBOWsSChrR", ("28212b","fff6bb","ffcf59","dc8b32","96502c",
+                      "e0ece1","97a3ab","4c4c5c","f49744","917148","863e2c","e98643"), strict=True))
+    im = Image.new("RGBA", (16,16))
+    for y,row in enumerate(rows):
+        assert len(row)==16
+        for x,c in enumerate(row):
+            if c!=".":
+                im.putpixel((x,y),tuple(bytes.fromhex(colors[c]))+(255,))
     return im
 
 
@@ -109,13 +115,13 @@ def generate(write,assets,data):
     tool().save(assets/"textures/item/rail_bender.png")
     write(assets/"models/item/rail_bender.json",{"parent":"minecraft:item/generated","textures":{"layer0":"jugcraft:item/rail_bender"}})
     write(assets/"items/rail_bender.json",{"model":{"type":"minecraft:model","model":"jugcraft:item/rail_bender"}})
-    write(data/"recipe/rail_bender.json",{"type":"minecraft:crafting_shaped","category":"equipment","pattern":[" CI","CI ","  S"],
+    write(data/"recipe/rail_bender.json",{"fabric:load_conditions":[{"condition":"jugcraft:feature_enabled","feature":"machines"}],"type":"minecraft:crafting_shaped","category":"equipment","pattern":[" CI","CI ","  S"],
         "key":{"C":"minecraft:copper_ingot","I":"minecraft:iron_ingot","S":"minecraft:stick"},"result":{"id":"jugcraft:rail_bender"}})
     write(data/"advancement/recipes/rail_bender.json",{"parent":"minecraft:recipes/root",
         "criteria":{"track":{"trigger":"minecraft:inventory_changed","conditions":{"items":[{"items":"minecraft:rail"}]}}},
         "rewards":{"recipes":["jugcraft:rail_bender"]}})
     write(data/"loot_table/blocks/sweeping_rail.json",{"type":"minecraft:block","pools":[{"rolls":1,
-        "entries":[{"type":"minecraft:item","name":"minecraft:rail"}],"conditions":[{"condition":"minecraft:survives_explosion"}]}]})
+        "entries":[{"type":"minecraft:item","name":"minecraft:rail"}],"condition":{"type":"minecraft:survives_explosion"}}]})
     for tag in ("rails","mineable/pickaxe"):
         p=data.parent/"minecraft/tags/block"/(tag+".json")
         d=json.loads(p.read_bytes()) if p.exists() else {"replace":False,"values":[]}
