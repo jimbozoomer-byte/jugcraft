@@ -37,7 +37,7 @@ def limit_recalculation(existing, records, edges, roots):
     return result
 
 
-def build(jar, affected_items=None):
+def build(jar, affected_items=None, output_path=None):
     seeds = json.loads((ROOT / 'tools/data/alchemy_value_seeds.json').read_text())
     tags, recipes = {}, {}
     def take(name, data):
@@ -294,6 +294,8 @@ def build(jar, affected_items=None):
     if affected_items:
         records=limit_recalculation(existing,records,edges,affected_items)
         print(f'Scoped recalculation: {sum(records[k] != existing[k] for k in existing)} existing records updated; catalogue membership unchanged')
+    if output_path is not None:
+        target=Path(output_path)
     target.parent.mkdir(parents=True,exist_ok=True)
     target.write_text(json.dumps({'schema':1,'fallback':1,'items':records},indent=2)+'\n')
     print(f'{len(records)} values: {Counter("fallback" if r["source"].startswith("fallback") else "recipe" if r["source"].startswith("recipe") else "reference" for r in records.values())}')
@@ -302,5 +304,6 @@ def build(jar, affected_items=None):
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--minecraft-jar',required=True)
     parser.add_argument('--affected-item',action='append',help='Limit reductions to this existing item and its recipe consumers; repeat for multiple items')
+    parser.add_argument('--output',type=Path,help='Write a separate review file. Scoped calculations still read the checked-in catalogue.')
     args=parser.parse_args()
-    build(args.minecraft_jar,args.affected_item)
+    build(args.minecraft_jar,args.affected_item,args.output)

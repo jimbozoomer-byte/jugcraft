@@ -565,7 +565,9 @@ chose star-bred lines first and it is designed; the others are not scoped yet.
   or spells, waxing and waning with their pattern: a blade sharper under the Full Moon, a Lance stronger while the
   Winter Crown is up, a star forge that works only at alignments. Needs thinking through before any design.
 - [x] [Forecast meteor falls, star iron and sky glass](features/falling-stars.md). A placed basin brings the event to a chosen spot without craters.
-- [ ] Regenerate `alchemy/values.json` with `tools/build_alchemy_values.py --minecraft-jar` and confirm the hand-computed sand records (10 November audit), then run the new sand game tests in a Gradle build.
+- [x] [Rebuild against the actual vanilla jar](features/mineral-sand-processing-simple.md#december-check-against-minecraft-263). All 17 current sand records and sources matched.
+- [ ] Run the sand game tests in a Gradle build.
+- [ ] Review the additional candidate economy records before publishing prices. Check the 207 fallback entries and reversible recipes first.
 
 ## Local cosmetic costume — October 26
 
