@@ -2,6 +2,8 @@
 
 ## December 4 — Field guide, farms, tide power and travel
 
+- [x] [First builds](features/first-builds.md) walks through a working generator line and an independent first steel heat. Tested both starting baskets and the trade shortcuts locally. Survival timing remains open.
+
 - [x] [Build list](features/field-journal.md#planning-a-build) in the Field Guide. Look up ingredients or results, choose which parts to make and pin an inventory-aware shopping list.
 
 - [x] [Falling Stars](features/falling-stars.md) adds eight forecast showers, a personal specimen album, a musical completion reward and 77 placeable pieces.
@@ -1090,7 +1092,7 @@ Owner-requested 6 October 2026. Independent feature brief: [Jugcraft Encyclopedi
 
 - [ ] **Build the full Jugcraft Encyclopedia UI**, covering technology, magic, detailed pathways and integrated quests.
 - [x] Add an inventory entry button and a configurable keybind. Both open the same Encyclopedia without crafting, carrying or using an Encyclopedia item. (Concordance Chunk A's first slice; its client test passed in CI run 38435014953; not yet merged; [record](features/arcane-concordance-first-route.md).)
-- [ ] Provide a home view explaining the overall machinery/technology route and the overall magic route.
+- [x] Both main routes open from Contents with milestone, chapter and map views.
 - [ ] Add chapter/specialty navigation and in-depth pages for each pathway within both routes, including useful products, entry requirements, process steps and optional branches.
 - [ ] Explain the essential technology path and the substantial pre-electric workshop's sideways possibilities. Show steel and electricity as parallel capabilities under the owner's planning direction.
 - [ ] Cover technology specialties such as ceramics/construction, mechanical power, metals, electricity, logistics, industrial agriculture, mineral separation, chemical refining, recovery/pollution and later precision/expedition systems as those features become available.
@@ -1100,7 +1102,7 @@ Owner-requested 6 October 2026. Independent feature brief: [Jugcraft Encyclopedi
 - [ ] Include quests linked to their pathway explanations, with objectives and visible progress/completion. Keep the guide useful without requiring every player to complete every branch.
 - [ ] Decide quest objective types, detection/consumption rules, reward policy, spoiler rules and individual/shared-party progress before implementing those behaviors.
 - [ ] Implement authoritative quest completion and any approved rewards with stable identifiers, persistence and duplicate-claim prevention.
-- [ ] Design search, navigation/history, accessibility and readable states across supported GUI scales; consider optional bookmarks and pinned goals.
+- [ ] Check keyboard navigation, history and accessibility throughout the book. The [Field Guide](features/field-journal.md) now includes search, bookmarks, pinned goals and a build list.
 - [ ] Decide compatibility for the existing Engineer's Handbook while preserving saved registrations. The new Encyclopedia itself is not an item.
 - [ ] Build an original Jugcraft visual presentation informed by the ten references, without importing their depicted artwork or requiring an external quest mod by assumption.
 - [ ] Verify both entry points, route/content accuracy, GUI behavior, bounded performance, and relevant two-client/restart/reconnect/quest persistence behavior.
@@ -1110,7 +1112,7 @@ A [first-slice prototype](features/jugcraft-encyclopedia.md#first-slice-entry-po
 ## Progression and balance
 
 - [ ] Tune the minimum fresh-world route to first electricity toward **2–4 active hours when following known recipes**, excluding optional building detours. This is an approximate playtest target, not a timed gate or a measured result.
-- [ ] Map the reachable essential ceramics/mechanical workshop/electrical component route and its bootstrap requirements, with parallel steel progression.
+- [ ] Extend the [tested electricity and parallel steel starts](features/first-builds.md) through the wider ceramics, mechanical workshop and electrical component branches.
 - [ ] Place substantial construction, agricultural, mineral and recovery choices beside the essential route; do not require completing every specialty before moving to another capability.
 - [ ] Validate the route in representative solo and trade scenarios, then adjust material quantities, processing time and power costs from actual playtest evidence.
 

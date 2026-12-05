@@ -69,6 +69,7 @@ public final class JugcraftClient implements ClientModInitializer {
         StationBoardScreen.register();
         StarfallScreen.register();
         BuildListScreen.register();
+        FirstBuildsScreen.register();
         MarketStudyScreen.register();
 		RaceEditorScreen.register();
 		RacePreviewRenderer.register();

@@ -91,7 +91,9 @@ public final class BuildListClientTests implements FabricClientGameTest {
             press(c,"Browse");
             find(c,"stick");
             press(c,"Makes");
-            label(c,"3 × Ladder");
+            shot(c,"uses");
+            while(!c.computeOnClient(mc->mc.gui.screen().children().stream().anyMatch(w->w instanceof Button b
+                    && b.visible && b.getMessage().getString().equals("3 × Ladder"))))press(c,">");
             press(c,"3 × Ladder");
             press(c,"Replace list");
             await(c,"Replace now?");

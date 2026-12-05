@@ -211,8 +211,8 @@ public final class BuildListScreen extends Screen {
             search.setMaxLength(70);
             search.setHint(Component.literal("Search learned recipes"));
             search.setValue(query);
-            search.setResponder(s->{query=s;held=null;filter();});
-            mode=row(l,y+51,span/2-1,18,()->{uses=!uses;filter();});
+            search.setResponder(s->{query=s;held=null;selected=null;filter();});
+            mode=row(l,y+51,span/2-1,18,()->{uses=!uses;selected=null;filter();});
             hand=row(l+span/2+1,y+51,span-span/2-1,18,()->{
                 if(held!=null)held=null;
                 else {
@@ -221,9 +221,12 @@ public final class BuildListScreen extends Screen {
                     search.setValue("");
                     held=stack.getItem();
                 }
+                selected=null;
                 filter();
             });
-            row(l,foot,span,18,()->{if(choosing!=null)back();else if(project.root!=null)openList(project.root);else onClose();})
+            row(l+span/2+1,foot,span-span/2-1,18,()->minecraft.gui.setScreen(new FirstBuildsScreen(this)))
+                    .label("First builds","Stock pack walkthroughs for electricity and steel");
+            row(l,foot,span/2-1,18,()->{if(choosing!=null)back();else if(project.root!=null)openList(project.root);else onClose();})
                     .label(project.root==null?"Back to book":"Current list","Keep the current plan");
             primary=row(r,foot,span,18,this::useRecipe);
         }

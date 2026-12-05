@@ -135,6 +135,10 @@ public class EncyclopediaRoutesScreen extends Screen {
             return;
         }
         Route shown = routes.get(route);
+        if (shown.id().equals("technology")) {
+            tab(left + panelWidth / 2 + 15, top + panelHeight - 29, pageWidth, 18, Component.literal("First builds"),
+                    "jugcraft:coal_generator", false, () -> minecraft.gui.setScreen(new FirstBuildsScreen(this)));
+        }
         // Three tabs sharing the page's width, each as wide as its label where they fit.
         Component[] labels = {ui("book.chapters"), ui("book.progression"), ui("book.route_map")};
         int[] widths = new int[labels.length];
