@@ -14,6 +14,120 @@ import net.minecraft.world.phys.Vec3;
 
 /** Real server ticks, inventories and shared protection callbacks; no interpreter mocking. */
 public final class JimtafactsComputerGameTests {
+    @GameTest public void monitorTouchTracksTheCentredFontAtEveryWallSize(GameTestHelper h) {
+        for(int width=1;width<=8;width++)for(int height=1;height<=6;height++) {
+            var view=ComputerCanvas.layout(width,height);
+            double dx=6*view.scale(),dy=9*view.scale();
+            h.assertTrue(Math.abs(view.left()*2+48*dx-width)<1e-8
+                    &&Math.abs(view.top()*2+24*dy-height)<1e-8,"Symmetric margins");
+            for(int i=0;i<48;i++)h.assertTrue(view.column(view.left()+(i+.5)*dx)==i+1,"Column centre");
+            for(int i=0;i<24;i++)h.assertTrue(view.row(view.top()+(i+.5)*dy)==i+1,"Row centre");
+            h.assertTrue(view.column(view.left()-.001)==0&&view.column(width-view.left()+.001)==0
+                    &&view.row(view.top()-.001)==0&&view.row(height-view.top()+.001)==0,"Ignore the frame");
+        }
+        h.succeed();
+    }
+
+    @GameTest public void speakerClipsStayBoundedAndIndependent(GameTestHelper h) {
+        byte[] payload=ComputerAudio.parse("7f".repeat(ComputerAudio.MAX_BYTES));
+        var clip=new ComputerAudio.Clip(BlockPos.ZERO,payload);
+        payload[0]=0;
+        clip.data()[1]=0;
+        h.assertTrue(clip.data().length==4096&&clip.data()[0]==127&&clip.data()[1]==127,
+                "A full clip retains its own sample bytes");
+        for(String invalid:new String[]{"","0","xy","ab".repeat(4097)}) {
+            boolean rejected=false;
+            try {ComputerAudio.parse(invalid);} catch(IllegalArgumentException expected){rejected=true;}
+            h.assertTrue(rejected,"Only complete bounded hex clips are accepted");
+        }
+        boolean rejected=false;
+        try {new ComputerAudio.Clip(BlockPos.ZERO,new byte[4097]);}
+        catch(IllegalArgumentException expected){rejected=true;}
+        h.assertTrue(rejected,"Packet construction checks its own limit");
+        h.succeed();
+    }
+
+    @GameTest(maxTicks=70) public void ordinaryOwnerCannotRunServerCommands(GameTestHelper h) {
+        var owner=player(h);
+        var node=place(h,owner,"computer_command",new BlockPos(2,2,2));
+        var ordinary=place(h,owner,"computer_normal",new BlockPos(4,2,2));
+        String program="command list\nsignal front 15";
+        h.assertTrue(!node.permitted(owner)&&ordinary.permitted(owner),"Only ordinary hardware is accessible");
+        for(var machine:new ComputerNode[]{node,ordinary}) {
+            machine.saveProgram(program);
+            machine.start();
+        }
+        h.runAfterDelay(25,()->{
+            // Command hardware pauses before fetching any instruction when its owner lacks authority.
+            h.assertTrue(node.cursor()==0&&node.energy.getAmount()==1000&&node.signal(Direction.NORTH)==0,
+                    "The inaccessible Command Computer must neither execute nor charge");
+            h.assertTrue(!ordinary.running()&&ordinary.output().contains("present operator owner")
+                    &&ordinary.signal(Direction.NORTH)==0,"An accessible ordinary computer rejects the command instruction");
+            h.succeed();
+        });
+    }
+
+    @GameTest public void linkedPocketRequiresTheSameDeviceRangeAndOwner(GameTestHelper h) {
+        var owner=player(h);
+        var node=place(h,owner,"computer_advanced",new BlockPos(2,2,2));
+        var pos=node.getBlockPos();
+        var hand=net.minecraft.world.InteractionHand.MAIN_HAND;
+        var pocket=new ItemStack(WorkshopComputers.ITEMS.get("pocket_computer_advanced"));
+        owner.setItemInHand(hand,pocket);
+        owner.setShiftKeyDown(true);
+        var hit=new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(pos),Direction.UP,pos,false);
+        var use=new net.minecraft.world.item.context.UseOnContext(owner,hand,hit);
+        h.assertTrue(pocket.getItem().useOn(use).consumesAction(),"Owner can link the held pocket");
+        owner.setShiftKeyDown(false);
+        owner.snapTo(pos.getX()+20.5,pos.getY(),pos.getZ()+.5,0,0);
+        pocket.getItem().use(h.getLevel(),owner,hand);
+        h.assertTrue(owner.containerMenu instanceof ComputerTerminal.Menu,"Linked terminal opens away from the desk");
+        var menu=owner.containerMenu;
+        h.assertTrue(menu.stillValid(owner),"Link works inside 64 blocks");
+        owner.setItemInHand(hand,pocket.copy());
+        h.assertTrue(!menu.stillValid(owner),"Replacing the device closes the existing session");
+        owner.setItemInHand(hand,pocket);
+        owner.snapTo(pos.getX()+65.5,pos.getY(),pos.getZ()+.5,0,0);
+        h.assertTrue(!menu.stillValid(owner),"A linked session cannot reach past 64 blocks");
+        owner.snapTo(pos.getX()+20.5,pos.getY(),pos.getZ()+.5,0,0);
+        node.owner(UUID.randomUUID());
+        h.assertTrue(!menu.stillValid(owner),"Changing the computer owner revokes the link");
+        owner.closeContainer();
+        h.succeed();
+    }
+
+    @GameTest(maxTicks=120) public void wrappedPagesChargeForBothSheets(GameTestHelper h) {
+        twoPageJob(h,2);
+    }
+    @GameTest(maxTicks=120) public void shortInkPreservesPaperAndBinding(GameTestHelper h) {
+        twoPageJob(h,1);
+    }
+    private static void twoPageJob(GameTestHelper h,int ink) {
+        var p=player(h);
+        var computer=place(h,p,"computer_normal",new BlockPos(2,2,2));
+        var printer=place(h,p,"printer",new BlockPos(3,2,2));
+        printer.setItem(0,new ItemStack(Items.PAPER,3));
+        printer.setItem(1,new ItemStack(Items.INK_SAC,ink));
+        printer.setItem(2,new ItemStack(Items.STRING));
+        computer.saveProgram("print North Pier departures and freight\n".repeat(11)+"printpages\nstop");
+        computer.start();
+        h.runAfterDelay(85,()->{
+            var result=printer.getItem(17);
+            if(ink==1) {
+                h.assertTrue(result.isEmpty()&&computer.output().contains("Printer needs 2"),"Short job reports both pages");
+                h.assertTrue(printer.getItem(0).getCount()==3&&printer.getItem(1).getCount()==1
+                        &&printer.getItem(2).is(Items.STRING),"No partial charge on failure");
+            } else {
+                h.assertTrue(result.is(WorkshopComputers.ITEMS.get("printed_pages")),"Bound pages delivered");
+                var pages=ComputerDocuments.pages(result.getOrDefault(WorkshopComputers.DOCUMENT,""));
+                h.assertTrue(pages.size()==2&&!pages.get(1).isBlank(),"Wrapped text reaches the second page");
+                h.assertTrue(printer.getItem(0).getCount()==1&&printer.getItem(1).isEmpty()
+                        &&printer.getItem(2).isEmpty(),"Two paper, two ink and one binding");
+            }
+            h.succeed();
+        });
+    }
+
     @GameTest public void programShelfLoadsWithoutRunningAndPreservesDraftOnRejectedWrite(GameTestHelper h){
         var p=player(h);var node=place(h,p,"computer_normal",new BlockPos(2,2,2));
         node.saveProgram("print running draft\nstop");node.start();node.storeProgram("greenhouse","print stored greenhouse\nstop");

@@ -6,6 +6,18 @@ import net.minecraft.world.level.storage.ValueOutput;
 
 /** Fixed-size, saved terminal cells. Every operation is bounded and has no host/runtime dependencies. */
 public final class ComputerCanvas {
+    /** Block units from the outside top left. Rendering and touch must agree at every aspect ratio. */
+    public record Layout(double left,double top,double scale) {
+        public int column(double x){return cell(x-left,6*scale,WIDTH);}
+        public int row(double y){return cell(y-top,9*scale,HEIGHT);}
+        private static int cell(double offset,double pitch,int count) {
+            return offset<0 || offset>=pitch*count ? 0 : 1+(int)(offset/pitch);
+        }
+    }
+    public static Layout layout(int width,int height) {
+        double scale=Math.min((width-.16)/(WIDTH*6),(height-.16)/(HEIGHT*9));
+        return new Layout((width-WIDTH*6*scale)/2,(height-HEIGHT*9*scale)/2,scale);
+    }
     public static final int WIDTH=48, HEIGHT=24, SIZE=WIDTH*HEIGHT;
     private final char[] text=new char[SIZE],foreground=new char[SIZE],background=new char[SIZE];
     private int x,y,ink=0,paper=15;

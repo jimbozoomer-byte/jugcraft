@@ -103,6 +103,8 @@
       "io.github.jimbozoomer.jugcraft.test.FieldJournalClientTests",
       "io.github.jimbozoomer.jugcraft.test.WinterFairClientTests",
       "io.github.jimbozoomer.jugcraft.test.TideworksClientTests",
+      "io.github.jimbozoomer.jugcraft.test.IndustrialWorkshopClientTests",
+      "io.github.jimbozoomer.jugcraft.test.WorkshopComputerDisplayTests",
       "io.github.jimbozoomer.jugcraft.test.RailwayClientTests",
       "io.github.jimbozoomer.jugcraft.test.StarfallClientTests",
       "io.github.jimbozoomer.jugcraft.test.BuildListClientTests",
