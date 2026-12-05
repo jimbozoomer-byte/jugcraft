@@ -28,6 +28,7 @@
 - [x] [Guided projects](features/field-journal.md#guided-projects) adds 19 workshop and 10 magic projects to the searchable guide with 116 reading links, live job lookup and existing goal pins.
 - [x] [Construction orders](features/factory-lines.md#start-from-a-field-guide-build-list) take missing materials from the book. Allocate stores, reorder steps and reuse earlier guaranteed surplus. The [industrial review](plans/factory-integration.md) tracks remaining ideas.
 - [x] [Millworks](features/builders-yard.md#the-mill) adds 120 factory and base pieces, including working shutters, meters and shift signals.
+- [x] [Pattern Shop](features/builders-yard.md#pattern-shop) adds 40 foundry building pieces, a six-place tool display, a working stock cupboard and a sample casting floor.
 - [x] [Citadel](features/builders-yard.md#the-three-banners) adds 80 medieval pieces. The gatehouse and great hall exercise joined standards, tables, windows and the portcullis.
 - [x] [Three optional building templates](examples/three-buildings/README.md) include complete exteriors, a climbable loft and working entrances. All three passed local import and placement checks.
 - [x] Fixed the Classic Machines gas holder and fracking rig model load errors. The art audit now rejects cuboids without faces.
@@ -520,7 +521,7 @@ Owner authorized publishing this update on October 31 with unfinished work kept 
 - [x] Give existing General Store, Florist and Curios residents free Ask mentor lessons; mayor opens the mentor directory. Preserve shop transactions, NPC identities and the city blueprint.
 - [x] Complete combined local server/client validation and rendered review: 28 server tests, three client test classes and a focused recipe-grid render check passed. Keep this batch local until owner approval. See [implementation and evidence](features/encyclopedia-mentors-oct29.md).
 - [x] [Route tracing, personal quests and cosmetic rewards](features/field-journal.md) are available locally.
-- [ ] Extend [Find items](features/field-journal.md#find-items) beyond the first 92 notes and Blackpine Atlas links. More biome harvests and specialist stations remain.
+- [ ] Extend [Find items](features/field-journal.md#find-items) beyond the first 126 notes and Blackpine Atlas links. More biome harvests and specialist stations remain.
 
 ## Outstanding player-reported visual bugs — October 29
 
@@ -1154,14 +1155,14 @@ Owner-requested 6 October 2026. Independent feature brief: [Jugcraft Encyclopedi
 - [ ] Design route graphs with readable connections, grouped nodes and prominent milestones. Distinguish actual required materials/capabilities from recommendations, trade alternatives and suggested quest order.
 - [ ] Provide detailed machine/material/spell/ritual entries and recipe/process links using canonical game data; clearly label planned versus implemented content.
 - [x] Include quests linked to their pathway explanations, with objectives and visible progress/completion. Keep the guide useful without requiring every player to complete every branch.
-- [ ] Decide quest objective types, detection/consumption rules, reward policy, spoiler rules and individual/shared-party progress before implementing those behaviors.
-- [ ] Implement authoritative quest completion and any approved rewards with stable identifiers, persistence and duplicate-claim prevention.
+- [x] The [Field Guide](features/field-journal.md) tracks each player’s advancement objectives, respects hidden discoveries, consumes no items on claim and awards collectible stamps and cosmetic titles.
+- [x] Implement authoritative quest completion and any approved rewards with stable identifiers, persistence and duplicate-claim prevention. The server records earned stamps by path.
 - [ ] Check keyboard navigation, history and accessibility throughout the book. The [Field Guide](features/field-journal.md) now includes search, bookmarks, pinned goals and a build list.
 - [ ] Decide compatibility for the existing Engineer's Handbook while preserving saved registrations. The new Encyclopedia itself is not an item.
 - [ ] Build an original Jugcraft visual presentation informed by the ten references, without importing their depicted artwork or requiring an external quest mod by assumption.
 - [ ] Verify both entry points, route/content accuracy, GUI behavior, bounded performance, and relevant two-client/restart/reconnect/quest persistence behavior.
 
-A [first-slice prototype](features/jugcraft-encyclopedia.md#first-slice-entry-points-and-route-home) of the entry points and the home's two routes is proposed in a community draft PR. These boxes stay open until the owner accepts it and it is verified in game. Exact visuals, the final default key, quests/rewards and release order remain to design. The feature is broader than the industrial plan: it must independently explain magic and the deeper pathways in both routes.
+The [initial proposal](features/jugcraft-encyclopedia.md#first-slice-entry-points-and-route-home) has since grown into the local [Field Guide](features/field-journal.md). Checked entries describe implementation in this checkout. Whole-book review and release acceptance remain separate.
 
 ## Progression and balance
 

@@ -363,11 +363,12 @@ public class YardClientTests implements FabricClientGameTest {
 
     @Override public void runTest(ClientGameTestContext c) {
         c.runOnClient(mc->{
-            int keep=0,mill=0;
+            int keep=0,mill=0,shop=0;
             for(var id:BuiltInRegistries.BLOCK.keySet()) {
                 if(!id.getNamespace().equals("jugcraft"))continue;
                 if(id.getPath().startsWith("citadel_"))keep++;
                 else if(id.getPath().startsWith("millworks_"))mill++;
+                else if(id.getPath().startsWith("patternshop_"))shop++;
                 else continue;
                 for(var state:BuiltInRegistries.BLOCK.getValue(id).getStateDefinition().getPossibleStates()) {
                     var parts=new ArrayList<BlockStateModelPart>();
@@ -379,7 +380,7 @@ public class YardClientTests implements FabricClientGameTest {
                     if(parts.isEmpty())throw new AssertionError(state);
                 }
             }
-            if(keep!=80 || mill!=120)throw new AssertionError(keep+" / "+mill);
+            if(keep!=80 || mill!=120 || shop!=40)throw new AssertionError(keep+" / "+mill+" / "+shop);
         });
         try(var world=c.worldBuilder().adjustSettings(s->{
             for(var p:s.getNormalPresetList())if(p.preset().is(WorldPresets.FLAT))s.setWorldType(p);

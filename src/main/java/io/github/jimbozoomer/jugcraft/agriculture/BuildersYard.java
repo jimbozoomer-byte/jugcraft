@@ -75,6 +75,7 @@ final class BuildersYard {
             case "slab" -> new SlabBlock(p);
             case "stairs" -> new StairBlock(BuiltInRegistries.BLOCK.getValue(Jugcraft.id(piece.base)).defaultBlockState(),p);
             case "wall" -> new WallBlock(p.forceSolidOn());
+            case "elbow" -> new Elbow(p,piece.boxes);
             case "prop" -> new FacingDecorationBlock(p,piece.boxes);
             case "standard" -> new Standard(p.noCollision(),piece.boxes);
             case "cloth" -> new FacingDecorationBlock(p.noCollision(),piece.boxes);
@@ -87,18 +88,48 @@ final class BuildersYard {
             case "energy","tank","stock" -> new MillFittings.Meter(p,piece.boxes,piece.kind);
             case "shift","beacon" -> new MillFittings.Signal(p,piece.boxes,piece.kind.equals("shift"));
             case "table","row" -> new Row(p,piece.boxes);
+            case "shelf" -> new PantryShelfBlock(p.pushReaction(PushReaction.IMMOVEABLE),true);
             case "coffer" -> new Store(p.pushReaction(PushReaction.IMMOVEABLE),piece.boxes);
             case "gate" -> new Portcullis(p.pushReaction(PushReaction.POPPED));
             case "bell","lute","harp" -> new Instrument(p,piece);
             default -> throw new IllegalArgumentException("Unknown construction piece "+piece.id);
         };
         Registry.register(BuiltInRegistries.BLOCK,key,block);
+        if (block instanceof PantryShelfBlock)
+            ((FabricBlockEntityType)JugcraftAgriculture.PANTRY_SHELF_ENTITY).addValidBlock(block);
         if (block instanceof Store)
             ((FabricBlockEntityType)JugcraftAgriculture.KITCHEN_CABINET_ENTITY).addValidBlock(block);
         var itemKey = ResourceKey.create(Registries.ITEM,Jugcraft.id(piece.id));
         var item = Registry.register(BuiltInRegistries.ITEM,itemKey,
                 new BlockItem(block,new Item.Properties().setId(itemKey).useBlockDescriptionPrefix()));
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(out -> out.accept(item));
+    }
+
+    private static final class Elbow extends FacingDecorationBlock {
+        private static final BooleanProperty UP=net.minecraft.world.level.block.state.properties.BlockStateProperties.UP;
+        private final java.util.Map<Direction,VoxelShape> rising=new java.util.EnumMap<>(Direction.class);
+        Elbow(Properties p,double[][] boxes) {
+            super(p,boxes);
+            var reflected=new double[boxes.length][];
+            for(int i=0;i<boxes.length;i++){
+                var b=boxes[i];
+                reflected[i]=new double[]{b[0],16-b[4],b[2],b[3],16-b[1],b[5]};
+            }
+            for(var f:Direction.Plane.HORIZONTAL)rising.put(f,LongDecorationBlock.shape(reflected,f));
+            registerDefaultState(defaultBlockState().setValue(UP,false));
+        }
+        @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b) {
+            super.createBlockStateDefinition(b);
+            b.add(UP);
+        }
+        @Override public BlockState getStateForPlacement(BlockPlaceContext c) {
+            var face=c.getClickedFace();
+            boolean up=face==Direction.DOWN || face!=Direction.UP && c.getClickLocation().y-c.getClickedPos().getY()>.5;
+            return defaultBlockState().setValue(FACING,c.getHorizontalDirection().getOpposite()).setValue(UP,up);
+        }
+        @Override protected VoxelShape getShape(BlockState s,BlockGetter l,BlockPos p,CollisionContext c) {
+            return s.getValue(UP)?rising.get(s.getValue(FACING)):super.getShape(s,l,p,c);
+        }
     }
 
     private static final class Store extends KitchenCabinetBlock {

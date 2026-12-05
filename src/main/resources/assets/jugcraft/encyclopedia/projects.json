@@ -80,13 +80,28 @@
     "title": "Run a batch press",
     "shortTitle": "Batch press",
     "goal": "",
-    "next": "alloys",
+    "next": "pattern-shop",
     "intro": "Make repeated parts with a reusable die and a shaft. A hand crank can power this line before electricity. The ordinary press still handles special materials and single pieces.",
     "steps": [
       {"title": "Leave a drive aisle", "item": "jugcraft:batch_metal_press", "read": "book/Starter workshop/Run a batch press", "text": "Reserve three across, two deep and three high. Face into that space. Place the press at the front left. Leave room on your left for the drive beside the brass socket."},
       {"title": "Make a die", "item": "jugcraft:plate_die", "read": "map/workshop_bench", "text": "Hammer two steel plates, four clay balls and sand into an unfired die on a Workshop Bench. Fire it for 20 seconds in the Small Ceramic Kiln. The finished die lasts."},
       {"title": "Connect a crank", "item": "jugcraft:iron_shaft", "read": "book/Power/Iron Shaft", "text": "Run a shaft out from the lower left socket. Aim a crank into it. Supply 16 KE per working tick. Try a motor later. A blocked output stops the drive request."},
       {"title": "Try three shapes", "item": "jugcraft:steel_shaft_blank", "read": "book/Starter workshop/Run a batch press", "text": "Press four ingots into four plates. Try four steel ingots with a rod die for four shaft blanks, or seven with a beam die for six beams. Feed above and collect below."}
+    ]
+  },
+  {
+    "id": "pattern-shop",
+    "route": "technology",
+    "title": "Fit out a foundry",
+    "shortTitle": "Pattern shop",
+    "goal": "",
+    "next": "alloys",
+    "intro": "Build a working tool room beside your foundry. Keep the drive side clear. The crane, flues and roller line dress the room and need no power.",
+    "steps": [
+      {"title": "Mark the bays", "item": "jugcraft:patternshop_firebrick", "read": "book/Pattern Shop/Fit a casting floor", "text": "Alternate honey firebrick with strips of blue engineering brick. Use floor stripes around the drive and casting area. Leave space to reach the crank and basin."},
+      {"title": "Store the tools", "item": "jugcraft:patternshop_rack", "read": "book/Pattern Shop/Keep the tools to hand", "text": "Put the shelf above a tool cupboard. Aim at each slot with a mould or die. Use an empty hand to take one. A full shelf gives comparator strength 15."},
+      {"title": "Span the room", "item": "jugcraft:patternshop_trolley", "read": "book/Pattern Shop/Hang the hoist", "text": "Join runway pieces side by side. Put a trolley directly underneath. Drop chain down to a hook or suspended ladle. Keep the load clear of the walkway."},
+      {"title": "Call the shift", "item": "jugcraft:patternshop_bell", "read": "book/Pattern Shop/Open the shift office", "text": "Hang a caged light above the drawing desk. Add a stool and a brass bell by the door. Use the bell with an empty hand to ring it."}
     ]
   },
   {

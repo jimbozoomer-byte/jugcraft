@@ -211,6 +211,30 @@ def pressing(rows):
         [m + "_plate" for m in ("iron", "copper", "tin", "zinc", "lead", "bronze", "brass", "steel")], "workshop_bench")
 
 
+def pattern_shop(rows):
+    import pattern_shop as kit
+    import builders_yard
+    # Derive the ingredients from the same definitions as the crafting recipes.
+    from collections import Counter
+    labels = read(ROOT / "assets/jugcraft/lang/en_us.json")
+    def label(key):
+        if key.startswith(("$", "@")):
+            name = (kit.PREFIX if key.startswith("$") else "") + key[1:]
+            for kind in ("block", "item"):
+                if kind+".jugcraft."+name in labels:
+                    return labels[kind+".jugcraft."+name]
+        return pretty(key)
+    def entry(key, title, ingredients, count, items):
+        parts = ", ".join((str(n)+" " if n > 1 else "") + label(i) for i,n in Counter(ingredients.split()).items())
+        add(rows, "Workshop", title, f"Craft {count} with {parts}. See Pattern Shop in the handbook for placement.",
+            items, kit.PREFIX + key)
+    for k,(title,_,_,ingredients,_) in kit.STONE.items():
+        items = [i for i in builders_yard.members(kit) if i.startswith(kit.PREFIX + k)]
+        entry(k, title + " and trim", ingredients, 4, items)
+    for p in kit.pieces():
+        entry(p.key, p.title, p.ingredients, p.count, [kit.PREFIX+p.key])
+
+
 def build():
     rows = []
     ores(rows)
@@ -219,6 +243,7 @@ def build():
     basics(rows)
     casting(rows)
     pressing(rows)
+    pattern_shop(rows)
     return json.dumps(rows, ensure_ascii=False, indent=2) + "\n"
 
 

@@ -84,6 +84,8 @@
     "jugcraft:millworks_tread_stairs",
     "jugcraft:millworks_plate_stairs",
     "jugcraft:millworks_siding_stairs",
-    "jugcraft:millworks_oxide_stairs"
+    "jugcraft:millworks_oxide_stairs",
+    "jugcraft:patternshop_firebrick_stairs",
+    "jugcraft:patternshop_engineer_stairs"
   ]
 }

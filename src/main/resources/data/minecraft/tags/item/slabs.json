@@ -105,6 +105,8 @@
     "jugcraft:millworks_tread_slab",
     "jugcraft:millworks_plate_slab",
     "jugcraft:millworks_siding_slab",
-    "jugcraft:millworks_oxide_slab"
+    "jugcraft:millworks_oxide_slab",
+    "jugcraft:patternshop_firebrick_slab",
+    "jugcraft:patternshop_engineer_slab"
   ]
 }

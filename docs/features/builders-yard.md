@@ -28,3 +28,18 @@ There are 120 Millworks pieces. Eighteen material families cover dressed stone, 
 Edit the geometry and patterns in `tools/citadel.py`, `tools/millworks.py` and `tools/yard_surfaces.py`. Shared generation in `tools/builders_yard.py` writes the registration table, states, models, loot, recipes and unlocks. Use the regular material generator for the complete pack. Keep the existing item names stable. The Citadel recipes follow the agriculture furnishings switch, and Millworks recipes follow machines.
 
 Run `YardGameTests` for live recipe resolution, drops, joining and splitting, gates, storage, tools and controls. Run `YardClientTests` for baked states and the three sample scenes. The latter writes `yard-gate.txt`, `yard-hall.txt` and `yard-factory.txt` to the isolated test directory. Each line gives local X, height above floor, Z and block state. These are cutaway building examples. Add foundations and surrounding terrain to fit your site. Containers and instrument readings are examples. The lists carry no inventories or player data.
+
+## Pattern Shop
+
+The machine collection includes 40 more building pieces. Search for **Pattern Shop** in the Field Guide or open the technology project **Fit out a foundry**. Craft the pieces at a table. Honey Firebrick and Blue Engineering Brick also have stairs, slabs and walls.
+
+* Place the Pattern Tool Shelf above a Vented Tool Cupboard. Aim at one of the six positions and use a held item to put one there. Use an empty hand to retrieve it. Flat objects lean forward for inspection. A comparator reads from zero to fifteen. The ordinary pantry keeps its existing display angle. The cupboard has its own inventory.
+* Put runway lengths side by side facing the same way. Under one, stack a trolley, drop chain and a hook or suspended ladle. Leave two blocks of headroom below the load. Roller tables connect the same way. The boundary marking has no collision.
+* Mount a hood above a hot work bay. Craft a straight duct alone to switch between vertical and horizontal. The elbow's side opening faces you. Aim low on a side to connect below, high to connect above. Finish with a rain cap or a vent. Use inspection lights for real light, a stool for seating and the shift bell to call a break.
+* The crane, ducting, time tickets, patterns, bins and roller tables are scenery. Use the separate [casting basin and batch press](bulk-furnaces.md) for production.
+
+### Sample bay
+
+`PatternShopReview` builds an open front, 31 wide, 22 deep and 12 high. Look south from the apron. The drawing office is on your left, the press and casting floor share the middle and the ladle bay is on your right. The rail sits seven blocks above floor level. Its runway hangs from the glazed roof. The review saves `jugcraft:pattern_shop_review` inside its disposable world. The example includes inventories. Use only in a separate creative test world with the matching mod. Loading a structure replaces blocks in its volume.
+
+`tools/pattern_shop.py` defines the original pixel tiles, geometry, shapes, recipes and handbook chapter through Builders' Yard. Run `PatternShopGameTests`, `YardGameTests`, `YardClientTests` and the review for storage, joins, table recipes, tools and visual checks. Local December 2026 implementation, artwork, writing and tests by OpenAI Codex (GPT-6).

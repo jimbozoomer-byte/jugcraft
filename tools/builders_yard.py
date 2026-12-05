@@ -1,4 +1,4 @@
-"""Shared survival, block, collision and guide output for the Citadel and Millworks sets."""
+"""Shared survival, block, collision and guide output for Citadel, Millworks and the Pattern Shop."""
 from dataclasses import dataclass
 from collections import defaultdict
 import json
@@ -23,8 +23,8 @@ def members(kit):
         yield kit.PREFIX+p.key
 
 def kits():
-    import citadel, millworks
-    return citadel,millworks
+    import citadel, millworks, pattern_shop
+    return citadel,millworks,pattern_shop
 
 from functools import cache
 
@@ -73,7 +73,7 @@ def generate(write,assets,data):
                    "criteria":{"source":trigger},"rewards":{"recipes":[out]}})
         def craft(name,inputs,n):
             items=list(map(ingredient,inputs.split()))
-            assert 1<len(items)<=9
+            assert 1<=len(items)<=9
             recipe(name,items[0],dict(type="minecraft:crafting_shapeless",category="building",ingredients=items),n)
         def register(name,title,material,kind,states,inv=None,boxes=(),light=0,base=""):
             rows.append(dict(id=name,kind=kind,material=material,boxes=boxes,light=light,base=base))
@@ -143,6 +143,9 @@ def generate(write,assets,data):
                 write(table,obj)
                 if p.kind=="gate":
                     for reg in ("block","item"):tag("minecraft/tags/"+reg+"/doors",name)
+        for target,source in getattr(kit,"REORIENT",()):
+            item="jugcraft:"+pre+source
+            recipe(pre+target,item,dict(type="minecraft:crafting_shapeless",category="building",ingredients=[item]),tail="_from_"+source)
     for path,values in tags.items():
         dst=data.parent/(path+".json")
         obj=json.loads(dst.read_bytes()) if dst.exists() else {"replace":False,"values":[]}

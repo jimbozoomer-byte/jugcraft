@@ -31,10 +31,19 @@ public class PantryShelfBlock extends BaseEntityBlock {
 	public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
 	private static final String MESSAGES = "message.jugcraft.pantry_shelf.";
 
+	private final boolean toolRack;
+
 	public PantryShelfBlock(Properties properties) {
+		this(properties, false);
+	}
+
+	PantryShelfBlock(Properties properties, boolean toolRack) {
 		super(properties);
+		this.toolRack = toolRack;
 		registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
 	}
+
+	public boolean isToolRack() { return toolRack; }
 
 	@Override
 	public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {

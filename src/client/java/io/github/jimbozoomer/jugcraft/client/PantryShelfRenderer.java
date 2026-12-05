@@ -24,6 +24,8 @@ import org.jspecify.annotations.Nullable;
 
 /** Keep the custom glass and gingham on preserves. Fit ordinary items by their actual baked bounds. */
 public class PantryShelfRenderer implements BlockEntityRenderer<PantryShelfBlockEntity, PantryShelfRenderer.State> {
+	private static final float TILT = 73;
+	private static final double SIN = Math.sin(Math.toRadians(TILT)), COS = Math.cos(Math.toRadians(TILT));
 	private static final float[][] SPOTS = {{3.5F, 8.5F, 7.5F}, {8.0F, 8.5F, 7.5F}, {12.5F, 8.5F, 7.5F},
 			{3.5F, 1.0F, 7.5F}, {8.0F, 1.0F, 7.5F}, {12.5F, 1.0F, 7.5F}};
 
@@ -32,6 +34,7 @@ public class PantryShelfRenderer implements BlockEntityRenderer<PantryShelfBlock
 		final ItemStackRenderState[] objects = java.util.stream.IntStream.range(0, SPOTS.length)
 				.mapToObj(i -> new ItemStackRenderState()).toArray(ItemStackRenderState[]::new);
 		Direction facing = Direction.NORTH;
+		boolean toolRack;
 	}
 
 	private final ItemModelResolver models;
@@ -49,6 +52,7 @@ public class PantryShelfRenderer implements BlockEntityRenderer<PantryShelfBlock
 	public void extractRenderState(PantryShelfBlockEntity shelf, State state, float partialTick, Vec3 camera,
 			ModelFeatureRenderer.@Nullable CrumblingOverlay crumbling) {
 		BlockEntityRenderState.extractBase(shelf, state, crumbling);
+		state.toolRack = shelf.getBlockState().getBlock() instanceof PantryShelfBlock b && b.isToolRack();
 		var contents = shelf.contents();
 		for (int i = 0; i < SPOTS.length; i++) {
 			var item = contents.get(i);
@@ -82,13 +86,20 @@ public class PantryShelfRenderer implements BlockEntityRenderer<PantryShelfBlock
 			var object = state.objects[i];
 			if (object.isEmpty()) continue;
 			var box = object.getModelBoundingBox();
+			// Lean flat tools towards a standing viewer. Fit the rotated bounds to the same slot.
+			double h = box.maxY - box.minY, d = box.maxZ - box.minZ;
+			boolean tilt = state.toolRack && h < d * .52;
+			double height = tilt ? h * COS + d * SIN : h;
+			double depth = tilt ? d * COS + h * SIN : d;
 			float scale = (float) (1 / Math.max(.01, Math.max((box.maxX - box.minX) / .25,
-					Math.max((box.maxY - box.minY) / .36, (box.maxZ - box.minZ) / .55))));
+					Math.max(height / .36, depth / .55))));
 			pose.pushPose();
 			pose.translate(at[0] / 16, at[1] / 16 + .001F, at[2] / 16);
 			pose.rotateDegrees(Axis.YP, 180);
 			pose.scale(scale, scale, scale);
-			pose.translate(-(box.minX + box.maxX) * .5, -box.minY, -(box.minZ + box.maxZ) * .5);
+			pose.translate(0, height * .5, 0);
+			if (tilt) pose.rotateDegrees(Axis.XP, TILT);
+			pose.translate(-(box.minX + box.maxX) * .5, -(box.minY + box.maxY) * .5, -(box.minZ + box.maxZ) * .5);
 			object.submit(pose, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
 			pose.popPose();
 		}

@@ -1395,4 +1395,6 @@ def build():
     chapters.append(citadel.chapter())
     import millworks
     chapters.append(millworks.chapter())
+    import pattern_shop
+    chapters.append(pattern_shop.chapter())
     return {"chapters": chapters}

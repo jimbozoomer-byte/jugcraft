@@ -9027,6 +9027,185 @@
           ]
         }
       ]
+    },
+    {
+      "title": "Pattern Shop",
+      "icon": "jugcraft:patternshop_rack",
+      "pages": [
+        {
+          "title": "Fit a casting floor",
+          "icon": "jugcraft:patternshop_firebrick",
+          "text": [
+            "Lay a blue engineering brick base and a honey firebrick working floor. Both come in slabs, stairs and walls. Turn the thin boundary stripe across an aisle. Mount the hood over a work bay. Stack flues above it or turn an elbow into a horizontal run. Aim high on a side to bend up, low to bend down. Craft either straight flue alone to turn it. These fittings are scenery."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:patternshop_firebrick",
+              "label": "Honey Firebrick"
+            },
+            {
+              "item": "jugcraft:patternshop_engineer",
+              "label": "Blue Engineering Brick"
+            },
+            {
+              "item": "jugcraft:patternshop_line",
+              "label": "Foundry Floor Boundary"
+            },
+            {
+              "item": "jugcraft:patternshop_hood",
+              "label": "Foundry Extraction Hood"
+            },
+            {
+              "item": "jugcraft:patternshop_duct",
+              "label": "Vertical Flue"
+            },
+            {
+              "item": "jugcraft:patternshop_elbow",
+              "label": "Flue Elbow"
+            },
+            {
+              "item": "jugcraft:patternshop_cross",
+              "label": "Horizontal Flue"
+            },
+            {
+              "item": "jugcraft:patternshop_cap",
+              "label": "Rain Cap"
+            },
+            {
+              "item": "jugcraft:patternshop_fan",
+              "label": "Caged Vent Cover"
+            }
+          ]
+        },
+        {
+          "title": "Keep the tools to hand",
+          "icon": "jugcraft:patternshop_rack",
+          "text": [
+            "Put your actual moulds and dies on the six-place shelf. Use a held item to display one. Aim with an empty hand to take it back. A comparator reads occupancy. Keep extra stock in the cupboard.",
+            "Dress the casting floor with a red pattern, packed sand, ladles, cooling stock and a slag tub. The displayed billets and patterns are fixed scenery. Make working parts at the bench, casting basin and press."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:patternshop_rack",
+              "label": "Pattern Tool Shelf"
+            },
+            {
+              "item": "jugcraft:patternshop_locker",
+              "label": "Vented Tool Cupboard"
+            },
+            {
+              "item": "jugcraft:patternshop_bench",
+              "label": "Patternmaker\u2019s Bench"
+            },
+            {
+              "item": "jugcraft:patternshop_sand",
+              "label": "Moulding Sand Bin"
+            },
+            {
+              "item": "jugcraft:patternshop_flask",
+              "label": "Packed Beam Casting Box"
+            },
+            {
+              "item": "jugcraft:patternshop_gear",
+              "label": "Red Gear Pattern Board"
+            },
+            {
+              "item": "jugcraft:patternshop_slag",
+              "label": "Foundry Slag Tub"
+            },
+            {
+              "item": "jugcraft:patternshop_ladle",
+              "label": "Two-hand Pouring Ladle"
+            },
+            {
+              "item": "jugcraft:patternshop_cart",
+              "label": "Ladle Transfer Cart"
+            },
+            {
+              "item": "jugcraft:patternshop_pallet",
+              "label": "Bundled Billet Display"
+            },
+            {
+              "item": "jugcraft:patternshop_cooling",
+              "label": "Red-hot Cooling Stand"
+            }
+          ]
+        },
+        {
+          "title": "Hang the hoist",
+          "icon": "jugcraft:patternshop_trolley",
+          "text": [
+            "Face the same way while placing a row of runway pieces. Hang the trolley below one rail. Extend it with drop chain and finish with a hook or suspended ladle. Leave two clear blocks over walking routes. Roller tables also join side by side. The crane and rollers are displays."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:patternshop_rail",
+              "label": "Joining Crane Runway"
+            },
+            {
+              "item": "jugcraft:patternshop_trolley",
+              "label": "Overhead Hoist Trolley"
+            },
+            {
+              "item": "jugcraft:patternshop_chain",
+              "label": "Hoist Drop Chain"
+            },
+            {
+              "item": "jugcraft:patternshop_hook",
+              "label": "Striped Hoist Hook"
+            },
+            {
+              "item": "jugcraft:patternshop_sling",
+              "label": "Suspended Ladle"
+            },
+            {
+              "item": "jugcraft:patternshop_roller",
+              "label": "Joining Roller Table"
+            },
+            {
+              "item": "jugcraft:patternshop_lamp",
+              "label": "Caged Inspection Light"
+            }
+          ]
+        },
+        {
+          "title": "Open the shift office",
+          "icon": "jugcraft:patternshop_clock",
+          "text": [
+            "Put the tickets, gloves and bay number near the entrance. Use an empty hand to ring the shift bell. Sit at the drawing desk on a stool. Use the Starter workshop chapter for the actual steel jobs."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:patternshop_clock",
+              "label": "Shift Ticket Board"
+            },
+            {
+              "item": "jugcraft:patternshop_coat",
+              "label": "Apron and Foundry Gloves"
+            },
+            {
+              "item": "jugcraft:patternshop_bay",
+              "label": "Enamel Bay Number 04"
+            },
+            {
+              "item": "jugcraft:patternshop_plan",
+              "label": "Press Drawing Board"
+            },
+            {
+              "item": "jugcraft:patternshop_desk",
+              "label": "Drawing Office Desk"
+            },
+            {
+              "item": "jugcraft:patternshop_stool",
+              "label": "Patternmaker\u2019s Stool"
+            },
+            {
+              "item": "jugcraft:patternshop_bell",
+              "label": "Brass Shift Bell"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

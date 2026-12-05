@@ -96,6 +96,8 @@
     "jugcraft:millworks_tread_wall",
     "jugcraft:millworks_plate_wall",
     "jugcraft:millworks_siding_wall",
-    "jugcraft:millworks_oxide_wall"
+    "jugcraft:millworks_oxide_wall",
+    "jugcraft:patternshop_firebrick_wall",
+    "jugcraft:patternshop_engineer_wall"
   ]
 }

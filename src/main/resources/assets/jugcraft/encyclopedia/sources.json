@@ -1374,5 +1374,351 @@
     ],
     "icon": "jugcraft:workshop_bench",
     "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Honey Firebrick and trim",
+    "note": "Craft 4 with Bricks, Clay Ball, Sandstone. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_firebrick",
+      "jugcraft:patternshop_firebrick_slab",
+      "jugcraft:patternshop_firebrick_stairs",
+      "jugcraft:patternshop_firebrick_wall"
+    ],
+    "icon": "jugcraft:patternshop_firebrick",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Blue Engineering Brick and trim",
+    "note": "Craft 4 with Bricks, Deepslate, Blue Dye. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_engineer",
+      "jugcraft:patternshop_engineer_slab",
+      "jugcraft:patternshop_engineer_stairs",
+      "jugcraft:patternshop_engineer_wall"
+    ],
+    "icon": "jugcraft:patternshop_engineer",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Pattern Tool Shelf",
+    "note": "Craft 1 with Steel Plate, Spruce Planks, Item Frame. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_rack"
+    ],
+    "icon": "jugcraft:patternshop_rack",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Joining Roller Table",
+    "note": "Craft 2 with Steel Plate, Iron Bars, Piston. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_roller"
+    ],
+    "icon": "jugcraft:patternshop_roller",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Patternmaker’s Bench",
+    "note": "Craft 1 with Steel Plate, Crafting Table, Clay Ball. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_bench"
+    ],
+    "icon": "jugcraft:patternshop_bench",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Moulding Sand Bin",
+    "note": "Craft 1 with Barrel, Sand, Wooden Shovel. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_sand"
+    ],
+    "icon": "jugcraft:patternshop_sand",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Foundry Slag Tub",
+    "note": "Craft 1 with Cauldron, Blackstone, Magma Block. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_slag"
+    ],
+    "icon": "jugcraft:patternshop_slag",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Packed Beam Casting Box",
+    "note": "Craft 2 with Spruce Planks, Sand, Iron Nugget, Brick. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_flask"
+    ],
+    "icon": "jugcraft:patternshop_flask",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Red Gear Pattern Board",
+    "note": "Craft 1 with Spruce Slab, Red Dye, Iron Nugget. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_gear"
+    ],
+    "icon": "jugcraft:patternshop_gear",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Enamel Bay Number 04",
+    "note": "Craft 1 with Steel Plate, Black Dye, Yellow Dye. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_bay"
+    ],
+    "icon": "jugcraft:patternshop_bay",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Shift Ticket Board",
+    "note": "Craft 1 with Spruce Slab, Clock, Paper. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_clock"
+    ],
+    "icon": "jugcraft:patternshop_clock",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Press Drawing Board",
+    "note": "Craft 1 with Spruce Slab, Blue Dye, Paper. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_plan"
+    ],
+    "icon": "jugcraft:patternshop_plan",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Apron and Foundry Gloves",
+    "note": "Craft 1 with Leather, Spruce Slab, Iron Nugget. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_coat"
+    ],
+    "icon": "jugcraft:patternshop_coat",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Two-hand Pouring Ladle",
+    "note": "Craft 1 with Steel Plate, Brick, Stick. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_ladle"
+    ],
+    "icon": "jugcraft:patternshop_ladle",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Ladle Transfer Cart",
+    "note": "Craft 1 with Two-hand Pouring Ladle, Minecart. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_cart"
+    ],
+    "icon": "jugcraft:patternshop_cart",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Suspended Ladle",
+    "note": "Craft 1 with Two-hand Pouring Ladle, Iron Chain. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_sling"
+    ],
+    "icon": "jugcraft:patternshop_sling",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Bundled Billet Display",
+    "note": "Craft 1 with Steel Ingot, Spruce Slab, String. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_pallet"
+    ],
+    "icon": "jugcraft:patternshop_pallet",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Red-hot Cooling Stand",
+    "note": "Craft 1 with Iron Bars, Brick, Magma Block. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_cooling"
+    ],
+    "icon": "jugcraft:patternshop_cooling",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Joining Crane Runway",
+    "note": "Craft 4 with Steel Plate, Iron Bars, Yellow Dye. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_rail"
+    ],
+    "icon": "jugcraft:patternshop_rail",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Overhead Hoist Trolley",
+    "note": "Craft 1 with Steel Gear, Iron Chain, Yellow Dye. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_trolley"
+    ],
+    "icon": "jugcraft:patternshop_trolley",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Hoist Drop Chain",
+    "note": "Craft 2 with Iron Chain, Gray Dye. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_chain"
+    ],
+    "icon": "jugcraft:patternshop_chain",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Striped Hoist Hook",
+    "note": "Craft 1 with Iron Ingot, Iron Chain, Yellow Dye. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_hook"
+    ],
+    "icon": "jugcraft:patternshop_hook",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Foundry Extraction Hood",
+    "note": "Craft 1 with Steel Plate, Iron Bars, Green Dye. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_hood"
+    ],
+    "icon": "jugcraft:patternshop_hood",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Vertical Flue",
+    "note": "Craft 4 with Iron Ingot, Bricks, Gray Dye. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_duct"
+    ],
+    "icon": "jugcraft:patternshop_duct",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Flue Elbow",
+    "note": "Craft 1 with Vertical Flue, Iron Nugget. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_elbow"
+    ],
+    "icon": "jugcraft:patternshop_elbow",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Rain Cap",
+    "note": "Craft 1 with Vertical Flue, Green Dye. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_cap"
+    ],
+    "icon": "jugcraft:patternshop_cap",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Horizontal Flue",
+    "note": "Craft 1 with Vertical Flue. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_cross"
+    ],
+    "icon": "jugcraft:patternshop_cross",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Caged Vent Cover",
+    "note": "Craft 1 with Vertical Flue, Iron Bars. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_fan"
+    ],
+    "icon": "jugcraft:patternshop_fan",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Foundry Floor Boundary",
+    "note": "Craft 12 with Yellow Dye, Black Dye, Paper, Iron Nugget. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_line"
+    ],
+    "icon": "jugcraft:patternshop_line",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Caged Inspection Light",
+    "note": "Craft 2 with Lantern, Iron Bars, Green Dye. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_lamp"
+    ],
+    "icon": "jugcraft:patternshop_lamp",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Drawing Office Desk",
+    "note": "Craft 1 with Spruce Planks, Paper, Blue Dye, Feather. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_desk"
+    ],
+    "icon": "jugcraft:patternshop_desk",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Patternmaker’s Stool",
+    "note": "Craft 2 with Spruce Slab, Iron Bars, Green Dye. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_stool"
+    ],
+    "icon": "jugcraft:patternshop_stool",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Brass Shift Bell",
+    "note": "Craft 1 with Bell, Spruce Slab, Iron Nugget. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_bell"
+    ],
+    "icon": "jugcraft:patternshop_bell",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Vented Tool Cupboard",
+    "note": "Craft 1 with Barrel, Iron Ingot, Green Dye. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_locker"
+    ],
+    "icon": "jugcraft:patternshop_locker",
+    "band": null
   }
 ]

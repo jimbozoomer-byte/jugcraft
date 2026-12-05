@@ -843,6 +843,10 @@
     "jugcraft:diagonal_millworks_siding_wall",
     "jugcraft:millworks_siding_wall",
     "jugcraft:diagonal_millworks_oxide_wall",
-    "jugcraft:millworks_oxide_wall"
+    "jugcraft:millworks_oxide_wall",
+    "jugcraft:diagonal_patternshop_firebrick_wall",
+    "jugcraft:patternshop_firebrick_wall",
+    "jugcraft:diagonal_patternshop_engineer_wall",
+    "jugcraft:patternshop_engineer_wall"
   ]
 }

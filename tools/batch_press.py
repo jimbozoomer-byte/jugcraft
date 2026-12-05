@@ -72,7 +72,7 @@ def write_all(write,assets,data):
         criteria=dict(unlocked=dict(trigger='minecraft:inventory_changed',conditions=dict(items=[dict(items='jugcraft:steel_plate')]))),
         requirements=[['unlocked']],rewards=dict(recipes=[ident]),**{'fabric:load_conditions':GATE}))
     write(data/'loot_table/blocks'/(PRESS+'.json'),dict(type='minecraft:block',pools=[dict(
-        rolls=1,entries=[dict(type='minecraft:item',name=ident)],conditions=[dict(condition='minecraft:survives_explosion')])]))
+        rolls=1,entries=[dict(type='minecraft:item',name=ident)],condition=dict(type='minecraft:survives_explosion'))]))
 
 
 def body(active):
