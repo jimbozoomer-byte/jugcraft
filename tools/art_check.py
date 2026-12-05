@@ -564,6 +564,9 @@ def check_block_models(machines):
         seen.add(key)
         count += 1
         name = str(path.relative_to(ROOT / "src" / "main" / "resources"))
+        for i, el in enumerate(elements):
+            if not el.get("faces"):
+                errors.append(f"{name}: element {i} has no faces. Omit fully internal cuboids.")
         backwards = [i for i, el in enumerate(elements) if any(el["from"][k] > el["to"][k] + 1e-6 for k in range(3))]
         import jimtafacts_catalog
         import newest_original_art

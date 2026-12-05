@@ -787,6 +787,11 @@ def slice_model(name, elements, footprint, moved=None, sources=None):
                         original = to[axis] if side else frm[axis]
                         if edge != original:
                             skip.append(face)
+                    # A completely interior cell has no surface. Keep its part model,
+                    # but omit the cuboid and its source together. Minecraft rejects
+                    # an element with zero faces, even when it would be hidden.
+                    if len(skip) == len(FACE_AXES):
+                        continue
                     # The element's own faces in this piece take their pushed planes.
                     a = [new_frm[axis] if a[axis] == frm[axis] else a[axis] for axis in range(3)]
                     b = [new_to[axis] if b[axis] == to[axis] else b[axis] for axis in range(3)]
