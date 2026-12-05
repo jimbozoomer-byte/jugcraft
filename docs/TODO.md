@@ -2,6 +2,8 @@
 
 ## December 4 — Field guide, farms, tide power and travel
 
+- [x] [Build list](features/field-journal.md#planning-a-build) in the Field Guide. Look up ingredients or results, choose which parts to make and pin an inventory-aware shopping list.
+
 - [x] [Falling Stars](features/falling-stars.md) adds eight forecast showers, a personal specimen album, a musical completion reward and 77 placeable pieces.
 
 - [x] [Railway stations](features/railway-stations.md) with boarding, timetables, redstone holds, wagon transfers and 47 placeable pieces.

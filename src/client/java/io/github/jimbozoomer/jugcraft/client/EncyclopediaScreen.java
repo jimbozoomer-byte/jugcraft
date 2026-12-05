@@ -227,18 +227,18 @@ public class EncyclopediaScreen extends Screen {
         return ids;
     }
 
-    private int shortcutHeight() { return Math.min(37, (bookHeight - 132) / 3); }
+    private int shortcutHeight() { return Math.min(37, (bookHeight - 124) / 4); }
 
     private void initHome() {
         int h = shortcutHeight();
-        String[] labels = {pageWidth < 135 ? "Search guides" : "Search all guides", "Goals", "Saved pages"};
-        String[] hints = {"Items, recipes and topics", "Choose a path or pin a goal", "Your reading list"};
-        String[] icons = {"minecraft:spyglass", "minecraft:compass", "minecraft:writable_book"};
+        String[] labels = {pageWidth < 135 ? "Search guides" : "Search all guides", "Goals", "Saved pages", "Build list"};
+        String[] hints = {"Items, recipes and topics", "Choose a path or pin a goal", "Your reading list", "Recipes and supplies"};
+        String[] icons = {"minecraft:spyglass", "minecraft:compass", "minecraft:writable_book", "minecraft:crafting_table"};
         for (int i = 0; i < labels.length; i++) {
             int tab = i;
-            var shortcut = new BookArt.Tab(bookLeft + 19, bookTop + bookHeight - 27 - (3 - i) * h,
+            var shortcut = new BookArt.Tab(bookLeft + 19, bookTop + bookHeight - 27 - (4 - i) * h,
                     pageWidth - 4, h - 2, Component.literal(labels[i]), Component.literal(hints[i]), icons[i],
-                    false, false, unused -> index(tab));
+                    false, false, unused -> { if (tab == 3) minecraft.gui.setScreen(new BuildListScreen(this)); else index(tab); });
             addRenderableWidget(keyed("index:" + i, shortcut));
         }
         chapters.clear(); chapters.addAll(chapterIds());
@@ -575,7 +575,7 @@ public class EncyclopediaScreen extends Screen {
         if (!home) g.text(font, ui("book.topic", section + 1, Math.max(1, sections.size())), left, bookTop + 21, BookArt.INK, false);
         BookArt.rule(g, left, bookTop + 36, pageWidth - 2);
         if (home) {
-            int space = bookHeight - 70 - 3 * shortcutHeight();
+            int space = bookHeight - 70 - 4 * shortcutHeight();
             int cx = bookLeft + 18 + pageWidth / 2, cy = bookTop + 42 + space / 2;
             int r = Math.min(54, Math.max(16, space / 2 - 9));
             BookArt.circle(g, cx, cy, r, 0x80876D43);

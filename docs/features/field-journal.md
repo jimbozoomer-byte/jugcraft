@@ -1,10 +1,12 @@
 # Finding a project in the Jugcraft Field Guide
 
-Open the inventory scroll or press **B** by default. If the book opened on a block, choose **Contents**. You do not need to carry a book. The left page has three shortcuts.
+Open the inventory scroll or press **B** by default. If the book opened on a block, choose **Contents**. You do not need to carry a book. The left page has four shortcuts.
 
 * **Search all guides** finds a topic, an item and the ingredients shown on recipe pages. Try `aurora concert globe`, `plan a night outside` or `technology map`. The list ranks exact titles first. A match in the body can also find a page. Select the result and press **Open page**. Escape returns from the reader. A chapter also has a **Find** shortcut.
 * **Goals** groups existing accomplishments into 20 suggested paths. Choose any medallion to see what counts, your progress, and a related reading. The order is a suggestion. For instance steel and electric power are separate projects. Choose **Pin goal** for a small reminder during play. Open Goals again to resume, choose a different medal, or unpin. A completed pin stays until you change it.
 * **Saved pages** holds up to 64 bookmarks, newest first. Save a path to keep the whole set of medals, or save an individual reference. **Remove** forgets that bookmark. If a page disappears you can remove its placeholder.
+
+* **Build list** plans a recipe you have learned. Search by result with **Makes**, switch to **Uses** to look up an ingredient, or use **In hand** for an exact match. Set the total you want to own, up to 4,096. Choose **Build a list** and select a marked part to make it from another recipe. **Up** goes to its parent and **Gather** turns the part back into a shopping item. **Grid** shows the current step. **Pin supplies** tracks up to three shortages on the HUD. **Clear** asks before dropping the plan.
 
 Use the wheel over the list to turn result pages, or over the description for longer text. With the search box focused, Up and Down select a result, Enter opens the reading, and Escape clears the query first. Buttons also work by keyboard. Hover for full titles on small displays.
 
@@ -13,6 +15,14 @@ Use the wheel over the list to turn result pages, or over the description for lo
 The 91 goals use the existing personal Minecraft advancements. Reading costs nothing and grants nothing. The original trigger decides whether finding an item, trading for it, visiting a place or performing an action counts. No separate claim, shared party total or second payout exists. A revoked advancement also changes the guide. Reopen the index after earning unpinned goals. Your active pin updates during play.
 
 The two route maps, the Engineer's Handbook, the Blackpine Atlas and the live topics share an index. The two printed books still work independently. Printed instructions describe the shipped edition. Server recipe rows come from the current server. Locked research stays out of the live index until the server supplies it. The public advancement paths and the atlas describe later discoveries, so readers avoiding spoilers can stay in their current chapter.
+
+## Planning a build
+
+For ten ladders, start with the three-ladder recipe. Four batches need 28 sticks. Follow the stick recipe and the oak plank recipe to see four logs on the right. Two oak logs and six birch planks cover that list because the sticks accept either wood. Move materials into a chest and the shortage returns.
+
+The plan lasts for this connection. It reads normal crafting, furnace and stonecutting displays in your synced recipe book. An unavailable recipe drops out of the plan. Count on the pack and offhand only. The estimate uses item types, including alternatives shown on hover. Check special components yourself and allow for fuel, returned containers and tools. It cannot see installed blocks. It never crafts or moves anything.
+
+Each layer allocates stock once, including overlapping choices. It rounds batches up and shares spare output across matching recipes on the same layer. Different depths and alternative production paths can leave spares. Expand at most six levels and 48 steps. A branch cannot loop back to its own product. Run `BuildListClientTests` for live recipe changes, stock, rounding, cycles, alternatives and the pin.
 
 ## Implementation and maintenance
 

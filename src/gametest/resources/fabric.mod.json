@@ -105,6 +105,7 @@
       "io.github.jimbozoomer.jugcraft.test.TideworksClientTests",
       "io.github.jimbozoomer.jugcraft.test.RailwayClientTests",
       "io.github.jimbozoomer.jugcraft.test.StarfallClientTests",
+      "io.github.jimbozoomer.jugcraft.test.BuildListClientTests",
       "io.github.jimbozoomer.jugcraft.test.EncyclopediaClientGameTests",
       "io.github.jimbozoomer.jugcraft.test.ConcordancePresentationClientGameTests",
       "io.github.jimbozoomer.jugcraft.test.ConcordanceJourneyClientGameTests",
