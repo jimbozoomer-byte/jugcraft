@@ -79,6 +79,7 @@ final class BookArt {
 		}
 		void setUsageNarration(Component description, Object ignored) { usage = description; }
 		@Override protected void extractWidgetRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
+			if (isFocused()) g.fill(getX(), getY(), getX() + 1, getY() + getHeight(), 0xff13635f);
 			int y = getY() + 1;
 			for (var line : lines) { g.text(font, line, getX() + 1, y, color, false); y += font.lineHeight + 2; }
 			if (isFocused()) g.outline(getX(), getY(), width, height, color);
@@ -96,6 +97,10 @@ final class BookArt {
 		private final boolean selected, dark;
         private String shortLabel;
         Tab narrow(String alternative) {shortLabel=alternative;return this;}
+		@Override protected net.minecraft.network.chat.MutableComponent createNarrationMessage() {
+			var message = super.createNarrationMessage();
+			return selected ? message.append(", selected") : message;
+		}
 		Tab(int x, int y, int w, int h, Component title, Component subtitle, String icon, boolean selected, boolean dark, OnPress action) {
 			super(x, y, w, h, title, action, DEFAULT_NARRATION);
 			this.icon = icon; this.subtitle = subtitle; this.selected = selected; this.dark = dark;
@@ -114,6 +119,7 @@ final class BookArt {
 			if (!icon.isEmpty()) { icon(g, icon, x + 5, y + (height - 16) / 2); tx += 22; }
 			int ty = y + (height - 8) / 2;
 			if (height >= 30 && !subtitle.getString().isEmpty()) ty = y + 6;
+			if (isFocused()) g.outline(x, y, width, height, dark ? 0xffffdf92 : 0xff125c59);
 			boolean compact = width <= 48 && icon.isEmpty();
 			int room = compact ? width - 4 : width - (tx - x) - 7;
             String title = getMessage().getString();

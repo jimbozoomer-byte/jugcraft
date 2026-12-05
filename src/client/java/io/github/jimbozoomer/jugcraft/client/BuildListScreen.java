@@ -332,6 +332,41 @@ public final class BuildListScreen extends Screen {
         return true;
     }
     @Override public boolean keyPressed(KeyEvent e) {
+        int k=e.input();
+        if(k==InputConstants.KEY_F && e.hasControlDown() && !list) {
+            setFocused(search);search.moveCursorToEnd(false);search.setHighlightPos(0);return true;
+        }
+        if(k==InputConstants.KEY_F6) {
+            boolean right=getFocused() instanceof net.minecraft.client.gui.components.AbstractWidget b && b.getX()>=r;
+            if(!list) {
+                if(!right && primary.visible && primary.active)setFocused(primary);
+                else setFocused(search);
+            } else {
+                var target=right?rows:supplies;
+                var firstActive=target.stream().filter(b->b.visible && b.active).findFirst();
+                if(firstActive.isPresent())setFocused(firstActive.get());
+                else setFocused(right?layoutButton:primary);
+            }
+            return true;
+        }
+        if(k==InputConstants.KEY_PAGEUP || k==InputConstants.KEY_PAGEDOWN) {
+            boolean right=list && getFocused() instanceof net.minecraft.client.gui.components.AbstractWidget b && b.getX()>=r;
+            page(right,k==InputConstants.KEY_PAGEUP?-1:1);
+            if(!(getFocused() instanceof EditBox))
+                (right?supplies:rows).stream().filter(b->b.visible && b.active).findFirst().ifPresent(this::setFocused);
+            return true;
+        }
+        if(!list && getFocused()==search && !matches.isEmpty()) {
+            if(k==InputConstants.KEY_DOWN || k==InputConstants.KEY_UP) {
+                int i=Math.clamp(matches.indexOf(selected)+(k==InputConstants.KEY_DOWN?1:-1),0,matches.size()-1);
+                first=i/capacity*capacity;pick(i-first);return true;
+            }
+            if(k==InputConstants.KEY_RETURN || k==InputConstants.KEY_NUMPADENTER) {
+                if(primary.visible && primary.active)setFocused(primary);
+                return true;
+            }
+        }
+        if(k==InputConstants.KEY_BACKSPACE && !(getFocused() instanceof EditBox)) {back();return true;}
         if(e.input()==InputConstants.KEY_ESCAPE) {
             if(confirmClear) { confirmClear=false;update();return true; }
             back(); return true;
@@ -500,6 +535,11 @@ public final class BuildListScreen extends Screen {
         private boolean highlight;
         Row(int a,int b,int w,int h,Runnable action) {
             super(a,b,w,h,Component.empty(),button->action.run(),DEFAULT_NARRATION);
+        }
+        @Override protected net.minecraft.network.chat.MutableComponent createNarrationMessage() {
+            if(getMessage().getString().isEmpty() && !icon.isEmpty())
+                return icon.getHoverName().copy().append(", find ingredient sources");
+            return super.createNarrationMessage();
         }
         Row label(String s,String tip) {
             setMessage(Component.literal(s));

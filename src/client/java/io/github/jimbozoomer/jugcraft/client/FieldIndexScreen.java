@@ -294,6 +294,29 @@ public final class FieldIndexScreen extends Screen {
         return true;
     }
     @Override public boolean keyPressed(KeyEvent event) {
+        int key = event.input();
+        if (key == InputConstants.KEY_F && event.hasControlDown() && search.visible) {
+            setFocused(search);
+            search.moveCursorToEnd(false);
+            search.setHighlightPos(0);
+            return true;
+        }
+        if (key == InputConstants.KEY_F6) {
+            if (getFocused() == read && search.visible) setFocused(search);
+            else if (read.visible && read.active) setFocused(read);
+            else if (search.visible) setFocused(search);
+            return true;
+        }
+        if (key == InputConstants.KEY_PAGEUP || key == InputConstants.KEY_PAGEDOWN) {
+            int sign = key == InputConstants.KEY_PAGEUP ? -1 : 1;
+            if (getFocused() instanceof Key b && b.getX() >= right) advance(sign);
+            else {
+                turn(sign);
+                if (rows.contains(getFocused()) && !matches.isEmpty()) setFocused(rows.get(0));
+            }
+            return true;
+        }
+        if (!search.isFocused() && key == InputConstants.KEY_BACKSPACE) { onClose(); return true; }
         if (event.input() == InputConstants.KEY_ESCAPE && !query.isEmpty()) { search.setValue(""); return true; }
         if (search.isFocused()) {
             int move = switch (event.input()) {
@@ -410,7 +433,7 @@ public final class FieldIndexScreen extends Screen {
             int ink = !active ? BookArt.MUTED : chosen ? IVORY : BookArt.INK;
             g.fill(a, b, a + width, b + height, chosen ? NIGHT : lit ? 0xffdfc699 : 0x45c09e60);
             g.fill(a, b + height - 1, a + width, b + height, chosen ? GOLD : 0x64876842);
-            if (lit) g.outline(a, b, width, height, BookArt.GOLD);
+            if (lit) g.outline(a, b, width, height, isFocused() && !chosen ? 0xff125c59 : BookArt.GOLD);
             if (icon.isEmpty()) {
                 center(g, getMessage().getString(), a + width / 2, b + (height - 8) / 2, width - 4, ink);
             } else {

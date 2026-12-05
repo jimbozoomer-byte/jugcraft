@@ -1158,7 +1158,8 @@ Owner-requested 6 October 2026. Independent feature brief: [Jugcraft Encyclopedi
 - [x] Include quests linked to their pathway explanations, with objectives and visible progress/completion. Keep the guide useful without requiring every player to complete every branch.
 - [x] The [Field Guide](features/field-journal.md) tracks each player’s advancement objectives, respects hidden discoveries, consumes no items on claim and awards collectible stamps and cosmetic titles.
 - [x] Implement authoritative quest completion and any approved rewards with stable identifiers, persistence and duplicate-claim prevention. The server records earned stamps by path.
-- [ ] Check keyboard navigation, history and accessibility throughout the book. The [Field Guide](features/field-journal.md) now includes search, bookmarks, pinned goals and a build list.
+- [x] Add in-book keyboard help, focus indicators, search and stamp shortcuts and a chapter history that restores the reading position in both directions.
+- [ ] Finish keyboard and narration checks throughout the book. The [Field Guide](features/field-journal.md) now includes search, bookmarks, pinned goals and a build list.
 - [ ] Decide compatibility for the existing Engineer's Handbook while preserving saved registrations. The new Encyclopedia itself is not an item.
 - [ ] Build an original Jugcraft visual presentation informed by the ten references, without importing their depicted artwork or requiring an external quest mod by assumption.
 - [ ] Verify both entry points, route/content accuracy, GUI behavior, bounded performance, and relevant two-client/restart/reconnect/quest persistence behavior.

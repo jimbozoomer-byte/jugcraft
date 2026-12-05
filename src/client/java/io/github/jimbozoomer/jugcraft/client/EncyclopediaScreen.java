@@ -63,8 +63,8 @@ public class EncyclopediaScreen extends Screen {
     private int pendingStep = -1;
 
     public boolean isHome() { return home; }
-    public void showPage(String id) { emptyPage = ""; home = false; section = 0; scroll = 0; pendingStep = -1; turnTo(id); dirty = true; }
-    public void showContents() { emptyPage = ""; home = true; returnTo = null; pendingStep = -1; dirty = true; }
+    public void showPage(String id) { turnTo(id); section = 0; scroll = 0; body = null; pendingStep = -1; dirty = true; }
+    public void showContents() { rememberPlace(); emptyPage = ""; home = true; returnTo = null; pendingStep = -1; dirty = true; }
     /** Opens {@code page} at the topic of its {@code step}-th route step (0 is the first): a route map's live recipe. */
     public void showStep(String page, int step) { showPage(page); pendingStep = step; }
     /** Shows a button back to {@code screen} (cleared by Contents and by using it). */
@@ -122,7 +122,7 @@ public class EncyclopediaScreen extends Screen {
             String id = emptyPage; emptyPage = ""; section = 0; scroll = 0; turnTo(id);
         }
         if (!home) {
-            paperButton("home", bookLeft + 16, footer, Math.min(94, pageWidth - 40), 18, ui("contents"), "", this::showContents);
+            paperButton("home", bookLeft + 16, footer, contentsWidth(), 18, ui("contents"), "", this::showContents);
             if (!(returnTo instanceof FieldIndexScreen || returnTo instanceof ProjectScreen || returnTo instanceof QuestScreen))
                 paperButton("index", bookLeft + 18 + pageWidth - 39, bookTop + 40, 37, 15, Component.literal("Find"), "", () -> index(0));
         }
@@ -137,10 +137,14 @@ public class EncyclopediaScreen extends Screen {
             body = null;
             return;
         }
-        if (EncyclopediaClient.navigator().canGoBack()) paperButton("previous", bookLeft + 19 + Math.min(94, pageWidth - 40), footer,
-                pageWidth - Math.min(94, pageWidth - 40) - 2, 18, Component.translatable("encyclopedia.jugcraft.previous"), "", () -> {
-            if (EncyclopediaClient.navigator().back()) { section = 0; scroll = 0; body = null; dirty = true; }
-        });
+        var nav = EncyclopediaClient.navigator();
+        int hx = bookLeft + 19 + contentsWidth();
+        int space = pageWidth - contentsWidth() - 2;
+        if (nav.canGoBack()) paperButton("previous", hx, footer, space - (nav.canGoForward() ? 26 : 0), 18,
+                space < 68 && nav.canGoForward() ? Component.literal("<") : Component.translatable("encyclopedia.jugcraft.previous"), "", () -> revisit(false))
+                .setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Previous reading (Alt + Left)")));
+        if (nav.canGoForward()) paperButton("forward", hx + space - 23, footer, 23, 18, Component.literal(">"), "", () -> revisit(true))
+                .setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Next reading (Alt + Right)")));
         paperButton("refresh", left, footer, (pageWidth - 4) / 2, 18, ui("refresh"), "", EncyclopediaClient::request);
         paperButton("exact", left + (pageWidth - 4) / 2 + 3, footer, (pageWidth - 4) / 2, 18,
             ui(ConcordanceClientOptions.exactValues() ? "less" : "details"), "", this::toggleExact);
@@ -229,7 +233,36 @@ public class EncyclopediaScreen extends Screen {
 
     private int shortcutHeight() { return Math.min(37, Math.max(18, (bookHeight - 97) / 6)); }
 
+    private int contentsWidth() {
+        return Math.min(94, pageWidth - (EncyclopediaClient.navigator().canGoForward() ? 60 : 40));
+    }
+
+    private void rememberPlace() {
+        var nav = EncyclopediaClient.navigator();
+        if (!home && nav.current() != null && nav.current().id().equals(laidOut))
+            nav.remember(section, body == null ? scroll : body.scrollAmount());
+    }
+
+    private boolean revisit(boolean forward) {
+        rememberPlace();
+        var nav = EncyclopediaClient.navigator();
+        if (!(forward ? nav.forward() : nav.back())) return false;
+        var visit = nav.position();
+        home = false;
+        emptyPage = "";
+        pendingStep = -1;
+        laidOut = visit.id();
+        section = visit.section();
+        scroll = visit.scroll();
+        body = null;
+        dirty = true;
+        return true;
+    }
+
     private void initHome() {
+        paperButton("keys", bookLeft + pageWidth - 5, bookTop + 14, 20, 17, Component.literal("?"), "",
+                () -> minecraft.gui.setScreen(new GuideControls(this)))
+                .setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Keyboard controls")));
         int h = shortcutHeight();
         var quests = new BookArt.Tab(bookLeft + 19, bookTop + bookHeight - 27 - 6 * h,
                 pageWidth - 4, h - 2, Component.literal("Quests"), Component.literal("Choose a path and see what you still need"),
@@ -479,6 +512,8 @@ public class EncyclopediaScreen extends Screen {
 	}
 
 	private void turnTo(String page) {
+		rememberPlace();
+		emptyPage = "";
 		home = false;
         turnedAt = net.minecraft.util.Util.getMillis();
 		if (EncyclopediaClient.navigator().pages().stream().noneMatch(p -> p.id().equals(page))) {
@@ -491,6 +526,7 @@ public class EncyclopediaScreen extends Screen {
 	}
 
 	private void turn(int step) {
+		rememberPlace();
         emptyPage = "";
 		home = false;
 		if (EncyclopediaClient.navigator().turn(step)) {
@@ -515,19 +551,15 @@ public class EncyclopediaScreen extends Screen {
 			return true;
 		}
 		int key = event.input();
-		if (key == InputConstants.KEY_LEFT) {
+		if (event.hasAltDown() && (key == InputConstants.KEY_LEFT || key == InputConstants.KEY_RIGHT)) {
+			revisit(key == InputConstants.KEY_RIGHT);
+		} else if (key == InputConstants.KEY_LEFT) {
 			turn(-1);
 		} else if (key == InputConstants.KEY_RIGHT) {
 			turn(1);
 		} else if (key == InputConstants.KEY_BACKSPACE) {
 			// Back to the page read before (a link or a chapter followed), as the help says; from the first, the contents.
-			if (!home && emptyPage.isEmpty() && EncyclopediaClient.navigator().back()) {
-				section = 0;
-				scroll = 0;
-				dirty = true;
-			} else {
-				showContents();
-			}
+			if (home || !emptyPage.isEmpty() || !revisit(false)) showContents();
 		} else if (key == InputConstants.KEY_PAGEUP && body != null) {
 			body.setScrollAmount(body.scrollAmount() - body.getHeight() + ROW);
 		} else if (key == InputConstants.KEY_PAGEDOWN && body != null) {

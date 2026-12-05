@@ -1,5 +1,7 @@
 package io.github.jimbozoomer.jugcraft.client;
 
+import com.mojang.blaze3d.platform.InputConstants;
+
 import io.github.jimbozoomer.jugcraft.guide.FieldJournal;
 import io.github.jimbozoomer.jugcraft.guide.FieldJournal.Path;
 import io.github.jimbozoomer.jugcraft.guide.JournalHonours;
@@ -39,6 +41,27 @@ final class StampAlbum extends Screen {
     private Path selected;
     private List<String> earned=List.of();
     private String wearing="";
+    private boolean focusPrint;
+    private void choose(Path p){
+        selected=p;focusPrint=true;rebuildWidgets();
+    }
+    @Override public boolean keyPressed(net.minecraft.client.input.KeyEvent e) {
+        if(e.input()==InputConstants.KEY_BACKSPACE){onClose();return true;}
+        if(getFocused()==null || getFocused() instanceof Print) {
+            int i=paths.indexOf(getFocused() instanceof Print p?p.path:selected);
+            int dest=switch(e.input()){
+                case InputConstants.KEY_LEFT -> Math.max(0,i-1);
+                case InputConstants.KEY_RIGHT -> Math.min(paths.size()-1,i+1);
+                case InputConstants.KEY_UP -> i>=5?i-5:i;
+                case InputConstants.KEY_DOWN -> i+5<paths.size()?i+5:i;
+                case InputConstants.KEY_HOME -> 0;
+                case InputConstants.KEY_END -> paths.size()-1;
+                default -> -1;
+            };
+            if(dest>=0){choose(paths.get(dest));return true;}
+        }
+        return super.keyPressed(e);
+    }
     private int x,y,w,h,l,r,span,foot,side,top;
     private final List<Path> paths=FieldJournal.paths();
 
@@ -68,7 +91,8 @@ final class StampAlbum extends Screen {
         for(int i=0;i<paths.size();i++){
             Path p=paths.get(i);
             if(!DIES.containsKey(JournalHonours.key(p)))throw new IllegalStateException("Missing stamp for "+p.title());
-            addRenderableWidget(new Print(l+(span-5*side)/2+i%5*side,top+i/5*side,p));
+            var print=addRenderableWidget(new Print(l+(span-5*side)/2+i%5*side,top+i/5*side,p));
+            if(p==selected && focusPrint){setFocused(print);focusPrint=false;}
         }
         tab(l,foot,"Back to quests","Return to your previous objective",true,this::onClose);
         boolean owned=earned.contains(key()),active=wearing.equals(key());
@@ -132,15 +156,20 @@ final class StampAlbum extends Screen {
     private final class Print extends Button {
         final Path path;
         Print(int a,int b,Path p){
-            super(a,b,side,side,Component.literal(p.title()),v->{selected=p;rebuildWidgets();},t->t.get());
+            super(a,b,side,side,Component.literal(p.title()),v->choose(p),t->t.get());
             path=p;
             String id=JournalHonours.key(p);
             setTooltip(Tooltip.create(Component.literal(p.title()+"\n"+JournalHonours.title(id)+(earned.contains(id)?" · Earned":" · Locked"))));
+        }
+        @Override protected net.minecraft.network.chat.MutableComponent createNarrationMessage(){
+            String id=JournalHonours.key(path);
+            return super.createNarrationMessage().append(", "+JournalHonours.title(id)+(wearing.equals(id)?", worn":earned.contains(id)?", earned":", locked"));
         }
         @Override protected void extractContents(GuiGraphicsExtractor g,int mx,int my,float dt){
             int a=getX(),b=getY(),mid=a+side/2;
             String id=JournalHonours.key(path);
             if(path==selected || isHoveredOrFocused())g.outline(a,b,side-1,side-1,BookArt.MUTED);
+            if(isFocused())g.outline(a+1,b+1,side-3,side-3,0xff125c59);
             mark(g,mid,b+side/2,Math.max(1,(side-4)/18),path,earned.contains(id));
             if(id.equals(wearing))BookArt.star(g,a+side-4,b+4,3,BookArt.GOLD);
         }

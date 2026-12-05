@@ -1,6 +1,8 @@
 package io.github.jimbozoomer.jugcraft.client;
 
 import java.util.*;
+import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
@@ -24,6 +26,8 @@ final class ItemSourcesScreen extends Screen {
     private EditBox search;
     private Button previous,next,scope,recipes,jobs;
     private ComposerScroll body;
+    private boolean returnToItem,returnToNotes;
+    private int reading;
     private int x,y,w,h,l,r,span,foot,first,capacity;
     private ItemSources.Band band;
     private Object edition;
@@ -59,7 +63,7 @@ final class ItemSourcesScreen extends Screen {
         scope.active=choices.isEmpty();
         tab(l+half+3,y+59,span-half-3,"In hand","Look up your main hand item",()->{
             ItemStack stack=minecraft.player.getMainHandItem();
-            if(!stack.isEmpty())minecraft.gui.setScreen(new ItemSourcesScreen(this,List.of(stack.getItem())));
+            if(!stack.isEmpty() && !(choices.size()==1 && selected==stack.getItem()))minecraft.gui.setScreen(new ItemSourcesScreen(this,List.of(stack.getItem())));
         }).active=!minecraft.player.getMainHandItem().isEmpty();
         int available=foot-y-105;
         capacity=Math.max(2,available/(h>=320?32:21));
@@ -71,7 +75,88 @@ final class ItemSourcesScreen extends Screen {
         jobs=tab(r+half+3,foot,span-half-3,"Factory","Look up this station, its sources or its uses in the server job list.",()->
                 minecraft.gui.setScreen(FactoryScreen.forProject(Identifier.parse(WorkshopPlan.key(selected)),()->minecraft.gui.setScreen(this))));
         filter();
-        if(choices.isEmpty())setInitialFocus(search);
+        if(returnToNotes && body!=null)read(0);
+        else if(returnToItem && selected!=null)focusItem();
+        else if(choices.isEmpty())setInitialFocus(search);
+        else focusItem();
+        returnToNotes=returnToItem=false;
+    }
+
+    @Override public void removed() {
+        returnToItem=rows.contains(getFocused()) || getFocused()==recipes || getFocused()==jobs;
+        returnToNotes=body!=null && getFocused()==body;
+        if(returnToNotes)reading=Math.max(0,body.children().indexOf(body.getFocused()));
+        super.removed();
+    }
+    private void focusItem() {
+        for(int i=0;i<rows.size();i++)if(results.get(first+i).item()==selected) {
+            setFocused(rows.get(i));
+            return;
+        }
+    }
+    private void read(int delta) {
+        if(body==null || body.children().isEmpty())return;
+        reading=Math.clamp(reading+delta,0,body.children().size()-1);
+        setFocused(body);
+        body.setFocused(body.children().get(reading));
+    }
+    private void move(int index) {
+        if(results.isEmpty())return;
+        boolean typing=getFocused()==search;
+        index=Math.clamp(index,0,results.size()-1);
+        first=index/capacity*capacity;
+        selected=results.get(index).item();
+        reading=0;
+        show(0);
+        if(!typing)focusItem();
+    }
+    @Override public boolean keyPressed(KeyEvent e) {
+        int k=e.input();
+        if(k==InputConstants.KEY_F && e.hasControlDown()) {
+            setFocused(search);
+            search.moveCursorToEnd(false);
+            search.setHighlightPos(0);
+            return true;
+        }
+        if(k==InputConstants.KEY_F6) {
+            if(body!=null && getFocused()==body) {
+                reading=Math.max(0,body.children().indexOf(body.getFocused()));
+                focusItem();
+            } else read(0);
+            return true;
+        }
+        if(body!=null && getFocused()==body) {
+            reading=Math.max(0,body.children().indexOf(body.getFocused()));
+            if(k==InputConstants.KEY_PAGEUP || k==InputConstants.KEY_PAGEDOWN) {
+                body.setScrollAmount(body.scrollAmount()+(k==InputConstants.KEY_PAGEUP?-1:1)*Math.max(12,body.getHeight()-15));
+                return true;
+            }
+            if(k==InputConstants.KEY_HOME || k==InputConstants.KEY_END) {
+                read(k==InputConstants.KEY_HOME?-body.children().size():body.children().size());
+                return true;
+            }
+            if(k==InputConstants.KEY_UP || k==InputConstants.KEY_DOWN) {
+                read(k==InputConstants.KEY_UP?-1:1);
+                return true;
+            }
+            if(k==InputConstants.KEY_LEFT) {focusItem();return true;}
+        }
+        boolean typing=getFocused()==search;
+        if(typing && k==InputConstants.KEY_ESCAPE && !query.isEmpty()) {search.setValue("");return true;}
+        if(!typing && k==InputConstants.KEY_BACKSPACE) {onClose();return true;}
+        if(typing || rows.contains(getFocused()) || getFocused()==null) {
+            int at=getFocused() instanceof Button ? first+rows.indexOf(getFocused()) : first;
+            if(typing)while(at+1<results.size() && results.get(at).item()!=selected)at++;
+            if(k==InputConstants.KEY_DOWN || k==InputConstants.KEY_UP) {move(at+(k==InputConstants.KEY_DOWN?1:-1));return true;}
+            if(k==InputConstants.KEY_PAGEDOWN || k==InputConstants.KEY_PAGEUP) {move(at+(k==InputConstants.KEY_PAGEDOWN?capacity:-capacity));return true;}
+            if(!typing && (k==InputConstants.KEY_HOME || k==InputConstants.KEY_END)) {move(k==InputConstants.KEY_HOME?0:results.size()-1);return true;}
+            if(k==InputConstants.KEY_RETURN || k==InputConstants.KEY_NUMPADENTER || !typing && k==InputConstants.KEY_RIGHT) {
+                if(!typing && getFocused()!=null)move(first+rows.indexOf(getFocused()));
+                read(0);
+                return true;
+            }
+        }
+        return super.keyPressed(e);
     }
 
     private void filter() {
@@ -83,12 +168,13 @@ final class ItemSourcesScreen extends Screen {
             first=0;
             selected=results.isEmpty()?null:results.get(0).item();
         } else first=pos/capacity*capacity;
+        if(pos<0)reading=0;
         show(pos>=0 && body!=null?body.scrollAmount():0);
     }
     private void page(int delta) {
         int start=first+delta*capacity;
         if(start<0||start>=results.size())return;
-        first=start;selected=results.get(first).item();show(0);
+        move(start);
     }
     @Override public boolean mouseScrolled(double mx,double my,double dx,double dy) {
         if(dy!=0 && mx>=l && mx<l+span && my>=y+78 && my<foot) {page(dy<0?1:-1);return true;}
@@ -118,7 +204,7 @@ final class ItemSourcesScreen extends Screen {
             var hit=results.get(i);
             rows.add(addRenderableWidget(new Tab(l,y+81+(i-first)*step,span,step-1,Component.literal(hit.name()),
                     Component.literal(hit.kind()),hit.key(),hit.item()==selected,false,unused->{
-                        selected=hit.item();show(0);
+                        selected=hit.item();reading=0;show(0);focusItem();
                     })));
         }
         band=null;
@@ -182,6 +268,7 @@ final class ItemSourcesScreen extends Screen {
         g.fill(0,0,width,height,0xac0d1018);
         book(g,x,y,w,h);
         g.text(font,choices.isEmpty()?"Find items":"Item sources",l,y+20,INK,false);
+        if(span>=174)g.text(font,"F6   Switch page",l+span-font.width("F6   Switch page"),y+20,MUTED,false);
         String pages=(results.isEmpty()?0:first/capacity+1)+" / "+Math.ceilDiv(results.size(),capacity);
         g.text(font,pages,l+(span-font.width(pages))/2,foot-16,MUTED,false);
         if(selected==null) {

@@ -1461,6 +1461,32 @@ public class EncyclopediaGameTests {
 
 	/** The client's page model: the first answer opens on its first page, stale answers are ignored, the page read is kept, Back and turns. */
 	@GameTest(maxTicks = 20)
+	public void readingHistoryRestoresEachVisit(GameTestHelper h) {
+		var n = new Navigator();
+		var a = plain("a");
+		var b = plain("b");
+		var c = plain("c");
+		n.receive(1, List.of(a,b,c), List.of(), null);
+		n.remember(3, 83.5);
+		n.go("b");
+		n.remember(2, 9);
+		n.go("a");
+		n.remember(1, 4);
+		h.assertTrue(n.back() && n.back() && n.position().equals(new Navigator.Visit("a",3,83.5)), "first visit");
+		h.assertTrue(n.forward() && n.position().equals(new Navigator.Visit("b",2,9)), "intermediate visit");
+		h.assertTrue(n.forward() && n.position().equals(new Navigator.Visit("a",1,4)), "second visit");
+		n.back();
+		n.go("c");
+		h.assertFalse(n.canGoForward(), "new branch");
+		n.back();
+		n.receive(2,List.of(a,b),List.of(),null);
+		h.assertFalse(n.forward(), "removed page");
+		n.reset();
+		h.assertFalse(n.canGoBack() || n.canGoForward(), "new connection");
+		h.succeed();
+	}
+
+	@GameTest(maxTicks = 20)
 	public void theNavigatorKeepsItsPlace(GameTestHelper helper) {
 		Navigator navigator = new Navigator();
 		EncyclopediaPayload.Page discover = plain("discover");

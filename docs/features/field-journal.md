@@ -96,3 +96,11 @@ Open **B → Contents**, choose the technology or magic route and select **Proje
 Edit `src/main/resources/assets/jugcraft/encyclopedia/projects.json`. Keep the ID stable for saved pages. Give each card a short title for narrow windows, a concrete first action and four examples. Resolve a reading by its map key, handbook title or guide key. Link a relevant existing goal or leave it empty. Use the next project link for a practical follow-up. Keep optional advice separate from actual recipe requirements. Run `tools/check_mod_data.py` and the ProjectReview client walkthrough. It visits every step, tests the foundry links, follows a gated reading through discovery and exercises search and pinning.
 
 OpenAI Codex (GPT-6), December local implementation. Further specialty writing, keyboard review across the entire book and multiplayer editorial acceptance remain open.
+
+## Keyboard and reading history
+
+Choose **?** on Contents for controls. Tab through controls and use Enter or Space on a button. The highlighted border shows keyboard focus on book tabs. Search guides, Find items and the Build list browser support Ctrl + F. In Find items use the arrows to choose a result, Enter to read it and F6 to switch sides. In Stamps use arrows or Home and End to inspect prints without changing your title.
+
+In chapter readings use Alt + Left and Alt + Right to retrace links, or use the arrows in the footer. The last sixteen visits keep the topic and scroll offset for this connection. A fresh branch clears the forward trail. Pages removed on refresh fall out of the trail. Child screens retain their own Back controls.
+
+The navigator tests cover repeats, branching, removal and disconnect. GuideKeyboardReview exercises actual handlers, including compact controls, returning from item notes, restoring a chapter topic and browsing the stamp grid. A complete screen reader and controller pass remains open.
