@@ -15,6 +15,20 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 
+def copy_yield(inputs, out, count):
+    """Cancel required originals when a recipe makes extra copies.
+
+    For one print plus paper giving two prints, the bound is paper per
+    new print. Repeated averaging never reaches that exact fraction.
+    Leave alternative slots in the usual cheapest-ingredient calculation.
+    """
+    remaining = [options for options in inputs if options != {out}]
+    originals = len(inputs) - len(remaining)
+    if 0 < originals < count and remaining:
+        return remaining, count - originals
+    return inputs, count
+
+
 def recipe_consumers(edges, roots):
     affected=set(roots)
     while True:
@@ -190,6 +204,8 @@ def build(jar, affected_items=None, output_path=None):
     # Replace stale pre-batch machine estimates with their actual recipe yields.
     locked -= counted_outputs
     local_items={'jugcraft:'+p.stem for p in (ROOT/'src/main/resources/assets/jugcraft/items').glob('*.json')}
+    # RaceSurvey puts this model on a marked vanilla blaze rod. It has no item ID.
+    local_items.discard('jugcraft:ice_course_wand')
     target=ROOT/'src/main/resources/data/jugcraft/alchemy/values.json'
     if affected_items:
         existing=json.loads(target.read_text(encoding='utf-8'))['items']
@@ -208,10 +224,15 @@ def build(jar, affected_items=None, output_path=None):
     # assignment. Craftable products inherit actual ingredient costs, not that fallback.
     outputs={edge[2] for edge in edges}
     for item in local_items-outputs-set(values):values[item]=Fraction(1);origins[item]='fallback (balance pending)'
+    # Keep original edges for dependency tracking. A copy can only constrain
+    # an already priced original, never seed a family from an unavailable input.
+    pricing_edges=[(rid,out,count,*copy_yield(inputs,out,count)) for rid,inputs,out,count in edges]
     def propagate():
         for _ in range(64):
             changed=False
-            for rid,inputs,out,count in edges:
+            for rid,out,gross,inputs,count in pricing_edges:
+                if gross != count and out not in values:
+                    continue
                 costs=[min((values[i] for i in options if i in values),default=None) for options in inputs]
                 if any(v is None for v in costs) or out in locked:continue
                 # Keep fractions: forcing a cheap nugget/slab up to one creates value in crafting loops.
@@ -281,7 +302,7 @@ def build(jar, affected_items=None, output_path=None):
             values.pop(item, None)
             origins.pop(item, None)
     propagate()
-    # Every local item definition has a value, including uncraftable decorative assets.
+    # Include uncraftable decorative items.
     for key in local_items:
         if key not in values:values[key]=Fraction(1);origins[key]='fallback (balance pending)'
     # New botanical dye routes can lower brown dye below its historical seed.

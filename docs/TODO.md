@@ -570,8 +570,9 @@ chose star-bred lines first and it is designed; the others are not scoped yet.
   Winter Crown is up, a star forge that works only at alignments. Needs thinking through before any design.
 - [x] [Forecast meteor falls, star iron and sky glass](features/falling-stars.md). A placed basin brings the event to a chosen spot without craters.
 - [x] [Rebuild against the actual vanilla jar](features/mineral-sand-processing-simple.md#december-check-against-minecraft-263). All 17 current sand records and sources matched.
-- [ ] Run the sand game tests in a Gradle build.
-- [ ] Review the additional candidate economy records before publishing prices. Check the 207 fallback entries and reversible recipes first.
+- [x] Run the sand game tests against the Gradle build. The packaged server sweep and the mineral sand client checks passed.
+- [x] [Check new prices against recipes, registered items and the basic tablet](plans/alchemy-craft-review.md). Fixed the offline copy calculation and excluded a model-only ID. Installed amounts are unchanged.
+- [ ] Review the 206 provisional entries, earned rewards, machine returns and multi-step conversions before publishing prices.
 
 ## Local cosmetic costume — October 26
 

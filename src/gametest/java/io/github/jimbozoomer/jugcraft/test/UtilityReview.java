@@ -22,7 +22,8 @@ public final class UtilityReview implements FabricClientGameTest {
     static void press(ClientGameTestContext c,String label) {
         c.runOnClient(mc->{
             var key=mc.gui.screen().children().stream().filter(Button.class::isInstance).map(Button.class::cast)
-                    .filter(b->b.visible && b.active && b.getMessage().getString().contains(label))
+                    .filter(b->b.visible && b.active && b.getMessage().getString().toLowerCase(java.util.Locale.ROOT)
+                            .contains(label.toLowerCase(java.util.Locale.ROOT)))
                     .min(java.util.Comparator.comparingInt(b->b.getMessage().getString().length()))
                     .orElseThrow(()->new AssertionError("Missing button "+label));
             key.onPress(new KeyEvent(257,0,0));

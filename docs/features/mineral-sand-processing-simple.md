@@ -237,7 +237,7 @@ The run took about three minutes and produced the same 15,976 keys as the commit
 - 5 records match in value but name a different recipe that ties at that value.
 - The remaining 771 source differences are the pins themselves.
 
-**Limits.** Vanilla recipes are not in the repository, so the pins assume no local recipe has become cheaper than a vanilla one since the last full run. A full `--minecraft-jar` regeneration and the Gradle run of the sand game tests are still needed.
+**Original limits.** The first pass used pinned costs because vanilla recipes are outside this repository. The December check below supersedes that assumption.
 
 ## December check against Minecraft 26.3
 
@@ -248,4 +248,4 @@ python tools/build_alchemy_values.py --minecraft-jar <26.3-client.jar> --output 
 python tools/compare_alchemy_values.py <candidate.json> --check-sands
 ```
 
-Add `--json` to include all new IDs. The original generator still writes the production table when no destination is specified. Against the Stock Relay build, 17,133 existing values all stayed the same. Tin and lead plate changed only their equal-cost source. The candidate adds 1,422 recipe records and 207 fallback records. Kept it separate for review of recovery costs and reversible conversions. No player price changed as part of this check.
+Add `--json` to include all new IDs. The original generator still writes the production table when no destination is specified. Against the Stock Relay build, 17,133 existing values all stayed the same. Tin and lead plate changed only their equal-cost source. After excluding the survey wand model, the candidate adds 1,422 recipe records and 206 fallback records. The Gradle-built jar passed the full server suite and both mineral sand client views. See the [recipe and tablet review](../plans/alchemy-craft-review.md) for the remaining balance decisions. No player price changed.

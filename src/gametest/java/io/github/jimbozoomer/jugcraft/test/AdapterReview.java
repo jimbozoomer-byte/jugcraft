@@ -66,6 +66,7 @@ public final class AdapterReview implements FabricClientGameTest {
             shot(c,"drive_plan");
             press(c,"Start + test");
             shot(c,"drive_check");
+            press(c,"Alerts");
             press(c,"Basics");
             press(c,"Drives");
             press(c,"Magnet");
