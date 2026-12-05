@@ -62,6 +62,19 @@ Open a heat device with an empty hand. The manual crank works directly. The othe
 
 The exchanger, boiler and steam turbine start in **Pull only**. **Auto down** sends up to 320 mB per tick through the ordinary transfer path. A blocked outlet keeps its contents and retries. Redstone pauses sending. The setting survives reload. All fourteen devices have detailed housings, with the existing alternate machines pack available for the original look.
 
+## When a line stops
+
+Start with the last machine that received anything. Sneak and use the Workshop Diagnostic Probe there. Watch one complete cycle, look at the sending face, then compare the receiving face. A full tank or battery alone cannot tell you whether the line is moving.
+
+| What you see | First check | A small test |
+| --- | --- | --- |
+| The pump has power but takes nothing | The ordinary intake is underneath. The factory tube needs a clear path and permission down the column. A delayed draw can pause between strokes. | Put a still water source directly underneath and an empty compatible tank above. Watch the last intake and delivery separately. |
+| The pump fills once and stops | Its output goes up or sideways. A different liquid left in a receiver can block a new supply. | Try a separate empty tank above the pump. Recover the old liquid before changing feeds. |
+| A bank of tanks seems smaller than expected | Joined storage follows adjacent permitted faces within loaded chunks, up to 64 tanks per lookup. | Inspect both ends from inside the loaded area. Check the connection across any property boundary. |
+| A charged battery sends nothing | Read the mode, front, reserve and restart value. A battery that reached reserve can still be waiting to recharge. | With a receiver that has room, charge past the displayed restart value and inspect the front again. |
+| Steam stops at a full outlet | Check the grade of steam accepted below. Check **Auto down** at each sender, including the last turbine. | Give the bottom stage an empty receiver and a shaft load. Work upwards once that stage clears. |
+| A press is busy but its neighbour stays empty | Check the selected product, output space, item faces and transfer method. Item transfers do not appear as delivered JE or liquid. | Take one finished batch to the next input by hand. If it runs, check the two connecting faces and the route between them. |
+
 ## Maintenance and next decisions
 
 - The server projects loaded recipes in `FactoryRoutes`. The index is requested on demand and reused until recipe reload. Hand and powered jobs share display code. The client sends no arbitrary stacks. Port geometry comes from placement data.

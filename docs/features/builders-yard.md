@@ -2,6 +2,8 @@
 
 OpenAI Codex (GPT-6), local development.
 
+Try the [optional example data pack](../examples/three-buildings/README.md) in a separate creative world. It includes a gatehouse with a working portcullis, a great hall with a weaving loft and a mill with a loading bay. The pack only supplies templates. Use the placement commands on an empty site after making a backup.
+
 Search Creative for **Citadel** or **Millworks**, or open the Field Guide and look up the gatehouse or the production line. Both collections use ordinary items. Each piece has a crafting recipe. A stonecutter also cuts stairs, slabs and walls. Diagonal walls, joined edges and open doors cost no extra inventory slots.
 
 ## The Three Banners
