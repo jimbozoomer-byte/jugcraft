@@ -20,13 +20,16 @@ public record WorkshopRecipe(Recipe.CommonInfo commonInfo, int station, List<Mul
         ItemStackTemplate result, int time, Optional<ItemStackTemplate> tool, boolean heated, boolean highHeat) implements Recipe<MachineInput> {
     public WorkshopRecipe {
         parts = List.copyOf(parts);
-        if (highHeat && (station != 2 || !heated)) throw new IllegalArgumentException("High heat needs the heated crucible");
-        if (station < 0 || station > 2 || parts.isEmpty() || parts.size() > 3 || time < 1 || time > 32767)
+        if (highHeat && ((station != 2 && station != CastingBasin.STATION) || !heated))
+            throw new IllegalArgumentException("High heat needs fuel and a crucible or casting basin");
+        if (station == CastingBasin.STATION && (!highHeat || tool.isEmpty() || tool.get().count()!=1 || CastingBasin.mould(tool.get().item().value()) == 0))
+            throw new IllegalArgumentException("Casting needs high heat and a reusable steel mould");
+        if (station < 0 || station >= JugcraftWorkshop.STATIONS.length || parts.isEmpty() || parts.size() > 3 || time < 1 || time > 32767)
             throw new IllegalArgumentException("Invalid starter workshop recipe");
     }
     public static final MapCodec<WorkshopRecipe> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
         Recipe.CommonInfo.MAP_CODEC.forGetter(WorkshopRecipe::commonInfo),
-        Codec.intRange(0, 2).fieldOf("station").forGetter(WorkshopRecipe::station),
+        Codec.intRange(0, JugcraftWorkshop.STATIONS.length - 1).fieldOf("station").forGetter(WorkshopRecipe::station),
         MultiMachineRecipe.Part.CODEC.listOf(1, 3).fieldOf("ingredients").forGetter(WorkshopRecipe::parts),
         ItemStackTemplate.CODEC.fieldOf("result").forGetter(WorkshopRecipe::result),
         Codec.intRange(1, 32767).fieldOf("time").forGetter(WorkshopRecipe::time),

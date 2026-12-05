@@ -23,7 +23,7 @@ import net.minecraft.world.phys.shapes.*;
 import org.jspecify.annotations.Nullable;
 
 /** One inventory and one tick per station. Other parts only forward interaction and hoppers. */
-public final class WorkshopBlock extends BaseEntityBlock implements WorldlyContainerHolder, StructureGhost.Source {
+public class WorkshopBlock extends BaseEntityBlock implements WorldlyContainerHolder, StructureGhost.Source {
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     public static final IntegerProperty PART = IntegerProperty.create("part", 0, 1);
     public static final BooleanProperty UPGRADED = BooleanProperty.create("upgraded");
@@ -61,8 +61,9 @@ public final class WorkshopBlock extends BaseEntityBlock implements WorldlyConta
             finally { CHECKING_BREAK.set(false); }
         });
     }
+    protected Direction front(BlockPlaceContext context) { return context.getHorizontalDirection().getOpposite(); }
     @Override public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
-        var state = defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
+        var state = defaultBlockState().setValue(FACING, front(context));
         Player player = context.getPlayer();
         if (player == null || !mayUse(context.getLevel(), context.getClickedPos(), state, player)) return null;
         for (int i = 0; i < footprint().size(); i++) {
@@ -118,7 +119,7 @@ public final class WorkshopBlock extends BaseEntityBlock implements WorldlyConta
     }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) { builder.add(FACING, PART, LIT, UPGRADED); }
     @Override public StructureGhost ghost(BlockPlaceContext context) {
-        var state = defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
+        var state = defaultBlockState().setValue(FACING, front(context));
         var cells = new ArrayList<StructureGhost.Cell>(); var blocked = new ArrayList<BlockPos>();
         for (int i = 0; i < footprint().size(); i++) {
             BlockPos p = footprint().partPos(context.getClickedPos(), state.getValue(FACING), i);

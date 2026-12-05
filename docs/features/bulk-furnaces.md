@@ -20,4 +20,23 @@ Run `python tools/bulk_furnaces.py --check` for the two original voxel models, i
 
 The owner inspection tiles are byte copies from `art/owner-library/originals/Blocks/coke_oven_off.png` and `coke_oven_on.png` into `textures/block/hearth/eye_off.png` and `eye_on.png`. UVs on the rear inspection door join across slices. Original SHA-256 values in that order are `3f19f20bc131f69a45a79547a0af4148b106e2cde4060a33dc86ecbf486386a1` and `fe798e0706039402dcb81c14bfc11a9fd7899854a15155830d8f4a236ad8ea2c`. The existing Jugcraft gauge, grille, warning and panel tiles supply fittings. The generator authors the other surfaces and all geometry.
 
-Run `BulkHearthGameTests` for placement, occupied cells, drops, ports, processing and a controller save in mid-pour. Keep the independent domestic `HearthGameTests` registered. `HearthReview` photographs both machines idle and working, checks the two moving parts and visits the yard after dark. The local geometry audit covered 199 distinct models, including the inventory versions. A separate removable casting mould remains a future project.
+Run `BulkHearthGameTests` for placement, occupied cells, drops, ports, processing and a controller save in mid-pour. Keep the independent domestic `HearthGameTests` registered. `HearthReview` photographs both machines idle and working, checks the two moving parts and visits the yard after dark. The local geometry audit covered 199 distinct models, including the inventory versions.
+
+## Cast parts
+
+Open **Field Guide → Workshop → Steel casting**. This optional branch skips the plate step when making repeat parts. It costs the same steel and extra furnace fuel. The ordinary gear, blank and beam recipes still work.
+
+1. Hammer one steel ingot into one plate at the Workshop Bench, or use a press. Craft a Foundry Casting Basin with steel plates at the top corners, a ceramic crucible in the middle, a furnace below it and brick blocks on either side of both. Place it by clicking any outside face of the bottom row of a complete Bulk Steel Foundry. The basin faces out. If placing on the floor, stand facing the foundry.
+2. At a Workshop Bench use the arrows or scroll the list. Shape an Unfired Fireclay Lining and one unfired mould with a workshop hammer. Each blank costs four clay balls, one sand and two individual bricks. In a Small Ceramic Kiln fire the lining for 20 seconds and the mould for 15. Install both in the basin. They stay fitted after the pour.
+3. Face Crucible Bellows into an exposed side. Choose the matching product, add ordinary furnace fuel and put finished steel ingots in the basin. It has its own inventory. You can move ingots with hoppers or carry them from the foundry. Smelting can continue independently.
+4. Choose **Start Pumping** and keep the window open. For unattended work supply 8 KE per working tick through the back of the bellows. A crank and shaft work before electricity. The glowing channel shows a live pour.
+
+| Fitted mould | Steel ingots | Batch out | Seconds at 20 ticks/s |
+| --- | ---: | --- | ---: |
+| Gear | 4 | 1 steel gear | 8 |
+| Shaft | 2 | 2 steel shaft blanks | 5 |
+| Beam | 7 | 6 steel I-beams | 14 |
+
+Loss of air, an obstructed output or an incomplete or partly unloaded foundry pauses the job. Restore the condition or cancel to recover reserved steel. Spent heat stays spent. To change products, stop feeding steel, finish or cancel the batch, clear the output, then switch the mould and job. Hoppers leave both fittings in place.
+
+OpenAI Codex (GPT-6) authored the basin, relief patterns and original cuboids in `tools/steel_casting.py` using the existing Jugcraft furnace surfaces. The normal starter workshop generator writes them. `CastingGameTests` covers shaping, firing, restart data, loss of support, refunds, drive direction and yields. `CastingReview` exercises paging and both drives on the client.

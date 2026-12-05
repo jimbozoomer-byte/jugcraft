@@ -1,0 +1,33 @@
+{
+  "type": "jugcraft:starter_working",
+  "station": 0,
+  "ingredients": [
+    {
+      "ingredient": "minecraft:clay_ball",
+      "count": 4
+    },
+    {
+      "ingredient": "minecraft:sand",
+      "count": 1
+    },
+    {
+      "ingredient": "minecraft:brick",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "jugcraft:green_fireclay_lining",
+    "count": 1
+  },
+  "time": 100,
+  "heated": false,
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "tool": {
+    "id": "jugcraft:workshop_hammer"
+  }
+}

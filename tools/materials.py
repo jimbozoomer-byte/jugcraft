@@ -510,6 +510,9 @@ def feature_of(entry_id):
     import industrial_forms
     if entry_id in industrial_forms.blocks():
         return "machines"
+    import steel_casting
+    if entry_id in steel_casting.NAMES:
+        return "machines"
     if entry_id == "cursed_mirror":
         return "agriculture"
     import pixel_hollows

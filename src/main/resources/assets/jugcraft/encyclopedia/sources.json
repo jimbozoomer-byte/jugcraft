@@ -1257,5 +1257,53 @@
     ],
     "icon": "minecraft:honeycomb",
     "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Shape a blank",
+    "note": "At a Workshop Bench page to the unfired jobs. Use a workshop hammer, four clay balls, one sand and two brick items per blank. Start with the lining and one mould.",
+    "items": [
+      "jugcraft:green_beam_mould",
+      "jugcraft:green_fireclay_lining",
+      "jugcraft:green_gear_mould",
+      "jugcraft:green_shaft_mould"
+    ],
+    "icon": "jugcraft:workshop_bench",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Fire the fittings",
+    "note": "Select the matching job in a Small Ceramic Kiln. Fire the unfired blank with ordinary fuel. The basin keeps the lining and mould for the next pour.",
+    "items": [
+      "jugcraft:fired_fireclay_lining",
+      "jugcraft:steel_beam_mould",
+      "jugcraft:steel_gear_mould",
+      "jugcraft:steel_shaft_mould"
+    ],
+    "icon": "jugcraft:small_ceramic_kiln",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Set up the casting floor",
+    "note": "Craft with two steel plates, four brick blocks, a ceramic crucible and a furnace. Place against a low side of the Bulk Steel Foundry. Face bellows into the basin.",
+    "items": [
+      "jugcraft:casting_basin"
+    ],
+    "icon": "jugcraft:bulk_steel_foundry",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Cast steel parts",
+    "note": "Select the job, fit its mould and the fired lining. Add steel ingots and fuel. Pump with the menu open or drive the bellows from behind. The foundry can make steel independently.",
+    "items": [
+      "jugcraft:steel_gear",
+      "jugcraft:steel_i_beam",
+      "jugcraft:steel_shaft_blank"
+    ],
+    "icon": "jugcraft:casting_basin",
+    "band": null
   }
 ]

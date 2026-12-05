@@ -94,6 +94,10 @@ public final class FactoryRoutes {
                 var in=new ArrayList<Part>();
                 for(var part:r.parts())in.add(ingredient(part.ingredient(),part.count(),Role.ITEM));
                 if(!r.toolStack().isEmpty())in.add(ingredient(Ingredient.of(r.toolStack().getItem()),1,Role.TOOL));
+                if(r.station()==CastingBasin.STATION) {
+                    for(String fitting:List.of("fired_fireclay_lining","crucible_bellows","bulk_steel_foundry"))
+                        in.add(new Part(Role.TOOL,List.of(io.github.jimbozoomer.jugcraft.Jugcraft.id(fitting)),1,1f,-1,false));
+                }
                 var work=r.highHeat()?Work.BELLOWS:r.station()==0?Work.HAND:r.heated()?Work.FUEL:Work.PASSIVE;
                 rows.add(new Job(BuiltInRegistries.BLOCK.getKey(JugcraftWorkshop.BLOCKS[r.station()]),id,in,
                         List.of(product(r.result().create(),1)),r.time(),0,1,0,0,work));

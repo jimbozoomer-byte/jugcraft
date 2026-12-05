@@ -32,7 +32,8 @@ public final class WorkshopMenu extends AbstractContainerMenu {
                 }
                 @Override public boolean mayPickup(Player player) { return !locked(index) && stillValid(player); }
                 @Override public int getMaxStackSize() { return index == 3 || index >= 6 ? 1 : 64; }
-                @Override public boolean isActive() { return (index != 3 || catalog.station() == 0) && (index < 6 || catalog.station() == 2); }
+                @Override public boolean isActive() { if (catalog.station() == CastingBasin.STATION) return index <= WorkshopBlockEntity.LINING;
+                    return (index != 3 || catalog.station() == 0) && (index < 6 || catalog.station() == 2); }
             });
         }
         addStandardInventorySlots(inventory, 116, 146); addDataSlots(data);

@@ -374,7 +374,9 @@ public final class FactoryScreen extends FactoryPage {
         return switch(j.work()) {
             case HAND -> "Choose the job at the bench, load the shown parts and tool, then press Work. Stay nearby.";
             case FUEL -> "Load furnace fuel and the listed materials. Clear the result slot to keep batches moving.";
-            case BELLOWS -> "Fit the crucible heat insert. Add fuel, attach bellows and pump air while the charge heats.";
+            case BELLOWS -> j.station().getPath().equals("casting_basin")
+                    ? "Place the basin against the lowest row of a complete Bulk Steel Foundry. Fit the lining and mould. Add steel and fuel. Pump the bellows or supply 8 KE per tick."
+                    : "Fit the crucible heat insert. Add fuel, attach bellows and pump air while the charge heats.";
             case PASSIVE -> "Choose the job and load the materials. Leave room for its output.";
             case MACHINE -> switch(j.station().getPath()) {
                 case "metal_press" -> "Making wire? Put a drawer beside the press. In Item sides, send the press output toward the drawer and allow input on the touching face.";

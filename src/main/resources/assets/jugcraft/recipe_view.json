@@ -22773,6 +22773,26 @@
         {
           "items": [
             [
+              "jugcraft:steel_ingot",
+              1
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:steel_plate",
+              1
+            ]
+          ],
+          "ticks": 100,
+          "tool": "jugcraft:workshop_hammer",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
               "minecraft:copper_ingot",
               1
             ]
@@ -22941,6 +22961,118 @@
           "tool": "jugcraft:garnet_sanding_block",
           "retained_inputs": [],
           "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "minecraft:clay_ball",
+              4
+            ],
+            [
+              "minecraft:sand",
+              1
+            ],
+            [
+              "minecraft:brick",
+              2
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:green_fireclay_lining",
+              1
+            ]
+          ],
+          "ticks": 100,
+          "tool": "jugcraft:workshop_hammer",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "minecraft:clay_ball",
+              4
+            ],
+            [
+              "minecraft:sand",
+              1
+            ],
+            [
+              "minecraft:brick",
+              2
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:green_gear_mould",
+              1
+            ]
+          ],
+          "ticks": 100,
+          "tool": "jugcraft:workshop_hammer",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "minecraft:clay_ball",
+              4
+            ],
+            [
+              "minecraft:sand",
+              1
+            ],
+            [
+              "minecraft:brick",
+              2
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:green_shaft_mould",
+              1
+            ]
+          ],
+          "ticks": 100,
+          "tool": "jugcraft:workshop_hammer",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "minecraft:clay_ball",
+              4
+            ],
+            [
+              "minecraft:sand",
+              1
+            ],
+            [
+              "minecraft:brick",
+              2
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:green_beam_mould",
+              1
+            ]
+          ],
+          "ticks": 100,
+          "tool": "jugcraft:workshop_hammer",
+          "retained_inputs": [],
+          "energy_per_tick": 0
         }
       ]
     },
@@ -23004,6 +23136,86 @@
             ]
           ],
           "ticks": 200,
+          "tool": "",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "jugcraft:green_fireclay_lining",
+              1
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:fired_fireclay_lining",
+              1
+            ]
+          ],
+          "ticks": 400,
+          "tool": "",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "jugcraft:green_gear_mould",
+              1
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:steel_gear_mould",
+              1
+            ]
+          ],
+          "ticks": 300,
+          "tool": "",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "jugcraft:green_shaft_mould",
+              1
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:steel_shaft_mould",
+              1
+            ]
+          ],
+          "ticks": 300,
+          "tool": "",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "jugcraft:green_beam_mould",
+              1
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:steel_beam_mould",
+              1
+            ]
+          ],
+          "ticks": 300,
           "tool": "",
           "retained_inputs": [],
           "energy_per_tick": 0
@@ -23161,6 +23373,120 @@
             3,
             4,
             5
+          ],
+          "energy_per_tick": 0
+        }
+      ]
+    },
+    {
+      "block": "jugcraft:casting_basin",
+      "type": "starter_casting_basin",
+      "recipes": [
+        {
+          "items": [
+            [
+              "#c:ingots/steel",
+              4
+            ],
+            [
+              "jugcraft:fired_fireclay_lining",
+              1
+            ],
+            [
+              "jugcraft:crucible_bellows",
+              1
+            ],
+            [
+              "jugcraft:bulk_steel_foundry",
+              1
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:steel_gear",
+              1
+            ]
+          ],
+          "ticks": 160,
+          "tool": "jugcraft:steel_gear_mould",
+          "retained_inputs": [
+            1,
+            2,
+            3
+          ],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "#c:ingots/steel",
+              2
+            ],
+            [
+              "jugcraft:fired_fireclay_lining",
+              1
+            ],
+            [
+              "jugcraft:crucible_bellows",
+              1
+            ],
+            [
+              "jugcraft:bulk_steel_foundry",
+              1
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:steel_shaft_blank",
+              2
+            ]
+          ],
+          "ticks": 100,
+          "tool": "jugcraft:steel_shaft_mould",
+          "retained_inputs": [
+            1,
+            2,
+            3
+          ],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "#c:ingots/steel",
+              7
+            ],
+            [
+              "jugcraft:fired_fireclay_lining",
+              1
+            ],
+            [
+              "jugcraft:crucible_bellows",
+              1
+            ],
+            [
+              "jugcraft:bulk_steel_foundry",
+              1
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:steel_i_beam",
+              6
+            ]
+          ],
+          "ticks": 280,
+          "tool": "jugcraft:steel_beam_mould",
+          "retained_inputs": [
+            1,
+            2,
+            3
           ],
           "energy_per_tick": 0
         }

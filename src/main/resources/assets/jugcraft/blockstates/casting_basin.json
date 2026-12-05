@@ -1,0 +1,388 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "upgraded": "true"
+      },
+      "apply": {
+        "model": "jugcraft:block/casting/lining",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/casting/base",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lit": "false",
+        "mould": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/casting/gear",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lit": "false",
+        "mould": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/casting/shaft",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lit": "false",
+        "mould": "3"
+      },
+      "apply": {
+        "model": "jugcraft:block/casting/beam",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "jugcraft:block/casting/base_hot",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lit": "true",
+        "mould": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/casting/gear_hot",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lit": "true",
+        "mould": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/casting/shaft_hot",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lit": "true",
+        "mould": "3"
+      },
+      "apply": {
+        "model": "jugcraft:block/casting/beam_hot",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "upgraded": "true"
+      },
+      "apply": {
+        "model": "jugcraft:block/casting/lining",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/casting/base",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lit": "false",
+        "mould": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/casting/gear",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lit": "false",
+        "mould": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/casting/shaft",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lit": "false",
+        "mould": "3"
+      },
+      "apply": {
+        "model": "jugcraft:block/casting/beam",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "jugcraft:block/casting/base_hot",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lit": "true",
+        "mould": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/casting/gear_hot",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lit": "true",
+        "mould": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/casting/shaft_hot",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lit": "true",
+        "mould": "3"
+      },
+      "apply": {
+        "model": "jugcraft:block/casting/beam_hot",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "upgraded": "true"
+      },
+      "apply": {
+        "model": "jugcraft:block/casting/lining",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/casting/base",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lit": "false",
+        "mould": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/casting/gear",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lit": "false",
+        "mould": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/casting/shaft",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lit": "false",
+        "mould": "3"
+      },
+      "apply": {
+        "model": "jugcraft:block/casting/beam",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "jugcraft:block/casting/base_hot",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lit": "true",
+        "mould": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/casting/gear_hot",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lit": "true",
+        "mould": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/casting/shaft_hot",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lit": "true",
+        "mould": "3"
+      },
+      "apply": {
+        "model": "jugcraft:block/casting/beam_hot",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "upgraded": "true"
+      },
+      "apply": {
+        "model": "jugcraft:block/casting/lining",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/casting/base",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lit": "false",
+        "mould": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/casting/gear",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lit": "false",
+        "mould": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/casting/shaft",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lit": "false",
+        "mould": "3"
+      },
+      "apply": {
+        "model": "jugcraft:block/casting/beam",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "jugcraft:block/casting/base_hot",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lit": "true",
+        "mould": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/casting/gear_hot",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lit": "true",
+        "mould": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/casting/shaft_hot",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lit": "true",
+        "mould": "3"
+      },
+      "apply": {
+        "model": "jugcraft:block/casting/beam_hot",
+        "y": 270
+      }
+    }
+  ]
+}

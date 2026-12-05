@@ -23,7 +23,9 @@ public record WorkshopCatalog(int station, List<Entry> entries) {
             for (var holder : server.getRecipeManager().getRecipes())
                 if (holder.value() instanceof WorkshopRecipe r && r.station() == station)
                     rows.add(new Entry(holder.id().identifier(), r));
-            rows.sort(Comparator.comparing(e -> e.id().toString()));
+            // Keep existing default jobs on benches and kilns that have never been opened.
+            rows.sort(Comparator.comparing((Entry e) -> e.id().getPath().startsWith("starter_workshop/casting_"))
+                    .thenComparing(e -> e.id().toString()));
             return new WorkshopCatalog(station, rows.stream().limit(128).toList());
         });
     }
@@ -34,7 +36,7 @@ public record WorkshopCatalog(int station, List<Entry> entries) {
     public static final StreamCodec<RegistryFriendlyByteBuf, WorkshopCatalog> STREAM_CODEC = new StreamCodec<>() {
         public WorkshopCatalog decode(RegistryFriendlyByteBuf b) {
             int station = b.readVarInt(), size = b.readVarInt();
-            if (station < 0 || station > 2 || size < 0 || size > 128) throw new IllegalArgumentException("Invalid workshop catalog");
+            if (station < 0 || station >= JugcraftWorkshop.STATIONS.length || size < 0 || size > 128) throw new IllegalArgumentException("Invalid workshop catalog");
             var rows = new ArrayList<Entry>();
             for (int i = 0; i < size; i++) rows.add(new Entry(Identifier.STREAM_CODEC.decode(b), WorkshopRecipe.STREAM_CODEC.decode(b)));
             return new WorkshopCatalog(station, rows);

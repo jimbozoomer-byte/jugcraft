@@ -58,7 +58,7 @@ public final class WorkshopBlockEntity extends BaseContainerBlockEntity implemen
         if (level == null || isRemoved() || !player.isAlive() || !super.stillValid(player)) return false;
         var block = (WorkshopBlock) getBlockState().getBlock();
         if (!block.complete(level, worldPosition, getBlockState()) || !block.mayUse(level, worldPosition, getBlockState(), player)) return false;
-        if (station()==2 && needsAir() && bellows()!=null) {
+        if (needsAir() && bellows()!=null) {
             BlockPos p=bellows().getBlockPos();
             return io.github.jimbozoomer.jugcraft.placement.StructurePermissions.mayChange(level,p,player)
                 && (!(level instanceof ServerLevel s) || io.github.jimbozoomer.jugcraft.concordance.Authority.mayChange(s,player,p));
@@ -67,7 +67,7 @@ public final class WorkshopBlockEntity extends BaseContainerBlockEntity implemen
     }
     @Override public boolean stillValid(Player player) { return mayOperate(player); }
     public boolean pulse(ServerPlayer player) {
-        if ((station() != 0 && station() != 2) || !mayOperate(player) || !(player.containerMenu instanceof WorkshopMenu menu) || menu.machine() != this) return false;
+        if ((station() != 0 && station() != 2 && station() != CastingBasin.STATION) || !mayOperate(player) || !(player.containerMenu instanceof WorkshopMenu menu) || menu.machine() != this) return false;
         long now = level.getGameTime();
         if (worker != null && worker != player && working(now)) return false;
         worker = player; heartbeat = now; return true;
@@ -130,18 +130,25 @@ public final class WorkshopBlockEntity extends BaseContainerBlockEntity implemen
     private int readiness() {
         if (!JugcraftConfig.isFeatureEnabled("machines")) return 7;
         if (!((WorkshopBlock) getBlockState().getBlock()).complete(level, worldPosition, getBlockState())) return 8;
+        if (station()==CastingBasin.STATION) {
+            if (!CastingBasin.attached(level,worldPosition,getBlockState(),false)) return 12;
+            if (!items.get(LINING).is(JugcraftWorkshop.ITEMS.get("fired_fireclay_lining"))) return 13;
+        }
         if (!installed()) return 3;
         var choice = selection();
         if (lane == null && (choice == null || choice.recipe().take(inputs()) == null)) return 1;
         ItemStack tool = lane == null ? choice.recipe().toolStack() : requiredTool;
-        if (!tool.isEmpty() && !ItemStack.isSameItemSameComponents(tool, items.get(TOOL))) return 2;
+        if (!tool.isEmpty() && !ItemStack.isSameItemSameComponents(tool, items.get(TOOL))) return station()==CastingBasin.STATION ? 14 : 2;
         ItemStack result = lane == null ? choice.recipe().result().create() : lane.itemResults().getFirst().stack();
         if (!fits(OUTPUT, result)) return 5;
         if ((lane == null ? choice.recipe().heated() : heated) && !hasHeat()) return 4;
         if(needsAir()) {
-            if(!JugcraftConfig.isFeatureEnabled("silicon"))return 7;
-            if(!items.get(INSERT).is(JugcraftWorkshop.ITEMS.get("crucible_heat_insert")))return 9;
+            if(station()==2) {
+                if(!JugcraftConfig.isFeatureEnabled("silicon"))return 7;
+                if(!items.get(INSERT).is(JugcraftWorkshop.ITEMS.get("crucible_heat_insert")))return 9;
+            }
             if(bellows()==null)return 10;
+            if(station()==CastingBasin.STATION && !CastingBasin.attached(level,worldPosition,getBlockState(),true))return 15;
         }
         return 0;
     }
@@ -187,8 +194,11 @@ public final class WorkshopBlockEntity extends BaseContainerBlockEntity implemen
                 setChanged();
             }
         }
-        if (getBlockState().getValue(WorkshopBlock.LIT) != active)
-            server.setBlock(worldPosition, getBlockState().setValue(WorkshopBlock.LIT, active), Block.UPDATE_ALL);
+        var visual=getBlockState().setValue(WorkshopBlock.LIT, active);
+        if(station()==CastingBasin.STATION) visual=visual
+            .setValue(CastingBasin.MOULD,CastingBasin.mould(items.get(TOOL)))
+            .setValue(WorkshopBlock.UPGRADED,items.get(LINING).is(JugcraftWorkshop.ITEMS.get("fired_fireclay_lining")));
+        if (visual != getBlockState()) server.setBlock(worldPosition,visual,Block.UPDATE_ALL);
     }
     public boolean cancel() {
         if (lane == null || lane.inputs().stream().anyMatch(p -> !fits(p.slot(), p.stack()))) return false;
@@ -217,11 +227,11 @@ public final class WorkshopBlockEntity extends BaseContainerBlockEntity implemen
     @Override public boolean canPlaceItem(int slot, ItemStack stack) {
         if (locked(slot)) return false;
         return switch (slot) {
-            case TOOL -> station() == 0 && (stack.is(JugcraftWorkshop.ITEMS.get("workshop_hammer"))
+            case TOOL -> station() == CastingBasin.STATION ? CastingBasin.mould(stack)>0 : station() == 0 && (stack.is(JugcraftWorkshop.ITEMS.get("workshop_hammer"))
                 || stack.is(JugcraftWorkshop.ITEMS.get("wire_cutters")) || stack.is(JugcraftWorkshop.ITEMS.get("soldering_tool"))
                 || stack.is(PetroItems.GARNET_SANDING_BLOCK));
             case FUEL -> stack.has(DataComponents.COOKING_FUEL);
-            case LINING -> station() == 2 && stack.is(JugcraftWorkshop.ITEMS.get("basic_ceramic_lining"));
+            case LINING -> station() == CastingBasin.STATION ? stack.is(JugcraftWorkshop.ITEMS.get("fired_fireclay_lining")) : station() == 2 && stack.is(JugcraftWorkshop.ITEMS.get("basic_ceramic_lining"));
             case CRUCIBLE -> station() == 2 && stack.is(JugcraftWorkshop.ITEMS.get("ceramic_crucible"));
             case INSERT -> station() == 2 && stack.is(JugcraftWorkshop.ITEMS.get("crucible_heat_insert"));
             case OUTPUT -> false;

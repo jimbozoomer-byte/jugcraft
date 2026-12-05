@@ -6,20 +6,21 @@ Jugcraft's existing sp_wood/sp_iron/sp_copper surfaces. No copied third-party te
 import json
 from machines import machine_recipes
 import model_writer
+import steel_casting
 
-STATIONS = ['workshop_bench', 'small_ceramic_kiln', 'small_crucible_furnace']
+STATIONS = ['workshop_bench', 'small_ceramic_kiln', 'small_crucible_furnace', steel_casting.BASIN]
 BLOCKS = STATIONS + ['crucible_bellows']
 NAMES = dict(zip(STATIONS, ['Workshop Bench', 'Small Ceramic Kiln', 'Small Crucible Furnace'])) | {
     'workshop_hammer': 'Workshop Hammer', 'wire_cutters': 'Wire Cutters', 'soldering_tool': 'Soldering Tool',
     'unfired_ceramic_lining': 'Unfired Ceramic Lining', 'basic_ceramic_lining': 'Basic Ceramic Lining',
     'unfired_ceramic_crucible': 'Unfired Ceramic Crucible', 'ceramic_crucible': 'Ceramic Crucible',
     'unfired_insulator': 'Unfired Insulator', 'crucible_heat_insert':'Crucible Heat Insert', 'crucible_bellows':'Crucible Bellows',
-}
+} | steel_casting.NAMES
 
 def processes():
     source = machine_recipes()
     rows = []
-    allowed = {'metal_press': {f'jugcraft:{m}_plate' for m in ['iron','copper','tin','zinc','lead','bronze','brass']},
+    allowed = {'metal_press': {f'jugcraft:{m}_plate' for m in ['iron','copper','tin','zinc','lead','bronze','brass','steel']},
                'wire_drawer': {'jugcraft:copper_wire'}, 'circuit_assembler': {'jugcraft:basic_circuit'},
                'alloy_smelter': {'jugcraft:bronze_ingot','jugcraft:brass_ingot','jugcraft:solder_ingot'}}
     tools = {'metal_press': 'workshop_hammer', 'wire_drawer': 'wire_cutters', 'circuit_assembler': 'soldering_tool'}
@@ -51,7 +52,7 @@ def processes():
         result=dict(id='jugcraft:silicon',count=1),time=200,heated=True,high_heat=True,
         **{'fabric:load_conditions':conditions(['machines','silicon'])})))
     import mineral_sand_processing
-    return rows + mineral_sand_processing.workshop_recipes()
+    return rows + mineral_sand_processing.workshop_recipes() + list(steel_casting.jobs())
 
 def conditions(features):
     return [dict(condition='jugcraft:feature_enabled',feature=f) for f in features]
@@ -143,8 +144,11 @@ def write_all(write, assets, data, lang):
     craft('unfired_insulator',['minecraft:clay_ball'],count=2)
     craft('insulated_copper_cable',['jugcraft:copper_wire']*6+['jugcraft:tin_ingot']+['jugcraft:ceramic_insulator']*2,result='copper_cable',count=8)
     for name, recipe in processes(): write(data/'recipe'/f'starter_workshop/{name}.json',recipe)
+    steel_casting.write_all(write,assets,data)
     for name, label in NAMES.items():
         lang[('block.' if name in BLOCKS else 'item.')+'jugcraft.'+name]=label
+        if name in steel_casting.NAMES:
+            continue
         if name == 'crucible_bellows':
             for stage in range(4):
                 elements=bellows_model(stage)
@@ -186,6 +190,8 @@ def write_all(write, assets, data, lang):
               'status.0':'Working','status.1':'Insert recipe ingredients','status.2':'Fit the matching tool',
               'status.3':'Install lining and crucible','status.4':'Add heating fuel','status.5':'Output is full',
               'status.6':'Click Start Work','status.7':'Feature disabled','status.8':'Station is incomplete', 'status.9':'Install heat insert', 'status.10':'Attach bellows', 'status.11':'Supply airflow',
+              'status.12':'Back must touch foundry base','status.13':'Fit fired fireclay lining',
+              'status.14':'Fit the pictured mould','status.15':'Check entire foundry shell',
               'pump':'Start Pumping','stop_pumping':'Stop Pumping','insert':'Insert','air.0':'Airflow: stopped','air.1':'Airflow: manual','air.2':'Airflow: shaft'}
     lang.update({'screen.jugcraft.workshop.'+k:v for k,v in labels.items()})
     for tool, names in [('axe',[STATIONS[0],'crucible_bellows']),('pickaxe',STATIONS[1:])]:

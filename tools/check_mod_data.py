@@ -604,6 +604,10 @@ def item_units(ref):
             return {metal: table[path]}
     if path.startswith("washed_") and path.endswith("_ore"):
         return {path[len("washed_"):-len("_ore")]: 9}
+    if path == "ceramic_crucible":
+        return {}
+    if path == "casting_basin":
+        return {"steel": 2 * PART_UNITS["plate"]}
     if path == "bronze_blend":
         return {"bronze": 9}
     for form, metals in COMPONENTS.items():

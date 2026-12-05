@@ -37469,5 +37469,18 @@
   "block.jugcraft.bulk_coke_oven.site": "4 wide, 4 deep, 6 high. Place at front left.",
   "block.jugcraft.bulk_coke_oven.rate": "One coke per 15 s. See Bulk furnaces in the guide.",
   "block.jugcraft.bulk_steel_foundry.site": "5 wide, 6 deep, 6 high. Place at front left.",
-  "block.jugcraft.bulk_steel_foundry.rate": "One steel per 10 s, or 5 s with oxygen. See Bulk furnaces in the guide."
+  "block.jugcraft.bulk_steel_foundry.rate": "One steel per 10 s, or 5 s with oxygen. See Bulk furnaces in the guide.",
+  "block.jugcraft.casting_basin": "Foundry Casting Basin",
+  "item.jugcraft.green_fireclay_lining": "Unfired Fireclay Lining",
+  "item.jugcraft.fired_fireclay_lining": "Fired Fireclay Lining",
+  "item.jugcraft.green_gear_mould": "Unfired Gear Mould",
+  "item.jugcraft.steel_gear_mould": "Steel Gear Mould",
+  "item.jugcraft.green_shaft_mould": "Unfired Shaft Mould",
+  "item.jugcraft.steel_shaft_mould": "Steel Shaft Mould",
+  "item.jugcraft.green_beam_mould": "Unfired Beam Mould",
+  "item.jugcraft.steel_beam_mould": "Steel Beam Mould",
+  "screen.jugcraft.workshop.status.12": "Back must touch foundry base",
+  "screen.jugcraft.workshop.status.13": "Fit fired fireclay lining",
+  "screen.jugcraft.workshop.status.14": "Fit the pictured mould",
+  "screen.jugcraft.workshop.status.15": "Check entire foundry shell"
 }

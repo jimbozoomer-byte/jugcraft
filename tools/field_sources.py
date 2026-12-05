@@ -179,12 +179,29 @@ def seasons(rows):
             ["fair_" + material], "minecraft:brush")
 
 
+def casting(rows):
+    blanks = ["fireclay_lining", "gear_mould", "shaft_mould", "beam_mould"]
+    add(rows, "Workshop", "Shape a blank", "At a Workshop Bench page to the unfired jobs. Use a workshop hammer, "
+        "four clay balls, one sand and two brick items per blank. Start with the lining and one mould.",
+        ["green_" + k for k in blanks], "workshop_bench")
+    add(rows, "Workshop", "Fire the fittings", "Select the matching job in a Small Ceramic Kiln. Fire the unfired blank "
+        "with ordinary fuel. The basin keeps the lining and mould for the next pour.",
+        ["fired_fireclay_lining"] + ["steel_" + k for k in blanks[1:]], "small_ceramic_kiln")
+    add(rows, "Workshop", "Set up the casting floor", "Craft with two steel plates, four brick blocks, a ceramic crucible "
+        "and a furnace. Place against a low side of the Bulk Steel Foundry. Face bellows into the basin.",
+        ["casting_basin"], "bulk_steel_foundry")
+    add(rows, "Workshop", "Cast steel parts", "Select the job, fit its mould and the fired lining. Add steel ingots and "
+        "fuel. Pump with the menu open or drive the bellows from behind. The foundry can make steel independently.",
+        ["steel_gear", "steel_shaft_blank", "steel_i_beam"], "casting_basin")
+
+
 def build():
     rows = []
     ores(rows)
     treasure(rows)
     seasons(rows)
     basics(rows)
+    casting(rows)
     return json.dumps(rows, ensure_ascii=False, indent=2) + "\n"
 
 

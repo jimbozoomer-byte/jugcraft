@@ -24,7 +24,7 @@ public final class HearthReview implements FabricClientGameTest {
             block.setPlacedBy(l,origin,state,null,new ItemStack(block));
         });
     }
-    private static void photo(ClientGameTestContext c,TestSingleplayerContext w,String name,double x,double y,double z,double tx,double ty,double tz){
+    static void photo(ClientGameTestContext c,TestSingleplayerContext w,String name,double x,double y,double z,double tx,double ty,double tz){
         double yaw=Math.toDegrees(Math.atan2(x-tx,tz-z));
         double pitch=Math.toDegrees(Math.atan2(y+1.62-ty,Math.hypot(tx-x,tz-z)));
         w.getServer().runCommand("tp @p "+x+" "+y+" "+z+" "+yaw+" "+pitch);

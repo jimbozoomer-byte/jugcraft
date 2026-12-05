@@ -50,13 +50,28 @@
     "title": "Double the steel line",
     "shortTitle": "Bulk furnaces",
     "goal": "",
-    "next": "alloys",
+    "next": "casting",
     "intro": "Upgrade after your first steel. Empty each machine before lifting it. Both bulk versions keep their recipes and side controls. Leave six blocks clear overhead including the floor placement block.",
     "steps": [
       {"title": "Rebuild the oven", "item": "jugcraft:bulk_coke_oven", "read": "map/coke_oven", "text": "Centre the ordinary oven between two blast furnaces. Put an iron plate above and below, with brick blocks in the corners. Mark a four by four floor. Place at the front left facing into the space."},
       {"title": "Stock the line", "item": "jugcraft:coke", "read": "map/coke_oven", "text": "One coal gives one coke every 15 seconds at normal tick speed. Two bulk ovens can keep up with a steady foundry. Watch the inspection port go dark when it runs out."},
       {"title": "Build the casting floor", "item": "jugcraft:bulk_steel_foundry", "read": "map/steel_foundry", "text": "Put the foundry between two blast furnaces. Top row of steel block, hopper, steel block. Bottom row of bricks, steel block, bricks. Reserve five across by six deep. Place at the front left."},
       {"title": "Time a pour", "item": "jugcraft:steel_ingot", "read": "book/Steel/Steel Foundry", "text": "Supply iron and coke. Steel takes ten seconds, or five with 400 mB of oxygen per ingot. Pipe into a configured input. Watch the hot channel and blower. Three bulk ovens match a boosted line."}
+    ]
+  },
+  {
+    "id": "casting",
+    "route": "technology",
+    "title": "Cast parts at the foundry",
+    "shortTitle": "Steel casting",
+    "goal": "",
+    "next": "alloys",
+    "intro": "Skip the plate step for repeat parts. Pay the usual steel cost plus fuel. Start by hand and add a shaft later. This branch is optional.",
+    "steps": [
+      {"title": "Mount the basin", "item": "jugcraft:casting_basin", "read": "map/steel_foundry", "text": "Click a side of the bottom row of a Bulk Steel Foundry with the basin. Keep the whole foundry loaded. Bring finished steel to the basin. It has its own fuel and stock slots."},
+      {"title": "Shape and fire", "item": "jugcraft:green_gear_mould", "read": "map/workshop_bench", "text": "Page through the bench jobs. Hammer four clay balls, sand and two bricks per blank. Make one lining and one mould. Fire both in a Small Ceramic Kiln and fit them in the basin."},
+      {"title": "Supply the air", "item": "jugcraft:crucible_bellows", "read": "book/Starter workshop/From clay to alloys", "text": "Aim the narrow end of the bellows into the basin. Add furnace fuel and four steel ingots. Select Steel Gear. Start Pumping and keep the window open, or supply eight KE each tick behind the bellows."},
+      {"title": "Cast other shapes", "item": "jugcraft:steel_i_beam", "read": "map/steel_foundry", "text": "A gear takes eight seconds. With a shaft mould, two ingots give two blanks. With a beam mould, seven give six beams. Clear the output before changing jobs. Cancel returns reserved metal."}
     ]
   },
   {
