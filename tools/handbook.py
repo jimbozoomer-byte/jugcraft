@@ -1305,4 +1305,8 @@ def build():
     chapters.append(railway_station.chapter())
     import starfall
     chapters.append(starfall.chapter())
+    import citadel
+    chapters.append(citadel.chapter())
+    import millworks
+    chapters.append(millworks.chapter())
     return {"chapters": chapters}

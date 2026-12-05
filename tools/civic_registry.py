@@ -72,6 +72,8 @@ YEAR_ROUND_BLOCKS = {
 YEAR_ROUND_BLOCKS.update("ice_race_"+k for k in ice_circuit.STRIPS)
 YEAR_ROUND_BLOCKS.update("krampus_"+k for k in krampus_data.TILES | krampus_data.gifts.PIECES)
 YEAR_ROUND_BLOCKS.update(winter_fair.names())
+import builders_yard
+YEAR_ROUND_BLOCKS.update(builders_yard.names())
 import starfall
 YEAR_ROUND_BLOCKS.update(starfall.names())
 import railway_station

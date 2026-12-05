@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:spruce_stairs",
+    "minecraft:white_carpet",
+    "jugcraft:citadel_stud"
+  ],
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "result": {
+    "id": "jugcraft:citadel_chair",
+    "count": 1
+  }
+}

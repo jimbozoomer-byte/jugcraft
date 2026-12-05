@@ -1,0 +1,214 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "millworks_board_cast": "jugcraft:block/home/millworks_board_cast",
+    "millworks_tie_cast": "jugcraft:block/home/millworks_tie_cast",
+    "particle": "jugcraft:block/home/millworks_board_cast"
+  },
+  "elements": [
+    {
+      "from": [
+        2.0,
+        0,
+        2.0
+      ],
+      "to": [
+        14.0,
+        8,
+        14.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#millworks_board_cast",
+          "uv": [
+            2.0,
+            8,
+            14.0,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#millworks_board_cast",
+          "uv": [
+            2.0,
+            8,
+            14.0,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#millworks_board_cast",
+          "uv": [
+            2.0,
+            8,
+            14.0,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#millworks_board_cast",
+          "uv": [
+            2.0,
+            8,
+            14.0,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#millworks_board_cast",
+          "uv": [
+            2.0,
+            2.0,
+            14.0,
+            14.0
+          ]
+        },
+        "down": {
+          "texture": "#millworks_board_cast",
+          "uv": [
+            2.0,
+            2.0,
+            14.0,
+            14.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1.0,
+        8,
+        1.0
+      ],
+      "to": [
+        15.0,
+        12,
+        15.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#millworks_board_cast",
+          "uv": [
+            1.0,
+            4,
+            15.0,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#millworks_board_cast",
+          "uv": [
+            1.0,
+            4,
+            15.0,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#millworks_board_cast",
+          "uv": [
+            1.0,
+            4,
+            15.0,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#millworks_board_cast",
+          "uv": [
+            1.0,
+            4,
+            15.0,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#millworks_board_cast",
+          "uv": [
+            1.0,
+            1.0,
+            15.0,
+            15.0
+          ]
+        },
+        "down": {
+          "texture": "#millworks_board_cast",
+          "uv": [
+            1.0,
+            1.0,
+            15.0,
+            15.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0.0,
+        12,
+        0.0
+      ],
+      "to": [
+        16.0,
+        16,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#millworks_tie_cast",
+          "uv": [
+            0.0,
+            0,
+            16.0,
+            4
+          ]
+        },
+        "south": {
+          "texture": "#millworks_tie_cast",
+          "uv": [
+            0.0,
+            0,
+            16.0,
+            4
+          ]
+        },
+        "west": {
+          "texture": "#millworks_tie_cast",
+          "uv": [
+            0.0,
+            0,
+            16.0,
+            4
+          ]
+        },
+        "east": {
+          "texture": "#millworks_tie_cast",
+          "uv": [
+            0.0,
+            0,
+            16.0,
+            4
+          ]
+        },
+        "up": {
+          "texture": "#millworks_tie_cast",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#millworks_tie_cast",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        }
+      }
+    }
+  ]
+}

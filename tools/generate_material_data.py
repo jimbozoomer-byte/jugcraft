@@ -2078,6 +2078,8 @@ def main():
     field_journal.generate(write, ASSETS, RES / "data/jugcraft")
     import winter_fair
     winter_fair.generate(write, ASSETS, RES / "data/jugcraft")
+    import builders_yard
+    builders_yard.generate(write, ASSETS, RES / "data/jugcraft")
     import railway_station
     railway_station.generate(write, ASSETS, RES / "data/jugcraft")
     import sweeping_rail

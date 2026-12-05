@@ -82,6 +82,10 @@ public final class CreativeCatalog {
                 for (Group group : groups) if (group.terms.contains(part)) family = part;
             }
             StringBuilder keys = new StringBuilder(text);
+            if (path.startsWith("citadel_") || path.startsWith("millworks_")) {
+                groups.add(Group.BUILD);
+                keys.append(path.startsWith("citadel_") ? " castle medieval keep fortress abbey heraldry" : " industrial factory workshop warehouse base");
+            }
             if (path.startsWith("fair_")) {
                 keys.append(" county fair animal show farm livestock star bred");
                 groups.add(Group.GARDEN);

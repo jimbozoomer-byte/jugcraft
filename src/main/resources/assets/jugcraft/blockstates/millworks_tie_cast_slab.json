@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=double": {
+      "model": "jugcraft:block/millworks_tie_cast"
+    },
+    "type=bottom": {
+      "model": "jugcraft:block/millworks_tie_cast_slab"
+    },
+    "type=top": {
+      "model": "jugcraft:block/millworks_tie_cast_slab_top"
+    }
+  }
+}

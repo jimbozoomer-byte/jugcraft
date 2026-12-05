@@ -22,7 +22,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.*;
 
 /** Retracting columns retain their occupied cells, never overwrite new builds. */
-final class OwnerGarageDoor extends HorizontalDirectionalBlock {
+public final class OwnerGarageDoor extends HorizontalDirectionalBlock {
     enum Part implements StringRepresentable {
         TOP, MIDDLE;
         @Override public String getSerializedName() { return name().toLowerCase(Locale.ROOT); }
@@ -30,7 +30,7 @@ final class OwnerGarageDoor extends HorizontalDirectionalBlock {
     static final EnumProperty<Part> PART = EnumProperty.create("part", Part.class);
     static final BooleanProperty OPEN = BlockStateProperties.OPEN, POWERED = BlockStateProperties.POWERED;
     static final int MAX_HEIGHT = 16, MAX_COLUMNS = 16;
-    OwnerGarageDoor(Properties properties) {
+    public OwnerGarageDoor(Properties properties) {
         super(properties.pushReaction(PushReaction.IMMOVEABLE));
         registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH).setValue(PART, Part.TOP)
             .setValue(OPEN, false).setValue(POWERED, false));

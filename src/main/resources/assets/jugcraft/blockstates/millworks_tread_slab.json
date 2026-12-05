@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=double": {
+      "model": "jugcraft:block/millworks_tread"
+    },
+    "type=bottom": {
+      "model": "jugcraft:block/millworks_tread_slab"
+    },
+    "type=top": {
+      "model": "jugcraft:block/millworks_tread_slab_top"
+    }
+  }
+}

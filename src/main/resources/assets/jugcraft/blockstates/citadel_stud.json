@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/citadel_stud",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "jugcraft:block/citadel_stud",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/citadel_stud",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/citadel_stud",
+      "y": 270
+    }
+  }
+}

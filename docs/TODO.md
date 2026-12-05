@@ -3,8 +3,8 @@
 ## December 5 — Factories, castles and the deeper Meridian
 
 - [ ] Review overlapping industrial machines. Simplify duplicate steps, keep existing worlds usable, and connect equipment wherever the inputs, outputs and power systems make sense. Make each machine's job, connections and stalled states clear in the guide, interface and model.
-- [ ] Expand factory and base construction with matching stone, concrete and cement, steel, brick, structural trim and working details.
-- [ ] Build an 80-piece medieval castle set with believable masonry, roofs, gatehouses, hall furnishings and decorative details. Check scale and joins in a built castle.
+- [x] [Millworks](features/builders-yard.md#the-mill) adds 120 factory and base pieces, including working shutters, meters and shift signals.
+- [x] [Citadel](features/builders-yard.md#the-three-banners) adds 80 medieval pieces. The gatehouse and great hall exercise joined standards, tables, windows and the portcullis.
 - [ ] Extend the Clockwork Elf encounter into a deeper, stranger realm. Make the inhabitants huge and unsettling. Keep them peaceful even when approached or provoked.
 - [ ] Give more fictional in-game effects distinct uses, discoveries and encounters. Plan additional experiences that feel different from ordinary status bonuses.
 

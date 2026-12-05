@@ -72,6 +72,8 @@ JUGCRAFT_PANES += sorted(NEWEST_CONNECTIONS["pane"] | NEWEST_CONNECTIONS["bars"]
 DIAGONAL_WALL = "diagonal_{}"
 
 
+import builders_yard
+JUGCRAFT_WALLS += sorted(k for k in builders_yard.names() if k.endswith("_wall"))
 JUGCRAFT_WALLS += ["bluebell_porcelain_wall", "chocolate_shop_milk_wall", "chocolate_shop_dark_wall", "chocolate_shop_white_wall"]
 
 

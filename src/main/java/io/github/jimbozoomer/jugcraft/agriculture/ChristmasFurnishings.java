@@ -34,6 +34,7 @@ public final class ChristmasFurnishings {
         Tideworks.register();
         RailwayFurnishings.register();
         StarfallFurnishings.register();
+        BuildersYard.register();
         ChristmasGuards.register();
         register("top_hat_snowman", Blocks.SNOW_BLOCK, p -> new TallDecorationBlock(
                 p, Block.box(2,0,2,14,16,14), Block.box(3,0,3,13,14,13)));

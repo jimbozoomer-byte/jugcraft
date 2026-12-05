@@ -1,0 +1,28 @@
+# Citadel and Millworks
+
+OpenAI Codex (GPT-6), local development.
+
+Search Creative for **Citadel** or **Millworks**, or open the Field Guide and look up the gatehouse or the production line. Both collections use ordinary items. Each piece has a crafting recipe. A stonecutter also cuts stairs, slabs and walls. Diagonal walls, joined edges and open doors cost no extra inventory slots.
+
+## The Three Banners
+
+There are 80 Citadel pieces. Start with stone bricks, calcite and stone for Highkeep Ashlar. Mix in Mortared Flint sparingly. Use the darker Storm Basalt at the foot and pale Abbey Limestone to mark floors. Step blue shingles or wine pantiles up both sides of an odd span, then run the matching ridge down the centre.
+
+* Leave three lanes through a gatehouse. Place a Lifting Portcullis in each lane on solid ground. Touch one to raise all adjoining unpowered lanes on that axis, up to 16. Aim at the overhead rail to lower them. A powered section separates manual groups. For a redstone entrance, power each lane. The arch pieces above are trim.
+* Choose the Hart, Swan or Sun. Stack the same standard facing the same way for a single long hanging. Break out a middle panel to restore the pole and fringe on the two shorter pieces. Repeat the crest in glass and down the aisle.
+* Face all the trestles the same way. The end supports move as the table grows. Use an empty hand to sit. Place the throne crest above the seat. The feast is a permanent display. A coffer stores items. Play different notes across the harp or lute and ring the bell by hand.
+
+## The mill
+
+There are 120 Millworks pieces. Eighteen material families cover dressed stone, cement and concrete, fired and glazed brick, and steel. Each has slabs, stairs and walls. The other 48 pieces fit out the building.
+
+* Space piers four blocks apart for three lights of glazing. Matching windows lose internal borders horizontally and vertically, even when installed from opposite sides. Add arch ends and a centre course. Use trusses inside and sawtooth monitors along the roof. Vents, drains, drawings and cable drums are decorative.
+* Attach a shutter at the **top** of each empty lane above a finished floor. Allow up to 16 blocks of height. Use adjoining columns together by hand or control them with redstone. Recover the top piece to move one. Leave room beside the entrance for bollards and mark the route with opposite stripes.
+* Put a meter directly against the face you want to read, dial outward. JE needs a readable energy port. Fluid needs a compatible tank. Stock needs a container with a comparator reading. A dash means there is no readable connection. An empty connected store reads zero. Use the dial for more detail.
+* The meter samples once per second while loaded. A comparator behind its output face reads 0–15. Feed the signal to a shift beacon or the bell, which rings once when power arrives. No inventory, energy or fluid moves through a meter. Lockers and parts drawers provide storage.
+
+## Maintaining the collections
+
+Edit the geometry and patterns in `tools/citadel.py`, `tools/millworks.py` and `tools/yard_surfaces.py`. Shared generation in `tools/builders_yard.py` writes the registration table, states, models, loot, recipes and unlocks. Use the regular material generator for the complete pack. Keep the existing item names stable. The Citadel recipes follow the agriculture furnishings switch, and Millworks recipes follow machines.
+
+Run `YardGameTests` for live recipe resolution, drops, joining and splitting, gates, storage, tools and controls. Run `YardClientTests` for baked states and the three sample scenes. The latter writes `yard-gate.txt`, `yard-hall.txt` and `yard-factory.txt` to the isolated test directory. Each line gives local X, height above floor, Z and block state. These are cutaway building examples. Add foundations and surrounding terrain to fit your site. Containers and instrument readings are examples. The lists carry no inventories or player data.
