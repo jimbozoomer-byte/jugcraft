@@ -5693,6 +5693,14 @@
     "jugcraft:reverie_star_field_lantern",
     "jugcraft:reverie_polar_veil_lantern",
     "jugcraft:reverie_rain_garden_lantern",
-    "jugcraft:reverie_storm_front_lantern"
+    "jugcraft:reverie_storm_front_lantern",
+    "jugcraft:reverie_tide_basin",
+    "jugcraft:reverie_tide_crown",
+    "jugcraft:reverie_ray_mosaic",
+    "jugcraft:reverie_whale_mosaic",
+    "jugcraft:reverie_jelly_mosaic",
+    "jugcraft:reverie_nautilus_mosaic",
+    "jugcraft:reverie_horse_mosaic",
+    "jugcraft:reverie_turtle_mosaic"
   ]
 }

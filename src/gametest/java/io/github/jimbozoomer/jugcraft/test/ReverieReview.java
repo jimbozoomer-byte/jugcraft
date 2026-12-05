@@ -15,8 +15,8 @@ import net.minecraft.world.level.levelgen.presets.WorldPresets;
 public final class ReverieReview implements FabricClientGameTest {
     private static final BlockPos P=new BlockPos(0,101,0);
     private static final String[] ORDERS={"LMF","LFM","MLF","MFL","FLM","FML"};
-    private static void check(boolean ok,String why) { if (!ok) throw new AssertionError(why); }
-    private static void stage(ServerLevel l) {
+    static void check(boolean ok,String why) { if (!ok) throw new AssertionError(why); }
+    static void stage(ServerLevel l) {
         // A small open courtyard, with nothing between the player and the study.
         for(int x=-16;x<=16;x++) for(int z=-14;z<=12;z++) {
             var pos=P.offset(x,-1,z);
@@ -36,14 +36,14 @@ public final class ReverieReview implements FabricClientGameTest {
             }
         }
     }
-    private static void place(ServerLevel l,BlockPos pos,Block b) {
+    static void place(ServerLevel l,BlockPos pos,Block b) {
         l.setBlockAndUpdate(pos,b.defaultBlockState().setValue(FacingDecorationBlock.FACING,Direction.NORTH));
     }
-    private static void stand(ServerPlayer p) {
+    static void stand(ServerPlayer p) {
         p.snapTo(.5,101,-2.5,0,20);
         p.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
     }
-    private static void shot(ClientGameTestContext c,TestSingleplayerContext w,String name,String view) {
+    static void shot(ClientGameTestContext c,TestSingleplayerContext w,String name,String view) {
         w.getServer().runCommand("tp @p "+view);
         c.waitTicks(10);
         w.getConnection().waitForChunksRender();
@@ -71,7 +71,7 @@ public final class ReverieReview implements FabricClientGameTest {
         }
     }
 
-    private static void choir(ClientGameTestContext c,TestSingleplayerContext w) {
+    static void choir(ClientGameTestContext c,TestSingleplayerContext w) {
         w.getServer().runOnServer(server->{
             var p=server.getPlayerList().getPlayers().getFirst();
             stand(p);
@@ -108,7 +108,7 @@ public final class ReverieReview implements FabricClientGameTest {
         shot(c,w,"chimes","0 101 -2.6 0 20");
     }
 
-    private static void lights(ClientGameTestContext c,TestSingleplayerContext w) {
+    static void lights(ClientGameTestContext c,TestSingleplayerContext w) {
         w.getServer().runOnServer(server->{
             var p=server.getPlayerList().getPlayers().getFirst();
             for (int i=-4;i<=4;i++) p.level().removeBlock(P.east(i),false);
@@ -140,7 +140,7 @@ public final class ReverieReview implements FabricClientGameTest {
         shot(c,w,"lanterns","0.5 101 -2.5 0 7");
     }
 
-    private static void index(ClientGameTestContext c,TestSingleplayerContext w) {
+    static void index(ClientGameTestContext c,TestSingleplayerContext w) {
         w.getServer().runOnServer(server->{
             var p=server.getPlayerList().getPlayers().getFirst();
             var book=DreamStudies.folio(p);
@@ -166,7 +166,7 @@ public final class ReverieReview implements FabricClientGameTest {
         c.runOnClient(mc->mc.gui.screen().onClose());
     }
 
-    private static void weave(ClientGameTestContext c,TestSingleplayerContext w) {
+    static void weave(ClientGameTestContext c,TestSingleplayerContext w) {
         w.getServer().runOnServer(server->{
             var p=server.getPlayerList().getPlayers().getFirst();
             var l=p.level();

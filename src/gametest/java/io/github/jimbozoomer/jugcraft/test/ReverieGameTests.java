@@ -26,7 +26,7 @@ public final class ReverieGameTests {
         p.gameMode.useItemOn(p,p.level(),p.getMainHandItem(),InteractionHand.MAIN_HAND,hit);
     }
     static Item canvas() { return PsychedelicPharmacy.item("study_canvas"); }
-    private static ServerPlayer place(GameTestHelper h,BlockPos pos,Block b,Direction facing) {
+    static ServerPlayer place(GameTestHelper h,BlockPos pos,Block b,Direction facing) {
         var p=TestPlayers.survivor(h);
         h.getLevel().setBlockAndUpdate(pos,b.defaultBlockState().setValue(FacingDecorationBlock.FACING,facing));
         var feet=Vec3.atBottomCenterOf(pos.relative(facing,2));

@@ -199,6 +199,15 @@ def handbook_pages():
     ]}, {'title': 'Weave your own tiles', 'icon': 'minecraft:loom', 'text': [
         'During Pattern Sight or deeper, lay nine wool blocks in a square touching the back of a Folding Loom at loom height. The far left becomes the first corner. Mirrors fill the rest. Hold a feather off hand for a pinwheel.',
         'One canvas prints eight matching panels for walls, ceilings or floors. The wool stays. Copy later with a panel off hand and a canvas in your main hand. Copies need no vision or folio.',
+    ]}, {'title': 'The paper theatre', 'icon': 'jugcraft:reverie_shadow_theatre', 'text': [
+        'Open More studies in a Dream Folio. Pick a face, body and tail. Stand in front of a Shadow Theatre and set the three puppets at its height in the row behind it, left to right. Count the brass dots along their bases.',
+        'With Dream Sight and your book, try the play empty-handed. Print with a canvas. Use the lantern anywhere to show or close the play. The folio can find your next missing cast.',
+    ]}, {'title': 'A second shore', 'icon': 'jugcraft:reverie_tide_basin', 'text': [
+        'Stand a Low Water Basin on sand, dried kelp, amethyst, prismarine, clay or moss. Put a water source behind it at bowl height. The folio follows the Overworld sun and counts down to low water twice a day.',
+        'Bring Dream Sight and a folio. Try empty-handed. A canvas prints eight shell tiles. Use a tile to see its guide again. Replace the water with a row of all six different tiles to print the Crown of Tides.',
+    ]}, {'title': 'Mirror duets', 'icon': 'jugcraft:reverie_duet_stand', 'text': [
+        'Open the stand empty-handed with a folio. With Dream Sight, choose a tune and invite a friend or take the solo echo. A friend opens that same stand with their own book and accepts. Only the leader needs sight to start.',
+        'Follow the numbered keys. There is no beat timer. Finish together and both books learn the tune. Close early to stop. You can return later with the book and one canvas per music box. Use a box or switch on redstone for a performance.',
     ]}, {'title': 'Meridian Market', 'icon': 'jugcraft:dream_folio', 'text': [
         'Earn an Oneiric Imprint in Reverie. Craft a Dream Dial with a clock, amethyst above, the imprint below and brass ingots at the sides.',
         'Use it on solid Overworld ground during Clockwork vision. You have up to three minutes. Take amethyst, emeralds and spare imprints to the three shops.',

@@ -13,6 +13,21 @@ public final class ReverieIndex {
     public static int marks(ItemStack book) {
         return book.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getIntOr(MARKS,0)&65535;
     }
+    public static int songs(ItemStack book) {
+        return book.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getIntOr("reverie_songs",0)&63;
+    }
+    static void teach(ItemStack book,int song) {
+        if (!book.is(DreamStudies.FOLIO)) return;
+        int bits=songs(book)|(1<<song);
+        CustomData.update(DataComponents.CUSTOM_DATA,book,t->t.putInt("reverie_songs",bits));
+    }
+    public static int tides(ItemStack book) {
+        return book.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getIntOr("reverie_tides",0)&127;
+    }
+    public static int plays(ItemStack book) {
+        return book.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag()
+                .getIntOr("reverie_plays",0)&((1<<ShadowTheatre.PLAYS)-1);
+    }
     public static long[] swatches(ItemStack book) {
         long[] all=book.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag()
                 .getLongArray(SWATCHES).orElseGet(()->new long[0]);
@@ -20,7 +35,13 @@ public final class ReverieIndex {
     }
     static void note(ItemStack book,int kind,long design) {
         if (!book.is(DreamStudies.FOLIO)) return;
-        if (kind==ReverieScene.WEAVE) {
+        if (kind==ReverieScene.TIDE) {
+            int bits=tides(book)|(1<<(int)design);
+            CustomData.update(DataComponents.CUSTOM_DATA,book,t->t.putInt("reverie_tides",bits));
+        } else if (kind==ReverieScene.THEATRE) {
+            int bits=plays(book)|(1<<(int)design);
+            CustomData.update(DataComponents.CUSTOM_DATA,book,t->t.putInt("reverie_plays",bits));
+        } else if (kind==ReverieScene.WEAVE) {
             var prior=Arrays.stream(swatches(book)).filter(v->v!=design).limit(7);
             var next=java.util.stream.LongStream.concat(java.util.stream.LongStream.of(design),prior).toArray();
             CustomData.update(DataComponents.CUSTOM_DATA,book,t->t.putLongArray(SWATCHES,next));

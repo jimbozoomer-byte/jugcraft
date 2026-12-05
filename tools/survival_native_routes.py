@@ -80,6 +80,18 @@ def extend(root, edge, evidence, items):
               'complete_authorized_overworld_dream_lesson')
     import reverie_workshop as workshop
     for name in sorted(workshop.LABELS.keys()-workshop.RECIPES.keys()):
+        if name.endswith('_music_box'):
+            route(java+'pharmacology/DreamDuet.java',['dream_folio','study_canvas','reverie_duet_stand','psilocybin'],['reverie_'+name],'reverie_'+name)
+            continue
+        if name in workshop.tides.LABELS:
+            materials=(['reverie_'+k+'_mosaic' for k in workshop.tides.KIN] if name=='tide_crown'
+                       else ['minecraft:water_bucket','minecraft:'+workshop.tides.BASES[workshop.tides.KIN.index(name[:-7])].lower().replace(' ','_')])
+            route(java+'pharmacology/DreamWorkshop.java',['dream_folio','study_canvas','reverie_tide_basin','psilocybin',*materials],['reverie_'+name],'reverie_'+name)
+            continue
+        if name.endswith('_silk'):
+            pieces=['reverie_'+p+'_puppet' for p in name.split('_')[:3]]
+            route(java+'pharmacology/DreamWorkshop.java',['dream_folio','study_canvas','reverie_shadow_theatre','psilocybin',*pieces],['reverie_'+name],'reverie_'+name)
+            continue
         station,vision=('folding_loom','lsd') if name=='folded_weave' else ('sky_prism','mescaline') if name.endswith('_lantern') else ('listening_stump','psilocybin')
         route(java+'pharmacology/DreamWorkshop.java',['dream_folio','study_canvas','reverie_'+station,vision],['reverie_'+name],'reverie_'+name)
     import meridian_data as meridian

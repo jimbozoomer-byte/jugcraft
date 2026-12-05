@@ -22,7 +22,7 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.phys.*;
 
-/** Three opt-in studies. Read a small arrangement, preview privately, print only on use with a canvas. */
+/** Opt-in studies. Read a small arrangement, preview privately, print only on use with a canvas. */
 public final class DreamWorkshop {
     private DreamWorkshop() {}
     public static final List<String> VOICES=List.of("morel","bonnet","chanterelle","inkcap","oyster","puffball");
@@ -41,13 +41,17 @@ public final class DreamWorkshop {
         for (String name:VOICES) block(name+"_chime",Blocks.OAK_PLANKS,6,p->new ChoirChime(p,VOICES.indexOf(name)));
         for (String name:SKIES) block(name+"_lantern",Blocks.GOLD_BLOCK,13,
                 p->new Station(p,new double[]{2,0,2,14,16,14},ReverieScene.SKY,SKIES.indexOf(name)));
+        ShadowTheatre.register();
+        TideBasin.register();
+        DreamDuet.register();
         ReverieScene.register();
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(out->blocks.values().forEach(b->out.accept(b.asItem())));
     }
-    private static Block block(String name,Block parent,int light,java.util.function.Function<BlockBehaviour.Properties,Block> make) {
+    static Block block(String name,Block parent,int light,java.util.function.Function<BlockBehaviour.Properties,Block> make) {
         var id=Jugcraft.id("reverie_"+name);
         var key=ResourceKey.create(Registries.BLOCK,id);
-        var props=BlockBehaviour.Properties.ofFullCopy(parent).noOcclusion().lightLevel(s->light).setId(key);
+        var props=BlockBehaviour.Properties.ofFullCopy(parent).lightLevel(s->light).setId(key);
+        if (!name.endsWith("_mosaic")) props.noOcclusion();
         if (name.equals("folded_weave")) props.noCollision();
         var b=Registry.register(BuiltInRegistries.BLOCK,key,make.apply(props));
         var item=new Item.Properties().setId(ResourceKey.create(Registries.ITEM,id)).useBlockDescriptionPrefix();
@@ -58,7 +62,7 @@ public final class DreamWorkshop {
     public static Component text(String key,Object... values) {
         return Component.translatable("message.jugcraft.reverie."+key,values);
     }
-    private static InteractionResult say(ServerPlayer p,String key,Object... values) {
+    static InteractionResult say(ServerPlayer p,String key,Object... values) {
         p.sendSystemMessage(text(key,values));
         return InteractionResult.SUCCESS;
     }
@@ -96,7 +100,7 @@ public final class DreamWorkshop {
         return snow?4:coast?3:desert?2:1;
     }
 
-    private static boolean reach(ServerPlayer p,BlockPos pos) {
+    static boolean reach(ServerPlayer p,BlockPos pos) {
         if (!p.isAlive() || p.isSpectator() || Authority.isStandIn(p) || !p.isWithinBlockInteractionRange(pos,0)
                 || p.getEyePosition().distanceToSqr(Vec3.atCenterOf(pos))>36) return false;
         var world=p.level();
@@ -108,13 +112,15 @@ public final class DreamWorkshop {
         return hit.getType()==HitResult.Type.BLOCK && hit.getBlockPos().equals(pos);
     }
 
-    private static final class Station extends FacingDecorationBlock {
+    static final class Station extends FacingDecorationBlock {
         private final int kind,plate;
         Station(Properties props,double[] shape,int kind,int plate) { super(props,shape);this.kind=kind;this.plate=plate; }
         @Override protected InteractionResult useWithoutItem(BlockState state,Level l,BlockPos pos,Player who,BlockHitResult hit) {
             return who instanceof ServerPlayer p?use(p,pos,state,ItemStack.EMPTY):InteractionResult.SUCCESS;
         }
         @Override protected InteractionResult useItemOn(ItemStack held,BlockState state,Level l,BlockPos pos,Player who,InteractionHand hand,BlockHitResult hit) {
+            // A held building block must be able to extend a frieze without opening the replay.
+            if (held.getItem() instanceof BlockItem) return InteractionResult.PASS;
             if (hand!=InteractionHand.MAIN_HAND || (!held.isEmpty() && !held.is(PsychedelicPharmacy.item("study_canvas"))))
                 return super.useItemOn(held,state,l,pos,who,hand,hit);
             return who instanceof ServerPlayer p?use(p,pos,state,held):InteractionResult.SUCCESS;
@@ -125,7 +131,7 @@ public final class DreamWorkshop {
                     || !RateGate.allow(p,"reverie_stage",3)) return InteractionResult.FAIL;
             Direction front=state.getValue(FACING);
             if (plate>=0) {
-                new ReverieScene(pos,front,ReverieScene.REPLAY,plate).show(p);
+                new ReverieScene(pos,front,kind==ReverieScene.SKY?ReverieScene.REPLAY:kind,plate).show(p);
                 return InteractionResult.SUCCESS;
             }
             if (!JugcraftConfig.isFeatureEnabled("agriculture") || !DreamStudies.available(p)
@@ -135,7 +141,7 @@ public final class DreamWorkshop {
             if (!copy) {
                 if (DreamStudies.folio(p).isEmpty()) return say(p,"folio");
                 int sight=PsychedelicPharmacy.sight(p);
-                if (kind==ReverieScene.CHOIR && sight<1) return say(p,"sight");
+                if ((kind==ReverieScene.CHOIR || kind==ReverieScene.THEATRE || kind==ReverieScene.TIDE) && sight<1) return say(p,"sight");
                 if (kind==ReverieScene.SKY && !Pharmacology.activeProfile(p,PsychedelicPharmacy.MESCALINE)) return say(p,"resonance");
                 if (kind==ReverieScene.WEAVE && sight<2) return say(p,"pattern");
             }
@@ -151,6 +157,18 @@ public final class DreamWorkshop {
                 if (n<0) return say(p,"roof");
                 design=n;
                 reward=new ItemStack(blocks.get(SKIES.get(n)+"_lantern"));
+            } else if (kind==ReverieScene.TIDE) {
+                int n=TideBasin.read(p.level(),pos,front);
+                if (n<0) return say(p,n==TideBasin.NO_BED?"tide_base":n==TideBasin.PARTIAL?"tide_row":"tide_water");
+                long time=p.level().getOverworldClockTime();
+                if (!TideBasin.open(time)) return say(p,"tide_wait",TideBasin.remaining(time));
+                design=n;
+                reward=new ItemStack(TideBasin.prize(n),n==TideBasin.CROWN?1:8);
+            } else if (kind==ReverieScene.THEATRE) {
+                int n=ShadowTheatre.read(p.level(),pos,front);
+                if (n<0) return say(p,"cast");
+                design=n;
+                reward=new ItemStack(ShadowTheatre.lantern(n));
             } else {
                 design=copy?FoldedWeave.pattern(off):FoldedWeave.read(p.level(),pos,front,off.is(Items.FEATHER));
                 if (design<0) return say(p,"wool");
@@ -163,21 +181,7 @@ public final class DreamWorkshop {
             if (!room(p,reward)) return say(p,"room");
             var name=reward.getHoverName();
             int count=reward.getCount();
-            // Ordinary add prefers the off-hand master. Fill exactly the storage checked
-            // by room(), including an eight-panel order split across two partial stacks.
-            var inv=p.getInventory();
-            for (int pass=0;pass<2 && !reward.isEmpty();pass++) {
-                for (int i=0;i<36 && !reward.isEmpty();i++) {
-                    var s=inv.getItem(i);
-                    if (pass==0 ? !s.isEmpty() && ItemStack.isSameItemSameComponents(s,reward)
-                            && s.getCount()<s.getMaxStackSize() : s.isEmpty()) {
-                        int n=Math.min(reward.getCount(),s.isEmpty()?reward.getMaxStackSize():s.getMaxStackSize()-s.getCount());
-                        inv.setItem(i,reward.copyWithCount(s.getCount()+n));
-                        reward.shrink(n);
-                    }
-                }
-            }
-            held.consume(1,p);
+            deliver(p,reward,held);
             ReverieIndex.note(DreamStudies.folio(p),kind,design);
             p.getInventory().setChanged();
             p.sendOverlayMessage(text("printed",count,name));
@@ -185,9 +189,28 @@ public final class DreamWorkshop {
         }
     }
 
+    static void deliver(ServerPlayer p,ItemStack reward,ItemStack held) {
+        // Ordinary add prefers the off-hand master. Fill exactly the storage checked
+        // by room(), including an eight-panel order split across two partial stacks.
+        var inv=p.getInventory();
+        for (int pass=0;pass<2 && !reward.isEmpty();pass++) {
+            for (int i=0;i<36 && !reward.isEmpty();i++) {
+                var s=inv.getItem(i);
+                if (pass==0 ? !s.isEmpty() && ItemStack.isSameItemSameComponents(s,reward)
+                        && s.getCount()<s.getMaxStackSize() : s.isEmpty()) {
+                    int n=Math.min(reward.getCount(),s.isEmpty()?reward.getMaxStackSize():s.getMaxStackSize()-s.getCount());
+                    inv.setItem(i,reward.copyWithCount(s.getCount()+n));
+                    reward.shrink(n);
+                }
+            }
+        }
+        held.consume(1,p);
+        p.getInventory().setChanged();
+    }
+
     // Preflight the complete batch. Inventory.add can split a stack before returning false
     // or silently discard creative overflow. Keep the canvas untouched on shortage.
-    private static boolean room(ServerPlayer p,ItemStack reward) {
+    static boolean room(ServerPlayer p,ItemStack reward) {
         int space=0;
         for (int i=0;i<36;i++) {
             ItemStack s=p.getInventory().getItem(i);

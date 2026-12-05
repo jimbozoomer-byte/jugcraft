@@ -12,7 +12,7 @@
 - [x] [Three optional building templates](examples/three-buildings/README.md) include complete exteriors, a climbable loft and working entrances. All three passed local import and placement checks.
 - [x] Fixed the Classic Machines gas holder and fracking rig model load errors. The art audit now rejects cuboids without faces.
 - [x] [The Thirteenth Hour](features/meridian.md#the-thirteenth-hour) opens below the existing market. Three towering peaceful keepers, personal puzzles, a mirrored skyline and 15 placeable instruments and inlays.
-- [x] [Reverie Workshop](features/reverie-workshop.md) adds three playable studies, an illustrated folio and 20 placeables. Tide memories, shadow theatre and duets remain ideas.
+- [x] [Reverie Workshop](features/reverie-workshop.md) adds six playable studies and 72 placeables. The second half adds 27 paper plays, a tide collection and six duets for two people or a solo echo. Check the sound mix with players before release.
 
 ## December 4 — Field guide, farms, tide power and travel
 
@@ -456,7 +456,7 @@ Owner authorized publishing this update on October 31 with unfinished work kept 
 - [x] **Original-model geometry review.** The [708 historical candidates](reports/newest-original-art-oct31.json) were narrowed to 48 assembly seams after the overlap repairs. Source-specific checks now cover those openings. [Current audit and limits](features/dec03-model-repairs.md).
 - [ ] **P1 — Recover missing original files and finish their integration.** Two monastery dead-end templates; Home saddle and mangrove-zaisu geometry; two trophy skins; four cherry-waffle door variants; content for the empty Fast Paintings folder. Do not count unavailable originals as completed or silently replace their art.
 - [ ] **P1 — Owner/player visual and survival acceptance.** Check the new furniture, creatures/animations, botanical and arcane machinery, backpacks, equipment slots and crafting routes in ordinary play. Automated checks are recorded in [validation evidence](reports/newest-local-validation-oct31.json); they do not replace this acceptance.
-- [ ] **P1 — Make the expanded full-suite CI memory budget reliable.** The complete local server sweep needed a 6 GB heap; the default 4 GB run exhausted memory in large nuclear fixtures. Use bounded isolated test batches or an appropriate runner budget before claiming an unmodified CI pass.
+- [ ] **P1 — Confirm the expanded suite on hosted CI.** Both game test tasks now use 6 GiB. The [complete local sweep](features/server-load-benchmark.md#full-suite-memory) passed at that budget. Verify runner memory and the hosted job before closing.
 
 ## Owned equipment access — October 29
 

@@ -53,6 +53,11 @@ final class ReverieClient {
             .map(k->new Identifier[]{art(k+"_body"),art(k+"_wing")}).toList();
     static final List<Identifier[]> SKIES=DreamWorkshop.SKIES.stream()
             .map(k->new Identifier[]{art(k+"_0"),art(k+"_1"),art(k+"_2")}).toList();
+    static final Identifier CREST=art("tide_crest");
+    static final List<Identifier> TIDE=IntStream.range(0,3).mapToObj(i->art("tide_"+i)).toList();
+    static final List<Identifier> GUIDES=TideBasin.GUIDES.stream().map(k->art("guide_"+k)).toList();
+    static final Identifier PAPER=art("paper_screen"),FOOT=art("paper_footlights");
+    static final List<Identifier> ACTORS=ShadowTheatre.CAST.stream().map(k->art("paper_"+k)).toList();
     private record Stage(ReverieScene cue,ClientLevel level,Block block,long start) {}
     private static @Nullable Stage current;
     private record Pending(ClientLevel level,ReverieScene cue,long until) {}
@@ -67,12 +72,19 @@ final class ReverieClient {
             case ReverieScene.SKY -> block==DreamWorkshop.prism && scene.design()<SKIES.size();
             case ReverieScene.REPLAY -> scene.design()<SKIES.size() &&
                     block==DreamWorkshop.blocks.get(DreamWorkshop.SKIES.get((int)scene.design())+"_lantern");
+            case ReverieScene.TIDE -> scene.design()<=TideBasin.CROWN &&
+                    (block==TideBasin.basin || block==TideBasin.prize((int)scene.design()));
+            case ReverieScene.THEATRE -> scene.design()<ShadowTheatre.PLAYS &&
+                    (block==ShadowTheatre.stage || block==ShadowTheatre.lantern((int)scene.design()));
             case ReverieScene.WEAVE -> block==DreamWorkshop.loom && scene.design()<=FoldedWeave.MAX;
             default -> false;
         };
         if (!valid || state.getValue(io.github.jimbozoomer.jugcraft.agriculture.FacingDecorationBlock.FACING)!=scene.front()) return;
         pending=null;
-        boolean close=scene.kind()==ReverieScene.REPLAY && current!=null && current.cue.equals(scene);
+        boolean replay=scene.kind()==ReverieScene.REPLAY
+                || scene.kind()==ReverieScene.THEATRE && block!=ShadowTheatre.stage
+                || scene.kind()==ReverieScene.TIDE && block!=TideBasin.basin;
+        boolean close=replay && current!=null && current.cue.equals(scene);
         current=close?null:new Stage(scene,level,block,level.getGameTime());
     }
 
@@ -80,12 +92,17 @@ final class ReverieClient {
         ItemTintSources.ID_MAPPER.put(Jugcraft.id("weave_cell"),Tint.CODEC);
         BlockColorRegistry.register(IntStream.range(0,36).mapToObj(i->(BlockTintSource)new Tint(i)).toList(),DreamWorkshop.panel);
         ReverieBook.register();
+        DuetScreen.register();
         ItemTooltipCallback.EVENT.register((stack,context,flags,lines)->{
             var id=BuiltInRegistries.ITEM.getKey(stack.getItem());
             if (!id.getNamespace().equals("jugcraft") || !id.getPath().startsWith("reverie_")) return;
             String key=id.getPath().substring(8);
             if (!DreamWorkshop.blocks.containsKey(key)) return;
             if (key.endsWith("_lantern")) key="lantern";
+            else if (key.endsWith("_music_box")) key="music_box";
+            else if (key.endsWith("_mosaic")) key="mosaic";
+            else if (key.endsWith("_silk")) key="silk";
+            else if (key.endsWith("_puppet")) key="puppet_"+ShadowTheatre.CAST.indexOf(key.substring(0,key.length()-7))/3;
             else if (key.endsWith("_chime")) key="chime";
             ReverieBook.hint(lines,DreamWorkshop.text(key));
         });
@@ -150,6 +167,56 @@ final class ReverieClient {
                         out.submitCustomGeometry(pose,RenderTypes.entityCutout(layers[i]),(p,v)->quad(p,v,-2.5F,0,5,3,-1,false));
                         pose.popPose();
                     }
+                }
+                case ReverieScene.TIDE -> {
+                    boolean parade=cue.design()==TideBasin.CROWN;
+                    for (int i=0;i<3;i++) {
+                        pose.pushPose();
+                        pose.translate(0,0,-1.25+.52*i);
+                        out.submitCustomGeometry(pose,RenderTypes.entityCutout(TIDE.get(i)),(p,v)->quad(p,v,-4,0,8,4.5F,-1,false));
+                        pose.popPose();
+                    }
+                    if (parade) {
+                        pose.pushPose();
+                        pose.translate(0,2.24,-.53);
+                        out.submitCustomGeometry(pose,RenderTypes.entityCutout(CREST),(p,v)->quad(p,v,-.76F,-.76F,1.52F,1.52F,-1,false));
+                        pose.popPose();
+                    }
+                    for (int i=0;i<(parade?TideBasin.CROWN:1);i++) {
+                        var image=GUIDES.get(parade?i:(int)cue.design());
+                        float a=i*2*Mth.PI/6+t*.008F;
+                        float r=parade?.71F:1.7F;
+                        pose.pushPose();
+                        pose.translate(parade?2.62F*Mth.cos(a):.15F*Mth.sin(t*.021F),
+                                2.32F+(parade?1.19F*Mth.sin(a):0)+.09F*Mth.sin(t*.044F+i),-.46F+.013F*i);
+                        pose.rotate(Axis.ZP.rotationDegrees(3*Mth.sin(t*.038F)));
+                        out.submitCustomGeometry(pose,RenderTypes.entityCutout(image),(p,v)->quad(p,v,-r,-r,2*r,2*r,-1,false));
+                        pose.popPose();
+                    }
+                }
+                case ReverieScene.THEATRE -> {
+                    int play=(int)cue.design();
+                    // One grid cell is 1/32 block. Keep both pivots attached as the puppeteer
+                    // rocks the face and tail, even in still mode and when seen from an angle.
+                    pose.translate(0,0,-.4);
+                    out.submitCustomGeometry(pose,RenderTypes.entityCutout(PAPER),(p,v)->quad(p,v,-2,0,4,3,-1,false));
+                    pose.pushPose();
+                    pose.translate(0,.035F*Mth.sin(t*.048F),.09);
+                    for (int slot=0;slot<3;slot++) {
+                        var image=ACTORS.get(ShadowTheatre.actor(play,slot));
+                        pose.pushPose();
+                        if (slot!=1) {
+                            float x=((slot==0?45:86)-64)/32F,y=(96-(slot==0?49:54))/32F;
+                            pose.translate(x,y,.008);
+                            pose.rotate(Axis.ZP.rotationDegrees(slot==0?5*Mth.sin(t*.078F):9*Mth.sin(t*.052F)));
+                            pose.translate(-x,-y,0);
+                        }
+                        out.submitCustomGeometry(pose,RenderTypes.entityCutout(image),(p,v)->quad(p,v,-2,0,4,3,-1,false));
+                        pose.popPose();
+                    }
+                    pose.popPose();
+                    pose.translate(0,0,.15);
+                    out.submitCustomGeometry(pose,RenderTypes.entityCutout(FOOT),(p,v)->quad(p,v,-2,0,4,3,-1,false));
                 }
                 case ReverieScene.WEAVE -> {
                     pose.translate(0,0,-.45);

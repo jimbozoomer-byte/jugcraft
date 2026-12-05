@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RGR",
+    "PAP",
+    "SSS"
+  ],
+  "key": {
+    "R": "minecraft:red_wool",
+    "G": "minecraft:gold_nugget",
+    "P": "minecraft:paper",
+    "A": "minecraft:lantern",
+    "S": "minecraft:spruce_slab"
+  },
+  "result": {
+    "id": "jugcraft:reverie_shadow_theatre"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

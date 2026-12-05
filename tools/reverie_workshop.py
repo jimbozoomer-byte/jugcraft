@@ -8,6 +8,9 @@ from model_writer import FACING_Y
 from santa_table import LOAD_CONDITIONS
 import reverie_choir as choir
 import reverie_skies as skies
+import reverie_theatre as theatre
+import reverie_tides as tides
+import reverie_duets as duets
 
 PREFIX="jugcraft:reverie_"
 LABELS=dict(listening_stump="Listening Stump",sky_prism="Sky Prism",folding_loom="Folding Loom",folded_weave="Folded Weave")
@@ -21,7 +24,7 @@ RECIPES={
 MESSAGES=dict(
     place="Use a workshop you can build at in the Overworld.",
     folio="Bring a Dream Folio. Keep it anywhere in your inventory.",
-    sight="Visit with active Dream Sight. Set a log, moss and leaves in a row behind the stump.",
+    sight="Return with Dream Sight or stronger. The folio shows how to arrange this study.",
     resonance="Visit during Resonance. The prism needs open sky.",
     pattern="Visit with Pattern Sight or deeper to invent a design. A finished panel in your off hand also works for copies.",
     garden="At stump height, put one log, one leaves block and one moss or mushroom block in a row directly behind the stump. Change the order for another singer.",
@@ -37,7 +40,7 @@ MESSAGES=dict(
     chime="Walk through or use to play and send a signal. Sneak past quietly.",
     lantern="Use empty-handed to project this sky for yourself. Use again or walk away to close it.",
 )
-MESSAGES.update(index="Dream Folio   /   Field prints",open="Use while looking into the air for field prints, sky clues and wool layouts. Collected %s of 16.",
+MESSAGES.update(index="Dream Folio",open="Use in open air for clues and designs. Chimes and skies %s/16, plays %s/27, shores %s/7, duets %s/6.",
     tab_0="Choir",tab_1="Sky atlas",tab_2="Weaves",sample="Example",turn="%s   Pinwheel",mirror="%s   Mirror",
     recorded="Printed in this folio",missing="Print while carrying this folio to record the design.",unprinted="Unprinted",
     left="Left to right",
@@ -53,6 +56,12 @@ for i,hint in enumerate(("From one hour before sunrise to one hour after it.","C
                          "Night outside the snow, after twilight.","Night in a snowy place, after twilight.",
                          "Stand where rain falls during an ordinary shower.","Stand where rain falls in a thunderstorm.")):
     MESSAGES["find_"+str(i)]=hint
+EXTRAS=(theatre,tides,duets)
+for kit in EXTRAS:
+    LABELS.update(kit.LABELS)
+    RECIPES.update(kit.RECIPES)
+    MESSAGES.update(kit.MESSAGES)
+
 G,D,W,H="gilt","ebony","cream","walnut"
 
 
@@ -149,6 +158,7 @@ def textures(assets):
     root=assets/"textures"
     block=root/"block/reverie"
     stage=root/"misc/reverie"
+    for kit in EXTRAS:kit.textures(block,stage)
     for name in skies.SKIES:
         save_rgba(skies.miniature(name),block/(name+".png"))
         for i,layer in enumerate(skies.layers(name)):save_rgba(layer,stage/f"{name}_{i}.png")
@@ -183,6 +193,7 @@ def generate(write,assets,data):
     lang.update({"message.jugcraft.reverie."+k:v for k,v in MESSAGES.items()})
     meshes={n:model(p,"walnut",gui=1.08) for n,p in [*stations(),*caps(),*lamps()]}
     meshes["folded_weave"]=panel()
+    for kit in EXTRAS:meshes.update(kit.models())
     assert meshes.keys()==LABELS.keys()
     tags={"axe":[],"pickaxe":[],"sword":[]}
     for name,label in LABELS.items():
@@ -197,6 +208,15 @@ def generate(write,assets,data):
         variants={"facing="+face:dict(model=target,y=y) for face,y in FACING_Y.items()}
         item=dict(type="minecraft:model",model=target)
         entry=dict(type="minecraft:item",name=ident)
+        if name.endswith("_music_box"):
+            n=duets.SONGS.index(name.removesuffix("_music_box"))
+            for pose,suffix in ((-1,"_call"),(1,"_reply")):
+                moving=duets.music(n,pose)
+                for tex in list(moving["textures"]):
+                    if tex.startswith("rv_"):moving["textures"][tex]="jugcraft:block/reverie/"+tex[3:]
+                write(assets/f"models/block/reverie/{name}{suffix}.json",moving)
+            variants={f"facing={face},beat={beat}":dict(model=target+("" if beat==0 else "_call" if beat%2 else "_reply"),y=y)
+                      for face,y in FACING_Y.items() for beat in range(13)}
         if name=="folded_weave":
             for face,x in (("up",270),("down",90)):variants["facing="+face]=dict(model=target,x=x)
             item["tints"]=[dict(type="jugcraft:weave_cell",cell=i) for i in range(36)]
@@ -205,7 +225,7 @@ def generate(write,assets,data):
         write(assets/f"items/{key}.json",dict(model=item))
         write(data/f"loot_table/blocks/{key}.json",dict(type="minecraft:block",pools=[
             dict(rolls=1,entries=[entry],condition=dict(type="minecraft:survives_explosion"))]))
-        if name!="folded_weave":tags["pickaxe" if name=="sky_prism" or name.endswith("_lantern") else "axe"].append(ident)
+        if name!="folded_weave":tags["pickaxe" if name in tides.LABELS or name=="sky_prism" or name.endswith("_lantern") else "axe"].append(ident)
     for tool,ids in tags.items():
         if not ids:continue
         f=data.parent/f"minecraft/tags/block/mineable/{tool}.json"
