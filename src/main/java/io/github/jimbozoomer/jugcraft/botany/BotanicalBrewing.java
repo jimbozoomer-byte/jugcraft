@@ -41,6 +41,7 @@ public final class BotanicalBrewing {
     }
     private static void add(String id,int cost,int color,Holder<MobEffect> effect,int duration,int amplifier){BREWS.put(id,new Brew(cost,color,List.of(new MobEffectInstance(effect,duration,amplifier))));}
     public static boolean canInfuseEquipment(String id){var b=BREWS.get(id);return b!=null&&!id.equals("absorption")&&b.effects().size()==1&&!b.effects().get(0).getEffect().value().isInstantaneous();}
+    public static int cost(Brew brew,boolean equipment,boolean flask){return brew.mana()*(equipment?10:flask?2:1);}
     static boolean vessel(ItemStack stack){return stack.is(Jugtania.item("blood_pendant"))&&!stack.has(BREW)||stack.is(Jugtania.item("incense_stick"))&&!stack.has(BREW)||stack.is(Jugtania.item("vial"))||stack.is(Jugtania.item("flask"));}
     public static ItemStack filled(String id,boolean flask){
         if(!BREWS.containsKey(id))return ItemStack.EMPTY;var stack=new ItemStack(Jugtania.item(flask?"brew_flask":"brew_vial"));stack.set(BREW,id);setDoses(stack,flask?6:4);return stack;
@@ -56,7 +57,7 @@ public final class BotanicalBrewing {
         for(var recipe:JugtaniaRecipes.of("brew")){
             String id=recipe.data().get("brew").getAsString();id=id.substring(id.indexOf(':')+1).replaceFirst("^jugtania_","");var brew=BREWS.get(id);if(brew==null)continue;
             var used=recipe.match(offerings);if(used==null)continue;boolean exact=true;for(int i=0;i<16;i++)if(used[i]!=offerings.get(i).getCount())exact=false;if(!exact)continue;
-            boolean flask=station.getItem(container).is(Jugtania.item("flask"));boolean pendant=station.getItem(container).is(Jugtania.item("blood_pendant"));boolean incense=station.getItem(container).is(Jugtania.item("incense_stick"));if((incense||pendant)&&!BotanicalIncense.allowed(id))continue;int cost=brew.mana()*(incense||pendant?10:flask?2:1);if(station.mana()<cost)return;
+            boolean flask=station.getItem(container).is(Jugtania.item("flask"));boolean pendant=station.getItem(container).is(Jugtania.item("blood_pendant"));boolean incense=station.getItem(container).is(Jugtania.item("incense_stick"));if((incense||pendant)&&!BotanicalIncense.allowed(id))continue;int cost=cost(brew,incense||pendant,flask);if(station.mana()<cost)return;
             // Preserve crafting remainders rather than silently consuming their containers.
             var remainders=new ArrayList<ItemStack>();for(int i=0;i<16;i++)if(used[i]>0){var r=station.getItem(i).getItem().getCraftingRemainder();if(r!=null)remainders.add(r.create().copyWithCount(used[i]));}
             if(!station.draw(cost))return;for(int i=0;i<16;i++)station.setItem(i,ItemStack.EMPTY);for(int i=0;i<remainders.size();i++)station.setItem(i,remainders.get(i));var result=pendant?new ItemStack(Jugtania.item("blood_pendant")):incense?new ItemStack(Jugtania.item("incense_stick")):filled(id,flask);if(incense||pendant){result.set(BREW,id);result.set(DataComponents.CUSTOM_MODEL_DATA,new CustomModelData(List.of(),List.of(),List.of(),List.of(brew.color())));}station.setItem(16,result);

@@ -294,7 +294,10 @@ public class EncyclopediaScreen extends Screen {
                     else if (EncyclopediaClient.navigator().pages().stream().anyMatch(p -> p.id().equals(id))) showPage(id);
                     else { emptyPage = id; home = false; body = null; dirty = true; }
                 });
-            contents.add(keyed("chapter:" + id, tab), i * row);
+            if (i == 2) contents.add(keyed("magic_recipes", new BookArt.Tab(left, 0, pageWidth - 7, row - 2,
+                    Component.literal("Magic recipes"), Component.literal("Stations, offerings and layouts"),
+                    "minecraft:enchanted_book", false, false, unused -> minecraft.gui.setScreen(new MagicRecipeScreen(this, null)))), i * row);
+            contents.add(keyed("chapter:" + id, tab), (i < 2 ? i : i + 1) * row);
         }
         contents.arrange(chapterScroll);
     }

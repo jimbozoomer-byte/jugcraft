@@ -243,6 +243,8 @@ final class ItemSourcesScreen extends Screen {
         }
         if(!editorial && known.isEmpty())at=text(at,"No gathering note or learned recipe yet. Try Factory for processing, or switch Recipes to Uses.",MUTED);
         if(editorial)at=text(at,"Standard world. Server settings and data packs can change these sources.",MUTED);
+        at=link(at,"Magic recipes","Find magical sources and uses for this item","minecraft:enchanted_book",()->
+                minecraft.gui.setScreen(new MagicRecipeScreen(this,Identifier.parse(WorkshopPlan.key(selected)))));
         text(at,WorkshopPlan.key(selected),MUTED);
         body.arrange(scroll);
     }

@@ -104,3 +104,24 @@ Choose **?** on Contents for controls. Tab through controls and use Enter or Spa
 In chapter readings use Alt + Left and Alt + Right to retrace links, or use the arrows in the footer. The last sixteen visits keep the topic and scroll offset for this connection. A fresh branch clears the forward trail. Pages removed on refresh fall out of the trail. Child screens retain their own Back controls.
 
 The navigator tests cover repeats, branching, removal and disconnect. GuideKeyboardReview exercises actual handlers, including compact controls, returning from item notes, restoring a chapter topic and browsing the stamp grid. A complete screen reader and controller pass remains open.
+
+## Magic recipes
+
+Open **Contents → Magic recipes** or use **Magic recipes** at the foot of an item’s notes. The second route limits the book to work involving that item. **Clear** removes this limit. Search accepts station names, results, supplies and recipe IDs. Cycle **All arts** to narrow the results. Ctrl + F focuses search. Up, Down and the page keys move between results. Enter or F6 moves to the instructions.
+
+* Try **Terrasteel Ingot**. The right page gives the mana cost and station. Scroll for your ingredient counts. **Copy missing** puts the remaining amounts and instructions on the clipboard. Click an ingredient for its acceptable substitutions and sources. A **Make** link follows a single ingredient into related magic recipes. Back restores the previous search.
+* Counts cover one operation and include offhand supplies. The book assigns each carried item only once, even across overlapping alternatives. Check installed fittings, catalysts, individual enchantments and other stack properties yourself. The station decides whether it can perform the job. Opening the book grants no recipes or discoveries.
+* For a Jug Nouveau glyph, look up its XP cost before visiting the Scribe’s Table. Search the apparatus for base items, charge and offerings. Enchantment cards show a book as an example. Check the starting level on the actual target. The catalogue omits levels that the connected server's enchantment cannot accept.
+* For garden work, try **Pure Daisy**, **Brewery**, **Runic Altar** or **Elven Gateway Core**. Vials, flasks, incense and pendants have separate entries where supported. For forge rituals check the tier, centre piece, pedestal quantities, enhancers and base essence costs.
+
+### Building a ritual
+
+Choose **Layout** on a plate, gate or forge recipe. Horizontal plans face north at the top. Switch between floor and equipment. The gateway shows the front of the upright frame. Each letter corresponds to a material link. The large forge uses 48 plain, 9 gilded and 4 arcane stones. Keep space over the floor while forming it. Use Mundabitur Dust on the centre Smithing Table and upgrade the resulting forge through its rituals.
+
+Aim within six blocks at the station, the middle floor tile or the gateway core before opening the guide. **Check** compares the nearby blocks, marks problems and gives coordinates. The gate chooses the closer match along X or Z. Use **Turn frame** to check the other direction.
+
+**Trace in world** draws temporary outlines after closing the book. Follow the thicker white outline first. Amber marks a missing piece, red flags an obstruction or mismatch and blue offers optional stand positions. Hold the needed block to prioritize it. Finish the floor before the equipment appears. The guide rechecks four times a second within 32 blocks. It clears after the pattern matches, five minutes of play, a dimension change or disconnect. **Stop tracing** on any layout clears it early. It never places blocks, loads distant chunks or inspects anyone’s inventories. Verify gateway pools, mana, pedestal contents, permissions and other operating conditions separately.
+
+### Catalogue maintenance
+
+OpenAI Codex (GPT-6) added the station catalogue, shared pattern geometry and local tracing. The standard data yields 386 Nouveau, 294 garden and 72 forge cards. The server prepares this public list on demand, caches it for the current data load and invalidates it on reload. Choose **Refresh** after changing packs. Bounds are 800,000 bytes, 4,096 cards, 40 distinct supply rows per card and 128 example items per row. Excess and unsupported entries in covered families are counted. The catalogue is selective. Dynamic transformations, other schools and private discoveries still use their own guides. The compact and wide checks are MagicRecipeReview. MagicRecipeGameTests checks the payload, costs, alternate layouts and bad placements.

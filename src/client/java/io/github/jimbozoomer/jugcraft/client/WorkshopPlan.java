@@ -1,6 +1,8 @@
 package io.github.jimbozoomer.jugcraft.client;
 
 import java.util.*;
+import java.util.function.Function;
+import java.util.function.ToLongFunction;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.context.ContextMap;
@@ -211,14 +213,19 @@ final class WorkshopPlan {
     // A broad planks tag must not take the only oak plank when another slot specifically needs oak.
     // Augment paths in bulk, so a 4,096-item order costs no more iterations than a single craft.
     private static Map<Demand,Long> allocate(List<Demand> demands,Map<Item,Long> stock) {
+        return allocate(demands,stock,d->d.choice.items,Demand::amount);
+    }
+    /** Distinct row keys let two identical offerings compete for a single stack. Consumes the
+     * working copy of stock, reassigning earlier choices if a later row needs the same item. */
+    static <T> Map<T,Long> allocate(List<T> demands,Map<Item,Long> stock,Function<T,List<Item>> options,ToLongFunction<T> amount) {
         var ordered=new ArrayList<>(demands);
-        ordered.sort(Comparator.comparingInt(d->d.choice.items.size()));
-        var assigned=new HashMap<Demand,Long>();
-        var held=new HashMap<Item,Map<Demand,Long>>();
+        ordered.sort(Comparator.comparingInt(d->options.apply(d).size()));
+        var assigned=new HashMap<T,Long>();
+        var held=new HashMap<Item,Map<T,Long>>();
         for(var d:ordered) {
             long got=0;
-            while(got<d.amount) {
-                long n=reserve(d,d.amount-got,stock,held,new HashSet<>());
+            while(got<amount.applyAsLong(d)) {
+                long n=reserve(d,amount.applyAsLong(d)-got,stock,held,new HashSet<>(),options);
                 if(n==0)break;
                 got+=n;
             }
@@ -226,8 +233,8 @@ final class WorkshopPlan {
         }
         return assigned;
     }
-    private static long reserve(Demand d,long want,Map<Item,Long> stock,Map<Item,Map<Demand,Long>> held,Set<Item> seen) {
-        for(var i:d.choice.items) {
+    private static <T> long reserve(T d,long want,Map<Item,Long> stock,Map<Item,Map<T,Long>> held,Set<Item> seen,Function<T,List<Item>> options) {
+        for(var i:options.apply(d)) {
             if(!seen.add(i))continue;
             long free=stock.getOrDefault(i,0L);
             var owners=held.computeIfAbsent(i,k->new LinkedHashMap<>());
@@ -235,7 +242,7 @@ final class WorkshopPlan {
             if(n>0)stock.put(i,free-n);
             else for(var e:owners.entrySet()) {
                 if(e.getValue()==0)continue;
-                n=reserve(e.getKey(),Math.min(want,e.getValue()),stock,held,seen);
+                n=reserve(e.getKey(),Math.min(want,e.getValue()),stock,held,seen,options);
                 if(n>0) { e.setValue(e.getValue()-n); break; }
             }
             if(n>0) { owners.merge(d,n,Long::sum); return n; }

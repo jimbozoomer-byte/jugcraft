@@ -124,8 +124,7 @@ final class LineOutlines {
                     if(colors[i]==UNKNOWN)continue;
                     Vec3 center=Vec3.atCenterOf(pin.at(i)).subtract(eye);
                     float width=scale*(i==next?2.7f:1.2f);
-                    for(int a=0;a<8;a++)for(int bit=1;bit<=4;bit*=2)if((a&bit)==0)
-                        edge(pose,out,corner(center,a),corner(center,a|bit),colors[i],width);
+                    box(pose,out,center,colors[i],width);
                     var part=pin.line.parts().get(i);
                     Direction face=part.front(pin.turn);
                     if(face==null)continue;
@@ -142,6 +141,10 @@ final class LineOutlines {
                 }
             });
         });
+    }
+    static void box(PoseStack.Pose pose,VertexConsumer out,Vec3 center,int color,float width) {
+        for(int a=0;a<8;a++)for(int bit=1;bit<=4;bit*=2)if((a&bit)==0)
+            edge(pose,out,corner(center,a),corner(center,a|bit),color,width);
     }
     private static Vec3 corner(Vec3 c,int n) {
         return c.add((n&1)==0?-.505:.505,(n&2)==0?-.505:.505,(n&4)==0?-.505:.505);
