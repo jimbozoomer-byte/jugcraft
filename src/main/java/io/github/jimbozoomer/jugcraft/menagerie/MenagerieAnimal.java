@@ -115,10 +115,16 @@ public class MenagerieAnimal extends Animal implements GeoEntity {
         return net.minecraft.util.Mth.lerp(partial,previousDance,dance);
     }
 
+    private HabitatMotion habitat;
+    public @Nullable HabitatMotion habitat(){return habitat;}
     private WildlifeGestures gestures;
     public @Nullable WildlifeGestures gestures(){return gestures;}
     @Override public void tick(){super.tick();if(level().isClientSide()){
         tickMusic();
+        if(HabitatMotion.tracks(species.id())){
+            if(habitat==null)habitat=new HabitatMotion();
+            habitat.tick(this);
+        }
         if(WildlifeGestures.tracks(species.id())){
             if(gestures==null)gestures=new WildlifeGestures();
             gestures.tick(this);

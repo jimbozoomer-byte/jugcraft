@@ -35,6 +35,8 @@ public final class RecoveredWildlifeRenderer extends MobRenderer<MenagerieAnimal
         int segmentIndex;
         int slimeHeads=1;
         long visualSeed;
+        io.github.jimbozoomer.jugcraft.menagerie.HabitatMotion.Pose habitat=io.github.jimbozoomer.jugcraft.menagerie.HabitatMotion.Pose.NONE;
+        float habitatTime,habitatWeight,fastSwim;
         float rest,startled,strike;
         boolean still,alert;
         float slimeSize=1.2F,sourceHeight,sourceYaw,propeller,charge,combat,jump,squish,flap,swoop,motionPitch;
@@ -201,6 +203,11 @@ public final class RecoveredWildlifeRenderer extends MobRenderer<MenagerieAnimal
         state.powered=entity.level().isThundering();
         state.onGround=entity.onGround();state.running=entity.isSprinting();state.sleeping=entity.isSleeping();
         state.musicBlend=entity.musicBlend(partialTick);
+        var habitat=entity.habitat();
+        state.habitat=habitat==null?io.github.jimbozoomer.jugcraft.menagerie.HabitatMotion.Pose.NONE:habitat.pose();
+        state.habitatTime=habitat==null?0:habitat.time(partialTick);
+        state.habitatWeight=habitat==null?0:habitat.weight(partialTick);
+        state.fastSwim=habitat==null?0:habitat.fast(partialTick);
         var gestures=entity.gestures();
         state.rest=gestures==null?0:gestures.rest(partialTick);
         state.startled=gestures==null?-1:gestures.startled(partialTick);

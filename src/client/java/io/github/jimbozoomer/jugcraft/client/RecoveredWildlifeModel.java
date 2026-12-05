@@ -236,9 +236,10 @@ public final class RecoveredWildlifeModel extends EntityModel<RecoveredWildlifeR
         if (state.aquatic && !state.isInWater && actions.containsKey("flop")) moving = "flop";
         float movement = Mth.clamp(state.walkAnimationSpeed * 4, 0, 1);
         if (state.flying || moving.equals("flop")) movement = 1;
-        if (state.aquatic && state.isInWater) movement = Math.max(0.2F, movement);
+        if (state.aquatic && state.isInWater) movement = Math.max(Math.max(0.2F, state.fastSwim), movement);
         long time = (long)(state.ageInTicks * 50);
         if (startle(state.startled)) return;
+        if (habitatPose(state)) return;
         if (eating && actions.containsKey("eat")) {
             actions.get("eat").apply((long)(state.actionTime*50),1);
             return;
@@ -257,7 +258,9 @@ public final class RecoveredWildlifeModel extends EntityModel<RecoveredWildlifeR
             var idle = actions.get(name.equals("clam")?"idle_open":"idle");
             float weight=1-rest;
             if (idle != null) idle.apply(time, weight*(motion == null ? 1 : 1 - movement));
-            if (motion != null) motion.apply(time, weight*movement);
+            float fast=state.isInWater && actions.containsKey("swim_fast")?state.fastSwim:0;
+            if (motion != null) motion.apply(time, weight*movement*(1-fast));
+            if (fast>0) actions.get("swim_fast").apply(time,weight*movement*fast);
             if (state.still && !angry && rest==0 && movement<.05f) fidget(time,state.visualSeed);
             if (name.equals("snake") && angry && state.skin.contains("rattle")) actions.get("rattle").apply(time,1);
             if (biting && actions.containsKey("attack")) {
@@ -267,6 +270,45 @@ public final class RecoveredWildlifeModel extends EntityModel<RecoveredWildlifeR
         if (look != null && !state.sitting) {
             look.xRot += (1-rest)*Mth.clamp(state.xRot, -35, 35) * Mth.DEG_TO_RAD;
             look.yRot += (1-rest)*Mth.clamp(state.yRot, -60, 60) * Mth.DEG_TO_RAD;
+        }
+    }
+
+    private boolean habitatPose(RecoveredWildlifeRenderer.State state) {
+        if(state.habitatWeight<=0 || state.isBaby)return false;
+        long t=(long)(50*state.habitatTime);
+        float w=state.habitatWeight;
+        switch(state.habitat) {
+            case BURROW -> {
+                if(!actions.containsKey("dig_down")||!actions.containsKey("dig_up"))return false;
+                // The mound is a sibling mesh. The source shrinks the mole while raising the soil.
+                visible("mound",true);
+                if(t<1600)actions.get("dig_down").apply(Math.min(t,1000),1);
+                else actions.get("dig_up").apply(Math.min(1000,t-1600),1);
+                return true;
+            }
+            case BURY -> {
+                if(!actions.containsKey("bury_head"))return false;
+                actions.get("bury_head").apply(Math.clamp(Math.min(t,2900-t),0L,790L),1);
+                return true;
+            }
+            case FLAP -> {
+                if(actions.containsKey("flap"))actions.get("flap").apply(t,w);
+                return false;
+            }
+            case BASK, DIG, STRANDED, FIN -> {
+                String clip=switch(state.habitat) {
+                    case BASK -> "bask";
+                    case DIG -> "dig";
+                    case STRANDED -> "land";
+                    default -> "swim_idle_event";
+                };
+                if(!actions.containsKey(clip))return false;
+                actions.get(clip).apply(t,w);
+                var base=actions.get(state.isInWater?"swim":"idle");
+                if(w<1 && base!=null)base.apply(t,1-w);
+                return true;
+            }
+            default -> { return false; }
         }
     }
 

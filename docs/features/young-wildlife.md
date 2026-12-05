@@ -38,3 +38,21 @@ OpenAI Codex (GPT-6), December 3 local build. The importer now connects 45 more 
 Rest and startle are local visual transitions. Two observers arriving at different times can see different phases. The server times treats with the existing action channel. There are no new animal save fields. Other specialized behaviors and equipment remain separate work.
 
 Regenerate the links with `python tools/wildlife_gestures.py` after a source recovery. Run `scripts/tests/test_recovered_wildlife.py`, WildlifeGestureGameTests and WildlifeGestureClientTests. Inspect both animals in each comparison, particularly the rolled isopod and the clam's size.
+
+
+## Habitat poses
+
+OpenAI Codex (GPT-6), December 4 local work. Eleven more archived clips are connected on nine adult animals. To see the quiet poses, give the animal room to stop moving and watch for about fifteen seconds. Nearby animals can be at different points in the cycle.
+
+| Animal | What to look for |
+| --- | --- |
+| Mole | On dirt, grass, podzol or mycelium it ducks into a little mound and pops up again. The mound belongs to the model and leaves the surface intact. |
+| Ostrich | Pauses with its head in sand, then lifts it. Spreads its wings in the air. |
+| Tortoise | Scrapes at sand while resting. |
+| Komodo dragon | Basks outdoors in bright daylight. Shade, rain or night ends the pose. |
+| Duck | Beats its wings while airborne. |
+| Ray | Occasionally moves its fins while floating or cruising slowly. |
+| Anglerfish and great white shark | Blend into a faster stroke as they pick up speed in the water. |
+| Jellyfish | Has a separate pose when stranded on land. |
+
+The client reads nearby footing and motion. Digging makes no holes or drops, and the wing animations add no flight ability. The server sends no new pose packets. Keep the actual animal and a control in view when checking shared models. Run `HabitatMotionClientTests` on the private test desktop and check the mole and ostrich return views as well as the active poses.

@@ -4080,6 +4080,1224 @@
         }
       ],
       "length": 0.0
+    },
+    "flap": {
+      "loop": true,
+      "channels": [
+        {
+          "bone": "leftWing",
+          "target": "ROTATION",
+          "frames": [
+            {
+              "time": 0.0,
+              "vector": [
+                -15.0,
+                2.47,
+                0.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.0208,
+              "vector": [
+                -15.0,
+                5.95,
+                -6.03
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.0417,
+              "vector": [
+                -15.0,
+                7.83,
+                -22.5
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.0625,
+              "vector": [
+                -15.0,
+                7.61,
+                -45.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.0833,
+              "vector": [
+                -15.0,
+                5.35,
+                -67.5
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.1042,
+              "vector": [
+                -15.0,
+                1.66,
+                -83.97
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.125,
+              "vector": [
+                -15.0,
+                -2.47,
+                -90.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.1458,
+              "vector": [
+                -15.0,
+                -5.95,
+                -83.97
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.1667,
+              "vector": [
+                -15.0,
+                -7.83,
+                -67.5
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.1875,
+              "vector": [
+                -15.0,
+                -7.61,
+                -45.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.2083,
+              "vector": [
+                -15.0,
+                -5.35,
+                -22.5
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.2292,
+              "vector": [
+                -15.0,
+                -1.66,
+                -6.03
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.25,
+              "vector": [
+                -15.0,
+                2.47,
+                0.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.2708,
+              "vector": [
+                -15.0,
+                5.95,
+                -6.03
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.2917,
+              "vector": [
+                -15.0,
+                7.83,
+                -22.5
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.3125,
+              "vector": [
+                -15.0,
+                7.61,
+                -45.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.3333,
+              "vector": [
+                -15.0,
+                5.35,
+                -67.5
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.3542,
+              "vector": [
+                -15.0,
+                1.66,
+                -83.97
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.375,
+              "vector": [
+                -15.0,
+                -2.47,
+                -90.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.3958,
+              "vector": [
+                -15.0,
+                -5.95,
+                -83.97
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.4167,
+              "vector": [
+                -15.0,
+                -7.83,
+                -67.5
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.4375,
+              "vector": [
+                -15.0,
+                -7.61,
+                -45.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.4583,
+              "vector": [
+                -15.0,
+                -5.35,
+                -22.5
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.4792,
+              "vector": [
+                -15.0,
+                -1.66,
+                -6.03
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.5,
+              "vector": [
+                -15.0,
+                2.47,
+                0.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.5208,
+              "vector": [
+                -15.0,
+                5.95,
+                -6.03
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.5417,
+              "vector": [
+                -15.0,
+                7.83,
+                -22.5
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.5625,
+              "vector": [
+                -15.0,
+                7.61,
+                -45.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.5833,
+              "vector": [
+                -15.0,
+                5.35,
+                -67.5
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.6042,
+              "vector": [
+                -15.0,
+                1.66,
+                -83.97
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.625,
+              "vector": [
+                -15.0,
+                -2.47,
+                -90.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.6458,
+              "vector": [
+                -15.0,
+                -5.95,
+                -83.97
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.6667,
+              "vector": [
+                -15.0,
+                -7.83,
+                -67.5
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.6875,
+              "vector": [
+                -15.0,
+                -7.61,
+                -45.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.7083,
+              "vector": [
+                -15.0,
+                -5.35,
+                -22.5
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.7292,
+              "vector": [
+                -15.0,
+                -1.66,
+                -6.03
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.75,
+              "vector": [
+                -15.0,
+                2.47,
+                0.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.7708,
+              "vector": [
+                -15.0,
+                5.95,
+                -6.03
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.7917,
+              "vector": [
+                -15.0,
+                7.83,
+                -22.5
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.8125,
+              "vector": [
+                -15.0,
+                7.61,
+                -45.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.8333,
+              "vector": [
+                -15.0,
+                5.35,
+                -67.5
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.8542,
+              "vector": [
+                -15.0,
+                1.66,
+                -83.97
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.875,
+              "vector": [
+                -15.0,
+                -2.47,
+                -90.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.8958,
+              "vector": [
+                -15.0,
+                -5.95,
+                -83.97
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.9167,
+              "vector": [
+                -15.0,
+                -7.83,
+                -67.5
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.9375,
+              "vector": [
+                -15.0,
+                -7.61,
+                -45.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.9583,
+              "vector": [
+                -15.0,
+                -5.35,
+                -22.5
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.9792,
+              "vector": [
+                -15.0,
+                -1.66,
+                -6.03
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 1.0,
+              "vector": [
+                -15.0,
+                2.47,
+                0.0
+              ],
+              "interpolation": "LINEAR"
+            }
+          ]
+        },
+        {
+          "bone": "leftWing",
+          "target": "POSITION",
+          "frames": [
+            {
+              "time": 0.0,
+              "vector": [
+                -0.35,
+                0.0,
+                1.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.0417,
+              "vector": [
+                -0.29,
+                0.0,
+                1.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.1458,
+              "vector": [
+                -1.25,
+                0.0,
+                1.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.1875,
+              "vector": [
+                -1.04,
+                0.0,
+                1.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.2708,
+              "vector": [
+                -0.25,
+                0.0,
+                1.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.3125,
+              "vector": [
+                -0.46,
+                0.0,
+                1.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.3958,
+              "vector": [
+                -1.25,
+                0.0,
+                1.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.4375,
+              "vector": [
+                -1.04,
+                0.0,
+                1.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.5208,
+              "vector": [
+                -0.25,
+                0.0,
+                1.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.5625,
+              "vector": [
+                -0.46,
+                0.0,
+                1.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.6458,
+              "vector": [
+                -1.25,
+                0.0,
+                1.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.6875,
+              "vector": [
+                -1.04,
+                0.0,
+                1.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.7708,
+              "vector": [
+                -0.25,
+                0.0,
+                1.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.8125,
+              "vector": [
+                -0.46,
+                0.0,
+                1.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.8958,
+              "vector": [
+                -1.25,
+                0.0,
+                1.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.9375,
+              "vector": [
+                -1.04,
+                0.0,
+                1.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 1.0,
+              "vector": [
+                -0.35,
+                0.0,
+                1.0
+              ],
+              "interpolation": "LINEAR"
+            }
+          ]
+        },
+        {
+          "bone": "rightWing",
+          "target": "ROTATION",
+          "frames": [
+            {
+              "time": 0.0,
+              "vector": [
+                -15.0,
+                -2.47,
+                0.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.0208,
+              "vector": [
+                -15.0,
+                -5.95,
+                6.03
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.0417,
+              "vector": [
+                -15.0,
+                -7.83,
+                22.5
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.0625,
+              "vector": [
+                -15.0,
+                -7.61,
+                45.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.0833,
+              "vector": [
+                -15.0,
+                -5.35,
+                67.5
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.1042,
+              "vector": [
+                -15.0,
+                -1.66,
+                83.97
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.125,
+              "vector": [
+                -15.0,
+                2.47,
+                90.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.1458,
+              "vector": [
+                -15.0,
+                5.95,
+                83.97
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.1667,
+              "vector": [
+                -15.0,
+                7.83,
+                67.5
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.1875,
+              "vector": [
+                -15.0,
+                7.61,
+                45.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.2083,
+              "vector": [
+                -15.0,
+                5.35,
+                22.5
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.2292,
+              "vector": [
+                -15.0,
+                1.66,
+                6.03
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.25,
+              "vector": [
+                -15.0,
+                -2.47,
+                0.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.2708,
+              "vector": [
+                -15.0,
+                -5.95,
+                6.03
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.2917,
+              "vector": [
+                -15.0,
+                -7.83,
+                22.5
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.3125,
+              "vector": [
+                -15.0,
+                -7.61,
+                45.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.3333,
+              "vector": [
+                -15.0,
+                -5.35,
+                67.5
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.3542,
+              "vector": [
+                -15.0,
+                -1.66,
+                83.97
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.375,
+              "vector": [
+                -15.0,
+                2.47,
+                90.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.3958,
+              "vector": [
+                -15.0,
+                5.95,
+                83.97
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.4167,
+              "vector": [
+                -15.0,
+                7.83,
+                67.5
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.4375,
+              "vector": [
+                -15.0,
+                7.61,
+                45.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.4583,
+              "vector": [
+                -15.0,
+                5.35,
+                22.5
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.4792,
+              "vector": [
+                -15.0,
+                1.66,
+                6.03
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.5,
+              "vector": [
+                -15.0,
+                -2.47,
+                0.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.5208,
+              "vector": [
+                -15.0,
+                -5.95,
+                6.03
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.5417,
+              "vector": [
+                -15.0,
+                -7.83,
+                22.5
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.5625,
+              "vector": [
+                -15.0,
+                -7.61,
+                45.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.5833,
+              "vector": [
+                -15.0,
+                -5.35,
+                67.5
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.6042,
+              "vector": [
+                -15.0,
+                -1.66,
+                83.97
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.625,
+              "vector": [
+                -15.0,
+                2.47,
+                90.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.6458,
+              "vector": [
+                -15.0,
+                5.95,
+                83.97
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.6667,
+              "vector": [
+                -15.0,
+                7.83,
+                67.5
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.6875,
+              "vector": [
+                -15.0,
+                7.61,
+                45.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.7083,
+              "vector": [
+                -15.0,
+                5.35,
+                22.5
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.7292,
+              "vector": [
+                -15.0,
+                1.66,
+                6.03
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.75,
+              "vector": [
+                -15.0,
+                -2.47,
+                0.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.7708,
+              "vector": [
+                -15.0,
+                -5.95,
+                6.03
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.7917,
+              "vector": [
+                -15.0,
+                -7.83,
+                22.5
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.8125,
+              "vector": [
+                -15.0,
+                -7.61,
+                45.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.8333,
+              "vector": [
+                -15.0,
+                -5.35,
+                67.5
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.8542,
+              "vector": [
+                -15.0,
+                -1.66,
+                83.97
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.875,
+              "vector": [
+                -15.0,
+                2.47,
+                90.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.8958,
+              "vector": [
+                -15.0,
+                5.95,
+                83.97
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.9167,
+              "vector": [
+                -15.0,
+                7.83,
+                67.5
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.9375,
+              "vector": [
+                -15.0,
+                7.61,
+                45.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.9583,
+              "vector": [
+                -15.0,
+                5.35,
+                22.5
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.9792,
+              "vector": [
+                -15.0,
+                1.66,
+                6.03
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 1.0,
+              "vector": [
+                -15.0,
+                -2.47,
+                0.0
+              ],
+              "interpolation": "LINEAR"
+            }
+          ]
+        },
+        {
+          "bone": "rightWing",
+          "target": "POSITION",
+          "frames": [
+            {
+              "time": 0.0,
+              "vector": [
+                0.35,
+                0.0,
+                1.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.0417,
+              "vector": [
+                0.29,
+                0.0,
+                1.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.1458,
+              "vector": [
+                1.25,
+                0.0,
+                1.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.1875,
+              "vector": [
+                1.04,
+                0.0,
+                1.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.2708,
+              "vector": [
+                0.25,
+                0.0,
+                1.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.3125,
+              "vector": [
+                0.46,
+                0.0,
+                1.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.3958,
+              "vector": [
+                1.25,
+                0.0,
+                1.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.4375,
+              "vector": [
+                1.04,
+                0.0,
+                1.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.5208,
+              "vector": [
+                0.25,
+                0.0,
+                1.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.5625,
+              "vector": [
+                0.46,
+                0.0,
+                1.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.6458,
+              "vector": [
+                1.25,
+                0.0,
+                1.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.6875,
+              "vector": [
+                1.04,
+                0.0,
+                1.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.7708,
+              "vector": [
+                0.25,
+                0.0,
+                1.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.8125,
+              "vector": [
+                0.46,
+                0.0,
+                1.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.8958,
+              "vector": [
+                1.25,
+                0.0,
+                1.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 0.9375,
+              "vector": [
+                1.04,
+                0.0,
+                1.0
+              ],
+              "interpolation": "LINEAR"
+            },
+            {
+              "time": 1.0,
+              "vector": [
+                0.35,
+                0.0,
+                1.0
+              ],
+              "interpolation": "LINEAR"
+            }
+          ]
+        }
+      ],
+      "length": 1.0
     }
   },
   "availableClips": [

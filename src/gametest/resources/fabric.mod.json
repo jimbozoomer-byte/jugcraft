@@ -108,6 +108,7 @@
       "io.github.jimbozoomer.jugcraft.test.BuildListClientTests",
       "io.github.jimbozoomer.jugcraft.test.FirstBuildsClientTests",
       "io.github.jimbozoomer.jugcraft.test.RailBenderClientTests",
+      "io.github.jimbozoomer.jugcraft.test.HabitatMotionClientTests",
       "io.github.jimbozoomer.jugcraft.test.EncyclopediaClientGameTests",
       "io.github.jimbozoomer.jugcraft.test.ConcordancePresentationClientGameTests",
       "io.github.jimbozoomer.jugcraft.test.ConcordanceJourneyClientGameTests",

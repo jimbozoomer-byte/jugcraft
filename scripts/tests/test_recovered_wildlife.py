@@ -25,7 +25,7 @@ class RecoveredWildlifeTests(unittest.TestCase):
                 self.assertEqual(model["actions"][action], clip, (file.stem,action))
                 bones = {p["name"] for p in model["parts"]}
                 self.assertTrue(any(c["bone"] in bones for c in clip["channels"]), (file.stem,action))
-        self.assertEqual(pairs,45)
+        self.assertEqual(pairs,56)
 
     def test_all_registered_wildlife_have_compatible_base_and_overlay_atlases(self):
         catalog = json.loads((ROOT / 'src/main/resources/jugcraft/menagerie/catalog.json').read_text())

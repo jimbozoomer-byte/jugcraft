@@ -14,8 +14,11 @@ WANTED={
     'hippo':'sleep','rat':'sleep standing','snake':'sleep tongue rattle',
     'hedgehog':'hide unhide idle_event','crab':'hide hide_loop hide_peek unhide',
     'snail':'hide_start hide_end','giantisopod':'hide_start hide_end',
-    'tortoise':'hide','deer':'eat','turkey':'picking_on_ground','rhino':'foot',
+    'tortoise':'hide dig','deer':'eat','turkey':'picking_on_ground','rhino':'foot',
     'clam':'idle_open idle_closed close open',
+    'duck':'flap','ostrich':'flap bury_head','komododragon':'bask',
+    'mole':'dig_down dig_up','anglerfish':'swim_fast','greatwhiteshark':'swim_fast',
+    'jellyfish':'land','ray':'swim_idle_event',
 }
 
 def selected(name,model,archive):
