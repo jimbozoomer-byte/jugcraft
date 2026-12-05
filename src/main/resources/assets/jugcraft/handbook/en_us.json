@@ -7083,6 +7083,197 @@
           ]
         }
       ]
+    },
+    {
+      "title": "Winter County Fair",
+      "icon": "jugcraft:fair_desk",
+      "pages": [
+        {
+          "title": "Hold a county fair",
+          "icon": "jugcraft:fair_desk",
+          "text": [
+            "Craft a County Fair Judging Desk with a book and quill, spruce planks, a gold nugget, a bell and blue wool. Set it beside a show pen. Bring one adult within five blocks. Use the desk empty handed to see your entrant and the local standings.",
+            "Crouch and use the desk empty handed to enter. The four classes judge Yield, Vigour, Fertility and Hardiness. A six wins that class ribbon. An eight in every class on the same animal wins the cup. The desk records personal bests for its three leading exhibitors in each class.",
+            "The first award of each kind is free per player. Use a gold ingot at a desk to replace your earned set. Right click a score card to count up, or crouch to count down. Ring the show bell when you are ready."
+          ]
+        },
+        {
+          "title": "Read a family",
+          "icon": "jugcraft:fair_champion",
+          "text": [
+            "An Astrawand shows an animal's four scores. Use a Star Manger or plan births under a matching sky to raise them. A young animal inherits from its parents. Two copies of a hidden gift make it show.",
+            "A family clutch takes its sign when it hatches. Keep it apart from loose eggs. Use Silk Touch to move ostrich and tortoise eggs. A captured animal keeps its line and its grooming timer."
+          ]
+        },
+        {
+          "title": "Northern Hart sewing",
+          "icon": "jugcraft:fair_hart_toy",
+          "text": [
+            "Look for Winter Velvet on reindeer, moose and both sorts of deer. Crouch and brush a grown animal showing this gift. Return after one game day. Yield six gives two bundles and nine gives three.",
+            "Place the bundle as a decoration or craft with it. Rugs join their neighbors. The matching stool seats a visitor. Use the recipe viewer for the whole collection."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:fair_hart_toy",
+              "label": "Felt Friend"
+            },
+            {
+              "item": "jugcraft:fair_hart_hanging",
+              "label": "Wall Tapestry"
+            },
+            {
+              "item": "jugcraft:fair_hart_stool",
+              "label": "Embroidered Stool"
+            },
+            {
+              "item": "jugcraft:fair_hart_lamp",
+              "label": "Silk Shade Lamp"
+            },
+            {
+              "item": "jugcraft:fair_hart_throws",
+              "label": "Folded Quilts"
+            },
+            {
+              "item": "jugcraft:fair_hart_hamper",
+              "label": "Blanket Basket"
+            },
+            {
+              "item": "jugcraft:fair_hart_weave",
+              "label": "Woven Cloth"
+            },
+            {
+              "item": "jugcraft:fair_hart_rug",
+              "label": "Bound Rug"
+            }
+          ]
+        },
+        {
+          "title": "Bramble sewing",
+          "icon": "jugcraft:fair_hedgehog_toy",
+          "text": [
+            "Look for Hearth Fleece on Highland yaks, bison, boars, hedgehogs, ferrets and otters. Crouch and brush a grown animal showing this gift. Return after one game day. Yield six gives two bundles and nine gives three.",
+            "Place the bundle as a decoration or craft with it. Rugs join their neighbors. The matching stool seats a visitor. Use the recipe viewer for the whole collection."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:fair_hedgehog_toy",
+              "label": "Felt Friend"
+            },
+            {
+              "item": "jugcraft:fair_hedgehog_hanging",
+              "label": "Wall Tapestry"
+            },
+            {
+              "item": "jugcraft:fair_hedgehog_stool",
+              "label": "Embroidered Stool"
+            },
+            {
+              "item": "jugcraft:fair_hedgehog_lamp",
+              "label": "Silk Shade Lamp"
+            },
+            {
+              "item": "jugcraft:fair_hedgehog_throws",
+              "label": "Folded Quilts"
+            },
+            {
+              "item": "jugcraft:fair_hedgehog_hamper",
+              "label": "Blanket Basket"
+            },
+            {
+              "item": "jugcraft:fair_hedgehog_weave",
+              "label": "Woven Cloth"
+            },
+            {
+              "item": "jugcraft:fair_hedgehog_rug",
+              "label": "Bound Rug"
+            }
+          ]
+        },
+        {
+          "title": "Buttercup sewing",
+          "icon": "jugcraft:fair_duck_toy",
+          "text": [
+            "Look for Sunny Down on ducks, ostriches and the Menagerie turkeys. The original farm turkey keeps Double Yolk. Crouch and brush a grown animal showing this gift. Return after one game day. Yield six gives two bundles and nine gives three.",
+            "Place the bundle as a decoration or craft with it. Rugs join their neighbors. The matching stool seats a visitor. Use the recipe viewer for the whole collection."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:fair_duck_toy",
+              "label": "Felt Friend"
+            },
+            {
+              "item": "jugcraft:fair_duck_hanging",
+              "label": "Wall Tapestry"
+            },
+            {
+              "item": "jugcraft:fair_duck_stool",
+              "label": "Embroidered Stool"
+            },
+            {
+              "item": "jugcraft:fair_duck_lamp",
+              "label": "Silk Shade Lamp"
+            },
+            {
+              "item": "jugcraft:fair_duck_throws",
+              "label": "Folded Quilts"
+            },
+            {
+              "item": "jugcraft:fair_duck_hamper",
+              "label": "Blanket Basket"
+            },
+            {
+              "item": "jugcraft:fair_duck_weave",
+              "label": "Woven Cloth"
+            },
+            {
+              "item": "jugcraft:fair_duck_rug",
+              "label": "Bound Rug"
+            }
+          ]
+        },
+        {
+          "title": "Moon Garden sewing",
+          "icon": "jugcraft:fair_snail_toy",
+          "text": [
+            "Look for Pearl Flake on wildlife tortoises and wildlife snails. Crouch and brush a grown animal showing this gift. Return after one game day. Yield six gives two bundles and nine gives three.",
+            "Place the bundle as a decoration or craft with it. Rugs join their neighbors. The matching stool seats a visitor. Use the recipe viewer for the whole collection."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:fair_snail_toy",
+              "label": "Felt Friend"
+            },
+            {
+              "item": "jugcraft:fair_snail_hanging",
+              "label": "Wall Tapestry"
+            },
+            {
+              "item": "jugcraft:fair_snail_stool",
+              "label": "Embroidered Stool"
+            },
+            {
+              "item": "jugcraft:fair_snail_lamp",
+              "label": "Silk Shade Lamp"
+            },
+            {
+              "item": "jugcraft:fair_snail_throws",
+              "label": "Folded Quilts"
+            },
+            {
+              "item": "jugcraft:fair_snail_hamper",
+              "label": "Blanket Basket"
+            },
+            {
+              "item": "jugcraft:fair_snail_weave",
+              "label": "Woven Cloth"
+            },
+            {
+              "item": "jugcraft:fair_snail_rug",
+              "label": "Bound Rug"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

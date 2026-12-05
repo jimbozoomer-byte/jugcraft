@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:writable_book",
+    "minecraft:spruce_planks",
+    "minecraft:gold_nugget",
+    "minecraft:bell",
+    "minecraft:blue_wool"
+  ],
+  "result": {
+    "id": "jugcraft:fair_desk",
+    "count": 1
+  }
+}

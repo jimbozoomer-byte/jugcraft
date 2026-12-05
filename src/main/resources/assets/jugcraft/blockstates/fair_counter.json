@@ -1,0 +1,164 @@
+{
+  "variants": {
+    "facing=north,score=0": {
+      "model": "jugcraft:block/home/fair_counter",
+      "y": 0
+    },
+    "facing=east,score=0": {
+      "model": "jugcraft:block/home/fair_counter",
+      "y": 90
+    },
+    "facing=south,score=0": {
+      "model": "jugcraft:block/home/fair_counter",
+      "y": 180
+    },
+    "facing=west,score=0": {
+      "model": "jugcraft:block/home/fair_counter",
+      "y": 270
+    },
+    "facing=north,score=1": {
+      "model": "jugcraft:block/home/fair_counter_1",
+      "y": 0
+    },
+    "facing=east,score=1": {
+      "model": "jugcraft:block/home/fair_counter_1",
+      "y": 90
+    },
+    "facing=south,score=1": {
+      "model": "jugcraft:block/home/fair_counter_1",
+      "y": 180
+    },
+    "facing=west,score=1": {
+      "model": "jugcraft:block/home/fair_counter_1",
+      "y": 270
+    },
+    "facing=north,score=2": {
+      "model": "jugcraft:block/home/fair_counter_2",
+      "y": 0
+    },
+    "facing=east,score=2": {
+      "model": "jugcraft:block/home/fair_counter_2",
+      "y": 90
+    },
+    "facing=south,score=2": {
+      "model": "jugcraft:block/home/fair_counter_2",
+      "y": 180
+    },
+    "facing=west,score=2": {
+      "model": "jugcraft:block/home/fair_counter_2",
+      "y": 270
+    },
+    "facing=north,score=3": {
+      "model": "jugcraft:block/home/fair_counter_3",
+      "y": 0
+    },
+    "facing=east,score=3": {
+      "model": "jugcraft:block/home/fair_counter_3",
+      "y": 90
+    },
+    "facing=south,score=3": {
+      "model": "jugcraft:block/home/fair_counter_3",
+      "y": 180
+    },
+    "facing=west,score=3": {
+      "model": "jugcraft:block/home/fair_counter_3",
+      "y": 270
+    },
+    "facing=north,score=4": {
+      "model": "jugcraft:block/home/fair_counter_4",
+      "y": 0
+    },
+    "facing=east,score=4": {
+      "model": "jugcraft:block/home/fair_counter_4",
+      "y": 90
+    },
+    "facing=south,score=4": {
+      "model": "jugcraft:block/home/fair_counter_4",
+      "y": 180
+    },
+    "facing=west,score=4": {
+      "model": "jugcraft:block/home/fair_counter_4",
+      "y": 270
+    },
+    "facing=north,score=5": {
+      "model": "jugcraft:block/home/fair_counter_5",
+      "y": 0
+    },
+    "facing=east,score=5": {
+      "model": "jugcraft:block/home/fair_counter_5",
+      "y": 90
+    },
+    "facing=south,score=5": {
+      "model": "jugcraft:block/home/fair_counter_5",
+      "y": 180
+    },
+    "facing=west,score=5": {
+      "model": "jugcraft:block/home/fair_counter_5",
+      "y": 270
+    },
+    "facing=north,score=6": {
+      "model": "jugcraft:block/home/fair_counter_6",
+      "y": 0
+    },
+    "facing=east,score=6": {
+      "model": "jugcraft:block/home/fair_counter_6",
+      "y": 90
+    },
+    "facing=south,score=6": {
+      "model": "jugcraft:block/home/fair_counter_6",
+      "y": 180
+    },
+    "facing=west,score=6": {
+      "model": "jugcraft:block/home/fair_counter_6",
+      "y": 270
+    },
+    "facing=north,score=7": {
+      "model": "jugcraft:block/home/fair_counter_7",
+      "y": 0
+    },
+    "facing=east,score=7": {
+      "model": "jugcraft:block/home/fair_counter_7",
+      "y": 90
+    },
+    "facing=south,score=7": {
+      "model": "jugcraft:block/home/fair_counter_7",
+      "y": 180
+    },
+    "facing=west,score=7": {
+      "model": "jugcraft:block/home/fair_counter_7",
+      "y": 270
+    },
+    "facing=north,score=8": {
+      "model": "jugcraft:block/home/fair_counter_8",
+      "y": 0
+    },
+    "facing=east,score=8": {
+      "model": "jugcraft:block/home/fair_counter_8",
+      "y": 90
+    },
+    "facing=south,score=8": {
+      "model": "jugcraft:block/home/fair_counter_8",
+      "y": 180
+    },
+    "facing=west,score=8": {
+      "model": "jugcraft:block/home/fair_counter_8",
+      "y": 270
+    },
+    "facing=north,score=9": {
+      "model": "jugcraft:block/home/fair_counter_9",
+      "y": 0
+    },
+    "facing=east,score=9": {
+      "model": "jugcraft:block/home/fair_counter_9",
+      "y": 90
+    },
+    "facing=south,score=9": {
+      "model": "jugcraft:block/home/fair_counter_9",
+      "y": 180
+    },
+    "facing=west,score=9": {
+      "model": "jugcraft:block/home/fair_counter_9",
+      "y": 270
+    }
+  }
+}

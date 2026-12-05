@@ -2,6 +2,11 @@ package io.github.jimbozoomer.jugcraft.lineage;
 
 import io.github.jimbozoomer.jugcraft.agriculture.FacingDecorationBlock;
 import io.github.jimbozoomer.jugcraft.concordance.Authority;
+import io.github.jimbozoomer.jugcraft.Jugcraft;
+import io.github.jimbozoomer.jugcraft.menagerie.MenagerieAnimal;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.entity.OwnableEntity;
+import net.minecraft.world.entity.animal.Animal;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -42,7 +47,23 @@ public final class StableCare {
 
     private static int seconds(long ticks) { return (int)((ticks+19)/20); }
 
-    private static Component waiting(AbstractHorse a) {
+    public static boolean mayHandle(ServerPlayer p, Animal animal) {
+        if (animal instanceof MenagerieAnimal pet && pet.owner() != null && !pet.ownedBy(p)) return false;
+        return !(animal instanceof OwnableEntity owned) || owned.getOwnerReference() == null
+                || owned.getOwnerReference().getUUID().equals(p.getUUID());
+    }
+
+    public static Gift harvest(Animal animal) {
+        for (var gift : Gift.of(animal.getType())) {
+            switch (gift) {
+                case SILK_DOWN, WINTER_VELVET, HEARTH_FLEECE, SUNNY_DOWN, PEARL_FLAKE -> { return gift; }
+                default -> { }
+            }
+        }
+        return null;
+    }
+
+    private static Component waiting(Animal a) {
         long elapsed=a.level().getGameTime()-a.getAttachedOrElse(Lineage.SHORN,0L);
         return say("brush_wait",seconds(Lineage.REGROW_TICKS-elapsed));
     }
@@ -50,22 +71,25 @@ public final class StableCare {
     public static InteractionResult brush(Player player,Level world,InteractionHand hand,Entity target) {
         ItemStack tool=player.getItemInHand(hand);
         if (!player.isShiftKeyDown() || !tool.is(Items.BRUSH) || player.isSpectator()
-                || !(target instanceof AbstractHorse a) || !a.isAlive() || !Lineage.enabled() || !Lineage.bred(a))
+                || !(target instanceof Animal a) || !a.isAlive() || !Lineage.enabled() || !Lineage.bred(a))
             return InteractionResult.PASS;
+        Gift gift = harvest(a);
+        if (gift == null) return InteractionResult.PASS;
         if (world instanceof ServerLevel level && player instanceof ServerPlayer p) {
-            var owner=a.getOwnerReference();
-            if ((owner!=null && !owner.matches(p)) || !Authority.mayChange(level,p,a.blockPosition()))
+            if (!mayHandle(p, a) || !Authority.mayChange(level,p,a.blockPosition()))
                 p.sendSystemMessage(say("brush_owner"));
             else if (a.isBaby()) p.sendSystemMessage(say("brush_young"));
-            else if (!Lineage.line(a).shows(Gift.SILK_DOWN)) p.sendSystemMessage(say("brush_plain"));
+            else if (!Lineage.line(a).shows(gift)) p.sendSystemMessage(say("brush_missing",Component.translatable("lineage.jugcraft.gift."+gift.id)));
             else if (!Lineage.grown(a,level.getGameTime())) p.sendSystemMessage(waiting(a));
             else {
                 int count=1+Lineage.extra(Lineage.line(a));
+                var item = gift == Gift.SILK_DOWN ? Items.STRING : BuiltInRegistries.ITEM.getValue(Jugcraft.id("fair_" + gift.id));
+                if (item == Items.AIR) return InteractionResult.FAIL;
                 a.setAttached(Lineage.SHORN,level.getGameTime());
-                p.getInventory().placeItemBackInInventory(new ItemStack(Items.STRING,count),net.minecraft.util.Prediction.SERVER_ONLY);
+                p.getInventory().placeItemBackInInventory(new ItemStack(item,count),net.minecraft.util.Prediction.SERVER_ONLY);
                 tool.hurtAndBreak(1,p,hand.asEquipmentSlot());
                 level.playSound(null,a,SoundEvents.WOOL_HIT,SoundSource.PLAYERS,.8f,1.2f);
-                p.sendSystemMessage(say("brush_success",count));
+                p.sendSystemMessage(say("brush_bundle",count,new ItemStack(item).getHoverName()));
             }
         }
         return InteractionResult.SUCCESS;

@@ -18,7 +18,11 @@ TRAIT_NAMES = {"yield": "Yield", "vigour": "Vigour", "fertility": "Fertility", "
 # The kinds that carry a line (Java: Lineage.STAR_BRED, the entity type tag written here).
 KINDS = ["minecraft:cow", "minecraft:mooshroom", "minecraft:sheep", "minecraft:pig", "minecraft:chicken", "minecraft:goat",
          "minecraft:rabbit", "jugcraft:turkey", "minecraft:horse", "minecraft:donkey", "minecraft:mule",
-         "minecraft:llama", "minecraft:trader_llama", "minecraft:camel"]
+         "minecraft:llama", "minecraft:trader_llama", "minecraft:camel",
+         "jugcraft:reindeer", "jugcraft:beast_moose", "jugcraft:wildlife_deer", "jugcraft:fauna_deer",
+         "jugcraft:mount_highland_yak", "jugcraft:beast_bison", "jugcraft:wildlife_boar", "jugcraft:wildlife_hedgehog", "jugcraft:companion_ferret", "jugcraft:companion_otter",
+         "jugcraft:wildlife_duck", "jugcraft:wildlife_turkey", "jugcraft:fauna_turkey", "jugcraft:wildlife_ostrich",
+         "jugcraft:wildlife_tortoise", "jugcraft:wildlife_snail"]
 # Each gift: its name, its kinds (Java: Gift) and what it does, in words for the record.
 GIFTS = {
     "double_yolk": ("Double Yolk", ["minecraft:chicken", "jugcraft:turkey"], "1 laid egg in 3 comes as two"),
@@ -29,6 +33,14 @@ GIFTS = {
     "heavy_hide": ("Heavy Hide", ["minecraft:cow", "minecraft:mooshroom"], "one more leather"),
     "silk_down": ("Silk Down", ["minecraft:horse", "minecraft:donkey", "minecraft:mule", "minecraft:llama",
                                   "minecraft:trader_llama", "minecraft:camel"], "crouch and brush for string once per game day"),
+    "winter_velvet": ("Winter Velvet", ["jugcraft:reindeer", "jugcraft:beast_moose", "jugcraft:wildlife_deer", "jugcraft:fauna_deer"],
+                     "crouch and brush for Winter Velvet once per game day"),
+    "hearth_fleece": ("Hearth Fleece", ["jugcraft:mount_highland_yak", "jugcraft:beast_bison", "jugcraft:wildlife_boar", "jugcraft:wildlife_hedgehog", "jugcraft:companion_ferret", "jugcraft:companion_otter"],
+                     "crouch and brush for Hearth Fleece once per game day"),
+    "sunny_down": ("Sunny Down", ["jugcraft:wildlife_duck", "jugcraft:wildlife_turkey", "jugcraft:fauna_turkey", "jugcraft:wildlife_ostrich"],
+                     "crouch and brush for Sunny Down once per game day"),
+    "pearl_flake": ("Pearl Flake", ["jugcraft:wildlife_tortoise", "jugcraft:wildlife_snail"],
+                     "crouch and brush for Pearl Flake once per game day"),
 }
 # The trait each pattern's sign raises (Java: Lineage.SIGNS); every pattern in data/jugcraft/concordance/pattern has one.
 SIGNS = {"jugcraft:full_moon": "yield", "jugcraft:new_moon": "fertility", "jugcraft:lantern_star": "vigour",
@@ -71,10 +83,12 @@ RECIPE = {"pattern": ["  A", " B ", "G  "],
 FLOURISH = "astrawand_flourish"
 
 MESSAGES = {
-    "brush_owner": "Only the owner can groom this mount here.",
+    "brush_owner": "You need permission from the owner to groom this animal here.",
+    "brush_missing": "An adult showing %s can be brushed for material. Read its line with an Astrawand.",
+    "brush_bundle": "Collected %s × %s. Brush again in one game day.",
     "brush_young": "Wait until this animal is fully grown.",
     "brush_plain": "No loose silk. Only an adult showing Silk Down can be combed for string.",
-    "brush_wait": "The down is growing back. Try again in %s seconds.",
+    "brush_wait": "The animal needs a rest. Try again in %s seconds.",
     "brush_success": "Combed out %s string. The down returns in one game day.",
     "yard_empty": "Bring a horse, donkey, mule, llama or camel within six blocks of this ledger.",
     "yard_title": "%s  ·  %s",

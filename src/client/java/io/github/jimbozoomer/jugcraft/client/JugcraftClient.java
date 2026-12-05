@@ -64,6 +64,7 @@ public final class JugcraftClient implements ClientModInitializer {
         MarketDirectoryScreen.register();
         MerchantBoardScreen.register();
         BlackpineAtlasScreen.register();
+        WinterFairScreen.register();
         MarketStudyScreen.register();
 		RaceEditorScreen.register();
 		RacePreviewRenderer.register();

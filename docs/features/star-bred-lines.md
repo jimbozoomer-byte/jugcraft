@@ -14,7 +14,7 @@ times births by the sky.
 ## Player experience
 
 **Every farm animal carries a line.** That covers cows, mooshrooms, sheep, pigs, chickens, goats, rabbits,
-Jugcraft’s turkeys and [six kinds of mount](stud-farm.md). A line is four numbers anyone can read, plus hidden gifts found by breeding.
+Jugcraft’s turkeys, [six kinds of mount](stud-farm.md) and [16 additional animals](winter-county-fair.md). A line is four numbers anyone can read, plus hidden gifts found by breeding.
 
 **The four traits.** Each trait is two copies, one from each parent, each graded 0 to 5. The trait's number is the two
 added together, 0 to 10:
@@ -76,6 +76,12 @@ One wild animal in six carries one copy of a gift of its kind.
 | **Lucky Foot** | rabbit | always drops its foot |
 | **Heavy Hide** | cow, mooshroom | one more leather |
 | **Silk Down** | horse, donkey, mule, llama, trader llama, camel | crouch and brush for one to three string per game day |
+| **Winter Velvet** | reindeer, moose, both deer | brush for hart textiles |
+| **Hearth Fleece** | Highland yak, bison, boar, hedgehog, ferret, otter | brush for hedgehog textiles |
+| **Sunny Down** | duck, ostrich, wildlife and fauna turkeys | brush for duck textiles |
+| **Pearl Flake** | wildlife tortoise and snail | brush for snail textiles |
+
+At a [Winter County Fair](winter-county-fair.md), enter an adult to compare its grades against other keepers and win display prizes.
 
 Angora and Woolly Coat are the real Angora goat and Mangalica pig. A goat or pig without the gift shows, or a baby, is
 not shorn.

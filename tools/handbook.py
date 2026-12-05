@@ -1297,4 +1297,6 @@ def build():
     chapters.insert(2, storage_crates.chapter())
     import powered_equipment
     chapters.append({"title": "Powered Ore Surveys", "icon": "jugcraft:jimta_ore_scanner", "pages": powered_equipment.SCANNER_PAGES})
+    import winter_fair
+    chapters.append(winter_fair.chapter())
     return {"chapters": chapters}

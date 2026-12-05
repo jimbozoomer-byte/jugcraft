@@ -3,6 +3,7 @@
 ## December 4 — Field guide and farm follow-up
 
 - [x] [Search, saved pages and tracked goals](features/field-journal.md) in the inventory book. The local build links live topics, both route maps, the Handbook and the Hollow atlas. It follows 91 existing advancements across 20 optional paths.
+- [x] [Winter County Fair](features/winter-county-fair.md) with judging, local standings, reusable personal awards, 16 more animal kinds, family eggs and four brushable materials. The 60 modeled pieces include four matching textile sets.
 
 ## December 4 — Winter requests and player reports
 
@@ -507,6 +508,8 @@ chose star-bred lines first and it is designed; the others are not scoped yet.
     Zelda: a pale shaft, a gold grip and pommel, and a little star at its tip. It is a fan homage with its own name,
     and its art and model are drawn new for Jugcraft, not copied (LICENSE_POLICY.md, fan homages). The Astrolabe keeps
     its present work: gathering resonance and attuning.
+
+  The [county fair](features/winter-county-fair.md) expands the playable roster to 30 kinds and adds shows and craft materials. Crop integration remains open.
 
   Phases: star-born animals and the Astrawand; the star rite; the gene lab; more kinds; star-bred crops (reconciled
   with the industrial crops' genes and the Concordance garden's grafts).

@@ -26,7 +26,11 @@ public enum Gift {
 	/** One more leather. */
 	HEAVY_HIDE("heavy_hide", "minecraft:cow", "minecraft:mooshroom"),
 	/** Crouch and brush an adult for string once per game day. */
-	SILK_DOWN("silk_down", "minecraft:horse", "minecraft:donkey", "minecraft:mule", "minecraft:llama", "minecraft:trader_llama", "minecraft:camel");
+	SILK_DOWN("silk_down", "minecraft:horse", "minecraft:donkey", "minecraft:mule", "minecraft:llama", "minecraft:trader_llama", "minecraft:camel"),
+	WINTER_VELVET("winter_velvet", "jugcraft:reindeer", "jugcraft:beast_moose", "jugcraft:wildlife_deer", "jugcraft:fauna_deer"),
+	HEARTH_FLEECE("hearth_fleece", "jugcraft:mount_highland_yak", "jugcraft:beast_bison", "jugcraft:wildlife_boar", "jugcraft:wildlife_hedgehog", "jugcraft:companion_ferret", "jugcraft:companion_otter"),
+	SUNNY_DOWN("sunny_down", "jugcraft:wildlife_duck", "jugcraft:wildlife_turkey", "jugcraft:fauna_turkey", "jugcraft:wildlife_ostrich"),
+	PEARL_FLAKE("pearl_flake", "jugcraft:wildlife_tortoise", "jugcraft:wildlife_snail");
 
 	public final String id;
 	public final Set<String> kinds;

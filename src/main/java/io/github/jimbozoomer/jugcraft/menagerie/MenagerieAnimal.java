@@ -215,7 +215,14 @@ public class MenagerieAnimal extends Animal implements GeoEntity {
             var block=Menagerie.BLOCKS.get(species.id().equals("grove_lizard")?"grove_lizard_egg_block":"wildlife_"+egg);var at=blockPosition();
             if(block!=null&&level.getBlockState(at).isAir()&&level.getBlockState(at.below()).isSolidRender()){
                 if(owner()!=null){var p=Authority.present(level,owner());if(p==null||!Authority.mayChange(level,p,at))return;}
-                level.setBlockAndUpdate(at,block.defaultBlockState());setAge(6000);mate.setAge(6000);resetLove();mate.resetLove();return;
+                if(mate instanceof MenagerieAnimal partner && partner.owner()!=null){
+                    var p=Authority.present(level,partner.owner());
+                    if(p==null||!Authority.mayChange(level,p,at))return;
+                }
+                if(!level.setBlockAndUpdate(at,block.defaultBlockState()))return;
+                setAge(6000);mate.setAge(6000);resetLove();mate.resetLove();
+                if(mate instanceof MenagerieAnimal partner) FamilyClutch.lay(level,at,this,partner);
+                return;
             }
         }
         super.spawnChildFromBreeding(level,mate);

@@ -322,14 +322,33 @@ public final class Lineage {
 		Line mother = line(parent);
 		Line father = line(mate);
 		Line line = signed(inherit(mother, father, random), sign, baby.getType(), random);
-		baby.setAttached(LINE, line);
-		applyVigour(baby, line);
-		baby.setHealth(baby.getMaxHealth());
-		baby.setAge(-growing(line));
+		startBaby(baby, line);
 		rest(parent, mother);
 		rest(mate, father);
 		return line;
 	}
+
+    /** A laid clutch carries its unsigned line. The open sky at hatching decides its sign. */
+    public static Line lay(Animal parent, Animal mate, RandomSource random) {
+        Line mother = line(parent), father = line(mate);
+        rest(parent, mother);
+        rest(mate, father);
+        return inherit(mother, father, random);
+    }
+
+    public static @Nullable Pattern hatch(ServerLevel level, Animal baby, Line inherited) {
+        Pattern sign = enabled() && Sky.enabled()
+                ? sign(Sky.time(level), p -> Sky.obscured(level, baby.blockPosition(), p)) : null;
+        startBaby(baby, signed(inherited, sign, baby.getType(), level.getRandom()));
+        return sign;
+    }
+
+    private static void startBaby(Animal baby, Line line) {
+        baby.setAttached(LINE, line);
+        applyVigour(baby, line);
+        baby.setHealth(baby.getMaxHealth());
+        baby.setAge(-growing(line));
+    }
 
 	/** A baby's growing time, in ticks: vanilla's, shortened by its Vigour. */
 	public static int growing(Line line) {

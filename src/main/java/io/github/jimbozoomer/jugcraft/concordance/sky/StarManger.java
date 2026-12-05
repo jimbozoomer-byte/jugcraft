@@ -25,7 +25,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -172,8 +171,7 @@ public final class StarManger extends Block {
                         .getType()==net.minecraft.world.phys.HitResult.Type.MISS);
         if (herd.size()!=1) { p.sendOverlayMessage(msg(herd.isEmpty()?"near":"crowded")); return; }
         Animal animal = herd.getFirst();
-        if (animal instanceof OwnableEntity owned && owned.getOwnerReference()!=null
-                && !owned.getOwnerReference().getUUID().equals(p.getUUID())) {
+        if (!io.github.jimbozoomer.jugcraft.lineage.StableCare.mayHandle(p, animal)) {
             p.sendOverlayMessage(msg("owner")); return;
         }
         var claims = animal.getAttachedOrElse(rites,AstralLedger.EMPTY);

@@ -2,6 +2,7 @@
 import bluebell_data
 import winter_shops
 import krampus_data
+import winter_fair
 import civic_studies
 import merchant_yard
 import looking_glass
@@ -70,6 +71,7 @@ YEAR_ROUND_BLOCKS = {
 }
 YEAR_ROUND_BLOCKS.update("ice_race_"+k for k in ice_circuit.STRIPS)
 YEAR_ROUND_BLOCKS.update("krampus_"+k for k in krampus_data.TILES | krampus_data.gifts.PIECES)
+YEAR_ROUND_BLOCKS.update(winter_fair.names())
 YEAR_ROUND_BLOCKS.update(civic_studies.PIECES)
 YEAR_ROUND_BLOCKS.update(merchant_yard.PIECES)
 YEAR_ROUND_BLOCKS.update(looking_glass.PIECES)
