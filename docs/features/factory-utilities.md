@@ -45,6 +45,28 @@ Open **Factory lines** at the machine. Choose the recipe you want to run and sel
 * Choose **Pin face**, close the menus and hold the probe. A frame outlines the selected face and an arrow follows the flow. The second coordinate is where a neighbor connects. Walk around to see the face. The marker respects depth and is local to the nearby loaded installation. Use the probe in air and choose **Clear socket** to reveal any previous build drawing.
 * A catalog preview has no installed position. It can turn the drawing. Reopen at the actual machine to pin a face.
 
+## Measure a conversion
+
+Sneak and use the Workshop Diagnostic Probe. **Conversion** reports one real exchange, totals since observation began and the average per game tick over the last five seconds or less. JE means electric charge, KE means shaft work and HU means heat. A unit can stay in a buffer. **Sent here** measures separate deliveries, which may happen later. Pulls by neighbors are outside that count.
+
+**Build guide** goes to a working example. In the guide, **Drives** and **Basics** switch between the two groups of four. Rotate, pin, follow the part list, then use **Start + test**. The four new drawings exercise both horizontal and six-way placement.
+
+| Converter | Supply and load | Exchange |
+| --- | --- | --- |
+| Electric Motor | Battery on any face, shaft in front to furnace | Up to 96 KE/t at 75% |
+| Magnet Motor | Battery, front shaft to magnet dynamo | Up to 384 KE/t at 95% |
+| Dynamo | Stirling rear shaft, empty battery input on another face | Up to 128 KE/t in at 75% |
+| Magnet Dynamo | Magnet shaft, second battery | Up to 512 KE/t in at 95% |
+| Workshop Kinetic Dynamo | Rear shaft, redstone on, operator available, battery input touching front | Processes up to 64 buffered KE/t at 85% |
+| Electric Heat Generator | Charged battery, hot front against Stirling front | 5 JE buys 4 HU, up to 256 HU/t |
+| Stirling Generator | Heater against front, cable or battery behind | 2 HU buys 1 JE, up to 64 JE/t |
+| Stirling Kinetic Generator | Heater against front, shaft behind | 2 HU buys 1 KE, up to 64 KE/t |
+| Electric Kinetic Generator | Stirling charge supply, front shaft to workshop dynamo | Up to 64 KE/t at 80% |
+
+Motor costs round up per working tick. Dynamos carry hundredths of charge, shown before and after the last turn. A copper motor touching a dynamo can drive it and take its output back. Inspect that joint for a loss warning. Insert a shaft to separate the electrical faces. For ordinary electrical distribution, connect a cable directly.
+
+The meter counts completed conversions only while someone is watching. It does not change balances or add saved state. The existing workshop owner and party check also guards that dynamo's readings. AdapterGameTests exercises all nine machines, including a stalled motor, a partial turn and the loop warning. AdapterReview opens a working bench and follows the meter into the guide.
+
 ## Implementation and art
 
 * The existing meter owns the subscription. A direct opening can edit only its original pump. Server checks cover reach, visibility, build access, menu identity, controller replacement, rate and command bounds. The probe remains read-only. Opening a meter neither enumerates the pipe graph nor attempts a transfer. The client stores at most 61 samples.

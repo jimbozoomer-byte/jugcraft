@@ -18,6 +18,32 @@ public final class LineDispatch implements AutoCloseable {
     private final long start;
     private final long[][] amounts=new long[6][3];
 
+    private long spent,made,last=-1;
+    private int debit,credit,before,after;
+
+    public static void converted(Level l,BlockPos p,long used,long produced) {
+        converted(l,p,used,produced,0,0);
+    }
+    public static void converted(Level l,BlockPos p,long used,long produced,int oldFraction,int newFraction) {
+        if(used<=0 || !(l instanceof ServerLevel) || WATCHED.isEmpty())return;
+        var positions=WATCHED.get(l);
+        if(positions==null)return;
+        var counters=positions.get(p);
+        if(counters==null)return;
+        for(var c:counters) {
+            c.spent+=Math.min(used,Long.MAX_VALUE-c.spent);
+            c.made+=Math.min(produced,Long.MAX_VALUE-c.made);
+            c.last=l.getGameTime();
+            c.debit=Math.toIntExact(used);
+            c.credit=Math.toIntExact(produced);
+            c.before=oldFraction;
+            c.after=newFraction;
+        }
+    }
+    LineStation.Exchange exchange(Conversion kind) {
+        return new LineStation.Exchange(kind,spent,made,last,debit,credit,before,after);
+    }
+
     private LineDispatch(ServerLevel l,BlockPos pos) {
         level=l; source=pos.immutable(); start=l.getGameTime();
     }

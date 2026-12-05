@@ -7,11 +7,12 @@ import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 
-/** Extra readings for the two direct panels. Amounts here retain sub-millibucket precision. */
+/** Extra readings for the station panels. Amounts here retain sub-millibucket precision. */
 public sealed interface LineStation {
     enum None implements LineStation { INSTANCE }
     record Pump(PumpControl control,boolean signal,boolean tube,boolean unbound,int depth,
                 long cost,long rate,String fluid,long drops) implements LineStation {}
+    record Exchange(Conversion kind,long spent,long made,long lastTick,int debit,int credit,int before,int after) implements LineStation {}
     record Cell(BlockPos pos,String fluid,long amount,long capacity) {}
     record Bank(List<Cell> cells) implements LineStation {}
 
@@ -58,6 +59,17 @@ public sealed interface LineStation {
     static void write(RegistryFriendlyByteBuf b,LineStation station) {
         switch(station) {
             case None n -> b.writeByte(0);
+            case Exchange e -> {
+                b.writeByte(4);
+                b.writeEnum(e.kind);
+                b.writeVarLong(e.spent);
+                b.writeVarLong(e.made);
+                b.writeVarLong(e.lastTick);
+                b.writeVarInt(e.debit);
+                b.writeVarInt(e.credit);
+                b.writeByte(e.before);
+                b.writeByte(e.after);
+            }
             case Pump p -> {
                 b.writeByte(1);
                 b.writeEnum(p.control.mode());
@@ -87,6 +99,8 @@ public sealed interface LineStation {
     static LineStation read(RegistryFriendlyByteBuf b) {
         return switch(b.readUnsignedByte()) {
             case 0 -> None.INSTANCE;
+            case 4 -> new Exchange(b.readEnum(Conversion.class),b.readVarLong(),b.readVarLong(),b.readVarLong(),
+                    b.readVarInt(),b.readVarInt(),b.readUnsignedByte(),b.readUnsignedByte());
             case 1 -> new Pump(new PumpControl(b.readEnum(PumpControl.Mode.class),b.readBoolean(),b.readUnsignedByte()),
                     b.readBoolean(),b.readBoolean(),b.readBoolean(),b.readUnsignedByte(),
                     b.readVarLong(),b.readVarLong(),b.readUtf(90),b.readVarLong());

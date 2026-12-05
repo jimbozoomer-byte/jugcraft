@@ -249,7 +249,8 @@ public final class FactoryMapScreen extends FactoryPage {
             var button=key(split+4,34+28*(i-scroll),w-split-12,27,"",()->{pick(index);rebuildWidgets();});
             String which=p.cell==null?direction(p):"L"+(p.cell.floor+1)+"   "+direction(p);
             var v=liquid(p);
-            button.label(p.label+(which.isEmpty()?"":"   ·   "+which),jobLine(p),
+            String shortFace=w<410 && p.cell!=null?"L"+(p.cell.floor+1)+" "+word(p.side.world(front)):which;
+            button.label(p.label+(shortFace.isEmpty()?"":"   ·   "+shortFace),jobLine(p),
                     p.label+"\n"+p.detail+"\n"+which+"\n"+jobLine(p)+(v==null?"":" per batch"),
                     v==null?ItemStack.EMPTY:book.first(v).icon(),p.color);
             button.chosen=selected==i;
@@ -300,7 +301,8 @@ public final class FactoryMapScreen extends FactoryPage {
     @Override public void extractBackground(GuiGraphicsExtractor g,int mx,int my,float dt) {
         super.extractBackground(g,mx,my,dt);
         g.fill(x,y,x+w,y+h,BG); g.fill(x,y,x+w,y+2,GOLD);
-        text(g,name+"   /   "+cols+" wide   "+rows+" deep   "+heightCount+" high",x+55,y+12,GOLD,w-(installed?147:131));
+        String dimensions=w<410?cols+"×"+rows+"×"+heightCount:cols+" wide   "+rows+" deep   "+heightCount+" high";
+        text(g,name+"   /   "+dimensions,x+55,y+12,GOLD,w-(installed?147:131));
         center(g,"Layer "+(layer+1)+"/"+heightCount,x+split/2,y+40,WHITE,split-72);
         center(g,"Back   "+word(front.getOpposite()),x+split/2,y+59,DIM,split-10);
         center(g,"Front   "+word(front),x+split/2,y+h-65,WHITE,split-10);

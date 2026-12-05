@@ -1,5 +1,7 @@
 package io.github.jimbozoomer.jugcraft.jimtafacts.industry;
 
+import io.github.jimbozoomer.jugcraft.machine.LineDispatch;
+
 import io.github.jimbozoomer.jugcraft.Jugcraft;
 import io.github.jimbozoomer.jugcraft.concordance.Authority;
 import io.github.jimbozoomer.jugcraft.energy.*;
@@ -241,7 +243,7 @@ public final class IndustrialHeat {
                     if(burnIsotope()){energy.setAmount(energy.getAmount()+2);active=true;}
                 }else if(kind().equals("electric_heat_generator")){
                     int batches=(int)Math.min(64,(4096-heat)/4);batches=(int)Math.min(batches,energy.getAmount()/5);
-                    if(batches>0){energy.setAmount(energy.getAmount()-batches*5L);heat+=batches*4;active=true;}
+                    if(batches>0){energy.setAmount(energy.getAmount()-batches*5L);heat+=batches*4;LineDispatch.converted(l,worldPosition,5L*batches,4L*batches);active=true;}
                 }else if(kind().equals("fluid_heat_generator")){
                     int value=fuelHeat(input.variant);
                     if(value>0&&input.millibuckets()>=1&&heat<=4096-value){input.drain(1);heat+=value;active=true;}
@@ -276,7 +278,7 @@ public final class IndustrialHeat {
                     }
                 }else if(kind().equals("electric_kinetic_generator")){
                     long available=Math.min(64,energy.getAmount()*4/5);long accepted=KineticNetworks.push(l,worldPosition,facing(),available);
-                    if(accepted>0){energy.setAmount(energy.getAmount()-(accepted*5+3)/4);active=true;}
+                    if(accepted>0){long paid=(accepted*5+3)/4;energy.setAmount(energy.getAmount()-paid);LineDispatch.converted(l,worldPosition,paid,accepted);active=true;}
                 }else if(kind().startsWith("stirling_")){
                     Node source=heatInput(l);
                     if(source!=null){
@@ -285,7 +287,7 @@ public final class IndustrialHeat {
                         int available=Math.min(64,source.heat/2);long accepted;
                         if(kind().equals("stirling_generator")){accepted=Math.min(available,energy.getCapacity()-energy.getAmount());energy.setAmount(energy.getAmount()+accepted);}
                         else accepted=KineticNetworks.push(l,worldPosition,facing().getOpposite(),available);
-                        if(accepted>0){source.heat-=Math.toIntExact(accepted*2);source.setChanged();active=true;}
+                        if(accepted>0){source.heat-=Math.toIntExact(accepted*2);source.setChanged();LineDispatch.converted(l,worldPosition,accepted*2,accepted);active=true;}
                     }
                 }
                 sendOutput(l);

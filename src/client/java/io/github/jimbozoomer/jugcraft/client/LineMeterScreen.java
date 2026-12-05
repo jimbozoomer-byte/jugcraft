@@ -177,6 +177,7 @@ public final class LineMeterScreen extends AbstractContainerScreen<LineMeter> im
         wrap(g,s.remedy().getString(),15,45,287,2,WHITE);
         if(overview && s.station() instanceof Pump pump) drawPump(g,s,pump);
         else if(overview && s.station() instanceof Bank bank) drawBank(g,s,bank);
+        else if(overview && s.station() instanceof Exchange e) drawConversion(g,s,e);
         else if (flow) transfers(g,s);
         else if (graph) plot(g,s,mx-leftPos,my-topPos);
         else {
@@ -190,14 +191,45 @@ public final class LineMeterScreen extends AbstractContainerScreen<LineMeter> im
             wrap(g,f.tip(),132,178,169,3,GREEN);
         }
     }
+    private void drawConversion(GuiGraphicsExtractor g,Sample s,Exchange e) {
+        var k=e.kind();
+        long age=e.lastTick()<0?0:Math.max(0,s.tick()-e.lastTick());
+        String when=e.lastTick()<0?"Waiting for work":age<10?"Working":"Last work "+decimal(age/20.0)+" s ago";
+        line(g,k.rate,15,100,185,GOLD);
+        line(g,when,202,100,98,e.lastTick()>=0 && age<10?GREEN:DIM);
+        g.fill(14,113,144,146,TILE);
+        g.fill(172,113,302,146,TILE);
+        line(g,"Last cost",19,118,120,BLUE);
+        line(g,"Last result",178,118,120,GREEN);
+        line(g,e.lastTick()<0?"—":number(e.debit())+" "+k.input,19,132,120,WHITE);
+        line(g,e.lastTick()<0?"—":number(e.credit())+" "+k.output,178,132,120,WHITE);
+        line(g,"→",154,126,16,GOLD);
+        line(g,"Since opening",15,153,100,DIM);
+        line(g,number(e.spent())+" "+k.input+"   →   "+number(e.made())+" "+k.output,114,153,184,WHITE);
+        Sample start=s;
+        for(var v:menu.history())if(v.tick()>=s.tick()-100 && v.station() instanceof Exchange){start=v;break;}
+        long ticks=s.tick()-start.tick();
+        String recent="Measuring…";
+        if(ticks>0 && start.station() instanceof Exchange first)
+            recent=decimal((e.spent()-first.spent())/(double)ticks)+" "+k.input+"/t   →   "+
+                    decimal((e.made()-first.made())/(double)ticks)+" "+k.output+"/t";
+        line(g,"Last "+decimal(ticks/20.0)+" s",15,165,100,DIM);
+        line(g,recent,114,165,184,WHITE);
+        if(k.carries() && e.lastTick()>=0)
+            line(g,"Carry on last turn   "+e.before()+" / 100   →   "+e.after()+" / 100 JE",15,177,286,GOLD);
+        else line(g,"Sent here measures delivery after conversion.",15,177,286,DIM);
+        wrap(g,k.note,15,190,286,2,WHITE);
+    }
+
     private void command(int id) {
         if(minecraft.gameMode!=null) minecraft.gameMode.handleInventoryButtonClick(menu.containerId,id);
     }
     private void initStation() {
         summary=key(8,71,74,18,"Overview",()->{overview=true;graph=flow=false;sync();});
         guide=key(218,6,68,16,"Build guide",()->{
+            int page=menu.latest().station() instanceof Exchange e?e.kind().guide:1;
             onClose();
-            minecraft.gui.setScreen(LinePlans.spring());
+            minecraft.gui.setScreen(LinePlans.guide(page));
         });
         guide.setTooltip(Tooltip.create(Component.literal("Close this meter and open the spring tank drawing. You can pin its parts in the world.")));
         for(var m:PumpControl.Mode.values()) {
@@ -236,11 +268,16 @@ public final class LineMeterScreen extends AbstractContainerScreen<LineMeter> im
     private void syncStation(Sample s) {
         boolean pump=s!=null && s.station() instanceof Pump;
         boolean bank=s!=null && s.station() instanceof Bank;
-        boolean direct=pump||bank;
+        boolean converting=s!=null && s.station() instanceof Exchange;
+        boolean direct=pump||bank||converting;
         if(s!=null && !initialized) { overview=direct;initialized=true; }
         summary.visible=guide.visible=direct;
         summary.selected=overview;
         summary.describe(pump?"Controls":"Tanks",pump?"Set automatic outlets, intake and redstone mode.":"Inspect each visible tank in fill order.");
+        if(converting) {
+            summary.describe("Conversion","Actual cost and production during this visit. Sent here measures delivery separately.");
+            guide.setTooltip(Tooltip.create(Component.literal("Close the meter and open a working layout for this converter.")));
+        }
         if(direct) {
             ports.setX(leftPos+85);ports.setWidth(78);
             stores.setX(leftPos+166);stores.setWidth(63);

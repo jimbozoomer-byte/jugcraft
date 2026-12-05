@@ -5,8 +5,8 @@ import io.github.jimbozoomer.jugcraft.energy.*;
 import io.github.jimbozoomer.jugcraft.finance.ClaimTransfers;
 import io.github.jimbozoomer.jugcraft.fluid.*;
 import io.github.jimbozoomer.jugcraft.jimtafacts.industry.IndustrialHeat;
-import io.github.jimbozoomer.jugcraft.kinetic.ShaftBlock;
-import io.github.jimbozoomer.jugcraft.kinetic.GearboxBlock;
+import io.github.jimbozoomer.jugcraft.kinetic.*;
+import io.github.jimbozoomer.jugcraft.jimtafacts.industry.WorkshopEngines;
 import io.github.jimbozoomer.jugcraft.machine.LineMeter.*;
 import io.github.jimbozoomer.jugcraft.machine.form.*;
 import java.util.*;
@@ -35,7 +35,7 @@ public final class LineSurvey {
         Block b=l.getBlockState(p).getBlock();
         if (b instanceof MachineBlock || b instanceof CableBlock || b instanceof FluidPipeBlock || b instanceof ShaftBlock || b instanceof GearboxBlock) return true;
         var node=l.getBlockEntity(p);
-        return node instanceof IndustrialHeat.Node || node instanceof ElectricPumpBlockEntity || node instanceof FluidTankBlockEntity;
+        return Conversion.of(node)!=null || node instanceof IndustrialHeat.Node || node instanceof ElectricPumpBlockEntity || node instanceof FluidTankBlockEntity;
     }
     private static BlockPos origin(Level l,BlockPos p) {
         var s=l.getBlockState(p);
@@ -54,12 +54,14 @@ public final class LineSurvey {
         if (!access(viewer,p)) return false;
         BlockPos master=origin(l,p);
         if (!master.equals(p) && (!access(viewer,master) || !ClaimTransfers.allowed(l,p,master))) return false;
-        return !(controller(l,p) instanceof MachineBlockEntity m && m.companionLocked());
+        var node=controller(l,p);
+        if(node instanceof WorkshopEngines.Node e)return e.permitted(viewer);
+        return !(node instanceof MachineBlockEntity m && m.companionLocked());
     }
     public static Sample read(ServerPlayer viewer,BlockPos p,Direction side,int menu) {
         return read(viewer,p,side,menu,null,false);
     }
-    static Sample read(ServerPlayer viewer,BlockPos p,Direction side,int menu,LineDispatch.Reading sent,boolean direct) {
+    static Sample read(ServerPlayer viewer,BlockPos p,Direction side,int menu,LineDispatch counter,boolean direct) {
         if (!allowed(viewer,p)) throw new IllegalArgumentException("Unavailable instrument");
         var l=viewer.level();
         var s=l.getBlockState(p);
@@ -67,6 +69,9 @@ public final class LineSurvey {
         var report=new LineSurvey();
         report.direct=direct;
         report.measure(viewer,p,s,node);
+        var kind=Conversion.of(node);
+        if(kind!=null) report.station=counter==null?new LineStation.Exchange(kind,0,0,-1,0,0,0,0):counter.exchange(kind);
+        var sent=counter==null?null:counter.read();
         List<Face> faces=new ArrayList<>();
         for (Direction d:Direction.values()) faces.add(connection(viewer,p,s,node,d));
         return new Sample(menu,l.getGameTime(),p,side,report.state,report.remedy,List.copyOf(report.gauges),List.copyOf(faces),sent,report.station);
@@ -105,6 +110,21 @@ public final class LineSurvey {
             tanks(m.tanks());
         } else if (node instanceof MachineBlockEntity m) machine(m);
         else if (node instanceof IndustrialHeat.Node m) heat(viewer,p,m);
+        else if(node instanceof ElectricMotorBlockEntity m) {
+            power(m.energy());
+            String front=word(s.getValue(ElectricMotorBlock.FACING).name());
+            advise(m.energy().getAmount()<2?"Supply charge":"Shaft output   /   "+front,
+                    "Feed JE on any face. Run a shaft "+front.toLowerCase(Locale.ROOT)+" to a load with room. The motor spends only what it can turn.");
+        } else if(node instanceof DynamoBlockEntity m) {
+            power(m.energy());
+            advise(m.energy().getAmount()>=m.energy().getCapacity()?"Charge store full":"Shaft to charge",
+                    "Drive any side with a shaft. Connect a battery input or cable on another side. Check Sent here for delivery.");
+        } else if(node instanceof WorkshopEngines.Node m && Conversion.of(m)==Conversion.WORKSHOP) {
+            power(m.energy);
+            gauge("Shaft buffer","KE",m.kinetic,4096);
+            advise(!viewer.level().hasNeighborSignal(p)?"Switch on redstone":m.energy.getAmount()>=m.energy.getCapacity()?"Charge store full":"Rear shaft to front cable",
+                    "Keep the operator available. Feed a shaft on the "+word(m.facing().getOpposite().name())+" face. Draw JE on the "+word(m.facing().name())+" face.");
+        }
         else if (node instanceof ElectricPumpBlockEntity pump) pump(viewer,p,pump);
         else if (node instanceof FluidTankBlockEntity t) {
             bank(viewer,p,t);
@@ -314,6 +334,15 @@ public final class LineSurvey {
                 var store=m.fluidFor(d);
                 v.channel(LIQUID,store.supportsInsertion(),store.supportsExtraction());
             }
+        } else if(node instanceof ElectricMotorBlockEntity m) {
+            v.energy(m.energy());
+            v.channel(SHAFT,false,d==s.getValue(ElectricMotorBlock.FACING));
+        } else if(node instanceof DynamoBlockEntity m) {
+            v.energy(m.energy());
+            v.channel(SHAFT,true,false);
+        } else if(node instanceof WorkshopEngines.Node m && Conversion.of(m)==Conversion.WORKSHOP) {
+            v.channel(JE,false,d==m.facing());
+            v.channel(SHAFT,d==m.facing().getOpposite(),false);
         } else if (node instanceof IndustrialHeat.Node m) {
             boolean front=d==m.facing(),rear=d==m.facing().getOpposite();
             if (front || rear) v.parts.add(front?"Front":"Back");
@@ -370,7 +399,9 @@ public final class LineSurvey {
             if (!f.joins(other,s) && s.getBlock() instanceof FluidPipeBlock) forward=reverse=0;
         }
         String tip;
-        if ((forward|reverse)!=0) {
+        if (((forward&JE)!=0 && (reverse&SHAFT)!=0) || ((reverse&JE)!=0 && (forward&SHAFT)!=0)) {
+            tip="Loss loop. Charge can feed the same shaft. Put a shaft between the two machines or turn the motor.";
+        } else if ((forward|reverse)!=0) {
             tip="Directions match. "+(forward==0?"":"Send "+names(forward)+". ")+(reverse==0?"":"Receive "+names(reverse)+".");
         } else if (((a.in|a.out)&(b.in|b.out))!=0)
             tip="Directions disagree. Turn a device or change a side setting.";

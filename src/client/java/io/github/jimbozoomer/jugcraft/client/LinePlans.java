@@ -29,9 +29,9 @@ public final class LinePlans extends FactoryPage {
         }
     }
 
-    static LinePlans spring() {
+    static LinePlans guide(int index) {
         var screen=new LinePlans(null);
-        screen.page=1;
+        screen.page=index;
         screen.step=0;
         screen.turn=Rotation.NONE;
         return screen;
@@ -71,11 +71,18 @@ public final class LinePlans extends FactoryPage {
         key(7,7,42,17,parent==null?"Done":"Back",this::onClose);
         key(w-127,7,47,17,"Parts",()->minecraft.gui.setScreen(new LineParts(this,line())));
         key(w-77,7,70,17,testing?"Placement":"Start + test",()->{testing=!testing;rebuildWidgets();});
-        for(int i=0;i<plans.size();i++) {
-            int n=i,a=7+(w-13)*i/4;
-            var k=key(a,28,7+(w-13)*(i+1)/4-a-2,19,(w<353 && i==3?"Steam":plans.get(i).name()),()->{page=n;turn=Rotation.NONE;select(0);});
+        int group=page/4*4;
+        int end=Math.min(group+4,plans.size());
+        int strip=w-16-52;
+        int next=end==plans.size()?0:end;
+        key(w-57,28,50,19,group==0?"Drives >":"< Basics",()->{page=next;turn=Rotation.NONE;select(0);})
+                .tip(group==0?"Motor drive, Magnet link, Coal shaft and Loss bench":"Sun furnace, Spring tank, Coal to wire and Steam cascade");
+        for(int i=group;i<end;i++) {
+            int n=i,a=7+strip*(i-group)/(end-group);
+            String label=w<375?List.of("Sun","Spring","Wire","Steam","Motor","Magnet","Coal","Loss").get(i):plans.get(i).name();
+            var k=key(a,28,7+strip*(i-group+1)/(end-group)-a-2,19,label,()->{page=n;turn=Rotation.NONE;select(0);});
             k.chosen=i==page;
-            k.tip(plans.get(i).start());
+            k.tip(plans.get(i).name()+"\n"+plans.get(i).start());
         }
         int top=line().parts().stream().mapToInt(p->pos(p).getY()).max().orElse(0);
         if(!testing) {

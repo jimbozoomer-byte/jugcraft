@@ -2,6 +2,7 @@ package io.github.jimbozoomer.jugcraft.machine;
 
 import io.github.jimbozoomer.jugcraft.fluid.JugcraftFluids;
 import io.github.jimbozoomer.jugcraft.jimtafacts.industry.IndustrialHeat;
+import io.github.jimbozoomer.jugcraft.jimtafacts.industry.WorkshopEngines;
 import io.github.jimbozoomer.jugcraft.kinetic.JugcraftKinetics;
 import java.util.List;
 import net.minecraft.core.*;
@@ -17,17 +18,20 @@ public final class ExampleLines {
         public BlockPos at(BlockPos base,Rotation turn) { return base.offset(offset.rotate(turn)); }
         public Direction front(Rotation turn) { return facing==null?null:turn.rotate(facing); }
         public boolean shaft() { return block==JugcraftKinetics.IRON_SHAFT; }
+        private net.minecraft.world.level.block.state.properties.EnumProperty<Direction> facingProperty() {
+            return block.defaultBlockState().hasProperty(DirectionalBlock.FACING)?DirectionalBlock.FACING:HorizontalDirectionalBlock.FACING;
+        }
         public BlockState state(Rotation turn) {
             var s=block.defaultBlockState();
             if (facing==null) return s;
             return shaft()?s.setValue(RotatedPillarBlock.AXIS,front(turn).getAxis())
-                    :s.setValue(HorizontalDirectionalBlock.FACING,front(turn));
+                    :s.setValue(facingProperty(),front(turn));
         }
         public boolean matches(BlockState s,Rotation turn) {
             if (!s.is(block)) return false;
             if (block==Blocks.WATER) return s.getFluidState().isSource();
             return facing==null || (shaft()?s.getValue(RotatedPillarBlock.AXIS)==front(turn).getAxis()
-                    :s.getValue(HorizontalDirectionalBlock.FACING)==front(turn));
+                    :s.getValue(facingProperty())==front(turn));
         }
     }
     public record Line(String name,String start,String check,List<Part> parts) {}
@@ -74,6 +78,36 @@ public final class ExampleLines {
                 p(1,2,0,JugcraftKinetics.IRON_SHAFT,EAST,SHAFT),
                 p(2,2,0,MachineKind.ELECTRIC_FURNACE,SOUTH,"Supply this furnace too. Each shaft needs its own load."),
                 p(0,3,0,"steam_generator",WEST,"Select Superheated first. "+FEED+" Add water at the side."),
-                p(-1,3,0,"solid_heat_generator",EAST,"Aim the hot front at the boiler front. Add coal after setting the grade."))));
+                p(-1,3,0,"solid_heat_generator",EAST,"Aim the hot front at the boiler front. Add coal after setting the grade."))),
+            new Line("Motor drive","Start with stored charge. Point the motor at the shaft. Give the furnace raw iron.",
+                    "Watch Conversion at the motor. A full stroke costs 128 JE for 96 KE. Once the load fills the motor stops spending.",List.of(
+                p(0,0,0,MachineKind.BATTERY_BOX,EAST,"Start charged. "+CELL),
+                p(1,0,0,JugcraftKinetics.ELECTRIC_MOTOR,EAST,"Place while looking along the line. Any face takes JE. The front alone turns a shaft."),
+                p(2,0,0,JugcraftKinetics.IRON_SHAFT,EAST,"Align the shaft between the motor front and furnace."),
+                p(3,0,0,MachineKind.ELECTRIC_FURNACE,SOUTH,"Smelt raw iron. Direct cable is cheaper here. Use the motor to share an existing shaft."))),
+            new Line("Magnet link","Charge the first battery only. Face both batteries along the line. This demonstration spends charge to cross a shaft.",
+                    "100 JE through both 95% stages gives about 90 JE before rounding. Check both Conversion panels. Use cable for a straight electrical run.",List.of(
+                p(0,0,0,MachineKind.BATTERY_BOX,EAST,"Source. Start charged. "+CELL),
+                p(1,0,0,JugcraftKinetics.MAGNET_MOTOR,EAST,"The front turns the shaft at up to 384 KE/t. Partial ticks round the charge cost up."),
+                p(2,0,0,JugcraftKinetics.IRON_SHAFT,EAST,"A belt and matching pulleys can extend this span later."),
+                p(3,0,0,JugcraftKinetics.MAGNET_DYNAMO,null,"Accepts a shaft at any face. Keeps hundredths of JE between turns."),
+                p(4,0,0,MachineKind.BATTERY_BOX,EAST,"Receiver. Start empty. Put the back against the dynamo."))),
+            new Line("Coal shaft","Face the heater into the Stirling inlet. Add coal. The shaft goes behind the Stirling machine.",
+                    "8 HU can make 4 KE and then 3 JE. Check the battery. For pure electricity use the shorter Stirling generator route in Coal to wire.",List.of(
+                p(0,0,0,"solid_heat_generator",EAST,"Supply coal. Keep redstone away from both heat machines."),
+                p(1,0,0,"stirling_kinetic_generator",WEST,"The hot front faces the heater. The rear pays 2 heat per unit of accepted shaft work."),
+                p(2,0,0,JugcraftKinetics.IRON_SHAFT,EAST,"Join the rear to the dynamo. Branch through a gearbox if you have another load."),
+                p(3,0,0,JugcraftKinetics.DYNAMO,null,"Take rotation on any face. The copper winding converts 75% and saves fractions."),
+                p(4,0,0,MachineKind.BATTERY_BOX,EAST,"Start empty. Take charge from the dynamo through the back."))),
+            new Line("Loss bench","Precharge only the first battery. Keep heat machines unpowered by redstone. Signal just the last dynamo. Stay nearby as operator.",
+                    "Follow JE to heat, back to JE, then KE and charge. Every exchange costs something. For production take just the stage you need.",List.of(
+                p(0,0,0,MachineKind.BATTERY_BOX,EAST,"Source. Start charged. "+CELL),
+                p(1,0,0,"electric_heat_generator",EAST,"5 JE buys 4 heat. Aim the hot front at the next front."),
+                p(2,0,0,"stirling_generator",WEST,"2 heat makes 1 JE. Send it out the back."),
+                p(3,0,0,"electric_kinetic_generator",EAST,"Accept charge. The front turns a shaft at up to 64 KE/t with 80% conversion."),
+                p(4,0,0,JugcraftKinetics.IRON_SHAFT,EAST,"Connect the two drive faces. Keep the signal away from the heat equipment."),
+                p(5,0,0,WorkshopEngines.BLOCKS.get("kinetic_dynamo"),EAST,"Rear shaft in, front charge out. Needs redstone and operator. Converts 85% with carry."),
+                p(6,0,0,MachineKind.BATTERY_BOX,EAST,"Receiver. Leave space in the battery."),
+                p(5,1,0,Blocks.REDSTONE_BLOCK,null,"Switch on the workshop dynamo from above."))));
     }
 }

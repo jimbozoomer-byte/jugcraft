@@ -228,7 +228,7 @@ public final class LineMeter extends AbstractContainerMenu {
         if(viewer==null || world.getGameTime()<next || !stillValid(viewer)) return null;
         next=world.getGameTime()+10;
         if(counter==null) counter=LineDispatch.open(world,target.getBlockPos());
-        var sample=LineSurvey.read(viewer,target.getBlockPos(),target.getDirection(),containerId,counter.read(),direct);
+        var sample=LineSurvey.read(viewer,target.getBlockPos(),target.getDirection(),containerId,counter,direct);
         var update=Update.between(previous,sample);
         previous=sample;
         return update;

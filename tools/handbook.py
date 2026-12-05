@@ -1267,6 +1267,14 @@ def build():
                 "At an installed machine, open Factory lines and select a recipe. Open Port map. Each marked liquid shows its share of one batch. Keep means the recipe needs the liquid present and leaves it in place.",
                 "Choose a connection. On a shared casing, Other face cycles through exposed alternatives. Pin face and return to the world. Hold the Workshop Diagnostic Probe to see a frame, a flow arrow and the coordinates for the adjoining pipe.",
                 "Use the probe in air and select Clear socket to return to your build drawing. The mark is personal. It never rotates the machine or changes a pipe."]},
+            {"title": "Read a conversion", "icon": f"{MOD}:dynamo", "text": [
+                "Sneak and use the Workshop Diagnostic Probe on a motor, dynamo, electric heater, electric shaft generator or Stirling generator. Conversion shows the last actual trade, totals and a short average. JE is charge, KE is shaft work and HU is heat.",
+                "A dynamo keeps fractions. If it gets 1 KE at 75%, the first turn makes zero whole JE and keeps 75 hundredths. The next 3 KE bring it to 3 JE. Sent here shows what left the machine later.",
+                "Open Build guide for an example with a source and load. Drives switches from the four starter drawings to four more."]},
+            {"title": "Choose a drive", "icon": f"{MOD}:electric_motor", "text": [
+                "Use cable to move charge and a shaft to move rotation. A furnace accepts both. Convert only where a machine or an existing line needs the other kind.",
+                "A full copper motor stroke costs 128 JE for 96 KE. A copper dynamo turns that back into just 72 JE. Put a shaft between them to stop the dynamo feeding its own motor. The probe warns about this loop where the two touch.",
+                "Try Loss bench to see four conversions in series. Keep redstone away from heat machines. Switch on just the workshop dynamo. Its rear takes shaft work and its front sends charge."]},
             {"title": "Reuse a machine", "icon": f"{MOD}:pulverizer", "text": [
                 "The Pulverizer covers ordinary Crusher jobs. Compare the two on ore. Some inputs make different products.",
                 "The Metal Press can flatten spare casings in pairs and laminate several dense plates in nines. Keep the Compressor for dense steel and lead, storage blocks and high compression.",

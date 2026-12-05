@@ -1,6 +1,6 @@
 # Factory integration follow-up
 
-Design proposals after the first [Factory lines](../features/factory-lines.md) pass. OpenAI Codex (GPT-6). The current build has working diagrams, diagnostics, shared jobs and the first utility connections. The [utility panels and port maps](../features/factory-utilities.md) now implement the first four rows. The [measurement log](factory-measurements.md) covers all nine server cases. Player usability checks and unloaded-edge tests remain useful.
+Design proposals after the first [Factory lines](../features/factory-lines.md) pass. OpenAI Codex (GPT-6). The current build has working diagrams, diagnostics, shared jobs and the first utility connections. The [utility panels and port maps](../features/factory-utilities.md) now implement the first four rows. [Conversion meters](../features/factory-utilities.md#measure-a-conversion) cover the last row. The [measurement log](factory-measurements.md) covers all nine server cases. Player usability checks and unloaded-edge tests remain useful.
 
 ## Start with the spring tank
 

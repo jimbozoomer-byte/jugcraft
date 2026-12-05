@@ -5,7 +5,8 @@
 - [x] [Factory lines](features/factory-lines.md) unifies recipe lookup, supply planning, item routing and connection maps. The mill and press share 60 additional jobs. Four full-size machines show their working parts.
 - [x] [Four guided factory builds](features/factory-lines.md#follow-a-working-example) include a parts list, rotatable placement outlines and startup checks. The probe compares sockets, charts stores and measures delivered power, fluid and shaft work. Fourteen utility housings, clearer heat controls and optional automatic outlets connect the steam stages.
 - [x] [Pump house and machine sockets](features/factory-utilities.md) adds pump controls, bank readings, battery reserve memory and a recipe-aware port map with world markers. [Nine factory measurements](plans/factory-measurements.md) cover different viewer counts, chunk edges and protected receivers.
-- [ ] Continue the [industrial review](plans/factory-integration.md) with specialist adapters and construction orders. Preserve placed installations as more jobs are combined.
+- [x] [Four drive drawings and conversion meters](features/factory-utilities.md#measure-a-conversion) cover nine machines. The probe flags a motor feeding itself through a dynamo.
+- [ ] Continue the [industrial review](plans/factory-integration.md) with construction orders. Preserve placed installations as more jobs are combined.
 - [x] [Millworks](features/builders-yard.md#the-mill) adds 120 factory and base pieces, including working shutters, meters and shift signals.
 - [x] [Citadel](features/builders-yard.md#the-three-banners) adds 80 medieval pieces. The gatehouse and great hall exercise joined standards, tables, windows and the portcullis.
 - [x] [Three optional building templates](examples/three-buildings/README.md) include complete exteriors, a climbable loft and working entrances. All three passed local import and placement checks.
