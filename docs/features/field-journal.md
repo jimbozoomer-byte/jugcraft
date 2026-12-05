@@ -12,6 +12,20 @@ Open the inventory scroll or press **B** by default. If the book opened on a blo
 
 Use the wheel over the list to turn result pages, or over the description for longer text. With the search box focused, Up and Down select a result, Enter opens the reading, and Escape clears the query first. Buttons also work by keyboard. Hover for full titles on small displays.
 
+## Stamps and titles
+
+Open **Quests → Stamps**. The twenty prints match the twenty paths. Select a print to see the title, your progress and a shortcut to the next objective. A faded print on the left is still locked. The enlarged print previews the design. Workshop stamps use rust ink, magic uses violet and the Hollow uses blue.
+
+Complete all objectives on a path, then open the journal. Existing completions count too. The server records each earned stamp once, even if an administrator later resets an advancement. The quest checks themselves still follow current progress. Choose **Wear title** to display the corresponding title beside your existing name. Select that print again and choose **Remove title** to take it off. Titles start hidden. They grant no stats, currency or permissions.
+
+The album belongs to the individual player and persists through death. Only the selected title key goes to observers. The client decorates an already visible vanilla name tag. Team visibility, chat names and the scoreboard stay intact. The first objective ID is a permanent collection key. Keep it stable, give any new path a server title and matching client die, and extend the five-column album before adding a fifth row. The dies are original pixel designs in the client. Run FieldJournalGameTests and QuestReview for award validation and the album controls. Implemented by OpenAI Codex (GPT-6).
+
+### Two-player review
+
+Use two isolated profiles against one disposable server. Keep the clients windowed on a private desktop. Open the same collection on both. Earn two different pieces, pin on just one player and reconnect. Each player should see their own missing items. Restart the disposable server from its saved world and check the pin again.
+
+Finish one path on the first account and open **Stamps**. Equip the title while the second account is nearby. The second account should see the gold title next to the first name, with their own stamp still locked. Removing the title should restore the plain name. Check that a hidden vanilla name remains hidden. Reopen the album after an advancement reset to compare the permanent print with the live objective.
+
 ## Following a quest
 
 Choose **Quests**, then **Workshop**, **Magic** or **Hollow**. On small screens Workshop reads **Work**. Wheel over the left page or use Page Up and Page Down to turn through paths. Pick an icon on the right. Left and Right move between objectives when an icon has focus. Scroll the notes independently. The count beside the path is finished objectives. The count inside a collection is the number of finds.
@@ -32,7 +46,7 @@ OpenAI Codex (GPT-6) implemented the local quest and trace pages. Regenerate the
 
 ## What counts
 
-The 91 goals use the existing personal Minecraft advancements. Reading costs nothing and grants nothing. The original trigger decides whether finding an item, trading for it, visiting a place or performing an action counts. No separate claim, shared party total or second payout exists. A revoked advancement also changes the guide. Reopen the index after earning unpinned goals. Your active pin updates during play.
+The 91 goals use the existing personal Minecraft advancements. Reading the journal records any earned stamps at no cost. The original trigger decides whether finding an item, trading for it, visiting a place or performing an action counts. No separate claim, shared party total or second payout exists. A revoked advancement changes the live checklist. Earned stamps remain in the album. Reopen the index after earning unpinned goals. Your active pin updates during play.
 
 The two route maps, the Engineer's Handbook, the Blackpine Atlas and the live topics share an index. The two printed books still work independently. Printed instructions describe the shipped edition. Server recipe rows come from the current server. Locked research stays out of the live index until the server supplies it. The public advancement paths and the atlas describe later discoveries, so readers avoiding spoilers can stay in their current chapter.
 
@@ -60,7 +74,7 @@ The local development fixture passed 41 required dedicated checks including the 
 
 Open **B → Contents**, choose the technology or magic route and select **Projects**. Try **Keep a tank topped up** in search. Bookmark a project to find it again. Page Up and Page Down turn the list. The four numbered stops are suggestions you can visit in any order. Back retraces a related project and returns to your previous reading.
 
-* The workshop offers 18 starts. A hand bench can lead to fired building pieces or a mechanical line. Steel and electrical power have independent entries. Pick a problem first, such as sorting a shipment or keeping a buffer full.
+* The workshop offers 19 starts, including [Bulk furnaces](bulk-furnaces.md). A hand bench can lead to fired building pieces or a mechanical line. Steel and electrical power have independent entries. Pick a problem first, such as sorting a shipment or keeping a buffer full.
 * In a workshop step, **Factory jobs** looks up that station in the connected server's index. For a material it tries **Makes**, then **Uses**. Switch direction or choose **All jobs** to explore. A gathering, wiring or hand craft step can have no indexed job. **Recipes** looks up the example in the existing learned crafting browser. Your building worksheet stays available.
 * Ten magic projects lead back to readings your character can use. A locked reading offers **Start here** until the relevant discovery. Where a step points to a diagram, **Open map** centres the matching node. **Guide** opens the named handbook page.
 * The goal counter belongs to the existing advancement. Pin it to follow your character's progress. Visiting steps never awards credit, consumes items or requires a new quest save.

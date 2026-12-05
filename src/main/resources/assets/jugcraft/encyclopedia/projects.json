@@ -35,13 +35,28 @@
     "title": "Run a separate foundry",
     "shortTitle": "Steel foundry",
     "goal": "steel",
-    "next": "alloys",
+    "next": "bulk",
     "intro": "Steel and electricity are parallel workshop choices. The oven and foundry run without JE. Inspect the build recipes before reserving floor space.",
     "steps": [
-      {"title": "Bake the carbon", "item": "jugcraft:coke_oven", "read": "map/coke_oven", "text": "Allow two blocks of height. Load coal, collect coke and keep one for the first pour. Buying coke also works."},
+      {"title": "Bake the carbon", "item": "jugcraft:coke_oven", "read": "map/coke_oven", "text": "Allow a two by two base and three blocks of height. Load coal, collect coke and keep one for the first pour. Buying coke also works."},
       {"title": "Leave room above", "item": "jugcraft:steel_foundry", "read": "map/steel_foundry", "text": "Clear a two by two footprint five blocks high. Give the operator room to reach the controller and leave a side free for a later pipe."},
       {"title": "Try a plain heat", "item": "jugcraft:steel_ingot", "read": "book/Steel/Steel Foundry", "text": "Feed iron and coke. Take the steel out. If nothing starts, check the structure, ingredients and output space before looking for a power problem."},
       {"title": "Spend or expand", "item": "jugcraft:large_steam_engine", "read": "book/Power/Large Steam Engine", "text": "Keep steel for larger machines. Oxygen can improve an existing foundry later. Another builder can run a power line while this one works."}
+    ]
+  },
+  {
+    "id": "bulk",
+    "route": "technology",
+    "title": "Double the steel line",
+    "shortTitle": "Bulk furnaces",
+    "goal": "",
+    "next": "alloys",
+    "intro": "Upgrade after your first steel. Empty each machine before lifting it. Both bulk versions keep their recipes and side controls. Leave six blocks clear overhead including the floor placement block.",
+    "steps": [
+      {"title": "Rebuild the oven", "item": "jugcraft:bulk_coke_oven", "read": "map/coke_oven", "text": "Centre the ordinary oven between two blast furnaces. Put an iron plate above and below, with brick blocks in the corners. Mark a four by four floor. Place at the front left facing into the space."},
+      {"title": "Stock the line", "item": "jugcraft:coke", "read": "map/coke_oven", "text": "One coal gives one coke every 15 seconds at normal tick speed. Two bulk ovens can keep up with a steady foundry. Watch the inspection port go dark when it runs out."},
+      {"title": "Build the casting floor", "item": "jugcraft:bulk_steel_foundry", "read": "map/steel_foundry", "text": "Put the foundry between two blast furnaces. Top row of steel block, hopper, steel block. Bottom row of bricks, steel block, bricks. Reserve five across by six deep. Place at the front left."},
+      {"title": "Time a pour", "item": "jugcraft:steel_ingot", "read": "book/Steel/Steel Foundry", "text": "Supply iron and coke. Steel takes ten seconds, or five with 400 mB of oxygen per ingot. Pipe into a configured input. Watch the hot channel and blower. Three bulk ovens match a boosted line."}
     ]
   },
   {

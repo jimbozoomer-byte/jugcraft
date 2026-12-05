@@ -37463,5 +37463,11 @@
   "block.jugcraft.reverie_snowdrop_music_box": "Snowdrop Waltz Music Box",
   "block.jugcraft.reverie_orchard_music_box": "Orchard Dance Music Box",
   "block.jugcraft.reverie_orrery_music_box": "Little Orrery Music Box",
-  "message.jugcraft.reverie.unlearned": "Play to learn this score"
+  "message.jugcraft.reverie.unlearned": "Play to learn this score",
+  "block.jugcraft.bulk_coke_oven": "Bulk Coke Oven",
+  "block.jugcraft.bulk_steel_foundry": "Bulk Steel Foundry",
+  "block.jugcraft.bulk_coke_oven.site": "4 wide, 4 deep, 6 high. Place at front left.",
+  "block.jugcraft.bulk_coke_oven.rate": "One coke per 15 s. See Bulk furnaces in the guide.",
+  "block.jugcraft.bulk_steel_foundry.site": "5 wide, 6 deep, 6 high. Place at front left.",
+  "block.jugcraft.bulk_steel_foundry.rate": "One steel per 10 s, or 5 s with oxygen. See Bulk furnaces in the guide."
 }

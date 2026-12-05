@@ -32,7 +32,10 @@ public final class FactoryScreen extends FactoryPage {
 
     static FactoryScreen forProject(Identifier item,Runnable close) {
         var screen=new FactoryScreen(null,null,close);
-        screen.projectItem=item;
+        // A bulk casing runs the same indexed jobs as its smaller controller.
+        var block=net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(item);
+        screen.projectItem=block instanceof io.github.jimbozoomer.jugcraft.machine.BulkHearth hearth
+                ? io.github.jimbozoomer.jugcraft.Jugcraft.id(hearth.kind().id) : item;
         return screen;
     }
 

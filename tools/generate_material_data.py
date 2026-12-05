@@ -2101,6 +2101,8 @@ def main():
     winter_shops.generate(write, ASSETS, RES / "data/jugcraft")
     import ice_circuit
     ice_circuit.generate(write, ASSETS, RES / "data/jugcraft")
+    import bulk_furnaces
+    bulk_furnaces.integrate(write, ASSETS, RES / "data/jugcraft")
     from generated_resource_cleanup import prune
     prune(RES, previous, WRITTEN_RESOURCES)
     # Include finished server recipes after removing obsolete generated recipes.

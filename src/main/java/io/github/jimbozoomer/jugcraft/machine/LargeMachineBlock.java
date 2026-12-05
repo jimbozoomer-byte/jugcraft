@@ -183,6 +183,10 @@ public class LargeMachineBlock extends MachineBlock implements WorldlyContainerH
 		if (level.getBlockState(pos).is(this)) {
 			return; // Only a state change (such as LIT), not a removal.
 		}
+		removeParts(state, level, pos);
+	}
+
+	protected void removeParts(BlockState state, ServerLevel level, BlockPos pos) {
 		// Remove the other parts without drops: the part that was broken already dropped the item. A tank that keeps
 		// its fluid drops from its master instead (its other parts drop nothing), so the master is broken with drops.
 		Direction facing = state.getValue(FACING);

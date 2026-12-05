@@ -2,7 +2,7 @@
 
 **Local quest and map update.** [Following a quest](field-journal.md#following-a-quest) covers personal completion, partial collections, pinning and recipe links. [Tracing a recipe](field-journal.md#tracing-a-recipe) covers both directions of a junction and return history. The illustrated book uses original Jugcraft art. The existing handbook remains readable as a detailed reference. No item conversion is needed. OpenAI Codex (GPT-6).
 
-**December local update** — [Guided projects](field-journal.md#guided-projects) connects both routes to 28 four-step projects, discovery-aware reading, live workshop jobs and existing goals. Earlier proposals below remain historical. New quest rewards are still undecided.
+**December local update** — [Guided projects](field-journal.md#guided-projects) connects both routes to 29 four-step projects, discovery-aware reading, live workshop jobs and existing goals. Earlier proposals below remain historical. Players can collect [book stamps and cosmetic titles](field-journal.md#stamps-and-titles).
 
 **16 October local UI revision:** the owner requested a constellation composer with no typing and a simple illustrated field guide. See the [current redesign record](constellation-and-field-guide.md); earlier screen descriptions below document the prior implementation.
 

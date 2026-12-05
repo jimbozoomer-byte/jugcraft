@@ -187,7 +187,8 @@ def export():
     import steampunk_models  # noqa: F401  (loads giant_models after the helpers it builds on)
     import giant_models
     import industrial_forms
-    out = {}
+    import bulk_furnaces
+    out = bulk_furnaces.drives()
     for name, rotor in {**giant_models.ROTORS, **industrial_forms.ROTORS}.items():
         out[name] = {
             "block": rotor["block"], "axis": rotor["axis"], "center": [round(v, 4) for v in rotor["center"]],

@@ -1,6 +1,7 @@
 package io.github.jimbozoomer.jugcraft.test;
 
 import io.github.jimbozoomer.jugcraft.Jugcraft;
+import io.github.jimbozoomer.jugcraft.guide.JournalHonours;
 import io.github.jimbozoomer.jugcraft.agriculture.BlackpineAtlas;
 import io.github.jimbozoomer.jugcraft.guide.FieldJournal;
 import io.github.jimbozoomer.jugcraft.guide.QuestChecklist;
@@ -31,6 +32,36 @@ public class FieldJournalGameTests {
             var goal = FieldJournal.goal("long_night/" + page.goal());
             h.assertTrue(goal != null && goal.total() == page.count(), "Same count in both books " + page.goal());
         }
+        h.succeed();
+    }
+
+    @GameTest(maxTicks = 60)
+    public void honoursArePersonalPermanentAndCannotBeForged(GameTestHelper h) {
+        var owner=TestPlayers.mock(h);
+        var other=TestPlayers.mock(h);
+        var path=FieldJournal.paths().getFirst();
+        String id=JournalHonours.key(path);
+        for(var p:FieldJournal.paths())h.assertFalse(JournalHonours.title(JournalHonours.key(p)).isEmpty(),"Missing title");
+        FieldJournal.edit(owner,new Edit("wear",id));
+        h.assertTrue(JournalHonours.worn(owner).isEmpty(),"Locked");
+        for(var g:path.goals()){
+            var adv=owner.level().getServer().getAdvancements().get(Jugcraft.id(g.id()));
+            for(String criterion:adv.value().criteria().keySet())owner.getAdvancements().award(adv,criterion);
+        }
+        FieldJournal.snapshot(owner);
+        FieldJournal.snapshot(owner);
+        FieldJournal.edit(owner,new Edit("wear",id));
+        FieldJournal.edit(other,new Edit("wear",id));
+        h.assertValueEqual(JournalHonours.worn(owner),id,"Wear earned title");
+        h.assertTrue(JournalHonours.worn(other).isEmpty() && JournalHonours.stamps(other).isEmpty(),"No shared rewards");
+        var first=owner.level().getServer().getAdvancements().get(Jugcraft.id(id));
+        for(String criterion:first.value().criteria().keySet())owner.getAdvancements().revoke(first,criterion);
+        FieldJournal.snapshot(owner);
+        FieldJournal.edit(owner,new Edit("wear","admin"));
+        h.assertValueEqual(JournalHonours.worn(owner),id,"Cannot inject a custom string");
+        h.assertTrue(JournalHonours.stamps(owner).stream().filter(id::equals).count()==1,"Keep one permanent stamp");
+        FieldJournal.edit(owner,new Edit("wear",""));
+        h.assertTrue(JournalHonours.worn(owner).isEmpty(),"Remove title");
         h.succeed();
     }
 

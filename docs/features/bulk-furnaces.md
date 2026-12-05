@@ -1,0 +1,23 @@
+# Bulk coke oven and steel foundry
+
+Local Jugcraft work by OpenAI Codex (GPT-6). Install matching builds on both sides. The ordinary machines keep their existing IDs and saves. Both upgrades are optional and crafted around the corresponding empty machine. Empty the slots and tanks before picking it up.
+
+| Upgrade | Clear floor | Height | Normal production at 20 ticks/s |
+| --- | --- | --- | --- |
+| Bulk Coke Oven | 4 × 4 | 6 | One coke from coal every 15 seconds |
+| Bulk Steel Foundry | 5 wide × 6 deep | 6 | One steel from iron and coke every 10 seconds |
+
+Stand at the front, looking into the footprint. Place the item at the front left. Use **Encyclopedia → Workshop projects → Bulk furnaces** for the sequence. The recipe book unlocks each upgrade on obtaining the corresponding smaller machine.
+
+* For the oven, put blast furnaces either side of the ordinary oven, iron plates above and below and brick blocks in the four corners.
+* For the foundry, flank the ordinary foundry with blast furnaces. Place a hopper between steel blocks across the top. Place a steel block between brick blocks across the bottom.
+* A full oxygen supply gives a five-second pour at 400 mB per ingot. Partial supplies buy only the extra work performed. Allow three bulk ovens to keep up continuously. The four channels in the casting bed depict the pour. Take the product from the normal output slot.
+* Connect through the existing side configuration, including on remote parts. The station job list is shared with the small machine. Times quoted on base recipes refer to the standard machine. The new casings use the same progression and processing logic with two steps per tick.
+
+## Models and checks
+
+Run `python tools/bulk_furnaces.py --check` for the two original voxel models, item miniatures, collision plans, linked data and foundry motion. Run without the flag to regenerate. Requires Pillow and NumPy for the art pass. The common material generator also writes the recipes, tags, loot, translations and rotor definitions. The static mesh is cut at cell boundaries with buried faces suppressed. Collision uses the matching local boxes in four rotations. The casing has one controller. Only the selected hot sections change on transitions, with periodic reconciliation at loaded chunk edges. The blower and slide use the existing client renderer.
+
+The owner inspection tiles are byte copies from `art/owner-library/originals/Blocks/coke_oven_off.png` and `coke_oven_on.png` into `textures/block/hearth/eye_off.png` and `eye_on.png`. UVs on the rear inspection door join across slices. Original SHA-256 values in that order are `3f19f20bc131f69a45a79547a0af4148b106e2cde4060a33dc86ecbf486386a1` and `fe798e0706039402dcb81c14bfc11a9fd7899854a15155830d8f4a236ad8ea2c`. The existing Jugcraft gauge, grille, warning and panel tiles supply fittings. The generator authors the other surfaces and all geometry.
+
+Run `BulkHearthGameTests` for placement, occupied cells, drops, ports, processing and a controller save in mid-pour. Keep the independent domestic `HearthGameTests` registered. `HearthReview` photographs both machines idle and working, checks the two moving parts and visits the yard after dark. A separate removable casting mould remains a future project.

@@ -53,10 +53,10 @@ ABOUT = {
     "ore_washer": "Washes one ore into three washed ores, using 500 mB of water each time. Grind them in the pulverizer.",
     "sieve": "Sifts gravel into flint and soul sand into soul soil, with a small chance of nuggets or quartz.",
     "sawmill": "Cuts logs into six planks (four by hand) with sawdust, and planks into three sticks.",
-    "coke_oven": "Two blocks tall, needs no power. Bakes coal into coal coke, a hotter fuel and the carbon for steel.",
+    "coke_oven": "Reserve two by two blocks and three high. Coal bakes into coke for steel. The optional Bulk Coke Oven doubles output per minute on a four by four base, six high.",
     "steel_foundry": "Two by two and five tall, needs no power. Refines one iron ingot with one coke into one steel "
                      "ingot. Pipe oxygen into it (from the air separation unit) and it blows the charge: twice as "
-                     "fast, for 2 mB of oxygen a tick.",
+                     "fast, for 2 mB of oxygen a tick. The Bulk Steel Foundry doubles throughput and oxygen flow. Allow five across, six deep and six high. See Bulk furnaces under Projects.",
     "copper_cable": "Carries power between generators, batteries and machines. It connects by itself to anything that stores "
                     "or uses power on the touching face.",
     "silver_cable": "A faster cable: 1,024 JE/t, four times copper. Cable tiers join into one network, which carries "

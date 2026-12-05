@@ -105,7 +105,7 @@ public final class JugcraftFluids {
 		FluidStorage.SIDED.registerForBlocks((level, pos, state, entity, side) -> {
 			MachineBlockEntity machine = MachineBlock.machineAt(level, pos, state);
 			return machine == null ? null : machine.fluidFor(side);
-		}, JugcraftMachines.MACHINES.values().toArray(Block[]::new));
+		}, JugcraftMachines.physicalMachines());
 		EnergyStorage.SIDED.registerForBlockEntity((pump, side) -> pump.energy(), PUMP_ENTITY);
 
 		ResourceKey<Item> cylinderKey = ResourceKey.create(Registries.ITEM, Jugcraft.id("gas_cylinder"));

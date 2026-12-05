@@ -1,0 +1,26 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SHS",
+    "FOF",
+    "BSB"
+  ],
+  "key": {
+    "B": "minecraft:bricks",
+    "S": "jugcraft:steel_block",
+    "H": "minecraft:hopper",
+    "F": "minecraft:blast_furnace",
+    "O": "jugcraft:steel_foundry"
+  },
+  "result": {
+    "id": "jugcraft:bulk_steel_foundry",
+    "count": 1
+  }
+}

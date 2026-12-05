@@ -101,6 +101,7 @@ public final class FieldJournal {
         String pin = before.pin;
         var marks = new ArrayList<>(before.marks);
         switch (edit.action) {
+            case "wear" -> { JournalHonours.wear(player,edit.key); return; }
             case "pin" -> {
                 if (edit.key.isEmpty() || goal(edit.key) != null) pin = edit.key;
             }
@@ -128,7 +129,9 @@ public final class FieldJournal {
 
     public static Snapshot snapshot(ServerPlayer player) {
         Notes n = notes(player);
-        return new Snapshot(n.pin, n.marks, goals().stream().map(g -> count(player, g)).toList());
+        Snapshot result = new Snapshot(n.pin, n.marks, goals().stream().map(g -> count(player, g)).toList());
+        JournalHonours.collect(player,result);
+        return result;
     }
 
     private static void send(ServerPlayer player) {
@@ -143,6 +146,7 @@ public final class FieldJournal {
     }
 
     static void register() {
+        JournalHonours.register();
         PayloadTypeRegistry.serverboundPlay().register(Edit.TYPE, Edit.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(QuestChecklist.TYPE, QuestChecklist.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(Snapshot.TYPE, Snapshot.CODEC);
@@ -156,7 +160,7 @@ public final class FieldJournal {
                 return;
             }
             boolean reading = "read".equals(edit.action);
-            if (!reading && !List.of("pin", "save", "forget").contains(edit.action)) return;
+            if (!reading && !List.of("pin", "save", "forget", "wear").contains(edit.action)) return;
             if (!RateGate.allow(p, reading ? "journal_read" : "journal_edit", reading ? 5 : 1)) return;
             edit(p, edit);
             send(p);

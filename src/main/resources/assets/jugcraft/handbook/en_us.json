@@ -2772,7 +2772,7 @@
           "title": "Coke Oven",
           "icon": "jugcraft:coke_oven",
           "text": [
-            "Two blocks tall, needs no power. Bakes coal into coal coke, a hotter fuel and the carbon for steel.",
+            "Reserve two by two blocks and three high. Coal bakes into coke for steel. The optional Bulk Coke Oven doubles output per minute on a four by four base, six high.",
             "Needs no power."
           ],
           "craft": {
@@ -2809,7 +2809,7 @@
           "title": "Steel Foundry",
           "icon": "jugcraft:steel_foundry",
           "text": [
-            "Two by two and five tall, needs no power. Refines one iron ingot with one coke into one steel ingot. Pipe oxygen into it (from the air separation unit) and it blows the charge: twice as fast, for 2 mB of oxygen a tick.",
+            "Two by two and five tall, needs no power. Refines one iron ingot with one coke into one steel ingot. Pipe oxygen into it (from the air separation unit) and it blows the charge: twice as fast, for 2 mB of oxygen a tick. The Bulk Steel Foundry doubles throughput and oxygen flow. Allow five across, six deep and six high. See Bulk furnaces under Projects.",
             "Needs no power."
           ],
           "craft": {

@@ -27,3 +27,23 @@ Run just `FactoryLoadGameTests` in a fresh isolated GameTest server for each com
 The fixture services working spring, steam and wire installations. Four stationary simulated players are present in each case. After 500 ticks of warmup it samples 6,000 accelerated ticks from the server timing ring. The separate meter timer covers validity, polling and payload encoding, including the loop overhead even with no viewers. Buffers are released locally. The initial opening snapshot is outside the measurement window.
 
 One fresh run per cell on a development machine gives a rough cost and a repeatable correctness check. JVM warmup, GC and host activity can move percentiles. These numbers exclude real connections, packet framing, client rendering and unrelated world activity. Repeat on representative hardware before sizing a server. The runs used the first pump delta format. Later sparse updates to individual tank rows are checked separately in UtilityGameTests.
+
+## December 5 repeat with sparse tank rows
+
+OpenAI Codex (GPT-6) repeated the nine runs above, then connected actual clients to check delivery and teardown. The timing comparison is noisy because other development work was running. Use these as individual samples. Payload sizes count encoded bodies before transport framing or compression.
+
+| Receiver | Panels | Median µs | p95 µs | Mean meter µs | Total bytes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Local | 0 | 440.00 | 693.60 | 0.11 | 0 |
+| Local | 1 | 478.80 | 791.90 | 16.92 | 16,200 |
+| Local | 4 | 411.30 | 742.40 | 22.48 | 62,400 |
+| Edge | 0 | 527.10 | 737.90 | 0.09 | 0 |
+| Edge | 1 | 579.50 | 1501.40 | 38.84 | 16,200 |
+| Edge | 4 | 540.00 | 811.20 | 26.97 | 64,800 |
+| Denied | 0 | 461.30 | 711.80 | 0.09 | 0 |
+| Denied | 1 | 433.80 | 1139.30 | 22.09 | 2,400 |
+| Denied | 4 | 660.70 | 1282.20 | 40.67 | 9,600 |
+
+Each open reader received 600 frames during the measured window. Allowed runs delivered 2,600,000 mB. Denied runs delivered zero and held 16,000. Every run made 189 wire and returned 4,317–4,318 mB of steam-line fluid.
+
+Run `MeterNetworkTests` on a disposable client for pump, eight-row bank, unloaded neighbour and close assertions. In a separate two-client check, both watched one bank. Each received 2,027 bytes in 16 frames, including the 821-byte opening snapshot. Closing the first panel left the other updating (2,907 bytes in 27 frames). Closing both left zero observers and no further meter deliveries. To repeat manually, vary a single row while both panels are open and keep varying it through both closes. Check deliveries on each connection. A quiet tank alone cannot establish that subscriptions stopped.

@@ -67,6 +67,11 @@ public final class QuestReview implements FabricClientGameTest {
             press(c,"Read guide");c.waitFor(mc->mc.gui.screen() instanceof BlackpineAtlasScreen);back(c);
             server.runCommand("advancement grant @p only jugcraft:long_night/houses");
             await(c,"The Four Houses · Complete");shot(c,"complete");
+            var houses=io.github.jimbozoomer.jugcraft.guide.FieldJournal.paths().stream()
+                    .filter(p->p.title().equals("The four houses")).findFirst().orElseThrow();
+            for(var goal:houses.goals())server.runCommand("advancement grant @p only jugcraft:"+goal.id());
+            press(c,"Stamps");press(c,"Wear title");await(c,"Remove title");shot(c,"album");
+            press(c,"Remove title");await(c,"Wear title");press(c,"Back to quests");
             server.runCommand("advancement revoke @p only jugcraft:long_night/houses theatre");
             await(c,"Find   Glass Sugar Rose");press(c,"Find   Glass Sugar Rose");back(c);
             await(c,"Unpin");back(c);back(c);

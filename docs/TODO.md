@@ -1,5 +1,11 @@
 # Jugcraft TODO
 
+## December 5 — Personal quests and bulk steel
+
+- [x] [Personal quests and route tracing](features/field-journal.md#following-a-quest) cover 91 objectives across 20 paths. Pinned collections suggest missing items.
+- [x] [Collectible book stamps and optional titles](features/field-journal.md#stamps-and-titles) reward complete paths, including earlier completions.
+- [x] [Bulk Coke Oven and Bulk Steel Foundry](features/bulk-furnaces.md) add optional higher throughput, working models and a connected guide project. The separate reusable mould remains open.
+
 ## December 5 — Factories, castles and the deeper Meridian
 
 [Workshop and Reverie play review](plans/workshop-play-review.md) covers the packaged server, wide and compact clients, paired duet and remaining player checks.
@@ -13,7 +19,7 @@
 - [x] [Online strain clock](features/pharmacology-strain.md#reading-the-clock-in-play) separates the current wait to reach Stable from the next-use preview. The handbook gives a worked example.
 - [x] [Rotation tracing](features/factory-utilities.md#follow-rotation) follows gearboxes and inclined belts. Inspect a flywheel from either side of its store.
 - [x] [Cargo and power tracing](features/factory-utilities.md#follow-cargo-and-power) checks filter samples, storage room, reserve and the lowest cable rating found. Pin a route to follow it on foot.
-- [x] [Guided projects](features/field-journal.md#guided-projects) adds 18 workshop and 10 magic projects to the searchable guide with 112 reading links, live job lookup and existing goal pins.
+- [x] [Guided projects](features/field-journal.md#guided-projects) adds 19 workshop and 10 magic projects to the searchable guide with 116 reading links, live job lookup and existing goal pins.
 - [x] [Construction orders](features/factory-lines.md#start-from-a-field-guide-build-list) take missing materials from the book. Allocate stores, reorder steps and reuse earlier guaranteed surplus. The [industrial review](plans/factory-integration.md) tracks remaining ideas.
 - [x] [Millworks](features/builders-yard.md#the-mill) adds 120 factory and base pieces, including working shutters, meters and shift signals.
 - [x] [Citadel](features/builders-yard.md#the-three-banners) adds 80 medieval pieces. The gatehouse and great hall exercise joined standards, tables, windows and the portcullis.
@@ -22,7 +28,7 @@
 - [x] [The Thirteenth Hour](features/meridian.md#the-thirteenth-hour) opens below the existing market. Three towering peaceful keepers, personal puzzles, a mirrored skyline and 15 placeable instruments and inlays.
 - [x] [Reverie Workshop](features/reverie-workshop.md) adds six playable studies and 72 placeables. The second half adds 27 paper plays, a tide collection and six duets for two people or a solo echo. Check the sound mix with players before release.
 
-- [ ] Repeat the [factory measurements](plans/factory-measurements.md) with the current tank updates and real connected viewers. Check an unloaded branch and verify that closing the last panel stops meter traffic.
+- [x] Repeated the [factory measurements](plans/factory-measurements.md#december-5-repeat-with-sparse-tank-rows) with sparse tank updates. Two connected clients received independent updates. Checked an unloaded neighbour and silence after the last close.
 - [ ] Use the [paired play route](plans/workshop-play-review.md#try-it-in-play) for speaker and visual review. Compare each music box at two distances and check the clockwork view with the preferred shader pack.
 
 ## December 4 — Field guide, farms, tide power and travel
@@ -507,7 +513,8 @@ Owner authorized publishing this update on October 31 with unfinished work kept 
 - [x] Make every delivered guide reachable from the contents and remove the old 11-page truncation of newer reference pages.
 - [x] Give existing General Store, Florist and Curios residents free Ask mentor lessons; mayor opens the mentor directory. Preserve shop transactions, NPC identities and the city blueprint.
 - [x] Complete combined local server/client validation and rendered review: 28 server tests, three client test classes and a focused recipe-grid render check passed. Keep this batch local until owner approval. See [implementation and evidence](features/encyclopedia-mentors-oct29.md).
-- [ ] Future expansion: deeper per-item coverage, route graphs and optional quests/rewards; this starter batch does not claim all of those are implemented.
+- [x] [Route tracing, personal quests and cosmetic rewards](features/field-journal.md) are available locally.
+- [ ] Extend per-item coverage for remaining recipes and exploration sources.
 
 ## Outstanding player-reported visual bugs — October 29
 

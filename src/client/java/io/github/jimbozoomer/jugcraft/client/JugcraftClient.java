@@ -306,6 +306,13 @@ public final class JugcraftClient implements ClientModInitializer {
 			}
 		});
 		ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
+			if (stack.getItem() instanceof net.minecraft.world.item.BlockItem placed
+					&& placed.getBlock() instanceof io.github.jimbozoomer.jugcraft.machine.BulkHearth hearth) {
+				String key = hearth.getDescriptionId();
+				for (String suffix : new String[]{".site", ".rate"}) {
+					lines.add(net.minecraft.network.chat.Component.translatable(key + suffix).withStyle(net.minecraft.ChatFormatting.GOLD));
+				}
+			}
 			int side = io.github.jimbozoomer.jugcraft.placement.StructureReach.longestSide(stack, true);
 			if (side > 0) {
 				lines.add(net.minecraft.network.chat.Component.translatable("tooltip.jugcraft.structure_reach", 2 * side)

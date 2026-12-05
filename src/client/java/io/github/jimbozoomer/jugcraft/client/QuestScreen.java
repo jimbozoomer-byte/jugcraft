@@ -131,6 +131,8 @@ final class QuestScreen extends Screen {
         if (cooldown<=0) refresh();
         w=Math.min(width-12,700);h=Math.min(height-12,410);
         x=(width-w)/2;y=(height-h)/2;l=x+17;r=x+w/2+14;span=w/2-32;foot=y+h-33;
+        tab(l+span-64,y+15,64,"Stamps","Collect book stamps and choose a title",false,
+                ()->minecraft.gui.setScreen(new StampAlbum(this,path)));
         landscape=Math.clamp(span*48/224,26,68);
         picture=Jugcraft.id("textures/gui/encyclopedia/quest_"+path.group().toLowerCase(Locale.ROOT)+".png");
         section=FieldJournal.paths().stream().filter(p->p.group().equals(path.group())).toList();

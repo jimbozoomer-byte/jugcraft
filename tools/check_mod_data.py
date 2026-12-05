@@ -4355,12 +4355,17 @@ def check_machine_rotors():
     data = load(ASSETS / "machine_rotor_quads.json")
     if data is None:
         return
-    if set(data) != set(ROTORS) | set(industrial_forms.ROTORS):
+    import bulk_furnaces
+    hearths = bulk_furnaces.drives()
+    for key, expected in hearths.items():
+        if data.get(key) != expected:
+            err(f"Stale bulk foundry drive {key}. Regenerate machine_rotor_quads.json")
+    if set(data) != set(ROTORS) | set(industrial_forms.ROTORS) | set(hearths):
         err(f"machine_rotor_quads.json has {sorted(data)}, giant_models.ROTORS and industrial_forms.ROTORS "
-            f"{sorted(set(ROTORS) | set(industrial_forms.ROTORS))}: run generate_material_data.py")
+            f"{sorted(set(ROTORS) | set(industrial_forms.ROTORS) | set(hearths))}: run generate_material_data.py")
     opaque = {}
     for name, rotor in data.items():
-        form = rotor.get("block") in industrial_forms.FORMS
+        form = rotor.get("block") in industrial_forms.FORMS or name in hearths
         if not (form or rotor.get("block") in ENLARGED) or rotor.get("axis") not in ("x", "y", "z"):
             err(f"machine rotor {name}: block {rotor.get('block')} is not a big machine or a form, or its axis is wrong")
         if not form and rotor.get("when", {}).get("compact") != "false":
@@ -4372,7 +4377,9 @@ def check_machine_rotors():
                 err(f"machine rotor {name} has no {key}")
         for quad in rotor.get("quads", []):
             texture = quad["texture"]
-            png = ASSETS / "textures" / "block" / f"{texture}.png"
+            # Mirror QuadModel.parse. A slash denotes a path relative to textures/.
+            subpath = texture if "/" in texture else "block/" + texture
+            png = ASSETS / "textures" / f"{subpath}.png"
             if texture not in opaque:
                 if not png.is_file() or png.with_name(png.name + ".mcmeta").is_file():
                     err(f"machine rotor {name}: texture {texture} is missing or animated (the renderer draws the whole image)")
@@ -4458,6 +4465,34 @@ def check_handbook(registered):
     for ref in refs:
         if split(ref)[0] == MOD and split(ref)[1] not in registered:
             err(f"handbook: unknown item {ref}")
+
+
+def check_journal_prints_and_client_sources():
+    """Catch missing title presentation before an incremental client can hide a misplaced class."""
+    client = ROOT / "src/client"
+    config = load(client / "resources/jugcraft.client.mixins.json")
+    for name in config["client"]:
+        source = client / "java" / ((config["package"] + "." + name).replace(".", "/") + ".java")
+        if not source.is_file():
+            err(f"Client mixin {name} is outside its compiled source path {source}")
+    if "JournalTitleMixin" not in config["client"]:
+        err("Missing client journal title renderer")
+
+    paths = load(DATA / MOD / "field_journal.json")
+    keys = {path["goals"][0]["id"] for path in paths}
+    titles = (JAVA_ROOT / "guide/JournalHonours.java").read_text(encoding="utf8")
+    prints = (client / "java/io/github/jimbozoomer/jugcraft/client/StampAlbum.java").read_text(encoding="utf8")
+    names = re.findall(r'Map\.entry\("([^"]+)",\s*"([^"]+)"\)', titles)
+    dies = re.findall(r'Map\.entry\("([^"]+)",\s*new int\[\]\{([\d, ]+)\}', prints)
+    if len(keys) != len(paths) or len(keys) > 20:
+        err("Check permanent stamp IDs and the four-row album capacity")
+    for kind, pairs in (("title", names), ("die", dies)):
+        if len(pairs) != len(keys) or {k for k, _ in pairs} != keys:
+            err(f"Every journal path needs one {kind} keyed to its first objective")
+    for key, rows in dies:
+        bits = [int(v) for v in rows.split(",")]
+        if len(bits) != 9 or not any(bits) or max(bits) >= 512:
+            err(f"Journal stamp {key} needs a nonblank nine by nine die")
 
 
 def check_guide_projects(registered):
@@ -29186,7 +29221,8 @@ def KINDLE_MOTE_STEPS_FIT(co):
 
 def registered_items():
     import vehicle_bays
-    registered = (civic_registry.ITEMS | set(all_blocks()) | set(all_items()) | set(machine_blocks()) | set(machine_items())
+    import bulk_furnaces
+    registered = (set(bulk_furnaces.SIZES) | civic_registry.ITEMS | set(all_blocks()) | set(all_items()) | set(machine_blocks()) | set(machine_items())
                   | set(ag.all_blocks()) | set(ag.all_items()) | set(petro.petro_items()) | set(petro.petro_blocks())
                   | set(deposits.all_blocks()) | set(guide_books.BOOKS) | set(tank_display.BLOCKS) | set(exchange_blocks.BLOCKS) | set(exchange_poker.BLOCKS) | set(exchange_casino.BLOCKS) | set(exchange_casino.ITEMS)
                   | set(arms.items()) | set(arms_variants.items()) | set(thanksgiving_weapons.items())
@@ -29329,6 +29365,7 @@ def main():
     check_handbook(registered)
     check_encyclopedia_routes(registered)
     check_guide_projects(registered)
+    check_journal_prints_and_client_sources()
     check_agriculture()
     check_kitchen()
     check_feasts()

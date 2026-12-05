@@ -1,5 +1,6 @@
 {
   "client": [
+    "JournalTitleMixin",
     "BotanicalArmorLayerMixin",
     "OwnerEnchantmentLightMixin",
     "BotanicalSoundMixin",
