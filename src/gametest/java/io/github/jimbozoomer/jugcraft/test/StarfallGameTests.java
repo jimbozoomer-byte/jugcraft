@@ -101,6 +101,22 @@ public class StarfallGameTests {
     }
 
     @GameTest(structure=ARENA,environment=NIGHT,maxTicks=40)
+    public void watchReadsRoofOnSameTick(GameTestHelper h) {
+        var level=h.getLevel();
+        var at=h.absolutePos(POS);
+        h.setBlock(POS,block("basin"));
+        h.setBlock(POS.above(4),Blocks.STONE);
+        h.assertTrue(!FallingStars.openSky(level,at),"A new solid roof blocks the view immediately");
+        h.setBlock(POS.above(4),Blocks.GLASS);
+        h.assertTrue(FallingStars.openSky(level,at),"Replacing it with glass opens the view immediately");
+        h.setBlock(POS.above(),Blocks.GLASS);
+        h.assertTrue(!FallingStars.openSky(level,at),"The space directly above the bowl must still be air");
+        h.setBlock(POS.above(),Blocks.AIR);
+        h.assertTrue(FallingStars.openSky(level,at),"Removing the lid opens the view on the same tick");
+        h.succeed();
+    }
+
+    @GameTest(structure=ARENA,environment=NIGHT,maxTicks=40)
     public void signalStorageAndDoubleSlabs(GameTestHelper h) {
         var l=h.getLevel();
         var pos=h.absolutePos(POS);

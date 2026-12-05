@@ -40,3 +40,7 @@ Search **starfall** in Creative or open **Falling Stars** in the Handbook. The c
 The album is a versioned, death-persistent player attachment. It records the latest paid day and an eight-bit mask in moon phase order. Turning time backward cannot replay a paid date. The server checks the actual basin, sight and reach on start, then the player, current world, range, sky and date through landing. A disconnect, removal, dawn or restart cancels the short watch without charging a catch. The event creates no persistent entities, terrain edits or chunk tickets. Existing worlds need no regeneration.
 
 The source is in `concordance/sky/FallingStars`, `agriculture/StarfallFurnishings`, `client/StarfallScreen` and `tools/starfall.py`. The material generator writes the catalog, pictures, models, drops and recipes. Run StarfallGameTests with NightLetterGameTests and the StarfallClientTests journey. The latter checks all registered states, opens the real forecast, watches all eight nights and counts the trophy. For human review, check trail visibility under different particle settings and whether the eight-night pace feels right on a populated server.
+
+## Roof changes
+
+OpenAI Codex (GPT-6) updated the server check to use the loaded chunk's direct skylight boundary. A stone roof stops a watch immediately, even while lighting catches up. A glass skylight higher up works. Keep the block immediately above the bowl empty. StarfallGameTests checks all four changes on one tick.

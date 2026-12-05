@@ -40,7 +40,9 @@ public final class SurfaceHostileGameTests {
         var roof = level.getBlockState(pos.above(4));
         var crowd = new ArrayList<Mob>();
         try {
-            level.setBlockAndUpdate(pos.below(), Blocks.STONE.defaultBlockState());
+            // The hunter inherits Animal's walk score. Stone depends on the asynchronous
+            // light engine. Grass is always eligible, so only the town rule changes here.
+            level.setBlockAndUpdate(pos.below(), Blocks.GRASS_BLOCK.defaultBlockState());
             var sample = Vec3.atBottomCenterOf(pos);
             var player = TestPlayers.survivor(h);
             player.snapTo(sample.add(72, 0, 0));
@@ -51,6 +53,8 @@ public final class SurfaceHostileGameTests {
             var natural = NaturalSpawner.class.getDeclaredMethod("isValidPositionForMob", ServerLevel.class, Mob.class, double.class);
             natural.setAccessible(true);
 
+            h.assertTrue(hunter.checkSpawnRules(level, EntitySpawnReason.NATURAL) && hunter.checkSpawnObstruction(level),
+                    "The fixture satisfies vanilla spawn rules before the town check");
             moveSpawn(level, pos, 192);
             h.assertTrue(SurfaceHostiles.allows(level, pos, EntityTypes.ZOMBIE), "Ordinary zombie eligible at the rim of town");
             h.assertTrue(!SurfaceHostiles.allows(level, pos, frost), "Frostbitten excluded around world spawn");

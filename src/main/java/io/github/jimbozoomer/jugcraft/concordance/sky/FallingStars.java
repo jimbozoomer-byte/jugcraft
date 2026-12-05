@@ -119,11 +119,20 @@ public final class FallingStars {
         if((starting?!p.isWithinBlockInteractionRange(pos,0):!pos.closerToCenterThan(p.position(),9)) || !l.hasChunkAt(pos)
                 || !l.getBlockState(pos).is(BuiltInRegistries.BLOCK.getValue(Jugcraft.id("starfall_basin"))))
             return "Stay within nine blocks of the basin.";
-        if(!l.canSeeSky(pos.above()) || !l.getBlockState(pos.above()).isAir()) return "Leave open sky directly above the basin.";
+        if(!openSky(l,pos)) return "Leave open sky directly above the basin.";
         if(album(p).collected(time)) return "Already collected. Try the next new night.";
         if(!NightLetters.night(time)) return "Watch between 18:00 and dawn at 06:00.";
         return "";
     }
+    // Light propagation can lag behind building or removing a roof. The chunk maintains
+    // the lowest direct sky source synchronously, including glass and shaped occluders.
+    public static boolean openSky(ServerLevel level,BlockPos tray) {
+        var above=tray.above();
+        if(!level.hasChunkAt(tray) || !level.getBlockState(above).isAir()) return false;
+        var sources=level.getChunkAt(tray).getSkyLightSources();
+        return above.getY()>=sources.getLowestSourceY(tray.getX()&15,tray.getZ()&15);
+    }
+
     private static void say(ServerPlayer p,String line) { p.sendOverlayMessage(Component.literal(line)); }
 
     public static boolean begin(ServerPlayer p,Watch request) {
