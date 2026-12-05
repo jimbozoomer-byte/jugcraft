@@ -327,14 +327,15 @@ def item_models(definition):
 
 
 def check_assets(registered):
+    import bulk_furnaces
     import vehicle_bays
     import starter_workshop
     import storage_crates
     import newest_registry
-    native_blocks = newest_registry.entries()["block"] | civic_registry.BLOCKS | {"chess_table", "checkers_table", "giant_turkey_feast"}
+    native_blocks = set(bulk_furnaces.SIZES) | newest_registry.entries()["block"] | civic_registry.BLOCKS | {"chess_table", "checkers_table", "giant_turkey_feast"}
     crates = [metal + '_crate' for metal, _ in storage_crates.TIERS]
     lang = load(ASSETS / "lang" / "en_us.json") or {}
-    for block in (all_blocks() + machine_blocks() + ag.all_blocks() + petro.petro_blocks() + deposits.all_blocks()
+    for block in (list(bulk_furnaces.SIZES) + all_blocks() + machine_blocks() + ag.all_blocks() + petro.petro_blocks() + deposits.all_blocks()
                   + list(tank_display.BLOCKS) + plastic.blocks() + ph.blocks() + (town_assets.blocks() + styx.blocks()) + seasons.BLOCKS
                   + construction.blocks() + control_electronics.blocks() + rocketry.blocks() + dieselworks.blocks() + kaiserworks.blocks() + trenchworks.blocks() + fortifications.blocks() + bunkerworks.blocks() + aged_wood.blocks() + fire_control.blocks()
                   + concordance.blocks() + guns.blocks() + industrial_forms.blocks() + list(vehicle_bays.BLOCKS) + menagerie.blocks() + starter_workshop.BLOCKS + ["cursed_mirror"]
@@ -527,6 +528,9 @@ def household_tag_items(ref):
 
 def item_units(ref):
     """Returns {metal: units} for an item or tag reference."""
+    import bulk_furnaces
+    if ref in {f"{MOD}:{name}" for name in bulk_furnaces.SIZES}:
+        return {}  # Finished machines have no ingot recovery, like their smaller controllers.
     import vehicle_bays
     if ref in {'#jugcraft:supps_blackboard_white', '#jugcraft:supps_straw', '#jugcraft:scrapwater_trade_signs'}:
         # A slot consumes one real member, never every optional compatibility
@@ -941,6 +945,7 @@ def wilds_boss_entities():
 
 
 def check_tags():
+    import bulk_furnaces
     import vehicle_bays
     import starter_workshop
     import storage_crates
@@ -966,6 +971,7 @@ def check_tags():
                                                     + concordance.items() + concordance.blocks() + concordance.itemless_blocks())
         import nouveau_content
         known = set(known)
+        if registry in ('block', 'item'): known.update(bulk_furnaces.SIZES)
         if registry == 'block': known.update(civic_registry.BLOCKS)
         if registry == 'item': known.update(civic_registry.ITEMS)
         if registry == 'block': known.update(pharmacology.blocks())

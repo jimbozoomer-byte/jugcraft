@@ -319,7 +319,7 @@ def uv(face,p,q):
 def texture(m):
     return 'jugcraft:block/'+(STOCK[m] if m in STOCK else 'hearth/'+m)
 
-def mesh(s):
+def mesh(s, miniature=False):
     # Orient coordinates for north. Use the full grid to suppress buried surfaces across cell seams.
     world=s.grid[::-1,:,:]
     dims=world.shape
@@ -356,6 +356,25 @@ def mesh(s):
                         el={'from':lo,'to':hi,'faces':faces}
                         if material in ('heat','eye_on','jade'):el['light_emission']=12
                         elements.append(el)
+                # Culling entire buried boxes can expose the back of an adjacent shell box.
+                # Seal against the geometry actually emitted, including tile boundaries in
+                # the one-piece icon. In-world seams are covered by the adjoining slice.
+                occupied=np.zeros(cell.shape,bool)
+                for el in elements:
+                    occupied[tuple(slice(a,b) for a,b in zip(el['from'],el['to']))]=True
+                for el in elements:
+                    lo,hi=el['from'],el['to']
+                    for face,(axis,sign) in FACES.items():
+                        if face in el['faces']:continue
+                        k=lo[axis]-1 if sign<0 else hi[axis]
+                        if 0<=k<16:
+                            at=[slice(a,b) for a,b in zip(lo,hi)]
+                            at[axis]=k
+                            if occupied[tuple(at)].all():continue
+                        elif not miniature:continue
+                        material=s.names[cell[tuple(lo)]]
+                        if material.startswith('eye_') or material=='dial':material='iron'
+                        el['faces'][face]={'texture':'#'+material,'uv':uv(face,lo,hi)}
                 pieces[(1+(x-dims[0])//16,y//16,z//16)]=(elements,boxes)
     return pieces
 
@@ -381,20 +400,17 @@ def check_connected(grid):
     if len(loose):
         raise ValueError(f'Detached voxel at {loose[0]}')
 
-def parked_drive(scale):
-    # The inventory icon has no block entity renderer. Show the drive at rest.
-    def part(a,b,material):
-        def point(p):
-            return [round(8+(v+o)*scale,5) for v,o in zip(p,(24,-48,-48))]
-        return {'from':point(a),'to':point(b),
-                'faces':{face:{'texture':'#'+material,'uv':[0,0,16,16]} for face in FACES}}
-    yield part((-60,14,37),(-50,21,39),'steel')
-    yield part((-58,12,37),(-52,23,39),'steel')
-    yield part((-57,16,36),(-53,20,37),'brass')
-    yield part((-56,21,36),(-54,23,37),'red')
-    yield part((-53,35,40.5),(-45,37,46.5),'brass')
-    yield part((-52,33,39),(-49,39,40.5),'red')
-    yield part((-51.5,26,42),(-49.5,35,44),'steel')
+def parked_drive(s):
+    # Rasterise the parked crank into the same solid. This cuts away hidden
+    # interfaces between the slide and guides even at inventory scale.
+    b=s.box
+    b(66,14,37,76,21,39,'steel')
+    b(68,12,37,74,23,39,'steel')
+    b(69,16,36,73,20,37,'brass')
+    b(70,21,36,72,23,37,'red')
+    b(61,35,40,69,37,47,'brass')
+    b(65,33,39,68,39,41,'red')
+    b(66,26,42,68,35,44,'steel')
 
 def machine(name):
     pair=[]
@@ -403,6 +419,10 @@ def machine(name):
         (s.oven if name==OVEN else s.foundry)()
         check_connected(s.grid)
         pair.append(mesh(s))
+        if not active:
+            if name==FOUNDRY:parked_drive(s)
+            icon=mesh(s,miniature=True)
+            assert icon.keys()==pair[0].keys()
     idle,active=pair
     assert list(idle)[0]==(0,0,0)
     assert idle.keys()==active.keys(),(idle.keys()-active.keys(),active.keys()-idle.keys())
@@ -426,12 +446,11 @@ def machine(name):
                 variants[f'facing={side},lit={str(lit).lower()},part={n}']={'model':'jugcraft:block/'+key,'y':rotation*90}
         dx,dy,dz=offset
         center=[dx*16+width/2-16,dy*16-height/2,dz*16-depth/2]
-        for e in els:
+        for e in icon[offset][0]:
             coords={k:[round(8+(a+b)*scale,5) for a,b in zip(e[k],center)] for k in ('from','to')}
             miniature.append({**e,**coords})
     stale=set((A/'models/block/hearth'/name).glob('*.json'))-WRITTEN
     if stale:raise ValueError(f'Remove obsolete hearth slices {sorted(stale)}')
-    if name==FOUNDRY:miniature.extend(parked_drive(scale))
     put(A/'blockstates'/(name+'.json'),{'variants':variants})
     put(A/'models/item'/(name+'.json'),model(miniature))
     put(A/'items'/(name+'.json'),{'model':{'type':'minecraft:model','model':'jugcraft:item/'+name}})
