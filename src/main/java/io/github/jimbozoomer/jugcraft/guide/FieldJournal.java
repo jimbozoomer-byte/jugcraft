@@ -138,13 +138,23 @@ public final class FieldJournal {
         if (goal == null) LAST.remove(player.getUUID());
         else LAST.put(player.getUUID(), reply.count(goal));
         ServerPlayNetworking.send(player, reply);
+        if (goal != null && ServerPlayNetworking.canSend(player, QuestChecklist.TYPE))
+            ServerPlayNetworking.send(player, QuestChecklist.read(player, goal.id()));
     }
 
     static void register() {
         PayloadTypeRegistry.serverboundPlay().register(Edit.TYPE, Edit.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(QuestChecklist.TYPE, QuestChecklist.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(Snapshot.TYPE, Snapshot.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(Edit.TYPE, (edit, context) -> {
             ServerPlayer p = context.player();
+            if ("quest".equals(edit.action)) {
+                if (goal(edit.key) == null || !RateGate.allow(p, "journal_quest", 4)
+                        || !ServerPlayNetworking.canSend(p, QuestChecklist.TYPE)) return;
+                send(p);
+                if (!edit.key.equals(notes(p).pin)) ServerPlayNetworking.send(p, QuestChecklist.read(p, edit.key));
+                return;
+            }
             boolean reading = "read".equals(edit.action);
             if (!reading && !List.of("pin", "save", "forget").contains(edit.action)) return;
             if (!RateGate.allow(p, reading ? "journal_read" : "journal_edit", reading ? 5 : 1)) return;

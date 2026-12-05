@@ -1122,6 +1122,9 @@ This is future gameplay, as recorded in the [roadmap](ROADMAP.md#owner-requested
 
 ## Jugcraft Encyclopedia
 
+- [x] Local illustrated [quest pages and route tracing](features/field-journal.md#following-a-quest). Workshop, Magic and Hollow share the existing personal advancement record. Two local clients retained different finds and pins across reconnect. A fresh independent server loaded the saved world and restored the pin, partial credit and next missing item. Ordinary advancement rewards stay intact. Party sharing and any new reward policy remain open.
+- [x] Follow ingredient amounts, tools, stations, alternative production and later uses in both example maps. Return through map history and open learned recipes from the selected step. Broader specialty coverage remains below.
+
 December 4 local follow-up. The [field index](features/field-journal.md) adds cross-book search, personal bookmarks and a tracked goal. Goals follow individual vanilla advancement triggers with no extra payout or item cost. The Handbook remains readable. The original owner review below stays open, including editorial coverage, accessibility and multiplayer acceptance.
 
 Local implementation, 12 October: [acid factory and first Encyclopedia](features/acid-factory-and-encyclopedia.md) adds inventory/K access, searchable canonical guides, suggested route diagrams and personal advancement-backed goals. Await local review; the broader polish/editorial checklist below is not all complete.
@@ -1137,7 +1140,7 @@ Owner-requested 6 October 2026. Independent feature brief: [Jugcraft Encyclopedi
 - [ ] Give magic its own overview and detailed school/ritual/spell/apparatus/reagent pathways, with useful crafting, cultivation, exploration and combat applications.
 - [ ] Design route graphs with readable connections, grouped nodes and prominent milestones. Distinguish actual required materials/capabilities from recommendations, trade alternatives and suggested quest order.
 - [ ] Provide detailed machine/material/spell/ritual entries and recipe/process links using canonical game data; clearly label planned versus implemented content.
-- [ ] Include quests linked to their pathway explanations, with objectives and visible progress/completion. Keep the guide useful without requiring every player to complete every branch.
+- [x] Include quests linked to their pathway explanations, with objectives and visible progress/completion. Keep the guide useful without requiring every player to complete every branch.
 - [ ] Decide quest objective types, detection/consumption rules, reward policy, spoiler rules and individual/shared-party progress before implementing those behaviors.
 - [ ] Implement authoritative quest completion and any approved rewards with stable identifiers, persistence and duplicate-claim prevention.
 - [ ] Check keyboard navigation, history and accessibility throughout the book. The [Field Guide](features/field-journal.md) now includes search, bookmarks, pinned goals and a build list.

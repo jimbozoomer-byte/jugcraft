@@ -94,6 +94,8 @@ final class BookArt {
 		private final String icon;
 		private final Component subtitle;
 		private final boolean selected, dark;
+        private String shortLabel;
+        Tab narrow(String alternative) {shortLabel=alternative;return this;}
 		Tab(int x, int y, int w, int h, Component title, Component subtitle, String icon, boolean selected, boolean dark, OnPress action) {
 			super(x, y, w, h, title, action, DEFAULT_NARRATION);
 			this.icon = icon; this.subtitle = subtitle; this.selected = selected; this.dark = dark;
@@ -112,8 +114,11 @@ final class BookArt {
 			if (!icon.isEmpty()) { icon(g, icon, x + 5, y + (height - 16) / 2); tx += 22; }
 			int ty = y + (height - 8) / 2;
 			if (height >= 30 && !subtitle.getString().isEmpty()) ty = y + 6;
-			String label = fit(font, getMessage().getString(), width <= 24 ? width - 4 : width - (tx - x) - 7);
-            if (width <= 24) tx = x + (width - font.width(label)) / 2;
+			boolean compact = width <= 48 && icon.isEmpty();
+			int room = compact ? width - 4 : width - (tx - x) - 7;
+            String title = getMessage().getString();
+            String label = fit(font, shortLabel != null && font.width(title)>room ? shortLabel : title, room);
+            if (compact) tx = x + (width - font.width(label)) / 2;
             g.text(font, label, tx, ty, active ? ink : (dark ? 0xFF8B91A1 : MUTED), false);
 			if (height >= 30 && !subtitle.getString().isEmpty())
 				g.text(font, fit(font, subtitle.getString(), width - (tx - x) - 7), tx, y + 18, dark ? 0xFFACAAB8 : MUTED, false);

@@ -3,6 +3,7 @@ package io.github.jimbozoomer.jugcraft.test;
 import io.github.jimbozoomer.jugcraft.Jugcraft;
 import io.github.jimbozoomer.jugcraft.agriculture.BlackpineAtlas;
 import io.github.jimbozoomer.jugcraft.guide.FieldJournal;
+import io.github.jimbozoomer.jugcraft.guide.QuestChecklist;
 import io.github.jimbozoomer.jugcraft.guide.FieldJournal.Edit;
 import java.util.HashSet;
 import java.util.UUID;
@@ -19,6 +20,11 @@ public class FieldJournalGameTests {
             h.assertTrue(ids.add(goal.id()), "One place on the path for " + goal.id());
             var holder = p.level().getServer().getAdvancements().get(Jugcraft.id(goal.id()));
             h.assertTrue(holder != null && snapshot.count(goal) >= 0, "Available " + goal.id());
+            if (goal.total()>1) {
+                var list=QuestChecklist.read(p,goal.id());
+                h.assertValueEqual(list.parts().size(),goal.total(),"Every collection has concrete targets");
+                h.assertTrue(list.parts().stream().noneMatch(QuestChecklist.Part::done),"No credit for reading");
+            }
             h.assertValueEqual(holder.value().requirements().size(), goal.total(), "Matches the server " + goal.id());
         }
         for (var page : BlackpineAtlas.contents().goals()) {
@@ -51,10 +57,17 @@ public class FieldJournalGameTests {
         h.assertValueEqual(FieldJournal.notes(p).marks().size(), FieldJournal.LIMIT - 1, "No duplicate marks");
         p.getAdvancements().award(holder, "theatre");
         h.assertValueEqual(FieldJournal.snapshot(p).count(goal), 1, "One house");
+        var list=QuestChecklist.read(p,goal.id());
+        h.assertTrue(list.parts().stream().filter(QuestChecklist.Part::done).map(QuestChecklist.Part::item).toList()
+                .equals(java.util.List.of("jugcraft:krampus_glass_rose")),"Identify the actual find");
+        h.assertTrue(QuestChecklist.read(other,goal.id()).parts().stream().noneMatch(QuestChecklist.Part::done),"Private checklist");
+        h.assertTrue(QuestChecklist.read(p,"../../unknown")==QuestChecklist.EMPTY,"Only known objectives");
         for (String key : holder.value().criteria().keySet()) p.getAdvancements().award(holder, key);
         h.assertValueEqual(FieldJournal.snapshot(p).count(goal), goal.total(), "All houses");
         p.getAdvancements().revoke(holder, "theatre");
         h.assertValueEqual(FieldJournal.snapshot(p).count(goal), goal.total() - 1, "Revocation follows vanilla");
+        h.assertTrue(QuestChecklist.read(p,goal.id()).parts().stream().filter(part->!part.done()).map(QuestChecklist.Part::item).toList()
+                .equals(java.util.List.of("jugcraft:krampus_glass_rose")),"Revoke just the rose");
         var theirs = FieldJournal.snapshot(other);
         h.assertTrue(theirs.pin().isEmpty() && theirs.marks().isEmpty() && theirs.count(goal) == 0, "Private to each player");
         FieldJournal.edit(p, new Edit("pin", ""));

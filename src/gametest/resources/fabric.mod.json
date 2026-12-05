@@ -114,6 +114,8 @@
       "io.github.jimbozoomer.jugcraft.test.RelayReview",
       "io.github.jimbozoomer.jugcraft.test.ItemWalkReview",
       "io.github.jimbozoomer.jugcraft.test.ProjectReview",
+      "io.github.jimbozoomer.jugcraft.test.QuestReview",
+      "io.github.jimbozoomer.jugcraft.machine.MeterNetworkTests",
       "io.github.jimbozoomer.jugcraft.test.UtilityReview",
       "io.github.jimbozoomer.jugcraft.test.SocketReview",
       "io.github.jimbozoomer.jugcraft.test.AdapterReview",

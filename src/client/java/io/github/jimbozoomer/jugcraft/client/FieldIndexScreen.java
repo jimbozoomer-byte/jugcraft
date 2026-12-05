@@ -32,7 +32,7 @@ public final class FieldIndexScreen extends Screen {
     private Entry selected, destination;
     private Goal goal;
     private EditBox search;
-    private Key save, read, pin, more, less, prev, next;
+    private Key save, read, quest, pin, more, less, prev, next;
     private int mode, first, paragraph, capacity, lineCount, x, y, w, h, left, right, span, rowHeight, banner, foot;
     private String query = "";
     private boolean firstVisit = true;
@@ -103,6 +103,8 @@ public final class FieldIndexScreen extends Screen {
         pin = key(right, foot - 21, 50, 18, "Pin", () ->
                 FieldJournalClient.send("pin", pinned() ? "" : goal.id()));
         read = key(right, foot, span, 18, "Read", this::open);
+        quest = key(right + span / 2 + 1, foot, span - span / 2 - 1, 18, "Quest", () ->
+                minecraft.gui.setScreen(new QuestScreen(this, goal.id())));
         filter(true);
         if (firstVisit && mode == 1 && !notes.pin().isEmpty()) resume();
         firstVisit = false;
@@ -244,32 +246,40 @@ public final class FieldIndexScreen extends Screen {
         pin.setWidth(span - span / 2 - 1);
         pin.active = goal != null && (pinned() || notes.count(goal) >= 0);
         pin.label(pinned() ? "Unpin" : "Pin goal", "Show one goal while you play");
+        quest.show(goal != null);
+        quest.label(span < 165 ? "Quest" : "Quest details", "See each objective and the items you still need");
+        read.setWidth(goal == null ? span : span / 2 - 1);
         read.show(destination != null);
         if (destination != null) read.label(goal == null ? "Open page" : "Read   " + destination.title(), destination.group());
     }
 
     private void open() {
+        openReading(this, parent.back(), destination);
+    }
+
+    static void openReading(Screen caller, EncyclopediaScreen.Back back, Entry destination) {
+        var minecraft = net.minecraft.client.Minecraft.getInstance();
         if (destination == null) return;
         switch (destination.target()) {
             case Topic t -> {
-                var reader = new EncyclopediaScreen(parent.back());
+                var reader = new EncyclopediaScreen(back);
                 reader.showTopic(t.page(), t.section());
-                reader.returnTo(this);
+                reader.returnTo(caller);
                 minecraft.gui.setScreen(reader);
             }
-            case Handbook b -> minecraft.gui.setScreen(new HandbookScreen(b.chapter(), b.page(), this));
-            case ProjectPage p -> minecraft.gui.setScreen(new ProjectScreen(this,p.route(),p.id()));
+            case Handbook b -> minecraft.gui.setScreen(new HandbookScreen(b.chapter(), b.page(), caller));
+            case ProjectPage p -> minecraft.gui.setScreen(new ProjectScreen(caller,p.route(),p.id()));
             case MapPage m -> {
-                var reader = new EncyclopediaRoutesScreen(this);
+                var reader = new EncyclopediaRoutesScreen(caller);
                 minecraft.gui.setScreen(reader);
                 reader.showMap(m.route());
             }
             case Atlas a -> {
                 var counts = BlackpineAtlas.contents().goals().stream().map(p -> {
                     Goal g = FieldJournal.goal("long_night/" + p.goal());
-                    return g == null ? -1 : notes.count(g);
+                    return g == null ? -1 : FieldJournalClient.notes().count(g);
                 }).toList();
-                minecraft.gui.setScreen(BlackpineAtlasScreen.fromIndex(this, a.page(), counts));
+                minecraft.gui.setScreen(BlackpineAtlasScreen.fromIndex(caller, a.page(), counts));
             }
             default -> { }
         }

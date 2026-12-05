@@ -35,6 +35,8 @@ final class ProjectScreen extends Screen {
     private String counter, heading;
     private final Button[] stops=new Button[4];
 
+    boolean showing(String id) {return project!=null && project.id().equals(id);}
+
     ProjectScreen(Screen parent,String route,String id) {
         super(Component.literal("Field projects"));
         this.parent=parent;
@@ -141,6 +143,12 @@ final class ProjectScreen extends Screen {
             boolean pinned=notes.pin().equals(goal.id());
             action(at,pinned?"Unpin goal":"Pin goal","Track the original advancement while playing.",goal.icon(),
                     ()->FieldJournalClient.send("pin",pinned?"":goal.id())).active=pinned||count>=0;
+            at+=26;
+            action(at,"Quest details","See the whole path and any outstanding collection items.",goal.icon(),
+                    ()->{
+                        if (parent instanceof QuestScreen book) {book.showGoal(goal.id());minecraft.gui.setScreen(book);}
+                        else minecraft.gui.setScreen(new QuestScreen(this,goal.id()));
+                    });
             at+=26;
         }
         for (var p:projects) if (p.id().equals(project.next())) {

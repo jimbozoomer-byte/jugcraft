@@ -1,6 +1,8 @@
 # Finding a project in the Jugcraft Field Guide
 
-Open the inventory scroll or press **B** by default. If the book opened on a block, choose **Contents**. You do not need to carry a book. The left page has four shortcuts.
+Open the inventory scroll or press **B** by default. If the book opened on a block, choose **Contents**. You do not need to carry a book. The left page has five shortcuts.
+
+* **Quests** shows the illustrated paths and the individual things you still need to find. See [following a quest](#following-a-quest).
 
 * **Search all guides** finds a topic, an item and the ingredients shown on recipe pages. Try `aurora concert globe`, `plan a night outside` or `technology map`. The list ranks exact titles first. A match in the body can also find a page. Select the result and press **Open page**. Escape returns from the reader. A chapter also has a **Find** shortcut.
 * **Goals** groups existing accomplishments into 20 suggested paths. Choose any medallion to see what counts, your progress, and a related reading. The order is a suggestion. For instance steel and electric power are separate projects. Choose **Pin goal** for a small reminder during play. Open Goals again to resume, choose a different medal, or unpin. A completed pin stays until you change it.
@@ -9,6 +11,24 @@ Open the inventory scroll or press **B** by default. If the book opened on a blo
 * **Build list** plans a recipe you have learned. Search by result with **Makes**, switch to **Uses** to look up an ingredient, or use **In hand** for an exact match. Set the total you want to own, up to 4,096. Choose **Build a list** and select a marked part to make it from another recipe. **Up** goes to its parent and **Gather** turns the part back into a shopping item. **Grid** shows the current step. **Pin supplies** tracks up to three shortages on the HUD. **Clear** asks before dropping the plan.
 
 Use the wheel over the list to turn result pages, or over the description for longer text. With the search box focused, Up and Down select a result, Enter opens the reading, and Escape clears the query first. Buttons also work by keyboard. Hover for full titles on small displays.
+
+## Following a quest
+
+Choose **Quests**, then **Workshop**, **Magic** or **Hollow**. On small screens Workshop reads **Work**. Wheel over the left page or use Page Up and Page Down to turn through paths. Pick an icon on the right. Left and Right move between objectives when an icon has focus. Scroll the notes independently. The count beside the path is finished objectives. The count inside a collection is the number of finds.
+
+For example, open **Hollow → The four houses** and choose the last icon. You can visit the houses in any order. Finding a keeper's prize marks that row. Choose its name to check recipes you have learned, or **Read guide** to find the place. A prize can come entirely from exploring. Some objectives also have a four-step project or a factory job lookup. The old **Goals** search still works. Choose **Quest details** there to open the same spread.
+
+**Pin quest** follows one objective. When the server can name each part of a collection, the display suggests the first missing item. You can still collect any other part first. **Pinned** takes you back from another path. **Unpin** hides the display and keeps progress. The journal reads personal advancements, including existing saves and server revocations. It consumes no items and adds no payout or claim button. Any original advancement rewards still apply.
+
+The server checks the open objective roughly every two seconds while the page is visible. Outside the book it checks only a pinned count. The checklist accepts at most 16 plain, single-item inventory criteria in separate required groups on a visible, authored advancement. Other conditions keep their written hint. Hidden predicates and arbitrary advancement data never go to the client. Disconnect clears the client cache. Install the matching mod on both sides.
+
+## Tracing a recipe
+
+Choose **Technology** or **Magic**, then **Map**. Jump to a chapter on the right or choose a tile. **Trace** draws just that junction. Read down from sources through the selected step to later uses. Each card says whether it represents a quantity, a station, a tool, another route or a related step. Choose a neighbor to follow it. Choose the highlighted step or **Full map** to return to the overview. The two small arrows beside Trace revisit up to 64 views with both scroll positions. Left and Right also travel through that history. Backspace steps back in a trace and returns to the route chooser on the overview.
+
+Try **Steel Foundry → Trace → Iron Plate**. The recipe example needs two plates. You can see the workshop bench, its tool and the alternative metal press together. Clicking a listed input traces its source or checks your learned recipes. **Plan supplies** opens the build list. **Live recipe** shows the server page. The diagrams cover selected examples and the server can change recipes. A line alone imposes no unlock requirement.
+
+OpenAI Codex (GPT-6) implemented the local quest and trace pages. Regenerate the three original landscape strips with `python tools/quest_landscapes.py`. Run QuestReview, FieldJournalClientTests, EncyclopediaProgressionClientGameTests and ProjectReview in the isolated client suite. FieldJournalGameTests covers the server checklist.
 
 ## What counts
 
