@@ -16,8 +16,8 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.particles.DustParticleOptions;
+import io.github.jimbozoomer.jugcraft.concordance.sign.Sign;
+import io.github.jimbozoomer.jugcraft.concordance.sign.Signs;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
@@ -172,24 +172,17 @@ public final class FallingStars {
             if(age<LENGTH) {
                 if(age==24 || age==62 || age==86) sound(l,f.tray,.64f+age*.009f);
                 // Give the observer a second to look up. Substeps keep the streak continuous near the ground.
-                var dust=new DustParticleOptions(shower(t).tint&0xffffff,1.38f);
-                for(int i=0;i<3;i++) {
-                    double u=Math.clamp((age+i*(2.0/3)-20)/(LENGTH-20.0),0,1);
-                    double travel=u*u;
-                    var point=f.origin.lerp(end,travel);
-                    // A pale core, a ribbon in the specimen's color and occasional drifting sparks.
-                    l.sendParticles(dust,point.x,point.y,point.z,2,.037,.037,.037,.002);
-                    if(i==0)l.sendParticles(ParticleTypes.END_ROD,point.x,point.y,point.z,2,.031,.031,.031,.008);
-                    if(age<20)break;
-                }
+                double u=Math.clamp((age-20)/(LENGTH-20.0),0,1);
+                double v=Math.clamp((age+2-20)/(LENGTH-20.0),0,1);
+                Signs.show(l,f.origin.lerp(end,v*v),Sign.METEOR,f.origin.lerp(end,u*u));
                 if(age>=76) {
                     double a=age*Math.PI/9;
-                    l.sendParticles(dust,end.x+.43*Math.sin(a),end.y,end.z+.43*Math.cos(a),3,.025,.035,.025,.006);
+                    Signs.show(l,end.add(.43*Math.sin(a),0,.43*Math.cos(a)),Sign.WORK,null);
                 }
                 continue;
             }
             it.remove();
-            l.sendParticles(ParticleTypes.END_ROD,end.x,end.y,end.z,29,.22,.24,.22,.09);
+            Signs.show(l,end,Sign.DONE,null);
             sound(l,f.tray,1.92f);
             award(p,t,f.bonus);
         }

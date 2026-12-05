@@ -402,7 +402,7 @@ LIST=[
  ("stool","Plum Observatory Stool","seat",seat,"@iron purple_wool",2),
  ("loupe","Mineralogist's Lens","metal",loupe,"@glass gold_nugget paper",1),
  ("logbook","Illustrated Meteor Journal","wood",logbook,"@glass book feather",1),
- ("scope","Brass Transit Telescope","metal",telescope,"@iron spyglass",1),
+ ("scope","Starfall Transit Telescope","metal",telescope,"@iron spyglass",1),
  ("moon_lamp","Lunar Halo Lamp","light",astrolamp,"@glass glowstone gold_nugget",2),
  ("chandelier","Eight Nights Chandelier","light",chandelier,"@iron @glass glowstone",2),
 ]

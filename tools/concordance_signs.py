@@ -24,6 +24,7 @@ SIGNS = {
     "charm": ("execution", 6),
     "touch": ("execution", 6),
     "unmake": ("execution", 6),
+    "meteor": ("execution", 8),
 }
 
 # The kinds, in Sign.Kind's order, and what each looks like (the codex page says the same in its own words).

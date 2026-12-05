@@ -1,5 +1,7 @@
 package io.github.jimbozoomer.jugcraft.agriculture;
 
+import io.github.jimbozoomer.jugcraft.concordance.sign.Sign;
+import io.github.jimbozoomer.jugcraft.concordance.sign.Signs;
 import com.google.gson.Gson;
 import io.github.jimbozoomer.jugcraft.concordance.celestial.Calendar;
 import io.github.jimbozoomer.jugcraft.concordance.sky.FallingStars;
@@ -95,8 +97,8 @@ final class StarfallFurnishings {
         private void play(ServerLevel l,BlockPos pos,int i) {
             l.playSound(null,pos,SoundEvents.NOTE_BLOCK_CHIME.value(),SoundSource.BLOCKS,1,(float)Math.pow(2,TUNE[i]/12.0));
             double a=i*Math.PI/4;
-            l.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD,pos.getX()+.5+Math.sin(a)*.52,
-                    pos.getY()+1,pos.getZ()+.5+Math.cos(a)*.52,3,.02,.02,.02,.018);
+            Signs.show(l,net.minecraft.world.phys.Vec3.atBottomCenterOf(pos).add(Math.sin(a)*.52,1,Math.cos(a)*.52),
+                    Sign.WORK,null);
         }
         @Override protected void tick(BlockState s,ServerLevel l,BlockPos pos,RandomSource r) {
             int next=s.getValue(NOTE)+1;
