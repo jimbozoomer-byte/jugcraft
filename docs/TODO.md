@@ -1,5 +1,13 @@
 # Jugcraft TODO
 
+## December 5 — Factories, castles and the deeper Meridian
+
+- [ ] Review overlapping industrial machines. Simplify duplicate steps, keep existing worlds usable, and connect equipment wherever the inputs, outputs and power systems make sense. Make each machine's job, connections and stalled states clear in the guide, interface and model.
+- [ ] Expand factory and base construction with matching stone, concrete and cement, steel, brick, structural trim and working details.
+- [ ] Build an 80-piece medieval castle set with believable masonry, roofs, gatehouses, hall furnishings and decorative details. Check scale and joins in a built castle.
+- [ ] Extend the Clockwork Elf encounter into a deeper, stranger realm. Make the inhabitants huge and unsettling. Keep them peaceful even when approached or provoked.
+- [ ] Give more fictional in-game effects distinct uses, discoveries and encounters. Plan additional experiences that feel different from ordinary status bonuses.
+
 ## December 4 — Field guide, farms, tide power and travel
 
 - [x] [Joined monitors](features/jimtafacts-computers.md#december-4-monitor-and-computer-review) have a continuous dark backing and centred text with matching touch coordinates.
