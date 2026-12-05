@@ -22,6 +22,9 @@
 - [x] [The Thirteenth Hour](features/meridian.md#the-thirteenth-hour) opens below the existing market. Three towering peaceful keepers, personal puzzles, a mirrored skyline and 15 placeable instruments and inlays.
 - [x] [Reverie Workshop](features/reverie-workshop.md) adds six playable studies and 72 placeables. The second half adds 27 paper plays, a tide collection and six duets for two people or a solo echo. Check the sound mix with players before release.
 
+- [ ] Repeat the [factory measurements](plans/factory-measurements.md) with the current tank updates and real connected viewers. Check an unloaded branch and verify that closing the last panel stops meter traffic.
+- [ ] Use the [paired play route](plans/workshop-play-review.md#try-it-in-play) for speaker and visual review. Compare each music box at two distances and check the clockwork view with the preferred shader pack.
+
 ## December 4 — Field guide, farms, tide power and travel
 
 - [x] [Joined monitors](features/jimtafacts-computers.md#december-4-monitor-and-computer-review) have a continuous dark backing and centred text with matching touch coordinates.
