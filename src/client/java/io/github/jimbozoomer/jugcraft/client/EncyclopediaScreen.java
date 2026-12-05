@@ -297,7 +297,10 @@ public class EncyclopediaScreen extends Screen {
             if (i == 2) contents.add(keyed("magic_recipes", new BookArt.Tab(left, 0, pageWidth - 7, row - 2,
                     Component.literal("Magic recipes"), Component.literal("Stations, offerings and layouts"),
                     "minecraft:enchanted_book", false, false, unused -> minecraft.gui.setScreen(new MagicRecipeScreen(this, null)))), i * row);
-            contents.add(keyed("chapter:" + id, tab), (i < 2 ? i : i + 1) * row);
+            if (i == 2) contents.add(keyed("angler_log", new BookArt.Tab(left, 0, pageWidth - 7, row - 2,
+                    Component.literal("Angler’s log"), Component.literal("Local waters and personal records"),
+                    "minecraft:fishing_rod", false, false, unused -> minecraft.gui.setScreen(new AnglerScreen(this, "")))), (i + 1) * row);
+            contents.add(keyed("chapter:" + id, tab), (i < 2 ? i : i + 2) * row);
         }
         contents.arrange(chapterScroll);
     }

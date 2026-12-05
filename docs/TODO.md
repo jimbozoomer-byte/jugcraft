@@ -1,5 +1,9 @@
 # Jugcraft TODO
 
+## December 5 — Fishing waters
+
+- [x] [Angler’s log](features/field-journal.md#anglers-log) checks the float biome, searches 38 rod catches, compares personal records and links to item sources. The guide also indexes sealed boxes and open-water treasure.
+
 ## December 5 — Ritual layouts
 
 - [x] [Magic recipes](features/field-journal.md#magic-recipes) reads 752 standard station entries from the server, follows ingredients, counts pack supplies and copies missing items. Plate, gateway and forge drawings compare placed blocks and offer temporary outlines.
@@ -530,7 +534,7 @@ Owner authorized publishing this update on October 31 with unfinished work kept 
 - [x] Give existing General Store, Florist and Curios residents free Ask mentor lessons; mayor opens the mentor directory. Preserve shop transactions, NPC identities and the city blueprint.
 - [x] Complete combined local server/client validation and rendered review: 28 server tests, three client test classes and a focused recipe-grid render check passed. Keep this batch local until owner approval. See [implementation and evidence](features/encyclopedia-mentors-oct29.md).
 - [x] [Route tracing, personal quests and cosmetic rewards](features/field-journal.md) are available locally.
-- [x] Extend [Find items](features/field-journal.md#find-items) to 223 local notes plus Blackpine Atlas links. Includes 48 harvest entries and more starting materials.
+- [x] Extend [Find items](features/field-journal.md#find-items) to 245 local notes plus Blackpine Atlas links. Includes 48 harvest entries and more starting materials.
 - [ ] Continue specialist station and regional sourcing coverage.
 
 ## Outstanding player-reported visual bugs — October 29

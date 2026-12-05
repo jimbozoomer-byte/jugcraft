@@ -28,6 +28,8 @@ public final class ItemSourcesReview implements FabricClientGameTest {
             search(c,"glass sugar rose");await(c,"Blackpine Atlas");shot(c,"theatre");
             press(c,"Blackpine Atlas");back(c);await(c,"Glass Sugar Rose");
             search(c,"tomato seeds");await(c,"Tomato Seeds");press(c,"Tomato Seeds");shot(c,"tomato");
+            search(c,"atlantic cod");await(c,"Atlantic Cod");press(c,"Atlantic Cod");press(c,"Angler");
+            await(c,"Atlantic Cod");back(c);
             search(c,"no-such-material-123");
             c.runOnClient(mc->{if(find(mc,"Recipes")!=null)throw new AssertionError("Stale result");});
             search(c,"minecraft:ladder");press(c,"All items");await(c,"Ladder");

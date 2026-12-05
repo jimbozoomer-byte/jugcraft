@@ -243,6 +243,9 @@ final class ItemSourcesScreen extends Screen {
         }
         if(!editorial && known.isEmpty())at=text(at,"No gathering note or learned recipe yet. Try Factory for processing, or switch Recipes to Uses.",MUTED);
         if(editorial)at=text(at,"Standard world. Server settings and data packs can change these sources.",MUTED);
+        if(io.github.jimbozoomer.jugcraft.aquatic.AnglerLog.species(WorkshopPlan.key(selected)))
+            at=link(at,"Angler’s log","Check local fishing waters and your best catch","minecraft:fishing_rod",()->
+                    minecraft.gui.setScreen(new AnglerScreen(this,WorkshopPlan.key(selected))));
         at=link(at,"Magic recipes","Find magical sources and uses for this item","minecraft:enchanted_book",()->
                 minecraft.gui.setScreen(new MagicRecipeScreen(this,Identifier.parse(WorkshopPlan.key(selected)))));
         text(at,WorkshopPlan.key(selected),MUTED);

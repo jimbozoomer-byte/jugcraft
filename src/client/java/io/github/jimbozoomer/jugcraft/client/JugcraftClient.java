@@ -74,6 +74,7 @@ public final class JugcraftClient implements ClientModInitializer {
         FactoryScreen.register();
         MagicRecipeScreen.register();
         RitualOutlines.register();
+        AnglerScreen.register();
         LineMeterScreen.register();
         net.minecraft.client.gui.screens.MenuScreens.register(io.github.jimbozoomer.jugcraft.agriculture.StockRelay.MENU,StockRelayScreen::new);
         LineOutlines.register();

@@ -2794,5 +2794,338 @@
     ],
     "icon": "minecraft:chest",
     "band": null
+  },
+  {
+    "category": "Fishing",
+    "title": "Regional rod catch",
+    "note": "Cast in cold oceans and cold beaches. The float decides the biome. Open Angler’s log for named waters and your personal catch record.",
+    "items": [
+      "jugcraft:aquatic_atlantic_cod",
+      "jugcraft:aquatic_blackfish",
+      "jugcraft:aquatic_pacific_halibut",
+      "jugcraft:aquatic_pollock"
+    ],
+    "icon": "jugcraft:aquatic_atlantic_cod",
+    "band": null
+  },
+  {
+    "category": "Fishing",
+    "title": "Regional rod catch",
+    "note": "Cast in oceans and beaches outside hot biomes. The float decides the biome. Open Angler’s log for named waters and your personal catch record.",
+    "items": [
+      "jugcraft:aquatic_atlantic_halibut",
+      "jugcraft:aquatic_atlantic_herring"
+    ],
+    "icon": "jugcraft:aquatic_atlantic_halibut",
+    "band": null
+  },
+  {
+    "category": "Fishing",
+    "title": "Regional rod catch",
+    "note": "Cast in cold beaches and cold aquatic biomes. The float decides the biome. Open Angler’s log for named waters and your personal catch record.",
+    "items": [
+      "jugcraft:aquatic_pink_salmon"
+    ],
+    "icon": "jugcraft:aquatic_pink_salmon",
+    "band": null
+  },
+  {
+    "category": "Fishing",
+    "title": "Regional rod catch",
+    "note": "Cast in cold coasts or rivers outside hot biomes. The float decides the biome. Open Angler’s log for named waters and your personal catch record.",
+    "items": [
+      "jugcraft:aquatic_rainbow_trout"
+    ],
+    "icon": "jugcraft:aquatic_rainbow_trout",
+    "band": null
+  },
+  {
+    "category": "Fishing",
+    "title": "Regional rod catch",
+    "note": "Cast in dry biomes outside the cold regions. The float decides the biome. Open Angler’s log for named waters and your personal catch record.",
+    "items": [
+      "jugcraft:aquatic_bayad",
+      "jugcraft:aquatic_boulti",
+      "jugcraft:aquatic_capitaine",
+      "jugcraft:aquatic_synodontis"
+    ],
+    "icon": "jugcraft:aquatic_bayad",
+    "band": null
+  },
+  {
+    "category": "Fishing",
+    "title": "Regional rod catch",
+    "note": "Cast in waters outside the following biome groups — ocean, beach, hot, desert, snowy, jungle. The float decides the biome. Open Angler’s log for named waters and your personal catch record.",
+    "items": [
+      "jugcraft:aquatic_smallmouth_bass"
+    ],
+    "icon": "jugcraft:aquatic_smallmouth_bass",
+    "band": null
+  },
+  {
+    "category": "Fishing",
+    "title": "Regional rod catch",
+    "note": "Cast in waters outside the following biome groups — ocean, beach, cold, desert, snowy, jungle. The float decides the biome. Open Angler’s log for named waters and your personal catch record.",
+    "items": [
+      "jugcraft:aquatic_largemouth_bass"
+    ],
+    "icon": "jugcraft:aquatic_largemouth_bass",
+    "band": null
+  },
+  {
+    "category": "Fishing",
+    "title": "Regional rod catch",
+    "note": "Cast in waters outside the following biome groups — ocean, beach, desert, jungle. The float decides the biome. Open Angler’s log for named waters and your personal catch record.",
+    "items": [
+      "jugcraft:aquatic_bluegill",
+      "jugcraft:aquatic_carp",
+      "jugcraft:aquatic_minnow"
+    ],
+    "icon": "jugcraft:aquatic_bluegill",
+    "band": null
+  },
+  {
+    "category": "Fishing",
+    "title": "Regional rod catch",
+    "note": "Cast in waters outside the following biome groups — ocean, beach, hot, desert, jungle. The float decides the biome. Open Angler’s log for named waters and your personal catch record.",
+    "items": [
+      "jugcraft:aquatic_brown_trout",
+      "jugcraft:aquatic_muskellunge",
+      "jugcraft:aquatic_perch"
+    ],
+    "icon": "jugcraft:aquatic_brown_trout",
+    "band": null
+  },
+  {
+    "category": "Fishing",
+    "title": "Regional rod catch",
+    "note": "Cast in waters outside the following biome groups — ocean, beach, desert, snowy, jungle. The float decides the biome. Open Angler’s log for named waters and your personal catch record.",
+    "items": [
+      "jugcraft:aquatic_catfish",
+      "jugcraft:aquatic_gar"
+    ],
+    "icon": "jugcraft:aquatic_catfish",
+    "band": null
+  },
+  {
+    "category": "Fishing",
+    "title": "Regional rod catch",
+    "note": "Cast in jungle waters. The float decides the biome. Open Angler’s log for named waters and your personal catch record.",
+    "items": [
+      "jugcraft:aquatic_arapaima",
+      "jugcraft:aquatic_arrau_turtle",
+      "jugcraft:aquatic_piranha",
+      "jugcraft:aquatic_tambaqui"
+    ],
+    "icon": "jugcraft:aquatic_arapaima",
+    "band": null
+  },
+  {
+    "category": "Fishing",
+    "title": "Regional rod catch",
+    "note": "Cast in mushroom biomes. The float decides the biome. Open Angler’s log for named waters and your personal catch record.",
+    "items": [
+      "jugcraft:aquatic_brown_shrooma",
+      "jugcraft:aquatic_red_shrooma"
+    ],
+    "icon": "jugcraft:aquatic_brown_shrooma",
+    "band": null
+  },
+  {
+    "category": "Fishing",
+    "title": "Regional rod catch",
+    "note": "Cast in oceans and beaches. The float decides the biome. Open Angler’s log for named waters and your personal catch record.",
+    "items": [
+      "jugcraft:aquatic_jellyfish",
+      "jugcraft:aquatic_red_grouper",
+      "jugcraft:aquatic_tuna"
+    ],
+    "icon": "jugcraft:aquatic_jellyfish",
+    "band": null
+  },
+  {
+    "category": "Fishing",
+    "title": "Regional rod catch",
+    "note": "Cast in swamps. The float decides the biome. Open Angler’s log for named waters and your personal catch record.",
+    "items": [
+      "jugcraft:aquatic_box_turtle",
+      "jugcraft:aquatic_leech"
+    ],
+    "icon": "jugcraft:aquatic_leech",
+    "band": null
+  },
+  {
+    "category": "Fishing",
+    "title": "Regional rod catch",
+    "note": "Cast in Twilight biomes if present. The float decides the biome. Open Angler’s log for named waters and your personal catch record.",
+    "items": [
+      "jugcraft:aquatic_starshell_turtle"
+    ],
+    "icon": "jugcraft:aquatic_starshell_turtle",
+    "band": null
+  },
+  {
+    "category": "Fishing",
+    "title": "Common rod catch",
+    "note": "Fish in any suitable water. Angler’s log keeps new rod records separately for each player.",
+    "items": [
+      "minecraft:cod",
+      "minecraft:pufferfish",
+      "minecraft:salmon",
+      "minecraft:tropical_fish"
+    ],
+    "icon": "minecraft:fishing_rod",
+    "band": null
+  },
+  {
+    "category": "Fishing",
+    "title": "Odd catches",
+    "note": "Possible finds when reeling in a line. Keep sealed boxes to open in hand.",
+    "items": [
+      "jugcraft:aquatic_algae",
+      "jugcraft:aquatic_box",
+      "jugcraft:aquatic_driftwood",
+      "jugcraft:aquatic_fish_bones",
+      "jugcraft:aquatic_goldfish",
+      "jugcraft:aquatic_lockbox",
+      "jugcraft:aquatic_message_in_a_bottle",
+      "jugcraft:aquatic_tin_can",
+      "jugcraft:aquatic_treasure_chest",
+      "minecraft:kelp",
+      "minecraft:seagrass"
+    ],
+    "icon": "jugcraft:aquatic_box",
+    "band": null
+  },
+  {
+    "category": "Fishing",
+    "title": "Open water",
+    "note": "Leave clear open water around the float for a chance at special treasure, including Neptune’s Bounty.",
+    "items": [
+      "jugcraft:aquatic_neptunes_bounty",
+      "jugcraft:aquatic_neptunium_nugget"
+    ],
+    "icon": "jugcraft:aquatic_neptunes_bounty",
+    "band": null
+  },
+  {
+    "category": "Fishing",
+    "title": "Box",
+    "note": "One possible source is the Box. Reel one in and use it in hand. Contents vary.",
+    "items": [
+      "minecraft:acacia_log",
+      "minecraft:acacia_planks",
+      "minecraft:acacia_sapling",
+      "minecraft:andesite",
+      "minecraft:apple",
+      "minecraft:birch_log",
+      "minecraft:birch_planks",
+      "minecraft:birch_sapling",
+      "minecraft:bone",
+      "minecraft:bowl",
+      "minecraft:bucket",
+      "minecraft:carrot",
+      "minecraft:charcoal",
+      "minecraft:clay_ball",
+      "minecraft:coal",
+      "minecraft:cobblestone",
+      "minecraft:dark_oak_log",
+      "minecraft:dark_oak_planks",
+      "minecraft:dark_oak_sapling",
+      "minecraft:diorite",
+      "minecraft:dirt",
+      "minecraft:feather",
+      "minecraft:flint",
+      "minecraft:glass_bottle",
+      "minecraft:granite",
+      "minecraft:gravel",
+      "minecraft:jungle_log",
+      "minecraft:jungle_planks",
+      "minecraft:jungle_sapling",
+      "minecraft:leather",
+      "minecraft:leather_boots",
+      "minecraft:leather_chestplate",
+      "minecraft:leather_helmet",
+      "minecraft:leather_leggings",
+      "minecraft:oak_log",
+      "minecraft:oak_planks",
+      "minecraft:oak_sapling",
+      "minecraft:potato",
+      "minecraft:rotten_flesh",
+      "minecraft:slime_ball",
+      "minecraft:spruce_log",
+      "minecraft:spruce_planks",
+      "minecraft:spruce_sapling",
+      "minecraft:stick",
+      "minecraft:stone",
+      "minecraft:string",
+      "minecraft:sugar_cane",
+      "minecraft:tall_grass",
+      "minecraft:vine",
+      "minecraft:wheat_seeds"
+    ],
+    "icon": "jugcraft:aquatic_box",
+    "band": null
+  },
+  {
+    "category": "Fishing",
+    "title": "Lockbox",
+    "note": "One possible source is the Lockbox. Reel one in and use it in hand. Contents vary.",
+    "items": [
+      "minecraft:book",
+      "minecraft:clock",
+      "minecraft:compass",
+      "minecraft:dandelion",
+      "minecraft:glowstone_dust",
+      "minecraft:gold_ingot",
+      "minecraft:golden_apple",
+      "minecraft:gunpowder",
+      "minecraft:iron_ingot",
+      "minecraft:paper",
+      "minecraft:quartz",
+      "minecraft:redstone"
+    ],
+    "icon": "jugcraft:aquatic_lockbox",
+    "band": null
+  },
+  {
+    "category": "Fishing",
+    "title": "Angler Treasure Chest",
+    "note": "One possible source is the Angler Treasure Chest. Reel one in and use it in hand. Contents vary.",
+    "items": [
+      "minecraft:diamond",
+      "minecraft:emerald",
+      "minecraft:gold_ingot",
+      "minecraft:iron_ingot"
+    ],
+    "icon": "jugcraft:aquatic_treasure_chest",
+    "band": null
+  },
+  {
+    "category": "Fishing",
+    "title": "Neptune’s Bounty",
+    "note": "Possible treasure inside Neptune’s Bounty. Fish in open water for a chance to land one.",
+    "items": [
+      "jugcraft:aquatic_algae",
+      "jugcraft:aquatic_driftwood",
+      "jugcraft:aquatic_message_in_a_bottle",
+      "jugcraft:aquatic_neptunium_axe",
+      "jugcraft:aquatic_neptunium_boots",
+      "jugcraft:aquatic_neptunium_bow",
+      "jugcraft:aquatic_neptunium_chestplate",
+      "jugcraft:aquatic_neptunium_fillet_knife",
+      "jugcraft:aquatic_neptunium_fishing_rod",
+      "jugcraft:aquatic_neptunium_helmet",
+      "jugcraft:aquatic_neptunium_hoe",
+      "jugcraft:aquatic_neptunium_ingot",
+      "jugcraft:aquatic_neptunium_leggings",
+      "jugcraft:aquatic_neptunium_pickaxe",
+      "jugcraft:aquatic_neptunium_shovel",
+      "jugcraft:aquatic_neptunium_sword",
+      "minecraft:kelp",
+      "minecraft:seagrass"
+    ],
+    "icon": "jugcraft:aquatic_neptunes_bounty",
+    "band": null
   }
 ]

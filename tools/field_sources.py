@@ -277,6 +277,8 @@ def build():
     from harvest_sources import harvest
     harvest(rows, DATA, add, drops, pretty)
     treasure(rows)
+    from fishing_sources import fishing
+    fishing(rows, DATA, add, drops)
     return json.dumps(rows, ensure_ascii=False, indent=2) + "\n"
 
 
