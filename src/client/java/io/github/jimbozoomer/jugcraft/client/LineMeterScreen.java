@@ -30,17 +30,18 @@ public final class LineMeterScreen extends AbstractContainerScreen<LineMeter> im
     private final Key[] modes=new Key[4],outlets=new Key[6],tanks=new Key[5];
     private int first=-1;
     private BlockPos selectedTank;
-    private Key ports,stores,sent,up,down,trace,prevEnd,nextEnd,mark,back;
+    private Key ports,stores,sent,up,down,trace,items,charge,prevEnd,nextEnd,mark,back;
     private PipeWalk.Report walk;
     private int end;
     private int pending=-1;
+    private PipeWalk.Kind pendingKind;
     private final Key[] rows=new Key[6];
 
     static void register() {
         MenuScreens.register(LineMeter.TYPE,LineMeterScreen::new);
         ClientPlayNetworking.registerGlobalReceiver(PipeWalk.Report.ID,(report,ctx)->{
             if(ctx.client().gui.screen() instanceof LineMeterScreen s && s.menu.containerId==report.menu()
-                    && report.face().ordinal()==s.pending && s.face==s.pending && s.menu.latest()!=null
+                    && report.kind()==s.pendingKind && report.face().ordinal()==s.pending && s.face==s.pending && s.menu.latest()!=null
                     && s.menu.latest().pos().equals(report.start()))s.receive(report);
         });
         ClientPlayNetworking.registerGlobalReceiver(Update.ID,(sample,ctx)->{
@@ -106,7 +107,10 @@ public final class LineMeterScreen extends AbstractContainerScreen<LineMeter> im
         }
         up=key(127,195,20,17,"<",()->{offset=Math.max(0,offset-6);channel=offset;sync();});
         down=key(150,195,20,17,">",()->{offset+=6;channel=offset;sync();});
-        trace=key(225,97,77,16,"Trace fluid",()->{pending=face;command(PipeWalk.FIRST+face);});
+        trace=key(132,97,60,16,"Fluid",()->request(walk==null?PipeWalk.Kind.FLUID:walk.kind()));
+        items=key(195,97,58,16,"Items",()->request(PipeWalk.Kind.ITEM));
+        charge=key(256,97,46,16,"Power",()->request(PipeWalk.Kind.POWER));
+
         prevEnd=key(131,194,18,17,"<",()->{if(end>0)end--;sync();});
         nextEnd=key(152,194,18,17,">",()->{if(walk!=null && end+1<walk.ends().size())end++;sync();});
         mark=key(174,194,75,17,"Pin route",()->{
@@ -133,7 +137,10 @@ public final class LineMeterScreen extends AbstractContainerScreen<LineMeter> im
         ports.selected=!overview && !graph && !flow;
         trace.visible=ports.selected && s!=null;
         boolean walking=trace.visible && walk!=null;
-        trace.describe(walking?"Refresh":"Trace fluid","Check one outgoing fluid path from this face. Readings are snapshots. Refresh after a change.");
+        items.visible=charge.visible=trace.visible && !walking;
+        charge.describe("Power","Trace the selected JE output. Check charge demand and find the lowest cable rating in view.");
+        items.describe("Items","Hold a sample in your off hand. Check this outgoing path, filters and storage space. The sample stays in your hand.");
+        trace.describe(walking?"Refresh":"Fluid",walking?"Read this route again after a change.":"Check one outgoing fluid path from this face.");
         prevEnd.visible=nextEnd.visible=mark.visible=back.visible=walking;
         if(walking) {
             var e=walk.ends().get(end);
@@ -214,20 +221,28 @@ public final class LineMeterScreen extends AbstractContainerScreen<LineMeter> im
         else {
             Face f=s.faces().get(face);
             Direction d=Direction.values()[face];
-            line(g,"Here   /   "+name(d),132,101,90,BLUE);
-            wrap(g,f.here(),132,114,169,2,WHITE);
+            wrap(g,name(d)+"   /   "+f.here(),132,115,169,2,WHITE);
             g.fill(132,136,301,137,RULE);
             line(g,f.neighbor()+"   /   "+name(d.getOpposite()),132,142,169,BLUE);
             wrap(g,f.there(),132,155,169,2,WHITE);
             wrap(g,f.tip(),132,178,169,3,GREEN);
         }
     }
+    private void request(PipeWalk.Kind kind) {
+        pending=face;pendingKind=kind;
+        int base=switch(kind) {
+            case FLUID -> PipeWalk.FIRST;
+            case ITEM -> PipeWalk.ITEMS;
+            case POWER -> PipeWalk.POWER;
+        };
+        command(base+face);
+    }
     private void receive(PipeWalk.Report report) {
         pending=-1;
         var previous=walk;
         var old=previous==null?null:previous.ends().get(end);
         var pin=PipeTrail.get();
-        if(pin!=null && pin.report.start().equals(report.start()) && pin.report.face()==report.face()) {
+        if(pin!=null && pin.report.start().equals(report.start()) && pin.report.kind()==report.kind() && pin.report.face()==report.face()) {
             previous=pin.report;
             old=pin.end;
         }
@@ -248,11 +263,11 @@ public final class LineMeterScreen extends AbstractContainerScreen<LineMeter> im
     private void drawWalk(GuiGraphicsExtractor g) {
         var e=walk.ends().get(end);
         int color=PipeTrail.color(e.state());
-        line(g,name(walk.face())+"   "+(end+1)+" / "+walk.ends().size(),132,101,90,BLUE);
+        line(g,name(walk.face())+"   "+(end+1)+" / "+walk.ends().size(),222,101,80,BLUE);
         line(g,PipeTrail.status(e.state())+"   ·   "+e.name(),132,118,170,color);
         line(g,e.last(walk.start()).toShortString()+"   /   "+e.steps().size()+" blocks",132,131,170,WHITE);
         wrap(g,e.detail(),132,144,170,3,WHITE);
-        line(g,(walk.partial()?"Partial scan":"Known outlets")+"   ·   "+PipeTrail.age(minecraft.level,walk)+"s ago",132,180,170,walk.partial()?GOLD:DIM);
+        line(g,(walk.partial()?"Partial scan":switch(walk.kind()){case FLUID->"Fluid path";case ITEM->"Item path";case POWER->"Power path";})+"   ·   "+PipeTrail.age(minecraft.level,walk)+"s ago",132,180,170,walk.partial()?GOLD:DIM);
     }
 
     private void drawConversion(GuiGraphicsExtractor g,Sample s,Exchange e) {

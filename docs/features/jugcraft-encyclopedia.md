@@ -1,5 +1,7 @@
 # Jugcraft Encyclopedia
 
+**December local update** — [Guided projects](field-journal.md#guided-projects) connects both routes to 28 four-step projects, discovery-aware reading, live workshop jobs and existing goals. Earlier proposals below remain historical. New quest rewards are still undecided.
+
 **16 October local UI revision:** the owner requested a constellation composer with no typing and a simple illustrated field guide. See the [current redesign record](constellation-and-field-guide.md); earlier screen descriptions below document the prior implementation.
 
 Status: owner-approved feature direction, recorded 6 October 2026. First slice implemented for Concordance Chunk A

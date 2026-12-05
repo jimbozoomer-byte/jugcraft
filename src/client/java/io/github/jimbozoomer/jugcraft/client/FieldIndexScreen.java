@@ -258,6 +258,7 @@ public final class FieldIndexScreen extends Screen {
                 minecraft.gui.setScreen(reader);
             }
             case Handbook b -> minecraft.gui.setScreen(new HandbookScreen(b.chapter(), b.page(), this));
+            case ProjectPage p -> minecraft.gui.setScreen(new ProjectScreen(this,p.route(),p.id()));
             case MapPage m -> {
                 var reader = new EncyclopediaRoutesScreen(this);
                 minecraft.gui.setScreen(reader);

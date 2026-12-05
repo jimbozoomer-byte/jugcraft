@@ -13,10 +13,11 @@ import net.minecraft.world.item.Item;
 
 /** Built on demand. Only the current reader's server pages can supply live topics and recipes. */
 final class FieldIndex {
-    sealed interface Target permits Topic, Handbook, Atlas, MapPage, Journey, Missing {}
+    sealed interface Target permits Topic, Handbook, Atlas, MapPage, Journey, ProjectPage, Missing {}
     record Topic(String page, int section) implements Target {}
     record Handbook(int chapter, int page, String name) implements Target {}
     record Atlas(BlackpineAtlas.Page page) implements Target {}
+    record ProjectPage(String route,String id) implements Target {}
     record MapPage(int route) implements Target {}
     record Journey(FieldJournal.Path path) implements Target {}
     record Missing() implements Target {}
@@ -73,6 +74,12 @@ final class FieldIndex {
         add("map/magic", "Magic map", "Progression", "jugcraft:initiate_wand",
                 "Trace the branches of magic and pick a spellcraft project to work toward.",
                 "magic route spellbook", new MapPage(1));
+        for (var p : GuideProjects.load()) {
+            var detail=new StringJoiner(" ").add(p.shortTitle());
+            for (var s : p.steps()) detail.add(s.title()).add(s.text()).add(s.item()).add(item(s.item()));
+            add("project/"+p.id(),p.title(),p.route().equals("magic")?"Magic project":"Workshop project",
+                    p.icon(),p.intro(),detail.toString(),new ProjectPage(p.route(),p.id()));
+        }
         livePages();
         handbook();
         var atlas = BlackpineAtlas.contents();

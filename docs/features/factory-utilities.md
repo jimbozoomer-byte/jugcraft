@@ -28,7 +28,7 @@ A water source remains in place. A finite source such as lava requires room for 
 | Intake idle | Check that the source is directly below an ordinary pump. Check access, fluid type and the source block. |
 | Waiting for power signal | Redstone operates the switch. The motor also needs JE. |
 
-The automatic hint covers directly touching tanks. Use [Trace fluid](#walk-a-fluid-line) for longer runs. The stroke display reports the last amounts and may read zero between draws. Use the history and delivery tabs to look over a longer interval.
+The automatic hint covers directly touching tanks. Use [Fluid](#walk-a-fluid-line) for longer runs. The stroke display reports the last amounts and may read zero between draws. Use the history and delivery tabs to look over a longer interval.
 
 ## Read storage
 
@@ -76,7 +76,7 @@ The meter counts completed conversions only while someone is watching. It does n
 
 ## Walk a fluid line
 
-Open the pump or sneak and use a Workshop Diagnostic Probe on a processing outlet. Under **Connections**, select the outgoing face and press **Trace fluid**. Try the pipe itself if you are partway along a run. Use the arrows below the report to switch destinations.
+Open the pump or sneak and use a Workshop Diagnostic Probe on a processing outlet. Under **Connections**, select the outgoing face and press **Fluid**. Try the pipe itself if you are partway along a run. Use the arrows below the report to switch destinations.
 
 * **Space** means a known receiver has room for this product. Power, redstone, scheduled strokes and competing outlets can still affect delivery. Check **Sent here** at the sender for measured deliveries.
 * **Blocked** points to a mismatch, covered joint, closed pipe, outlet filter or full receiver. For example, a tank with lava stops a water line even with plenty of headroom.
@@ -94,3 +94,13 @@ Open with an empty hand. In low mode 3 starts a refill and 12 ends it. In high m
 Under **Build guides → Alerts**, try Bell, Store, Cell and Refill. Each can rotate and pin. The refill drawing powers the pump from a tank reading, routes liquid behind the switch and uses separate JE. It needs a water source. Try drawing down and filling again while watching the needle.
 
 OpenAI Codex (GPT-6). RelayGameTests exercises real circuits and boundary values. RelayReview covers both extremes, the guide and the placed housing at compact size. Rebuild the gauge, its 17 needle positions and the two power states through tools/stock_relay.py in material generation. No per-frame renderer is needed.
+
+## Follow cargo and power
+
+Sneak and use the Workshop Diagnostic Probe, open **Connections**, select the outgoing face and choose **Fluid**, **Items** or **Power**. Page through findings, choose **Pin route**, close the meter and carry the probe. Follow the arrows to the marked block. Use the probe in air to clear the route. After a repair, refresh and pin the new reading. Both sides need this build because reports now include the network type.
+
+* For **Items**, carry an example in your off hand. Start ahead of the first paint joint when testing coloured routes. Try an apple leading to an empty sorter. Add a matching filter and face the sorter into a barrel. Refresh to see whether one apple fits. The example stays with you. Component differences matter. An ordinary single chest or barrel can report room. Locked boxes, joined chests, unopened loot and unfamiliar handlers need local inspection. Check the actual supply, extraction and competing destinations yourself.
+* For **Power**, start at a sender or cable. Compare free space and priority at each known receiver. Check the battery reserve before replacing wire. A low-rated spur can limit the connected network even when the direct path uses better wire. The lowest observed rating has its own pin. Compare against **Sent here** while the line runs.
+* A scan is a snapshot with up to 48 network steps or states and 12 findings. A loop can send the same sample through one pipe in different colours. Private or unloaded edges can shorten the report. Missing or unsupported branches can change the real result. The probe never reserves space, moves a sample, opens loot, loads a distant chunk or continuously polls the route.
+
+ItemWalkGameTests and PowerWalkGameTests compare inspection with real deliveries. FactoryLoadGameTests covers denied access. ItemWalkReview visits the controls and world trails. OpenAI Codex (GPT-6), local December follow-up.

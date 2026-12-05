@@ -80,7 +80,7 @@ public class EncyclopediaScreen extends Screen {
     }
 
     private void index(int tab) {
-        if (returnTo instanceof FieldIndexScreen) backToRoute();
+        if (returnTo instanceof FieldIndexScreen || returnTo instanceof ProjectScreen) backToRoute();
         else minecraft.gui.setScreen(new FieldIndexScreen(this, tab));
     }
 
@@ -123,7 +123,7 @@ public class EncyclopediaScreen extends Screen {
         }
         if (!home) {
             paperButton("home", bookLeft + 16, footer, Math.min(94, pageWidth - 40), 18, ui("contents"), "", this::showContents);
-            if (!(returnTo instanceof FieldIndexScreen))
+            if (!(returnTo instanceof FieldIndexScreen || returnTo instanceof ProjectScreen))
                 paperButton("index", bookLeft + 18 + pageWidth - 39, bookTop + 40, 37, 15, Component.literal("Find"), "", () -> index(0));
         }
         paperButton("done", bookLeft + bookWidth - 37, bookTop + 14, 17, 17, Component.literal("×"), "", () -> onClose());
@@ -178,7 +178,7 @@ public class EncyclopediaScreen extends Screen {
         }
         if (returnTo != null) {
             contents.setHeight(Math.max(20, contents.getHeight() - 24));
-            paperButton("route_back", bookLeft + 18, footer - 23 - 24 * stacked, pageWidth - 7, 20, returnTo instanceof FieldIndexScreen ? Component.literal("Back to index") : ui("book.back_to_route"), "", this::backToRoute);
+            paperButton("route_back", bookLeft + 18, footer - 23 - 24 * stacked, pageWidth - 7, 20, returnTo instanceof FieldIndexScreen ? Component.literal("Back to index") : returnTo instanceof ProjectScreen ? Component.literal("Back to project") : ui("book.back_to_route"), "", this::backToRoute);
         }
         body = addRenderableWidget(new ComposerScroll(minecraft, left, bodyTop, contentWidth + SCROLLBAR,
             Math.max(ROW, footer - 7 - bodyTop), this::focused));
@@ -546,7 +546,7 @@ public class EncyclopediaScreen extends Screen {
 	/** Back to the game, or to a fresh inventory (as the inventory key would open it). */
 	@Override
 	public void onClose() {
-        if (returnTo instanceof FieldIndexScreen) { backToRoute(); return; }
+        if (returnTo instanceof FieldIndexScreen || returnTo instanceof ProjectScreen) { backToRoute(); return; }
 		if (back.inventory() && minecraft.player != null && minecraft.gameMode != null && !minecraft.player.isSpectator()) {
 			if (minecraft.gameMode.isServerControlledInventory()) {
 				minecraft.gui.setScreen(null);

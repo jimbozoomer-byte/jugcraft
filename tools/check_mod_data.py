@@ -4460,6 +4460,42 @@ def check_handbook(registered):
             err(f"handbook: unknown item {ref}")
 
 
+def check_guide_projects(registered):
+    """Stable search keys and readings must survive recipe, chapter and goal edits."""
+    rows = load(ASSETS / "encyclopedia/projects.json") or []
+    if {p["route"] for p in rows} != {"technology", "magic"}:
+        err("Field projects need both collections")
+    ids = {p["id"] for p in rows}
+    if len(ids) != len(rows):
+        err("Field projects share a bookmark ID")
+    chapters = load(ASSETS / "handbook/en_us.json")["chapters"]
+    books = [f"book/{c['title']}/{p['title']}" for c in chapters for p in c["pages"]]
+    maps = {r["id"]: {"map/" + s["id"] for g in r["groups"] for s in g["steps"]}
+            for r in load(RES / "jugcraft/progression_routes.json")["routes"]}
+    service = (JAVA_ROOT / "guide/encyclopedia/Encyclopedia.java").read_text(encoding="utf8")
+    pages = {"page/" + name for name in re.findall(r'page\("([a-z_]+)"', service)}
+    goals = {g["id"] for p in load(DATA / MOD / "field_journal.json") for g in p["goals"]}
+    for p in rows:
+        name = "Field project " + p["id"]
+        if not re.fullmatch("[a-z0-9-]+", p["id"]) or not p["title"].strip() or not p["shortTitle"].strip() or not p["intro"].strip():
+            err(f"{name} needs a stable ID, title and introduction")
+        if p["next"] and (p["next"] not in ids or p["next"] == p["id"]):
+            err(f"{name} has an invalid related project")
+        if p["goal"] and p["goal"] not in goals:
+            err(f"{name} has no matching advancement in the journal")
+        if len(p["steps"]) != 4:
+            err(f"{name} needs four stops")
+        for step in p["steps"]:
+            key = step["read"]
+            if books.count(key) != 1 and key not in pages and key not in maps.get(p["route"], set()):
+                err(f"{name} has a missing or ambiguous reading {key}")
+            ns, item = split(step["item"])
+            if ns not in (MOD, "minecraft") or (ns == MOD and item not in registered):
+                err(f"{name} links to unknown item {step['item']}")
+            if not step["title"].strip() or not step["text"].strip():
+                err(f"{name} has an empty stop")
+
+
 def check_encyclopedia_routes(registered):
     """The Jugcraft Encyclopedia (tools/encyclopedia_routes.py): both routes are there, every Jugcraft item it shows exists,
     every link opens a real handbook page or codex category, and its screen's words are translated."""
@@ -29292,6 +29328,7 @@ def main():
     check_guide_books()
     check_handbook(registered)
     check_encyclopedia_routes(registered)
+    check_guide_projects(registered)
     check_agriculture()
     check_kitchen()
     check_feasts()

@@ -131,7 +131,7 @@ public final class UtilityReview implements FabricClientGameTest {
             });
             press(c,"Connections");
             press(c,"East");
-            press(c,"Trace fluid");
+            press(c,"Fluid");
             press(c,"Pin route");
             shot(c,"trace");
             press(c,"Refresh");

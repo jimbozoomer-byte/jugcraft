@@ -33,7 +33,7 @@ public final class LineSurvey {
 
     static boolean supported(Level l,BlockPos p) {
         Block b=l.getBlockState(p).getBlock();
-        if (b instanceof MachineBlock || b instanceof CableBlock || b instanceof FluidPipeBlock || b instanceof ShaftBlock || b instanceof GearboxBlock) return true;
+        if (ItemWalk.supports(b) || b instanceof MachineBlock || b instanceof CableBlock || b instanceof FluidPipeBlock || b instanceof ShaftBlock || b instanceof GearboxBlock) return true;
         var node=l.getBlockEntity(p);
         return Conversion.of(node)!=null || node instanceof IndustrialHeat.Node || node instanceof ElectricPumpBlockEntity || node instanceof FluidTankBlockEntity;
     }
@@ -132,6 +132,8 @@ public final class LineSurvey {
             advise(cable.conducts(s)?"Cable open":"Cable closed", "Local limit "+cable.transferRate(s)+" JE/t. Inspect both ends for source direction, reserve and demand.");
         } else if (s.getBlock() instanceof FluidPipeBlock pipe) {
             advise(pipe.carries(s)?"Pipe open":"Pipe closed", "Local limit "+pipe.transferRate()/MB+" mB per tick per push. Check valve direction and the receiving tank.");
+        } else if (ItemWalk.supports(s.getBlock())) {
+            advise("Follow an item","Hold a sample off hand. In Connections choose an output, then Items. You keep the sample.");
         } else if (s.getBlock() instanceof GearboxBlock) {
             advise("Gearbox","All six faces can turn or branch a shaft line. A receiver must have room for work.");
         } else if (s.getBlock() instanceof ShaftBlock) {
@@ -364,8 +366,20 @@ public final class LineSurvey {
         else if (s.getBlock() instanceof FluidPipeBlock pipe && pipe.carries(s)) v.channel(LIQUID,true,true);
         else if (s.getBlock() instanceof GearboxBlock) v.channel(SHAFT,true,true);
         else if (s.getBlock() instanceof ShaftBlock && s.getValue(RotatedPillarBlock.AXIS)==d.getAxis()) v.channel(SHAFT,true,true);
+        else if (s.getBlock() instanceof io.github.jimbozoomer.jugcraft.logistics.ItemPipeBlock) v.channel(ITEMS,true,true);
+        else if (s.getBlock() instanceof io.github.jimbozoomer.jugcraft.logistics.PneumaticExtractorBlock) {
+            boolean intake=s.getValue(io.github.jimbozoomer.jugcraft.logistics.PneumaticExtractorBlock.FACING)==d;
+            v.channel(ITEMS,intake,!intake);
+        } else if (s.getBlock() instanceof io.github.jimbozoomer.jugcraft.logistics.ItemSorterBlock) {
+            boolean outlet=s.getValue(io.github.jimbozoomer.jugcraft.logistics.ItemSorterBlock.FACING)==d;
+            v.channel(ITEMS,!outlet,outlet);
+        }
         else if (s.getBlock() instanceof BarrelBlock || s.getBlock() instanceof ChestBlock) v.channel(ITEMS,true,true);
         return v;
+    }
+    static boolean itemSide(BlockState s,Object node,Direction face,boolean out) {
+        Port v=port(s,node,face);
+        return ((out?v.out:v.in)&ITEMS)!=0;
     }
     private static String names(int mask) {
         var names=new ArrayList<String>();

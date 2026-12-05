@@ -109,6 +109,18 @@ public class EncyclopediaRoutesScreen extends Screen {
     public void showRoute(int index) { route = index; cursor = 0; milestones = true; map = false; directory = null; rebuildWidgets(); }
     /** Shows the route's Map tab (tests and the keyboard use it too). */
     public void showMap(int index) { route = index; cursor = -1; map = true; directory = null; rebuildWidgets(); }
+    void openStep(String id,String node) {
+        for (int i=0;i<routes.size();i++) if (routes.get(i).id().equals(id)) {
+            showMap(i);
+            for (int j=0;j<steps.size();j++) if (steps.get(j).id().equals(node)) {
+                selectStep(j);
+                directory.setScrollAmount(nodes.get(j).getY()-directory.getY()-directory.getHeight()/2.0+12);
+                directory.setFocused(nodes.get(j));
+                setFocused(directory);
+                return;
+            }
+        }
+    }
     public boolean mapShown() { return route >= 0 && map; }
     /** The Map tab's tiles, in the route's order (tests read their bounds). */
     public List<? extends Button> mapNodes() { return List.copyOf(nodes); }
@@ -123,7 +135,9 @@ public class EncyclopediaRoutesScreen extends Screen {
         panelWidth = Math.min(700, width - 20); panelHeight = Math.min(410, height - 18);
         left = (width - panelWidth) / 2; top = (height - panelHeight) / 2; pageWidth = panelWidth / 2 - 34;
         codexLoaded = BookDataManager.get().getBook(CODEX) != null;
-        tab(left + 18, top + panelHeight - 29, Math.min(100, pageWidth), 18, ui("contents"), "", false, this::onClose);
+        boolean fromProject=parent instanceof ProjectScreen;
+        int backWidth=Math.min(100,(pageWidth-3)/2);
+        tab(left + 18, top + panelHeight - 29, backWidth, 18, fromProject?Component.literal("Back"):ui("contents"), "", false, this::onClose);
         if (route < 0 || route >= routes.size()) {
             route = -1;
             for (int i = 0; i < routes.size(); i++) {
@@ -135,6 +149,8 @@ public class EncyclopediaRoutesScreen extends Screen {
             return;
         }
         Route shown = routes.get(route);
+        if (!fromProject) tab(left+21+backWidth,top+panelHeight-29,pageWidth-backWidth-3,18,
+                Component.literal("Projects"),"",false,()->minecraft.gui.setScreen(new ProjectScreen(this,shown.id(),"")));
         if (shown.id().equals("technology")) {
             int ax = left + panelWidth / 2 + 15;
             int half = (pageWidth - 3) / 2;

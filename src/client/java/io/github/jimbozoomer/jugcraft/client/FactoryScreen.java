@@ -28,6 +28,14 @@ public final class FactoryScreen extends FactoryPage {
     private static FactoryPlan saved,construction;
     private FactoryPlan.Order pending;
 
+    private Identifier projectItem;
+
+    static FactoryScreen forProject(Identifier item,Runnable close) {
+        var screen=new FactoryScreen(null,null,close);
+        screen.projectItem=item;
+        return screen;
+    }
+
     static FactoryScreen construction(FactoryPlan.Order order,Runnable close) {
         var screen=new FactoryScreen(null,null,close);
         screen.pending=order;
@@ -113,6 +121,13 @@ public final class FactoryScreen extends FactoryPage {
             shared=new FactoryBook(snapshot);
         }
         book=shared;
+        if(projectItem!=null) {
+            var here=new Filter(projectItem,null,false,"");
+            var example=new Part(Role.ITEM,List.of(projectItem),1,1f,-1,false);
+            filter=!book.search(here).isEmpty()?here:
+                    new Filter(null,example,book.count(example,true)>0 || book.count(example,false)==0,"");
+            projectItem=null;
+        }
         message="";
         refresh();
         if(pending!=null)showOrder();

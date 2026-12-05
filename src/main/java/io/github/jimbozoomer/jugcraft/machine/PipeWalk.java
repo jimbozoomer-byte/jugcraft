@@ -19,7 +19,8 @@ import net.minecraft.world.level.block.state.BlockState;
 /** One explicit maintenance reading. Never transact, even speculatively. Third-party storages
  * can have side effects during lookup. Follow known pipe edges and read native buffers only. */
 public final class PipeWalk {
-    public static final int FIRST=96;
+    public static final int FIRST=96, ITEMS=FIRST+6, POWER=ITEMS+6;
+    public enum Kind { FLUID, ITEM, POWER }
     static final int PIPES=48, RESULTS=12;
     public enum State { SPACE, STOP, CHECK }
     public record End(State state,String name,String detail,List<Direction> steps) {
@@ -28,12 +29,12 @@ public final class PipeWalk {
             return start;
         }
     }
-    public record Report(int menu,BlockPos start,Direction face,long time,boolean partial,List<End> ends)
+    public record Report(int menu,BlockPos start,Direction face,long time,Kind kind,boolean partial,List<End> ends)
             implements CustomPacketPayload {
         public static final Type<Report> ID=new Type<>(Jugcraft.id("pipe_walk"));
         public static final StreamCodec<RegistryFriendlyByteBuf,Report> CODEC=StreamCodec.of((b,r)->{
             b.writeVarInt(r.menu);b.writeBlockPos(r.start);b.writeEnum(r.face);b.writeLong(r.time);
-            b.writeBoolean(r.partial);b.writeVarInt(r.ends.size());
+            b.writeEnum(r.kind);b.writeBoolean(r.partial);b.writeVarInt(r.ends.size());
             for(var e:r.ends) {
                 b.writeEnum(e.state);b.writeUtf(e.name,160);b.writeUtf(e.detail,260);
                 b.writeVarInt(e.steps.size());
@@ -44,6 +45,7 @@ public final class PipeWalk {
             var pos=b.readBlockPos();
             var side=b.readEnum(Direction.class);
             long time=b.readLong();
+            Kind kind=b.readEnum(Kind.class);
             boolean partial=b.readBoolean();
             var ends=new ArrayList<End>();
             for(int i=count(b,1,RESULTS);i>0;i--) {
@@ -53,7 +55,7 @@ public final class PipeWalk {
                 for(int n=count(b,0,PIPES+1);n>0;n--)steps.add(b.readEnum(Direction.class));
                 ends.add(new End(state,name,detail,List.copyOf(steps)));
             }
-            return new Report(menu,pos,side,time,partial,List.copyOf(ends));
+            return new Report(menu,pos,side,time,kind,partial,List.copyOf(ends));
         });
         private static int count(RegistryFriendlyByteBuf b,int min,int max) {
             int n=b.readVarInt();
@@ -83,7 +85,7 @@ public final class PipeWalk {
         if(!LineSurvey.allowed(p,start))throw new IllegalArgumentException("Unavailable source");
         var w=new PipeWalk(p,start);
         w.inspect(side);
-        return new Report(menu,start,side,p.level().getGameTime(),w.partial,List.copyOf(w.ends));
+        return new Report(menu,start,side,p.level().getGameTime(),Kind.FLUID,w.partial,List.copyOf(w.ends));
     }
     private void inspect(Direction side) {
         String issue=sourceIssue(side);

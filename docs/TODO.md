@@ -8,6 +8,8 @@
 - [x] [Four drive drawings and conversion meters](features/factory-utilities.md#measure-a-conversion) cover nine machines. The probe flags a motor feeding itself through a dynamo.
 - [x] [Stock Relay and four more drawings](features/factory-utilities.md#shift-change) keep bells quiet through small deliveries, show full stores, warn of low charge and refill a tank automatically.
 - [x] [Pipe maintenance](features/factory-utilities.md#walk-a-fluid-line) checks installed outlets and lets builders follow the route to a blocked joint.
+- [x] [Cargo and power tracing](features/factory-utilities.md#follow-cargo-and-power) checks filter samples, storage room, reserve and the lowest cable rating found. Pin a route to follow it on foot.
+- [x] [Guided projects](features/field-journal.md#guided-projects) adds 18 workshop and 10 magic projects to the searchable guide with 112 reading links, live job lookup and existing goal pins.
 - [x] [Construction orders](features/factory-lines.md#start-from-a-field-guide-build-list) take missing materials from the book. Allocate stores, reorder steps and reuse earlier guaranteed surplus. The [industrial review](plans/factory-integration.md) tracks remaining ideas.
 - [x] [Millworks](features/builders-yard.md#the-mill) adds 120 factory and base pieces, including working shutters, meters and shift signals.
 - [x] [Citadel](features/builders-yard.md#the-three-banners) adds 80 medieval pieces. The gatehouse and great hall exercise joined standards, tables, windows and the portcullis.
@@ -1122,7 +1124,7 @@ Owner-requested 6 October 2026. Independent feature brief: [Jugcraft Encyclopedi
 - [x] Add an inventory entry button and a configurable keybind. Both open the same Encyclopedia without crafting, carrying or using an Encyclopedia item. (Concordance Chunk A's first slice; its client test passed in CI run 38435014953; not yet merged; [record](features/arcane-concordance-first-route.md).)
 - [x] Both main routes open from Contents with milestone, chapter and map views.
 - [ ] Add chapter/specialty navigation and in-depth pages for each pathway within both routes, including useful products, entry requirements, process steps and optional branches.
-- [ ] Explain the essential technology path and the substantial pre-electric workshop's sideways possibilities. Show steel and electricity as parallel capabilities under the owner's planning direction.
+- [x] The [project reader](features/field-journal.md#guided-projects) and existing maps explain the essential technology path and the substantial pre-electric workshop's sideways possibilities. Show steel and electricity as parallel capabilities under the owner's planning direction.
 - [ ] Cover technology specialties such as ceramics/construction, mechanical power, metals, electricity, logistics, industrial agriculture, mineral separation, chemical refining, recovery/pollution and later precision/expedition systems as those features become available.
 - [ ] Give magic its own overview and detailed school/ritual/spell/apparatus/reagent pathways, with useful crafting, cultivation, exploration and combat applications.
 - [ ] Design route graphs with readable connections, grouped nodes and prominent milestones. Distinguish actual required materials/capabilities from recommendations, trade alternatives and suggested quest order.

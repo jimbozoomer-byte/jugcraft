@@ -120,7 +120,7 @@ public final class BuildListScreen extends Screen {
         this.parent=parent;
         list=project.root!=null;
     }
-    BuildListScreen(LineParts parent,Item item,int count) {
+    BuildListScreen(Screen parent,Item item,int count) {
         this(parent);
         held=item; quantity=count; list=false;
     }

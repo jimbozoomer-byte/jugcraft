@@ -1284,7 +1284,7 @@ def build():
                 "Only guaranteed output counts. For interchangeable materials, select a source or pick Exact only in Use stock to draw that variant. Tools and retained liquid stay set aside.",
                 "Gather lists the shortfall. Balance shows how much of each store was used and what extra production remains. Run order starts with dependencies."]},
             {"title": "Walk a fluid line", "icon": f"{MOD}:bronze_fluid_pipe", "text": [
-                "Open a pump or sneak and use a Workshop Diagnostic Probe on a processor outlet. Choose Connections, the outgoing face and Trace fluid. The arrows below the reading page through destinations.",
+                "Open a pump or sneak and use a Workshop Diagnostic Probe on a processor outlet. Choose Connections, the outgoing face and Fluid. The arrows below the reading page through destinations.",
                 "Pin route and hold the probe. Follow blue arrows to the framed joint. Red means blocked, green means space, amber needs checking. The reading has a timestamp. Use the probe in air to clear it.",
                 "Refresh after changes. Scans stop at inaccessible edges and cover up to 48 pipes and 12 results. They check known receivers. Check power, priorities, other mods and actual flow separately under Sent here."]},
             {"title": "One bell per shortage", "icon": f"{MOD}:stock_relay", "text": [
@@ -1293,6 +1293,14 @@ def build():
             {"title": "Refill while away", "icon": f"{MOD}:stock_relay", "text": [
                 "Open Build guides from a relay. In Alerts choose Refill. Rotate the drawing, pin the source at your feet and hold the probe to check placement.",
                 "The meter watches the tank. The relay switches a powered pump set to Signal on. Pipes take the long way back to the tank. Try the Store and Cell drawings for a full barrel light and a low battery warning."]},
+            {"title": "Follow a sample", "icon": f"{MOD}:item_sorter", "text": [
+                "Put one example in your off hand. Sneak and use the probe on an extractor. In Connections choose an outgoing face and Items. Your sample stays put.",
+                "Try an apple. An empty sorter filter stops it. Add an apple to the filter and refresh. Pin the route to follow the arrows to storage.",
+                "Space means the stack fits at least one item there now. Check supply, other branches and throughput separately. Locked, double or unopened loot chests need local inspection."]},
+            {"title": "Find a weak cable", "icon": f"{MOD}:copper_cable", "text": [
+                "In Connections choose the sending face of a generator, battery or cable and press Power. Page through the results and pin a receiver or the slowest cable.",
+                "Even a short side branch can lower the rate. Compare the lowest rating with Sent here under load. Free space and priority describe demand at the instant you checked.",
+                "A partial scan can miss slower branches. Move the probe closer. Check reserve, switches and charge at the source before replacing wire. Refresh to inspect the changed line."]},
             {"title": "Reuse a machine", "icon": f"{MOD}:pulverizer", "text": [
                 "The Pulverizer covers ordinary Crusher jobs. Compare the two on ore. Some inputs make different products.",
                 "The Metal Press can flatten spare casings in pairs and laminate several dense plates in nines. Keep the Compressor for dense steel and lead, storage blocks and high compression.",

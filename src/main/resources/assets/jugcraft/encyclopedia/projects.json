@@ -1,0 +1,422 @@
+[
+  {
+    "id": "bench",
+    "route": "technology",
+    "title": "A workshop without power",
+    "shortTitle": "Hand tools",
+    "goal": "bronze",
+    "next": "motion",
+    "intro": "Make plates and wire by hand. From here you can choose rotation, electricity or a foundry. A neighbor can supply finished parts.",
+    "steps": [
+      {"title": "Line a kiln", "item": "jugcraft:small_ceramic_kiln", "read": "book/Starter workshop/From clay to alloys", "text": "Turn clay into bricks in a furnace. Build a small kiln and fire the lining and crucible. Leave a spot beside it for the crucible furnace."},
+      {"title": "Cast bronze", "item": "jugcraft:bronze_ingot", "read": "map/bronze_ingot", "text": "Bring copper and tin. Follow the map for accepted forms and alternate recipes. Keep some ingots whole for casings."},
+      {"title": "Fit a bench", "item": "jugcraft:workshop_bench", "read": "map/workshop_bench", "text": "Allow two blocks across. Put the hammer and cutters within reach. Try a single plate before spending the rest of your iron."},
+      {"title": "Choose an exit", "item": "jugcraft:copper_cable", "read": "book/Starter workshop/Connecting the first machine", "text": "Hand tools can make parts for cable. For a fuel-free test try a crank and shaft. For steel, follow the separate foundry project."}
+    ]
+  },
+  {
+    "id": "power",
+    "route": "technology",
+    "title": "Light the first machine",
+    "shortTitle": "First power",
+    "goal": "coal_generator",
+    "next": "routing",
+    "intro": "Run one load from a small supply. Steel production can wait. Open the map for exact ingredients and alternative sources.",
+    "steps": [
+      {"title": "Save a casing", "item": "jugcraft:machine_casing", "read": "map/machine_casing", "text": "Budget bronze for both ends of the line. Check the casing drawing before making spare tools. Trade for a missing part if someone already runs a press."},
+      {"title": "Choose a supply", "item": "jugcraft:coal_generator", "read": "map/coal_generator", "text": "Start with a fuel generator. If the workshop already turns a shaft, a dynamo is another way to get JE. One working supply is enough."},
+      {"title": "Bridge the gap", "item": "jugcraft:copper_cable", "read": "map/copper_cable", "text": "Link the supply to one load with copper cable. Leave a face free to reach each machine. Check the generator buffer before adding a branch."},
+      {"title": "Prove delivery", "item": "jugcraft:electric_furnace", "read": "map/electric_furnace", "text": "Give the furnace one smeltable stack and clear its output. Look for progress under load. A charged generator by itself proves only production."}
+    ]
+  },
+  {
+    "id": "steel",
+    "route": "technology",
+    "title": "Run a separate foundry",
+    "shortTitle": "Steel foundry",
+    "goal": "steel",
+    "next": "alloys",
+    "intro": "Steel and electricity are parallel workshop choices. The oven and foundry run without JE. Inspect the build recipes before reserving floor space.",
+    "steps": [
+      {"title": "Bake the carbon", "item": "jugcraft:coke_oven", "read": "map/coke_oven", "text": "Allow two blocks of height. Load coal, collect coke and keep one for the first pour. Buying coke also works."},
+      {"title": "Leave room above", "item": "jugcraft:steel_foundry", "read": "map/steel_foundry", "text": "Clear a two by two footprint five blocks high. Give the operator room to reach the controller and leave a side free for a later pipe."},
+      {"title": "Try a plain heat", "item": "jugcraft:steel_ingot", "read": "book/Steel/Steel Foundry", "text": "Feed iron and coke. Take the steel out. If nothing starts, check the structure, ingredients and output space before looking for a power problem."},
+      {"title": "Spend or expand", "item": "jugcraft:large_steam_engine", "read": "book/Power/Large Steam Engine", "text": "Keep steel for larger machines. Oxygen can improve an existing foundry later. Another builder can run a power line while this one works."}
+    ]
+  },
+  {
+    "id": "motion",
+    "route": "technology",
+    "title": "Turn a shaft",
+    "shortTitle": "Shaft power",
+    "goal": "hand_crank",
+    "next": "power",
+    "intro": "Try a short mechanical line with no fuel bill. Shaft work is KE. Cable power is JE. Use a converter only when the load needs the other kind.",
+    "steps": [
+      {"title": "Start by hand", "item": "jugcraft:hand_crank", "read": "book/Power/Hand Crank", "text": "Fit the crank against a shaft or machine. Turn it and watch for movement. Each turn gives a short run and costs a little hunger."},
+      {"title": "Align the drive", "item": "jugcraft:iron_shaft", "read": "book/Power/Iron Shaft", "text": "Keep straight shafts on one axis. Fit a gearbox at a turn. Try a single nearby load with space to receive its products."},
+      {"title": "Cross an aisle", "item": "jugcraft:belt_pulley", "read": "book/Power/Belt Pulley", "text": "A pair of pulleys and a belt can span a gap. Check their orientation before dismantling a working shaft. Leave walking space below."},
+      {"title": "Export spare turns", "item": "jugcraft:dynamo", "read": "book/Power/Dynamo", "text": "A dynamo sends JE into cable. Conversion loses some power. Keep a mechanical load on its shaft and avoid sending the output straight back through a motor."}
+    ]
+  },
+  {
+    "id": "mill",
+    "route": "technology",
+    "title": "Build a working mill",
+    "shortTitle": "Mill building",
+    "goal": "conveyor",
+    "next": "routing",
+    "intro": "Set out the machines before closing the walls. Leave a service aisle and a loading bay where a player can bring stock inside.",
+    "steps": [
+      {"title": "Lay foundations", "item": "jugcraft:millworks_board_cast", "read": "book/Millworks and Factory Building/Cast the foundations", "text": "Use cast concrete at the feet of columns. Mark the belt route on the floor. Carry the supports through to the next level."},
+      {"title": "Span the bay", "item": "jugcraft:millworks_truss", "read": "book/Millworks and Factory Building/Raise the steel frame", "text": "Join steel uprights with beams above the widest machine. Brace the outside corners so a belt or player can still pass inside."},
+      {"title": "Keep the line visible", "item": "jugcraft:millworks_verdigris", "read": "book/Millworks and Factory Building/Glaze and roof", "text": "Run glazing between the columns. Check the sight line from the aisle to the controls before finishing the roof."},
+      {"title": "Make a loading dock", "item": "jugcraft:millworks_shutter", "read": "book/Millworks and Factory Building/Open a loading bay", "text": "Fit the opening and operate it from both sides. Leave a receiving crate clear of the door. Run one delivery through the finished bay."}
+    ]
+  },
+  {
+    "id": "routing",
+    "route": "technology",
+    "title": "Sort a delivery",
+    "shortTitle": "Item sorting",
+    "goal": "conveyor_splitter",
+    "next": "water",
+    "intro": "Separate the job from its transport. First finish one batch by hand, then move the output to the next store.",
+    "steps": [
+      {"title": "Identify both faces", "item": "jugcraft:crusher", "read": "book/Logistics/Machine Sides", "text": "Use the side controls or probe to find an output and an accepting input. Check the selected recipe and leave a free destination slot."},
+      {"title": "Pull one stack", "item": "jugcraft:pneumatic_extractor", "read": "book/Logistics/Pneumatic Extractor", "text": "Face an extractor into the route and connect item pipe. Use one item type until it reaches the store. Check access rules on both ends."},
+      {"title": "Split by cargo", "item": "jugcraft:item_sorter", "read": "book/Logistics/Item Sorter", "text": "Add sorting after the single route works. Test a named cargo and an unmatched stack. Give overflow a safe place to wait."},
+      {"title": "Show the line", "item": "jugcraft:conveyor_splitter", "read": "book/Logistics/Conveyor Splitter", "text": "For a visible floor line try conveyors and a splitter. Follow one delivery all the way to storage before raising the input rate."}
+    ]
+  },
+  {
+    "id": "water",
+    "route": "technology",
+    "title": "Keep a tank topped up",
+    "shortTitle": "Tank refill",
+    "goal": "tank_gauge",
+    "next": "storage",
+    "intro": "Use a tank reading to switch its own pump. The relay remembers the last limit, so a single bucket need not restart the line.",
+    "steps": [
+      {"title": "Wet the intake", "item": "jugcraft:electric_pump", "read": "book/Logistics/Run a pump", "text": "Supply JE from the side and put the intake over water. Leave the chosen outlet open. Check the buffer before fitting long pipes."},
+      {"title": "Read the store", "item": "jugcraft:glass_tank", "read": "book/Logistics/Read joined tanks", "text": "Send water through a matching fluid line. Read the joined bank as well as the local tank. Look for a rising total."},
+      {"title": "Choose a band", "item": "jugcraft:stock_relay", "read": "book/Logistics/One bell per shortage", "text": "Point the tank meter into the relay. Aim its arrow at the pump. Choose low power at 3 and release at 12. Set the pump to Signal on."},
+      {"title": "Test the return", "item": "jugcraft:stock_relay", "read": "book/Logistics/Refill while away", "text": "Open the Refill drawing under Alerts for the pipe detour. Watch the pump stop at the upper mark. Draw enough water to cross the lower mark again."}
+    ]
+  },
+  {
+    "id": "storage",
+    "route": "technology",
+    "title": "Save a power reserve",
+    "shortTitle": "Power reserve",
+    "goal": "battery_box",
+    "next": "power",
+    "intro": "A buffer covers short peaks. Compare what arrives with what the load actually spends over a full batch.",
+    "steps": [
+      {"title": "Store the first surplus", "item": "jugcraft:battery_box", "read": "book/Power/Battery Box", "text": "Run a battery between supply and load. Check the relevant sides and let it charge with the load idle. Start the machine and compare readings."},
+      {"title": "Protect a reserve", "item": "jugcraft:battery_box", "read": "book/Logistics/Read a reserve", "text": "Set a lower stop and a higher restart. Run until export stops. Let charge rise past restart and check that delivery resumes."},
+      {"title": "Scale by need", "item": "jugcraft:lead_acid_battery_bank", "read": "book/Batteries and Power Management/Lead-acid workshop storage", "text": "Try lead-acid storage for longer gaps. A battery that loses charge every cycle also needs more supply or shorter working periods."},
+      {"title": "Compare larger stores", "item": "jugcraft:flow_tank_module", "read": "book/Batteries and Power Management/Paired flow modules and mineral electrolyte", "text": "Read the paired flow module layout before making electrolyte. Compare it with lithium storage for the space available. Both are later choices."}
+    ]
+  },
+  {
+    "id": "ore",
+    "route": "technology",
+    "title": "From survey to stock",
+    "shortTitle": "Ore survey",
+    "goal": "deposit_drill",
+    "next": "sands",
+    "intro": "Find a supply before paying for a drill. Survey results describe a neighborhood. Bring room for the ore and a way to get home.",
+    "steps": [
+      {"title": "Scout the district", "item": "jugcraft:prospector", "read": "book/Materials/Geo-Resonance Prospector", "text": "Take a prospector to promising ground. Compare results as you move. Check an exposed sample before choosing a place to dig."},
+      {"title": "Make room for output", "item": "jugcraft:deposit_drill", "read": "book/Materials/Deposit Drill", "text": "Read the drill footprint and deposit rules. Clear the pad and connect storage. One working test is worth more than an empty bank of drills."},
+      {"title": "Check yield", "item": "jugcraft:crusher", "read": "map/crusher", "text": "Process one accepted ore. Keep a sample of the raw input and compare what you actually collect. Choose washing or further milling only when its products help."},
+      {"title": "Take a wider reading", "item": "jugcraft:jimta_ore_scanner", "read": "book/Powered Ore Surveys/Ore Scanner", "text": "Charge a scanner before leaving the workshop. Its distance band is a search area. Repeat from another position to narrow it down."}
+    ]
+  },
+  {
+    "id": "sands",
+    "route": "technology",
+    "title": "Choose a mineral sand",
+    "shortTitle": "Mineral sands",
+    "goal": "neodymium_magnet",
+    "next": "ceramics",
+    "intro": "Pick a product before setting out. The regional sands are separate feeds. The four stops here are choices, and any one deposit can be useful.",
+    "steps": [
+      {"title": "Find the right grain", "item": "jugcraft:prospector", "read": "book/Mineral Sand Processing/Start here: find and choose a sand", "text": "Read the regional guide. Take a shovel for a first batch or trade for a sample. Check the full name at the machine before loading ordinary sand."},
+      {"title": "Smooth masonry", "item": "jugcraft:garnet_sanding_block", "read": "book/Mineral Sand Processing/Garnet abrasives", "text": "Pulverize garnet sand. Make a reusable sanding block with grit, wool and wood. Take it to a bench to smooth cut sandstone."},
+      {"title": "Finish a tool blank", "item": "jugcraft:zirconia_blank", "read": "book/Mineral Sand Processing/Short zirconia tooling", "text": "For the zircon route, follow the powder recipe, fire a blank and finish the insert. Save an abrasive head for the finishing station."},
+      {"title": "Supply a motor shop", "item": "jugcraft:neodymium_magnet", "read": "book/Mineral Sand Processing/Independent rare-earth recovery", "text": "The rare earth route produces several useful oxides. Leave room for all of them. Send neodymium to magnets and keep cerium for polishing."}
+    ]
+  },
+  {
+    "id": "ceramics",
+    "route": "technology",
+    "title": "Fit a precision bench",
+    "shortTitle": "Precision",
+    "goal": "alumina",
+    "next": "circuits",
+    "intro": "Turn inexpensive clay and abrasives into finished components. Read the finishing job before making a head or blank.",
+    "steps": [
+      {"title": "Prepare a ceramic", "item": "jugcraft:porcelain_insulator", "read": "book/Ceramics and Precision/Ceramics: powder to finished part", "text": "Start with clay powder, quartz and borax for the porcelain route. Compare insulators with bearing parts before choosing a shape to finish."},
+      {"title": "Choose an abrasive", "item": "jugcraft:garnet_abrasive_head", "read": "book/Mineral Sand Processing/Garnet abrasives", "text": "A sanding block smooths masonry at a bench. A finishing job takes the head listed on its recipe. Keep the two tools separate."},
+      {"title": "Finish one part", "item": "jugcraft:precision_finisher", "read": "book/Ceramics and Precision/Precision Finishing Station", "text": "Fit the head, load a matching blank and leave room for output. Check the job and power if the station sits still."},
+      {"title": "Use the finished stock", "item": "jugcraft:precision_bearing", "read": "book/Ceramics and Precision/Precision parts and their uses", "text": "Put finished shafts and ceramic balls toward bearings. For a different specialty, reserve polishing capacity for the optional wafer line."}
+    ]
+  },
+  {
+    "id": "alloys",
+    "route": "technology",
+    "title": "Supply a metal shop",
+    "shortTitle": "Alloy shop",
+    "goal": "steel_foundry",
+    "next": "mill",
+    "intro": "Choose a metal by the job. A plant expanding into process equipment needs different stock from a builder raising another floor.",
+    "steps": [
+      {"title": "Survey for chromite", "item": "jugcraft:chromite", "read": "book/Stainless and Structural Alloys/Regional chromite to stainless steel", "text": "Search the provinces in the regional notes. Bring a sample home first. Check the full stainless route before laying out the ore line."},
+      {"title": "Budget for fittings", "item": "jugcraft:stainless_vessel", "read": "book/Stainless and Structural Alloys/Chemical vessels and precision valves", "text": "Read the vessel and valve bills together. Count plates shared between them. Make the more expensive fitting after the host machine is ready."},
+      {"title": "Try lighter stock", "item": "jugcraft:aluminum_magnesium_ingot", "read": "book/Stainless and Structural Alloys/Lightweight structural alloy", "text": "For a lightweight project follow the aluminum and magnesium branch. It has its own supply chain and can be traded separately."},
+      {"title": "Finish the outside", "item": "jugcraft:aluminum_propeller_set", "read": "book/Stainless and Structural Alloys/Alloy cladding and drone propellers", "text": "Use alloy cladding for a finished wall, or keep enough material for propellers. Compare the job quantities before converting the last ingots."}
+    ]
+  },
+  {
+    "id": "farms",
+    "route": "technology",
+    "title": "Automate a growing room",
+    "shortTitle": "Crop room",
+    "goal": "crop_harvester",
+    "next": "routing",
+    "intro": "Start with a small planted test bed. Keep enough seed to replant. Choose the growing system that fits the site.",
+    "steps": [
+      {"title": "Match the crop", "item": "jugcraft:mixed_farm_blend", "read": "book/Phosphate Processing and Fertilizers/Choose a fertilizer for your farm", "text": "Read the crop groups before mixing fertilizer. A blend for leafy crops can be a poor choice on a root plot. Try one application first."},
+      {"title": "Water the test bed", "item": "jugcraft:sprinkler", "read": "book/Phosphate Processing and Fertilizers/Sprinklers and hydroponics", "text": "Supply the sprinkler and load a single fertilizer type. Check one pulse on a suitable planted crop before adding automatic deliveries."},
+      {"title": "Bring in a harvest", "item": "jugcraft:crop_harvester", "read": "book/Farming/Crop Harvester", "text": "Face the machine across the field. Supply JE and space for drops. Check both the collection and the replanted space after a ripe crop."},
+      {"title": "Go underground", "item": "jugcraft:hydroponic_bay", "read": "book/Farming/Hydroponic Bay", "text": "A hydroponic bay is an alternative for tight or dark spaces. Match seed or cutting to its solution and allow for lighting power."}
+    ]
+  },
+  {
+    "id": "refining",
+    "route": "technology",
+    "title": "Run a cleaner refinery",
+    "shortTitle": "Refinery",
+    "goal": "heat_recovery_unit",
+    "next": "recovery",
+    "intro": "Separate useful output, process water and residues from the beginning. Size the receiving stores before starting a long run.",
+    "steps": [
+      {"title": "Make one gas batch", "item": "jugcraft:coal_gasifier", "read": "book/Chemistry/Coal Gasifier", "text": "Feed the gasifier and provide a destination for dirty gas. Keep its line distinct from finished fuel. Check the recipe for accepted feedstocks."},
+      {"title": "Lay out separation", "item": "jugcraft:gas_cleanup_rack", "read": "book/Chemistry/Gas Cleanup and Separation Rack", "text": "Leave clearance for the full assembly. Route wash water and reserve independent destinations for useful gases and residue."},
+      {"title": "Send clean output onward", "item": "jugcraft:synthetic_crude_bucket", "read": "book/Synthetic Fuels and Recovery/Clean gases to synthetic crude", "text": "Use the listed synthesis route to make crude. Check the receiving tank after one batch. A full side outlet can stall an otherwise supplied line."},
+      {"title": "Choose finished fuel", "item": "jugcraft:diesel_bucket", "read": "book/Synthetic Fuels and Recovery/One refinery, standard finished fuels", "text": "The refinery also serves other crude sources. Pick the product your actual load accepts. Leave the residue route in service when changing feed."}
+    ]
+  },
+  {
+    "id": "recovery",
+    "route": "technology",
+    "title": "Recover water and contain waste",
+    "shortTitle": "Water reuse",
+    "goal": "fluid_filter",
+    "next": "water",
+    "intro": "Treat return lines as part of the plant. Leave a separate tank for each incompatible liquid and inspect the result before reconnecting it.",
+    "steps": [
+      {"title": "Identify the waste", "item": "jugcraft:semiconductor_photoresist_bucket", "read": "book/Advanced Electronics and Automation/Wafer reagents and waste", "text": "Read each wafer job. Several outputs share a spent mixture. Its name alone cannot tell you which valuable material went into the last batch."},
+      {"title": "Separate the branch", "item": "jugcraft:fluid_filter", "read": "book/Fluids/Fluid Filter", "text": "Fit a fluid filter and test a small transfer. Keep a valve within reach so the return can be isolated while changing jobs."},
+      {"title": "Recover what is usable", "item": "jugcraft:treated_process_water_bucket", "read": "book/Synthetic Fuels and Recovery/Recover process water, contain residues", "text": "Follow the conditioner entry for treated water. Match the resulting fluid to a consumer. Keep solid residues for their listed treatment."},
+      {"title": "Check the whole shift", "item": "jugcraft:glass_tank", "read": "book/Logistics/Read joined tanks", "text": "Compare bank readings before and after several jobs. If a return store keeps rising, reduce intake or add an outlet before scaling up."}
+    ]
+  },
+  {
+    "id": "circuits",
+    "route": "technology",
+    "title": "Make circuits and chips",
+    "shortTitle": "Circuits",
+    "goal": "microchip",
+    "next": "recovery",
+    "intro": "A basic circuit and a polished wafer belong to different jobs. Start with the component your machine asks for and expand when there is a consumer.",
+    "steps": [
+      {"title": "Wire a first board", "item": "jugcraft:basic_circuit", "read": "map/basic_circuit", "text": "Read the live circuit map. Reserve plates and wire for the assembler. Test one board before filling any automatic queues."},
+      {"title": "Cut ordinary wafers", "item": "jugcraft:silicon_boule", "read": "book/Electronics/From Sand to Silicon", "text": "Read the electronics chapter for the boule and sawmill route. Set aside a sample for the chosen chip job."},
+      {"title": "Add precision if useful", "item": "jugcraft:high_purity_boule", "read": "book/Advanced Electronics and Automation/From silicon to a polished wafer", "text": "The higher purity line is optional. Check the polishing head, reagent supply and waste outlets before committing silicon."},
+      {"title": "Read the pattern", "item": "jugcraft:advanced_chip", "read": "book/Advanced Electronics and Automation/Exposure and useful chips", "text": "Install the matching plate in the pattern slot for an exposure job. It stays in the station. Check the wafer stage before blaming a missing pattern."}
+    ]
+  },
+  {
+    "id": "harbor",
+    "route": "technology",
+    "title": "Wire a tidal workshop",
+    "shortTitle": "Tide power",
+    "goal": "battery_box",
+    "next": "storage",
+    "intro": "Turn the rise and fall of the tide into a useful supply. Leave space on the pier for storage and somewhere to watch a complete cycle.",
+    "steps": [
+      {"title": "Read the tide", "item": "jugcraft:tidal_gauge", "read": "book/Harbor Tideworks/Read the tide", "text": "Compare the current tide and expected output. Plan the test with a steady load so a change in generation is easy to spot."},
+      {"title": "Build the pool", "item": "jugcraft:tidal_generator", "read": "book/Harbor Tideworks/Build an intake", "text": "Use still Overworld water in a three by three square. Add a second source below the center. Keep the intake clear and set the generator over the middle."},
+      {"title": "Connect one load", "item": "jugcraft:tidal_bell", "read": "book/Harbor Tideworks/Wire a harbor", "text": "Run cable to a battery and a machine. Read the charge at different parts of the cycle. A buffer lets the load keep working through a lull."},
+      {"title": "Finish the pier", "item": "jugcraft:tidal_lighthouse", "read": "book/Harbor Tideworks/Dress the pier", "text": "Fit the deck and fittings around the intake. Keep access to the cable and battery. Recheck production after closing the floor."}
+    ]
+  },
+  {
+    "id": "observatory",
+    "route": "technology",
+    "title": "Mount an expedition collection",
+    "shortTitle": "Star gallery",
+    "goal": "",
+    "next": "m-light",
+    "intro": "Turn a successful night outside into a permanent gallery. Reserve the first of each find before using duplicates as building material.",
+    "steps": [
+      {"title": "Pick a night", "item": "jugcraft:starfall_basin", "read": "book/Falling Stars/Catch a falling star", "text": "Put a Starfall Basin outdoors under open sky in the Overworld. Read the forecast with an empty hand. Pick a missing stone and follow the night instructions."},
+      {"title": "Record a find", "item": "jugcraft:starfall_orrery", "read": "book/Falling Stars/Keep a collection", "text": "Return to your collection and check the new entry. Leave a place for the missing specimens. Plan another night from the forecast."},
+      {"title": "Use duplicates", "item": "jugcraft:starfall_dial", "read": "book/Falling Stars/Use spare stones", "text": "Check the uses of spare stones before spending the first specimen. Compare the metal and glass projects with the remaining gaps in the collection."},
+      {"title": "Build a gallery", "item": "jugcraft:starfall_ashlar", "read": "book/Falling Stars/Build the gallery", "text": "Group related pieces where visitors can read them. Keep the observing basin outside the finished roof. Glass over the basin can spoil a clear sky."}
+    ]
+  },
+  {
+    "id": "m-light",
+    "route": "magic",
+    "title": "Kindle a first light",
+    "shortTitle": "First light",
+    "goal": "concordance_first_light_mastered",
+    "next": "m-book",
+    "intro": "Follow luminous research with a wand. An already inscribed instrument can also be useful to someone who has only just started studying.",
+    "steps": [
+      {"title": "Notice a specimen", "item": "minecraft:amethyst_shard", "read": "page/discover", "text": "Find amethyst, glow berries or another listed luminous sample. Sneak and use it to examine it. Open the reading to check what the game has recorded."},
+      {"title": "Study Radiance", "item": "jugcraft:lampwright_bench", "read": "map/lampwright_bench", "text": "Work at the bench or compare specimens in darkness. Read your next research step. Save a specimen for the wand recipe."},
+      {"title": "Prepare a wand", "item": "jugcraft:initiate_wand", "read": "map/initiate_wand", "text": "Follow the map for the live ingredients. Keep the instrument in reach. Open Spellcraft to check what it carries before casting."},
+      {"title": "Light a path", "item": "jugcraft:kindled_lantern", "read": "page/spellcraft", "text": "Try Kindle somewhere dim. For mastery, visit different chunks and check your journal after casting. Repeating in a single room will miss that goal."}
+    ]
+  },
+  {
+    "id": "m-book",
+    "route": "magic",
+    "title": "Write a reusable spell",
+    "shortTitle": "Spell writing",
+    "goal": "nouveau_novice_spell_book",
+    "next": "m-source",
+    "intro": "A Jug Nouveau book is another starting instrument. Begin with one simple working. Keep a second slot free for experiments.",
+    "steps": [
+      {"title": "Read the notebook", "item": "jugcraft:nouveau_worn_notebook", "read": "page/nouveau", "text": "Use the Jug Nouveau lesson to find the novice recipe. Check which glyphs you know before gathering materials for a larger spell."},
+      {"title": "Choose an instrument", "item": "jugcraft:nouveau_novice_spell_book", "read": "map/novice_spell_book", "text": "Make or obtain a novice book. Hold it and open the composer from Spellcraft. Select an unused slot so a familiar spell survives."},
+      {"title": "Compose a small test", "item": "jugcraft:nouveau_novice_spell_book", "read": "page/spellcraft", "text": "Choose how the spell reaches its target, then what happens there. Try a light effect. Read any incompatibility or cost message before adding modifiers."},
+      {"title": "Keep the working", "item": "jugcraft:nouveau_scribes_table", "read": "page/spellcraft", "text": "Save or inscribe, select the slot and try it on a clear patch. Reopen the composer to change a single part. The reading shows the current controls."}
+    ]
+  },
+  {
+    "id": "m-source",
+    "route": "magic",
+    "title": "Make a first Source Gem",
+    "shortTitle": "Source Gems",
+    "goal": "nouveau_imbuement_chamber",
+    "next": "m-ritual",
+    "intro": "A small imbuement workshop can run before a full power network. Source Gems open more recipes and helper projects.",
+    "steps": [
+      {"title": "Visit an Archwood forest", "item": "jugcraft:nouveau_green_archwood_log", "read": "map/archwood_log", "text": "Bring back wood and a way to grow more. All four log colors can start this route. Trade for boards if the trip is long."},
+      {"title": "Set up the chamber", "item": "jugcraft:nouveau_imbuement_chamber", "read": "map/imbuement_chamber", "text": "Read the chamber recipe and put the finished block somewhere you can reach. Keep one amethyst shard out of other recipes."},
+      {"title": "Try one shard", "item": "jugcraft:nouveau_source_gem", "read": "map/source_gem", "text": "Place the shard in the chamber. Let it finish and take the gem. Ley Charge can speed the first conversion. Waiting also works."},
+      {"title": "Build a reserve", "item": "jugcraft:nouveau_source_jar", "read": "map/source_jar", "text": "Add a jar when a job needs stored Source. Read the link instructions before fitting more apparatus. Test a single consumer while watching the store."}
+    ]
+  },
+  {
+    "id": "m-ritual",
+    "route": "magic",
+    "title": "Run an apparatus and ritual",
+    "shortTitle": "Rituals",
+    "goal": "nouveau_ritual_brazier",
+    "next": "m-helper",
+    "intro": "Build around the job you want. Apparatus crafting and rituals are different uses for a magical workshop. Read the station preview before loading it.",
+    "steps": [
+      {"title": "Mark a connection", "item": "jugcraft:dominion_wand", "read": "map/dominion_wand", "text": "Prepare the Dominion Wand and identify a supply and receiver. Check the link at both ends with just one job running."},
+      {"title": "Lay out an apparatus", "item": "jugcraft:nouveau_enchanting_apparatus", "read": "page/nouveau", "text": "Leave room for the supporting pieces. Browse the station, choose the intended result and compare every input with the preview. Lock a recipe for repeated batches."},
+      {"title": "Prepare the brazier", "item": "jugcraft:nouveau_ritual_brazier", "read": "page/nouveau", "text": "Pick a tablet for the effect you want. Place it in the brazier. Check augments and add them before starting. Leave the area of effect clear."},
+      {"title": "Watch a cycle", "item": "jugcraft:nouveau_source_jar", "read": "page/nouveau", "text": "Compare the jar before and during actual work. Pause continuous rituals when finished. A linked relay can move the working area if space is tight."}
+    ]
+  },
+  {
+    "id": "m-helper",
+    "route": "magic",
+    "title": "Put a helper to work",
+    "shortTitle": "Helpers",
+    "goal": "nouveau_whirlisprig_charm",
+    "next": "farms",
+    "intro": "Give a helper one visible job. Provide space, a suitable supply and access to the intended work area. Check for a real change before expanding.",
+    "steps": [
+      {"title": "Start a garden", "item": "jugcraft:nouveau_magebloom_crop", "read": "page/nouveau", "text": "Grow Magebloom and set aside fiber. Keep a living supply for more recipes. Use the guide to choose a helper suited to the plot."},
+      {"title": "Try a garden helper", "item": "jugcraft:nouveau_whirlisprig_charm", "read": "page/nouveau", "text": "Check the charm and its home requirements. Set up a small varied planting and a destination for products. Watch one working cycle."},
+      {"title": "Move a delivery", "item": "jugcraft:starbuncle_charm", "read": "page/nouveau", "text": "Try a Starbuncle on one short transfer. Give it a definite source and destination. Count the stacks before and after. Check permissions if nothing moves."},
+      {"title": "Choose another trade", "item": "jugcraft:nouveau_drygmy_charm", "read": "page/nouveau", "text": "For animal products read the Drygmy requirements. Allow room for its home, nearby creatures and collection. Keep the first garden running independently."}
+    ]
+  },
+  {
+    "id": "m-travel",
+    "route": "magic",
+    "title": "Stock a travel chest",
+    "shortTitle": "Travel kit",
+    "goal": "nouveau_warp_scroll",
+    "next": "m-light",
+    "intro": "Prepare a way home and a small reserve for the journey. Keep a safe landing area near storage and label each destination.",
+    "steps": [
+      {"title": "Organize potions", "item": "jugcraft:nouveau_potion_jar", "read": "page/nouveau", "text": "Read the jar and flask entries. Reserve one clearly identified supply for travel. Check the stored effect before filling anything."},
+      {"title": "Pack one flask", "item": "jugcraft:nouveau_potion_flask", "read": "page/nouveau", "text": "Fill the flask for the intended trip. Keep it where you can reach it. A diffuser is a separate choice for a fixed room."},
+      {"title": "Mark a return", "item": "jugcraft:nouveau_warp_scroll", "read": "page/nouveau", "text": "Follow the scroll instructions at a safe destination. Read the stored destination and test close to home first. Carry a spare route back."},
+      {"title": "Pick a destination", "item": "minecraft:compass", "read": "page/expedition", "text": "Consult field notes before setting off. Choose a discovered location and bring enough supplies to walk back. Record a useful route for the next visitor."}
+    ]
+  },
+  {
+    "id": "m-garden",
+    "route": "magic",
+    "title": "Read a garden at night",
+    "shortTitle": "Night garden",
+    "goal": "",
+    "next": "observatory",
+    "intro": "Combine a living collection with an observing station. Spare cuttings let you build lamps and mosaics while keeping the garden intact.",
+    "steps": [
+      {"title": "Keep a second cutting", "item": "jugcraft:stolas_starflower", "read": "page/night_garden", "text": "Plant a small specimen on dirt or grass. Use bone meal until it blooms and once more to get a spare. Leave the parent planted."},
+      {"title": "Compare light", "item": "jugcraft:vesper_reader", "read": "page/night_garden", "text": "Grow one plant in light and shade another. Fit readers beside the plants. Compare them at the same time to separate light changes from time of day."},
+      {"title": "Choose a night", "item": "jugcraft:vesper_lunar", "read": "page/night_garden", "text": "Use a teaching model or public forecast board with an empty hand. Choose a visible pattern and note when to return."},
+      {"title": "Record the sky", "item": "jugcraft:observatory", "read": "page/night_garden", "text": "Visit the Orrery Observatory under open sky. Use it empty-handed while the pattern is visible. The night garden lesson has the observation checks."}
+    ]
+  },
+  {
+    "id": "m-botany",
+    "route": "magic",
+    "title": "Light a botanical workshop",
+    "shortTitle": "Mana garden",
+    "goal": "",
+    "next": "m-garden",
+    "intro": "Flowers have different jobs. Begin with living materials, one producer and somewhere to collect its mana. Keep decorative cuttings separate.",
+    "steps": [
+      {"title": "Read a petal recipe", "item": "jugcraft:jugtania_apothecary_default", "read": "page/botanical", "text": "Gather the petals for a Pure Daisy. Check the apothecary ingredients and finishing step. Refill for the next flower."},
+      {"title": "Make living materials", "item": "jugcraft:jugtania_pure_daisy", "read": "page/botanical_flowers", "text": "Check the flower notes for accepted neighboring blocks. Leave room around the daisy and wait for a change before lifting the batch."},
+      {"title": "Choose a producer", "item": "jugcraft:jugtania_endoflame", "read": "page/botanical_flowers", "text": "A generating flower needs its own input. Try a small fuel delivery to an Endoflame, then follow the route to its spreader."},
+      {"title": "Fill a pool", "item": "jugcraft:jugtania_mana_pool", "read": "page/botanical", "text": "Aim the spreader at a nearby pool with a clear line. Verify that mana arrives before adding more flowers. Check the receiving job separately."}
+    ]
+  },
+  {
+    "id": "m-animals",
+    "route": "magic",
+    "title": "Read an animal line",
+    "shortTitle": "Husbandry",
+    "goal": "concordance_star_husbandry_mastered",
+    "next": "m-garden",
+    "intro": "Use a quiet pen and keep notes on a pair over time. Reading an animal leaves its traits intact.",
+    "steps": [
+      {"title": "Study farm products", "item": "jugcraft:lampwright_bench", "read": "page/magic_start", "text": "Examine three different products such as wool, an egg and a feather. Study at the bench or use research notes. Check the Concordance journal for credit."},
+      {"title": "Read the parents", "item": "jugcraft:astrawand", "read": "page/magic_start", "text": "Use the Astrawand to inspect each parent. Record both underlying grades when research reveals them. A displayed total can hide different pairs."},
+      {"title": "Plan a comparison", "item": "jugcraft:vesper_lunar", "read": "page/night_garden", "text": "Use a sky forecast and record the conditions when breeding. Read the offspring and compare the result with both parents. Keep the pen layout simple."},
+      {"title": "Follow the research", "item": "jugcraft:verdant_heart", "read": "page/magic_start", "text": "Read the next husbandry requirement in the Concordance. A second family makes a useful comparison. Keep the night garden as a separate study."}
+    ]
+  },
+  {
+    "id": "m-alchemy",
+    "route": "magic",
+    "title": "Trade materials for essence",
+    "shortTitle": "Essence",
+    "goal": "",
+    "next": "power",
+    "intro": "Start with spare building supplies. Learning an item, having enough essence and being allowed to make the item are three separate checks.",
+    "steps": [
+      {"title": "Inspect a sample", "item": "jugcraft:assayers_scale", "read": "map/assayers_scale", "text": "Build the scale or use a shared one. Check a spare sample and its value before dissolving it. Keep your last copy safe."},
+      {"title": "Prepare the stone", "item": "jugcraft:philosophers_stone", "read": "map/philosophers_stone", "text": "Read the live ingredients and plan the expensive materials separately. You can follow this branch without learning to cast."},
+      {"title": "Make a test exchange", "item": "jugcraft:transmutation_table", "read": "map/transmutation_table", "text": "Allow for Dark Matter, obsidian and stone. Pick a learned, permitted building output you can afford. Compare the balance after making one."},
+      {"title": "Choose convenience", "item": "jugcraft:transmutation_tablet", "read": "page/alchemy_start", "text": "Upgrade the table for portable use or keep it at home. Read the output rules before supplying a condenser. Extra essence never bypasses a restriction."}
+    ]
+  }
+]

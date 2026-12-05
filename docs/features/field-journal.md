@@ -35,3 +35,18 @@ Each layer allocates stock once, including overlapping choices. It rounds batche
 Local development, 4 December 2026. Code, guide text and checks by OpenAI Codex (GPT-6). The presentation uses existing Jugcraft book art and registered item models.
 
 The local development fixture passed 41 required dedicated checks including the vanilla control. A hidden 960 by 720 client exercised the index, route and progression suites, including a jump into the third Night Garden topic, a partial four-house goal, saving, pinning and returning. Larger-window screenshots covered the reading list and HUD.
+
+## Guided projects
+
+Open **B → Contents**, choose the technology or magic route and select **Projects**. Try **Keep a tank topped up** in search. Bookmark a project to find it again. Page Up and Page Down turn the list. The four numbered stops are suggestions you can visit in any order. Back retraces a related project and returns to your previous reading.
+
+* The workshop offers 18 starts. A hand bench can lead to fired building pieces or a mechanical line. Steel and electrical power have independent entries. Pick a problem first, such as sorting a shipment or keeping a buffer full.
+* In a workshop step, **Factory jobs** looks up that station in the connected server's index. For a material it tries **Makes**, then **Uses**. Switch direction or choose **All jobs** to explore. A gathering, wiring or hand craft step can have no indexed job. **Recipes** looks up the example in the existing learned crafting browser. Your building worksheet stays available.
+* Ten magic projects lead back to readings your character can use. A locked reading offers **Start here** until the relevant discovery. Where a step points to a diagram, **Open map** centres the matching node. **Guide** opens the named handbook page.
+* The goal counter belongs to the existing advancement. Pin it to follow your character's progress. Visiting steps never awards credit, consumes items or requires a new quest save.
+
+### Adding a project
+
+Edit `src/main/resources/assets/jugcraft/encyclopedia/projects.json`. Keep the ID stable for saved pages. Give each card a short title for narrow windows, a concrete first action and four examples. Resolve a reading by its map key, handbook title or guide key. Link a relevant existing goal or leave it empty. Use the next project link for a practical follow-up. Keep optional advice separate from actual recipe requirements. Run `tools/check_mod_data.py` and the ProjectReview client walkthrough. It visits every step, tests the foundry links, follows a gated reading through discovery and exercises search and pinning.
+
+OpenAI Codex (GPT-6), December local implementation. Further specialty writing, keyboard review across the entire book and multiplayer editorial acceptance remain open.

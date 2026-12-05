@@ -133,6 +133,18 @@ public final class FactoryLoadGameTests {
                     var trace=PipeWalk.read(v,p,Direction.EAST,7);
                     h.assertTrue(trace.partial() && trace.ends().size()==1 && trace.ends().getFirst().steps().isEmpty()
                             && trace.ends().getFirst().state()==PipeWalk.State.CHECK,"No reading or path into the other plot");
+                    var branch=p.above(6);
+                    put(branch,io.github.jimbozoomer.jugcraft.logistics.JugcraftLogistics.BRASS_ITEM_PIPE);
+                    put(branch.east(),Blocks.BARREL);
+                    v.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND,new ItemStack(Blocks.COBBLESTONE));
+                    var cargo=ItemWalk.read(v,branch,Direction.EAST,7);
+                    h.assertTrue(cargo.partial() && cargo.ends().size()==1 && cargo.ends().getFirst().steps().isEmpty()
+                            && cargo.ends().getFirst().state()==PipeWalk.State.CHECK,"No item reading or path into the other plot");
+                    v.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND,ItemStack.EMPTY);
+                    put(branch,net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(io.github.jimbozoomer.jugcraft.Jugcraft.id("copper_cable")));
+                    var volts=PowerWalk.read(v,branch,Direction.EAST,7);
+                    h.assertTrue(volts.partial() && volts.ends().stream().allMatch(e->e.steps().isEmpty()),
+                            "No cable reading or path into the other plot");
                 }
                 people.add(v);
                 v.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,ItemStack.EMPTY);
