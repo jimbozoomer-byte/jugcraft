@@ -348,7 +348,7 @@ def craft(result):
 def recipe_rows(machine, limit=4):
     rows = []
     for recipe in machine_recipes()[RECIPE_LISTS[machine]]:
-        inputs = recipe.get("inputs") or [[recipe["input"], 1]]
+        inputs = recipe.get("inputs") or [[recipe["input"], recipe.get("input_count", 1)]]
         if any(ref.split(":")[-1].startswith("deepslate_") for ref, _ in inputs):
             continue  # Same as the stone ore's row.
         row = {"in": [[item_for(ref), count] for ref, count in inputs], "out": [recipe["output"], recipe["count"]]}
@@ -1223,6 +1223,22 @@ def build():
                 "from a block at one end."]},
         ]},
         {"title": "Logistics", "icon": f"{MOD}:brass_item_pipe", "pages": [
+            {"title": "Factory lines", "icon": f"{MOD}:wire_drawer", "text": [
+                "Open Factory lines from a machine or from Technology. Search for copper plate. Pick an input to find suppliers, or a result to see where it goes.",
+                "Pick a batch count. Plan lets you choose the source for each input. Gather totals your supplies. Run order starts with the earliest job. Copy list keeps a text copy.",
+                "A plan stays until reload or disconnect. It leaves your machines alone."]},
+            {"title": "Your first line", "icon": f"{MOD}:metal_press", "text": [
+                "Stand facing the front of a powered Metal Press. Put a powered Wire Drawer on your right facing the same way. Put a barrel to its right.",
+                "On both machines open Sides, then Layouts. Preview Left to right. Apply to accept items from your left and push results right.",
+                "Put copper in the press. One plate goes to the drawer. Three wires arrive in the barrel. In a hurry? Feed the ingot straight to the drawer."]},
+            {"title": "When a line stops", "icon": f"{MOD}:jimta_factory_debugger", "text": [
+                "Use Port map for the connection layer and compass face. Touch that face with the Factory Debugger to check it. Check power, redstone and room for bonus drops.",
+                "Two jobs use the same input? On an idle item processor, choose the job in Factory lines and set its Output filter. This also guides helpers.",
+                "Clear the filter to switch back. Use companion settings for stock targets and longer lists."]},
+            {"title": "Reuse a machine", "icon": f"{MOD}:pulverizer", "text": [
+                "The Pulverizer covers ordinary Crusher jobs. Compare the two on ore. Some inputs make different products.",
+                "The Metal Press can flatten spare casings in pairs and laminate several dense plates in nines. Keep the Compressor for dense steel and lead, storage blocks and high compression.",
+                "Press steel plate into siding for the factory. Roll a Millworks plate into tread flooring."]},
             {"title": "Machine Sides", "icon": f"{MOD}:crusher", "text": [
                 "Every processing machine's screen has six face buttons: front, back, left, right, top and bottom.",
                 "Click one to cycle: In (blue), Out (orange), Both (green) or Off (gray).",

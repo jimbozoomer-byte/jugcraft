@@ -1,0 +1,16 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:pressing",
+  "ingredient": "minecraft:obsidian",
+  "result": {
+    "id": "jugcraft:jimta_obsidian_plate",
+    "count": 1
+  },
+  "input_count": 4,
+  "time": 200
+}

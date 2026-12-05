@@ -79,7 +79,33 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> implemen
 	private MachineSkin.@Nullable IconButton sidesButton;
 	private boolean sidesView;
 	private final Button[] batteryButtons = new Button[4];
+	private ScreenKit.TextButton linesButton;
+	private boolean shownFilter;
 	private int shownSides = -1;
+	private net.minecraft.core.Direction shownFront;
+	private boolean workshopOpen;
+	private ScreenKit.TextButton layoutButton;
+
+	public void openLines() {
+		workshopOpen = true;
+		minecraft.gui.setScreen(new FactoryScreen(io.github.jimbozoomer.jugcraft.machine.FactoryRoutes.station(menu.kind()),
+				menu, this::returnFromWorkshop));
+	}
+
+	public void openLayouts() {
+		if (!menu.kind().isProcessor()) return;
+		workshopOpen = true;
+		minecraft.gui.setScreen(new ItemLayoutScreen(this));
+	}
+
+	void returnFromWorkshop() {
+		workshopOpen = false;
+		minecraft.gui.setScreen(minecraft.player != null && minecraft.player.containerMenu == menu ? this : null);
+	}
+
+	@Override public void removed() {
+		if (!workshopOpen) super.removed();
+	}
 	private final MachineScreenThemes.Theme theme;
 	/** Energy and progress a second ago (20 ticks of samples), for the rate, the time left and the status. */
 	private final long[] energyHistory = new long[20];
@@ -97,6 +123,9 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> implemen
 		titleLabelX = MachineSkin.TITLE_X;
 		titleLabelY = MachineSkin.TITLE_Y;
 		shownSides = -1;
+		shownFilter = false;
+		linesButton = addRenderableWidget(new ScreenKit.TextButton(leftPos + 182, topPos, 80, 12, theme,
+			Component.literal("Factory lines"), b -> openLines()));
 		if (menu.kind().isBattery()) {
 			for (int i = 0; i < batteryButtons.length; i++) {
 				int id = 20 + i;
@@ -122,12 +151,16 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> implemen
 				button -> click(SideConfig.EJECT_BUTTON)));
 		sidesButton = addRenderableWidget(new MachineSkin.IconButton(leftPos + BUTTON_X + 2 * BUTTON_STEP, topPos + BUTTON_Y, theme,
 				MachineSkin.Icon.SIDES, TAB_SIDES, Component.translatable("container.jugcraft.button.sides"), button -> showSides(!sidesView)));
+		layoutButton = addRenderableWidget(new ScreenKit.TextButton(leftPos + HELP_X, topPos + HELP_BOTTOM - 16,
+				HELP_WIDTH, 16, theme, Component.literal("Layouts"), b -> openLayouts()));
+		layoutButton.setTooltip(Tooltip.create(Component.literal("Preview item routes and compass directions")));
 		showSides(sidesView);
 	}
 
 	/** Shows the machine's faces in the status pane, or its status again. Public for the client game test. */
 	public void showSides(boolean show) {
 		sidesView = show;
+		if (layoutButton != null) layoutButton.visible = show;
 		for (MachineSkin.FaceButton button : faceButtons) {
 			if (button != null) {
 				button.visible = show;
@@ -170,17 +203,18 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> implemen
 	/** Recolours the side buttons when the synced configuration changes. */
 	private void refreshSideButtons() {
 		int packed = menu.data(MachineBlockEntity.DATA_SIDES);
-		if (ejectButton == null || redstoneButton == null || packed == shownSides) {
+		if (ejectButton == null || redstoneButton == null || (packed == shownSides && menu.front() == shownFront)) {
 			return;
 		}
 		shownSides = packed;
+		shownFront = menu.front();
 		SideConfig config = SideConfig.of(packed);
 		for (SideConfig.Face face : SideConfig.Face.values()) {
 			SideConfig.Mode mode = config.mode(face);
 			MachineSkin.FaceButton button = faceButtons[face.ordinal()];
 			button.setColor(MODE_COLORS[mode.ordinal()]);
 			button.setTooltip(Tooltip.create(Component.translatable("container.jugcraft.side",
-					Component.translatable("container.jugcraft.side." + face.name().toLowerCase()),
+					Component.translatable("container.jugcraft.side." + face.name().toLowerCase()).append(" (" + ItemLayoutScreen.name(SideConfig.direction(face,menu.front()).name()) + ")"),
 					Component.translatable("container.jugcraft.mode." + mode.name().toLowerCase()))));
 		}
 		ejectButton.setLit(config.eject());
@@ -306,6 +340,13 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> implemen
 	@Override
 	protected void containerTick() {
 		super.containerTick();
+		boolean filtered=menu.data(MachineBlockEntity.DATA_FILTERED)!=0 &&
+				io.github.jimbozoomer.jugcraft.machine.FactoryOutput.supports(menu.kind());
+		if (filtered!=shownFilter) {
+			shownFilter=filtered;
+			linesButton.setMessage(Component.literal(filtered?"Lines • Filter":"Factory lines"));
+			linesButton.setTooltip(filtered?Tooltip.create(Component.literal("An output filter is active. Open Factory lines to review it.")):null);
+		}
 		energyHistory[samples % energyHistory.length] = menu.energy();
 		progressHistory[samples % progressHistory.length] = menu.data(MachineBlockEntity.DATA_PROGRESS);
 		samples++;
@@ -450,7 +491,7 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> implemen
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-		graphics.text(font, title, titleLabelX, titleLabelY, theme.label(), false);
+		graphics.text(font, ScreenKit.fit(font,title.getString(),164), titleLabelX, titleLabelY, theme.label(), false);
 		slotLabels(graphics);
 		if (menu.kind().usesPower() && bare(menu.kind()) && !menu.kind().isBattery()) {
 			String percent = menu.energy() * 100 / Math.max(1, menu.capacity()) + "%";
@@ -542,13 +583,13 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> implemen
 	/** The sides view: its heading over the faces (which draw themselves), and the faces' key in the help box. */
 	private void sides(GuiGraphicsExtractor graphics) {
 		graphics.text(font, Component.translatable("container.jugcraft.terminal.sides"), STATUS_X, STATUS_Y - 1, theme.text(), false);
-		int y = MachineSkin.wrap(graphics, font, Component.translatable("container.jugcraft.sides.help"), HELP_X, HELP_Y, HELP_WIDTH,
-				HELP_BOTTOM, theme.help());
-		y += 2;
-		for (int mode = 0; mode < MODE_KEYS.length && y + 9 <= HELP_BOTTOM; mode++) {
+		int y = HELP_Y;
+		graphics.text(font, "Click a face", HELP_X, y, theme.help(), false);
+		y += 11;
+		for (int mode = 0; mode < MODE_KEYS.length && y + 8 <= HELP_BOTTOM - 16; mode++) {
 			graphics.fill(HELP_X, y + 1, HELP_X + 6, y + 7, MODE_COLORS[mode]);
 			graphics.text(font, Component.translatable("container.jugcraft.sides.key." + MODE_KEYS[mode]), HELP_X + 9, y, theme.help(), false);
-			y += 9;
+			y += 8;
 		}
 	}
 

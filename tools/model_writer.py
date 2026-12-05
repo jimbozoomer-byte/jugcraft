@@ -1033,7 +1033,8 @@ def write_steampunk(root, machines, parts, fluid_blocks):
                 out.large_states(machine, len(FOOTPRINTS[machine]), lit)
             # Parts a renderer draws (giant_models.ITEM_EXTRAS: the sawmill's blade) stand in the item icon too.
             from steampunk_models import ITEM_EXTRAS
-            item_elements = elements + ITEM_EXTRAS.get(machine, [])
+            from giant_models import DETAILED_EXTRAS
+            item_elements = elements + ITEM_EXTRAS.get(machine, []) + DETAILED_EXTRAS.get(machine, [])
             out.item_model(machine, {"parent": "minecraft:block/block", "textures": textures_for(item_elements, machine),
                                      "elements": scaled_elements(item_elements)})
             out.item(machine, rid(f"item/{machine}"))

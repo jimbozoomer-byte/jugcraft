@@ -40,12 +40,17 @@ def build():
         rows = []
         for recipe in recipes[key]:
             rows.append({
-                "in": [[ref, count] for ref, count in (recipe.get("inputs") or [[recipe["input"], 1]])],
+                "in": [[ref, count] for ref, count in (recipe.get("inputs") or [[recipe["input"], recipe.get("input_count", 1)]])],
                 "out": [recipe["output"], recipe["count"]],
                 "extra": [[item, count, chance] for item, count, chance, _ in recipe.get("byproducts", [])],
                 "ticks": recipe["ticks"],
             })
         machines.append({"block": f"{MOD}:{block}", "type": kind, "recipes": rows})
+    # Include independently generated Crusher jobs alongside their matching Pulverizer routes.
+    from machines import _other_crushing
+    crushing = next(m for m in machines if m["type"] == "crushing")
+    crushing["recipes"].extend({"in": [[r["input"], 1]], "out": [r["output"], r["count"]],
+                                "extra": [], "ticks": r["ticks"]} for r in _other_crushing())
     # These five native processors use the same MachineRecipe/JEI shape but
     # retain their owner-authored industrial recipe catalog.
     import jimtafacts_industry

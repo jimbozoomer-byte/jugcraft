@@ -463,6 +463,11 @@ public final class MachineForm {
 				&& recipe.fluids().stream().noneMatch(FluidRecipe.FluidAmount::retained);
 	}
 
+	/** The controller and the route browser must agree on which jobs have a usable tool socket. */
+	public boolean offers(FluidRecipe recipe) {
+		return runs(recipe) && (recipe.tool().isEmpty() || !sockets().isEmpty() || upgradeSlots() > 0);
+	}
+
 	/** Whether this is a generator form: it burns {@link #fuels()} and gives power out. */
 	public boolean generator() {
 		return !fuels.isEmpty();

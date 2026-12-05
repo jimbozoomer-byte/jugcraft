@@ -3873,7 +3873,7 @@ def check_machines(registered):
     """Audits machine recipes for metal and keeps Java machine stats in sync with tools/machines.py."""
     for machine, recipes in machine_recipes().items():
         for recipe in recipes:
-            inputs = recipe.get("inputs") or [[recipe["input"], 1]]
+            inputs = recipe.get("inputs") or [[recipe["input"], recipe.get("input_count", 1)]]
             label = f"{machine} {' + '.join(ref for ref, _ in inputs)}"
             for ref in [ref for ref, _ in inputs] + [recipe["output"]]:
                 if split(ref)[0] == MOD and split(ref)[1] not in registered:

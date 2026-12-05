@@ -591,6 +591,7 @@ def write_alternate_pack(lang):
     style = model_writer.alternate_style()
     pack = PACKS / model_writer.PACK_ID
     model_writer.WRITERS[style](pack / "assets" / MOD, MACHINES, PARTS, FLUID_BLOCKS)
+    write(pack / "assets" / MOD / "machine_style.json", dict(detailed=style == "steampunk"))
     write(pack / "pack.mcmeta", model_writer.pack_metadata(style))
     lang[f"pack.{MOD}.{model_writer.PACK_ID}"] = f"Jugcraft: {model_writer.STYLE_NAMES[style]}"
 
@@ -605,6 +606,7 @@ def machine_assets(lang):
     for block, info in FLUID_BLOCKS.items():
         lang[f"block.{MOD}.{block}"] = info["display"]
     model_writer.WRITERS[model_writer.DEFAULT_STYLE](ASSETS, MACHINES, PARTS, FLUID_BLOCKS)
+    write(ASSETS / "machine_style.json", dict(detailed=model_writer.DEFAULT_STYLE == "steampunk"))
     write_alternate_pack(lang)
 
     import pipe_models
@@ -947,6 +949,8 @@ def machine_recipe_files(out):
                 name = recipe["input"].split(":")[1]
                 data["ingredient"] = recipe["input"]
             data["result"] = {"id": recipe["output"], "count": recipe["count"]}
+            if recipe.get("input_count", 1) != 1:
+                data["input_count"] = recipe["input_count"]
             data["time"] = recipe["ticks"]
             if recipe.get("byproducts"):
                 data["byproducts"] = []

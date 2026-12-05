@@ -136,7 +136,11 @@ public class EncyclopediaRoutesScreen extends Screen {
         }
         Route shown = routes.get(route);
         if (shown.id().equals("technology")) {
-            tab(left + panelWidth / 2 + 15, top + panelHeight - 29, pageWidth, 18, Component.literal("First builds"),
+            int ax = left + panelWidth / 2 + 15;
+            int half = (pageWidth - 3) / 2;
+            tab(ax + half + 3, top + panelHeight - 29, half, 18, Component.literal("Factory lines"),
+                    "jugcraft:metal_press", false, () -> minecraft.gui.setScreen(new FactoryScreen(null, null, () -> minecraft.gui.setScreen(this))));
+            tab(ax, top + panelHeight - 29, half, 18, Component.literal("First builds"),
                     "jugcraft:coal_generator", false, () -> minecraft.gui.setScreen(new FirstBuildsScreen(this)));
         }
         // Three tabs sharing the page's width, each as wide as its label where they fit.

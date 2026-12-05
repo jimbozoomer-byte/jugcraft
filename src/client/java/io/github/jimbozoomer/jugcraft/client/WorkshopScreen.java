@@ -29,6 +29,12 @@ public final class WorkshopScreen extends AbstractContainerScreen<WorkshopMenu> 
     }
     @Override protected void init() {
         super.init(); recipes.clear();
+        var lines = addRenderableWidget(Button.builder(Component.literal("Factory lines"), b -> {
+            if (working) { working = false; press(WorkshopMenu.RELEASE); }
+            var station = io.github.jimbozoomer.jugcraft.Jugcraft.id(JugcraftWorkshop.STATIONS[menu.catalog.station()]);
+            minecraft.gui.setScreen(new FactoryScreen(station, menu, () -> minecraft.gui.setScreen(this)));
+        }).bounds(leftPos + 206, topPos + 4, 87, 16).build());
+        lines.setTooltip(Tooltip.create(Component.literal("Find inputs, compare powered alternatives and plan batches. Manual work pauses while reading.")));
         for (int i = 0; i < Math.min(9, menu.catalog.entries().size()); i++) {
             int index = i; var recipe = menu.catalog.entries().get(i).recipe();
             var button = Button.builder(recipe.result().create().getHoverName(), b -> press(WorkshopMenu.SELECT + index))

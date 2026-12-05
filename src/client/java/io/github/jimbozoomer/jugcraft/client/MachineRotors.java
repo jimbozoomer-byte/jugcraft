@@ -46,6 +46,15 @@ public final class MachineRotors {
 	/** Angles and speeds of the machines drawn lately; entries go when their block entities are unloaded. */
 	private static final Map<BlockEntity, Phase> PHASES = new WeakHashMap<>();
 
+	static void register() {
+		net.fabricmc.fabric.api.resource.v1.ResourceLoader.get(net.minecraft.server.packs.PackType.CLIENT_RESOURCES)
+				.registerReloadListener(Jugcraft.id("machine_drives"),
+						(net.minecraft.server.packs.resources.ResourceManagerReloadListener) resources -> {
+							rotors = null;
+							PHASES.clear();
+						});
+	}
+
 	private MachineRotors() {
 	}
 
@@ -54,11 +63,11 @@ public final class MachineRotors {
 	 * that sets it running, its full speed (degrees a tick), the ticks it takes to reach it or stop, whether it is drawn
 	 * standing still while idle, the block state values it needs (a compact copy shows no giant's rotor), and its quads.
 	 */
-	record Rotor(char axis, float[] center, String property, float speed, float ease, boolean always,
+	record Rotor(char axis, float[] center, String property, float speed, float ease, boolean always, float stroke,
 			Map<String, String> when, QuadModel quads) {
 	}
 
-	/** A rotor to draw this frame: the machine's facing (degrees about y, as its block models turn) and the angle. */
+	/** A rotor to draw this frame: the machine's facing (degrees about y, as its block models turn) and the angle (or downward travel in blocks for a piston). */
 	public record Spin(Rotor rotor, float yRot, float angle) {
 	}
 
@@ -110,7 +119,13 @@ public final class MachineRotors {
 			}
 			phase.speed[i] = speed;
 			if (rotor.always() || speed != 0) {
-				out.add(new Spin(rotor, yRot, phase.angle[i]));
+				float motion = phase.angle[i];
+				if (rotor.stroke() > 0) {
+					// Pause briefly against each stop. A coasting press lifts clear of the die as it loses power.
+					double t = Math.clamp(.525 - .625 * Math.cos(Math.toRadians(motion)), 0., 1.);
+					motion = (float) (rotor.stroke() * t * t * (3 - 2 * t) * Math.abs(speed / rotor.speed()));
+				}
+				out.add(new Spin(rotor, yRot, motion));
 			}
 		}
 		return out;
@@ -125,6 +140,9 @@ public final class MachineRotors {
 			pose.translate(0.5F, 0.0F, 0.5F);
 			pose.rotateDegrees(Axis.YP, -spin.yRot());
 			pose.translate(-0.5F, 0.0F, -0.5F);
+			if (rotor.stroke() > 0) {
+				pose.translate(0, -spin.angle(), 0);
+			} else {
 			// The turn about the rotor's own axis.
 			float[] c = rotor.center();
 			pose.translate(c[0], c[1], c[2]);
@@ -134,6 +152,7 @@ public final class MachineRotors {
 				default -> Axis.ZP;
 			}, spin.angle());
 			pose.translate(-c[0], -c[1], -c[2]);
+			}
 			rotor.quads().submit(pose, collector, light);
 			pose.popPose();
 		}
@@ -187,9 +206,17 @@ public final class MachineRotors {
 			return out;
 		}
 		try (Reader reader = resource.get().openAsReader()) {
+			boolean detailed;
+			try (Reader style = Minecraft.getInstance().getResourceManager()
+					.openAsReader(Jugcraft.id("machine_style.json"))) {
+				detailed = JsonParser.parseReader(style).getAsJsonObject().get("detailed").getAsBoolean();
+			}
 			JsonObject root = JsonParser.parseReader(reader).getAsJsonObject();
 			for (Map.Entry<String, JsonElement> entry : root.entrySet()) {
 				JsonObject data = entry.getValue().getAsJsonObject();
+				if (!detailed && data.has("detailed") && data.get("detailed").getAsBoolean()) {
+					continue;
+				}
 				JsonArray c = data.getAsJsonArray("center");
 				float[] center = {c.get(0).getAsFloat() / 16, c.get(1).getAsFloat() / 16, c.get(2).getAsFloat() / 16};
 				Map<String, String> when = new HashMap<>();
@@ -200,7 +227,8 @@ public final class MachineRotors {
 				}
 				Rotor rotor = new Rotor(data.get("axis").getAsString().charAt(0), center, data.get("property").getAsString(),
 						data.get("speed").getAsFloat(), data.has("ease") ? data.get("ease").getAsFloat() : 10,
-						data.has("always") && data.get("always").getAsBoolean(), when, QuadModel.parse(data.getAsJsonArray("quads")));
+						data.has("always") && data.get("always").getAsBoolean(),
+						data.has("stroke") ? data.get("stroke").getAsFloat() / 16 : 0, when, QuadModel.parse(data.getAsJsonArray("quads")));
 				out.computeIfAbsent(data.get("block").getAsString(), block -> new ArrayList<>()).add(rotor);
 			}
 		} catch (Exception e) {

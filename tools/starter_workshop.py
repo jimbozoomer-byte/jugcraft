@@ -26,6 +26,9 @@ def processes():
     for machine, outputs in allowed.items():
         for recipe in source[machine]:
             if recipe['output'] not in outputs: continue
+            if recipe.get("powered_only"): continue
+            # The powered drawer also takes spare plate. Keep the starter bench's original ingot cut.
+            if machine == 'wire_drawer' and recipe.get('input') == 'jugcraft:copper_plate': continue
             name = recipe.get('name', recipe['output'].split(':')[1])
             parts = recipe.get('inputs') or [(recipe['input'], 1)]
             row = dict(type='jugcraft:starter_working', station=2 if machine == 'alloy_smelter' else 0,

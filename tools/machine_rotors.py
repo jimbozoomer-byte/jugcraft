@@ -193,5 +193,6 @@ def export():
             "block": rotor["block"], "axis": rotor["axis"], "center": [round(v, 4) for v in rotor["center"]],
             "property": rotor["property"], "speed": rotor["speed"], "ease": rotor.get("ease", 10),
             "always": rotor.get("always", False), "when": dict(rotor.get("when", {})), "quads": rotor["quads"],
+            **{key: rotor[key] for key in ("detailed", "stroke") if rotor.get(key)},
         }
     return out

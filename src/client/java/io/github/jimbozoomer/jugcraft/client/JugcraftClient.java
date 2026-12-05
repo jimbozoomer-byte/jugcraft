@@ -52,6 +52,7 @@ import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 public final class JugcraftClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
+		MachineRotors.register();
 		ApartmentTourScreen.register();
 		SnowVehicleRenderer.register();
 		HillSledRenderer.register();
@@ -70,6 +71,7 @@ public final class JugcraftClient implements ClientModInitializer {
         StarfallScreen.register();
         BuildListScreen.register();
         FirstBuildsScreen.register();
+        FactoryScreen.register();
         MarketStudyScreen.register();
 		RaceEditorScreen.register();
 		RacePreviewRenderer.register();

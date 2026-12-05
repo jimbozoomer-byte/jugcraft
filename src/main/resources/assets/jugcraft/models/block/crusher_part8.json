@@ -2,6 +2,7 @@
   "ambientocclusion": false,
   "textures": {
     "dp_chrome": "jugcraft:block/dp_chrome",
+    "dp_hazard": "jugcraft:block/dp_hazard",
     "dp_rubber": "jugcraft:block/dp_rubber",
     "dp_rubber_ribbed": "jugcraft:block/dp_rubber_ribbed",
     "dr_amber": "jugcraft:block/dr_amber",

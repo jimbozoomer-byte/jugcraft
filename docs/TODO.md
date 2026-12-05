@@ -2,7 +2,8 @@
 
 ## December 5 — Factories, castles and the deeper Meridian
 
-- [ ] Review overlapping industrial machines. Simplify duplicate steps, keep existing worlds usable, and connect equipment wherever the inputs, outputs and power systems make sense. Make each machine's job, connections and stalled states clear in the guide, interface and model.
+- [x] [Factory lines](features/factory-lines.md) unifies recipe lookup, supply planning, item routing and connection maps. The mill and press share 60 additional jobs. Four full-size machines show their working parts.
+- [ ] Continue the [industrial review](features/factory-lines.md#maintenance-and-next-decisions) on specialist utilities, storage, heat and pumps. Improve stall explanations and models, test connected lines, and preserve old installations when combining jobs.
 - [x] [Millworks](features/builders-yard.md#the-mill) adds 120 factory and base pieces, including working shutters, meters and shift signals.
 - [x] [Citadel](features/builders-yard.md#the-three-banners) adds 80 medieval pieces. The gatehouse and great hall exercise joined standards, tables, windows and the portcullis.
 - [ ] Extend the Clockwork Elf encounter into a deeper, stranger realm. Make the inhabitants huge and unsettling. Keep them peaceful even when approached or provoked.

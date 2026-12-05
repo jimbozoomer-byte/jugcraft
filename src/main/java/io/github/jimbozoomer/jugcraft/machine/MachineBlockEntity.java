@@ -120,7 +120,10 @@ public class MachineBlockEntity extends BaseContainerBlockEntity implements Worl
 	public static final int DATA_INDUSTRIAL_HEAT_TARGET = DATA_INDUSTRIAL_HEAT + 1;
 	public static final int DATA_BLADE_REQUIRED=DATA_INDUSTRIAL_HEAT_TARGET+1;
     public static final int DATA_BLADE_INSTALLED=DATA_BLADE_REQUIRED+1;
-    public static final int DATA_COUNT=DATA_BLADE_INSTALLED+1;
+    public static final int DATA_FRONT=DATA_BLADE_INSTALLED+1;
+    public static final int DATA_SIZE=DATA_FRONT+1;
+    public static final int DATA_FILTERED=DATA_SIZE+1;
+    public static final int DATA_COUNT=DATA_FILTERED+1;
 	/** Fluid processors push their output tanks into pipes and neighbouring tanks every this many ticks... */
 	public static final int FLUID_PUSH_INTERVAL = 4;
 	/** ...up to this many mB from each output tank. */
@@ -258,6 +261,9 @@ public class MachineBlockEntity extends BaseContainerBlockEntity implements Worl
 				case DATA_FORMED -> formed ? 1 : 0;
 				case DATA_TANK -> tank;
 				case DATA_SIDES -> sides.pack();
+				case DATA_FRONT -> facing(getBlockState()).get3DDataValue();
+				case DATA_SIZE -> footprint(getBlockState()).size();
+				case DATA_FILTERED -> companionPort.filter.empty() ? 0 : 1;
 				case DATA_BATTERY_MODE -> batteryMode;
 				case DATA_BATTERY_RESERVE -> batteryReserve;
 				case DATA_BATTERY_PRIORITY -> batteryPriority + 1;

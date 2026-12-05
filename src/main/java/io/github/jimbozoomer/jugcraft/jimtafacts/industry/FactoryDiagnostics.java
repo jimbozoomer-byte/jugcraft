@@ -34,6 +34,10 @@ public final class FactoryDiagnostics {
             @Override public InteractionResult useOn(UseOnContext c){
                 if(!(c.getPlayer() instanceof ServerPlayer p))return InteractionResult.SUCCESS;
                 if(p.isSpectator()||!Authority.mayChange(p.level(),p,c.getClickedPos()))return InteractionResult.FAIL;
+                if(p.level().getBlockState(c.getClickedPos()).getBlock() instanceof io.github.jimbozoomer.jugcraft.machine.MachineBlock) {
+                    return io.github.jimbozoomer.jugcraft.machine.FactoryPortReport.inspect(p,
+                            new BlockHitResult(c.getClickLocation(),c.getClickedFace(),c.getClickedPos(),c.isInside()));
+                }
                 var node=p.level().getBlockEntity(c.getClickedPos());String report;
                 if(node instanceof Node meter)report=meter.report();
                 else if(node instanceof CivilWorkshops.Node workshop){if(!workshop.permitted(p))return InteractionResult.FAIL;report=workshop.kind()+": "+(workshop.running?"running":"paused")+", scan "+workshop.cursor+"/"+workshop.volume()+", "+workshop.energy.getAmount()+" JE";}
