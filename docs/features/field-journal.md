@@ -22,7 +22,7 @@ The album belongs to the individual player and persists through death. Only the 
 
 ### Two-player review
 
-Use two isolated profiles against one disposable server. Keep the clients windowed on a private desktop. Open the same collection on both. Earn two different pieces, pin on just one player and reconnect. Each player should see their own missing items. Restart the disposable server from its saved world and check the pin again.
+Run `TitleReturnReview` for an automated check. A real observing client follows a simulated second account through logout, reload, team hiding and title removal. For a manual check use two isolated profiles against one disposable server. Keep the clients windowed on a private desktop. Open the same collection on both. Earn two different pieces, pin on just one player and reconnect. Each player should see their own missing items. Restart the disposable server from its saved world and check the pin again.
 
 Finish one path on the first account and open **Stamps**. Equip the title while the second account is nearby. The second account should see the gold title next to the first name, with their own stamp still locked. Removing the title should restore the plain name. Check that a hidden vanilla name remains hidden. Reopen the album after an advancement reset to compare the permanent print with the live objective.
 
