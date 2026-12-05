@@ -6,7 +6,7 @@
 - [ ] Continue the [industrial review](features/factory-lines.md#maintenance-and-next-decisions) on specialist utilities, storage, heat and pumps. Improve stall explanations and models, test connected lines, and preserve old installations when combining jobs.
 - [x] [Millworks](features/builders-yard.md#the-mill) adds 120 factory and base pieces, including working shutters, meters and shift signals.
 - [x] [Citadel](features/builders-yard.md#the-three-banners) adds 80 medieval pieces. The gatehouse and great hall exercise joined standards, tables, windows and the portcullis.
-- [ ] Extend the Clockwork Elf encounter into a deeper, stranger realm. Make the inhabitants huge and unsettling. Keep them peaceful even when approached or provoked.
+- [x] [The Thirteenth Hour](features/meridian.md#the-thirteenth-hour) opens below the existing market. Three towering peaceful keepers, personal puzzles, a mirrored skyline and 15 placeable instruments and inlays.
 - [ ] Give more fictional in-game effects distinct uses, discoveries and encounters. Plan additional experiences that feel different from ordinary status bonuses.
 
 ## December 4 — Field guide, farms, tide power and travel

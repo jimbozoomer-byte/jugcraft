@@ -31,7 +31,7 @@ import winter_trimmings as winter
 WINTER_BLOCKS = {k.removeprefix("block.jugcraft.") for k in winter.LANGUAGE if k.startswith("block.jugcraft.")}
 SPRING_BLOCKS = {spring.P + k for k in spring.PIECES}
 SPRING_KITS = {spring.P + k for k in spring.KITS}
-MERIDIAN_BLOCKS = {"meridian_"+k for k in (*meridian_data.art.TILES,*meridian_data.art.PROPS,"tower_clock")}
+MERIDIAN_BLOCKS = {"meridian_"+k for k in (*meridian_data.art.TILES,*meridian_data.art.PROPS,*meridian_data.DEEP,"tower_clock")}
 MERIDIAN_ITEMS = MERIDIAN_BLOCKS | {"meridian_"+k for k in meridian_data.ITEMS}
 HOME_BLOCKS = set(home_interiors.CATALOG)
 TOWN_BLOCKS = {"counterweight_lift", *deepstead_wares.BLOCKS, *guild.FURNISHINGS, *market.NAMES}

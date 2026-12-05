@@ -7,7 +7,7 @@ OpenAI Codex (GPT-6), local development. Install the same build on client and se
 1. Supply power to a Metal Press and a Wire Drawer. Face both fronts the same way. Standing in front, put the drawer directly to the right of the press and a barrel directly to the right of the drawer.
 2. On each machine choose **Sides → Layouts → Left to right**. Check the compass names in the preview before applying. It enables pushing finished items. The preview lists all six changes. **Undo layout** restores the preceding settings while that menu is still open and the settings still match. Redstone, power and fluids keep their own settings.
 3. Put a copper ingot into the press. Follow its plate into the drawer and look for three wires in the barrel. For a shorter line, feed the drawer ingots directly. The plate route uses spare material at the same yield.
-4. If nothing arrives, use the Factory Debugger on the exact touching faces. Check the JE socket, item direction, push setting, redstone and free output space. For a formed installation, open **Factory lines → Port map**, choose a socket and count from the front left at the bottom. The front is the near edge of the drawing. Installed machines show compass directions. In a catalog preview, **Turn** changes the hypothetical orientation.
+4. If nothing arrives, use the Workshop Diagnostic Probe on the exact touching faces. Check the JE socket, item direction, push setting, redstone and free output space. For a formed installation, open **Factory lines → Port map**, choose a socket and count from the front left at the bottom. The front is the near edge of the drawing. Installed machines show compass directions. In a catalog preview, **Turn** changes the hypothetical orientation.
 
 ## Plan before building
 

@@ -1231,8 +1231,8 @@ def build():
                 "Stand facing the front of a powered Metal Press. Put a powered Wire Drawer on your right facing the same way. Put a barrel to its right.",
                 "On both machines open Sides, then Layouts. Preview Left to right. Apply to accept items from your left and push results right.",
                 "Put copper in the press. One plate goes to the drawer. Three wires arrive in the barrel. In a hurry? Feed the ingot straight to the drawer."]},
-            {"title": "When a line stops", "icon": f"{MOD}:jimta_factory_debugger", "text": [
-                "Use Port map for the connection layer and compass face. Touch that face with the Factory Debugger to check it. Check power, redstone and room for bonus drops.",
+            {"title": "When a line stops", "icon": f"{MOD}:brass_item_pipe", "text": [
+                "Use Port map for the connection layer and compass face. Touch that face with the Workshop Diagnostic Probe to check it. Check power, redstone and room for bonus drops.",
                 "Two jobs use the same input? On an idle item processor, choose the job in Factory lines and set its Output filter. This also guides helpers.",
                 "Clear the filter to switch back. Use companion settings for stock targets and longer lists."]},
             {"title": "Reuse a machine", "icon": f"{MOD}:pulverizer", "text": [

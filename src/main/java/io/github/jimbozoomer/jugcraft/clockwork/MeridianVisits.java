@@ -80,21 +80,28 @@ public final class MeridianVisits {
                     cancel(player);
                     return leave(player) ? 1 : 0;
                 }))
+                .then(Commands.literal("market").executes(c -> Hours.market(c.getSource().getPlayerOrException())))
+                .then(Commands.literal("gifts").executes(c -> Hours.claim(c.getSource().getPlayerOrException())))
                 .then(Commands.literal("status").executes(c -> {
                     var player = c.getSource().getPlayerOrException();
                     var book = record(player);
                     long seconds = book.trip.map(t -> Math.max(0L,(t.end-now(player)+19)/20)).orElse(0L);
                     player.sendSystemMessage(Component.translatable("message.jugcraft.meridian.status",book.visits,seconds));
+                    Hours.status(player);
                     return book.visits;
                 }))));
-        // The four-chunk market is shared scenery. Keep normal protection in force at the home dial.
+        // The market and its lower hall is shared scenery. Keep normal protection in force at the home dial.
         PlayerBlockBreakEvents.BEFORE.register((l,p,pos,state,be) -> !l.dimension().equals(Clockwork.REALM));
         UseBlockCallback.EVENT.register((p,l,hand,hit) -> {
             if (!l.dimension().equals(Clockwork.REALM)) return InteractionResult.PASS;
-            if (l.getBlockState(hit.getBlockPos()).is(Clockwork.BLOCKS.get("dial"))) {
-                return p instanceof ServerPlayer s ? use(s,hit.getBlockPos()) : InteractionResult.SUCCESS;
-            }
             var state = l.getBlockState(hit.getBlockPos());
+            if (state.is(Clockwork.BLOCKS.get("dial"))) {
+                if (!(p instanceof ServerPlayer s)) return InteractionResult.SUCCESS;
+                if (Hours.below(s.position()) || p.isShiftKeyDown()) return Hours.use(s,hit.getBlockPos());
+                return use(s,hit.getBlockPos());
+            }
+            if (Hours.KEYS.stream().anyMatch(k->state.is(Clockwork.BLOCKS.get(k))))
+                return p instanceof ServerPlayer s ? Hours.use(s,hit.getBlockPos()) : InteractionResult.SUCCESS;
             if (p.getItemInHand(hand).isEmpty() && (state.is(Clockwork.BLOCKS.get("tower_clock")) || state.is(Clockwork.BLOCKS.get("bell"))
                     || state.is(Clockwork.BLOCKS.get("music_box")) || state.is(Clockwork.BLOCKS.get("orrery")) || state.is(Clockwork.BLOCKS.get("mantel_clock"))))
                 return InteractionResult.PASS;
@@ -111,8 +118,12 @@ public final class MeridianVisits {
         return JugcraftConfig.isFeatureEnabled("agriculture") && Pharmacology.activeProfile(p,PsychedelicPharmacy.DMT);
     }
 
+    private static boolean inBounds(ServerPlayer p) {
+        return MeridianMarket.within(p.position()) || Hours.below(p.position());
+    }
+
     public static boolean visiting(ServerPlayer p) {
-        return inside(p) && p.isAlive() && !p.isSpectator() && MeridianMarket.within(p.position())
+        return inside(p) && p.isAlive() && !p.isSpectator() && inBounds(p)
                 && record(p).trip.filter(t -> t.end > now(p)).isPresent() && active(p);
     }
 
@@ -128,7 +139,7 @@ public final class MeridianVisits {
         if (inside(p) || book.trip.isPresent()) {
             if (!visiting(p)) {
                 if (retryAfter.getOrDefault(p,0L)>now(p)
-                        && inside(p) && MeridianMarket.within(p.position()) && p.onGround()) return;
+                        && inside(p) && inBounds(p) && p.onGround()) return;
                 cancel(p);
                 leave(p);
             } else {
@@ -186,7 +197,7 @@ public final class MeridianVisits {
         }
         if (point == null || !move(p,home,point,ticket==null ? 0 : ticket.yaw,ticket==null ? 0 : ticket.pitch)) {
             // Retain the ticket and retry. Catch a falling visitor even if the home world is temporarily unsafe.
-            if (inside(p) && !MeridianMarket.within(p.position()) && safe(p.level(),p,MeridianMarket.ARRIVAL))
+            if (inside(p) && !inBounds(p) && safe(p.level(),p,MeridianMarket.ARRIVAL))
                 move(p,p.level(),MeridianMarket.ARRIVAL,180,0);
             retryAfter.put(p,now(p)+100);
             p.sendOverlayMessage(Component.translatable("message.jugcraft.meridian.retry"));

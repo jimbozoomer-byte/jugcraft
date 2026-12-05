@@ -16,9 +16,15 @@ final class ClockworkElfRenderer extends MobRenderer<ClockworkElf,LivingEntityRe
     private final Identifier texture;
 
     static void register() {
+        HourKeeperRenderer.register();
+        HourDial.register();
         net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback.EVENT.register((stack,context,flags,lines) -> {
             var id=net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem());
             if (!id.getNamespace().equals("jugcraft")) return;
+            String name=id.getPath();
+            String extra=name.startsWith("meridian_chord_")?"keys":name.equals("meridian_dial") || name.equals("meridian_pocket_watch")?"deeper":
+                    name.matches("meridian_(vesper|looking_glass|unwound|thirteenth)_box")?"music":null;
+            if (extra!=null) lines.add(io.github.jimbozoomer.jugcraft.clockwork.Hours.text(extra).copy().withStyle(net.minecraft.ChatFormatting.GOLD));
             String hint=switch (id.getPath()) {
                 case "meridian_dial", "meridian_pocket_watch" -> "crossing";
                 case "meridian_gear_press" -> "press";

@@ -82,6 +82,10 @@ def extend(root, edge, evidence, items):
     visit = ['meridian_dial', 'dmt']
     merchant = java + 'clockwork/ClockworkElf.java'
     press = java + 'clockwork/MeridianPress.java'
+    for i,box in enumerate(meridian.glass.BOXES):
+        route(java+'clockwork/Hours.java', visit, ['meridian_'+box], 'solve_hour_'+box)
+        for material,tile in [('enamel',list(meridian.glass.TILES)[2*i]),('ivory_brick',list(meridian.glass.TILES)[2*i+1])]:
+            route(press,['meridian_gear_press','meridian_'+material,'meridian_'+box],['meridian_'+tile],'press_'+tile)
     route(merchant, visit + ['oneiric_imprint','minecraft:gold_ingot'], ['meridian_bearing'], 'meridian_bearings')
     for k in sorted(meridian.art.TILES.keys() - meridian.art.PANELS.keys()):
         route(merchant, visit + ['minecraft:amethyst_shard'], ['meridian_'+k], 'meridian_tiles_'+k)

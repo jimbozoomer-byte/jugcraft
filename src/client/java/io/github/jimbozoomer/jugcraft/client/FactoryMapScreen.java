@@ -99,9 +99,9 @@ public final class FactoryMapScreen extends FactoryPage {
         }
         if(k.isFluidProcessor() || k.tankCapacity()>0 || k.tankFluid()!=null)
             ports.add(new Port("Fluid","Check individual faces with the debugger",null,null,SKY));
-        message=installed?"Check a face with the Factory Debugger. Item settings here reflect the moment you opened the map.":
+        message=installed?"Check a face with the Workshop Diagnostic Probe. Item settings here reflect the moment you opened the map.":
                 "Standard footprint. Open this map at a machine to see its actual facing and item settings.";
-        if(k==MachineKind.CHEMICAL_REACTOR)message="Use the top for the third input tank. Check other connections with the Factory Debugger.";
+        if(k==MachineKind.CHEMICAL_REACTOR)message="Use the top for the third input tank. Check other connections with the Workshop Diagnostic Probe.";
     }
 
     private void pick(int i) {

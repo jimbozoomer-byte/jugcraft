@@ -2648,6 +2648,33 @@
           ]
         },
         {
+          "title": "Meridian Market",
+          "icon": "jugcraft:dream_folio",
+          "text": [
+            "Earn an Oneiric Imprint in Reverie. Craft a Dream Dial with a clock, amethyst above, the imprint below and brass ingots at the sides.",
+            "Use it on solid Overworld ground during Clockwork vision. You have up to three minutes. Take amethyst, emeralds and spare imprints to the three shops.",
+            "Use the north dial to go home. Sneak and use it to go deeper. Your watch or /meridian leave always takes you home."
+          ]
+        },
+        {
+          "title": "The Thirteenth Hour",
+          "icon": "minecraft:clock",
+          "text": [
+            "Three giant keepers watch the bridges. Use the numbered keys. Sneak and use for the clue in notes and text. There is no beat to match.",
+            "West repeats. East reverses the order and swaps I with III. North counts from 0 to 12 and wraps. Reach your number and seal it with III.",
+            "Progress lasts between visits. /meridian status shows your clues. /meridian market takes you upstairs. Solve all three and look south."
+          ]
+        },
+        {
+          "title": "Keeper patterns",
+          "icon": "minecraft:note_block",
+          "text": [
+            "Each keeper gives a music box. Finish the hall for the fourth. Use /meridian gifts if your bags were full. Use a box or pulse it with redstone to play.",
+            "Keep the box in your off hand at a Clockmaker\u2019s Press. Press a Dream Bearing for a copy, eight Midnight Enamel for patterned tiles or eight Porcelain Bricks for lights.",
+            "Stonecut Riveted Brass Frame for the three playable keys."
+          ]
+        },
+        {
           "title": "Strain and Redosing",
           "icon": "jugcraft:caffeine_drink",
           "text": [
@@ -5988,9 +6015,9 @@
         },
         {
           "title": "When a line stops",
-          "icon": "jugcraft:jimta_factory_debugger",
+          "icon": "jugcraft:brass_item_pipe",
           "text": [
-            "Use Port map for the connection layer and compass face. Touch that face with the Factory Debugger to check it. Check power, redstone and room for bonus drops.",
+            "Use Port map for the connection layer and compass face. Touch that face with the Workshop Diagnostic Probe to check it. Check power, redstone and room for bonus drops.",
             "Two jobs use the same input? On an idle item processor, choose the job in Factory lines and set its Output filter. This also guides helpers.",
             "Clear the filter to switch back. Use companion settings for stock targets and longer lists."
           ]

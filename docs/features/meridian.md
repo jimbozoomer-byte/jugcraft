@@ -21,7 +21,7 @@ Eight ordinary building tiles cost two amethyst shards. Each finished furnishing
 
 Brindle also takes one Oneiric Imprint plus two gold ingots for four Dream Bearings. A bearing unlocks the recipe book entries for the press, orrery, music box, tower clock and portable watch. The watch consumes a dial when crafted and retains its entry conditions. It saves setting up another fixed gate.
 
-The Clockmaker’s Press gives all three lessons a repeatable use at home. Use the press with the first input in your main hand and the second in your off hand. Both inputs are spent in survival. A short order consumes nothing.
+The Clockmaker’s Press gives all three lessons a repeatable use at home. Use the press with the first input in your main hand and the second in your off hand. Both inputs in the three imprint jobs below are spent in survival. The keeper patterns described later can be reused. A short order consumes nothing.
 
 | Main hand | Other hand | Result |
 | --- | --- | --- |
@@ -47,6 +47,33 @@ The market queues one staffing check for arriving visitors. It waits for saved e
 - `tools/meridian_art.py`, `meridian_elves.py` and `meridian_data.py` author original pixels, model geometry, recipes, stock names and dimension data. They share the home joinery, Blush shapes and holiday figurine UV packing. No third-party model was imported. The usual material and texture generators include them.
 - `clockwork/` owns travel, the market, transactions and furnishings. `ClockworkElfRenderer` animates the winding key, gaze, arm and pendulum. The shared keep-inventory check applies only to a ticketed visitor inside this dimension.
 - Run `MeridianGameTests` for the press, placement and recovery in the minimal server fixture. Run `MeridianReview` in a disposable integrated world for the actual crossing, merchant payment, interruptions and nine rendered views. Check two independent human clients before promotion.
+
+## The Thirteenth Hour
+
+Added by OpenAI Codex (GPT-6), December 5. Existing saves keep the same market and three traders. At the dial under the north arch, **sneak and use** to enter the hall. Stay close for the first few seconds. Ordinary use still takes you home. The original visit clock and home address never reset downstairs. Take the south dial or type `/meridian market` to return upstairs. A watch or `/meridian leave` goes home from either floor.
+
+Three enormous clockwork elves watch the bridges. They cannot attack, take damage, be leashed or push you. The rooms and the number keys are shared. The melodies, progress, bowed poses and eye above the exit belong to the individual player. Reduced motion holds the poses and rings still. Read the panel or use `/meridian status` with sound off. Sneak and use a key to replay its clue privately. There is no beat to match.
+
+| Bridge | What to do | First success |
+| --- | --- | --- |
+| West, Vesper | Repeat the three marks from left to right. A mistake clears this phrase. | Vesper’s Carillon |
+| East, Looking Glass | Read right to left, exchanging I and III. II stays II. | Inverted Duet |
+| North, Unwound King | I advances one hour. II advances four. After 12 comes 0. Use III at the target. | The King’s Pendulum |
+| South, return arch | Look up after completing all three. | Thirteenth Hour Orrery |
+
+Leave midway and continue on a later visit. Partial phrases, dial position and earned gifts survive death and logout. If a bag fills, make room and type `/meridian gifts` anywhere. The claim pays only outstanding awards. Press a box or give it a rising redstone signal to play its short tune. Stonecut Riveted Brass Frame into the three individually playable resonators.
+
+At home hold a music box in the off hand and use the Clockmaker’s Press. Keep the original pattern after every job.
+
+| Main hand | Result |
+| --- | --- |
+| One Dream Bearing | A second copy of the same music box |
+| Eight Midnight Enamel | Eight Bell Lace, Mirror Knot, Royal Maze or Open Eye inlays |
+| Eight Porcelain Bricks | Eight Ember, Lagoon, Violet or Eclipse lights |
+
+The separate hall spans 16 chunks around 208, 64, 16 in Meridian. First use checks the footprint, writes in batches, rechecks each destination and seals last. A conflict leaves unrelated blocks in place. Move away from the market dial to cancel a pending personal crossing. Matching partial builds resume on the next request. There is no recurring regeneration or permanent chunk loader. The moving sky is local to this hall.
+
+The new source lives in `HourHall`, `HourKeeper`, `Hours`, `Resonator` and the corresponding client renderers. The standard generators call `hour_keepers.py`, `hour_glass.py` and `hour_sky.py`. Run `HourGameTests` for puzzle arithmetic, reusable patterns and redstone. Run `HourReview` for real entry, conflict handling, personal clues, rewards, a full inventory, safe return and pictures. Check simultaneous visitors and optional shader packs with players before promotion.
 
 ## Process restart fixture
 

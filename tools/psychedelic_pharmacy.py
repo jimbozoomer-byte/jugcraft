@@ -187,4 +187,16 @@ def handbook_pages():
         'Craft a Dream Folio from a book, compass and amethyst. Craft a Dream Study Plinth from three stone, two copper, a book and amethyst. Carry the folio and use the plinth to record one of up to 16 Overworld sites. The last 16 physically visited sites persist in the folio; no chunks are force-loaded.',
         'At the plinth, Memory repeats the visible sequence, Mirror reverses it, and Reverie advances each symbol through Sun, Wave, Leaf, Star. These layers require Psilocybin or stronger, LSD or DMT, and DMT respectively. Three correct symbols consume one Study Canvas and award one Lucid, Pattern or Oneiric Imprint. Four canvases craft from three paper, lapis and amethyst. Wrong input simply restarts; no combat or injury debuff is created.',
         'Reopen the plinth to start another paid study. Clues are private and remain readable with reduced magic visuals. Studying uses your own carried canvas and ordinary inventory; Censer expeditions remain their own activity. All four psychedelics share family tolerance and decaying strain; THC has its own family. New doses replace their family for a full strain charge. All use the same strain, online timers, milk and death rules.',
+    ]}, {'title': 'Meridian Market', 'icon': 'jugcraft:dream_folio', 'text': [
+        'Earn an Oneiric Imprint in Reverie. Craft a Dream Dial with a clock, amethyst above, the imprint below and brass ingots at the sides.',
+        'Use it on solid Overworld ground during Clockwork vision. You have up to three minutes. Take amethyst, emeralds and spare imprints to the three shops.',
+        'Use the north dial to go home. Sneak and use it to go deeper. Your watch or /meridian leave always takes you home.',
+    ]}, {'title': 'The Thirteenth Hour', 'icon': 'minecraft:clock', 'text': [
+        'Three giant keepers watch the bridges. Use the numbered keys. Sneak and use for the clue in notes and text. There is no beat to match.',
+        'West repeats. East reverses the order and swaps I with III. North counts from 0 to 12 and wraps. Reach your number and seal it with III.',
+        'Progress lasts between visits. /meridian status shows your clues. /meridian market takes you upstairs. Solve all three and look south.',
+    ]}, {'title': 'Keeper patterns', 'icon': 'minecraft:note_block', 'text': [
+        'Each keeper gives a music box. Finish the hall for the fourth. Use /meridian gifts if your bags were full. Use a box or pulse it with redstone to play.',
+        'Keep the box in your off hand at a Clockmaker’s Press. Press a Dream Bearing for a copy, eight Midnight Enamel for patterned tiles or eight Porcelain Bricks for lights.',
+        'Stonecut Riveted Brass Frame for the three playable keys.',
     ]}]
