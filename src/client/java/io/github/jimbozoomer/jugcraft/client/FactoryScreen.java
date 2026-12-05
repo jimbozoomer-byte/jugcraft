@@ -365,6 +365,7 @@ public final class FactoryScreen extends FactoryPage {
             case HAND -> "Hand work";
             case FUEL -> "Furnace fuel";
             case BELLOWS -> "High heat";
+            case SHAFT -> "16 KE/t";
             case PASSIVE -> "Wait";
             case MACHINE -> j.heat()>0?"Heat "+j.heat():j.blade()>0?"Blade "+j.blade():"Batches";
         };
@@ -374,6 +375,7 @@ public final class FactoryScreen extends FactoryPage {
         return switch(j.work()) {
             case HAND -> "Choose the job at the bench, load the shown parts and tool, then press Work. Stay nearby.";
             case FUEL -> "Load furnace fuel and the listed materials. Clear the result slot to keep batches moving.";
+            case SHAFT -> "Fit the pictured die. Facing the controls, feed a shaft into the brass socket on the bottom left. A crank, flywheel or motor can supply 16 KE per working tick.";
             case BELLOWS -> j.station().getPath().equals("casting_basin")
                     ? "Place the basin against the lowest row of a complete Bulk Steel Foundry. Fit the lining and mould. Add steel and fuel. Pump the bellows or supply 8 KE per tick."
                     : "Fit the crucible heat insert. Add fuel, attach bellows and pump air while the charge heats.";

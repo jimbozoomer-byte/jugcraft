@@ -32,7 +32,9 @@ public final class WorkshopMenu extends AbstractContainerMenu {
                 }
                 @Override public boolean mayPickup(Player player) { return !locked(index) && stillValid(player); }
                 @Override public int getMaxStackSize() { return index == 3 || index >= 6 ? 1 : 64; }
-                @Override public boolean isActive() { if (catalog.station() == CastingBasin.STATION) return index <= WorkshopBlockEntity.LINING;
+                @Override public boolean isActive() {
+                    if(catalog.station()==BatchPress.STATION)return index==0 || index==WorkshopBlockEntity.TOOL || index==WorkshopBlockEntity.OUTPUT;
+                    if (catalog.station() == CastingBasin.STATION) return index <= WorkshopBlockEntity.LINING;
                     return (index != 3 || catalog.station() == 0) && (index < 6 || catalog.station() == 2); }
             });
         }

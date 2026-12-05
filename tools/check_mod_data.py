@@ -606,6 +606,9 @@ def item_units(ref):
         return {path[len("washed_"):-len("_ore")]: 9}
     if path == "ceramic_crucible":
         return {}
+    if path == "batch_metal_press":
+        # Two blocks, two four-plate gears and two loose plates. Installed shafts are machinery.
+        return {"steel": 162 + 10 * PART_UNITS["plate"]}
     if path == "casting_basin":
         return {"steel": 2 * PART_UNITS["plate"]}
     if path == "bronze_blend":
@@ -4366,10 +4369,11 @@ def check_machine_rotors():
     if data is None:
         return
     import bulk_furnaces
-    hearths = bulk_furnaces.drives()
+    import batch_press
+    hearths = {**bulk_furnaces.drives(), **batch_press.drives()}
     for key, expected in hearths.items():
         if data.get(key) != expected:
-            err(f"Stale bulk foundry drive {key}. Regenerate machine_rotor_quads.json")
+            err(f"Stale workshop drive {key}. Regenerate machine_rotor_quads.json")
     if set(data) != set(ROTORS) | set(industrial_forms.ROTORS) | set(hearths):
         err(f"machine_rotor_quads.json has {sorted(data)}, giant_models.ROTORS and industrial_forms.ROTORS "
             f"{sorted(set(ROTORS) | set(industrial_forms.ROTORS) | set(hearths))}: run generate_material_data.py")

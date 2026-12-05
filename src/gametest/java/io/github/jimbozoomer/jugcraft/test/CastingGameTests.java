@@ -21,7 +21,7 @@ public final class CastingGameTests {
     static void select(WorkshopBlockEntity m,String product) {
         if(!m.select(Jugcraft.id("starter_workshop/casting_"+product)))throw new AssertionError("Missing "+product);
     }
-    private static ServerPlayer worker(GameTestHelper h,WorkshopBlockEntity m) {
+    static ServerPlayer worker(GameTestHelper h,WorkshopBlockEntity m) {
         var p=TestPlayers.survivor(h);
         p.setGameMode(GameType.SURVIVAL);
         var at=m.getBlockPos();

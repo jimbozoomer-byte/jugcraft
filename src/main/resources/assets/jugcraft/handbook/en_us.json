@@ -490,7 +490,26 @@
           "icon": "jugcraft:copper_cable",
           "text": [
             "Six wires, a tin ingot and two fired insulators make eight copper cables. Two copper ingots and one tin make four directly; adding molded cable insulation makes sixteen. The bronze-blend recipe remains available. Starter ceramics need the machines feature, not drones.",
-            "Use these same alloys and components for existing casings, generators, shafts and powered machines. Nothing here requires a circuit just to make the first furnace, kiln or bench. Advanced ceramics and mechanical expansion remain separate."
+            "Use these same alloys and components for existing casings, generators, shafts and powered machines. Nothing here requires a circuit just to make the first furnace, kiln or bench. Use the arrows or scroll the bench job list to find steel plates and tooling."
+          ]
+        },
+        {
+          "title": "Cast at a bulk foundry",
+          "icon": "jugcraft:casting_basin",
+          "text": [
+            "Place the basin against an outside face on the bottom row of a complete Bulk Steel Foundry. Keep the whole foundry loaded. The basin takes finished steel and its own furnace fuel. You can keep smelting in the foundry.",
+            "Use the Workshop Bench hammer to make one unfired fireclay lining and a mould. Each takes four clay balls, sand and two individual bricks. Fire both in the Small Ceramic Kiln. Fit them in the basin and choose the matching job.",
+            "Point Crucible Bellows at the basin. Press Start Pumping and stay in the menu, or connect eight KE per tick behind the bellows. Four ingots cast a gear. Two make two shaft blanks. Seven make six I-beams. Both fittings stay in place."
+          ]
+        },
+        {
+          "title": "Run a batch press",
+          "icon": "jugcraft:batch_metal_press",
+          "text": [
+            "Mark a space three across, two deep and three high. Face into it and place at the front left. Leave a free block to your left for the drive. Look for a brass socket beside the controls near the floor.",
+            "Hammer steel ingots into plates at a Workshop Bench. On the same bench combine two plates, four clay balls and sand with the hammer to shape the die you need. Fire it for 20 seconds in a Small Ceramic Kiln.",
+            "Fit a plate die to press four matching ingots into four plates. A rod die turns four steel ingots into four shaft blanks. A beam die turns seven into six I-beams. The die stays installed. Feed above and collect below.",
+            "Drive the left socket at 16 KE per working tick. A crank and straight shaft work. Later try a flywheel or motor. Weak feeds can combine. Losing drive pauses the job. Cancel returns the reserved metal when there is room."
           ]
         }
       ]

@@ -28,7 +28,7 @@ import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableIn
 import org.jspecify.annotations.Nullable;
 
 /** Ordinary furnace fuel plus the shared durable work lane. Packets supply presence, never progress. */
-public final class WorkshopBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer, ExtendedMenuProvider<WorkshopCatalog> {
+public class WorkshopBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer, ExtendedMenuProvider<WorkshopCatalog> {
     public static final int TOOL = 3, FUEL = 4, OUTPUT = 5, LINING = 6, CRUCIBLE = 7, INSERT = 8, SLOTS = 9, DATA_COUNT = 9;
     public final local.peepo.WorkshopCompanion companion = new local.peepo.WorkshopCompanion(this);
     private NonNullList<ItemStack> items = NonNullList.withSize(SLOTS, ItemStack.EMPTY);
@@ -39,7 +39,10 @@ public final class WorkshopBlockEntity extends BaseContainerBlockEntity implemen
     private int fuel;
     private @Nullable ServerPlayer worker;
     private long heartbeat = Long.MIN_VALUE;
-    public WorkshopBlockEntity(BlockPos pos, BlockState state) { super(JugcraftWorkshop.ENTITY, pos, state); }
+    public WorkshopBlockEntity(BlockPos pos, BlockState state) { this(JugcraftWorkshop.ENTITY,pos,state); }
+    protected WorkshopBlockEntity(net.minecraft.world.level.block.entity.BlockEntityType<?> type, BlockPos pos, BlockState state) {
+        super(type,pos,state);
+    }
     public int station() { return ((WorkshopBlock) getBlockState().getBlock()).station; }
     public boolean busy() { return lane != null; }
     public int progress() { return lane == null ? 0 : lane.progress(); }
@@ -90,7 +93,9 @@ public final class WorkshopBlockEntity extends BaseContainerBlockEntity implemen
     public boolean wantsShaftAir() { return needsAir() && !working(level.getGameTime()) && readiness()==0; }
     public int airflow() { return !needsAir() || bellows()==null ? 0 : working(level.getGameTime()) ? 1 : bellows().hasAir() ? 2 : 0; }
     private int displayedAirflow() { int ready=airflow(); var b=bellows(); return ready!=0 || !needsAir() || b==null ? ready : b.currentStroke(); }
-    private int displayedStatus() { int ready=status(); return ready==11 && displayedAirflow()!=0 || ready==6 && companion.job.operating() ? 0 : ready; }
+    protected int driveReading() { return displayedAirflow(); }
+    protected void paidStep(ServerLevel server,boolean finished) {}
+    protected int displayedStatus() { int ready=status(); return ready==11 && displayedAirflow()!=0 || ready==6 && companion.job.operating() ? 0 : ready; }
     private MachineInput inputs() { return new MachineInput(List.of(items.get(0), items.get(1), items.get(2))); }
     private boolean fits(int slot, ItemStack stack) {
         ItemStack current = items.get(slot);
@@ -186,6 +191,7 @@ public final class WorkshopBlockEntity extends BaseContainerBlockEntity implemen
             if (!heated || spendHeat()) {
                 if(highHeat) bellows().worked(working(server.getGameTime()));
                 lane.advance(1);
+                paidStep(server,lane.progress()>=lane.duration());
                 if (lane.progress() >= lane.duration()) {
                     var result = lane.itemResults().getFirst().stack();
                     if (items.get(OUTPUT).isEmpty()) items.set(OUTPUT, result.copy()); else items.get(OUTPUT).grow(result.getCount());
@@ -251,7 +257,7 @@ public final class WorkshopBlockEntity extends BaseContainerBlockEntity implemen
         public int get(int i) { return switch (i) {
             case 0 -> progress(); case 1 -> lane == null ? selection() == null ? 1 : selection().recipe().time() : lane.duration();
             case 2 -> fuel & 65535; case 3 -> fuel >>> 16; case 4 -> displayedStatus();
-            case 5 -> Math.max(0, catalog().index(selected)); case 6 -> busy() ? 1 : 0; case 8 -> displayedAirflow(); default -> station();
+            case 5 -> Math.max(0, catalog().index(selected)); case 6 -> busy() ? 1 : 0; case 8 -> driveReading(); default -> station();
         }; }
         public void set(int i, int value) { }
         public int getCount() { return DATA_COUNT; }

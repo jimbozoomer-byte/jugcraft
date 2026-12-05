@@ -24,7 +24,7 @@ public record WorkshopCatalog(int station, List<Entry> entries) {
                 if (holder.value() instanceof WorkshopRecipe r && r.station() == station)
                     rows.add(new Entry(holder.id().identifier(), r));
             // Keep existing default jobs on benches and kilns that have never been opened.
-            rows.sort(Comparator.comparing((Entry e) -> e.id().getPath().startsWith("starter_workshop/casting_"))
+            rows.sort(Comparator.comparing((Entry e) -> e.id().getPath().startsWith("starter_workshop/casting_") || e.id().getPath().startsWith("starter_workshop/die_"))
                     .thenComparing(e -> e.id().toString()));
             return new WorkshopCatalog(station, rows.stream().limit(128).toList());
         });

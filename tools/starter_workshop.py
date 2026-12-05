@@ -7,15 +7,16 @@ import json
 from machines import machine_recipes
 import model_writer
 import steel_casting
+import batch_press
 
-STATIONS = ['workshop_bench', 'small_ceramic_kiln', 'small_crucible_furnace', steel_casting.BASIN]
+STATIONS = ['workshop_bench', 'small_ceramic_kiln', 'small_crucible_furnace', steel_casting.BASIN, batch_press.PRESS]
 BLOCKS = STATIONS + ['crucible_bellows']
 NAMES = dict(zip(STATIONS, ['Workshop Bench', 'Small Ceramic Kiln', 'Small Crucible Furnace'])) | {
     'workshop_hammer': 'Workshop Hammer', 'wire_cutters': 'Wire Cutters', 'soldering_tool': 'Soldering Tool',
     'unfired_ceramic_lining': 'Unfired Ceramic Lining', 'basic_ceramic_lining': 'Basic Ceramic Lining',
     'unfired_ceramic_crucible': 'Unfired Ceramic Crucible', 'ceramic_crucible': 'Ceramic Crucible',
     'unfired_insulator': 'Unfired Insulator', 'crucible_heat_insert':'Crucible Heat Insert', 'crucible_bellows':'Crucible Bellows',
-} | steel_casting.NAMES
+} | steel_casting.NAMES | batch_press.NAMES
 
 def processes():
     source = machine_recipes()
@@ -52,7 +53,7 @@ def processes():
         result=dict(id='jugcraft:silicon',count=1),time=200,heated=True,high_heat=True,
         **{'fabric:load_conditions':conditions(['machines','silicon'])})))
     import mineral_sand_processing
-    return rows + mineral_sand_processing.workshop_recipes() + list(steel_casting.jobs())
+    return rows + mineral_sand_processing.workshop_recipes() + list(steel_casting.jobs()) + list(batch_press.jobs(source))
 
 def conditions(features):
     return [dict(condition='jugcraft:feature_enabled',feature=f) for f in features]
@@ -145,9 +146,10 @@ def write_all(write, assets, data, lang):
     craft('insulated_copper_cable',['jugcraft:copper_wire']*6+['jugcraft:tin_ingot']+['jugcraft:ceramic_insulator']*2,result='copper_cable',count=8)
     for name, recipe in processes(): write(data/'recipe'/f'starter_workshop/{name}.json',recipe)
     steel_casting.write_all(write,assets,data)
+    batch_press.write_all(write,assets,data)
     for name, label in NAMES.items():
         lang[('block.' if name in BLOCKS else 'item.')+'jugcraft.'+name]=label
-        if name in steel_casting.NAMES:
+        if name in steel_casting.NAMES or name in batch_press.NAMES:
             continue
         if name == 'crucible_bellows':
             for stage in range(4):
@@ -192,6 +194,7 @@ def write_all(write, assets, data, lang):
               'status.6':'Click Start Work','status.7':'Feature disabled','status.8':'Station is incomplete', 'status.9':'Install heat insert', 'status.10':'Attach bellows', 'status.11':'Supply airflow',
               'status.12':'Back must touch foundry base','status.13':'Fit fired fireclay lining',
               'status.14':'Fit the pictured mould','status.15':'Check entire foundry shell',
+              'status.16':'Fit the pictured die','status.17':'Drive the left shaft socket',
               'pump':'Start Pumping','stop_pumping':'Stop Pumping','insert':'Insert','air.0':'Airflow: stopped','air.1':'Airflow: manual','air.2':'Airflow: shaft'}
     lang.update({'screen.jugcraft.workshop.'+k:v for k,v in labels.items()})
     for tool, names in [('axe',[STATIONS[0],'crucible_bellows']),('pickaxe',STATIONS[1:])]:
@@ -216,4 +219,13 @@ def chapter():
             'Click Start Pumping once; click again or close the menu to stop. A rear shaft supplies 8 KE/t for unattended airflow, with the same yield and speed. Missing fuel or airflow and full output pause without wasting heating fuel. Parts never wear out. Alloys still work without airflow. The Blast Furnace fallback remains during preview review; the Arc Furnace gives two silicon per quartz.']),
         dict(title='Connecting the first machine' ,icon='jugcraft:copper_cable',text=[
             'Six wires, a tin ingot and two fired insulators make eight copper cables. Two copper ingots and one tin make four directly; adding molded cable insulation makes sixteen. The bronze-blend recipe remains available. Starter ceramics need the machines feature, not drones.',
-            'Use these same alloys and components for existing casings, generators, shafts and powered machines. Nothing here requires a circuit just to make the first furnace, kiln or bench. Advanced ceramics and mechanical expansion remain separate.'])])
+            'Use these same alloys and components for existing casings, generators, shafts and powered machines. Nothing here requires a circuit just to make the first furnace, kiln or bench. Use the arrows or scroll the bench job list to find steel plates and tooling.']),
+        dict(title='Cast at a bulk foundry',icon='jugcraft:casting_basin',text=[
+            'Place the basin against an outside face on the bottom row of a complete Bulk Steel Foundry. Keep the whole foundry loaded. The basin takes finished steel and its own furnace fuel. You can keep smelting in the foundry.',
+            'Use the Workshop Bench hammer to make one unfired fireclay lining and a mould. Each takes four clay balls, sand and two individual bricks. Fire both in the Small Ceramic Kiln. Fit them in the basin and choose the matching job.',
+            'Point Crucible Bellows at the basin. Press Start Pumping and stay in the menu, or connect eight KE per tick behind the bellows. Four ingots cast a gear. Two make two shaft blanks. Seven make six I-beams. Both fittings stay in place.']),
+        dict(title='Run a batch press',icon='jugcraft:batch_metal_press',text=[
+            'Mark a space three across, two deep and three high. Face into it and place at the front left. Leave a free block to your left for the drive. Look for a brass socket beside the controls near the floor.',
+            'Hammer steel ingots into plates at a Workshop Bench. On the same bench combine two plates, four clay balls and sand with the hammer to shape the die you need. Fire it for 20 seconds in a Small Ceramic Kiln.',
+            'Fit a plate die to press four matching ingots into four plates. A rod die turns four steel ingots into four shaft blanks. A beam die turns seven into six I-beams. The die stays installed. Feed above and collect below.',
+            'Drive the left socket at 16 KE per working tick. A crank and straight shaft work. Later try a flywheel or motor. Weak feeds can combine. Losing drive pauses the job. Cancel returns the reserved metal when there is room.'])])

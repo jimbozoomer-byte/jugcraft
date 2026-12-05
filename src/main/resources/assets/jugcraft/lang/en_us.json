@@ -37482,5 +37482,14 @@
   "screen.jugcraft.workshop.status.12": "Back must touch foundry base",
   "screen.jugcraft.workshop.status.13": "Fit fired fireclay lining",
   "screen.jugcraft.workshop.status.14": "Fit the pictured mould",
-  "screen.jugcraft.workshop.status.15": "Check entire foundry shell"
+  "screen.jugcraft.workshop.status.15": "Check entire foundry shell",
+  "block.jugcraft.batch_metal_press": "Batch Metal Press",
+  "item.jugcraft.plate_die": "Plate Die",
+  "item.jugcraft.green_plate_die": "Unfired Plate Die",
+  "item.jugcraft.rod_die": "Rod Die",
+  "item.jugcraft.green_rod_die": "Unfired Rod Die",
+  "item.jugcraft.beam_die": "Beam Die",
+  "item.jugcraft.green_beam_die": "Unfired Beam Die",
+  "screen.jugcraft.workshop.status.16": "Fit the pictured die",
+  "screen.jugcraft.workshop.status.17": "Drive the left shaft socket"
 }

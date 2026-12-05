@@ -20,6 +20,9 @@ public record WorkshopRecipe(Recipe.CommonInfo commonInfo, int station, List<Mul
         ItemStackTemplate result, int time, Optional<ItemStackTemplate> tool, boolean heated, boolean highHeat) implements Recipe<MachineInput> {
     public WorkshopRecipe {
         parts = List.copyOf(parts);
+        if (station==BatchPress.STATION && (heated || parts.size()!=1 || tool.isEmpty()
+                || tool.get().count()!=1 || !BatchPress.die(tool.get().item().value())))
+            throw new IllegalArgumentException("Batch pressing needs one feed and one reusable die");
         if (highHeat && ((station != 2 && station != CastingBasin.STATION) || !heated))
             throw new IllegalArgumentException("High heat needs fuel and a crucible or casting basin");
         if (station == CastingBasin.STATION && (!highHeat || tool.isEmpty() || tool.get().count()!=1 || CastingBasin.mould(tool.get().item().value()) == 0))

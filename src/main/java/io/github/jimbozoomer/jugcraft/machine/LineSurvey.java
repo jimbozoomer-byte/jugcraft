@@ -36,7 +36,7 @@ public final class LineSurvey {
         if (b instanceof FlywheelBlock || b instanceof SteamEngineBlock || b instanceof HandCrankBlock) return true;
         if (ItemWalk.supports(b) || b instanceof MachineBlock || b instanceof CableBlock || b instanceof FluidPipeBlock || b instanceof ShaftBlock || b instanceof GearboxBlock) return true;
         var node=l.getBlockEntity(p);
-        return Conversion.of(node)!=null || node instanceof IndustrialHeat.Node || node instanceof ElectricPumpBlockEntity || node instanceof FluidTankBlockEntity;
+        return node instanceof io.github.jimbozoomer.jugcraft.workshop.BatchPressEntity || Conversion.of(node)!=null || node instanceof IndustrialHeat.Node || node instanceof ElectricPumpBlockEntity || node instanceof FluidTankBlockEntity;
     }
     private static BlockPos origin(Level l,BlockPos p) {
         var s=l.getBlockState(p);
@@ -133,6 +133,9 @@ public final class LineSurvey {
             advise(cable.conducts(s)?"Cable open":"Cable closed", "Local limit "+cable.transferRate(s)+" JE/t. Inspect both ends for source direction, reserve and demand.");
         } else if (s.getBlock() instanceof FluidPipeBlock pipe) {
             advise(pipe.carries(s)?"Pipe open":"Pipe closed", "Local limit "+pipe.transferRate()/MB+" mB per tick per push. Check valve direction and the receiving tank.");
+        } else if (node instanceof io.github.jimbozoomer.jugcraft.workshop.BatchPressEntity press) {
+            gauge("Press clutch","KE",press.driveReading(),16);
+            advise("Batch Metal Press","Supply 16 KE per tick at the "+press.socket().getName()+" brass socket. Fit the die shown in the job. Extract below.");
         } else if (node instanceof FlywheelBlockEntity wheel) {
             gauge("Stored rotation","KE",wheel.stored(),FlywheelBlockEntity.CAPACITY);
             advise("Flywheel","The marked face sends stored rotation. Feed any other face. Some work is lost to friction.");
@@ -317,6 +320,11 @@ public final class LineSurvey {
     }
     private static Port port(BlockState s,Object node,Direction d) {
         Port v=new Port();
+        if(node instanceof io.github.jimbozoomer.jugcraft.workshop.BatchPressEntity press) {
+            if(d==press.socket())v.channel(SHAFT,true,false);
+            v.channel(ITEMS,d!=Direction.DOWN,d==Direction.DOWN);
+            return v;
+        }
         // KineticNetworks forwards from any part to the master, independent of the JE socket map.
         if(node instanceof MachineBlockEntity m && m.kind().usesPower() && !m.kind().isGenerator() && !m.kind().isBattery())
             v.channel(SHAFT,true,false);

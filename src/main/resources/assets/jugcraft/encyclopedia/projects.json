@@ -65,13 +65,28 @@
     "title": "Cast parts at the foundry",
     "shortTitle": "Steel casting",
     "goal": "",
-    "next": "alloys",
+    "next": "press",
     "intro": "Skip the plate step for repeat parts. Pay the usual steel cost plus fuel. Start by hand and add a shaft later. This branch is optional.",
     "steps": [
-      {"title": "Mount the basin", "item": "jugcraft:casting_basin", "read": "map/steel_foundry", "text": "Click a side of the bottom row of a Bulk Steel Foundry with the basin. Keep the whole foundry loaded. Bring finished steel to the basin. It has its own fuel and stock slots."},
+      {"title": "Mount the basin", "item": "jugcraft:casting_basin", "read": "book/Starter workshop/Cast at a bulk foundry", "text": "Click a side of the bottom row of a Bulk Steel Foundry with the basin. Keep the whole foundry loaded. Bring finished steel to the basin. It has its own fuel and stock slots."},
       {"title": "Shape and fire", "item": "jugcraft:green_gear_mould", "read": "map/workshop_bench", "text": "Page through the bench jobs. Hammer four clay balls, sand and two bricks per blank. Make one lining and one mould. Fire both in a Small Ceramic Kiln and fit them in the basin."},
       {"title": "Supply the air", "item": "jugcraft:crucible_bellows", "read": "book/Starter workshop/From clay to alloys", "text": "Aim the narrow end of the bellows into the basin. Add furnace fuel and four steel ingots. Select Steel Gear. Start Pumping and keep the window open, or supply eight KE each tick behind the bellows."},
       {"title": "Cast other shapes", "item": "jugcraft:steel_i_beam", "read": "map/steel_foundry", "text": "A gear takes eight seconds. With a shaft mould, two ingots give two blanks. With a beam mould, seven give six beams. Clear the output before changing jobs. Cancel returns reserved metal."}
+    ]
+  },
+  {
+    "id": "press",
+    "route": "technology",
+    "title": "Run a batch press",
+    "shortTitle": "Batch press",
+    "goal": "",
+    "next": "alloys",
+    "intro": "Make repeated parts with a reusable die and a shaft. A hand crank can power this line before electricity. The ordinary press still handles special materials and single pieces.",
+    "steps": [
+      {"title": "Leave a drive aisle", "item": "jugcraft:batch_metal_press", "read": "book/Starter workshop/Run a batch press", "text": "Reserve three across, two deep and three high. Face into that space. Place the press at the front left. Leave room on your left for the drive beside the brass socket."},
+      {"title": "Make a die", "item": "jugcraft:plate_die", "read": "map/workshop_bench", "text": "Hammer two steel plates, four clay balls and sand into an unfired die on a Workshop Bench. Fire it for 20 seconds in the Small Ceramic Kiln. The finished die lasts."},
+      {"title": "Connect a crank", "item": "jugcraft:iron_shaft", "read": "book/Power/Iron Shaft", "text": "Run a shaft out from the lower left socket. Aim a crank into it. Supply 16 KE per working tick. Try a motor later. A blocked output stops the drive request."},
+      {"title": "Try three shapes", "item": "jugcraft:steel_shaft_blank", "read": "book/Starter workshop/Run a batch press", "text": "Press four ingots into four plates. Try four steel ingots with a rod die for four shaft blanks, or seven with a beam die for six beams. Feed above and collect below."}
     ]
   },
   {

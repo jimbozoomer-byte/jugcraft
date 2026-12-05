@@ -40,3 +40,15 @@ Open **Field Guide → Workshop → Steel casting**. This optional branch skips 
 Loss of air, an obstructed output or an incomplete or partly unloaded foundry pauses the job. Restore the condition or cancel to recover reserved steel. Spent heat stays spent. To change products, stop feeding steel, finish or cancel the batch, clear the output, then switch the mould and job. Hoppers leave both fittings in place.
 
 OpenAI Codex (GPT-6) authored the basin, relief patterns and original cuboids in `tools/steel_casting.py` using the existing Jugcraft furnace surfaces. The normal starter workshop generator writes them. `CastingGameTests` covers shaping, firing, restart data, loss of support, refunds, drive direction and yields. `CastingReview` exercises paging and both drives on the client.
+
+
+## Press batches
+
+The **Batch Metal Press** works independently of the casting basin. Choose it for repeated orders or surplus shaft power. Use the ordinary press for single ingots or specialist recipes. Open **Field Guide → Workshop → Batch press** or read **Starter workshop** in the Engineer’s Handbook.
+
+* Craft with a piston between two steel gears on top, a steel plate at either side of the middle row and an iron shaft between two steel blocks below.
+* Stand at the front left of a clear 3 wide × 2 deep × 3 high space. Place facing into it. Connect the brass socket on your left at floor level. A hand crank supplies the full 16 KE per tick. Weaker feeds can combine. Later try a motor. The probe reads the socket and clutch without sending power.
+* Hammer two steel plates, four clay balls and sand into the desired unfired die at a Workshop Bench. Fire it for 20 seconds in a Small Ceramic Kiln. Select the press job and fit the matching die. Feed above and extract below. A blocked output stops work. The die stays locked during the batch. Cancel to reclaim reserved stock if there is space.
+* A plate die turns four matching ingots into four plates in five seconds. It supports iron, copper, tin, zinc, lead, nickel, brass, bronze, steel, aluminum, aluminum magnesium, invar, stainless steel, titanium, tungsten and thallite. The rod die makes four existing steel shaft blanks from four steel ingots in six seconds. The beam die makes six I-beams from seven steel ingots in nine seconds. Times assume continuous power and 20 ticks per second.
+
+OpenAI Codex (GPT-6) authored the frame, dies, moving wheel and ram with the existing Jugcraft furnace palette. Run `python tools/batch_press.py --check` for the shell, collision, icon and motion. The regular material generator owns recipes and die items. `BatchPressGameTests` covers yields, firing, all orientations, partial work, overload, refunds, dismantling and a physical shaft. `BatchPressReview` checks motion on both parts and captures the controls.

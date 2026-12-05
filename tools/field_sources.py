@@ -195,6 +195,22 @@ def casting(rows):
         ["steel_gear", "steel_shaft_blank", "steel_i_beam"], "casting_basin")
 
 
+def pressing(rows):
+    from batch_press import METALS
+    add(rows, "Workshop", "Build a batch press", "Craft with two gears, two plates and two blocks of steel, a piston "
+        "and an iron shaft. Place at the front left of a clear three wide, two deep, three high space.",
+        ["batch_metal_press"], "steel_gear")
+    add(rows, "Workshop", "Shape a die", "Choose the matching unfired die at a Workshop Bench. Use a hammer, "
+        "two steel plates, four clay balls and one sand. Fire the blank in a Small Ceramic Kiln for 20 seconds.",
+        [prefix + kind + "_die" for prefix in ("", "green_") for kind in ("plate", "rod", "beam")], "small_ceramic_kiln")
+    add(rows, "Workshop", "Run a batch press", "A crank can drive the lower left socket through a shaft. Supply 16 KE per tick. "
+        "Use the plate die for four at a time, the rod die for steel shaft blanks or the beam die for I-beams.",
+        [m + "_plate" for m in METALS] + ["steel_i_beam", "steel_shaft_blank"], "batch_metal_press")
+    add(rows, "Workshop", "Hammer your first plates", "Choose the plate at a Workshop Bench. Fit a workshop hammer and "
+        "one matching ingot. Press Start Work and keep the window open. Use the arrows to see the rest of the jobs.",
+        [m + "_plate" for m in ("iron", "copper", "tin", "zinc", "lead", "bronze", "brass", "steel")], "workshop_bench")
+
+
 def build():
     rows = []
     ores(rows)
@@ -202,6 +218,7 @@ def build():
     seasons(rows)
     basics(rows)
     casting(rows)
+    pressing(rows)
     return json.dumps(rows, ensure_ascii=False, indent=2) + "\n"
 
 

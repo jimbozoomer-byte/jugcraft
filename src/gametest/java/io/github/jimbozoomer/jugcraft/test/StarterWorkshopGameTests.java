@@ -129,12 +129,13 @@ public class StarterWorkshopGameTests {
         var original=Set.of("iron_plate","copper_plate","tin_plate","zinc_plate","lead_plate","bronze_plate","brass_plate","steel_plate","copper_wire","basic_circuit","basic_circuit_raw","basic_circuit_wired","basic_circuit_soldered");
         var sanding=Set.of("sands_smooth_sandstone","sands_smooth_red_sandstone");
         var approved=new HashSet<String>(original); approved.addAll(sanding);
-        var blanks=Set.of("casting_green_gear_mould","casting_green_shaft_mould","casting_green_beam_mould","casting_green_fireclay_lining");
+        var blanks=Set.of("casting_green_gear_mould","casting_green_shaft_mould","casting_green_beam_mould","casting_green_fireclay_lining",
+                "die_green_plate_die","die_green_rod_die","die_green_beam_die");
         approved.addAll(blanks);
         var actual=new HashSet<String>();
         for(var entry:be.catalog().entries()) actual.add(entry.id().getPath().substring("starter_workshop/".length()));
-        h.assertTrue(actual.equals(approved) && be.catalog().entries().size()==19,
-            "Thirteen manufacturing choices, two sanding operations and four casting blanks");
+        h.assertTrue(actual.equals(approved) && be.catalog().entries().size()==22,
+            "Thirteen manufacturing choices, two sanding operations and seven tooling blanks");
         for (var entry:be.catalog().entries()) {
             var r=entry.recipe(); be.select(entry.id()); be.setItem(5,ItemStack.EMPTY);
             String name=entry.id().getPath().substring("starter_workshop/".length());
@@ -189,7 +190,7 @@ public class StarterWorkshopGameTests {
         var be=place(h,1); be.setItem(4,new ItemStack(Items.COAL));
         int paid=0;
         for(var entry:be.catalog().entries()) {
-            if(entry.id().getPath().startsWith("starter_workshop/casting_"))continue; // Separate fuel account in CastingGameTests.
+            if(entry.id().getPath().matches("starter_workshop/(casting|die)_.*"))continue; // Separate fuel accounts in the tooling tests.
             var r=entry.recipe(); be.select(entry.id()); var part=r.parts().getFirst();
             be.setItem(0,new ItemStack(part.ingredient().items().findFirst().orElseThrow(),part.count())); be.setItem(5,ItemStack.EMPTY);
             tick(h,be,null,r.time()); paid+=r.time();

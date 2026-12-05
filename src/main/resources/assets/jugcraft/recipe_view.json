@@ -23073,6 +23073,90 @@
           "tool": "jugcraft:workshop_hammer",
           "retained_inputs": [],
           "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "#c:plates/steel",
+              2
+            ],
+            [
+              "minecraft:clay_ball",
+              4
+            ],
+            [
+              "minecraft:sand",
+              1
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:green_plate_die",
+              1
+            ]
+          ],
+          "ticks": 120,
+          "tool": "jugcraft:workshop_hammer",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "#c:plates/steel",
+              2
+            ],
+            [
+              "minecraft:clay_ball",
+              4
+            ],
+            [
+              "minecraft:sand",
+              1
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:green_rod_die",
+              1
+            ]
+          ],
+          "ticks": 120,
+          "tool": "jugcraft:workshop_hammer",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "#c:plates/steel",
+              2
+            ],
+            [
+              "minecraft:clay_ball",
+              4
+            ],
+            [
+              "minecraft:sand",
+              1
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:green_beam_die",
+              1
+            ]
+          ],
+          "ticks": 120,
+          "tool": "jugcraft:workshop_hammer",
+          "retained_inputs": [],
+          "energy_per_tick": 0
         }
       ]
     },
@@ -23216,6 +23300,66 @@
             ]
           ],
           "ticks": 300,
+          "tool": "",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "jugcraft:green_plate_die",
+              1
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:plate_die",
+              1
+            ]
+          ],
+          "ticks": 400,
+          "tool": "",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "jugcraft:green_rod_die",
+              1
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:rod_die",
+              1
+            ]
+          ],
+          "ticks": 400,
+          "tool": "",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "jugcraft:green_beam_die",
+              1
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:beam_die",
+              1
+            ]
+          ],
+          "ticks": 400,
           "tool": "",
           "retained_inputs": [],
           "energy_per_tick": 0
@@ -23488,6 +23632,372 @@
             2,
             3
           ],
+          "energy_per_tick": 0
+        }
+      ]
+    },
+    {
+      "block": "jugcraft:batch_metal_press",
+      "type": "starter_batch_metal_press",
+      "recipes": [
+        {
+          "items": [
+            [
+              "minecraft:iron_ingot",
+              4
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:iron_plate",
+              4
+            ]
+          ],
+          "ticks": 100,
+          "tool": "jugcraft:plate_die",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "minecraft:copper_ingot",
+              4
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:copper_plate",
+              4
+            ]
+          ],
+          "ticks": 100,
+          "tool": "jugcraft:plate_die",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "jugcraft:tin_ingot",
+              4
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:tin_plate",
+              4
+            ]
+          ],
+          "ticks": 100,
+          "tool": "jugcraft:plate_die",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "jugcraft:zinc_ingot",
+              4
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:zinc_plate",
+              4
+            ]
+          ],
+          "ticks": 100,
+          "tool": "jugcraft:plate_die",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "jugcraft:lead_ingot",
+              4
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:lead_plate",
+              4
+            ]
+          ],
+          "ticks": 100,
+          "tool": "jugcraft:plate_die",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "jugcraft:nickel_ingot",
+              4
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:nickel_plate",
+              4
+            ]
+          ],
+          "ticks": 100,
+          "tool": "jugcraft:plate_die",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "jugcraft:brass_ingot",
+              4
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:brass_plate",
+              4
+            ]
+          ],
+          "ticks": 100,
+          "tool": "jugcraft:plate_die",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "jugcraft:bronze_ingot",
+              4
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:bronze_plate",
+              4
+            ]
+          ],
+          "ticks": 100,
+          "tool": "jugcraft:plate_die",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "jugcraft:steel_ingot",
+              4
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:steel_plate",
+              4
+            ]
+          ],
+          "ticks": 100,
+          "tool": "jugcraft:plate_die",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "jugcraft:aluminum_ingot",
+              4
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:aluminum_plate",
+              4
+            ]
+          ],
+          "ticks": 100,
+          "tool": "jugcraft:plate_die",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "jugcraft:aluminum_magnesium_ingot",
+              4
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:aluminum_magnesium_plate",
+              4
+            ]
+          ],
+          "ticks": 100,
+          "tool": "jugcraft:plate_die",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "jugcraft:invar_ingot",
+              4
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:invar_plate",
+              4
+            ]
+          ],
+          "ticks": 100,
+          "tool": "jugcraft:plate_die",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "jugcraft:stainless_steel_ingot",
+              4
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:stainless_steel_plate",
+              4
+            ]
+          ],
+          "ticks": 100,
+          "tool": "jugcraft:plate_die",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "jugcraft:titanium_ingot",
+              4
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:titanium_plate",
+              4
+            ]
+          ],
+          "ticks": 100,
+          "tool": "jugcraft:plate_die",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "jugcraft:tungsten_ingot",
+              4
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:tungsten_plate",
+              4
+            ]
+          ],
+          "ticks": 100,
+          "tool": "jugcraft:plate_die",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "jugcraft:thallite_ingot",
+              4
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:thallite_plate",
+              4
+            ]
+          ],
+          "ticks": 100,
+          "tool": "jugcraft:plate_die",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "#c:ingots/steel",
+              4
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:steel_shaft_blank",
+              4
+            ]
+          ],
+          "ticks": 120,
+          "tool": "jugcraft:rod_die",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "#c:ingots/steel",
+              7
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:steel_i_beam",
+              6
+            ]
+          ],
+          "ticks": 180,
+          "tool": "jugcraft:beam_die",
+          "retained_inputs": [],
           "energy_per_tick": 0
         }
       ]

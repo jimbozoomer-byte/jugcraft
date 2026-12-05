@@ -22,7 +22,7 @@ public final class FactoryRoutes {
     public record Part(Role role, List<Identifier> choices, int amount, float chance, int tank, boolean more) {
         public boolean fluid() { return role==Role.FLUID || role==Role.RETAINED; }
     }
-    public enum Work { MACHINE, HAND, FUEL, BELLOWS, PASSIVE }
+    public enum Work { MACHINE, HAND, FUEL, BELLOWS, PASSIVE, SHAFT }
     public record Job(Identifier station, Identifier recipe, List<Part> in, List<Part> out,
                       int ticks, long draw, int lanes, int heat, int blade, Work work) {
         public Job(Identifier station, Identifier recipe, List<Part> in, List<Part> out,
@@ -98,7 +98,7 @@ public final class FactoryRoutes {
                     for(String fitting:List.of("fired_fireclay_lining","crucible_bellows","bulk_steel_foundry"))
                         in.add(new Part(Role.TOOL,List.of(io.github.jimbozoomer.jugcraft.Jugcraft.id(fitting)),1,1f,-1,false));
                 }
-                var work=r.highHeat()?Work.BELLOWS:r.station()==0?Work.HAND:r.heated()?Work.FUEL:Work.PASSIVE;
+                var work=r.station()==BatchPress.STATION?Work.SHAFT:r.highHeat()?Work.BELLOWS:r.station()==0?Work.HAND:r.heated()?Work.FUEL:Work.PASSIVE;
                 rows.add(new Job(BuiltInRegistries.BLOCK.getKey(JugcraftWorkshop.BLOCKS[r.station()]),id,in,
                         List.of(product(r.result().create(),1)),r.time(),0,1,0,0,work));
             } else if(recipe instanceof MachineRecipe r) {

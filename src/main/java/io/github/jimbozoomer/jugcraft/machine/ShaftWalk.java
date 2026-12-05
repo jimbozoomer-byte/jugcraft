@@ -75,7 +75,10 @@ public final class ShaftWalk {
         } else if(node instanceof KineticConsumer) {
             if(!loads.add(node))return;
             var face=b.out.getOpposite();
-            if(node instanceof FlywheelBlockEntity wheel) {
+            if(node instanceof io.github.jimbozoomer.jugcraft.workshop.BatchPressEntity press) {
+                if(face!=press.socket())say(path,State.STOP,"Wrong press side","Aim at the brass socket on the "+press.socket().getName()+" side of the controller.");
+                else say(path,State.CHECK,"Batch Metal Press","The clutch accepts up to 16 KE per working tick. Check the die, feed and output.");
+            } else if(node instanceof FlywheelBlockEntity wheel) {
                 if(face==s.getValue(FlywheelBlock.FACING))
                     say(path,State.STOP,"Flywheel reversed","The marked side sends rotation. Connect this shaft to any other side.");
                 else room(path,"Flywheel",FlywheelBlockEntity.CAPACITY-wheel.stored()," KE","Follow its marked output separately.");

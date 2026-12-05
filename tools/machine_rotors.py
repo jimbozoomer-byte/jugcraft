@@ -188,7 +188,8 @@ def export():
     import giant_models
     import industrial_forms
     import bulk_furnaces
-    out = bulk_furnaces.drives()
+    import batch_press
+    out = {**bulk_furnaces.drives(), **batch_press.drives()}
     for name, rotor in {**giant_models.ROTORS, **industrial_forms.ROTORS}.items():
         out[name] = {
             "block": rotor["block"], "axis": rotor["axis"], "center": [round(v, 4) for v in rotor["center"]],

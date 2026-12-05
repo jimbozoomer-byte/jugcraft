@@ -25,6 +25,7 @@ public final class WorkshopScreen extends AbstractContainerScreen<WorkshopMenu> 
     private Button work, cancel, earlier, later;
     private int page, lastSelection=-1;
     private static final int PER_PAGE=8, INK=0xFF302C25, GOLD=0xFFE6BB70;
+    private boolean pressStation() { return menu.catalog.station()==BatchPress.STATION; }
     private boolean casting() { return menu.catalog.station()==CastingBasin.STATION; }
     private boolean airStation() { return menu.catalog.station()==2 || casting(); }
     private final ArrayList<Button> recipes = new ArrayList<>();
@@ -114,6 +115,7 @@ public final class WorkshopScreen extends AbstractContainerScreen<WorkshopMenu> 
             for(var part:recipe.parts())part.ingredient().items().findFirst().ifPresent(item->
                 hint.append("\n"+part.count()+" × ").append(new net.minecraft.world.item.ItemStack(item).getHoverName()));
             if(!recipe.toolStack().isEmpty())hint.append("\nKeep ").append(recipe.toolStack().getHoverName());
+            if(pressStation())hint.append("\n16 KE/t through the left socket");
             if(recipe.heated())hint.append(recipe.highHeat()?"\nFuel and bellows":"\nHeating fuel");
             setTooltip(Tooltip.create(hint));
         }
@@ -170,6 +172,13 @@ public final class WorkshopScreen extends AbstractContainerScreen<WorkshopMenu> 
             var tool=r.toolStack();
             if (!tool.isEmpty()) preview(g,tool,x+212,y+34,mx,my);
             g.text(font,"→",x+237,y+39,INK,false);
+            if(pressStation()) {
+                String[] help={"SHAFT INPUT","Drive the brass socket","on the lower left."};
+                for(int i=0;i<help.length;i++)g.text(font,help[i],x+161,y+79+i*10,i==0?0xFF625035:INK,false);
+                int drive=menu.data(4)==0?BatchPressEntity.COST:menu.data(8);
+                g.fill(x+162,y+109,x+282,y+112,0xFF736754);
+                g.fill(x+162,y+109,x+162+120*drive/BatchPressEntity.COST,y+112,0xFF268578);
+            }
             if(casting()) {
                 String heat=menu.data(4)==0?"Pouring":menu.data(4)==11?"Needs air":"Waiting";
                 g.text(font,heat,x+234,y+91,INK,false);
@@ -183,10 +192,14 @@ public final class WorkshopScreen extends AbstractContainerScreen<WorkshopMenu> 
         g.text(font,header,127,24,INK,false);
         String time=(menu.data(1)+19)/20+" s";
         g.text(font,time,283-font.width(time),24,INK,false);
-        g.text(font,Component.translatable("screen.jugcraft.workshop.heat",menu.heat()/20),171,76,INK,false);
+        if(!pressStation())g.text(font,Component.translatable("screen.jugcraft.workshop.heat",menu.heat()/20),171,76,INK,false);
+        else {
+            g.text(font,"Die",132,106,INK,false);
+            g.text(font,"16 KE/t",247,79,INK,false);
+        }
         String message=Component.translatable("screen.jugcraft.workshop.status."+status).getString();
         g.text(font,BookArt.fit(font,message,169),122,122,status==0?0xFF285440:0xFF773D28,false);
-        g.text(font,"Fuel",171,106,INK,false);
+        if(!pressStation())g.text(font,"Fuel",171,106,INK,false);
         if(casting()) {
             g.text(font,"Mould",131,106,INK,false);
             g.text(font,"Lining",206,106,INK,false);

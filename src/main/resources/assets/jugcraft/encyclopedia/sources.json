@@ -1305,5 +1305,74 @@
     ],
     "icon": "jugcraft:casting_basin",
     "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Build a batch press",
+    "note": "Craft with two gears, two plates and two blocks of steel, a piston and an iron shaft. Place at the front left of a clear three wide, two deep, three high space.",
+    "items": [
+      "jugcraft:batch_metal_press"
+    ],
+    "icon": "jugcraft:steel_gear",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Shape a die",
+    "note": "Choose the matching unfired die at a Workshop Bench. Use a hammer, two steel plates, four clay balls and one sand. Fire the blank in a Small Ceramic Kiln for 20 seconds.",
+    "items": [
+      "jugcraft:beam_die",
+      "jugcraft:green_beam_die",
+      "jugcraft:green_plate_die",
+      "jugcraft:green_rod_die",
+      "jugcraft:plate_die",
+      "jugcraft:rod_die"
+    ],
+    "icon": "jugcraft:small_ceramic_kiln",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Run a batch press",
+    "note": "A crank can drive the lower left socket through a shaft. Supply 16 KE per tick. Use the plate die for four at a time, the rod die for steel shaft blanks or the beam die for I-beams.",
+    "items": [
+      "jugcraft:aluminum_magnesium_plate",
+      "jugcraft:aluminum_plate",
+      "jugcraft:brass_plate",
+      "jugcraft:bronze_plate",
+      "jugcraft:copper_plate",
+      "jugcraft:invar_plate",
+      "jugcraft:iron_plate",
+      "jugcraft:lead_plate",
+      "jugcraft:nickel_plate",
+      "jugcraft:stainless_steel_plate",
+      "jugcraft:steel_i_beam",
+      "jugcraft:steel_plate",
+      "jugcraft:steel_shaft_blank",
+      "jugcraft:thallite_plate",
+      "jugcraft:tin_plate",
+      "jugcraft:titanium_plate",
+      "jugcraft:tungsten_plate",
+      "jugcraft:zinc_plate"
+    ],
+    "icon": "jugcraft:batch_metal_press",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Hammer your first plates",
+    "note": "Choose the plate at a Workshop Bench. Fit a workshop hammer and one matching ingot. Press Start Work and keep the window open. Use the arrows to see the rest of the jobs.",
+    "items": [
+      "jugcraft:brass_plate",
+      "jugcraft:bronze_plate",
+      "jugcraft:copper_plate",
+      "jugcraft:iron_plate",
+      "jugcraft:lead_plate",
+      "jugcraft:steel_plate",
+      "jugcraft:tin_plate",
+      "jugcraft:zinc_plate"
+    ],
+    "icon": "jugcraft:workshop_bench",
+    "band": null
   }
 ]

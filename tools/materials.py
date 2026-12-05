@@ -511,7 +511,8 @@ def feature_of(entry_id):
     if entry_id in industrial_forms.blocks():
         return "machines"
     import steel_casting
-    if entry_id in steel_casting.NAMES:
+    import batch_press
+    if entry_id in steel_casting.NAMES or entry_id in batch_press.NAMES:
         return "machines"
     if entry_id == "cursed_mirror":
         return "agriculture"
