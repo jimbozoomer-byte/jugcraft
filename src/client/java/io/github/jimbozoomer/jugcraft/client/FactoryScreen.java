@@ -25,7 +25,35 @@ public final class FactoryScreen extends FactoryPage {
     private static FactoryNetwork.Index snapshot;
     private static FactoryBook shared;
     private static String language="";
-    private static FactoryPlan saved;
+    private static FactoryPlan saved,construction;
+    private FactoryPlan.Order pending;
+
+    static FactoryScreen construction(FactoryPlan.Order order,Runnable close) {
+        var screen=new FactoryScreen(null,null,close);
+        screen.pending=order;
+        return screen;
+    }
+    private void showOrder() {
+        var next=pending;
+        pending=null;
+        if(next.goals().size()>192) {
+            book=null;
+            message="Over 192 supplies. Split the building list into smaller sections.";
+            refresh();
+            return;
+        }
+        if(construction!=null && !construction.order.equals(next)) {
+            minecraft.gui.setScreen(new net.minecraft.client.gui.screens.ConfirmScreen(replace->{
+                if(replace || construction==null)construction=new FactoryPlan(book,next);
+                minecraft.gui.setScreen(new FactoryPlanScreen(this,construction));
+            },Component.literal("Update the building order?"),
+                    Component.literal("Your list or pack changed. Starting from the new missing supplies clears the previous building order's routes and stock assignments. The Field Guide list stays intact."),
+                    Component.literal("Use new list"),Component.literal("Keep old order")));
+        } else {
+            if(construction==null)construction=new FactoryPlan(book,next);
+            minecraft.gui.setScreen(new FactoryPlanScreen(this,construction));
+        }
+    }
     private Key plan,resume,map,output;
     private io.github.jimbozoomer.jugcraft.machine.MachineBlock mapped;
     private boolean replacing;
@@ -59,17 +87,17 @@ public final class FactoryScreen extends FactoryPage {
     public static void register() {
         FactoryOutputScreen.register();
         ClientPlayConnectionEvents.DISCONNECT.register((c,mc)->{
-            generation=0; snapshot=null; shared=null; saved=null;
+            generation=0; snapshot=null; shared=null; saved=construction=null;
         });
         ClientPlayNetworking.registerGlobalReceiver(FactoryNetwork.Reply.TYPE,(p,c)->{
             if(p.bytes().length>0) {
                 try {
                     snapshot=FactoryNetwork.decode(p.bytes());
-                    saved=null;
+                    saved=construction=null;
                     generation=p.generation();
                     shared=null;
                 } catch(RuntimeException ex) {
-                    generation=0; snapshot=null; shared=null; saved=null;
+                    generation=0; snapshot=null; shared=null; saved=construction=null;
                 }
             }
             if(c.client().gui.screen() instanceof FactoryScreen screen)screen.receive(p.generation());
@@ -87,6 +115,7 @@ public final class FactoryScreen extends FactoryPage {
         book=shared;
         message="";
         refresh();
+        if(pending!=null)showOrder();
     }
 
     @Override public void onClose() { close.run(); }

@@ -27,4 +27,4 @@ Use the same drawing in the guide, machine panel and probe. In the pump panel pu
 
 * **Shift change.** A tank comparator drives the existing coloured lamps and bell. Add a two-threshold relay only if existing controls cannot hold a low-stock warning steady through a batch.
 * **Maintenance walk.** Pin a route through the actual installed sockets. A station highlights when a neighbour cannot accept its current product. Show an unknown state across unloaded or protected boundaries.
-* **Construction orders.** Send a Field Guide building list to the supply planner. Credit completed surplus only after its producing step. Let the player choose which branch uses stored stock before calculating remaining whole batches. Keep it a worksheet until inventory reservations are explicit.
+* **Construction orders** are [implemented](../features/factory-lines.md#start-from-a-field-guide-build-list). They remain a worksheet. No inventory reservations are implied.

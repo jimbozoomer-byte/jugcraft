@@ -15,6 +15,11 @@ public final class BuildListClientTests implements FabricClientGameTest {
                 .orElseThrow(() -> new AssertionError("Missing button " + text + " on " + mc.gui.screen()))
                 .onPress(new MouseButtonInfo(0, 0)));
     }
+    private void openFactory(ClientGameTestContext c) {
+        c.runOnClient(mc->mc.gui.screen().children().stream().filter(Button.class::isInstance).map(Button.class::cast)
+                .filter(b->b.visible && b.active && b.getMessage().getString().startsWith("Factory"))
+                .findFirst().orElseThrow().onPress(new MouseButtonInfo(0,0)));
+    }
     private void await(ClientGameTestContext c, String text) {
         c.waitFor(mc -> mc.gui.screen().children().stream().anyMatch(w -> w instanceof Button b
                 && b.visible && b.active && b.getMessage().getString().equals(text)));
@@ -74,6 +79,18 @@ public final class BuildListClientTests implements FabricClientGameTest {
             press(c,"Grid");
             shot(c,"grid");
             press(c,"Parts");
+            openFactory(c);
+            c.waitForScreen(FactoryPlanScreen.class);
+            press(c,"Use stock");
+            c.waitForScreen(FactoryStockScreen.class);
+            find(c,"2");
+            press(c,"Use available");
+            shot(c,"assign");
+            press(c,"Apply");
+            press(c,"Balance");
+            shot(c,"balance");
+            press(c,"Back");
+            c.waitForScreen(BuildListScreen.class);
             press(c,"Pin supplies");
             shot(c,"nested");
             close(c);
@@ -83,6 +100,17 @@ public final class BuildListClientTests implements FabricClientGameTest {
             shot(c,"hud");
             open(c);
             label(c,"Need 2  ");
+            openFactory(c);
+            c.waitForScreen(net.minecraft.client.gui.screens.ConfirmScreen.class);
+            press(c,"Keep old order");
+            c.waitForScreen(FactoryPlanScreen.class);
+            press(c,"Back");
+            openFactory(c);
+            c.waitForScreen(net.minecraft.client.gui.screens.ConfirmScreen.class);
+            press(c,"Use new list");
+            c.waitForScreen(FactoryPlanScreen.class);
+            shot(c,"new_order");
+            press(c,"Back");
             host.runCommand("give @p minecraft:birch_planks 6");
             label(c,"Ready  ");
             shot(c,"packed");

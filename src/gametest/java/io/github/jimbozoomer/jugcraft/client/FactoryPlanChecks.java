@@ -37,5 +37,65 @@ public final class FactoryPlanChecks {
         if(!p.sources(p.bill().rows().get(2)).isEmpty())throw new AssertionError("Recurring job");
         p.choose(p.bill().rows().getFirst(),null);
         if(p.bill().order().size()!=1 || p.bill().supplies().size()!=3)throw new AssertionError("Old branch still counted");
+        sharedStock();
+        alternatives();
+    }
+
+    private static void sharedStock() {
+        var ore=item("raw_iron",1);
+        var plate=item("iron_ingot",3);
+        var chip=item("iron_nugget",2);
+        var chance=new Part(Role.ITEM,item("gold_ingot",1).choices(),2,.25f,-1,false);
+        var press=new Job(Jugcraft.id("metal_press"),Jugcraft.id("salvage"),List.of(ore),List.of(plate,chip,chance),20,5,1,0,0);
+        var book=new FactoryBook(new FactoryNetwork.Index(List.of(press),false));
+        var p=new FactoryPlan(book,new FactoryPlan.Order("Shed",List.of(new FactoryPlan.Goal(plate,5),
+                new FactoryPlan.Goal(chip,3),new FactoryPlan.Goal(plate,2),new FactoryPlan.Goal(chance,1))));
+        var r=p.bill().rows().getFirst();
+        p.choose(r,p.sources(r).getFirst());
+        var b=p.bill();
+        if(b.order().size()!=1 || b.rows().get(2).reused()!=3 || b.rows().get(3).reused()!=1 ||
+                b.rows().get(4).reused()!=0 || b.surplus().size()!=1)throw new AssertionError("Only earlier certain surplus");
+        p.earlier(b.rows().get(2));
+        b=p.bill();
+        if(b.rows().getFirst().reused()!=0 || !b.surplus().containsValue(4L))throw new AssertionError("No borrowing from the future");
+        var either=new Part(Role.ITEM,List.of(chip.choices().getFirst(),plate.choices().getFirst()),1,1,-1,false);
+        var alt=new FactoryPlan(book,new FactoryPlan.Order("Choices",List.of(new FactoryPlan.Goal(plate,3),new FactoryPlan.Goal(either,2))));
+        var head=alt.bill().rows().getFirst();
+        alt.choose(head,alt.sources(head).getFirst());
+        if(alt.bill().rows().getLast().reused()!=0)throw new AssertionError("Never assume which variant the builder wants");
+        alt.assign(alt.bill().rows().getLast(),chip.choices().getFirst(),0,0,true);
+        if(alt.bill().rows().getLast().reused()!=2)throw new AssertionError("Use exact earlier product without stock");
+        var last=b.rows().get(3);
+        var id=plate.choices().getFirst();
+        p.assign(last,id,3,2);
+        var prior=p.bill();
+        try {
+            p.assign(prior.rows().get(1),id,3,2);
+            throw new AssertionError("Counted same store twice");
+        } catch(IllegalArgumentException expected) {
+            if(p.bill()!=prior)throw new AssertionError("Rejected edit changed bill");
+        }
+        p.assign(prior.rows().get(1),id,4,2);
+        b=p.bill();
+        if(b.order().getFirst().runs()!=1 || b.energy()!=100 || !b.used().containsValue(4L))throw new AssertionError("Reduce before rounding");
+        p.assign(b.rows().get(1),id,7,5);
+        if(!p.bill().order().isEmpty() || p.bill().energy()!=0 || !p.bill().surplus().isEmpty())throw new AssertionError("Covered branch still ran");
+        p.assign(p.bill().rows().get(1),id,7,0);
+        if(p.bill().order().getFirst().runs()!=2)throw new AssertionError("Release restores source");
+    }
+
+    private static void alternatives() {
+        var iron=item("iron_ingot",1);
+        var gold=item("gold_ingot",1);
+        var id=gold.choices().getFirst();
+        var either=new Part(Role.ITEM,List.of(iron.choices().getFirst(),id),1,1,-1,false);
+        var fluid=new Part(Role.FLUID,List.of(id),1,1,0,false);
+        var book=new FactoryBook(new FactoryNetwork.Index(List.of(),false));
+        var p=new FactoryPlan(book,new FactoryPlan.Order("Mix",List.of(new FactoryPlan.Goal(either,8),new FactoryPlan.Goal(fluid,20))));
+        p.assign(p.bill().rows().getFirst(),id,10,4);
+        p.assign(p.bill().rows().getLast(),id,20,20);
+        var b=p.bill();
+        if(b.used().size()!=2 || b.supplies().size()!=1 || !b.supplies().keySet().iterator().next().choices().equals(List.of(id)))
+            throw new AssertionError("Keep item and fluid separate. Finish a partly covered stack with the selected material.");
     }
 }

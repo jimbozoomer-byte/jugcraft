@@ -109,7 +109,7 @@ public final class BuildListScreen extends Screen {
     private Recipe selected;
     private List<Recipe> matches=List.of();
     private EditBox search,goal;
-    private Row layoutButton;
+    private Row layoutButton,factory;
     private final List<Row> rows=new ArrayList<>(),supplies=new ArrayList<>(),grid=new ArrayList<>();
     private Row primary,alternate,prev,next,less,more,minus,plus,eight,mode,hand,forget;
     private Result displayed;
@@ -169,6 +169,22 @@ public final class BuildListScreen extends Screen {
         syncing=false;
     }
 
+    private void sendToFactory() {
+        project.refresh(minecraft);
+        if(project.root==null || project.result==null)return;
+        var goals=new ArrayList<FactoryPlan.Goal>();
+        for(var line:project.result.shopping()) {
+            if(line.missing()<=0)continue;
+            var ids=line.choice().items().stream().map(net.minecraft.core.registries.BuiltInRegistries.ITEM::getKey).toList();
+            var part=new io.github.jimbozoomer.jugcraft.machine.FactoryRoutes.Part(
+                    io.github.jimbozoomer.jugcraft.machine.FactoryRoutes.Role.ITEM,ids,1,1,-1,false);
+            goals.add(new FactoryPlan.Goal(part,line.missing()));
+        }
+        if(goals.isEmpty())return;
+        var order=new FactoryPlan.Order(project.target+" × "+project.root.recipe.title(),goals);
+        minecraft.gui.setScreen(FactoryScreen.construction(order,()->minecraft.gui.setScreen(this)));
+    }
+
     @Override protected void init() {
         if(minecraft.player==null)return;
         project.refresh(minecraft);
@@ -199,7 +215,10 @@ public final class BuildListScreen extends Screen {
                 project.root=null; project.pinned=false; project.calculate();
                 branch=null; confirmClear=false; browse(null);
             });
-            primary=row(r,foot,span,18,()->{confirmClear=false;project.pinned=!project.pinned;update();});
+            int factoryWidth=span<180?43:85;
+            primary=row(r,foot,span-factoryWidth-3,18,()->{confirmClear=false;project.pinned=!project.pinned;update();});
+            factory=row(r+span-factoryWidth,foot,factoryWidth,18,this::sendToFactory)
+                    .label(span<180?"Factory":"Factory order","Plan machine sources for missing supplies. Your pack is already counted.");
             alternate=row(l+span/2,foot,span-span/2,18,()->{
                 if(branch.parent==null)browse(null);
                 else {
@@ -362,6 +381,7 @@ public final class BuildListScreen extends Screen {
                     b.detail=line.covered()+" / "+line.required()+" covered";
                 }
             }
+            factory.active=shopping.stream().anyMatch(q->q.missing()>0);
             primary.label(project.pinned?"Unpin supplies":"Pin supplies","Show up to three missing materials while playing");
             alternate.label(branch.parent==null?"Browse":"Gather",branch.parent==null?"Find another recipe":"Remove this branch and gather its result instead");
         } else {

@@ -17,9 +17,20 @@ Open **Factory lines** from a machine, starter workshop, formed installation or 
 
 Pick 1, 4, 16 or 64 batches. **Plan** starts a worksheet. Select an ingredient on the left, then a supplier on the right. The worksheet rounds up to whole batches and exposes that supplier's inputs. Keep expanding or leave any part on **Gather**. **Run order** starts with the earliest dependency. **Copy list** copies a text version on request. **Resume** reopens this session's plan from another station. A new server recipe snapshot or disconnect clears it.
 
-- Counts are gross supplies. Each branch budgets its own inputs. Check storage and reuse the displayed spare stock yourself. Alternatives are choices. A recipe with a bonus roll appears in search, but the worksheet only credits guaranteed products.
+- **Use stock** assigns a share of your own stored material to the selected input. Enter the total available across the plan and the amount for this input. Use available fills the latter up to the remaining total. Release sets it to zero. Apply saves the edit. If you try to allocate the same stock twice the old plan stays intact.
+- The planner deducts assigned stock and earlier guaranteed surplus before rounding batches up. A step can use leftover output or a guaranteed side product only after the producing step completes. **Earlier** moves an entire branch ahead of the preceding sibling. The planner recalculates downstream counts. Bonus rolls never pay a requirement.
+- For interchangeable ingredients, choose a producer or select **Exact only** in the stock panel to use one particular variant. An assignment also fixes the variant so the rest of the stack will match. To reopen the choice, release the assignment, select Any match and switch the source to Gather this. Item and fluid stores stay separate.
+- **Gather** totals the remaining shortages. **Balance** lists assigned versus available material and leftover production. **Copy list** includes allocation by step. Stocks and choices are worksheet estimates. Check physical access, item condition and the right fluid grade.
 - Time and JE assume sequential base batches on one lane. Reserve tools and retained tank stock once per step. Allow for wear, fuel, startup, upgrades, availability and pauses. The worksheet never moves inventory or queues production.
 - The index covers standard single and multi-input recipes, ordinary electric smelting, fluid jobs, formed recipes and the three starter stations. Special simulations, generation and world gathering can have no rows. Use the ordinary Field Guide or Build list for crafting. Reopen after a data reload. Large custom packs may hit the transfer limit. The panel reports an incomplete index.
+
+### Start from a Field Guide build list
+
+Set a building goal in **Build list** and expand the crafting steps you want to do by hand. Choose **Factory order** next to the pin button (**Factory** on narrow screens). It copies each missing material and its acceptable variants. A fully covered list needs no order. The pack has already been counted. Enter only additional storage here. The order leaves the original list, its pin and the separate machine worksheet alone.
+
+Ten ladders take four crafting batches and 28 sticks. Expand sticks into planks, then planks into logs. With two of four logs already covered, send the two remaining logs to the factory worksheet. Choose a machine source or assign logs from storage. Back returns to the book. Reopening an unchanged order resumes it. If the shortages changed you can keep the old snapshot or replace it. Both worksheets are local to the current recipe session. Split a tree larger than 192 inputs. Repeated jobs on the current path and paths deeper than twelve inputs are excluded.
+
+BuildListClientTests exercises transfer, pack credit, assignments and both replacement choices. FactoryPlanChecks covers ordering, repeated material, change rollback, separate units, exact alternatives and guaranteed co-products. FactoryClientTests runs it with real menus.
 
 ## Choose between overlapping products
 

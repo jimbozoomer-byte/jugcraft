@@ -6150,6 +6150,24 @@
           ]
         },
         {
+          "title": "From a build list",
+          "icon": "jugcraft:metal_press",
+          "text": [
+            "In the Field Guide build a list, then choose Factory order. The order brings over missing supplies. It already credits your pack. A separate machine plan stays available through Resume.",
+            "Select a material. Use stock assigns part of your extra storage to this input. Enter the total you own once, then choose how much this branch can use. Apply saves the estimate. No items move.",
+            "If the pack or list changes, reopen Factory order. You can keep the old worksheet or start over from the new shortages."
+          ]
+        },
+        {
+          "title": "Use earlier leftovers",
+          "icon": "jugcraft:wire_drawer",
+          "text": [
+            "Suppose a step makes three plates and you need two. A later step can use the spare. Earlier moves the selected branch ahead of its neighbor so you control which step gets first choice.",
+            "Only guaranteed output counts. For interchangeable materials, select a source or pick Exact only in Use stock to draw that variant. Tools and retained liquid stay set aside.",
+            "Gather lists the shortfall. Balance shows how much of each store was used and what extra production remains. Run order starts with dependencies."
+          ]
+        },
+        {
           "title": "Reuse a machine",
           "icon": "jugcraft:pulverizer",
           "text": [

@@ -1275,6 +1275,14 @@ def build():
                 "Use cable to move charge and a shaft to move rotation. A furnace accepts both. Convert only where a machine or an existing line needs the other kind.",
                 "A full copper motor stroke costs 128 JE for 96 KE. A copper dynamo turns that back into just 72 JE. Put a shaft between them to stop the dynamo feeding its own motor. The probe warns about this loop where the two touch.",
                 "Try Loss bench to see four conversions in series. Keep redstone away from heat machines. Switch on just the workshop dynamo. Its rear takes shaft work and its front sends charge."]},
+            {"title": "From a build list", "icon": f"{MOD}:metal_press", "text": [
+                "In the Field Guide build a list, then choose Factory order. The order brings over missing supplies. It already credits your pack. A separate machine plan stays available through Resume.",
+                "Select a material. Use stock assigns part of your extra storage to this input. Enter the total you own once, then choose how much this branch can use. Apply saves the estimate. No items move.",
+                "If the pack or list changes, reopen Factory order. You can keep the old worksheet or start over from the new shortages."]},
+            {"title": "Use earlier leftovers", "icon": f"{MOD}:wire_drawer", "text": [
+                "Suppose a step makes three plates and you need two. A later step can use the spare. Earlier moves the selected branch ahead of its neighbor so you control which step gets first choice.",
+                "Only guaranteed output counts. For interchangeable materials, select a source or pick Exact only in Use stock to draw that variant. Tools and retained liquid stay set aside.",
+                "Gather lists the shortfall. Balance shows how much of each store was used and what extra production remains. Run order starts with dependencies."]},
             {"title": "Reuse a machine", "icon": f"{MOD}:pulverizer", "text": [
                 "The Pulverizer covers ordinary Crusher jobs. Compare the two on ore. Some inputs make different products.",
                 "The Metal Press can flatten spare casings in pairs and laminate several dense plates in nines. Keep the Compressor for dense steel and lead, storage blocks and high compression.",
