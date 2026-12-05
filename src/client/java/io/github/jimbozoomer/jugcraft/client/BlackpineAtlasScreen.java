@@ -42,6 +42,21 @@ public final class BlackpineAtlasScreen extends Screen {
         for(int i=0;i<data.goals().size();i++)if(personal.counts().get(i)>=data.goals().get(i).count())finished++;
     }
 
+    private Screen parent;
+
+    static BlackpineAtlasScreen fromIndex(Screen parent, Page page, List<Integer> counts) {
+        var screen = new BlackpineAtlasScreen(new BlackpineAtlas.Read(0, counts));
+        screen.parent = parent;
+        screen.tab = page.goal() != null ? 2 : screen.data.goods().contains(page) ? 1 : 0;
+        screen.page = page;
+        return screen;
+    }
+
+    @Override public void onClose() {
+        if (parent != null) minecraft.gui.setScreen(parent);
+        else super.onClose();
+    }
+
     static void register() {
         ClientPlayNetworking.registerGlobalReceiver(BlackpineAtlas.Read.TYPE,(read,ctx)->{
             var mc=ctx.client();

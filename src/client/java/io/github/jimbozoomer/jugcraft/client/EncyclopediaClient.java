@@ -57,6 +57,7 @@ public final class EncyclopediaClient {
 	}
 
 	static void register() {
+		FieldJournalClient.register();
 		ClientPlayNetworking.registerGlobalReceiver(io.github.jimbozoomer.jugcraft.guide.encyclopedia.MentorOpenPayload.TYPE, (payload, context) -> {
             if (!io.github.jimbozoomer.jugcraft.guide.encyclopedia.StarterGuides.IDS.contains(payload.page())&&!java.util.Set.of("botanical","botanical_flowers").contains(payload.page())) return;
             openLesson(context.client(), payload.page());

@@ -1,5 +1,9 @@
 # Jugcraft TODO
 
+## December 4 — Field guide and farm follow-up
+
+- [x] [Search, saved pages and tracked goals](features/field-journal.md) in the inventory book. The local build links live topics, both route maps, the Handbook and the Hollow atlas. It follows 91 existing advancements across 20 optional paths.
+
 ## December 4 — Winter requests and player reports
 
 - [x] [Meet the market](features/market-neighbors.md) adds 39 individual residents to the directory, directions, delivery news, relationships and 17 placeable study pieces. Existing towns keep their residents. Try `/neighbors`.
@@ -1049,6 +1053,8 @@ Local consolidation checkpoint: four recommended machines share the former nine 
 Local October 13 checkpoint: [fluorochemistry and PTFE](features/fluorochemistry-playtest.md) uses main's regional fluorite deposits and adds concentrated acid, HF, named fluorocarbon intermediates, PTFE powder/shaping/sintering, useful seals/fittings/liners and a larger two-lane reactor. It extends the [ordinary polymer factory](features/polymer-factory-playtest.md). Included in the owner-authorized factory integration.
 
 
+December 4 local follow-up. The [field index](features/field-journal.md) adds cross-book search, personal bookmarks and a tracked goal. Goals follow individual vanilla advancement triggers with no extra payout or item cost. The Handbook remains readable. The original owner review below stays open, including editorial coverage, accessibility and multiplayer acceptance.
+
 Local implementation, 12 October: [coastal magnesium, staged titanium and Polymer Molding Press playtest](features/coastal-metals-and-polymer-playtest.md). Eight new stations, six reusable molds and current product consumers; validation/package details are tracked in that record. Local-only, not merged to main. Broader alloys, polymer grades and bulk plants remain follow-ups.
 
 **12 October local implementation:** [Expanded fermentation and first aluminum refinery](features/biorefinery-and-aluminum-playtest.md) adds seven stations, connected ethanol/stillage processing and staged bauxite/lye recovery to existing aluminum products. Local playtest branch; not published to main. Larger variants, demanding fuel dehydration, alloys and new specialized aluminum products remain future work.
@@ -1065,6 +1071,8 @@ See the [organized implementation and next-work index](INTEGRATION_STATUS.md) fo
 This is future gameplay, as recorded in the [roadmap](ROADMAP.md#owner-requested-todo-ars-goetia-summoning-and-pacts).
 
 ## Jugcraft Encyclopedia
+
+December 4 local follow-up. The [field index](features/field-journal.md) adds cross-book search, personal bookmarks and a tracked goal. Goals follow individual vanilla advancement triggers with no extra payout or item cost. The Handbook remains readable. The original owner review below stays open, including editorial coverage, accessibility and multiplayer acceptance.
 
 Local implementation, 12 October: [acid factory and first Encyclopedia](features/acid-factory-and-encyclopedia.md) adds inventory/K access, searchable canonical guides, suggested route diagrams and personal advancement-backed goals. Await local review; the broader polish/editorial checklist below is not all complete.
 

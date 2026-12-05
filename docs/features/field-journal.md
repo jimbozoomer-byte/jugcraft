@@ -1,0 +1,27 @@
+# Finding a project in the Jugcraft Field Guide
+
+Open the inventory scroll or press **B** by default. If the book opened on a block, choose **Contents**. You do not need to carry a book. The left page has three shortcuts.
+
+* **Search all guides** finds a topic, an item and the ingredients shown on recipe pages. Try `aurora concert globe`, `plan a night outside` or `technology map`. The list ranks exact titles first. A match in the body can also find a page. Select the result and press **Open page**. Escape returns from the reader. A chapter also has a **Find** shortcut.
+* **Goals** groups existing accomplishments into 20 suggested paths. Choose any medallion to see what counts, your progress, and a related reading. The order is a suggestion. For instance steel and electric power are separate projects. Choose **Pin goal** for a small reminder during play. Open Goals again to resume, choose a different medal, or unpin. A completed pin stays until you change it.
+* **Saved pages** holds up to 64 bookmarks, newest first. Save a path to keep the whole set of medals, or save an individual reference. **Remove** forgets that bookmark. If a page disappears you can remove its placeholder.
+
+Use the wheel over the list to turn result pages, or over the description for longer text. With the search box focused, Up and Down select a result, Enter opens the reading, and Escape clears the query first. Buttons also work by keyboard. Hover for full titles on small displays.
+
+## What counts
+
+The 91 goals use the existing personal Minecraft advancements. Reading costs nothing and grants nothing. The original trigger decides whether finding an item, trading for it, visiting a place or performing an action counts. No separate claim, shared party total or second payout exists. A revoked advancement also changes the guide. Reopen the index after earning unpinned goals. Your active pin updates during play.
+
+The two route maps, the Engineer's Handbook, the Blackpine Atlas and the live topics share an index. The two printed books still work independently. Printed instructions describe the shipped edition. Server recipe rows come from the current server. Locked research stays out of the live index until the server supplies it. The public advancement paths and the atlas describe later discoveries, so readers avoiding spoilers can stay in their current chapter.
+
+## Implementation and maintenance
+
+* Edit the introductions, fallback chapters and ordered advancement IDs in `tools/field_journal.py`. The material generator reads the advancement display text and criteria. It rejects repeated IDs, hidden entries, missing translations and unsupported requirement groupings. Keep the atlas goals represented so both readers show the same counts.
+* The client builds the text index when requested. Both readers split live pages with the same heading rules. Goal links prefer the matching illustration in the appropriate guide and fall back to a chapter or map. These are reading suggestions. The normal route diagrams remain the authority on dependencies.
+* The server stores an optional advancement ID and up to 64 page fingerprints on a versioned player attachment copied on death. Fingerprints identify an edition entry by source and title or stable ID plus occurrence. Renamed, translated or temporarily inaccessible headings may need bookmarking again. Clients cannot supply progress, choose another reader or execute a command with a bookmark.
+* A bounded private snapshot accompanies reads and changes. Only a pinned advancement needs a periodic comparison, once per two seconds. A changed count triggers an update. Disconnect clears the client copy. Keep both sides on the same edition.
+* Exercise `FieldJournalGameTests` and `FieldJournalClientTests` alongside the Encyclopedia suites. For manual review try a second account, death and reconnect, a changed server recipe, a locked topic and a long title at minimum GUI size.
+
+Local development, 4 December 2026. Code, guide text and checks by OpenAI Codex (GPT-6). The presentation uses existing Jugcraft book art and registered item models.
+
+The local development fixture passed 41 required dedicated checks including the vanilla control. A hidden 960 by 720 client exercised the index, route and progression suites, including a jump into the third Night Garden topic, a partial four-house goal, saving, pinning and returning. Larger-window screenshots covered the reading list and HUD.

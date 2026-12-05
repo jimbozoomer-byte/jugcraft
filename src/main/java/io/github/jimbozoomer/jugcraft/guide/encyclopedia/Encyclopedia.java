@@ -61,6 +61,7 @@ public final class Encyclopedia {
 	}
 
 	public static void register() {
+		FieldJournal.register();
 		// The pages, in the order they are shown (tools/check_mod_data.py pins the ids to tools/encyclopedia.py).
 		page("technology_start", (p, r, out) -> StarterGuides.write("technology_start", p, out));
         page("magic_start", (p, r, out) -> StarterGuides.write("magic_start", p, out));

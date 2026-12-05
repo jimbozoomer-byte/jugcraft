@@ -1,0 +1,64 @@
+package io.github.jimbozoomer.jugcraft.test;
+
+import io.github.jimbozoomer.jugcraft.Jugcraft;
+import io.github.jimbozoomer.jugcraft.agriculture.BlackpineAtlas;
+import io.github.jimbozoomer.jugcraft.guide.encyclopedia.FieldJournal;
+import io.github.jimbozoomer.jugcraft.guide.encyclopedia.FieldJournal.Edit;
+import java.util.HashSet;
+import java.util.UUID;
+import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+
+public class FieldJournalGameTests {
+    @GameTest(maxTicks = 40)
+    public void everyObjectiveHasARealVisibleAdvancement(GameTestHelper h) {
+        var p = TestPlayers.mock(h);
+        var ids = new HashSet<String>();
+        var snapshot = FieldJournal.snapshot(p);
+        for (var goal : FieldJournal.goals()) {
+            h.assertTrue(ids.add(goal.id()), "One place on the path for " + goal.id());
+            var holder = p.level().getServer().getAdvancements().get(Jugcraft.id(goal.id()));
+            h.assertTrue(holder != null && snapshot.count(goal) >= 0, "Available " + goal.id());
+            h.assertValueEqual(holder.value().requirements().size(), goal.total(), "Matches the server " + goal.id());
+        }
+        for (var page : BlackpineAtlas.contents().goals()) {
+            var goal = FieldJournal.goal("long_night/" + page.goal());
+            h.assertTrue(goal != null && goal.total() == page.count(), "Same count in both books " + page.goal());
+        }
+        h.succeed();
+    }
+
+    @GameTest(maxTicks = 40)
+    public void personalNotesCannotGrantProgressOrOverflow(GameTestHelper h) {
+        var p = TestPlayers.mock(h);
+        var other = TestPlayers.mock(h);
+        var goal = FieldJournal.goal("long_night/houses");
+        var holder = p.level().getServer().getAdvancements().get(Jugcraft.id(goal.id()));
+        FieldJournal.edit(p, new Edit("pin", goal.id()));
+        FieldJournal.edit(p, new Edit("pin", "unknown"));
+        FieldJournal.edit(p, new Edit("grant", goal.id()));
+        FieldJournal.edit(p, new Edit("save", "untrusted text"));
+        h.assertValueEqual(FieldJournal.notes(p).pin(), goal.id(), "Only listed pins");
+        h.assertTrue(FieldJournal.notes(p).marks().isEmpty(), "No free text");
+        h.assertValueEqual(FieldJournal.snapshot(p).count(goal), 0, "Cannot write a count");
+        for (int i = 0; i <= FieldJournal.LIMIT; i++) {
+            var edit = new Edit("save", new UUID(0, i).toString());
+            FieldJournal.edit(p, edit);
+            FieldJournal.edit(p, edit);
+        }
+        h.assertValueEqual(FieldJournal.notes(p).marks().size(), FieldJournal.LIMIT, "Bounded");
+        FieldJournal.edit(p, new Edit("forget", new UUID(0, 0).toString()));
+        h.assertValueEqual(FieldJournal.notes(p).marks().size(), FieldJournal.LIMIT - 1, "No duplicate marks");
+        p.getAdvancements().award(holder, "theatre");
+        h.assertValueEqual(FieldJournal.snapshot(p).count(goal), 1, "One house");
+        for (String key : holder.value().criteria().keySet()) p.getAdvancements().award(holder, key);
+        h.assertValueEqual(FieldJournal.snapshot(p).count(goal), goal.total(), "All houses");
+        p.getAdvancements().revoke(holder, "theatre");
+        h.assertValueEqual(FieldJournal.snapshot(p).count(goal), goal.total() - 1, "Revocation follows vanilla");
+        var theirs = FieldJournal.snapshot(other);
+        h.assertTrue(theirs.pin().isEmpty() && theirs.marks().isEmpty() && theirs.count(goal) == 0, "Private to each player");
+        FieldJournal.edit(p, new Edit("pin", ""));
+        h.assertTrue(FieldJournal.notes(p).pin().isEmpty(), "Unpin");
+        h.succeed();
+    }
+}

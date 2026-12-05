@@ -1,0 +1,799 @@
+[
+  {
+    "group": "Workshop",
+    "title": "Tin to turning shafts",
+    "target": "book/Starter workshop",
+    "intro": "Dig tin and work copper into bronze. Start a small bench before scaling up. A hand crank is enough to try rotation. Use pulleys where a straight shaft would cross a walkway. Trade for parts if a neighbor already has a workshop.",
+    "goals": [
+      {
+        "id": "root",
+        "title": "advancements.jugcraft.root.title",
+        "hint": "advancements.jugcraft.root.description",
+        "icon": "jugcraft:raw_tin",
+        "total": 1
+      },
+      {
+        "id": "bronze",
+        "title": "advancements.jugcraft.bronze.title",
+        "hint": "advancements.jugcraft.bronze.description",
+        "icon": "jugcraft:bronze_ingot",
+        "total": 1
+      },
+      {
+        "id": "hand_crank",
+        "title": "advancements.jugcraft.hand_crank.title",
+        "hint": "advancements.jugcraft.hand_crank.description",
+        "icon": "jugcraft:hand_crank",
+        "total": 1
+      },
+      {
+        "id": "belt_pulley",
+        "title": "advancements.jugcraft.belt_pulley.title",
+        "hint": "advancements.jugcraft.belt_pulley.description",
+        "icon": "jugcraft:belt_pulley",
+        "total": 1
+      },
+      {
+        "id": "flywheel",
+        "title": "advancements.jugcraft.flywheel.title",
+        "hint": "advancements.jugcraft.flywheel.description",
+        "icon": "jugcraft:flywheel",
+        "total": 1
+      }
+    ]
+  },
+  {
+    "group": "Workshop",
+    "title": "First electricity",
+    "target": "page/route_technology",
+    "intro": "Choose one supply and one load. Follow the technology map for the live parts list. A dynamo turns rotation into electricity. A fuel generator gives another starting point. Check the connection and stored energy before adding more loads. Working steel is a separate capability.",
+    "goals": [
+      {
+        "id": "magnet_dynamo",
+        "title": "advancements.jugcraft.magnet_dynamo.title",
+        "hint": "advancements.jugcraft.magnet_dynamo.description",
+        "icon": "jugcraft:magnet_dynamo",
+        "total": 1
+      },
+      {
+        "id": "coal_generator",
+        "title": "advancements.jugcraft.coal_generator.title",
+        "hint": "advancements.jugcraft.coal_generator.description",
+        "icon": "jugcraft:coal_generator",
+        "total": 1
+      },
+      {
+        "id": "battery_box",
+        "title": "advancements.jugcraft.battery_box.title",
+        "hint": "advancements.jugcraft.battery_box.description",
+        "icon": "jugcraft:battery_box",
+        "total": 1
+      },
+      {
+        "id": "charging_station",
+        "title": "advancements.jugcraft.charging_station.title",
+        "hint": "advancements.jugcraft.charging_station.description",
+        "icon": "jugcraft:charging_station",
+        "total": 1
+      }
+    ]
+  },
+  {
+    "group": "Workshop",
+    "title": "Work in steel",
+    "target": "book/Steel",
+    "intro": "Follow the foundry entry to turn ordinary metalworking into a source of steel parts. Share stock with a builder or make your own larger engines. Armor is an optional use of spare ingots. You can work on power alongside this branch.",
+    "goals": [
+      {
+        "id": "steel",
+        "title": "advancements.jugcraft.steel.title",
+        "hint": "advancements.jugcraft.steel.description",
+        "icon": "jugcraft:steel_ingot",
+        "total": 1
+      },
+      {
+        "id": "steel_foundry",
+        "title": "advancements.jugcraft.steel_foundry.title",
+        "hint": "advancements.jugcraft.steel_foundry.description",
+        "icon": "jugcraft:steel_foundry",
+        "total": 1
+      },
+      {
+        "id": "steel_armor",
+        "title": "advancements.jugcraft.steel_armor.title",
+        "hint": "advancements.jugcraft.steel_armor.description",
+        "icon": "jugcraft:steel_helmet",
+        "total": 1
+      },
+      {
+        "id": "large_steam_engine",
+        "title": "advancements.jugcraft.large_steam_engine.title",
+        "hint": "advancements.jugcraft.large_steam_engine.description",
+        "icon": "jugcraft:large_steam_engine",
+        "total": 1
+      }
+    ]
+  },
+  {
+    "group": "Workshop",
+    "title": "Bring ore home",
+    "target": "book/Ore Processing",
+    "intro": "Locate a deposit before taking out the drill. Allow room for its output and put processing near storage. Test the crusher on one batch. Check which outputs you actually need before committing rare metals to another machine.",
+    "goals": [
+      {
+        "id": "deposit_drill",
+        "title": "advancements.jugcraft.deposit_drill.title",
+        "hint": "advancements.jugcraft.deposit_drill.description",
+        "icon": "jugcraft:deposit_drill",
+        "total": 1
+      },
+      {
+        "id": "crusher",
+        "title": "advancements.jugcraft.crusher.title",
+        "hint": "advancements.jugcraft.crusher.description",
+        "icon": "jugcraft:crusher",
+        "total": 1
+      },
+      {
+        "id": "alumina",
+        "title": "advancements.jugcraft.alumina.title",
+        "hint": "advancements.jugcraft.alumina.description",
+        "icon": "jugcraft:alumina",
+        "total": 1
+      },
+      {
+        "id": "titanium",
+        "title": "advancements.jugcraft.titanium.title",
+        "hint": "advancements.jugcraft.titanium.description",
+        "icon": "jugcraft:titanium_ingot",
+        "total": 1
+      },
+      {
+        "id": "neodymium_magnet",
+        "title": "advancements.jugcraft.neodymium_magnet.title",
+        "hint": "advancements.jugcraft.neodymium_magnet.description",
+        "icon": "jugcraft:neodymium_magnet",
+        "total": 1
+      }
+    ]
+  },
+  {
+    "group": "Workshop",
+    "title": "Move and sort goods",
+    "target": "book/Logistics",
+    "intro": "Try a short conveyor between two stations. Add a splitter and check both exits before connecting the entire line. For a digital store, look up Network Terminal and read the network chapter about capacity and access.",
+    "goals": [
+      {
+        "id": "conveyor",
+        "title": "advancements.jugcraft.conveyor.title",
+        "hint": "advancements.jugcraft.conveyor.description",
+        "icon": "jugcraft:conveyor",
+        "total": 1
+      },
+      {
+        "id": "conveyor_splitter",
+        "title": "advancements.jugcraft.conveyor_splitter.title",
+        "hint": "advancements.jugcraft.conveyor_splitter.description",
+        "icon": "jugcraft:conveyor_splitter",
+        "total": 1
+      },
+      {
+        "id": "auto_crafter",
+        "title": "advancements.jugcraft.auto_crafter.title",
+        "hint": "advancements.jugcraft.auto_crafter.description",
+        "icon": "jugcraft:auto_crafter",
+        "total": 1
+      },
+      {
+        "id": "network_terminal",
+        "title": "advancements.jugcraft.network_terminal.title",
+        "hint": "advancements.jugcraft.network_terminal.description",
+        "icon": "jugcraft:network_terminal",
+        "total": 1
+      }
+    ]
+  },
+  {
+    "group": "Workshop",
+    "title": "Power beyond the workshop",
+    "target": "book/Power",
+    "intro": "Size storage around the time your supply is idle. Solar generation and fuel engines suit different sites. Try a small bank first, then compare larger stores. The options here are independent projects.",
+    "goals": [
+      {
+        "id": "advanced_solar_panel",
+        "title": "advancements.jugcraft.advanced_solar_panel.title",
+        "hint": "advancements.jugcraft.advanced_solar_panel.description",
+        "icon": "jugcraft:advanced_solar_panel",
+        "total": 1
+      },
+      {
+        "id": "capacitor_bank",
+        "title": "advancements.jugcraft.capacitor_bank.title",
+        "hint": "advancements.jugcraft.capacitor_bank.description",
+        "icon": "jugcraft:capacitor_bank",
+        "total": 1
+      },
+      {
+        "id": "lithium_battery_bank",
+        "title": "advancements.jugcraft.lithium_battery_bank.title",
+        "hint": "advancements.jugcraft.lithium_battery_bank.description",
+        "icon": "jugcraft:lithium_battery_bank",
+        "total": 1
+      },
+      {
+        "id": "flow_battery",
+        "title": "advancements.jugcraft.flow_battery.title",
+        "hint": "advancements.jugcraft.flow_battery.description",
+        "icon": "jugcraft:flow_battery",
+        "total": 1
+      }
+    ]
+  },
+  {
+    "group": "Workshop",
+    "title": "A working greenhouse",
+    "target": "book/Farming",
+    "intro": "Grow a small outdoor plot before automating it. Check coverage at the far corners and leave a route for harvested crops. Reserve seed stock. Expand into a hydroponic bay when indoor growing is worth the power.",
+    "goals": [
+      {
+        "id": "cotton",
+        "title": "advancements.jugcraft.cotton.title",
+        "hint": "advancements.jugcraft.cotton.description",
+        "icon": "jugcraft:cotton",
+        "total": 1
+      },
+      {
+        "id": "sprinkler",
+        "title": "advancements.jugcraft.sprinkler.title",
+        "hint": "advancements.jugcraft.sprinkler.description",
+        "icon": "jugcraft:sprinkler",
+        "total": 1
+      },
+      {
+        "id": "fertilizer",
+        "title": "advancements.jugcraft.fertilizer.title",
+        "hint": "advancements.jugcraft.fertilizer.description",
+        "icon": "jugcraft:fertilizer",
+        "total": 1
+      },
+      {
+        "id": "crop_harvester",
+        "title": "advancements.jugcraft.crop_harvester.title",
+        "hint": "advancements.jugcraft.crop_harvester.description",
+        "icon": "jugcraft:crop_harvester",
+        "total": 1
+      },
+      {
+        "id": "hydroponic_bay",
+        "title": "advancements.jugcraft.hydroponic_bay.title",
+        "hint": "advancements.jugcraft.hydroponic_bay.description",
+        "icon": "jugcraft:hydroponic_bay",
+        "total": 1
+      }
+    ]
+  },
+  {
+    "group": "Workshop",
+    "title": "The tank room",
+    "target": "book/Fluids",
+    "intro": "Label one vessel for each product. Read a gauge at both ends of the line, then add a valve and a filter. Leave space to service the pipes. Check the guide before choosing a holder for a gas.",
+    "goals": [
+      {
+        "id": "tank_gauge",
+        "title": "advancements.jugcraft.tank_gauge.title",
+        "hint": "advancements.jugcraft.tank_gauge.description",
+        "icon": "jugcraft:tank_gauge",
+        "total": 1
+      },
+      {
+        "id": "fluid_valve",
+        "title": "advancements.jugcraft.fluid_valve.title",
+        "hint": "advancements.jugcraft.fluid_valve.description",
+        "icon": "jugcraft:fluid_valve",
+        "total": 1
+      },
+      {
+        "id": "fluid_filter",
+        "title": "advancements.jugcraft.fluid_filter.title",
+        "hint": "advancements.jugcraft.fluid_filter.description",
+        "icon": "jugcraft:fluid_filter",
+        "total": 1
+      },
+      {
+        "id": "gas_holder",
+        "title": "advancements.jugcraft.gas_holder.title",
+        "hint": "advancements.jugcraft.gas_holder.description",
+        "icon": "jugcraft:gas_holder",
+        "total": 1
+      }
+    ]
+  },
+  {
+    "group": "Workshop",
+    "title": "Recover waste heat",
+    "target": "book/Synthetic Fuels and Recovery",
+    "intro": "Inspect the output of a running generator. Look for a use for its exhaust before expanding fuel supply. Compare the recovery unit with a combined cycle installation. Keep a buffer so a full output cannot stall the line.",
+    "goals": [
+      {
+        "id": "diesel_generator",
+        "title": "advancements.jugcraft.diesel_generator.title",
+        "hint": "advancements.jugcraft.diesel_generator.description",
+        "icon": "jugcraft:diesel_generator",
+        "total": 1
+      },
+      {
+        "id": "heat_recovery_unit",
+        "title": "advancements.jugcraft.heat_recovery_unit.title",
+        "hint": "advancements.jugcraft.heat_recovery_unit.description",
+        "icon": "jugcraft:heat_recovery_unit",
+        "total": 1
+      },
+      {
+        "id": "gas_turbine",
+        "title": "advancements.jugcraft.gas_turbine.title",
+        "hint": "advancements.jugcraft.gas_turbine.description",
+        "icon": "jugcraft:gas_turbine",
+        "total": 1
+      },
+      {
+        "id": "combined_cycle_power_plant",
+        "title": "advancements.jugcraft.combined_cycle_power_plant.title",
+        "hint": "advancements.jugcraft.combined_cycle_power_plant.description",
+        "icon": "jugcraft:combined_cycle_power_plant",
+        "total": 1
+      }
+    ]
+  },
+  {
+    "group": "Workshop",
+    "title": "Precision and control",
+    "target": "book/Advanced Electronics and Automation",
+    "intro": "Follow the ceramics and precision chapter for the workshop tools, then check the live component recipes. Make one working controller and monitor before outfitting a whole plant. Keep spares for the next bench.",
+    "goals": [
+      {
+        "id": "silicon_boule",
+        "title": "advancements.jugcraft.silicon_boule.title",
+        "hint": "advancements.jugcraft.silicon_boule.description",
+        "icon": "jugcraft:silicon_boule",
+        "total": 1
+      },
+      {
+        "id": "microchip",
+        "title": "advancements.jugcraft.microchip.title",
+        "hint": "advancements.jugcraft.microchip.description",
+        "icon": "jugcraft:microchip",
+        "total": 1
+      },
+      {
+        "id": "logic_controller",
+        "title": "advancements.jugcraft.logic_controller.title",
+        "hint": "advancements.jugcraft.logic_controller.description",
+        "icon": "jugcraft:logic_controller",
+        "total": 1
+      },
+      {
+        "id": "control_monitor",
+        "title": "advancements.jugcraft.control_monitor.title",
+        "hint": "advancements.jugcraft.control_monitor.description",
+        "icon": "jugcraft:control_monitor",
+        "total": 1
+      },
+      {
+        "id": "optical_fibre",
+        "title": "advancements.jugcraft.optical_fibre.title",
+        "hint": "advancements.jugcraft.optical_fibre.description",
+        "icon": "jugcraft:optical_fibre",
+        "total": 1
+      }
+    ]
+  },
+  {
+    "group": "Magic",
+    "title": "Your first spellbook",
+    "target": "page/nouveau",
+    "intro": "Start with the notebook and a novice book. Open the composer, choose a form and an effect, then save a slot and try it in a clear space. The higher books expand what you can make later. Read Jug Nouveau for a worked first spell.",
+    "goals": [
+      {
+        "id": "nouveau_root",
+        "title": "jugcraft.nouveau_advancement.title.root",
+        "hint": "jugcraft.nouveau_advancement.desc.root",
+        "icon": "jugcraft:nouveau_worn_notebook",
+        "total": 1
+      },
+      {
+        "id": "nouveau_novice_spell_book",
+        "title": "jugcraft.nouveau_adv.title.novice_spell_book",
+        "hint": "jugcraft.nouveau_adv.desc.novice_spell_book",
+        "icon": "jugcraft:nouveau_novice_spell_book",
+        "total": 1
+      },
+      {
+        "id": "nouveau_apprentice_spell_book",
+        "title": "jugcraft.nouveau_adv.title.apprentice_spell_book",
+        "hint": "jugcraft.nouveau_adv.desc.apprentice_spell_book",
+        "icon": "jugcraft:nouveau_apprentice_spell_book",
+        "total": 1
+      },
+      {
+        "id": "nouveau_archmage_spell_book",
+        "title": "jugcraft.nouveau_adv.title.archmage_spell_book",
+        "hint": "jugcraft.nouveau_adv.desc.archmage_spell_book",
+        "icon": "jugcraft:nouveau_archmage_spell_book",
+        "total": 1
+      }
+    ]
+  },
+  {
+    "group": "Magic",
+    "title": "A source workshop",
+    "target": "page/nouveau",
+    "intro": "Make a place to store source. Check the imbuement chamber instructions and keep space around the enchanting apparatus for its supporting pieces. A brazier opens rituals as another branch. Follow the lesson for the actual inputs.",
+    "goals": [
+      {
+        "id": "nouveau_source_jar",
+        "title": "jugcraft.nouveau_adv.title.source_jar",
+        "hint": "jugcraft.nouveau_adv.desc.source_jar",
+        "icon": "jugcraft:nouveau_source_jar",
+        "total": 1
+      },
+      {
+        "id": "nouveau_imbuement_chamber",
+        "title": "jugcraft.nouveau_adv.title.imbuement_chamber",
+        "hint": "jugcraft.nouveau_adv.desc.imbuement_chamber",
+        "icon": "jugcraft:nouveau_imbuement_chamber",
+        "total": 1
+      },
+      {
+        "id": "nouveau_enchanting_apparatus",
+        "title": "jugcraft.nouveau_adv.title.enchanting_apparatus",
+        "hint": "jugcraft.nouveau_adv.desc.enchanting_apparatus",
+        "icon": "jugcraft:nouveau_enchanting_apparatus",
+        "total": 1
+      },
+      {
+        "id": "nouveau_ritual_brazier",
+        "title": "jugcraft.nouveau_adv.title.ritual_brazier",
+        "hint": "jugcraft.nouveau_adv.desc.ritual_brazier",
+        "icon": "jugcraft:nouveau_ritual_brazier",
+        "total": 1
+      }
+    ]
+  },
+  {
+    "group": "Magic",
+    "title": "Garden helpers",
+    "target": "page/nouveau",
+    "intro": "Plant magebloom and keep a seed supply. Read about each helper before crafting its charm. Choose a job and leave space for supplies and outputs. These helpers can be collected in any order.",
+    "goals": [
+      {
+        "id": "nouveau_magebloom_crop",
+        "title": "jugcraft.nouveau_adv.title.magebloom_crop",
+        "hint": "jugcraft.nouveau_adv.desc.magebloom_crop",
+        "icon": "jugcraft:nouveau_magebloom_crop",
+        "total": 1
+      },
+      {
+        "id": "nouveau_starby_charm",
+        "title": "jugcraft.nouveau_adv.title.starby_charm",
+        "hint": "jugcraft.nouveau_adv.desc.starby_charm",
+        "icon": "jugcraft:starbuncle_charm",
+        "total": 1
+      },
+      {
+        "id": "nouveau_whirlisprig_charm",
+        "title": "jugcraft.nouveau_adv.title.whirlisprig_charm",
+        "hint": "jugcraft.nouveau_adv.desc.whirlisprig_charm",
+        "icon": "jugcraft:nouveau_whirlisprig_charm",
+        "total": 1
+      },
+      {
+        "id": "nouveau_drygmy_charm",
+        "title": "jugcraft.nouveau_adv.title.drygmy_charm",
+        "hint": "jugcraft.nouveau_adv.desc.drygmy_charm",
+        "icon": "jugcraft:nouveau_drygmy_charm",
+        "total": 1
+      },
+      {
+        "id": "nouveau_wixie_charm",
+        "title": "jugcraft.nouveau_adv.title.wixie_charm",
+        "hint": "jugcraft.nouveau_adv.desc.wixie_charm",
+        "icon": "jugcraft:nouveau_wixie_charm",
+        "total": 1
+      }
+    ]
+  },
+  {
+    "group": "Magic",
+    "title": "Potions and travel",
+    "target": "page/nouveau",
+    "intro": "Build a small potion store and choose a portable flask or a diffuser for a shared room. For longer trips, look up the warp scroll. Carry a return option and test the destination before bringing friends.",
+    "goals": [
+      {
+        "id": "nouveau_potion_jar",
+        "title": "jugcraft.nouveau_adv.title.potion_jar",
+        "hint": "jugcraft.nouveau_adv.desc.potion_jar",
+        "icon": "jugcraft:nouveau_potion_jar",
+        "total": 1
+      },
+      {
+        "id": "nouveau_potion_flask",
+        "title": "jugcraft.nouveau_adv.title.potion_flask",
+        "hint": "jugcraft.nouveau_adv.desc.potion_flask",
+        "icon": "jugcraft:nouveau_potion_flask",
+        "total": 1
+      },
+      {
+        "id": "nouveau_potion_diffuser",
+        "title": "jugcraft.nouveau_adv.title.potion_diffuser",
+        "hint": "jugcraft.nouveau_adv.desc.potion_diffuser",
+        "icon": "jugcraft:nouveau_potion_diffuser",
+        "total": 1
+      },
+      {
+        "id": "nouveau_warp_scroll",
+        "title": "jugcraft.nouveau_adv.title.warp_scroll",
+        "hint": "jugcraft.nouveau_adv.desc.warp_scroll",
+        "icon": "jugcraft:nouveau_warp_scroll",
+        "total": 1
+      },
+      {
+        "id": "nouveau_create_portal",
+        "title": "jugcraft.nouveau_adv.title.create_portal",
+        "hint": "jugcraft.nouveau_adv.desc.create_portal",
+        "icon": "jugcraft:nouveau_creative_source_jar",
+        "total": 1
+      }
+    ]
+  },
+  {
+    "group": "Magic",
+    "title": "Light and living gardens",
+    "target": "page/discover",
+    "intro": "Begin with First Light. Open the Concordance journal for your current research and the precise actions that count. Try the night garden and animal lines as separate studies. The Astrawand reads an animal\u2019s line. Watch the sky when you breed.",
+    "goals": [
+      {
+        "id": "concordance_first_light_mastered",
+        "title": "advancements.jugcraft.concordance_first_light_mastered.title",
+        "hint": "advancements.jugcraft.concordance_first_light_mastered.description",
+        "icon": "jugcraft:kindled_lantern",
+        "total": 1
+      },
+      {
+        "id": "concordance_garden_regard_mastered",
+        "title": "advancements.jugcraft.concordance_garden_regard_mastered.title",
+        "hint": "advancements.jugcraft.concordance_garden_regard_mastered.description",
+        "icon": "jugcraft:pact_perch",
+        "total": 1
+      },
+      {
+        "id": "concordance_verdant_husbandry_mastered",
+        "title": "advancements.jugcraft.concordance_verdant_husbandry_mastered.title",
+        "hint": "advancements.jugcraft.concordance_verdant_husbandry_mastered.description",
+        "icon": "jugcraft:verdant_heart",
+        "total": 1
+      },
+      {
+        "id": "concordance_star_husbandry_mastered",
+        "title": "advancements.jugcraft.concordance_star_husbandry_mastered.title",
+        "hint": "advancements.jugcraft.concordance_star_husbandry_mastered.description",
+        "icon": "jugcraft:astrawand",
+        "total": 1
+      }
+    ]
+  },
+  {
+    "group": "Magic",
+    "title": "Stone, winter and stars",
+    "target": "page/magic_start",
+    "intro": "Open the Concordance reference for each study. Look under stone for field work, winter for cold magic and the sky for attunement. Check the journal as you travel. Each badge here tracks a different mastery.",
+    "goals": [
+      {
+        "id": "concordance_assay_mastered",
+        "title": "advancements.jugcraft.concordance_assay_mastered.title",
+        "hint": "advancements.jugcraft.concordance_assay_mastered.description",
+        "icon": "minecraft:gold_ingot",
+        "total": 1
+      },
+      {
+        "id": "concordance_stratawrighting_mastered",
+        "title": "advancements.jugcraft.concordance_stratawrighting_mastered.title",
+        "hint": "advancements.jugcraft.concordance_stratawrighting_mastered.description",
+        "icon": "minecraft:lodestone",
+        "total": 1
+      },
+      {
+        "id": "concordance_rimekeeping_mastered",
+        "title": "advancements.jugcraft.concordance_rimekeeping_mastered.title",
+        "hint": "advancements.jugcraft.concordance_rimekeeping_mastered.description",
+        "icon": "minecraft:blue_ice",
+        "total": 1
+      },
+      {
+        "id": "concordance_celestial_attunement_mastered",
+        "title": "advancements.jugcraft.concordance_celestial_attunement_mastered.title",
+        "hint": "advancements.jugcraft.concordance_celestial_attunement_mastered.description",
+        "icon": "jugcraft:astrolabe",
+        "total": 1
+      }
+    ]
+  },
+  {
+    "group": "Hollow",
+    "title": "Across the snow",
+    "target": "atlas",
+    "intro": "Make a Crossing Bell and ring it on solid ground in the Overworld. Keep it for the return trip. Find a striped camp and follow a trail with a Wayfinder. The atlas has recipes, destinations and the full collection.",
+    "goals": [
+      {
+        "id": "long_night/root",
+        "title": "advancements.jugcraft.long_night.root.title",
+        "hint": "advancements.jugcraft.long_night.root.description",
+        "icon": "jugcraft:krampus_crossing_bell",
+        "total": 1
+      },
+      {
+        "id": "long_night/camp",
+        "title": "advancements.jugcraft.long_night.camp.title",
+        "hint": "advancements.jugcraft.long_night.camp.description",
+        "icon": "jugcraft:krampus_standard",
+        "total": 4
+      },
+      {
+        "id": "long_night/colors",
+        "title": "advancements.jugcraft.long_night.colors.title",
+        "hint": "advancements.jugcraft.long_night.colors.description",
+        "icon": "jugcraft:krampus_stars_colors",
+        "total": 4
+      },
+      {
+        "id": "long_night/payday",
+        "title": "advancements.jugcraft.long_night.payday.title",
+        "hint": "advancements.jugcraft.long_night.payday.description",
+        "icon": "jugcraft:krampus_black_mark",
+        "total": 1
+      },
+      {
+        "id": "long_night/seal",
+        "title": "advancements.jugcraft.long_night.seal.title",
+        "hint": "advancements.jugcraft.long_night.seal.description",
+        "icon": "jugcraft:krampus_winter_seal",
+        "total": 1
+      }
+    ]
+  },
+  {
+    "group": "Hollow",
+    "title": "The four houses",
+    "target": "atlas",
+    "intro": "Visit the four houses in any order. Search upstairs, then offer a Stolen Ribbon on the house mask. Move clear of the marked ground before the third bell. Save one token from each house if you want a crowned invitation.",
+    "goals": [
+      {
+        "id": "long_night/theatre",
+        "title": "advancements.jugcraft.long_night.theatre.title",
+        "hint": "advancements.jugcraft.long_night.theatre.description",
+        "icon": "jugcraft:krampus_glass_rose",
+        "total": 1
+      },
+      {
+        "id": "long_night/fort",
+        "title": "advancements.jugcraft.long_night.fort.title",
+        "hint": "advancements.jugcraft.long_night.fort.description",
+        "icon": "jugcraft:krampus_brass_key",
+        "total": 1
+      },
+      {
+        "id": "long_night/waxworks",
+        "title": "advancements.jugcraft.long_night.waxworks.title",
+        "hint": "advancements.jugcraft.long_night.waxworks.description",
+        "icon": "jugcraft:krampus_living_wick",
+        "total": 1
+      },
+      {
+        "id": "long_night/depot",
+        "title": "advancements.jugcraft.long_night.depot.title",
+        "hint": "advancements.jugcraft.long_night.depot.description",
+        "icon": "jugcraft:krampus_false_stamp",
+        "total": 1
+      },
+      {
+        "id": "long_night/houses",
+        "title": "advancements.jugcraft.long_night.houses.title",
+        "hint": "advancements.jugcraft.long_night.houses.description",
+        "icon": "jugcraft:krampus_royal_seal",
+        "total": 4
+      }
+    ]
+  },
+  {
+    "group": "Hollow",
+    "title": "Gifts for the party",
+    "target": "atlas",
+    "intro": "Each keeper prize can make a reusable gift. Choose one that complements your friends. Collect another token if you also want a crowned seal. Copy each musical globe before combining them for the concert.",
+    "goals": [
+      {
+        "id": "long_night/glass_slippers",
+        "title": "advancements.jugcraft.long_night.glass_slippers.title",
+        "hint": "advancements.jugcraft.long_night.glass_slippers.description",
+        "icon": "jugcraft:krampus_glass_slippers",
+        "total": 1
+      },
+      {
+        "id": "long_night/regent_watch",
+        "title": "advancements.jugcraft.long_night.regent_watch.title",
+        "hint": "advancements.jugcraft.long_night.regent_watch.description",
+        "icon": "jugcraft:krampus_regent_watch",
+        "total": 1
+      },
+      {
+        "id": "long_night/kindly_wick",
+        "title": "advancements.jugcraft.long_night.kindly_wick.title",
+        "hint": "advancements.jugcraft.long_night.kindly_wick.description",
+        "icon": "jugcraft:krampus_kindly_wick",
+        "total": 1
+      },
+      {
+        "id": "long_night/bottomless_hamper",
+        "title": "advancements.jugcraft.long_night.bottomless_hamper.title",
+        "hint": "advancements.jugcraft.long_night.bottomless_hamper.description",
+        "icon": "jugcraft:krampus_bottomless_hamper",
+        "total": 1
+      },
+      {
+        "id": "long_night/snowfall",
+        "title": "advancements.jugcraft.long_night.snowfall.title",
+        "hint": "advancements.jugcraft.long_night.snowfall.description",
+        "icon": "jugcraft:krampus_sleigh_globe",
+        "total": 4
+      },
+      {
+        "id": "long_night/encore",
+        "title": "advancements.jugcraft.long_night.encore.title",
+        "hint": "advancements.jugcraft.long_night.encore.description",
+        "icon": "jugcraft:krampus_aurora_globe",
+        "total": 1
+      }
+    ]
+  },
+  {
+    "group": "Hollow",
+    "title": "The last invitation",
+    "target": "atlas",
+    "intro": "Offer an ordinary seal on Gilt Bellstone to meet Krampus. Combine a seal with all four keeper prizes for the crowned fight. Stay clear on the third bell, except inside the safe center of the hollow ring. The group shares the drops.",
+    "goals": [
+      {
+        "id": "long_night/heart",
+        "title": "advancements.jugcraft.long_night.heart.title",
+        "hint": "advancements.jugcraft.long_night.heart.description",
+        "icon": "jugcraft:krampus_rimeheart",
+        "total": 1
+      },
+      {
+        "id": "long_night/star",
+        "title": "advancements.jugcraft.long_night.star.title",
+        "hint": "advancements.jugcraft.long_night.star.description",
+        "icon": "jugcraft:krampus_midnight_star",
+        "total": 1
+      },
+      {
+        "id": "long_night/mantel",
+        "title": "advancements.jugcraft.long_night.mantel.title",
+        "hint": "advancements.jugcraft.long_night.mantel.description",
+        "icon": "jugcraft:krampus_throne",
+        "total": 8
+      },
+      {
+        "id": "long_night/crown",
+        "title": "advancements.jugcraft.long_night.crown.title",
+        "hint": "advancements.jugcraft.long_night.crown.description",
+        "icon": "jugcraft:krampus_long_night_crown",
+        "total": 1
+      },
+      {
+        "id": "long_night/hart",
+        "title": "advancements.jugcraft.long_night.hart.title",
+        "hint": "advancements.jugcraft.long_night.hart.description",
+        "icon": "jugcraft:krampus_aurora_bridle",
+        "total": 1
+      }
+    ]
+  }
+]
