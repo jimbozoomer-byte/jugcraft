@@ -5049,41 +5049,41 @@ jugcraft:fair_bell,recipe_chain_reachable,,src/main/resources/data/jugcraft/reci
 jugcraft:fair_bunting,recipe_chain_reachable,,src/main/resources/data/jugcraft/recipe/fair_bunting.json,,
 jugcraft:fair_camera,recipe_chain_reachable,,src/main/resources/data/jugcraft/recipe/fair_camera.json,,
 jugcraft:fair_canopy,recipe_chain_reachable,,src/main/resources/data/jugcraft/recipe/fair_canopy.json,,
-jugcraft:fair_champion,no_documented_route,,,,
+jugcraft:fair_champion,natural_or_interaction_source,,,,src/main/java/io/github/jimbozoomer/jugcraft/agriculture/WinterFair.java
 jugcraft:fair_counter,recipe_chain_reachable,,src/main/resources/data/jugcraft/recipe/fair_counter.json,,
 jugcraft:fair_desk,recipe_chain_reachable,,src/main/resources/data/jugcraft/recipe/fair_desk.json,,
-jugcraft:fair_duck_hamper,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/fair_duck_hamper.json,jugcraft:fair_sunny_down,
-jugcraft:fair_duck_hanging,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/fair_duck_hanging.json,jugcraft:fair_sunny_down,
-jugcraft:fair_duck_lamp,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/fair_duck_lamp.json,jugcraft:fair_sunny_down,
-jugcraft:fair_duck_rug,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/fair_duck_rug.json,jugcraft:fair_sunny_down,
-jugcraft:fair_duck_stool,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/fair_duck_stool.json,jugcraft:fair_sunny_down,
-jugcraft:fair_duck_throws,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/fair_duck_throws.json,jugcraft:fair_sunny_down,
-jugcraft:fair_duck_toy,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/fair_duck_toy.json,jugcraft:fair_sunny_down,
-jugcraft:fair_duck_weave,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/fair_duck_weave.json,jugcraft:fair_sunny_down,
-jugcraft:fair_fertility_rosette,no_documented_route,,,,
+jugcraft:fair_duck_hamper,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/fair_duck_hamper.json,,
+jugcraft:fair_duck_hanging,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/fair_duck_hanging.json,,
+jugcraft:fair_duck_lamp,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/fair_duck_lamp.json,,
+jugcraft:fair_duck_rug,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/fair_duck_rug.json,,
+jugcraft:fair_duck_stool,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/fair_duck_stool.json,,
+jugcraft:fair_duck_throws,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/fair_duck_throws.json,,
+jugcraft:fair_duck_toy,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/fair_duck_toy.json,,
+jugcraft:fair_duck_weave,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/fair_duck_weave.json,,
+jugcraft:fair_fertility_rosette,natural_or_interaction_source,,,,src/main/java/io/github/jimbozoomer/jugcraft/agriculture/WinterFair.java
 jugcraft:fair_finial,recipe_chain_reachable,,src/main/resources/data/jugcraft/recipe/fair_finial.json,,
-jugcraft:fair_hardiness_rosette,no_documented_route,,,,
-jugcraft:fair_hart_hamper,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/fair_hart_hamper.json,jugcraft:fair_winter_velvet,
-jugcraft:fair_hart_hanging,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/fair_hart_hanging.json,jugcraft:fair_winter_velvet,
-jugcraft:fair_hart_lamp,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/fair_hart_lamp.json,jugcraft:fair_winter_velvet,
-jugcraft:fair_hart_rug,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/fair_hart_rug.json,jugcraft:fair_winter_velvet,
-jugcraft:fair_hart_stool,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/fair_hart_stool.json,jugcraft:fair_winter_velvet,
-jugcraft:fair_hart_throws,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/fair_hart_throws.json,jugcraft:fair_winter_velvet,
-jugcraft:fair_hart_toy,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/fair_hart_toy.json,jugcraft:fair_winter_velvet,
-jugcraft:fair_hart_weave,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/fair_hart_weave.json,jugcraft:fair_winter_velvet,
+jugcraft:fair_hardiness_rosette,natural_or_interaction_source,,,,src/main/java/io/github/jimbozoomer/jugcraft/agriculture/WinterFair.java
+jugcraft:fair_hart_hamper,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/fair_hart_hamper.json,,
+jugcraft:fair_hart_hanging,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/fair_hart_hanging.json,,
+jugcraft:fair_hart_lamp,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/fair_hart_lamp.json,,
+jugcraft:fair_hart_rug,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/fair_hart_rug.json,,
+jugcraft:fair_hart_stool,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/fair_hart_stool.json,,
+jugcraft:fair_hart_throws,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/fair_hart_throws.json,,
+jugcraft:fair_hart_toy,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/fair_hart_toy.json,,
+jugcraft:fair_hart_weave,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/fair_hart_weave.json,,
 jugcraft:fair_hay,recipe_chain_reachable,,src/main/resources/data/jugcraft/recipe/fair_hay.json,,
-jugcraft:fair_hearth_fleece,no_documented_route,,,,
-jugcraft:fair_hedgehog_hamper,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/fair_hedgehog_hamper.json,jugcraft:fair_hearth_fleece,
-jugcraft:fair_hedgehog_hanging,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/fair_hedgehog_hanging.json,jugcraft:fair_hearth_fleece,
-jugcraft:fair_hedgehog_lamp,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/fair_hedgehog_lamp.json,jugcraft:fair_hearth_fleece,
-jugcraft:fair_hedgehog_rug,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/fair_hedgehog_rug.json,jugcraft:fair_hearth_fleece,
-jugcraft:fair_hedgehog_stool,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/fair_hedgehog_stool.json,jugcraft:fair_hearth_fleece,
-jugcraft:fair_hedgehog_throws,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/fair_hedgehog_throws.json,jugcraft:fair_hearth_fleece,
-jugcraft:fair_hedgehog_toy,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/fair_hedgehog_toy.json,jugcraft:fair_hearth_fleece,
-jugcraft:fair_hedgehog_weave,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/fair_hedgehog_weave.json,jugcraft:fair_hearth_fleece,
+jugcraft:fair_hearth_fleece,natural_or_interaction_source,,,,src/main/java/io/github/jimbozoomer/jugcraft/lineage/StableCare.java
+jugcraft:fair_hedgehog_hamper,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/fair_hedgehog_hamper.json,,
+jugcraft:fair_hedgehog_hanging,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/fair_hedgehog_hanging.json,,
+jugcraft:fair_hedgehog_lamp,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/fair_hedgehog_lamp.json,,
+jugcraft:fair_hedgehog_rug,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/fair_hedgehog_rug.json,,
+jugcraft:fair_hedgehog_stool,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/fair_hedgehog_stool.json,,
+jugcraft:fair_hedgehog_throws,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/fair_hedgehog_throws.json,,
+jugcraft:fair_hedgehog_toy,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/fair_hedgehog_toy.json,,
+jugcraft:fair_hedgehog_weave,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/fair_hedgehog_weave.json,,
 jugcraft:fair_light,recipe_chain_reachable,,src/main/resources/data/jugcraft/recipe/fair_light.json,,
 jugcraft:fair_loom,recipe_chain_reachable,,src/main/resources/data/jugcraft/recipe/fair_loom.json,,
-jugcraft:fair_pearl_flake,no_documented_route,,,,
+jugcraft:fair_pearl_flake,natural_or_interaction_source,,,,src/main/java/io/github/jimbozoomer/jugcraft/lineage/StableCare.java
 jugcraft:fair_podium1,recipe_chain_reachable,,src/main/resources/data/jugcraft/recipe/fair_podium1.json,,
 jugcraft:fair_podium2,recipe_chain_reachable,,src/main/resources/data/jugcraft/recipe/fair_podium2.json,,
 jugcraft:fair_podium3,recipe_chain_reachable,,src/main/resources/data/jugcraft/recipe/fair_podium3.json,,
@@ -5091,20 +5091,20 @@ jugcraft:fair_pole,recipe_chain_reachable,,src/main/resources/data/jugcraft/reci
 jugcraft:fair_rope,recipe_chain_reachable,,src/main/resources/data/jugcraft/recipe/fair_rope.json,,
 jugcraft:fair_scale,recipe_chain_reachable,,src/main/resources/data/jugcraft/recipe/fair_scale.json,,
 jugcraft:fair_sheep,recipe_chain_reachable,,src/main/resources/data/jugcraft/recipe/fair_sheep.json,,
-jugcraft:fair_snail_hamper,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/fair_snail_hamper.json,jugcraft:fair_pearl_flake,
-jugcraft:fair_snail_hanging,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/fair_snail_hanging.json,jugcraft:fair_pearl_flake,
-jugcraft:fair_snail_lamp,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/fair_snail_lamp.json,jugcraft:fair_pearl_flake,
-jugcraft:fair_snail_rug,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/fair_snail_rug.json,jugcraft:fair_pearl_flake,
-jugcraft:fair_snail_stool,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/fair_snail_stool.json,jugcraft:fair_pearl_flake,
-jugcraft:fair_snail_throws,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/fair_snail_throws.json,jugcraft:fair_pearl_flake,
-jugcraft:fair_snail_toy,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/fair_snail_toy.json,jugcraft:fair_pearl_flake,
-jugcraft:fair_snail_weave,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/fair_snail_weave.json,jugcraft:fair_pearl_flake,
-jugcraft:fair_sunny_down,no_documented_route,,,,
+jugcraft:fair_snail_hamper,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/fair_snail_hamper.json,,
+jugcraft:fair_snail_hanging,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/fair_snail_hanging.json,,
+jugcraft:fair_snail_lamp,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/fair_snail_lamp.json,,
+jugcraft:fair_snail_rug,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/fair_snail_rug.json,,
+jugcraft:fair_snail_stool,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/fair_snail_stool.json,,
+jugcraft:fair_snail_throws,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/fair_snail_throws.json,,
+jugcraft:fair_snail_toy,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/fair_snail_toy.json,,
+jugcraft:fair_snail_weave,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/fair_snail_weave.json,,
+jugcraft:fair_sunny_down,natural_or_interaction_source,,,,src/main/java/io/github/jimbozoomer/jugcraft/lineage/StableCare.java
 jugcraft:fair_thread,recipe_chain_reachable,,src/main/resources/data/jugcraft/recipe/fair_thread.json,,
 jugcraft:fair_treats,recipe_chain_reachable,,src/main/resources/data/jugcraft/recipe/fair_treats.json,,
-jugcraft:fair_vigour_rosette,no_documented_route,,,,
-jugcraft:fair_winter_velvet,no_documented_route,,,,
-jugcraft:fair_yield_rosette,no_documented_route,,,,
+jugcraft:fair_vigour_rosette,natural_or_interaction_source,,,,src/main/java/io/github/jimbozoomer/jugcraft/agriculture/WinterFair.java
+jugcraft:fair_winter_velvet,natural_or_interaction_source,,,,src/main/java/io/github/jimbozoomer/jugcraft/lineage/StableCare.java
+jugcraft:fair_yield_rosette,natural_or_interaction_source,,,,src/main/java/io/github/jimbozoomer/jugcraft/agriculture/WinterFair.java
 jugcraft:faithful_hound,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/faithful_hound.json,,
 jugcraft:family_mausoleum,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/family_mausoleum.json,,
 jugcraft:farm_stand,recipe_chain_reachable,,src/main/resources/data/jugcraft/recipe/farm_stand.json,,
@@ -10572,23 +10572,23 @@ jugcraft:knit_sweater,recipe_chain_reachable,,src/main/resources/data/jugcraft/r
 jugcraft:knitting_basket,recipe_chain_reachable,,src/main/resources/data/jugcraft/recipe/knitting_basket.json,,
 jugcraft:knitting_needles,recipe_chain_reachable,,src/main/resources/data/jugcraft/recipe/knitting_needles.json,,
 jugcraft:kraken_shell,recipe_chain_reachable,,src/main/resources/data/jugcraft/recipe/kraken_shell.json,,
-jugcraft:krampus_airship_globe,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/krampus_airship_globe.json,jugcraft:krampus_airship_globe,
+jugcraft:krampus_airship_globe,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_airship_globe.json,,src/main/resources/data/jugcraft/loot_table/chests/lost_airmail.json
 jugcraft:krampus_ash_mint,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_ash_mint.json,,src/main/resources/data/jugcraft/structure/clockwork_fort.nbt | src/main/resources/data/jugcraft/structure/crooked_depot.nbt | src/main/resources/data/jugcraft/structure/hollow_waxworks.nbt | src/main/resources/data/jugcraft/structure/misfit_post.nbt | src/main/resources/data/jugcraft/structure/ribbon_mill.nbt | src/main/resources/data/jugcraft/structure/silent_belfry.nbt
-jugcraft:krampus_aurora_bridle,no_documented_route,,,,
-jugcraft:krampus_aurora_globe,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/krampus_aurora_globe.json,jugcraft:krampus_airship_globe | jugcraft:krampus_fair_globe | jugcraft:krampus_sleigh_globe | jugcraft:krampus_village_globe,
-jugcraft:krampus_balloon_model,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/krampus_balloon_model.json,jugcraft:krampus_balloon_model,
+jugcraft:krampus_aurora_bridle,natural_or_interaction_source,,,,src/main/java/io/github/jimbozoomer/jugcraft/krampus/WinterCourt.java
+jugcraft:krampus_aurora_globe,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_aurora_globe.json,,
+jugcraft:krampus_balloon_model,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_balloon_model.json,,src/main/resources/data/jugcraft/loot_table/chests/lost_airmail.json
 jugcraft:krampus_bedroll,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_bedroll.json,,
 jugcraft:krampus_bell_rack,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_bell_rack.json,,src/main/resources/data/jugcraft/structure/blackpine_hall.nbt
 jugcraft:krampus_bellstone,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_bellstone.json,,src/main/resources/data/jugcraft/structure/blackpine_hall.nbt | src/main/resources/data/jugcraft/structure/clockwork_fort.nbt | src/main/resources/data/jugcraft/structure/crooked_depot.nbt | src/main/resources/data/jugcraft/structure/hollow_waxworks.nbt | src/main/resources/data/jugcraft/structure/misfit_post.nbt | src/main/resources/data/jugcraft/structure/ribbon_mill.nbt | src/main/resources/data/jugcraft/structure/silent_belfry.nbt | src/main/resources/data/jugcraft/structure/sugarplum_theatre.nbt
 jugcraft:krampus_bent_fir,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_bent_fir.json,,src/main/resources/data/jugcraft/loot_table/chests/ribbon_mill.json
 jugcraft:krampus_black_icing,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_black_icing.json,,src/main/resources/data/jugcraft/structure/blackpine_hall.nbt | src/main/resources/data/jugcraft/structure/clockwork_fort.nbt | src/main/resources/data/jugcraft/structure/crooked_depot.nbt | src/main/resources/data/jugcraft/structure/hollow_waxworks.nbt | src/main/resources/data/jugcraft/structure/misfit_post.nbt | src/main/resources/data/jugcraft/structure/ribbon_mill.nbt | src/main/resources/data/jugcraft/structure/silent_belfry.nbt | src/main/resources/data/jugcraft/structure/sugarplum_theatre.nbt
-jugcraft:krampus_black_mark,loot_only,,,,src/main/resources/data/jugcraft/loot_table/chests/blackpine_hall.json | src/main/resources/data/jugcraft/loot_table/chests/cinder_camp.json | src/main/resources/data/jugcraft/loot_table/chests/clockwork_fort.json | src/main/resources/data/jugcraft/loot_table/chests/crooked_depot.json | src/main/resources/data/jugcraft/loot_table/chests/hollow_strongbox.json | src/main/resources/data/jugcraft/loot_table/chests/hollow_waxworks.json | src/main/resources/data/jugcraft/loot_table/chests/misfit_post.json | src/main/resources/data/jugcraft/loot_table/chests/ribbon_mill.json | src/main/resources/data/jugcraft/loot_table/chests/silent_belfry.json | src/main/resources/data/jugcraft/loot_table/chests/sugarplum_theatre.json | src/main/resources/data/jugcraft/loot_table/entities/bell_thief.json | src/main/resources/data/jugcraft/loot_table/entities/candle_miser.json | src/main/resources/data/jugcraft/loot_table/entities/cinder_elf.json | src/main/resources/data/jugcraft/loot_table/entities/counterfeit_claus.json | src/main/resources/data/jugcraft/loot_table/entities/krampus.json | src/main/resources/data/jugcraft/loot_table/entities/sugarplum_diva.json | src/main/resources/data/jugcraft/loot_table/entities/tin_regent.json
+jugcraft:krampus_black_mark,loot_only,,,,src/main/resources/data/jugcraft/loot_table/chests/blackpine_hall.json | src/main/resources/data/jugcraft/loot_table/chests/broken_globe.json | src/main/resources/data/jugcraft/loot_table/chests/cinder_camp.json | src/main/resources/data/jugcraft/loot_table/chests/clockwork_fort.json | src/main/resources/data/jugcraft/loot_table/chests/crooked_depot.json | src/main/resources/data/jugcraft/loot_table/chests/fallen_sleigh.json | src/main/resources/data/jugcraft/loot_table/chests/hollow_strongbox.json | src/main/resources/data/jugcraft/loot_table/chests/hollow_waxworks.json | src/main/resources/data/jugcraft/loot_table/chests/lost_airmail.json | src/main/resources/data/jugcraft/loot_table/chests/misfit_post.json | src/main/resources/data/jugcraft/loot_table/chests/ribbon_mill.json | src/main/resources/data/jugcraft/loot_table/chests/silent_belfry.json | src/main/resources/data/jugcraft/loot_table/chests/still_fair.json | src/main/resources/data/jugcraft/loot_table/chests/sugarplum_theatre.json | src/main/resources/data/jugcraft/loot_table/entities/bell_thief.json | src/main/resources/data/jugcraft/loot_table/entities/candle_miser.json | src/main/resources/data/jugcraft/loot_table/entities/cinder_elf.json | src/main/resources/data/jugcraft/loot_table/entities/counterfeit_claus.json | src/main/resources/data/jugcraft/loot_table/entities/krampus.json | src/main/resources/data/jugcraft/loot_table/entities/sugarplum_diva.json | src/main/resources/data/jugcraft/loot_table/entities/tin_regent.json
 jugcraft:krampus_black_parcel,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_black_parcel.json,,src/main/resources/data/jugcraft/structure/crooked_depot.nbt | src/main/resources/data/jugcraft/structure/misfit_post.nbt | src/main/resources/data/jugcraft/structure/ribbon_mill.nbt
 jugcraft:krampus_bottomless_hamper,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_bottomless_hamper.json,,
 jugcraft:krampus_brass_key,loot_only,,,,src/main/resources/data/jugcraft/loot_table/entities/tin_regent.json
 jugcraft:krampus_candelabrum,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_candelabrum.json,,src/main/resources/data/jugcraft/loot_table/chests/blackpine_hall.json | src/main/resources/data/jugcraft/loot_table/chests/silent_belfry.json | src/main/resources/data/jugcraft/structure/silent_belfry.nbt
 jugcraft:krampus_chimney,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_chimney.json,,src/main/resources/data/jugcraft/loot_table/chests/crooked_depot.json | src/main/resources/data/jugcraft/loot_table/entities/counterfeit_claus.json | src/main/resources/data/jugcraft/structure/crooked_depot.nbt | src/main/resources/data/jugcraft/structure/crooked_depot.nbt
-jugcraft:krampus_choir_colors,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/krampus_choir_colors.json,jugcraft:krampus_choir_colors,
+jugcraft:krampus_choir_colors,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_choir_colors.json,,src/main/java/io/github/jimbozoomer/jugcraft/krampus/WinterCourt.java
 jugcraft:krampus_claus_figure,loot_only,,,,src/main/resources/data/jugcraft/loot_table/entities/counterfeit_claus.json
 jugcraft:krampus_clockwork_brass,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_clockwork_brass.json,,src/main/resources/data/jugcraft/structure/blackpine_hall.nbt | src/main/resources/data/jugcraft/structure/clockwork_fort.nbt | src/main/resources/data/jugcraft/structure/crooked_depot.nbt | src/main/resources/data/jugcraft/structure/hollow_waxworks.nbt | src/main/resources/data/jugcraft/structure/sugarplum_theatre.nbt
 jugcraft:krampus_clockwork_mask,natural_or_interaction_source,,,,src/main/resources/data/jugcraft/structure/clockwork_fort.nbt
@@ -10598,31 +10598,31 @@ jugcraft:krampus_coal_mask,natural_or_interaction_source,,,,src/main/resources/d
 jugcraft:krampus_coal_sack,loot_only,,,,src/main/resources/data/jugcraft/loot_table/entities/bell_thief.json | src/main/resources/data/jugcraft/loot_table/entities/cinder_elf.json
 jugcraft:krampus_crossing_bell,recipe_chain_reachable,,src/main/resources/data/jugcraft/recipe/krampus_crossing_bell.json,,
 jugcraft:krampus_deer,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_deer.json,,src/main/resources/data/jugcraft/loot_table/chests/crooked_depot.json | src/main/resources/data/jugcraft/loot_table/entities/counterfeit_claus.json | src/main/resources/data/jugcraft/structure/crooked_depot.nbt
-jugcraft:krampus_deer_bust,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/krampus_deer_bust.json,jugcraft:krampus_deer_bust,
+jugcraft:krampus_deer_bust,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_deer_bust.json,,src/main/resources/data/jugcraft/loot_table/chests/fallen_sleigh.json
 jugcraft:krampus_dipper,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_dipper.json,,src/main/resources/data/jugcraft/loot_table/chests/hollow_waxworks.json | src/main/resources/data/jugcraft/loot_table/entities/candle_miser.json
 jugcraft:krampus_diva_figure,loot_only,,,,src/main/resources/data/jugcraft/loot_table/entities/sugarplum_diva.json
 jugcraft:krampus_drum,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_drum.json,,src/main/resources/data/jugcraft/loot_table/chests/clockwork_fort.json | src/main/resources/data/jugcraft/loot_table/entities/tin_regent.json | src/main/resources/data/jugcraft/structure/clockwork_fort.nbt | src/main/resources/data/jugcraft/structure/clockwork_fort.nbt | src/main/resources/data/jugcraft/structure/clockwork_fort.nbt
 jugcraft:krampus_ember_glass,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_ember_glass.json,,src/main/resources/data/jugcraft/structure/blackpine_hall.nbt | src/main/resources/data/jugcraft/structure/clockwork_fort.nbt | src/main/resources/data/jugcraft/structure/crooked_depot.nbt | src/main/resources/data/jugcraft/structure/hollow_waxworks.nbt | src/main/resources/data/jugcraft/structure/misfit_post.nbt | src/main/resources/data/jugcraft/structure/ribbon_mill.nbt | src/main/resources/data/jugcraft/structure/silent_belfry.nbt | src/main/resources/data/jugcraft/structure/sugarplum_theatre.nbt
-jugcraft:krampus_fair_globe,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/krampus_fair_globe.json,jugcraft:krampus_fair_globe,
+jugcraft:krampus_fair_globe,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_fair_globe.json,,src/main/resources/data/jugcraft/loot_table/chests/still_fair.json
 jugcraft:krampus_false_stamp,loot_only,,,,src/main/resources/data/jugcraft/loot_table/entities/counterfeit_claus.json
 jugcraft:krampus_fire,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_fire.json,,src/main/resources/data/jugcraft/structure/blackpine_hall.nbt
-jugcraft:krampus_frost_lodge,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/krampus_frost_lodge.json,jugcraft:krampus_frost_lodge,
+jugcraft:krampus_frost_lodge,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_frost_lodge.json,,src/main/resources/data/jugcraft/loot_table/chests/broken_globe.json
 jugcraft:krampus_ghostlight,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_ghostlight.json,,src/main/resources/data/jugcraft/structure/blackpine_hall.nbt | src/main/resources/data/jugcraft/structure/clockwork_fort.nbt | src/main/resources/data/jugcraft/structure/crooked_depot.nbt | src/main/resources/data/jugcraft/structure/hollow_waxworks.nbt | src/main/resources/data/jugcraft/structure/ribbon_mill.nbt | src/main/resources/data/jugcraft/structure/silent_belfry.nbt | src/main/resources/data/jugcraft/structure/sugarplum_theatre.nbt
 jugcraft:krampus_gilt_bellstone,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_gilt_bellstone.json,,src/main/resources/data/jugcraft/loot_table/entities/krampus.json | src/main/resources/data/jugcraft/structure/blackpine_hall.nbt | src/main/resources/data/jugcraft/structure/clockwork_fort.nbt | src/main/resources/data/jugcraft/structure/crooked_depot.nbt | src/main/resources/data/jugcraft/structure/hollow_waxworks.nbt | src/main/resources/data/jugcraft/structure/misfit_post.nbt | src/main/resources/data/jugcraft/structure/ribbon_mill.nbt | src/main/resources/data/jugcraft/structure/silent_belfry.nbt | src/main/resources/data/jugcraft/structure/sugarplum_theatre.nbt
 jugcraft:krampus_glass_rose,loot_only,,,,src/main/resources/data/jugcraft/loot_table/entities/sugarplum_diva.json
 jugcraft:krampus_glass_slippers,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_glass_slippers.json,,
 jugcraft:krampus_harp,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_harp.json,,src/main/resources/data/jugcraft/loot_table/chests/sugarplum_theatre.json | src/main/resources/data/jugcraft/loot_table/entities/sugarplum_diva.json | src/main/resources/data/jugcraft/structure/sugarplum_theatre.nbt
 jugcraft:krampus_honey_wax,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_honey_wax.json,,src/main/resources/data/jugcraft/structure/blackpine_hall.nbt | src/main/resources/data/jugcraft/structure/hollow_waxworks.nbt
-jugcraft:krampus_ice_garden,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/krampus_ice_garden.json,jugcraft:krampus_ice_garden,
+jugcraft:krampus_ice_garden,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_ice_garden.json,,src/main/resources/data/jugcraft/loot_table/chests/broken_globe.json
 jugcraft:krampus_imp,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_imp.json,,src/main/resources/data/jugcraft/loot_table/chests/ribbon_mill.json | src/main/resources/data/jugcraft/structure/ribbon_mill.nbt
 jugcraft:krampus_kindly_wick,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_kindly_wick.json,,
 jugcraft:krampus_king,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_king.json,,src/main/resources/data/jugcraft/loot_table/entities/krampus.json
 jugcraft:krampus_lantern,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_lantern.json,,src/main/resources/data/jugcraft/loot_table/chests/blackpine_hall.json | src/main/resources/data/jugcraft/loot_table/chests/hollow_waxworks.json | src/main/resources/data/jugcraft/loot_table/entities/candle_miser.json | src/main/resources/data/jugcraft/structure/blackpine_hall.nbt | src/main/resources/data/jugcraft/structure/hollow_waxworks.nbt | src/main/resources/data/jugcraft/structure/hollow_waxworks.nbt
 jugcraft:krampus_ledger,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_ledger.json,,src/main/resources/data/jugcraft/loot_table/chests/misfit_post.json | src/main/resources/data/jugcraft/structure/misfit_post.nbt
 jugcraft:krampus_letterbox,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_letterbox.json,,src/main/resources/data/jugcraft/loot_table/chests/misfit_post.json
-jugcraft:krampus_letters,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/krampus_letters.json,jugcraft:krampus_letters,
+jugcraft:krampus_letters,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_letters.json,,src/main/resources/data/jugcraft/loot_table/chests/lost_airmail.json
 jugcraft:krampus_living_wick,loot_only,,,,src/main/resources/data/jugcraft/loot_table/entities/candle_miser.json
-jugcraft:krampus_long_night_crown,no_documented_route,,,,
+jugcraft:krampus_long_night_crown,natural_or_interaction_source,,,,src/main/java/io/github/jimbozoomer/jugcraft/krampus/WinterCourt.java
 jugcraft:krampus_loom,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_loom.json,,
 jugcraft:krampus_midnight_post,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_midnight_post.json,,src/main/resources/data/jugcraft/structure/blackpine_hall.nbt | src/main/resources/data/jugcraft/structure/crooked_depot.nbt
 jugcraft:krampus_midnight_star,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_midnight_star.json,,
@@ -10632,14 +10632,14 @@ jugcraft:krampus_opera_cake,chain_with_acquisition_evidence,,src/main/resources/
 jugcraft:krampus_organ,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_organ.json,,src/main/resources/data/jugcraft/loot_table/chests/hollow_waxworks.json | src/main/resources/data/jugcraft/loot_table/entities/candle_miser.json | src/main/resources/data/jugcraft/structure/blackpine_hall.nbt | src/main/resources/data/jugcraft/structure/hollow_waxworks.nbt
 jugcraft:krampus_pack,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_pack.json,,
 jugcraft:krampus_parade_clock,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_parade_clock.json,,src/main/resources/data/jugcraft/loot_table/chests/blackpine_hall.json | src/main/resources/data/jugcraft/loot_table/chests/clockwork_fort.json | src/main/resources/data/jugcraft/loot_table/entities/tin_regent.json | src/main/resources/data/jugcraft/structure/blackpine_hall.nbt | src/main/resources/data/jugcraft/structure/clockwork_fort.nbt
-jugcraft:krampus_parcel_sack,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/krampus_parcel_sack.json,jugcraft:krampus_parcel_sack,
-jugcraft:krampus_pavilion,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/krampus_pavilion.json,jugcraft:krampus_pavilion,
+jugcraft:krampus_parcel_sack,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_parcel_sack.json,,src/main/resources/data/jugcraft/loot_table/chests/fallen_sleigh.json
+jugcraft:krampus_pavilion,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_pavilion.json,,src/main/resources/data/jugcraft/loot_table/chests/still_fair.json
 jugcraft:krampus_pine_livery,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_pine_livery.json,,src/main/resources/data/jugcraft/structure/blackpine_hall.nbt | src/main/resources/data/jugcraft/structure/crooked_depot.nbt
 jugcraft:krampus_plum_parcel,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_plum_parcel.json,,src/main/resources/data/jugcraft/loot_table/chests/ribbon_mill.json | src/main/resources/data/jugcraft/structure/crooked_depot.nbt | src/main/resources/data/jugcraft/structure/misfit_post.nbt | src/main/resources/data/jugcraft/structure/ribbon_mill.nbt
 jugcraft:krampus_plum_velvet,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_plum_velvet.json,,src/main/resources/data/jugcraft/structure/blackpine_hall.nbt | src/main/resources/data/jugcraft/structure/sugarplum_theatre.nbt
-jugcraft:krampus_pony,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/krampus_pony.json,jugcraft:krampus_pony,
+jugcraft:krampus_pony,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_pony.json,,src/main/resources/data/jugcraft/loot_table/chests/still_fair.json
 jugcraft:krampus_post_slot,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_post_slot.json,,
-jugcraft:krampus_postal_rook,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/krampus_postal_rook.json,jugcraft:krampus_postal_rook,
+jugcraft:krampus_postal_rook,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_postal_rook.json,,src/main/resources/data/jugcraft/loot_table/chests/lost_airmail.json
 jugcraft:krampus_purse,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_purse.json,,
 jugcraft:krampus_raven,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_raven.json,,src/main/resources/data/jugcraft/loot_table/chests/misfit_post.json | src/main/resources/data/jugcraft/structure/misfit_post.nbt
 jugcraft:krampus_regent_figure,loot_only,,,,src/main/resources/data/jugcraft/loot_table/entities/tin_regent.json
@@ -10651,13 +10651,13 @@ jugcraft:krampus_rose_cloche,chain_with_acquisition_evidence,,src/main/resources
 jugcraft:krampus_rose_marble,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_rose_marble.json,,src/main/resources/data/jugcraft/structure/sugarplum_theatre.nbt
 jugcraft:krampus_rose_mask,natural_or_interaction_source,,,,src/main/resources/data/jugcraft/structure/sugarplum_theatre.nbt
 jugcraft:krampus_royal_seal,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_royal_seal.json,,
-jugcraft:krampus_runners_colors,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/krampus_runners_colors.json,jugcraft:krampus_runners_colors,
+jugcraft:krampus_runners_colors,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_runners_colors.json,,src/main/java/io/github/jimbozoomer/jugcraft/krampus/WinterCourt.java
 jugcraft:krampus_scales,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_scales.json,,
-jugcraft:krampus_skates,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/krampus_skates.json,jugcraft:krampus_skates,
+jugcraft:krampus_skates,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_skates.json,,src/main/resources/data/jugcraft/loot_table/chests/broken_globe.json
 jugcraft:krampus_skull,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_skull.json,,src/main/resources/data/jugcraft/loot_table/chests/hollow_waxworks.json | src/main/resources/data/jugcraft/loot_table/entities/candle_miser.json | src/main/resources/data/jugcraft/structure/hollow_waxworks.nbt | src/main/resources/data/jugcraft/structure/hollow_waxworks.nbt
 jugcraft:krampus_sled,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_sled.json,,
 jugcraft:krampus_sleigh,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_sleigh.json,,src/main/resources/data/jugcraft/loot_table/entities/krampus.json
-jugcraft:krampus_sleigh_globe,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/krampus_sleigh_globe.json,jugcraft:krampus_sleigh_globe,
+jugcraft:krampus_sleigh_globe,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_sleigh_globe.json,,src/main/resources/data/jugcraft/loot_table/chests/fallen_sleigh.json
 jugcraft:krampus_slippers,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_slippers.json,,src/main/resources/data/jugcraft/loot_table/chests/sugarplum_theatre.json | src/main/resources/data/jugcraft/loot_table/entities/sugarplum_diva.json | src/main/resources/data/jugcraft/structure/sugarplum_theatre.nbt
 jugcraft:krampus_smoked_amber,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_smoked_amber.json,,src/main/resources/data/jugcraft/structure/blackpine_hall.nbt | src/main/resources/data/jugcraft/structure/hollow_waxworks.nbt
 jugcraft:krampus_sorter,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_sorter.json,,src/main/resources/data/jugcraft/loot_table/chests/crooked_depot.json | src/main/resources/data/jugcraft/loot_table/entities/counterfeit_claus.json | src/main/resources/data/jugcraft/structure/crooked_depot.nbt | src/main/resources/data/jugcraft/structure/crooked_depot.nbt
@@ -10665,14 +10665,14 @@ jugcraft:krampus_soup,chain_with_acquisition_evidence,,src/main/resources/data/j
 jugcraft:krampus_spindle,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_spindle.json,,src/main/resources/data/jugcraft/loot_table/chests/ribbon_mill.json | src/main/resources/data/jugcraft/structure/ribbon_mill.nbt
 jugcraft:krampus_stampdesk,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_stampdesk.json,,src/main/resources/data/jugcraft/loot_table/chests/crooked_depot.json | src/main/resources/data/jugcraft/loot_table/entities/counterfeit_claus.json | src/main/resources/data/jugcraft/structure/crooked_depot.nbt | src/main/resources/data/jugcraft/structure/crooked_depot.nbt
 jugcraft:krampus_standard,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_standard.json,,
-jugcraft:krampus_stars_colors,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/krampus_stars_colors.json,jugcraft:krampus_stars_colors,
-jugcraft:krampus_stocking_boot,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/krampus_stocking_boot.json,jugcraft:krampus_stocking_boot,
-jugcraft:krampus_stolen_ribbon,loot_only,,,,src/main/resources/data/jugcraft/loot_table/chests/blackpine_hall.json | src/main/resources/data/jugcraft/loot_table/chests/cinder_camp.json | src/main/resources/data/jugcraft/loot_table/chests/clockwork_fort.json | src/main/resources/data/jugcraft/loot_table/chests/crooked_depot.json | src/main/resources/data/jugcraft/loot_table/chests/hollow_waxworks.json | src/main/resources/data/jugcraft/loot_table/chests/misfit_post.json | src/main/resources/data/jugcraft/loot_table/chests/ribbon_mill.json | src/main/resources/data/jugcraft/loot_table/chests/ribbon_mill.json | src/main/resources/data/jugcraft/loot_table/chests/silent_belfry.json | src/main/resources/data/jugcraft/loot_table/chests/sugarplum_theatre.json | src/main/resources/data/jugcraft/loot_table/entities/bell_thief.json | src/main/resources/data/jugcraft/loot_table/entities/cinder_elf.json | src/main/resources/data/jugcraft/loot_table/entities/krampus.json
+jugcraft:krampus_stars_colors,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_stars_colors.json,,src/main/java/io/github/jimbozoomer/jugcraft/krampus/WinterCourt.java
+jugcraft:krampus_stocking_boot,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_stocking_boot.json,,src/main/resources/data/jugcraft/loot_table/chests/fallen_sleigh.json
+jugcraft:krampus_stolen_ribbon,loot_only,,,,src/main/resources/data/jugcraft/loot_table/chests/blackpine_hall.json | src/main/resources/data/jugcraft/loot_table/chests/broken_globe.json | src/main/resources/data/jugcraft/loot_table/chests/cinder_camp.json | src/main/resources/data/jugcraft/loot_table/chests/clockwork_fort.json | src/main/resources/data/jugcraft/loot_table/chests/crooked_depot.json | src/main/resources/data/jugcraft/loot_table/chests/fallen_sleigh.json | src/main/resources/data/jugcraft/loot_table/chests/hollow_waxworks.json | src/main/resources/data/jugcraft/loot_table/chests/lost_airmail.json | src/main/resources/data/jugcraft/loot_table/chests/misfit_post.json | src/main/resources/data/jugcraft/loot_table/chests/ribbon_mill.json | src/main/resources/data/jugcraft/loot_table/chests/ribbon_mill.json | src/main/resources/data/jugcraft/loot_table/chests/silent_belfry.json | src/main/resources/data/jugcraft/loot_table/chests/still_fair.json | src/main/resources/data/jugcraft/loot_table/chests/sugarplum_theatre.json | src/main/resources/data/jugcraft/loot_table/entities/bell_thief.json | src/main/resources/data/jugcraft/loot_table/entities/cinder_elf.json | src/main/resources/data/jugcraft/loot_table/entities/krampus.json
 jugcraft:krampus_sugar_lattice,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_sugar_lattice.json,,src/main/resources/data/jugcraft/structure/blackpine_hall.nbt | src/main/resources/data/jugcraft/structure/sugarplum_theatre.nbt
-jugcraft:krampus_throne,no_documented_route,,,,
-jugcraft:krampus_tickets,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/krampus_tickets.json,jugcraft:krampus_tickets,
+jugcraft:krampus_throne,natural_or_interaction_source,,,,src/main/java/io/github/jimbozoomer/jugcraft/krampus/WinterCourt.java
+jugcraft:krampus_tickets,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_tickets.json,,src/main/resources/data/jugcraft/loot_table/chests/still_fair.json
 jugcraft:krampus_tin_livery,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_tin_livery.json,,src/main/resources/data/jugcraft/structure/blackpine_hall.nbt | src/main/resources/data/jugcraft/structure/clockwork_fort.nbt
-jugcraft:krampus_tins_colors,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/krampus_tins_colors.json,jugcraft:krampus_tins_colors,
+jugcraft:krampus_tins_colors,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_tins_colors.json,,src/main/java/io/github/jimbozoomer/jugcraft/krampus/WinterCourt.java
 jugcraft:krampus_toll_bell,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_toll_bell.json,,src/main/resources/data/jugcraft/loot_table/chests/blackpine_hall.json | src/main/resources/data/jugcraft/loot_table/chests/silent_belfry.json
 jugcraft:krampus_tower,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_tower.json,,src/main/resources/data/jugcraft/loot_table/chests/blackpine_hall.json | src/main/resources/data/jugcraft/loot_table/chests/silent_belfry.json
 jugcraft:krampus_toy_abbey,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_toy_abbey.json,,src/main/resources/data/jugcraft/loot_table/chests/hollow_waxworks.json | src/main/resources/data/jugcraft/loot_table/entities/candle_miser.json | src/main/resources/data/jugcraft/structure/hollow_waxworks.nbt | src/main/resources/data/jugcraft/structure/hollow_waxworks.nbt
@@ -10684,7 +10684,7 @@ jugcraft:krampus_trap,chain_with_acquisition_evidence,,src/main/resources/data/j
 jugcraft:krampus_turnkey,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_turnkey.json,,src/main/resources/data/jugcraft/loot_table/chests/clockwork_fort.json | src/main/resources/data/jugcraft/loot_table/entities/tin_regent.json | src/main/resources/data/jugcraft/structure/clockwork_fort.nbt
 jugcraft:krampus_vanity,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_vanity.json,,src/main/resources/data/jugcraft/loot_table/chests/sugarplum_theatre.json | src/main/resources/data/jugcraft/loot_table/entities/sugarplum_diva.json | src/main/resources/data/jugcraft/structure/sugarplum_theatre.nbt
 jugcraft:krampus_vigil,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_vigil.json,,src/main/resources/data/jugcraft/loot_table/chests/blackpine_hall.json | src/main/resources/data/jugcraft/loot_table/chests/hollow_waxworks.json | src/main/resources/data/jugcraft/loot_table/entities/candle_miser.json | src/main/resources/data/jugcraft/structure/blackpine_hall.nbt | src/main/resources/data/jugcraft/structure/blackpine_hall.nbt | src/main/resources/data/jugcraft/structure/hollow_waxworks.nbt | src/main/resources/data/jugcraft/structure/hollow_waxworks.nbt | src/main/resources/data/jugcraft/structure/hollow_waxworks.nbt
-jugcraft:krampus_village_globe,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/krampus_village_globe.json,jugcraft:krampus_village_globe,
+jugcraft:krampus_village_globe,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_village_globe.json,,src/main/resources/data/jugcraft/loot_table/chests/broken_globe.json
 jugcraft:krampus_votive_tile,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_votive_tile.json,,src/main/resources/data/jugcraft/structure/blackpine_hall.nbt | src/main/resources/data/jugcraft/structure/hollow_waxworks.nbt
 jugcraft:krampus_wax_mask,natural_or_interaction_source,,,,src/main/resources/data/jugcraft/structure/hollow_waxworks.nbt
 jugcraft:krampus_wayfinder,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/krampus_wayfinder.json,,src/main/resources/data/jugcraft/loot_table/chests/cinder_camp.json
@@ -14584,83 +14584,83 @@ jugcraft:standing_kicksled,recipe_chain_reachable,,src/main/resources/data/jugcr
 jugcraft:star_manger,recipe_chain_reachable,,src/main/resources/data/jugcraft/recipe/star_manger.json,,
 jugcraft:star_pinata,recipe_chain_reachable,,src/main/resources/data/jugcraft/recipe/star_pinata.json,,
 jugcraft:starbuncle_charm,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/nouveau/clear_starbuncle_charm.json | nouveau workshop:jugcraft:starbuncle_charm/0,,
-jugcraft:starfall_ashlar,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_ashlar.json,jugcraft:starfall_iron,
-jugcraft:starfall_ashlar_slab,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_ashlar_slab.json,jugcraft:starfall_ashlar,
-jugcraft:starfall_ashlar_stairs,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_ashlar_stairs.json,jugcraft:starfall_ashlar,
-jugcraft:starfall_basalt,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_basalt.json,jugcraft:starfall_iron,
-jugcraft:starfall_basalt_slab,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_basalt_slab.json,jugcraft:starfall_basalt,
-jugcraft:starfall_basalt_stairs,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_basalt_stairs.json,jugcraft:starfall_basalt,
+jugcraft:starfall_ashlar,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_ashlar.json,,
+jugcraft:starfall_ashlar_slab,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_ashlar_slab.json,,
+jugcraft:starfall_ashlar_stairs,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_ashlar_stairs.json,,
+jugcraft:starfall_basalt,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_basalt.json,,
+jugcraft:starfall_basalt_slab,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_basalt_slab.json,,
+jugcraft:starfall_basalt_stairs,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_basalt_stairs.json,,
 jugcraft:starfall_basin,recipe_chain_reachable,,src/main/resources/data/jugcraft/recipe/starfall_basin.json,,
-jugcraft:starfall_cabinet,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_cabinet.json,jugcraft:starfall_iron,
-jugcraft:starfall_chandelier,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_chandelier.json,jugcraft:starfall_glass | jugcraft:starfall_iron,
-jugcraft:starfall_column_foot,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_column_foot.json,jugcraft:starfall_ashlar,
-jugcraft:starfall_column_head,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_column_head.json,jugcraft:starfall_ashlar,
-jugcraft:starfall_column_shaft,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_column_shaft.json,jugcraft:starfall_ashlar,
-jugcraft:starfall_dial,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_dial.json,jugcraft:starfall_iron,
-jugcraft:starfall_drop_aurora,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_drop_aurora.json,jugcraft:starfall_lamp_aurora,
-jugcraft:starfall_drop_glacier,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_drop_glacier.json,jugcraft:starfall_lamp_glacier,
-jugcraft:starfall_drop_honey,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_drop_honey.json,jugcraft:starfall_lamp_honey,
-jugcraft:starfall_drop_pearl,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_drop_pearl.json,jugcraft:starfall_lamp_pearl,
-jugcraft:starfall_drop_rose,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_drop_rose.json,jugcraft:starfall_lamp_rose,
-jugcraft:starfall_drop_violet,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_drop_violet.json,jugcraft:starfall_lamp_violet,
-jugcraft:starfall_glass,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_sample_crown_glass.json | src/main/resources/data/jugcraft/recipe/starfall_sample_drift_glass.json | src/main/resources/data/jugcraft/recipe/starfall_sample_eclipse_glass.json | src/main/resources/data/jugcraft/recipe/starfall_sample_ember_glass.json | src/main/resources/data/jugcraft/recipe/starfall_sample_petal_glass.json | src/main/resources/data/jugcraft/recipe/starfall_sample_pine_glass.json | src/main/resources/data/jugcraft/recipe/starfall_sample_sail_glass.json | src/main/resources/data/jugcraft/recipe/starfall_sample_twin_glass.json,jugcraft:starfall_sample_crown | jugcraft:starfall_sample_drift | jugcraft:starfall_sample_eclipse | jugcraft:starfall_sample_ember | jugcraft:starfall_sample_petal | jugcraft:starfall_sample_pine | jugcraft:starfall_sample_sail | jugcraft:starfall_sample_twin,
-jugcraft:starfall_glass_aurora,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_glass_aurora.json,jugcraft:starfall_glass,
-jugcraft:starfall_glass_aurora_pane,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_glass_aurora_pane.json,jugcraft:starfall_glass_aurora,
-jugcraft:starfall_glass_glacier,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_glass_glacier.json,jugcraft:starfall_glass,
-jugcraft:starfall_glass_glacier_pane,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_glass_glacier_pane.json,jugcraft:starfall_glass_glacier,
-jugcraft:starfall_glass_honey,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_glass_honey.json,jugcraft:starfall_glass,
-jugcraft:starfall_glass_honey_pane,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_glass_honey_pane.json,jugcraft:starfall_glass_honey,
-jugcraft:starfall_glass_pearl,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_glass_pearl.json,jugcraft:starfall_glass,
-jugcraft:starfall_glass_pearl_pane,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_glass_pearl_pane.json,jugcraft:starfall_glass_pearl,
-jugcraft:starfall_glass_rose,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_glass_rose.json,jugcraft:starfall_glass,
-jugcraft:starfall_glass_rose_pane,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_glass_rose_pane.json,jugcraft:starfall_glass_rose,
-jugcraft:starfall_glass_violet,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_glass_violet.json,jugcraft:starfall_glass,
-jugcraft:starfall_glass_violet_pane,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_glass_violet_pane.json,jugcraft:starfall_glass_violet,
-jugcraft:starfall_iron,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_sample_crown_iron.json | src/main/resources/data/jugcraft/recipe/starfall_sample_drift_iron.json | src/main/resources/data/jugcraft/recipe/starfall_sample_eclipse_iron.json | src/main/resources/data/jugcraft/recipe/starfall_sample_ember_iron.json | src/main/resources/data/jugcraft/recipe/starfall_sample_petal_iron.json | src/main/resources/data/jugcraft/recipe/starfall_sample_pine_iron.json | src/main/resources/data/jugcraft/recipe/starfall_sample_sail_iron.json | src/main/resources/data/jugcraft/recipe/starfall_sample_twin_iron.json,jugcraft:starfall_sample_crown | jugcraft:starfall_sample_drift | jugcraft:starfall_sample_eclipse | jugcraft:starfall_sample_ember | jugcraft:starfall_sample_petal | jugcraft:starfall_sample_pine | jugcraft:starfall_sample_sail | jugcraft:starfall_sample_twin,
-jugcraft:starfall_ivory,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_ivory.json,jugcraft:starfall_iron,
-jugcraft:starfall_ivory_slab,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_ivory_slab.json,jugcraft:starfall_ivory,
-jugcraft:starfall_ivory_stairs,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_ivory_stairs.json,jugcraft:starfall_ivory,
-jugcraft:starfall_lamp_aurora,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_lamp_aurora.json,jugcraft:starfall_glass,
-jugcraft:starfall_lamp_glacier,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_lamp_glacier.json,jugcraft:starfall_glass,
-jugcraft:starfall_lamp_honey,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_lamp_honey.json,jugcraft:starfall_glass,
-jugcraft:starfall_lamp_pearl,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_lamp_pearl.json,jugcraft:starfall_glass,
-jugcraft:starfall_lamp_rose,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_lamp_rose.json,jugcraft:starfall_glass,
-jugcraft:starfall_lamp_violet,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_lamp_violet.json,jugcraft:starfall_glass,
-jugcraft:starfall_logbook,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_logbook.json,jugcraft:starfall_glass,
-jugcraft:starfall_loupe,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_loupe.json,jugcraft:starfall_glass,
-jugcraft:starfall_moon_lamp,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_moon_lamp.json,jugcraft:starfall_glass,
-jugcraft:starfall_mosaic_crown,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_mosaic_crown.json,jugcraft:starfall_sample_crown,
-jugcraft:starfall_mosaic_drift,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_mosaic_drift.json,jugcraft:starfall_sample_drift,
-jugcraft:starfall_mosaic_eclipse,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_mosaic_eclipse.json,jugcraft:starfall_sample_eclipse,
-jugcraft:starfall_mosaic_ember,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_mosaic_ember.json,jugcraft:starfall_sample_ember,
-jugcraft:starfall_mosaic_petal,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_mosaic_petal.json,jugcraft:starfall_sample_petal,
-jugcraft:starfall_mosaic_pine,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_mosaic_pine.json,jugcraft:starfall_sample_pine,
-jugcraft:starfall_mosaic_sail,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_mosaic_sail.json,jugcraft:starfall_sample_sail,
-jugcraft:starfall_mosaic_twin,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_mosaic_twin.json,jugcraft:starfall_sample_twin,
-jugcraft:starfall_orrery,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_orrery.json,jugcraft:starfall_sample_crown | jugcraft:starfall_sample_drift | jugcraft:starfall_sample_eclipse | jugcraft:starfall_sample_ember | jugcraft:starfall_sample_petal | jugcraft:starfall_sample_pine | jugcraft:starfall_sample_sail | jugcraft:starfall_sample_twin,
-jugcraft:starfall_peacock,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_peacock.json,jugcraft:starfall_iron,
-jugcraft:starfall_peacock_slab,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_peacock_slab.json,jugcraft:starfall_peacock,
-jugcraft:starfall_peacock_stairs,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_peacock_stairs.json,jugcraft:starfall_peacock,
-jugcraft:starfall_plinth,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_plinth.json,jugcraft:starfall_iron,
-jugcraft:starfall_print_crown,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_print_crown.json | src/main/resources/data/jugcraft/recipe/starfall_print_crown_copy.json,jugcraft:starfall_print_crown | jugcraft:starfall_sample_crown,
-jugcraft:starfall_print_drift,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_print_drift.json | src/main/resources/data/jugcraft/recipe/starfall_print_drift_copy.json,jugcraft:starfall_print_drift | jugcraft:starfall_sample_drift,
-jugcraft:starfall_print_eclipse,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_print_eclipse.json | src/main/resources/data/jugcraft/recipe/starfall_print_eclipse_copy.json,jugcraft:starfall_print_eclipse | jugcraft:starfall_sample_eclipse,
-jugcraft:starfall_print_ember,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_print_ember.json | src/main/resources/data/jugcraft/recipe/starfall_print_ember_copy.json,jugcraft:starfall_print_ember | jugcraft:starfall_sample_ember,
-jugcraft:starfall_print_petal,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_print_petal.json | src/main/resources/data/jugcraft/recipe/starfall_print_petal_copy.json,jugcraft:starfall_print_petal | jugcraft:starfall_sample_petal,
-jugcraft:starfall_print_pine,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_print_pine.json | src/main/resources/data/jugcraft/recipe/starfall_print_pine_copy.json,jugcraft:starfall_print_pine | jugcraft:starfall_sample_pine,
-jugcraft:starfall_print_sail,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_print_sail.json | src/main/resources/data/jugcraft/recipe/starfall_print_sail_copy.json,jugcraft:starfall_print_sail | jugcraft:starfall_sample_sail,
-jugcraft:starfall_print_twin,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_print_twin.json | src/main/resources/data/jugcraft/recipe/starfall_print_twin_copy.json,jugcraft:starfall_print_twin | jugcraft:starfall_sample_twin,
-jugcraft:starfall_sample_crown,no_documented_route,,,,
-jugcraft:starfall_sample_drift,no_documented_route,,,,
-jugcraft:starfall_sample_eclipse,no_documented_route,,,,
-jugcraft:starfall_sample_ember,no_documented_route,,,,
-jugcraft:starfall_sample_petal,no_documented_route,,,,
-jugcraft:starfall_sample_pine,no_documented_route,,,,
-jugcraft:starfall_sample_sail,no_documented_route,,,,
-jugcraft:starfall_sample_twin,no_documented_route,,,,
-jugcraft:starfall_scope,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_scope.json,jugcraft:starfall_iron,
-jugcraft:starfall_stool,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_stool.json,jugcraft:starfall_iron,
-jugcraft:starfall_table,recipe_chain_needs_review,,src/main/resources/data/jugcraft/recipe/starfall_table.json,jugcraft:starfall_iron,
+jugcraft:starfall_cabinet,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_cabinet.json,,
+jugcraft:starfall_chandelier,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_chandelier.json,,
+jugcraft:starfall_column_foot,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_column_foot.json,,
+jugcraft:starfall_column_head,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_column_head.json,,
+jugcraft:starfall_column_shaft,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_column_shaft.json,,
+jugcraft:starfall_dial,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_dial.json,,
+jugcraft:starfall_drop_aurora,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_drop_aurora.json,,
+jugcraft:starfall_drop_glacier,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_drop_glacier.json,,
+jugcraft:starfall_drop_honey,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_drop_honey.json,,
+jugcraft:starfall_drop_pearl,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_drop_pearl.json,,
+jugcraft:starfall_drop_rose,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_drop_rose.json,,
+jugcraft:starfall_drop_violet,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_drop_violet.json,,
+jugcraft:starfall_glass,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_sample_crown_glass.json | src/main/resources/data/jugcraft/recipe/starfall_sample_drift_glass.json | src/main/resources/data/jugcraft/recipe/starfall_sample_eclipse_glass.json | src/main/resources/data/jugcraft/recipe/starfall_sample_ember_glass.json | src/main/resources/data/jugcraft/recipe/starfall_sample_petal_glass.json | src/main/resources/data/jugcraft/recipe/starfall_sample_pine_glass.json | src/main/resources/data/jugcraft/recipe/starfall_sample_sail_glass.json | src/main/resources/data/jugcraft/recipe/starfall_sample_twin_glass.json,,src/main/java/io/github/jimbozoomer/jugcraft/concordance/sky/FallingStars.java
+jugcraft:starfall_glass_aurora,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_glass_aurora.json,,
+jugcraft:starfall_glass_aurora_pane,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_glass_aurora_pane.json,,
+jugcraft:starfall_glass_glacier,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_glass_glacier.json,,
+jugcraft:starfall_glass_glacier_pane,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_glass_glacier_pane.json,,
+jugcraft:starfall_glass_honey,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_glass_honey.json,,
+jugcraft:starfall_glass_honey_pane,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_glass_honey_pane.json,,
+jugcraft:starfall_glass_pearl,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_glass_pearl.json,,
+jugcraft:starfall_glass_pearl_pane,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_glass_pearl_pane.json,,
+jugcraft:starfall_glass_rose,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_glass_rose.json,,
+jugcraft:starfall_glass_rose_pane,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_glass_rose_pane.json,,
+jugcraft:starfall_glass_violet,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_glass_violet.json,,
+jugcraft:starfall_glass_violet_pane,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_glass_violet_pane.json,,
+jugcraft:starfall_iron,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_sample_crown_iron.json | src/main/resources/data/jugcraft/recipe/starfall_sample_drift_iron.json | src/main/resources/data/jugcraft/recipe/starfall_sample_eclipse_iron.json | src/main/resources/data/jugcraft/recipe/starfall_sample_ember_iron.json | src/main/resources/data/jugcraft/recipe/starfall_sample_petal_iron.json | src/main/resources/data/jugcraft/recipe/starfall_sample_pine_iron.json | src/main/resources/data/jugcraft/recipe/starfall_sample_sail_iron.json | src/main/resources/data/jugcraft/recipe/starfall_sample_twin_iron.json,,src/main/java/io/github/jimbozoomer/jugcraft/concordance/sky/FallingStars.java
+jugcraft:starfall_ivory,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_ivory.json,,
+jugcraft:starfall_ivory_slab,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_ivory_slab.json,,
+jugcraft:starfall_ivory_stairs,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_ivory_stairs.json,,
+jugcraft:starfall_lamp_aurora,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_lamp_aurora.json,,
+jugcraft:starfall_lamp_glacier,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_lamp_glacier.json,,
+jugcraft:starfall_lamp_honey,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_lamp_honey.json,,
+jugcraft:starfall_lamp_pearl,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_lamp_pearl.json,,
+jugcraft:starfall_lamp_rose,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_lamp_rose.json,,
+jugcraft:starfall_lamp_violet,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_lamp_violet.json,,
+jugcraft:starfall_logbook,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_logbook.json,,
+jugcraft:starfall_loupe,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_loupe.json,,
+jugcraft:starfall_moon_lamp,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_moon_lamp.json,,
+jugcraft:starfall_mosaic_crown,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_mosaic_crown.json,,
+jugcraft:starfall_mosaic_drift,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_mosaic_drift.json,,
+jugcraft:starfall_mosaic_eclipse,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_mosaic_eclipse.json,,
+jugcraft:starfall_mosaic_ember,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_mosaic_ember.json,,
+jugcraft:starfall_mosaic_petal,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_mosaic_petal.json,,
+jugcraft:starfall_mosaic_pine,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_mosaic_pine.json,,
+jugcraft:starfall_mosaic_sail,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_mosaic_sail.json,,
+jugcraft:starfall_mosaic_twin,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_mosaic_twin.json,,
+jugcraft:starfall_orrery,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_orrery.json,,
+jugcraft:starfall_peacock,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_peacock.json,,
+jugcraft:starfall_peacock_slab,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_peacock_slab.json,,
+jugcraft:starfall_peacock_stairs,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_peacock_stairs.json,,
+jugcraft:starfall_plinth,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_plinth.json,,
+jugcraft:starfall_print_crown,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_print_crown.json | src/main/resources/data/jugcraft/recipe/starfall_print_crown_copy.json,,
+jugcraft:starfall_print_drift,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_print_drift.json | src/main/resources/data/jugcraft/recipe/starfall_print_drift_copy.json,,
+jugcraft:starfall_print_eclipse,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_print_eclipse.json | src/main/resources/data/jugcraft/recipe/starfall_print_eclipse_copy.json,,
+jugcraft:starfall_print_ember,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_print_ember.json | src/main/resources/data/jugcraft/recipe/starfall_print_ember_copy.json,,
+jugcraft:starfall_print_petal,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_print_petal.json | src/main/resources/data/jugcraft/recipe/starfall_print_petal_copy.json,,
+jugcraft:starfall_print_pine,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_print_pine.json | src/main/resources/data/jugcraft/recipe/starfall_print_pine_copy.json,,
+jugcraft:starfall_print_sail,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_print_sail.json | src/main/resources/data/jugcraft/recipe/starfall_print_sail_copy.json,,
+jugcraft:starfall_print_twin,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_print_twin.json | src/main/resources/data/jugcraft/recipe/starfall_print_twin_copy.json,,
+jugcraft:starfall_sample_crown,natural_or_interaction_source,,,,src/main/java/io/github/jimbozoomer/jugcraft/concordance/sky/FallingStars.java
+jugcraft:starfall_sample_drift,natural_or_interaction_source,,,,src/main/java/io/github/jimbozoomer/jugcraft/concordance/sky/FallingStars.java
+jugcraft:starfall_sample_eclipse,natural_or_interaction_source,,,,src/main/java/io/github/jimbozoomer/jugcraft/concordance/sky/FallingStars.java
+jugcraft:starfall_sample_ember,natural_or_interaction_source,,,,src/main/java/io/github/jimbozoomer/jugcraft/concordance/sky/FallingStars.java
+jugcraft:starfall_sample_petal,natural_or_interaction_source,,,,src/main/java/io/github/jimbozoomer/jugcraft/concordance/sky/FallingStars.java
+jugcraft:starfall_sample_pine,natural_or_interaction_source,,,,src/main/java/io/github/jimbozoomer/jugcraft/concordance/sky/FallingStars.java
+jugcraft:starfall_sample_sail,natural_or_interaction_source,,,,src/main/java/io/github/jimbozoomer/jugcraft/concordance/sky/FallingStars.java
+jugcraft:starfall_sample_twin,natural_or_interaction_source,,,,src/main/java/io/github/jimbozoomer/jugcraft/concordance/sky/FallingStars.java
+jugcraft:starfall_scope,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_scope.json,,
+jugcraft:starfall_stool,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_stool.json,,
+jugcraft:starfall_table,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/starfall_table.json,,
 jugcraft:starlight_parcel_fir,recipe_chain_reachable,,src/main/resources/data/jugcraft/recipe/starlight_parcel_fir.json,,
 jugcraft:station_battery,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/station_battery.json,,
 jugcraft:station_charger,chain_with_acquisition_evidence,,src/main/resources/data/jugcraft/recipe/station_charger.json,,

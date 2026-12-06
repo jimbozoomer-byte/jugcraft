@@ -80,12 +80,15 @@ def generate(write,assets,data):
             rows.append(dict(id=name,kind=kind,material=material,boxes=boxes,light=light,base=base))
             tag("minecraft/tags/block/mineable/"+dict(wood="axe",cloth="hoe").get(material,"pickaxe"),name)
             bluebell_data.piece(write,assets,data,labels,name,title,states,inv)
+        # Resolve shared names before writing. Millworks uses its jade palette
+        # on both trim and masonry. An intermediate image defeats PNG reuse.
+        textures = {}
         for k,(title,col,style,inputs,wall) in kit.STONE.items():
             name=pre+k
             mat="metal" if style in ("steel","rib","tread") else "stone"
             tex="jugcraft:block/home/"+name
             img=kit.surface(k,col,style) if style in kit.CUSTOM else masonry(name,col,style)
-            save_rgba(img, art/(name+".png"))
+            textures[name] = img
             base=mdl(name,dict(parent="minecraft:block/cube_all",textures={"all":tex}))
             register(name,title,mat,"cube",{"variants":{"":{"model":base}}})
             craft(name,inputs,4)
@@ -119,7 +122,8 @@ def generate(write,assets,data):
                 item="jugcraft:"+name
                 recipe(key,item,dict(type="minecraft:crafting_shaped",category="building",pattern=pattern,key={"X":item}),n)
                 recipe(key,item,dict(type="minecraft:stonecutting",ingredient=item),2 if form=="slab" else 1,"_cut")
-        for tex,img in kit.textures().items():
+        textures.update(kit.textures())
+        for tex,img in textures.items():
             save_rgba(img, art/(tex+".png"))
         for p in kit.pieces():
             name=pre+p.key

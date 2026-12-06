@@ -51,6 +51,21 @@ class SurvivalGraphTests(unittest.TestCase):
             self.assertIn(rows['jugcraft:' + name]['status'],
                           ('recipe_chain_reachable', 'chain_with_acquisition_evidence'), name)
             self.assertEqual([], rows['jugcraft:' + name]['blocked_by'], name)
+        # A copying recipe cannot supply the first globe. Require the bound
+        # chest, and keep conditional awards tied to their gameplay sources.
+        for name, source in {
+            'krampus_airship_globe': 'chests/lost_airmail.json',
+            'krampus_sleigh_globe': 'chests/fallen_sleigh.json',
+            'krampus_village_globe': 'chests/broken_globe.json',
+            'krampus_fair_globe': 'chests/still_fair.json',
+            'krampus_throne': 'krampus/WinterCourt.java',
+            'starfall_sample_drift': 'sky/FallingStars.java',
+            'fair_champion': 'agriculture/WinterFair.java',
+            'fair_sunny_down': 'lineage/StableCare.java',
+        }.items():
+            row = rows['jugcraft:' + name]
+            self.assertTrue(any(e['source'].endswith(source) for e in row['evidence']), name)
+            self.assertNotEqual('recipe_chain_reachable', row['status'], name)
         unresolved = [r['item'] for r in report['items'] if r['status'] in ('no_documented_route','recipe_chain_needs_review')]
         self.assertEqual([], unresolved, 'Every active survival chain needs a real source')
         from survival_jimtafacts_routes import DEFERRED_ACQUISITION

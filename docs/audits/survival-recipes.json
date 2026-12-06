@@ -172,13 +172,11 @@
     "Reachability is qualitative; energy, quantities, research and encounter difficulty require playtesting."
   ],
   "summary": {
-    "chain_with_acquisition_evidence": 4369,
+    "chain_with_acquisition_evidence": 4490,
     "loot_only": 518,
     "recipe_chain_reachable": 11161,
-    "natural_or_interaction_source": 689,
-    "intentional_noncraftable": 432,
-    "no_documented_route": 20,
-    "recipe_chain_needs_review": 121
+    "natural_or_interaction_source": 709,
+    "intentional_noncraftable": 432
   },
   "recipe_types": {
     "minecraft:crafting_shaped": 8045,
@@ -445,7 +443,6 @@
   ],
   "invalid_ingredients": [],
   "unbound_chest_tables": [
-    "jugcraft:chests/broken_globe",
     "jugcraft:chests/cavern_forlorn_ruins",
     "jugcraft:chests/cavern_licowitch_tower_secret",
     "jugcraft:chests/cavern_underground_cabin_abyssal_chasm",
@@ -455,9 +452,6 @@
     "jugcraft:chests/cavern_underground_cabin_primordial_caves",
     "jugcraft:chests/cavern_underground_cabin_toxic_caves",
     "jugcraft:chests/cavern_witch_hut",
-    "jugcraft:chests/fallen_sleigh",
-    "jugcraft:chests/lost_airmail",
-    "jugcraft:chests/still_fair",
     "jugcraft:chests/wilds_monastery"
   ],
   "invalid_template_loot_links": [],
@@ -65147,11 +65141,17 @@
     },
     {
       "item": "jugcraft:fair_champion",
-      "status": "no_documented_route",
+      "status": "natural_or_interaction_source",
       "reason": "",
       "route_count": 0,
       "routes": [],
-      "evidence": [],
+      "evidence": [
+        {
+          "kind": "native_acquisition",
+          "source": "src/main/java/io/github/jimbozoomer/jugcraft/agriculture/WinterFair.java",
+          "note": "Enter an eligible adult scoring at least eight in every trait at the fair desk."
+        }
+      ],
       "blocked_by": []
     },
     {
@@ -65178,115 +65178,105 @@
     },
     {
       "item": "jugcraft:fair_duck_hamper",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/fair_duck_hamper.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:fair_sunny_down"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:fair_duck_hanging",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/fair_duck_hanging.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:fair_sunny_down"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:fair_duck_lamp",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/fair_duck_lamp.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:fair_sunny_down"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:fair_duck_rug",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/fair_duck_rug.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:fair_sunny_down"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:fair_duck_stool",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/fair_duck_stool.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:fair_sunny_down"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:fair_duck_throws",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/fair_duck_throws.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:fair_sunny_down"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:fair_duck_toy",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/fair_duck_toy.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:fair_sunny_down"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:fair_duck_weave",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/fair_duck_weave.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:fair_sunny_down"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:fair_fertility_rosette",
-      "status": "no_documented_route",
+      "status": "natural_or_interaction_source",
       "reason": "",
       "route_count": 0,
       "routes": [],
-      "evidence": [],
+      "evidence": [
+        {
+          "kind": "native_acquisition",
+          "source": "src/main/java/io/github/jimbozoomer/jugcraft/agriculture/WinterFair.java",
+          "note": "Enter an eligible adult scoring at least six in fertility at the fair desk."
+        }
+      ],
       "blocked_by": []
     },
     {
@@ -65302,116 +65292,106 @@
     },
     {
       "item": "jugcraft:fair_hardiness_rosette",
-      "status": "no_documented_route",
+      "status": "natural_or_interaction_source",
       "reason": "",
       "route_count": 0,
       "routes": [],
-      "evidence": [],
+      "evidence": [
+        {
+          "kind": "native_acquisition",
+          "source": "src/main/java/io/github/jimbozoomer/jugcraft/agriculture/WinterFair.java",
+          "note": "Enter an eligible adult scoring at least six in hardiness at the fair desk."
+        }
+      ],
       "blocked_by": []
     },
     {
       "item": "jugcraft:fair_hart_hamper",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/fair_hart_hamper.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:fair_winter_velvet"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:fair_hart_hanging",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/fair_hart_hanging.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:fair_winter_velvet"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:fair_hart_lamp",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/fair_hart_lamp.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:fair_winter_velvet"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:fair_hart_rug",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/fair_hart_rug.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:fair_winter_velvet"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:fair_hart_stool",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/fair_hart_stool.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:fair_winter_velvet"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:fair_hart_throws",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/fair_hart_throws.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:fair_winter_velvet"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:fair_hart_toy",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/fair_hart_toy.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:fair_winter_velvet"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:fair_hart_weave",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/fair_hart_weave.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:fair_winter_velvet"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:fair_hay",
@@ -65426,116 +65406,106 @@
     },
     {
       "item": "jugcraft:fair_hearth_fleece",
-      "status": "no_documented_route",
+      "status": "natural_or_interaction_source",
       "reason": "",
       "route_count": 0,
       "routes": [],
-      "evidence": [],
+      "evidence": [
+        {
+          "kind": "native_acquisition",
+          "source": "src/main/java/io/github/jimbozoomer/jugcraft/lineage/StableCare.java",
+          "note": "Crouch and brush a bred adult hedgehog with the matching lineage gift once its coat is ready."
+        }
+      ],
       "blocked_by": []
     },
     {
       "item": "jugcraft:fair_hedgehog_hamper",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/fair_hedgehog_hamper.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:fair_hearth_fleece"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:fair_hedgehog_hanging",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/fair_hedgehog_hanging.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:fair_hearth_fleece"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:fair_hedgehog_lamp",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/fair_hedgehog_lamp.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:fair_hearth_fleece"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:fair_hedgehog_rug",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/fair_hedgehog_rug.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:fair_hearth_fleece"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:fair_hedgehog_stool",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/fair_hedgehog_stool.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:fair_hearth_fleece"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:fair_hedgehog_throws",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/fair_hedgehog_throws.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:fair_hearth_fleece"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:fair_hedgehog_toy",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/fair_hedgehog_toy.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:fair_hearth_fleece"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:fair_hedgehog_weave",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/fair_hedgehog_weave.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:fair_hearth_fleece"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:fair_light",
@@ -65561,11 +65531,17 @@
     },
     {
       "item": "jugcraft:fair_pearl_flake",
-      "status": "no_documented_route",
+      "status": "natural_or_interaction_source",
       "reason": "",
       "route_count": 0,
       "routes": [],
-      "evidence": [],
+      "evidence": [
+        {
+          "kind": "native_acquisition",
+          "source": "src/main/java/io/github/jimbozoomer/jugcraft/lineage/StableCare.java",
+          "note": "Crouch and brush a bred adult snail with the matching lineage gift once its coat is ready."
+        }
+      ],
       "blocked_by": []
     },
     {
@@ -65647,115 +65623,105 @@
     },
     {
       "item": "jugcraft:fair_snail_hamper",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/fair_snail_hamper.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:fair_pearl_flake"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:fair_snail_hanging",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/fair_snail_hanging.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:fair_pearl_flake"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:fair_snail_lamp",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/fair_snail_lamp.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:fair_pearl_flake"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:fair_snail_rug",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/fair_snail_rug.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:fair_pearl_flake"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:fair_snail_stool",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/fair_snail_stool.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:fair_pearl_flake"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:fair_snail_throws",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/fair_snail_throws.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:fair_pearl_flake"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:fair_snail_toy",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/fair_snail_toy.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:fair_pearl_flake"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:fair_snail_weave",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/fair_snail_weave.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:fair_pearl_flake"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:fair_sunny_down",
-      "status": "no_documented_route",
+      "status": "natural_or_interaction_source",
       "reason": "",
       "route_count": 0,
       "routes": [],
-      "evidence": [],
+      "evidence": [
+        {
+          "kind": "native_acquisition",
+          "source": "src/main/java/io/github/jimbozoomer/jugcraft/lineage/StableCare.java",
+          "note": "Crouch and brush a bred adult duck with the matching lineage gift once its coat is ready."
+        }
+      ],
       "blocked_by": []
     },
     {
@@ -65782,29 +65748,47 @@
     },
     {
       "item": "jugcraft:fair_vigour_rosette",
-      "status": "no_documented_route",
+      "status": "natural_or_interaction_source",
       "reason": "",
       "route_count": 0,
       "routes": [],
-      "evidence": [],
+      "evidence": [
+        {
+          "kind": "native_acquisition",
+          "source": "src/main/java/io/github/jimbozoomer/jugcraft/agriculture/WinterFair.java",
+          "note": "Enter an eligible adult scoring at least six in vigour at the fair desk."
+        }
+      ],
       "blocked_by": []
     },
     {
       "item": "jugcraft:fair_winter_velvet",
-      "status": "no_documented_route",
+      "status": "natural_or_interaction_source",
       "reason": "",
       "route_count": 0,
       "routes": [],
-      "evidence": [],
+      "evidence": [
+        {
+          "kind": "native_acquisition",
+          "source": "src/main/java/io/github/jimbozoomer/jugcraft/lineage/StableCare.java",
+          "note": "Crouch and brush a bred adult reindeer with the matching lineage gift once its coat is ready."
+        }
+      ],
       "blocked_by": []
     },
     {
       "item": "jugcraft:fair_yield_rosette",
-      "status": "no_documented_route",
+      "status": "natural_or_interaction_source",
       "reason": "",
       "route_count": 0,
       "routes": [],
-      "evidence": [],
+      "evidence": [
+        {
+          "kind": "native_acquisition",
+          "source": "src/main/java/io/github/jimbozoomer/jugcraft/agriculture/WinterFair.java",
+          "note": "Enter an eligible adult scoring at least six in yield at the fair desk."
+        }
+      ],
       "blocked_by": []
     },
     {
@@ -131040,16 +131024,19 @@
     },
     {
       "item": "jugcraft:krampus_airship_globe",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/krampus_airship_globe.json"
       ],
-      "evidence": [],
-      "blocked_by": [
-        "jugcraft:krampus_airship_globe"
-      ]
+      "evidence": [
+        {
+          "kind": "loot",
+          "source": "src/main/resources/data/jugcraft/loot_table/chests/lost_airmail.json"
+        }
+      ],
+      "blocked_by": []
     },
     {
       "item": "jugcraft:krampus_ash_mint",
@@ -131095,41 +131082,45 @@
     },
     {
       "item": "jugcraft:krampus_aurora_bridle",
-      "status": "no_documented_route",
+      "status": "natural_or_interaction_source",
       "reason": "",
       "route_count": 0,
       "routes": [],
-      "evidence": [],
+      "evidence": [
+        {
+          "kind": "native_acquisition",
+          "source": "src/main/java/io/github/jimbozoomer/jugcraft/krampus/WinterCourt.java",
+          "note": "Dropped by the crowned Winter Court boss."
+        }
+      ],
       "blocked_by": []
     },
     {
       "item": "jugcraft:krampus_aurora_globe",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/krampus_aurora_globe.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:krampus_airship_globe",
-        "jugcraft:krampus_fair_globe",
-        "jugcraft:krampus_sleigh_globe",
-        "jugcraft:krampus_village_globe"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:krampus_balloon_model",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/krampus_balloon_model.json"
       ],
-      "evidence": [],
-      "blocked_by": [
-        "jugcraft:krampus_balloon_model"
-      ]
+      "evidence": [
+        {
+          "kind": "loot",
+          "source": "src/main/resources/data/jugcraft/loot_table/chests/lost_airmail.json"
+        }
+      ],
+      "blocked_by": []
     },
     {
       "item": "jugcraft:krampus_bedroll",
@@ -131292,6 +131283,10 @@
         },
         {
           "kind": "loot",
+          "source": "src/main/resources/data/jugcraft/loot_table/chests/broken_globe.json"
+        },
+        {
+          "kind": "loot",
           "source": "src/main/resources/data/jugcraft/loot_table/chests/cinder_camp.json"
         },
         {
@@ -131304,11 +131299,19 @@
         },
         {
           "kind": "loot",
+          "source": "src/main/resources/data/jugcraft/loot_table/chests/fallen_sleigh.json"
+        },
+        {
+          "kind": "loot",
           "source": "src/main/resources/data/jugcraft/loot_table/chests/hollow_strongbox.json"
         },
         {
           "kind": "loot",
           "source": "src/main/resources/data/jugcraft/loot_table/chests/hollow_waxworks.json"
+        },
+        {
+          "kind": "loot",
+          "source": "src/main/resources/data/jugcraft/loot_table/chests/lost_airmail.json"
         },
         {
           "kind": "loot",
@@ -131321,6 +131324,10 @@
         {
           "kind": "loot",
           "source": "src/main/resources/data/jugcraft/loot_table/chests/silent_belfry.json"
+        },
+        {
+          "kind": "loot",
+          "source": "src/main/resources/data/jugcraft/loot_table/chests/still_fair.json"
         },
         {
           "kind": "loot",
@@ -131466,16 +131473,20 @@
     },
     {
       "item": "jugcraft:krampus_choir_colors",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/krampus_choir_colors.json"
       ],
-      "evidence": [],
-      "blocked_by": [
-        "jugcraft:krampus_choir_colors"
-      ]
+      "evidence": [
+        {
+          "kind": "native_acquisition",
+          "source": "src/main/java/io/github/jimbozoomer/jugcraft/krampus/WinterCourt.java",
+          "note": "A Winter Court patrol captain drops the standard of its own crew."
+        }
+      ],
+      "blocked_by": []
     },
     {
       "item": "jugcraft:krampus_claus_figure",
@@ -131653,16 +131664,19 @@
     },
     {
       "item": "jugcraft:krampus_deer_bust",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/krampus_deer_bust.json"
       ],
-      "evidence": [],
-      "blocked_by": [
-        "jugcraft:krampus_deer_bust"
-      ]
+      "evidence": [
+        {
+          "kind": "loot",
+          "source": "src/main/resources/data/jugcraft/loot_table/chests/fallen_sleigh.json"
+        }
+      ],
+      "blocked_by": []
     },
     {
       "item": "jugcraft:krampus_dipper",
@@ -131787,16 +131801,19 @@
     },
     {
       "item": "jugcraft:krampus_fair_globe",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/krampus_fair_globe.json"
       ],
-      "evidence": [],
-      "blocked_by": [
-        "jugcraft:krampus_fair_globe"
-      ]
+      "evidence": [
+        {
+          "kind": "loot",
+          "source": "src/main/resources/data/jugcraft/loot_table/chests/still_fair.json"
+        }
+      ],
+      "blocked_by": []
     },
     {
       "item": "jugcraft:krampus_false_stamp",
@@ -131831,16 +131848,19 @@
     },
     {
       "item": "jugcraft:krampus_frost_lodge",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/krampus_frost_lodge.json"
       ],
-      "evidence": [],
-      "blocked_by": [
-        "jugcraft:krampus_frost_lodge"
-      ]
+      "evidence": [
+        {
+          "kind": "loot",
+          "source": "src/main/resources/data/jugcraft/loot_table/chests/broken_globe.json"
+        }
+      ],
+      "blocked_by": []
     },
     {
       "item": "jugcraft:krampus_ghostlight",
@@ -132019,16 +132039,19 @@
     },
     {
       "item": "jugcraft:krampus_ice_garden",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/krampus_ice_garden.json"
       ],
-      "evidence": [],
-      "blocked_by": [
-        "jugcraft:krampus_ice_garden"
-      ]
+      "evidence": [
+        {
+          "kind": "loot",
+          "source": "src/main/resources/data/jugcraft/loot_table/chests/broken_globe.json"
+        }
+      ],
+      "blocked_by": []
     },
     {
       "item": "jugcraft:krampus_imp",
@@ -132156,16 +132179,19 @@
     },
     {
       "item": "jugcraft:krampus_letters",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/krampus_letters.json"
       ],
-      "evidence": [],
-      "blocked_by": [
-        "jugcraft:krampus_letters"
-      ]
+      "evidence": [
+        {
+          "kind": "loot",
+          "source": "src/main/resources/data/jugcraft/loot_table/chests/lost_airmail.json"
+        }
+      ],
+      "blocked_by": []
     },
     {
       "item": "jugcraft:krampus_living_wick",
@@ -132183,11 +132209,17 @@
     },
     {
       "item": "jugcraft:krampus_long_night_crown",
-      "status": "no_documented_route",
+      "status": "natural_or_interaction_source",
       "reason": "",
       "route_count": 0,
       "routes": [],
-      "evidence": [],
+      "evidence": [
+        {
+          "kind": "native_acquisition",
+          "source": "src/main/java/io/github/jimbozoomer/jugcraft/krampus/WinterCourt.java",
+          "note": "Dropped by the crowned Winter Court boss."
+        }
+      ],
       "blocked_by": []
     },
     {
@@ -132402,29 +132434,35 @@
     },
     {
       "item": "jugcraft:krampus_parcel_sack",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/krampus_parcel_sack.json"
       ],
-      "evidence": [],
-      "blocked_by": [
-        "jugcraft:krampus_parcel_sack"
-      ]
+      "evidence": [
+        {
+          "kind": "loot",
+          "source": "src/main/resources/data/jugcraft/loot_table/chests/fallen_sleigh.json"
+        }
+      ],
+      "blocked_by": []
     },
     {
       "item": "jugcraft:krampus_pavilion",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/krampus_pavilion.json"
       ],
-      "evidence": [],
-      "blocked_by": [
-        "jugcraft:krampus_pavilion"
-      ]
+      "evidence": [
+        {
+          "kind": "loot",
+          "source": "src/main/resources/data/jugcraft/loot_table/chests/still_fair.json"
+        }
+      ],
+      "blocked_by": []
     },
     {
       "item": "jugcraft:krampus_pine_livery",
@@ -132503,16 +132541,19 @@
     },
     {
       "item": "jugcraft:krampus_pony",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/krampus_pony.json"
       ],
-      "evidence": [],
-      "blocked_by": [
-        "jugcraft:krampus_pony"
-      ]
+      "evidence": [
+        {
+          "kind": "loot",
+          "source": "src/main/resources/data/jugcraft/loot_table/chests/still_fair.json"
+        }
+      ],
+      "blocked_by": []
     },
     {
       "item": "jugcraft:krampus_post_slot",
@@ -132527,16 +132568,19 @@
     },
     {
       "item": "jugcraft:krampus_postal_rook",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/krampus_postal_rook.json"
       ],
-      "evidence": [],
-      "blocked_by": [
-        "jugcraft:krampus_postal_rook"
-      ]
+      "evidence": [
+        {
+          "kind": "loot",
+          "source": "src/main/resources/data/jugcraft/loot_table/chests/lost_airmail.json"
+        }
+      ],
+      "blocked_by": []
     },
     {
       "item": "jugcraft:krampus_purse",
@@ -132740,16 +132784,20 @@
     },
     {
       "item": "jugcraft:krampus_runners_colors",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/krampus_runners_colors.json"
       ],
-      "evidence": [],
-      "blocked_by": [
-        "jugcraft:krampus_runners_colors"
-      ]
+      "evidence": [
+        {
+          "kind": "native_acquisition",
+          "source": "src/main/java/io/github/jimbozoomer/jugcraft/krampus/WinterCourt.java",
+          "note": "A Winter Court patrol captain drops the standard of its own crew."
+        }
+      ],
+      "blocked_by": []
     },
     {
       "item": "jugcraft:krampus_scales",
@@ -132764,16 +132812,19 @@
     },
     {
       "item": "jugcraft:krampus_skates",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/krampus_skates.json"
       ],
-      "evidence": [],
-      "blocked_by": [
-        "jugcraft:krampus_skates"
-      ]
+      "evidence": [
+        {
+          "kind": "loot",
+          "source": "src/main/resources/data/jugcraft/loot_table/chests/broken_globe.json"
+        }
+      ],
+      "blocked_by": []
     },
     {
       "item": "jugcraft:krampus_skull",
@@ -132834,16 +132885,19 @@
     },
     {
       "item": "jugcraft:krampus_sleigh_globe",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/krampus_sleigh_globe.json"
       ],
-      "evidence": [],
-      "blocked_by": [
-        "jugcraft:krampus_sleigh_globe"
-      ]
+      "evidence": [
+        {
+          "kind": "loot",
+          "source": "src/main/resources/data/jugcraft/loot_table/chests/fallen_sleigh.json"
+        }
+      ],
+      "blocked_by": []
     },
     {
       "item": "jugcraft:krampus_slippers",
@@ -132997,29 +133051,36 @@
     },
     {
       "item": "jugcraft:krampus_stars_colors",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/krampus_stars_colors.json"
       ],
-      "evidence": [],
-      "blocked_by": [
-        "jugcraft:krampus_stars_colors"
-      ]
+      "evidence": [
+        {
+          "kind": "native_acquisition",
+          "source": "src/main/java/io/github/jimbozoomer/jugcraft/krampus/WinterCourt.java",
+          "note": "A Winter Court patrol captain drops the standard of its own crew."
+        }
+      ],
+      "blocked_by": []
     },
     {
       "item": "jugcraft:krampus_stocking_boot",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/krampus_stocking_boot.json"
       ],
-      "evidence": [],
-      "blocked_by": [
-        "jugcraft:krampus_stocking_boot"
-      ]
+      "evidence": [
+        {
+          "kind": "loot",
+          "source": "src/main/resources/data/jugcraft/loot_table/chests/fallen_sleigh.json"
+        }
+      ],
+      "blocked_by": []
     },
     {
       "item": "jugcraft:krampus_stolen_ribbon",
@@ -133031,6 +133092,10 @@
         {
           "kind": "loot",
           "source": "src/main/resources/data/jugcraft/loot_table/chests/blackpine_hall.json"
+        },
+        {
+          "kind": "loot",
+          "source": "src/main/resources/data/jugcraft/loot_table/chests/broken_globe.json"
         },
         {
           "kind": "loot",
@@ -133046,7 +133111,15 @@
         },
         {
           "kind": "loot",
+          "source": "src/main/resources/data/jugcraft/loot_table/chests/fallen_sleigh.json"
+        },
+        {
+          "kind": "loot",
           "source": "src/main/resources/data/jugcraft/loot_table/chests/hollow_waxworks.json"
+        },
+        {
+          "kind": "loot",
+          "source": "src/main/resources/data/jugcraft/loot_table/chests/lost_airmail.json"
         },
         {
           "kind": "loot",
@@ -133063,6 +133136,10 @@
         {
           "kind": "loot",
           "source": "src/main/resources/data/jugcraft/loot_table/chests/silent_belfry.json"
+        },
+        {
+          "kind": "loot",
+          "source": "src/main/resources/data/jugcraft/loot_table/chests/still_fair.json"
         },
         {
           "kind": "loot",
@@ -133107,25 +133184,34 @@
     },
     {
       "item": "jugcraft:krampus_throne",
-      "status": "no_documented_route",
+      "status": "natural_or_interaction_source",
       "reason": "",
       "route_count": 0,
       "routes": [],
-      "evidence": [],
+      "evidence": [
+        {
+          "kind": "native_acquisition",
+          "source": "src/main/java/io/github/jimbozoomer/jugcraft/krampus/WinterCourt.java",
+          "note": "Dropped by the crowned Winter Court boss."
+        }
+      ],
       "blocked_by": []
     },
     {
       "item": "jugcraft:krampus_tickets",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/krampus_tickets.json"
       ],
-      "evidence": [],
-      "blocked_by": [
-        "jugcraft:krampus_tickets"
-      ]
+      "evidence": [
+        {
+          "kind": "loot",
+          "source": "src/main/resources/data/jugcraft/loot_table/chests/still_fair.json"
+        }
+      ],
+      "blocked_by": []
     },
     {
       "item": "jugcraft:krampus_tin_livery",
@@ -133151,16 +133237,20 @@
     },
     {
       "item": "jugcraft:krampus_tins_colors",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/krampus_tins_colors.json"
       ],
-      "evidence": [],
-      "blocked_by": [
-        "jugcraft:krampus_tins_colors"
-      ]
+      "evidence": [
+        {
+          "kind": "native_acquisition",
+          "source": "src/main/java/io/github/jimbozoomer/jugcraft/krampus/WinterCourt.java",
+          "note": "A Winter Court patrol captain drops the standard of its own crew."
+        }
+      ],
+      "blocked_by": []
     },
     {
       "item": "jugcraft:krampus_toll_bell",
@@ -133468,16 +133558,19 @@
     },
     {
       "item": "jugcraft:krampus_village_globe",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/krampus_village_globe.json"
       ],
-      "evidence": [],
-      "blocked_by": [
-        "jugcraft:krampus_village_globe"
-      ]
+      "evidence": [
+        {
+          "kind": "loot",
+          "source": "src/main/resources/data/jugcraft/loot_table/chests/broken_globe.json"
+        }
+      ],
+      "blocked_by": []
     },
     {
       "item": "jugcraft:krampus_votive_tile",
@@ -188326,81 +188419,69 @@
     },
     {
       "item": "jugcraft:starfall_ashlar",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_ashlar.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_iron"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_ashlar_slab",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_ashlar_slab.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_ashlar"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_ashlar_stairs",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_ashlar_stairs.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_ashlar"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_basalt",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_basalt.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_iron"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_basalt_slab",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_basalt_slab.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_basalt"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_basalt_stairs",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_basalt_stairs.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_basalt"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_basin",
@@ -188415,164 +188496,139 @@
     },
     {
       "item": "jugcraft:starfall_cabinet",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_cabinet.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_iron"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_chandelier",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_chandelier.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_glass",
-        "jugcraft:starfall_iron"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_column_foot",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_column_foot.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_ashlar"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_column_head",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_column_head.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_ashlar"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_column_shaft",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_column_shaft.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_ashlar"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_dial",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_dial.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_iron"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_drop_aurora",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_drop_aurora.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_lamp_aurora"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_drop_glacier",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_drop_glacier.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_lamp_glacier"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_drop_honey",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_drop_honey.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_lamp_honey"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_drop_pearl",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_drop_pearl.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_lamp_pearl"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_drop_rose",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_drop_rose.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_lamp_rose"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_drop_violet",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_drop_violet.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_lamp_violet"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_glass",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 8,
       "routes": [
@@ -188585,177 +188641,150 @@
         "src/main/resources/data/jugcraft/recipe/starfall_sample_sail_glass.json",
         "src/main/resources/data/jugcraft/recipe/starfall_sample_twin_glass.json"
       ],
-      "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_sample_crown",
-        "jugcraft:starfall_sample_drift",
-        "jugcraft:starfall_sample_eclipse",
-        "jugcraft:starfall_sample_ember",
-        "jugcraft:starfall_sample_petal",
-        "jugcraft:starfall_sample_pine",
-        "jugcraft:starfall_sample_sail",
-        "jugcraft:starfall_sample_twin"
-      ]
+      "evidence": [
+        {
+          "kind": "native_acquisition",
+          "source": "src/main/java/io/github/jimbozoomer/jugcraft/concordance/sky/FallingStars.java",
+          "note": "Awarded alongside a successful nightly catch at a Starfall Basin."
+        }
+      ],
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_glass_aurora",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_glass_aurora.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_glass"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_glass_aurora_pane",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_glass_aurora_pane.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_glass_aurora"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_glass_glacier",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_glass_glacier.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_glass"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_glass_glacier_pane",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_glass_glacier_pane.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_glass_glacier"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_glass_honey",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_glass_honey.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_glass"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_glass_honey_pane",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_glass_honey_pane.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_glass_honey"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_glass_pearl",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_glass_pearl.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_glass"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_glass_pearl_pane",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_glass_pearl_pane.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_glass_pearl"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_glass_rose",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_glass_rose.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_glass"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_glass_rose_pane",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_glass_rose_pane.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_glass_rose"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_glass_violet",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_glass_violet.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_glass"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_glass_violet_pane",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_glass_violet_pane.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_glass_violet"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_iron",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 8,
       "routes": [
@@ -188768,353 +188797,293 @@
         "src/main/resources/data/jugcraft/recipe/starfall_sample_sail_iron.json",
         "src/main/resources/data/jugcraft/recipe/starfall_sample_twin_iron.json"
       ],
-      "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_sample_crown",
-        "jugcraft:starfall_sample_drift",
-        "jugcraft:starfall_sample_eclipse",
-        "jugcraft:starfall_sample_ember",
-        "jugcraft:starfall_sample_petal",
-        "jugcraft:starfall_sample_pine",
-        "jugcraft:starfall_sample_sail",
-        "jugcraft:starfall_sample_twin"
-      ]
+      "evidence": [
+        {
+          "kind": "native_acquisition",
+          "source": "src/main/java/io/github/jimbozoomer/jugcraft/concordance/sky/FallingStars.java",
+          "note": "Awarded alongside a successful nightly catch at a Starfall Basin."
+        }
+      ],
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_ivory",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_ivory.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_iron"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_ivory_slab",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_ivory_slab.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_ivory"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_ivory_stairs",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_ivory_stairs.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_ivory"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_lamp_aurora",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_lamp_aurora.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_glass"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_lamp_glacier",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_lamp_glacier.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_glass"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_lamp_honey",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_lamp_honey.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_glass"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_lamp_pearl",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_lamp_pearl.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_glass"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_lamp_rose",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_lamp_rose.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_glass"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_lamp_violet",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_lamp_violet.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_glass"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_logbook",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_logbook.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_glass"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_loupe",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_loupe.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_glass"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_moon_lamp",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_moon_lamp.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_glass"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_mosaic_crown",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_mosaic_crown.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_sample_crown"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_mosaic_drift",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_mosaic_drift.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_sample_drift"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_mosaic_eclipse",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_mosaic_eclipse.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_sample_eclipse"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_mosaic_ember",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_mosaic_ember.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_sample_ember"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_mosaic_petal",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_mosaic_petal.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_sample_petal"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_mosaic_pine",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_mosaic_pine.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_sample_pine"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_mosaic_sail",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_mosaic_sail.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_sample_sail"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_mosaic_twin",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_mosaic_twin.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_sample_twin"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_orrery",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_orrery.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_sample_crown",
-        "jugcraft:starfall_sample_drift",
-        "jugcraft:starfall_sample_eclipse",
-        "jugcraft:starfall_sample_ember",
-        "jugcraft:starfall_sample_petal",
-        "jugcraft:starfall_sample_pine",
-        "jugcraft:starfall_sample_sail",
-        "jugcraft:starfall_sample_twin"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_peacock",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_peacock.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_iron"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_peacock_slab",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_peacock_slab.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_peacock"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_peacock_stairs",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_peacock_stairs.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_peacock"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_plinth",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_plinth.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_iron"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_print_crown",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 2,
       "routes": [
@@ -189122,14 +189091,11 @@
         "src/main/resources/data/jugcraft/recipe/starfall_print_crown_copy.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_print_crown",
-        "jugcraft:starfall_sample_crown"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_print_drift",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 2,
       "routes": [
@@ -189137,14 +189103,11 @@
         "src/main/resources/data/jugcraft/recipe/starfall_print_drift_copy.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_print_drift",
-        "jugcraft:starfall_sample_drift"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_print_eclipse",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 2,
       "routes": [
@@ -189152,14 +189115,11 @@
         "src/main/resources/data/jugcraft/recipe/starfall_print_eclipse_copy.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_print_eclipse",
-        "jugcraft:starfall_sample_eclipse"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_print_ember",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 2,
       "routes": [
@@ -189167,14 +189127,11 @@
         "src/main/resources/data/jugcraft/recipe/starfall_print_ember_copy.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_print_ember",
-        "jugcraft:starfall_sample_ember"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_print_petal",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 2,
       "routes": [
@@ -189182,14 +189139,11 @@
         "src/main/resources/data/jugcraft/recipe/starfall_print_petal_copy.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_print_petal",
-        "jugcraft:starfall_sample_petal"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_print_pine",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 2,
       "routes": [
@@ -189197,14 +189151,11 @@
         "src/main/resources/data/jugcraft/recipe/starfall_print_pine_copy.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_print_pine",
-        "jugcraft:starfall_sample_pine"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_print_sail",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 2,
       "routes": [
@@ -189212,14 +189163,11 @@
         "src/main/resources/data/jugcraft/recipe/starfall_print_sail_copy.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_print_sail",
-        "jugcraft:starfall_sample_sail"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_print_twin",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 2,
       "routes": [
@@ -189227,121 +189175,160 @@
         "src/main/resources/data/jugcraft/recipe/starfall_print_twin_copy.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_print_twin",
-        "jugcraft:starfall_sample_twin"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_sample_crown",
-      "status": "no_documented_route",
+      "status": "natural_or_interaction_source",
       "reason": "",
       "route_count": 0,
       "routes": [],
-      "evidence": [],
+      "evidence": [
+        {
+          "kind": "native_acquisition",
+          "source": "src/main/java/io/github/jimbozoomer/jugcraft/concordance/sky/FallingStars.java",
+          "note": "Catch the crown shower at an open-sky Starfall Basin on its matching Overworld night."
+        }
+      ],
       "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_sample_drift",
-      "status": "no_documented_route",
+      "status": "natural_or_interaction_source",
       "reason": "",
       "route_count": 0,
       "routes": [],
-      "evidence": [],
+      "evidence": [
+        {
+          "kind": "native_acquisition",
+          "source": "src/main/java/io/github/jimbozoomer/jugcraft/concordance/sky/FallingStars.java",
+          "note": "Catch the drift shower at an open-sky Starfall Basin on its matching Overworld night."
+        }
+      ],
       "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_sample_eclipse",
-      "status": "no_documented_route",
+      "status": "natural_or_interaction_source",
       "reason": "",
       "route_count": 0,
       "routes": [],
-      "evidence": [],
+      "evidence": [
+        {
+          "kind": "native_acquisition",
+          "source": "src/main/java/io/github/jimbozoomer/jugcraft/concordance/sky/FallingStars.java",
+          "note": "Catch the eclipse shower at an open-sky Starfall Basin on its matching Overworld night."
+        }
+      ],
       "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_sample_ember",
-      "status": "no_documented_route",
+      "status": "natural_or_interaction_source",
       "reason": "",
       "route_count": 0,
       "routes": [],
-      "evidence": [],
+      "evidence": [
+        {
+          "kind": "native_acquisition",
+          "source": "src/main/java/io/github/jimbozoomer/jugcraft/concordance/sky/FallingStars.java",
+          "note": "Catch the ember shower at an open-sky Starfall Basin on its matching Overworld night."
+        }
+      ],
       "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_sample_petal",
-      "status": "no_documented_route",
+      "status": "natural_or_interaction_source",
       "reason": "",
       "route_count": 0,
       "routes": [],
-      "evidence": [],
+      "evidence": [
+        {
+          "kind": "native_acquisition",
+          "source": "src/main/java/io/github/jimbozoomer/jugcraft/concordance/sky/FallingStars.java",
+          "note": "Catch the petal shower at an open-sky Starfall Basin on its matching Overworld night."
+        }
+      ],
       "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_sample_pine",
-      "status": "no_documented_route",
+      "status": "natural_or_interaction_source",
       "reason": "",
       "route_count": 0,
       "routes": [],
-      "evidence": [],
+      "evidence": [
+        {
+          "kind": "native_acquisition",
+          "source": "src/main/java/io/github/jimbozoomer/jugcraft/concordance/sky/FallingStars.java",
+          "note": "Catch the pine shower at an open-sky Starfall Basin on its matching Overworld night."
+        }
+      ],
       "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_sample_sail",
-      "status": "no_documented_route",
+      "status": "natural_or_interaction_source",
       "reason": "",
       "route_count": 0,
       "routes": [],
-      "evidence": [],
+      "evidence": [
+        {
+          "kind": "native_acquisition",
+          "source": "src/main/java/io/github/jimbozoomer/jugcraft/concordance/sky/FallingStars.java",
+          "note": "Catch the sail shower at an open-sky Starfall Basin on its matching Overworld night."
+        }
+      ],
       "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_sample_twin",
-      "status": "no_documented_route",
+      "status": "natural_or_interaction_source",
       "reason": "",
       "route_count": 0,
       "routes": [],
-      "evidence": [],
+      "evidence": [
+        {
+          "kind": "native_acquisition",
+          "source": "src/main/java/io/github/jimbozoomer/jugcraft/concordance/sky/FallingStars.java",
+          "note": "Catch the twin shower at an open-sky Starfall Basin on its matching Overworld night."
+        }
+      ],
       "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_scope",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_scope.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_iron"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_stool",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_stool.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_iron"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starfall_table",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/starfall_table.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:starfall_iron"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:starlight_parcel_fir",
@@ -900017,6 +900004,78 @@
         ]
       ],
       "outputs": [
+        "jugcraft:hard_candy"
+      ]
+    },
+    {
+      "source": "tools/agriculture.py:CANDY/syrup",
+      "type": "candy_temperature",
+      "inputs": [
+        [
+          "jugcraft:candy_kettle"
+        ],
+        [
+          "jugcraft:candy_tray"
+        ],
+        [
+          "minecraft:sugar"
+        ],
+        [
+          "minecraft:water_bucket"
+        ],
+        [
+          "minecraft:campfire"
+        ]
+      ],
+      "outputs": [
+        "jugcraft:candy_corn"
+      ]
+    },
+    {
+      "source": "tools/agriculture.py:CANDY/syrup",
+      "type": "candy_temperature",
+      "inputs": [
+        [
+          "jugcraft:candy_kettle"
+        ],
+        [
+          "jugcraft:candy_tray"
+        ],
+        [
+          "minecraft:sugar"
+        ],
+        [
+          "minecraft:water_bucket"
+        ],
+        [
+          "minecraft:campfire"
+        ]
+      ],
+      "outputs": [
+        "jugcraft:rock_candy"
+      ]
+    },
+    {
+      "source": "tools/agriculture.py:CANDY/syrup",
+      "type": "candy_temperature",
+      "inputs": [
+        [
+          "jugcraft:candy_kettle"
+        ],
+        [
+          "jugcraft:candy_tray"
+        ],
+        [
+          "minecraft:sugar"
+        ],
+        [
+          "minecraft:water_bucket"
+        ],
+        [
+          "minecraft:campfire"
+        ]
+      ],
+      "outputs": [
         "jugcraft:salt_water_taffy"
       ]
     },
@@ -900065,106 +900124,7 @@
         ]
       ],
       "outputs": [
-        "jugcraft:hard_candy"
-      ]
-    },
-    {
-      "source": "tools/agriculture.py:CANDY/syrup",
-      "type": "candy_temperature",
-      "inputs": [
-        [
-          "jugcraft:candy_kettle"
-        ],
-        [
-          "jugcraft:candy_tray"
-        ],
-        [
-          "minecraft:sugar"
-        ],
-        [
-          "minecraft:water_bucket"
-        ],
-        [
-          "minecraft:campfire"
-        ]
-      ],
-      "outputs": [
-        "jugcraft:rock_candy"
-      ]
-    },
-    {
-      "source": "tools/agriculture.py:CANDY/syrup",
-      "type": "candy_temperature",
-      "inputs": [
-        [
-          "jugcraft:candy_kettle"
-        ],
-        [
-          "jugcraft:candy_tray"
-        ],
-        [
-          "minecraft:sugar"
-        ],
-        [
-          "minecraft:water_bucket"
-        ],
-        [
-          "minecraft:campfire"
-        ]
-      ],
-      "outputs": [
         "jugcraft:burnt_sugar"
-      ]
-    },
-    {
-      "source": "tools/agriculture.py:CANDY/syrup",
-      "type": "candy_temperature",
-      "inputs": [
-        [
-          "jugcraft:candy_kettle"
-        ],
-        [
-          "jugcraft:candy_tray"
-        ],
-        [
-          "minecraft:sugar"
-        ],
-        [
-          "minecraft:water_bucket"
-        ],
-        [
-          "minecraft:campfire"
-        ]
-      ],
-      "outputs": [
-        "jugcraft:candy_corn"
-      ]
-    },
-    {
-      "source": "tools/agriculture.py:CANDY/cream",
-      "type": "candy_temperature",
-      "inputs": [
-        [
-          "jugcraft:candy_kettle"
-        ],
-        [
-          "jugcraft:candy_tray"
-        ],
-        [
-          "minecraft:sugar"
-        ],
-        [
-          "minecraft:water_bucket"
-        ],
-        [
-          "minecraft:campfire"
-        ],
-        [
-          "minecraft:milk_bucket"
-        ]
-      ],
-      "outputs": [
-        "jugcraft:toffee"
       ]
     },
     {
@@ -900246,6 +900206,33 @@
       ],
       "outputs": [
         "jugcraft:burnt_sugar"
+      ]
+    },
+    {
+      "source": "tools/agriculture.py:CANDY/cream",
+      "type": "candy_temperature",
+      "inputs": [
+        [
+          "jugcraft:candy_kettle"
+        ],
+        [
+          "jugcraft:candy_tray"
+        ],
+        [
+          "minecraft:sugar"
+        ],
+        [
+          "minecraft:water_bucket"
+        ],
+        [
+          "minecraft:campfire"
+        ],
+        [
+          "minecraft:milk_bucket"
+        ]
+      ],
+      "outputs": [
+        "jugcraft:toffee"
       ]
     },
     {
