@@ -6,6 +6,8 @@ Try the [optional example data pack](../examples/three-buildings/README.md) in a
 
 Search Creative for **Citadel** or **Millworks**, or open the Field Guide and look up the gatehouse or the production line. Both collections use ordinary items. Each piece has a crafting recipe. A stonecutter also cuts stairs, slabs and walls. Diagonal walls, joined edges and open doors cost no extra inventory slots.
 
+The [building lists and floor plans](../examples/BUILDING_LISTS.md) cover these three examples and the two [daylight factories](sunline.md). They include placement counts, whole crafting batches and leftovers.
+
 ## The Three Banners
 
 There are 80 Citadel pieces. Start with stone bricks, calcite and stone for Highkeep Ashlar. Mix in Mortared Flint sparingly. Use the darker Storm Basalt at the foot and pale Abbey Limestone to mark floors. Step blue shingles or wine pantiles up both sides of an odd span, then run the matching ridge down the centre.
