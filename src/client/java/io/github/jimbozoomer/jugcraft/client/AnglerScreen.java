@@ -135,7 +135,10 @@ final class AnglerScreen extends Screen {
         }).filter(e->term.isEmpty() || WorkshopPlan.clean(name(e)+" "+e.id()).contains(term) ||
                 e.waters().stream().anyMatch(i->i<page.biomes().size() && WorkshopPlan.clean(biome(page.biomes().get(i))).contains(term))).toList();
         int index=Math.max(0,found.indexOf(current()));
-        selected=found.isEmpty()?"":found.get(index).id();first=index/capacity*capacity;
+        // A link from Find items arrives before the first server reply. Preserve its target
+        // through that empty loading spread, including when the target is on another page.
+        if(page!=null)selected=found.isEmpty()?"":found.get(index).id();
+        first=index/capacity*capacity;
         rebuild(scroll);
     }
     private void move(int i){
