@@ -20,7 +20,10 @@ import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 public final class ItemWalkGameTests {
     private static final String ROOM="jugcraft-test:tatterlace_arena";
     private static final BlockPos P=new BlockPos(4,3,4);
-    private static final Block PIPE=JugcraftLogistics.BRASS_ITEM_PIPE;
+    // Fabric can load the suite before common initialization registers the pipe.
+    private static Block pipe() {
+        return JugcraftLogistics.BRASS_ITEM_PIPE;
+    }
     private static ServerPlayer carrier(GameTestHelper h) {
         var p=TestPlayers.survivor(h);
         p.setItemInHand(InteractionHand.OFF_HAND,new ItemStack(Items.APPLE,2));
@@ -29,7 +32,7 @@ public final class ItemWalkGameTests {
     static ItemSorterBlockEntity line(ServerLevel l,BlockPos p) {
         l.setBlockAndUpdate(p,JugcraftLogistics.PNEUMATIC_EXTRACTOR.defaultBlockState().setValue(PneumaticExtractorBlock.FACING,Direction.WEST));
         l.setBlockAndUpdate(p.west(),Blocks.BARREL.defaultBlockState());
-        l.setBlockAndUpdate(p.east(),PIPE.defaultBlockState());
+        l.setBlockAndUpdate(p.east(),pipe().defaultBlockState());
         l.setBlockAndUpdate(p.east(2),JugcraftLogistics.ITEM_SORTER.defaultBlockState().setValue(ItemSorterBlock.FACING,Direction.EAST));
         l.setBlockAndUpdate(p.east(3),Blocks.BARREL.defaultBlockState());
         return (ItemSorterBlockEntity)l.getBlockEntity(p.east(2));
@@ -76,7 +79,7 @@ public final class ItemWalkGameTests {
     @GameTest(structure=ROOM)
     public void honorsPaintAndDoesNotRollLoot(GameTestHelper h) {
         var l=h.getLevel();var p=h.absolutePos(P);var v=carrier(h);
-        l.setBlockAndUpdate(p,PIPE.defaultBlockState());
+        l.setBlockAndUpdate(p,pipe().defaultBlockState());
         var paint=IndustrialTransport.BLOCKS.get("jimta_pipe_lapis_item").defaultBlockState();
         var filter=IndustrialTransport.BLOCKS.get("jimta_pipe_daizuli_item").defaultBlockState();
         l.setBlockAndUpdate(p.east(),paint);
@@ -95,7 +98,7 @@ public final class ItemWalkGameTests {
     @GameTest(structure=ROOM)
     public void loopsAndBranchesAreBounded(GameTestHelper h) {
         var l=h.getLevel();var p=h.absolutePos(P);var v=carrier(h);
-        for(int x=0;x<8;x++)for(int z=0;z<8;z++)l.setBlockAndUpdate(p.offset(x,0,z),PIPE.defaultBlockState());
+        for(int x=0;x<8;x++)for(int z=0;z<8;z++)l.setBlockAndUpdate(p.offset(x,0,z),pipe().defaultBlockState());
         l.setBlockAndUpdate(p.east().above(),Blocks.BARREL.defaultBlockState());
         var r=ItemWalk.read(v,p,Direction.EAST,4);
         h.assertTrue(r.partial() && r.ends().size()==1 && r.ends().getFirst().steps().size()==2,"Find short outlet, bound loop and flag partial");
