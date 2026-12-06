@@ -94316,26 +94316,6 @@
       "numerator": 1,
       "denominator": 1,
       "source": "fallback (balance pending)"
-    },
-    "peepo_companion:gingerbread_man_costume": {
-      "numerator": 1,
-      "denominator": 1,
-      "source": "fallback (balance pending)"
-    },
-    "peepo_companion:santa_costume": {
-      "numerator": 1,
-      "denominator": 1,
-      "source": "fallback (balance pending)"
-    },
-    "peepo_companion:snowman_costume": {
-      "numerator": 1,
-      "denominator": 1,
-      "source": "fallback (balance pending)"
-    },
-    "peepo_companion:workshop_elf_costume": {
-      "numerator": 1,
-      "denominator": 1,
-      "source": "fallback (balance pending)"
     }
   }
 }
