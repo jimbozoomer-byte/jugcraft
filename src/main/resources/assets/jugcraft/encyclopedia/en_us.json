@@ -502,6 +502,26 @@
             "chapter": 35,
             "page": 0
           }
+        },
+        {
+          "title": "Pattern Shop",
+          "icon": "jugcraft:patternshop_rack",
+          "text": "Fit a casting floor, Keep the tools to hand, Hang the hoist and more",
+          "link": {
+            "type": "handbook",
+            "chapter": 36,
+            "page": 0
+          }
+        },
+        {
+          "title": "Sunline Works",
+          "icon": "jugcraft:sunline_wings",
+          "text": "Build a daylight hall, Let in light, Round the street corner and more",
+          "link": {
+            "type": "handbook",
+            "chapter": 37,
+            "page": 0
+          }
         }
       ]
     },

@@ -54,9 +54,9 @@ class TechSevenIntegrationTests(unittest.TestCase):
         root=Path(__file__).resolve().parents[2]/'src/main/resources/data/jugcraft/recipe'
         rows=[json.loads(p.read_text()) for p in root.rglob('*phosphate*.json')]
         crushing=[r for r in rows if r.get('type')=='jugcraft:pulverizing']
-        self.assertTrue(crushing)
+        self.assertCountEqual([row['ingredient'] for row in crushing],
+                              ['jugcraft:phosphate', 'jugcraft:phosphate_ore', 'jugcraft:deepslate_phosphate_ore'])
         for row in crushing:
-            self.assertEqual(row['ingredient'], 'jugcraft:phosphate')
             self.assertNotIn('inputs',row)
 
 if __name__=='__main__':unittest.main()
