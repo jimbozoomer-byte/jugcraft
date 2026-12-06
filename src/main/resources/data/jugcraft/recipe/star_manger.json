@@ -1,0 +1,28 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "concordance"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GAG",
+    "BBB",
+    "S S"
+  ],
+  "key": {
+    "G": "minecraft:gold_nugget",
+    "A": "minecraft:amethyst_shard",
+    "B": "minecraft:birch_planks",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "jugcraft:star_manger"
+  }
+}

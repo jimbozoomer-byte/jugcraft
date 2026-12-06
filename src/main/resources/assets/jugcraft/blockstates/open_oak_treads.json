@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/home/open_oak_treads"
+    },
+    "facing=east": {
+      "model": "jugcraft:block/home/open_oak_treads",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/home/open_oak_treads",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/home/open_oak_treads",
+      "y": 270
+    }
+  }
+}

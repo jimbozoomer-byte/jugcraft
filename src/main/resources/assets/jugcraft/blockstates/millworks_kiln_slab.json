@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=double": {
+      "model": "jugcraft:block/millworks_kiln"
+    },
+    "type=bottom": {
+      "model": "jugcraft:block/millworks_kiln_slab"
+    },
+    "type=top": {
+      "model": "jugcraft:block/millworks_kiln_slab_top"
+    }
+  }
+}

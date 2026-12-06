@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "ingredients": [
+    "minecraft:spyglass",
+    "minecraft:stick",
+    "minecraft:stick",
+    "minecraft:stick",
+    "minecraft:gold_nugget",
+    "minecraft:blue_dye"
+  ],
+  "result": {
+    "id": "jugcraft:tidal_scope",
+    "count": 1
+  }
+}

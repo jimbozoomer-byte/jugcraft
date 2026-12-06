@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "jugcraft:fair_winter_velvet",
+    "minecraft:white_wool",
+    "minecraft:white_carpet"
+  ],
+  "result": {
+    "id": "jugcraft:fair_hart_throws",
+    "count": 1
+  }
+}

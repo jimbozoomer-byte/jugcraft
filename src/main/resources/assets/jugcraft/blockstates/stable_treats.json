@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/home/stable_treats"
+    },
+    "facing=east": {
+      "model": "jugcraft:block/home/stable_treats",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/home/stable_treats",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/home/stable_treats",
+      "y": 270
+    }
+  }
+}

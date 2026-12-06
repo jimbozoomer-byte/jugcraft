@@ -72,6 +72,7 @@ PRACTICES = {
     # Kindling hearths with Hearthspark (the graph asks for the invocation and a hearth: see graph()).
     "hearthkeeping": ("hearthbinders", "hearthbinding", [], []),
     "living_growth": ("crimson_vigil", "crimson_rites", ["thornheart_blade"], ["creatures", "days"]),
+    "star_birth": ("starwatchers", "star_husbandry", [], ["creatures","night","open_sky"]),
     "observation": ("starwatchers", "celestial_attunement", ["observatory"], ["night", "open_sky"]),
     "relic_pulse": ("runesmiths", "relic_lore", ["wardlight", "hearthstone", "stormglass", "owlsight_circlet"], []),
     "ritual": ("circlewrights", "circle_lore", ["circle_anchor"], []),
@@ -255,6 +256,8 @@ VANILLA_SOURCES = {
     "minecraft:fire_charge": ("craftable", "blaze powder, coal and gunpowder", "", "nether"),
     "minecraft:prismarine_shard": ("renewable", "guardians, which keep spawning around ocean monuments", "", ""),
     # Wayfaring's belt, boots and charms (tools/concordance_trinkets.py).
+    "minecraft:egg": ("renewable", "chickens lay eggs", "", ""),
+    "minecraft:rabbit_hide": ("renewable", "breed rabbits for hides", "", ""),
     "minecraft:leather": ("renewable", "cows, horses and llamas; rabbit hide", "", ""),
     "minecraft:golden_apple": ("craftable", "an apple and gold ingots", "", ""),
     # Specimens: Rimekeeping's and Stratawrighting's (tools/concordance_rime.py, tools/concordance_strata.py), and the

@@ -51,7 +51,7 @@ public class EncyclopediaScreen extends Screen {
     private @Nullable ComposerScroll contents;
     private final java.util.ArrayList<Section> sections = new java.util.ArrayList<>();
     private long turnedAt = net.minecraft.util.Util.getMillis();
-    private record Section(Component title, List<EncyclopediaPayload.Row> rows) { }
+    record Section(Component title, List<EncyclopediaPayload.Row> rows) { }
     /** The contents' chapters as laid out (tests read them), and how far that list was scrolled. */
     private final java.util.ArrayList<String> chapters = new java.util.ArrayList<>();
     private double chapterScroll;
@@ -63,8 +63,8 @@ public class EncyclopediaScreen extends Screen {
     private int pendingStep = -1;
 
     public boolean isHome() { return home; }
-    public void showPage(String id) { emptyPage = ""; home = false; section = 0; scroll = 0; pendingStep = -1; turnTo(id); dirty = true; }
-    public void showContents() { emptyPage = ""; home = true; returnTo = null; pendingStep = -1; dirty = true; }
+    public void showPage(String id) { turnTo(id); section = 0; scroll = 0; body = null; pendingStep = -1; dirty = true; }
+    public void showContents() { rememberPlace(); emptyPage = ""; home = true; returnTo = null; pendingStep = -1; dirty = true; }
     /** Opens {@code page} at the topic of its {@code step}-th route step (0 is the first): a route map's live recipe. */
     public void showStep(String page, int step) { showPage(page); pendingStep = step; }
     /** Shows a button back to {@code screen} (cleared by Contents and by using it). */
@@ -72,6 +72,18 @@ public class EncyclopediaScreen extends Screen {
     public @Nullable Screen returnTo() { return returnTo; }
     /** The topic being read (0 is the first; tests read it). */
     public int section() { return section; }
+    public void showTopic(String id, int index) {
+        showPage(id);
+        laidOut = id;
+        body = null;
+        section = index;
+    }
+
+    private void index(int tab) {
+        if (returnTo instanceof FieldIndexScreen || returnTo instanceof ProjectScreen || returnTo instanceof QuestScreen) backToRoute();
+        else minecraft.gui.setScreen(new FieldIndexScreen(this, tab));
+    }
+
     private void backToRoute() {
         Screen target = returnTo; returnTo = null;
         if (target != null) minecraft.gui.setScreen(target);
@@ -109,13 +121,30 @@ public class EncyclopediaScreen extends Screen {
         if (!home && !emptyPage.isEmpty() && EncyclopediaClient.navigator().pages().stream().anyMatch(p -> p.id().equals(emptyPage))) {
             String id = emptyPage; emptyPage = ""; section = 0; scroll = 0; turnTo(id);
         }
-        paperButton("home", bookLeft + 16, footer, Math.min(94, pageWidth), 18, ui("contents"), "", () -> showContents());
+        if (!home) {
+            paperButton("home", bookLeft + 16, footer, contentsWidth(), 18, ui("contents"), "", this::showContents);
+            if (!(returnTo instanceof FieldIndexScreen || returnTo instanceof ProjectScreen || returnTo instanceof QuestScreen))
+                paperButton("index", bookLeft + 18 + pageWidth - 39, bookTop + 40, 37, 15, Component.literal("Find"), "", () -> index(0));
+        }
         paperButton("done", bookLeft + bookWidth - 37, bookTop + 14, 17, 17, Component.literal("×"), "", () -> onClose());
-        if (home) { initHome(); body = null; return; }
-        if (EncyclopediaClient.navigator().canGoBack()) paperButton("previous", bookLeft + 114, footer,
-                Math.max(35, pageWidth - 100), 18, Component.translatable("encyclopedia.jugcraft.previous"), "", () -> {
-            if (EncyclopediaClient.navigator().back()) { section = 0; scroll = 0; body = null; dirty = true; }
-        });
+        if (home) {
+            initHome();
+            paperButton("home", left, bookTop + 15, pageWidth - 24, 18, ui("contents"), "", () -> {
+                contents.arrange(0);
+                chapterScroll = 0;
+                setFocused(contents);
+            });
+            body = null;
+            return;
+        }
+        var nav = EncyclopediaClient.navigator();
+        int hx = bookLeft + 19 + contentsWidth();
+        int space = pageWidth - contentsWidth() - 2;
+        if (nav.canGoBack()) paperButton("previous", hx, footer, space - (nav.canGoForward() ? 26 : 0), 18,
+                space < 68 && nav.canGoForward() ? Component.literal("<") : Component.translatable("encyclopedia.jugcraft.previous"), "", () -> revisit(false))
+                .setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Previous reading (Alt + Left)")));
+        if (nav.canGoForward()) paperButton("forward", hx + space - 23, footer, 23, 18, Component.literal(">"), "", () -> revisit(true))
+                .setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Next reading (Alt + Right)")));
         paperButton("refresh", left, footer, (pageWidth - 4) / 2, 18, ui("refresh"), "", EncyclopediaClient::request);
         paperButton("exact", left + (pageWidth - 4) / 2 + 3, footer, (pageWidth - 4) / 2, 18,
             ui(ConcordanceClientOptions.exactValues() ? "less" : "details"), "", this::toggleExact);
@@ -153,7 +182,7 @@ public class EncyclopediaScreen extends Screen {
         }
         if (returnTo != null) {
             contents.setHeight(Math.max(20, contents.getHeight() - 24));
-            paperButton("route_back", bookLeft + 18, footer - 23 - 24 * stacked, pageWidth - 7, 20, ui("book.back_to_route"), "", this::backToRoute);
+            paperButton("route_back", bookLeft + 18, footer - 23 - 24 * stacked, pageWidth - 7, 20, returnTo instanceof QuestScreen ? Component.literal("Back to quests") : returnTo instanceof FieldIndexScreen ? Component.literal("Back to index") : returnTo instanceof ProjectScreen ? Component.literal("Back to project") : ui("book.back_to_route"), "", this::backToRoute);
         }
         body = addRenderableWidget(new ComposerScroll(minecraft, left, bodyTop, contentWidth + SCROLLBAR,
             Math.max(ROW, footer - 7 - bodyTop), this::focused));
@@ -202,7 +231,53 @@ public class EncyclopediaScreen extends Screen {
         return ids;
     }
 
+    private int shortcutHeight() { return Math.min(37, Math.max(18, (bookHeight - 97) / 6)); }
+
+    private int contentsWidth() {
+        return Math.min(94, pageWidth - (EncyclopediaClient.navigator().canGoForward() ? 60 : 40));
+    }
+
+    private void rememberPlace() {
+        var nav = EncyclopediaClient.navigator();
+        if (!home && nav.current() != null && nav.current().id().equals(laidOut))
+            nav.remember(section, body == null ? scroll : body.scrollAmount());
+    }
+
+    private boolean revisit(boolean forward) {
+        rememberPlace();
+        var nav = EncyclopediaClient.navigator();
+        if (!(forward ? nav.forward() : nav.back())) return false;
+        var visit = nav.position();
+        home = false;
+        emptyPage = "";
+        pendingStep = -1;
+        laidOut = visit.id();
+        section = visit.section();
+        scroll = visit.scroll();
+        body = null;
+        dirty = true;
+        return true;
+    }
+
     private void initHome() {
+        paperButton("keys", bookLeft + pageWidth - 5, bookTop + 14, 20, 17, Component.literal("?"), "",
+                () -> minecraft.gui.setScreen(new GuideControls(this)))
+                .setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Keyboard controls")));
+        int h = shortcutHeight();
+        var quests = new BookArt.Tab(bookLeft + 19, bookTop + bookHeight - 27 - 6 * h,
+                pageWidth - 4, h - 2, Component.literal("Quests"), Component.literal("Choose a path and see what you still need"),
+                "minecraft:map", true, false, unused -> minecraft.gui.setScreen(new QuestScreen(this, "")));
+        addRenderableWidget(keyed("quests", quests));
+        String[] labels = {pageWidth < 135 ? "Search guides" : "Search all guides", "Goals", "Saved pages", "Build list", "Find items"};
+        String[] hints = {"Items, recipes and topics", "Choose a path or pin a goal", "Your reading list", "Recipes and supplies", "Ore depths, rewards and recipes"};
+        String[] icons = {"minecraft:spyglass", "minecraft:compass", "minecraft:writable_book", "minecraft:crafting_table", "minecraft:raw_gold"};
+        for (int i = 0; i < labels.length; i++) {
+            int tab = i;
+            var shortcut = new BookArt.Tab(bookLeft + 19, bookTop + bookHeight - 27 - (5 - i) * h,
+                    pageWidth - 4, h - 2, Component.literal(labels[i]), Component.literal(hints[i]), icons[i],
+                    false, false, unused -> { if (tab == 3) minecraft.gui.setScreen(new BuildListScreen(this)); else if (tab == 4) minecraft.gui.setScreen(new ItemSourcesScreen(this)); else index(tab); });
+            addRenderableWidget(keyed("index:" + i, shortcut));
+        }
         chapters.clear(); chapters.addAll(chapterIds());
         int row = Math.min(40, (bookHeight - 80) / 6);
         // Every chapter is listed; the list scrolls once there are more than fit.
@@ -219,12 +294,18 @@ public class EncyclopediaScreen extends Screen {
                     else if (EncyclopediaClient.navigator().pages().stream().anyMatch(p -> p.id().equals(id))) showPage(id);
                     else { emptyPage = id; home = false; body = null; dirty = true; }
                 });
-            contents.add(keyed("chapter:" + id, tab), i * row);
+            if (i == 2) contents.add(keyed("magic_recipes", new BookArt.Tab(left, 0, pageWidth - 7, row - 2,
+                    Component.literal("Magic recipes"), Component.literal("Stations, offerings and layouts"),
+                    "minecraft:enchanted_book", false, false, unused -> minecraft.gui.setScreen(new MagicRecipeScreen(this, null)))), i * row);
+            if (i == 2) contents.add(keyed("angler_log", new BookArt.Tab(left, 0, pageWidth - 7, row - 2,
+                    Component.literal("Angler’s log"), Component.literal("Local waters and personal records"),
+                    "minecraft:fishing_rod", false, false, unused -> minecraft.gui.setScreen(new AnglerScreen(this, "")))), (i + 1) * row);
+            contents.add(keyed("chapter:" + id, tab), (i < 2 ? i : i + 2) * row);
         }
         contents.arrange(chapterScroll);
     }
 
-    private static String chapterIcon(String id, EncyclopediaPayload.@Nullable Page page) {
+    static String chapterIcon(String id, EncyclopediaPayload.@Nullable Page page) {
         String known = switch (id) {
             case "technology" -> "jugcraft:steel_ingot"; case "magic" -> "jugcraft:initiate_wand"; case "discover" -> "minecraft:lantern";
             case "spellcraft" -> "minecraft:amethyst_shard"; case "expedition" -> "minecraft:bone"; case "keys" -> "minecraft:compass";
@@ -263,7 +344,13 @@ public class EncyclopediaScreen extends Screen {
 
     /** Headings and progression steps become topics; only the selected topic's detail is laid out. */
     private void split(EncyclopediaPayload.@Nullable Page page) {
-        sections.clear(); if (page == null) return;
+        sections.clear();
+        sections.addAll(topics(page));
+    }
+
+    static List<Section> topics(EncyclopediaPayload.@Nullable Page page) {
+        if (page == null) return List.of();
+        var sections = new java.util.ArrayList<Section>();
         Component title = page.title();
         java.util.ArrayList<EncyclopediaPayload.Row> rows = new java.util.ArrayList<>();
         for (EncyclopediaPayload.Row row : page.rows()) {
@@ -277,6 +364,7 @@ public class EncyclopediaScreen extends Screen {
             rows.add(row);
         }
         if (!rows.isEmpty()) sections.add(new Section(title, List.copyOf(rows)));
+        return List.copyOf(sections);
     }
 
     private String sectionIcon(Section section) {
@@ -430,6 +518,8 @@ public class EncyclopediaScreen extends Screen {
 	}
 
 	private void turnTo(String page) {
+		rememberPlace();
+		emptyPage = "";
 		home = false;
         turnedAt = net.minecraft.util.Util.getMillis();
 		if (EncyclopediaClient.navigator().pages().stream().noneMatch(p -> p.id().equals(page))) {
@@ -442,6 +532,7 @@ public class EncyclopediaScreen extends Screen {
 	}
 
 	private void turn(int step) {
+		rememberPlace();
         emptyPage = "";
 		home = false;
 		if (EncyclopediaClient.navigator().turn(step)) {
@@ -466,19 +557,15 @@ public class EncyclopediaScreen extends Screen {
 			return true;
 		}
 		int key = event.input();
-		if (key == InputConstants.KEY_LEFT) {
+		if (event.hasAltDown() && (key == InputConstants.KEY_LEFT || key == InputConstants.KEY_RIGHT)) {
+			revisit(key == InputConstants.KEY_RIGHT);
+		} else if (key == InputConstants.KEY_LEFT) {
 			turn(-1);
 		} else if (key == InputConstants.KEY_RIGHT) {
 			turn(1);
 		} else if (key == InputConstants.KEY_BACKSPACE) {
 			// Back to the page read before (a link or a chapter followed), as the help says; from the first, the contents.
-			if (!home && emptyPage.isEmpty() && EncyclopediaClient.navigator().back()) {
-				section = 0;
-				scroll = 0;
-				dirty = true;
-			} else {
-				showContents();
-			}
+			if (home || !emptyPage.isEmpty() || !revisit(false)) showContents();
 		} else if (key == InputConstants.KEY_PAGEUP && body != null) {
 			body.setScrollAmount(body.scrollAmount() - body.getHeight() + ROW);
 		} else if (key == InputConstants.KEY_PAGEDOWN && body != null) {
@@ -501,6 +588,7 @@ public class EncyclopediaScreen extends Screen {
 	/** Back to the game, or to a fresh inventory (as the inventory key would open it). */
 	@Override
 	public void onClose() {
+        if (returnTo instanceof FieldIndexScreen || returnTo instanceof ProjectScreen || returnTo instanceof QuestScreen) { backToRoute(); return; }
 		if (back.inventory() && minecraft.player != null && minecraft.gameMode != null && !minecraft.player.isSpectator()) {
 			if (minecraft.gameMode.isServerControlledInventory()) {
 				minecraft.gui.setScreen(null);
@@ -523,28 +611,26 @@ public class EncyclopediaScreen extends Screen {
     public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
         g.fill(0, 0, width, height, 0xB20C1118);
         BookArt.book(g, bookLeft, bookTop, bookWidth, bookHeight);
-        Component heading = home ? ui("book.volume") : !emptyPage.isEmpty() ? ui("book." + emptyPage) : (EncyclopediaClient.navigator().current() == null ? title : EncyclopediaClient.navigator().current().title());
+        Component heading = home ? (pageWidth < 135 ? Component.literal("Field Guide") : ui("book.volume")) : !emptyPage.isEmpty() ? ui("book." + emptyPage) : (EncyclopediaClient.navigator().current() == null ? title : EncyclopediaClient.navigator().current().title());
         g.text(font, BookArt.fit(font, heading.getString(), pageWidth), bookLeft + 20, bookTop + 21, BookArt.INK, false);
         BookArt.rule(g, bookLeft + 20, bookTop + 36, pageWidth - 4);
-        g.text(font, home ? ui("contents") : ui("book.topic", section + 1, Math.max(1, sections.size())), left, bookTop + 21, BookArt.INK, false);
+        if (!home) g.text(font, ui("book.topic", section + 1, Math.max(1, sections.size())), left, bookTop + 21, BookArt.INK, false);
         BookArt.rule(g, left, bookTop + 36, pageWidth - 2);
         if (home) {
-            int cx = bookLeft + 18 + pageWidth / 2, cy = bookTop + (bookHeight - 50) / 2;
-            int r = Math.min(45, Math.max(23, (bookHeight - 125) / 2));
+            int space = bookHeight - 70 - 6 * shortcutHeight();
+            int cx = bookLeft + 18 + pageWidth / 2, cy = bookTop + 42 + space / 2;
+            int r = Math.min(54, Math.max(16, space / 2 - 9));
             BookArt.circle(g, cx, cy, r, 0x80876D43);
             BookArt.circle(g, cx, cy, r - 4, 0x50876D43);
             BookArt.line(g, cx - r, cy, cx + r, cy, 0x60876D43);
             BookArt.line(g, cx, cy - r, cx, cy + r, 0x60876D43);
             BookArt.star(g, cx, cy, r / 2, BookArt.GOLD);
             BookArt.icon(g, "minecraft:book", cx - 8, cy - 8);
-            BookArt.icon(g, "jugcraft:initiate_wand", cx - r - 7, cy - 8);
-            BookArt.icon(g, "jugcraft:steel_ingot", cx + r - 8, cy - 8);
-            BookArt.icon(g, "minecraft:oak_sapling", cx - 8, cy - r - 7);
-            BookArt.icon(g, "minecraft:bone", cx - 8, cy + r - 8);
-            int ty = bookTop + bookHeight - 87;
-            for (var line : font.split(ui("book.intro"), pageWidth - 6)) {
-                if (ty + font.lineHeight <= bookTop + bookHeight - 60) g.text(font, line, bookLeft + 20, ty, BookArt.MUTED, false);
-                ty += font.lineHeight + 1;
+            BookArt.icon(g, "jugcraft:initiate_wand", cx - Math.max(31, r) - 7, cy - 8);
+            BookArt.icon(g, "jugcraft:steel_ingot", cx + Math.max(31, r) - 8, cy - 8);
+            if (r >= 23) {
+                BookArt.icon(g, "minecraft:oak_sapling", cx - 8, cy - r - 7);
+                BookArt.icon(g, "minecraft:bone", cx - 8, cy + r - 8);
             }
         } else {
             g.text(font, ui("book.topics"), bookLeft + 20, bookTop + 44, BookArt.MUTED, false);

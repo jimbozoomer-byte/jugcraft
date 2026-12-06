@@ -1,0 +1,694 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "patternshop_p1": "jugcraft:block/home/patternshop_p1",
+    "patternshop_p2": "jugcraft:block/home/patternshop_p2",
+    "patternshop_p3": "jugcraft:block/home/patternshop_p3",
+    "patternshop_p6": "jugcraft:block/home/patternshop_p6",
+    "patternshop_p7": "jugcraft:block/home/patternshop_p7",
+    "patternshop_screen": "jugcraft:block/home/patternshop_screen",
+    "particle": "jugcraft:block/home/patternshop_p1"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0.15,
+        0.15
+      ],
+      "to": [
+        16,
+        2,
+        15.85
+      ],
+      "faces": {
+        "north": {
+          "texture": "#patternshop_p1",
+          "uv": [
+            0,
+            14,
+            16,
+            15.85
+          ]
+        },
+        "south": {
+          "texture": "#patternshop_p1",
+          "uv": [
+            0,
+            14,
+            16,
+            15.85
+          ]
+        },
+        "west": {
+          "texture": "#patternshop_p1",
+          "uv": [
+            0.15,
+            14,
+            15.85,
+            15.85
+          ]
+        },
+        "east": {
+          "texture": "#patternshop_p1",
+          "uv": [
+            0.15,
+            14,
+            15.85,
+            15.85
+          ]
+        },
+        "up": {
+          "texture": "#patternshop_p1",
+          "uv": [
+            0,
+            0.15,
+            16,
+            15.85
+          ]
+        },
+        "down": {
+          "texture": "#patternshop_screen",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        2,
+        1
+      ],
+      "to": [
+        15,
+        4,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#patternshop_p6",
+          "uv": [
+            1,
+            12,
+            15,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#patternshop_p6",
+          "uv": [
+            1,
+            12,
+            15,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#patternshop_p6",
+          "uv": [
+            1,
+            12,
+            15,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#patternshop_p6",
+          "uv": [
+            1,
+            12,
+            15,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#patternshop_p6",
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ]
+        },
+        "down": {
+          "texture": "#patternshop_p6",
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        4,
+        2
+      ],
+      "to": [
+        14,
+        6,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#patternshop_p7",
+          "uv": [
+            2,
+            10,
+            14,
+            12
+          ]
+        },
+        "south": {
+          "texture": "#patternshop_p7",
+          "uv": [
+            2,
+            10,
+            14,
+            12
+          ]
+        },
+        "west": {
+          "texture": "#patternshop_p7",
+          "uv": [
+            2,
+            10,
+            14,
+            12
+          ]
+        },
+        "east": {
+          "texture": "#patternshop_p7",
+          "uv": [
+            2,
+            10,
+            14,
+            12
+          ]
+        },
+        "up": {
+          "texture": "#patternshop_p7",
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#patternshop_p7",
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        6,
+        3
+      ],
+      "to": [
+        13,
+        8,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#patternshop_p7",
+          "uv": [
+            3,
+            8,
+            13,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#patternshop_p7",
+          "uv": [
+            3,
+            8,
+            13,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#patternshop_p7",
+          "uv": [
+            3,
+            8,
+            13,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#patternshop_p7",
+          "uv": [
+            3,
+            8,
+            13,
+            10
+          ]
+        },
+        "up": {
+          "texture": "#patternshop_p7",
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ]
+        },
+        "down": {
+          "texture": "#patternshop_p7",
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        8,
+        4
+      ],
+      "to": [
+        12,
+        16,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#patternshop_p1",
+          "uv": [
+            4,
+            0,
+            12,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#patternshop_p1",
+          "uv": [
+            4,
+            0,
+            12,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#patternshop_p1",
+          "uv": [
+            4,
+            0,
+            12,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#patternshop_p1",
+          "uv": [
+            4,
+            0,
+            12,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#patternshop_p1",
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#patternshop_p1",
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3.5,
+        14,
+        3.5
+      ],
+      "to": [
+        12.5,
+        15,
+        12.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#patternshop_p2",
+          "uv": [
+            3.5,
+            1,
+            12.5,
+            2
+          ]
+        },
+        "south": {
+          "texture": "#patternshop_p2",
+          "uv": [
+            3.5,
+            1,
+            12.5,
+            2
+          ]
+        },
+        "west": {
+          "texture": "#patternshop_p2",
+          "uv": [
+            3.5,
+            1,
+            12.5,
+            2
+          ]
+        },
+        "east": {
+          "texture": "#patternshop_p2",
+          "uv": [
+            3.5,
+            1,
+            12.5,
+            2
+          ]
+        },
+        "up": {
+          "texture": "#patternshop_p2",
+          "uv": [
+            3.5,
+            3.5,
+            12.5,
+            12.5
+          ]
+        },
+        "down": {
+          "texture": "#patternshop_p2",
+          "uv": [
+            3.5,
+            3.5,
+            12.5,
+            12.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        0.4,
+        0
+      ],
+      "to": [
+        4,
+        1.4,
+        0.15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#patternshop_p3",
+          "uv": [
+            12,
+            14.6,
+            14,
+            15.6
+          ]
+        },
+        "south": {
+          "texture": "#patternshop_p3",
+          "uv": [
+            2,
+            14.6,
+            4,
+            15.6
+          ]
+        },
+        "west": {
+          "texture": "#patternshop_p3",
+          "uv": [
+            0,
+            14.6,
+            0.15,
+            15.6
+          ]
+        },
+        "east": {
+          "texture": "#patternshop_p3",
+          "uv": [
+            15.85,
+            14.6,
+            16.0,
+            15.6
+          ]
+        },
+        "up": {
+          "texture": "#patternshop_p3",
+          "uv": [
+            2,
+            0,
+            4,
+            0.15
+          ]
+        },
+        "down": {
+          "texture": "#patternshop_p3",
+          "uv": [
+            2,
+            15.85,
+            4,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        0.4,
+        15.85
+      ],
+      "to": [
+        4,
+        1.4,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#patternshop_p3",
+          "uv": [
+            12,
+            14.6,
+            14,
+            15.6
+          ]
+        },
+        "south": {
+          "texture": "#patternshop_p3",
+          "uv": [
+            2,
+            14.6,
+            4,
+            15.6
+          ]
+        },
+        "west": {
+          "texture": "#patternshop_p3",
+          "uv": [
+            15.85,
+            14.6,
+            16.0,
+            15.6
+          ]
+        },
+        "east": {
+          "texture": "#patternshop_p3",
+          "uv": [
+            0,
+            14.6,
+            0.15,
+            15.6
+          ]
+        },
+        "up": {
+          "texture": "#patternshop_p3",
+          "uv": [
+            2,
+            15.85,
+            4,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#patternshop_p3",
+          "uv": [
+            2,
+            0,
+            4,
+            0.15
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        12,
+        0.4,
+        0
+      ],
+      "to": [
+        14,
+        1.4,
+        0.15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#patternshop_p3",
+          "uv": [
+            2,
+            14.6,
+            4,
+            15.6
+          ]
+        },
+        "south": {
+          "texture": "#patternshop_p3",
+          "uv": [
+            12,
+            14.6,
+            14,
+            15.6
+          ]
+        },
+        "west": {
+          "texture": "#patternshop_p3",
+          "uv": [
+            0,
+            14.6,
+            0.15,
+            15.6
+          ]
+        },
+        "east": {
+          "texture": "#patternshop_p3",
+          "uv": [
+            15.85,
+            14.6,
+            16.0,
+            15.6
+          ]
+        },
+        "up": {
+          "texture": "#patternshop_p3",
+          "uv": [
+            12,
+            0,
+            14,
+            0.15
+          ]
+        },
+        "down": {
+          "texture": "#patternshop_p3",
+          "uv": [
+            12,
+            15.85,
+            14,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        12,
+        0.4,
+        15.85
+      ],
+      "to": [
+        14,
+        1.4,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#patternshop_p3",
+          "uv": [
+            2,
+            14.6,
+            4,
+            15.6
+          ]
+        },
+        "south": {
+          "texture": "#patternshop_p3",
+          "uv": [
+            12,
+            14.6,
+            14,
+            15.6
+          ]
+        },
+        "west": {
+          "texture": "#patternshop_p3",
+          "uv": [
+            15.85,
+            14.6,
+            16.0,
+            15.6
+          ]
+        },
+        "east": {
+          "texture": "#patternshop_p3",
+          "uv": [
+            0,
+            14.6,
+            0.15,
+            15.6
+          ]
+        },
+        "up": {
+          "texture": "#patternshop_p3",
+          "uv": [
+            12,
+            15.85,
+            14,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#patternshop_p3",
+          "uv": [
+            12,
+            0,
+            14,
+            0.15
+          ]
+        }
+      }
+    }
+  ]
+}

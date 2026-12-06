@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:green_dye",
+    "minecraft:wheat_seeds",
+    "minecraft:spruce_slab"
+  ],
+  "result": {
+    "id": "jugcraft:vesper_tray",
+    "count": 1
+  }
+}

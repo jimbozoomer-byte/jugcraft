@@ -2,6 +2,7 @@
   "ambientocclusion": false,
   "textures": {
     "dp_chrome": "jugcraft:block/dp_chrome",
+    "dp_hazard": "jugcraft:block/dp_hazard",
     "dp_rubber": "jugcraft:block/dp_rubber",
     "dp_rubber_ribbed": "jugcraft:block/dp_rubber_ribbed",
     "dr_amber": "jugcraft:block/dr_amber",
@@ -123,101 +124,14 @@
     },
     {
       "from": [
-        12.5,
-        9.25,
-        0
-      ],
-      "to": [
-        15.5,
-        10.0,
-        1.75
-      ],
-      "faces": {
-        "south": {
-          "texture": "#dr_rust_pipe"
-        },
-        "east": {
-          "texture": "#dr_rust_pipe"
-        },
-        "west": {
-          "texture": "#dr_rust_pipe"
-        },
-        "up": {
-          "texture": "#dr_rust_pipe"
-        },
-        "down": {
-          "texture": "#dr_rust_pipe"
-        }
-      }
-    },
-    {
-      "from": [
-        12.5,
-        0,
-        6.25
-      ],
-      "to": [
-        15.5,
-        4.75,
-        7.0
-      ],
-      "faces": {
-        "north": {
-          "texture": "#dr_rust_pipe"
-        },
-        "south": {
-          "texture": "#dr_rust_pipe"
-        },
-        "east": {
-          "texture": "#dr_rust_pipe"
-        },
-        "west": {
-          "texture": "#dr_rust_pipe"
-        },
-        "up": {
-          "texture": "#dr_rust_pipe"
-        }
-      }
-    },
-    {
-      "from": [
-        12.6,
-        0.65,
-        0
-      ],
-      "to": [
-        15.4,
-        1.35,
-        6.25
-      ],
-      "faces": {
-        "south": {
-          "texture": "#dr_rust_pipe"
-        },
-        "east": {
-          "texture": "#dr_rust_pipe"
-        },
-        "west": {
-          "texture": "#dr_rust_pipe"
-        },
-        "up": {
-          "texture": "#dr_rust_pipe"
-        },
-        "down": {
-          "texture": "#dr_rust_pipe"
-        }
-      }
-    },
-    {
-      "from": [
-        13.0,
+        11.55,
         0,
         0
       ],
       "to": [
-        14.5,
-        1.0,
-        12.0
+        12.45,
+        1.5,
+        13.0
       ],
       "faces": {
         "south": {

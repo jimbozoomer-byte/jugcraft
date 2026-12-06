@@ -16,56 +16,68 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
-/**
- * The jars on a Pantry Shelf: up to {@value #SLOTS}, three to a shelf, filled from the top left and taken from the last.
- * Saved, and sent to clients to draw them; broken, the shelf spills them.
- */
+/** Six fixed positions, in model order. Older saves have a shorter, packed list of jars. */
 public class PantryShelfBlockEntity extends BlockEntity {
 	public static final int SLOTS = 6;
-	private final List<ItemStack> jars = new ArrayList<>();
+	private final List<ItemStack> items = new ArrayList<>(java.util.Collections.nCopies(SLOTS, ItemStack.EMPTY));
 
 	public PantryShelfBlockEntity(BlockPos pos, BlockState state) {
 		super(JugcraftAgriculture.PANTRY_SHELF_ENTITY, pos, state);
 	}
 
-	public List<ItemStack> jars() {
-		return List.copyOf(jars);
+	public List<ItemStack> contents() {
+		return List.copyOf(items);
 	}
 
 	public int count() {
-		return jars.size();
+		int count = 0;
+		for (var item : items) if (!item.isEmpty()) count++;
+		return count;
 	}
 
-	/** What a shelf holds: jars of preserves, full or not, and empty Mason Jars. */
-	public static boolean fits(ItemStack stack) {
-		return stack.getItem() instanceof PreserveJarItem || stack.is(JugcraftAgriculture.item("mason_jar"));
+	// Repeated clicks fill nearby spaces along the same board first. Removing one never
+	// shifts the other objects. A click in a gap can still reach the nearest displayed item.
+	private int nearest(int aimed, boolean empty) {
+		int best = -1, distance = Integer.MAX_VALUE;
+		for (int i = 0; i < SLOTS; i++) {
+			if (items.get(i).isEmpty() != empty) continue;
+			int dx = i % 3 - aimed % 3, dy = i / 3 - aimed / 3;
+			int d = dx * dx + 5 * dy * dy;
+			if (d < distance) {
+				best = i;
+				distance = d;
+			}
+		}
+		return best;
 	}
 
 	public boolean store(ItemStack stack) {
-		if (jars.size() >= SLOTS || !fits(stack)) {
-			return false;
-		}
-		jars.add(stack.copyWithCount(1));
+		return store(stack, 0);
+	}
+
+	public boolean store(ItemStack stack, int aimed) {
+		int slot = nearest(aimed, true);
+		if (slot < 0 || stack.isEmpty()) return false;
+		items.set(slot, stack.copyWithCount(1));
 		changed();
 		return true;
 	}
 
-	public ItemStack takeLast() {
-		if (jars.isEmpty()) {
-			return ItemStack.EMPTY;
-		}
-		ItemStack last = jars.removeLast();
+	public ItemStack take(int aimed) {
+		int slot = nearest(aimed, false);
+		if (slot < 0) return ItemStack.EMPTY;
+		ItemStack result = items.set(slot, ItemStack.EMPTY);
 		changed();
-		return last;
+		return result;
 	}
 
 	@Override
 	public void preRemoveSideEffects(BlockPos pos, BlockState state) {
 		if (level != null) {
-			for (ItemStack jar : jars) {
+			for (ItemStack jar : items) {
 				Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), jar);
 			}
-			jars.clear();
+			java.util.Collections.fill(items, ItemStack.EMPTY);
 		}
 	}
 
@@ -80,14 +92,16 @@ public class PantryShelfBlockEntity extends BlockEntity {
 	@Override
 	protected void loadAdditional(ValueInput input) {
 		super.loadAdditional(input);
-		jars.clear();
-		input.read("jars", ItemStack.CODEC.listOf()).ifPresent(list -> list.stream().limit(SLOTS).forEach(jars::add));
+		java.util.Collections.fill(items, ItemStack.EMPTY);
+		input.read("jars", ItemStack.OPTIONAL_CODEC.listOf()).ifPresent(list -> {
+			for (int i = 0; i < Math.min(SLOTS, list.size()); i++) items.set(i, list.get(i));
+		});
 	}
 
 	@Override
 	protected void saveAdditional(ValueOutput output) {
 		super.saveAdditional(output);
-		output.store("jars", ItemStack.CODEC.listOf(), List.copyOf(jars));
+		output.store("jars", ItemStack.OPTIONAL_CODEC.listOf(), items);
 	}
 
 	@Override

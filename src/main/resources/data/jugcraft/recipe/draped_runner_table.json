@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "jugcraft:striped_runner_table",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "jugcraft:draped_runner_table",
+    "count": 1
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:wheat",
+    "minecraft:wheat",
+    "minecraft:sunflower",
+    "minecraft:poppy",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "jugcraft:sunflower_wall_basket",
+    "count": 1
+  }
+}

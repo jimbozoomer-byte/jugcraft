@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "VV",
+    "VR"
+  ],
+  "key": {
+    "V": "minecraft:polished_diorite",
+    "R": "jugcraft:krampus_stolen_ribbon"
+  },
+  "result": {
+    "id": "jugcraft:krampus_regiment_check",
+    "count": 6
+  }
+}

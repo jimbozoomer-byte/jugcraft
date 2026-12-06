@@ -12,7 +12,7 @@ import net.minecraft.server.level.ServerPlayer;
 
 /** Shared, read-only lessons used by the Encyclopedia and town mentors. No rewards or research gates. */
 public final class StarterGuides {
-    public static final List<String> IDS = List.of("technology_start", "magic_start", "alchemy_start", "mentors");
+    public static final List<String> IDS = List.of("technology_start", "magic_start", "alchemy_start", "mentors", "night_garden");
     private static JsonObject lessons;
     private StarterGuides() {}
     private static JsonObject data() {

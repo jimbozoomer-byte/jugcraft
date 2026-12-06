@@ -1,0 +1,7 @@
+{
+  "parent": "jugcraft:block/stock_relay/case",
+  "textures": {
+    "dial": "jugcraft:block/stock_relay/dial_13",
+    "pilot": "jugcraft:block/stock_relay/off"
+  }
+}

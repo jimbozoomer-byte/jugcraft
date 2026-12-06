@@ -1,0 +1,2343 @@
+{
+  "stops": [
+    {
+      "icon": "jugcraft:krampus_stolen_ribbon",
+      "title": "Misfit Post",
+      "group": "Travel",
+      "note": "The little red letter office. Start here for Stolen Ribbons, supplies, Black Marks and a local souvenir. Pocket a ledger, letterbox or raven. One original and two Black Marks make two copies.",
+      "trail": "post"
+    },
+    {
+      "icon": "jugcraft:krampus_black_mark",
+      "title": "Ribbon Mill",
+      "group": "Travel",
+      "note": "Look for a great wheel. The mill stocks extra ribbons for construction and invitations. The chest also holds parcels, a souvenir and two rolls for valuables. Keep three ribbons for your first seal. Each house keeper costs one more to call.",
+      "trail": "mill"
+    },
+    {
+      "icon": "jugcraft:krampus_winter_seal",
+      "title": "Silent Belfry",
+      "group": "Travel",
+      "note": "A tall tower with Gilt Bellstone. The main chest always has an ordinary seal. Use it on the gold bell block in the Hollow when you are ready for Krampus. An ordinary victory earns a Rimeheart for the Midnight Star. The larger hall also accepts this seal.",
+      "trail": "belfry"
+    },
+    {
+      "icon": "jugcraft:krampus_diva_figure",
+      "title": "Sugarplum Theatre",
+      "group": "Travel",
+      "note": "Pink fanlights and a sugar rose above the door. Use a Stolen Ribbon on the mask to invite Sugarplum Diva. The Sugarplum Diva marks three overlapping petals around a player. Leave the flower together before the third beat. A Glass Sugar Rose makes the slippers. Look upstairs for the second cache.",
+      "trail": "theatre"
+    },
+    {
+      "icon": "jugcraft:krampus_regent_figure",
+      "title": "Clockwork Fort",
+      "group": "Travel",
+      "note": "Red turrets and a great parade clock. Use a Stolen Ribbon on the mask to invite Tin Regent. The Tin Regent draws two crossing lanes through your position. Step diagonally into a gap. A hit can throw you back. A Winding Key makes the pocket watch. Check the upper floor for the pay chest.",
+      "trail": "fort"
+    },
+    {
+      "icon": "jugcraft:krampus_miser_figure",
+      "title": "Hollow Waxworks",
+      "group": "Travel",
+      "note": "Copper gables and enormous burning candles. Use a Stolen Ribbon on the mask to invite Candle Miser. The Candle Miser marks the floor around you and the choir leader. Get outside both circles. Each successful hit heals the Miser. A Living Wick makes the lantern. Search the gallery above the candle benches.",
+      "trail": "waxworks"
+    },
+    {
+      "icon": "jugcraft:krampus_claus_figure",
+      "title": "Crooked Depot",
+      "group": "Travel",
+      "note": "A striped loading hall and boots in a chimney. Use a Stolen Ribbon on the mask to invite Counterfeit Claus. Counterfeit Claus marks several players and throws extra circles around the first. Spread out, then move away from the parcels. A Counterfeit Stamp makes the feast hamper. Look above the sorting floor for the hidden barrel.",
+      "trail": "depot"
+    },
+    {
+      "icon": "jugcraft:krampus_long_night_crown",
+      "title": "Blackpine Hall",
+      "group": "Travel",
+      "note": "Four spires and a horned doorway. Take the central aisle to Gilt Bellstone. Both seals work here. The throne chest pays diamonds, Black Marks and more. Search both upper galleries for separate strongboxes. Dodge on the third bell. Keep moving as the bells speed up. In the last ring, the center is safe. The royal recipe spends one of each keeper token. Win the fights again if you already used the tokens for gifts.",
+      "trail": "hall"
+    }
+  ],
+  "goods": [
+    {
+      "icon": "jugcraft:krampus_crossing_bell",
+      "title": "",
+      "group": "Supplies and rewards",
+      "note": "Ring in the Overworld to visit Krampus Hollow. Ring again to go home. Sneak and ring there for directions or type /krampus trail.",
+      "trail": "",
+      "cells": [
+        "",
+        "minecraft:red_wool",
+        "",
+        "minecraft:gold_ingot",
+        "minecraft:bell",
+        "minecraft:gold_ingot",
+        "",
+        "minecraft:packed_ice",
+        ""
+      ],
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_stolen_ribbon",
+      "title": "",
+      "group": "Supplies and rewards",
+      "note": "Use on one of the four masks in Krampus Hollow to challenge a keeper. Also used for crafting.",
+      "trail": "",
+      "cells": [],
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_winter_seal",
+      "title": "",
+      "group": "Supplies and rewards",
+      "note": "Use on Gilt Bellstone in Krampus Hollow to call Krampus. Leave space around the stone.",
+      "trail": "belfry",
+      "cells": [
+        "",
+        "minecraft:gold_ingot",
+        "",
+        "jugcraft:krampus_stolen_ribbon",
+        "minecraft:honeycomb",
+        "jugcraft:krampus_stolen_ribbon",
+        "",
+        "jugcraft:krampus_stolen_ribbon",
+        ""
+      ],
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_rimeheart",
+      "title": "",
+      "group": "Supplies and rewards",
+      "note": "A frozen heart from Krampus. Surround it with four diamonds and four gold ingots to make a Midnight Star.",
+      "trail": "belfry",
+      "cells": [],
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_midnight_star",
+      "title": "",
+      "group": "Supplies and rewards",
+      "note": "Hold in your off hand for night vision and Haste.",
+      "trail": "hall",
+      "cells": [
+        "minecraft:gold_ingot",
+        "minecraft:diamond",
+        "minecraft:gold_ingot",
+        "minecraft:diamond",
+        "jugcraft:krampus_rimeheart",
+        "minecraft:diamond",
+        "minecraft:gold_ingot",
+        "minecraft:diamond",
+        "minecraft:gold_ingot"
+      ],
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_wayfinder",
+      "title": "",
+      "group": "Supplies and rewards",
+      "note": "Hold this compass in either hand and choose a trail in /krampus guide. Its red needle follows that destination in the Hollow. Use to open the guide.",
+      "trail": "",
+      "cells": [
+        "",
+        "jugcraft:krampus_stolen_ribbon",
+        "",
+        "jugcraft:krampus_black_mark",
+        "minecraft:compass",
+        "jugcraft:krampus_black_mark",
+        "",
+        "minecraft:gold_ingot",
+        ""
+      ],
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_aurora_bridle",
+      "title": "",
+      "group": "Supplies and rewards",
+      "note": "Crowned Krampus drops one per victory. Use on clear ground to call your own saddled Aurora Hart. It crosses powder snow, carries a fitted chest and eats golden carrots.",
+      "trail": "hall",
+      "cells": [],
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_royal_seal",
+      "title": "",
+      "group": "Supplies and rewards",
+      "note": "Use on Gilt Bellstone in the Hollow for crowned Krampus. Bring a well-equipped party or prepare for a hard solo fight.",
+      "trail": "hall",
+      "cells": [
+        "",
+        "jugcraft:krampus_glass_rose",
+        "",
+        "jugcraft:krampus_brass_key",
+        "jugcraft:krampus_winter_seal",
+        "jugcraft:krampus_living_wick",
+        "",
+        "jugcraft:krampus_false_stamp",
+        ""
+      ],
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_black_mark",
+      "title": "",
+      "group": "Supplies and rewards",
+      "note": "Elf currency. Craft treasures from the patrol collection or copies of souvenirs you already own.",
+      "trail": "",
+      "cells": [],
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_glass_rose",
+      "title": "",
+      "group": "Supplies and rewards",
+      "note": "From the Sugarplum Diva. Make the Slippers of the Last Waltz or combine all four tokens with a winter seal.",
+      "trail": "theatre",
+      "cells": [],
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_brass_key",
+      "title": "",
+      "group": "Supplies and rewards",
+      "note": "From the Tin Regent. Make the Regent\u2019s Pocket Watch or combine all four tokens with a winter seal.",
+      "trail": "fort",
+      "cells": [],
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_living_wick",
+      "title": "",
+      "group": "Supplies and rewards",
+      "note": "From the Candle Miser. Make the Lantern of the Kindly Wick or combine all four tokens with a winter seal.",
+      "trail": "waxworks",
+      "cells": [],
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_false_stamp",
+      "title": "",
+      "group": "Supplies and rewards",
+      "note": "From the Counterfeit Claus. Make the Bottomless Feast Hamper or combine all four tokens with a winter seal.",
+      "trail": "depot",
+      "cells": [],
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_glass_slippers",
+      "title": "",
+      "group": "Supplies and rewards",
+      "note": "Use for Speed II and Jump Boost II for 20s and Slow Falling for 26s. Recharges in 45s. Affects you and players within eight blocks.",
+      "trail": "theatre",
+      "cells": [
+        "minecraft:feather",
+        "",
+        "minecraft:feather",
+        "minecraft:diamond",
+        "jugcraft:krampus_glass_rose",
+        "minecraft:diamond",
+        "minecraft:gold_ingot",
+        "",
+        "minecraft:gold_ingot"
+      ],
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_regent_watch",
+      "title": "",
+      "group": "Supplies and rewards",
+      "note": "Use for Resistance II for 12s and four extra hearts for 20s. Recharges in 75s. Affects you and players within eight blocks.",
+      "trail": "fort",
+      "cells": [
+        "",
+        "minecraft:gold_ingot",
+        "",
+        "minecraft:diamond",
+        "jugcraft:krampus_brass_key",
+        "minecraft:diamond",
+        "",
+        "minecraft:clock",
+        ""
+      ],
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_kindly_wick",
+      "title": "",
+      "group": "Supplies and rewards",
+      "note": "Use for Regeneration II for 8s and Fire Resistance for 45s. Recharges in 60s. Affects you and players within eight blocks.",
+      "trail": "waxworks",
+      "cells": [
+        "",
+        "minecraft:gold_ingot",
+        "",
+        "minecraft:diamond",
+        "jugcraft:krampus_living_wick",
+        "minecraft:diamond",
+        "",
+        "minecraft:lantern",
+        ""
+      ],
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_bottomless_hamper",
+      "title": "",
+      "group": "Supplies and rewards",
+      "note": "Use to restore eight drumsticks and grant Haste II for a minute. Recharges in 90s. Affects you and players within eight blocks.",
+      "trail": "depot",
+      "cells": [
+        "",
+        "minecraft:golden_apple",
+        "",
+        "minecraft:diamond",
+        "jugcraft:krampus_false_stamp",
+        "minecraft:diamond",
+        "",
+        "minecraft:barrel",
+        ""
+      ],
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_long_night_crown",
+      "title": "",
+      "group": "Supplies and rewards",
+      "note": "Wear on your head for Resistance, night vision and Haste II. Won from crowned Krampus.",
+      "trail": "hall",
+      "cells": [],
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_wine_ribbon",
+      "title": "",
+      "group": "Masonry",
+      "note": "Build with the materials of the Hollow.",
+      "trail": "",
+      "cells": [
+        "minecraft:red_wool",
+        "minecraft:red_wool",
+        "",
+        "minecraft:red_wool",
+        "jugcraft:krampus_stolen_ribbon",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 4
+    },
+    {
+      "icon": "jugcraft:krampus_ash_mint",
+      "title": "",
+      "group": "Masonry",
+      "note": "Build with the materials of the Hollow.",
+      "trail": "",
+      "cells": [
+        "minecraft:quartz_block",
+        "minecraft:quartz_block",
+        "",
+        "minecraft:quartz_block",
+        "jugcraft:krampus_stolen_ribbon",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 4
+    },
+    {
+      "icon": "jugcraft:krampus_black_icing",
+      "title": "",
+      "group": "Masonry",
+      "note": "Build with the materials of the Hollow.",
+      "trail": "",
+      "cells": [
+        "minecraft:deepslate_tiles",
+        "minecraft:deepslate_tiles",
+        "",
+        "minecraft:deepslate_tiles",
+        "jugcraft:krampus_stolen_ribbon",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 4
+    },
+    {
+      "icon": "jugcraft:krampus_mourning_planks",
+      "title": "",
+      "group": "Masonry",
+      "note": "Build with the materials of the Hollow.",
+      "trail": "",
+      "cells": [
+        "minecraft:spruce_planks",
+        "minecraft:spruce_planks",
+        "",
+        "minecraft:spruce_planks",
+        "jugcraft:krampus_stolen_ribbon",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 4
+    },
+    {
+      "icon": "jugcraft:krampus_black_parcel",
+      "title": "",
+      "group": "Masonry",
+      "note": "Build with the materials of the Hollow.",
+      "trail": "",
+      "cells": [
+        "minecraft:coal_block",
+        "minecraft:coal_block",
+        "",
+        "minecraft:coal_block",
+        "jugcraft:krampus_stolen_ribbon",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 4
+    },
+    {
+      "icon": "jugcraft:krampus_plum_parcel",
+      "title": "",
+      "group": "Masonry",
+      "note": "Build with the materials of the Hollow.",
+      "trail": "",
+      "cells": [
+        "minecraft:purple_wool",
+        "minecraft:purple_wool",
+        "",
+        "minecraft:purple_wool",
+        "jugcraft:krampus_stolen_ribbon",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 4
+    },
+    {
+      "icon": "jugcraft:krampus_bellstone",
+      "title": "",
+      "group": "Masonry",
+      "note": "Build with the materials of the Hollow.",
+      "trail": "",
+      "cells": [
+        "minecraft:deepslate_bricks",
+        "minecraft:deepslate_bricks",
+        "",
+        "minecraft:deepslate_bricks",
+        "jugcraft:krampus_stolen_ribbon",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 4
+    },
+    {
+      "icon": "jugcraft:krampus_gilt_bellstone",
+      "title": "",
+      "group": "Masonry",
+      "note": "Find one in the Silent Belfry or Blackpine Hall. Both versions of Krampus also drop two.",
+      "trail": "belfry",
+      "cells": [
+        "minecraft:gold_ingot",
+        "minecraft:gold_ingot",
+        "",
+        "minecraft:gold_ingot",
+        "jugcraft:krampus_stolen_ribbon",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 4
+    },
+    {
+      "icon": "jugcraft:krampus_cloven_tiles",
+      "title": "",
+      "group": "Masonry",
+      "note": "Build with the materials of the Hollow.",
+      "trail": "",
+      "cells": [
+        "minecraft:bone_block",
+        "minecraft:bone_block",
+        "",
+        "minecraft:bone_block",
+        "jugcraft:krampus_stolen_ribbon",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 4
+    },
+    {
+      "icon": "jugcraft:krampus_winter_ledger",
+      "title": "",
+      "group": "Masonry",
+      "note": "Build with the materials of the Hollow.",
+      "trail": "",
+      "cells": [
+        "minecraft:paper",
+        "minecraft:paper",
+        "",
+        "minecraft:paper",
+        "jugcraft:krampus_stolen_ribbon",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 4
+    },
+    {
+      "icon": "jugcraft:krampus_ember_glass",
+      "title": "",
+      "group": "Masonry",
+      "note": "Build with the materials of the Hollow.",
+      "trail": "",
+      "cells": [
+        "minecraft:glowstone",
+        "minecraft:glowstone",
+        "",
+        "minecraft:glowstone",
+        "jugcraft:krampus_stolen_ribbon",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 4
+    },
+    {
+      "icon": "jugcraft:krampus_ghostlight",
+      "title": "",
+      "group": "Masonry",
+      "note": "Build with the materials of the Hollow.",
+      "trail": "",
+      "cells": [
+        "minecraft:sea_lantern",
+        "minecraft:sea_lantern",
+        "",
+        "minecraft:sea_lantern",
+        "jugcraft:krampus_stolen_ribbon",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 4
+    },
+    {
+      "icon": "jugcraft:krampus_rose_mask",
+      "title": "",
+      "group": "Sugarplum Theatre",
+      "note": "Pick up this invitation stone in Sugarplum Theatre. Offer a Stolen Ribbon there or move the stone somewhere else in the Hollow.",
+      "trail": "theatre",
+      "cells": [],
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_clockwork_mask",
+      "title": "",
+      "group": "Clockwork Fort",
+      "note": "Pick up this invitation stone in Clockwork Fort. Offer a Stolen Ribbon there or move the stone somewhere else in the Hollow.",
+      "trail": "fort",
+      "cells": [],
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_wax_mask",
+      "title": "",
+      "group": "Hollow Waxworks",
+      "note": "Pick up this invitation stone in Hollow Waxworks. Offer a Stolen Ribbon there or move the stone somewhere else in the Hollow.",
+      "trail": "waxworks",
+      "cells": [],
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_coal_mask",
+      "title": "",
+      "group": "Crooked Depot",
+      "note": "Pick up this invitation stone in Crooked Depot. Offer a Stolen Ribbon there or move the stone somewhere else in the Hollow.",
+      "trail": "depot",
+      "cells": [],
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_plum_velvet",
+      "title": "",
+      "group": "Masonry",
+      "note": "Build with the materials of the Hollow.",
+      "trail": "",
+      "cells": [
+        "minecraft:purple_wool",
+        "minecraft:purple_wool",
+        "",
+        "minecraft:purple_wool",
+        "jugcraft:krampus_stolen_ribbon",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 6
+    },
+    {
+      "icon": "jugcraft:krampus_rose_marble",
+      "title": "",
+      "group": "Masonry",
+      "note": "Build with the materials of the Hollow.",
+      "trail": "",
+      "cells": [
+        "minecraft:pink_terracotta",
+        "minecraft:pink_terracotta",
+        "",
+        "minecraft:pink_terracotta",
+        "jugcraft:krampus_stolen_ribbon",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 6
+    },
+    {
+      "icon": "jugcraft:krampus_sugar_lattice",
+      "title": "",
+      "group": "Masonry",
+      "note": "Build with the materials of the Hollow.",
+      "trail": "",
+      "cells": [
+        "minecraft:amethyst_block",
+        "minecraft:amethyst_block",
+        "",
+        "minecraft:amethyst_block",
+        "jugcraft:krampus_stolen_ribbon",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 6
+    },
+    {
+      "icon": "jugcraft:krampus_tin_livery",
+      "title": "",
+      "group": "Masonry",
+      "note": "Build with the materials of the Hollow.",
+      "trail": "",
+      "cells": [
+        "minecraft:red_terracotta",
+        "minecraft:red_terracotta",
+        "",
+        "minecraft:red_terracotta",
+        "jugcraft:krampus_stolen_ribbon",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 6
+    },
+    {
+      "icon": "jugcraft:krampus_regiment_check",
+      "title": "",
+      "group": "Masonry",
+      "note": "Build with the materials of the Hollow.",
+      "trail": "",
+      "cells": [
+        "minecraft:polished_diorite",
+        "minecraft:polished_diorite",
+        "",
+        "minecraft:polished_diorite",
+        "jugcraft:krampus_stolen_ribbon",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 6
+    },
+    {
+      "icon": "jugcraft:krampus_clockwork_brass",
+      "title": "",
+      "group": "Masonry",
+      "note": "Build with the materials of the Hollow.",
+      "trail": "",
+      "cells": [
+        "minecraft:copper_block",
+        "minecraft:copper_block",
+        "",
+        "minecraft:copper_block",
+        "jugcraft:krampus_stolen_ribbon",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 6
+    },
+    {
+      "icon": "jugcraft:krampus_honey_wax",
+      "title": "",
+      "group": "Masonry",
+      "note": "Build with the materials of the Hollow.",
+      "trail": "",
+      "cells": [
+        "minecraft:honeycomb_block",
+        "minecraft:honeycomb_block",
+        "",
+        "minecraft:honeycomb_block",
+        "jugcraft:krampus_stolen_ribbon",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 6
+    },
+    {
+      "icon": "jugcraft:krampus_votive_tile",
+      "title": "",
+      "group": "Masonry",
+      "note": "Build with the materials of the Hollow.",
+      "trail": "",
+      "cells": [
+        "minecraft:dark_prismarine",
+        "minecraft:dark_prismarine",
+        "",
+        "minecraft:dark_prismarine",
+        "jugcraft:krampus_stolen_ribbon",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 6
+    },
+    {
+      "icon": "jugcraft:krampus_smoked_amber",
+      "title": "",
+      "group": "Masonry",
+      "note": "Build with the materials of the Hollow.",
+      "trail": "",
+      "cells": [
+        "minecraft:glowstone",
+        "minecraft:glowstone",
+        "",
+        "minecraft:glowstone",
+        "jugcraft:krampus_stolen_ribbon",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 6
+    },
+    {
+      "icon": "jugcraft:krampus_pine_livery",
+      "title": "",
+      "group": "Masonry",
+      "note": "Build with the materials of the Hollow.",
+      "trail": "",
+      "cells": [
+        "minecraft:green_terracotta",
+        "minecraft:green_terracotta",
+        "",
+        "minecraft:green_terracotta",
+        "jugcraft:krampus_stolen_ribbon",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 6
+    },
+    {
+      "icon": "jugcraft:krampus_coal_checker",
+      "title": "",
+      "group": "Masonry",
+      "note": "Build with the materials of the Hollow.",
+      "trail": "",
+      "cells": [
+        "minecraft:blackstone",
+        "minecraft:blackstone",
+        "",
+        "minecraft:blackstone",
+        "jugcraft:krampus_stolen_ribbon",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 6
+    },
+    {
+      "icon": "jugcraft:krampus_midnight_post",
+      "title": "",
+      "group": "Masonry",
+      "note": "Build with the materials of the Hollow.",
+      "trail": "",
+      "cells": [
+        "minecraft:paper",
+        "minecraft:paper",
+        "",
+        "minecraft:paper",
+        "jugcraft:krampus_stolen_ribbon",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 6
+    },
+    {
+      "icon": "jugcraft:krampus_letterbox",
+      "title": "",
+      "group": "Misfit Post",
+      "note": "Search the main chest in the Misfit Post. Place your original between two Black Marks to copy it.",
+      "trail": "post",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_letterbox",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_ledger",
+      "title": "",
+      "group": "Misfit Post",
+      "note": "Search the main chest in the Misfit Post. Place your original between two Black Marks to copy it.",
+      "trail": "post",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_ledger",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_raven",
+      "title": "",
+      "group": "Misfit Post",
+      "note": "Search the main chest in the Misfit Post. Place your original between two Black Marks to copy it.",
+      "trail": "post",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_raven",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_spindle",
+      "title": "",
+      "group": "Ribbon Mill",
+      "note": "Search the main chest in the Ribbon Mill. Place your original between two Black Marks to copy it.",
+      "trail": "mill",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_spindle",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_imp",
+      "title": "",
+      "group": "Ribbon Mill",
+      "note": "Search the main chest in the Ribbon Mill. Place your original between two Black Marks to copy it.",
+      "trail": "mill",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_imp",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_bent_fir",
+      "title": "",
+      "group": "Ribbon Mill",
+      "note": "Search the main chest in the Ribbon Mill. Use an empty hand to switch the light. Place your original between two Black Marks to copy it.",
+      "trail": "mill",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_bent_fir",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_tower",
+      "title": "",
+      "group": "Silent Belfry",
+      "note": "Search the main chest in the Silent Belfry. Use an empty hand to switch the light. Place your original between two Black Marks to copy it.",
+      "trail": "belfry",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_tower",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_toll_bell",
+      "title": "",
+      "group": "Silent Belfry",
+      "note": "Search the main chest in the Silent Belfry. Place your original between two Black Marks to copy it.",
+      "trail": "belfry",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_toll_bell",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_candelabrum",
+      "title": "",
+      "group": "Silent Belfry",
+      "note": "Search the main chest in the Silent Belfry. Use an empty hand to switch the light. Place your original between two Black Marks to copy it.",
+      "trail": "belfry",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_candelabrum",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_king",
+      "title": "",
+      "group": "Royal trophies",
+      "note": "Either Krampus encounter drops one of the three original trophies. Place your original between two Black Marks to copy it.",
+      "trail": "hall",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_king",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_wreath",
+      "title": "",
+      "group": "Royal trophies",
+      "note": "Either Krampus encounter drops one of the three original trophies. Place your original between two Black Marks to copy it.",
+      "trail": "hall",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_wreath",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_sleigh",
+      "title": "",
+      "group": "Royal trophies",
+      "note": "Either Krampus encounter drops one of the three original trophies. Place your original between two Black Marks to copy it.",
+      "trail": "hall",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_sleigh",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_rose_cloche",
+      "title": "",
+      "group": "Sugarplum Theatre",
+      "note": "Search the main chest in Sugarplum Theatre or defeat Sugarplum Diva. Each main chest contains two different pieces. Place your original between two Black Marks to copy it.",
+      "trail": "theatre",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_rose_cloche",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_vanity",
+      "title": "",
+      "group": "Sugarplum Theatre",
+      "note": "Search the main chest in Sugarplum Theatre or defeat Sugarplum Diva. Each main chest contains two different pieces. Use an empty hand to switch the light. Place your original between two Black Marks to copy it.",
+      "trail": "theatre",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_vanity",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_slippers",
+      "title": "",
+      "group": "Sugarplum Theatre",
+      "note": "Search the main chest in Sugarplum Theatre or defeat Sugarplum Diva. Each main chest contains two different pieces. Place your original between two Black Marks to copy it.",
+      "trail": "theatre",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_slippers",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_toy_stage",
+      "title": "",
+      "group": "Sugarplum Theatre",
+      "note": "Search the main chest in Sugarplum Theatre or defeat Sugarplum Diva. Each main chest contains two different pieces. Use an empty hand to switch the light. Place your original between two Black Marks to copy it.",
+      "trail": "theatre",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_toy_stage",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_harp",
+      "title": "",
+      "group": "Sugarplum Theatre",
+      "note": "Search the main chest in Sugarplum Theatre or defeat Sugarplum Diva. Each main chest contains two different pieces. Place your original between two Black Marks to copy it.",
+      "trail": "theatre",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_harp",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_opera_cake",
+      "title": "",
+      "group": "Sugarplum Theatre",
+      "note": "Search the main chest in Sugarplum Theatre or defeat Sugarplum Diva. Each main chest contains two different pieces. Place your original between two Black Marks to copy it.",
+      "trail": "theatre",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_opera_cake",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_parade_clock",
+      "title": "",
+      "group": "Clockwork Fort",
+      "note": "Search the main chest in Clockwork Fort or defeat Tin Regent. Each main chest contains two different pieces. Place your original between two Black Marks to copy it.",
+      "trail": "fort",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_parade_clock",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_drum",
+      "title": "",
+      "group": "Clockwork Fort",
+      "note": "Search the main chest in Clockwork Fort or defeat Tin Regent. Each main chest contains two different pieces. Place your original between two Black Marks to copy it.",
+      "trail": "fort",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_drum",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_turnkey",
+      "title": "",
+      "group": "Clockwork Fort",
+      "note": "Search the main chest in Clockwork Fort or defeat Tin Regent. Each main chest contains two different pieces. Place your original between two Black Marks to copy it.",
+      "trail": "fort",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_turnkey",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_toy_train",
+      "title": "",
+      "group": "Clockwork Fort",
+      "note": "Search the main chest in Clockwork Fort or defeat Tin Regent. Each main chest contains two different pieces. Use an empty hand to switch the light. Place your original between two Black Marks to copy it.",
+      "trail": "fort",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_toy_train",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_toy_fort",
+      "title": "",
+      "group": "Clockwork Fort",
+      "note": "Search the main chest in Clockwork Fort or defeat Tin Regent. Each main chest contains two different pieces. Use an empty hand to switch the light. Place your original between two Black Marks to copy it.",
+      "trail": "fort",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_toy_fort",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_rocker",
+      "title": "",
+      "group": "Clockwork Fort",
+      "note": "Search the main chest in Clockwork Fort or defeat Tin Regent. Each main chest contains two different pieces. Place your original between two Black Marks to copy it.",
+      "trail": "fort",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_rocker",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_vigil",
+      "title": "",
+      "group": "Hollow Waxworks",
+      "note": "Search the main chest in Hollow Waxworks or defeat Candle Miser. Each main chest contains two different pieces. Use an empty hand to switch the light. Place your original between two Black Marks to copy it.",
+      "trail": "waxworks",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_vigil",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_lantern",
+      "title": "",
+      "group": "Hollow Waxworks",
+      "note": "Search the main chest in Hollow Waxworks or defeat Candle Miser. Each main chest contains two different pieces. Use an empty hand to switch the light. Place your original between two Black Marks to copy it.",
+      "trail": "waxworks",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_lantern",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_dipper",
+      "title": "",
+      "group": "Hollow Waxworks",
+      "note": "Search the main chest in Hollow Waxworks or defeat Candle Miser. Each main chest contains two different pieces. Place your original between two Black Marks to copy it.",
+      "trail": "waxworks",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_dipper",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_organ",
+      "title": "",
+      "group": "Hollow Waxworks",
+      "note": "Search the main chest in Hollow Waxworks or defeat Candle Miser. Each main chest contains two different pieces. Place your original between two Black Marks to copy it.",
+      "trail": "waxworks",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_organ",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_toy_abbey",
+      "title": "",
+      "group": "Hollow Waxworks",
+      "note": "Search the main chest in Hollow Waxworks or defeat Candle Miser. Each main chest contains two different pieces. Use an empty hand to switch the light. Place your original between two Black Marks to copy it.",
+      "trail": "waxworks",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_toy_abbey",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_skull",
+      "title": "",
+      "group": "Hollow Waxworks",
+      "note": "Search the main chest in Hollow Waxworks or defeat Candle Miser. Each main chest contains two different pieces. Use an empty hand to switch the light. Place your original between two Black Marks to copy it.",
+      "trail": "waxworks",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_skull",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_trap",
+      "title": "",
+      "group": "Crooked Depot",
+      "note": "Search the main chest in Crooked Depot or defeat Counterfeit Claus. Each main chest contains two different pieces. Place your original between two Black Marks to copy it.",
+      "trail": "depot",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_trap",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_sorter",
+      "title": "",
+      "group": "Crooked Depot",
+      "note": "Search the main chest in Crooked Depot or defeat Counterfeit Claus. Each main chest contains two different pieces. Place your original between two Black Marks to copy it.",
+      "trail": "depot",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_sorter",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_chimney",
+      "title": "",
+      "group": "Crooked Depot",
+      "note": "Search the main chest in Crooked Depot or defeat Counterfeit Claus. Each main chest contains two different pieces. Place your original between two Black Marks to copy it.",
+      "trail": "depot",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_chimney",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_deer",
+      "title": "",
+      "group": "Crooked Depot",
+      "note": "Search the main chest in Crooked Depot or defeat Counterfeit Claus. Each main chest contains two different pieces. Use an empty hand to switch the light. Place your original between two Black Marks to copy it.",
+      "trail": "depot",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_deer",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_toy_depot",
+      "title": "",
+      "group": "Crooked Depot",
+      "note": "Search the main chest in Crooked Depot or defeat Counterfeit Claus. Each main chest contains two different pieces. Use an empty hand to switch the light. Place your original between two Black Marks to copy it.",
+      "trail": "depot",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_toy_depot",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_stampdesk",
+      "title": "",
+      "group": "Crooked Depot",
+      "note": "Search the main chest in Crooked Depot or defeat Counterfeit Claus. Each main chest contains two different pieces. Place your original between two Black Marks to copy it.",
+      "trail": "depot",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_stampdesk",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_diva_figure",
+      "title": "",
+      "group": "Sugarplum Theatre",
+      "note": "Defeat Sugarplum Diva for this guaranteed figurine.",
+      "trail": "theatre",
+      "cells": [],
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_regent_figure",
+      "title": "",
+      "group": "Clockwork Fort",
+      "note": "Defeat Tin Regent for this guaranteed figurine.",
+      "trail": "fort",
+      "cells": [],
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_miser_figure",
+      "title": "",
+      "group": "Hollow Waxworks",
+      "note": "Defeat Candle Miser for this guaranteed figurine. Use an empty hand to switch the light.",
+      "trail": "waxworks",
+      "cells": [],
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_claus_figure",
+      "title": "",
+      "group": "Crooked Depot",
+      "note": "Defeat Counterfeit Claus for this guaranteed figurine.",
+      "trail": "depot",
+      "cells": [],
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_throne",
+      "title": "",
+      "group": "Royal trophies",
+      "note": "Only crowned Krampus drops the miniature throne. Use an empty hand to switch the light.",
+      "trail": "hall",
+      "cells": [],
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_purse",
+      "title": "",
+      "group": "Elf patrol",
+      "note": "Use Black Marks from patrols and landmark chests. Some pieces also furnish the small striped camps.",
+      "trail": "",
+      "cells": [
+        "",
+        "jugcraft:krampus_black_mark",
+        "",
+        "jugcraft:krampus_stolen_ribbon",
+        "minecraft:leather",
+        "jugcraft:krampus_stolen_ribbon",
+        "",
+        "jugcraft:krampus_black_mark",
+        ""
+      ],
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_standard",
+      "title": "",
+      "group": "Elf patrol",
+      "note": "Use Black Marks from patrols and landmark chests. Some pieces also furnish the small striped camps.",
+      "trail": "",
+      "cells": [
+        "",
+        "jugcraft:krampus_black_mark",
+        "",
+        "jugcraft:krampus_stolen_ribbon",
+        "minecraft:red_wool",
+        "jugcraft:krampus_stolen_ribbon",
+        "",
+        "jugcraft:krampus_black_mark",
+        ""
+      ],
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_pack",
+      "title": "",
+      "group": "Elf patrol",
+      "note": "Use Black Marks from patrols and landmark chests. Some pieces also furnish the small striped camps.",
+      "trail": "",
+      "cells": [
+        "",
+        "jugcraft:krampus_black_mark",
+        "",
+        "jugcraft:krampus_stolen_ribbon",
+        "minecraft:string",
+        "jugcraft:krampus_stolen_ribbon",
+        "",
+        "jugcraft:krampus_black_mark",
+        ""
+      ],
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_fire",
+      "title": "",
+      "group": "Elf patrol",
+      "note": "Use Black Marks from patrols and landmark chests. Some pieces also furnish the small striped camps. Use an empty hand to switch the light.",
+      "trail": "",
+      "cells": [
+        "",
+        "jugcraft:krampus_black_mark",
+        "",
+        "jugcraft:krampus_stolen_ribbon",
+        "minecraft:coal",
+        "jugcraft:krampus_stolen_ribbon",
+        "",
+        "jugcraft:krampus_black_mark",
+        ""
+      ],
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_scales",
+      "title": "",
+      "group": "Elf patrol",
+      "note": "Use Black Marks from patrols and landmark chests. Some pieces also furnish the small striped camps. Use an empty hand to switch the light.",
+      "trail": "",
+      "cells": [
+        "",
+        "jugcraft:krampus_black_mark",
+        "",
+        "jugcraft:krampus_stolen_ribbon",
+        "minecraft:gold_ingot",
+        "jugcraft:krampus_stolen_ribbon",
+        "",
+        "jugcraft:krampus_black_mark",
+        ""
+      ],
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_soup",
+      "title": "",
+      "group": "Elf patrol",
+      "note": "Use Black Marks from patrols and landmark chests. Some pieces also furnish the small striped camps.",
+      "trail": "",
+      "cells": [
+        "",
+        "jugcraft:krampus_black_mark",
+        "",
+        "jugcraft:krampus_stolen_ribbon",
+        "minecraft:bowl",
+        "jugcraft:krampus_stolen_ribbon",
+        "",
+        "jugcraft:krampus_black_mark",
+        ""
+      ],
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_bedroll",
+      "title": "",
+      "group": "Elf patrol",
+      "note": "Use Black Marks from patrols and landmark chests. Some pieces also furnish the small striped camps.",
+      "trail": "",
+      "cells": [
+        "",
+        "jugcraft:krampus_black_mark",
+        "",
+        "jugcraft:krampus_stolen_ribbon",
+        "minecraft:green_wool",
+        "jugcraft:krampus_stolen_ribbon",
+        "",
+        "jugcraft:krampus_black_mark",
+        ""
+      ],
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_sled",
+      "title": "",
+      "group": "Elf patrol",
+      "note": "Use Black Marks from patrols and landmark chests. Some pieces also furnish the small striped camps.",
+      "trail": "",
+      "cells": [
+        "",
+        "jugcraft:krampus_black_mark",
+        "",
+        "jugcraft:krampus_stolen_ribbon",
+        "minecraft:spruce_planks",
+        "jugcraft:krampus_stolen_ribbon",
+        "",
+        "jugcraft:krampus_black_mark",
+        ""
+      ],
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_post_slot",
+      "title": "",
+      "group": "Elf patrol",
+      "note": "Use Black Marks from patrols and landmark chests. Some pieces also furnish the small striped camps.",
+      "trail": "",
+      "cells": [
+        "",
+        "jugcraft:krampus_black_mark",
+        "",
+        "jugcraft:krampus_stolen_ribbon",
+        "minecraft:paper",
+        "jugcraft:krampus_stolen_ribbon",
+        "",
+        "jugcraft:krampus_black_mark",
+        ""
+      ],
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_loom",
+      "title": "",
+      "group": "Elf patrol",
+      "note": "Use Black Marks from patrols and landmark chests. Some pieces also furnish the small striped camps.",
+      "trail": "",
+      "cells": [
+        "",
+        "jugcraft:krampus_black_mark",
+        "",
+        "jugcraft:krampus_stolen_ribbon",
+        "minecraft:loom",
+        "jugcraft:krampus_stolen_ribbon",
+        "",
+        "jugcraft:krampus_black_mark",
+        ""
+      ],
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_bell_rack",
+      "title": "",
+      "group": "Elf patrol",
+      "note": "Use Black Marks from patrols and landmark chests. Some pieces also furnish the small striped camps.",
+      "trail": "",
+      "cells": [
+        "",
+        "jugcraft:krampus_black_mark",
+        "",
+        "jugcraft:krampus_stolen_ribbon",
+        "minecraft:bell",
+        "jugcraft:krampus_stolen_ribbon",
+        "",
+        "jugcraft:krampus_black_mark",
+        ""
+      ],
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_runners_colors",
+      "title": "",
+      "group": "Elf patrol",
+      "note": "Defeat the captain flying these colors. Each captain drops the matching standard. Place your original between two Black Marks to copy it.",
+      "trail": "",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_runners_colors",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_tins_colors",
+      "title": "",
+      "group": "Elf patrol",
+      "note": "Defeat the captain flying these colors. Each captain drops the matching standard. Place your original between two Black Marks to copy it.",
+      "trail": "",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_tins_colors",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_choir_colors",
+      "title": "",
+      "group": "Elf patrol",
+      "note": "Defeat the captain flying these colors. Each captain drops the matching standard. Place your original between two Black Marks to copy it.",
+      "trail": "",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_choir_colors",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_stars_colors",
+      "title": "",
+      "group": "Elf patrol",
+      "note": "Defeat the captain flying these colors. Each captain drops the matching standard. Place your original between two Black Marks to copy it.",
+      "trail": "",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_stars_colors",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_sleigh_globe",
+      "title": "",
+      "group": "Fallen Sleigh",
+      "note": "Explore the snowy gaps between halls for Fallen Sleigh. Its barrel always contains this musical snow globe. Use an empty hand to play it. Place your original between two Black Marks to copy it.",
+      "trail": "",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_sleigh_globe",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_stocking_boot",
+      "title": "",
+      "group": "Fallen Sleigh",
+      "note": "Explore the snowy gaps between halls for Fallen Sleigh. Look for the miniature on display or as the extra souvenir in the barrel. Place your original between two Black Marks to copy it.",
+      "trail": "",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_stocking_boot",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_parcel_sack",
+      "title": "",
+      "group": "Fallen Sleigh",
+      "note": "Explore the snowy gaps between halls for Fallen Sleigh. Look for the miniature on display or as the extra souvenir in the barrel. Place your original between two Black Marks to copy it.",
+      "trail": "",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_parcel_sack",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_deer_bust",
+      "title": "",
+      "group": "Fallen Sleigh",
+      "note": "Explore the snowy gaps between halls for Fallen Sleigh. Look for the miniature on display or as the extra souvenir in the barrel. Place your original between two Black Marks to copy it.",
+      "trail": "",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_deer_bust",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_village_globe",
+      "title": "",
+      "group": "Shattered Snow Globe",
+      "note": "Explore the snowy gaps between halls for Shattered Snow Globe. Its barrel always contains this musical snow globe. Use an empty hand to play it. Place your original between two Black Marks to copy it.",
+      "trail": "",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_village_globe",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_frost_lodge",
+      "title": "",
+      "group": "Shattered Snow Globe",
+      "note": "Explore the snowy gaps between halls for Shattered Snow Globe. Look for the miniature on display or as the extra souvenir in the barrel. Place your original between two Black Marks to copy it.",
+      "trail": "",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_frost_lodge",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_skates",
+      "title": "",
+      "group": "Shattered Snow Globe",
+      "note": "Explore the snowy gaps between halls for Shattered Snow Globe. Look for the miniature on display or as the extra souvenir in the barrel. Place your original between two Black Marks to copy it.",
+      "trail": "",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_skates",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_ice_garden",
+      "title": "",
+      "group": "Shattered Snow Globe",
+      "note": "Explore the snowy gaps between halls for Shattered Snow Globe. Look for the miniature on display or as the extra souvenir in the barrel. Place your original between two Black Marks to copy it.",
+      "trail": "",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_ice_garden",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_airship_globe",
+      "title": "",
+      "group": "Stranded Mail Balloon",
+      "note": "Explore the snowy gaps between halls for Stranded Mail Balloon. Its barrel always contains this musical snow globe. Use an empty hand to play it. Place your original between two Black Marks to copy it.",
+      "trail": "",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_airship_globe",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_balloon_model",
+      "title": "",
+      "group": "Stranded Mail Balloon",
+      "note": "Explore the snowy gaps between halls for Stranded Mail Balloon. Look for the miniature on display or as the extra souvenir in the barrel. Place your original between two Black Marks to copy it.",
+      "trail": "",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_balloon_model",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_letters",
+      "title": "",
+      "group": "Stranded Mail Balloon",
+      "note": "Explore the snowy gaps between halls for Stranded Mail Balloon. Look for the miniature on display or as the extra souvenir in the barrel. Place your original between two Black Marks to copy it.",
+      "trail": "",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_letters",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_postal_rook",
+      "title": "",
+      "group": "Stranded Mail Balloon",
+      "note": "Explore the snowy gaps between halls for Stranded Mail Balloon. Look for the miniature on display or as the extra souvenir in the barrel. Place your original between two Black Marks to copy it.",
+      "trail": "",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_postal_rook",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_fair_globe",
+      "title": "",
+      "group": "Silent Carousel",
+      "note": "Explore the snowy gaps between halls for Silent Carousel. Its barrel always contains this musical snow globe. Use an empty hand to play it. Place your original between two Black Marks to copy it.",
+      "trail": "",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_fair_globe",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_pony",
+      "title": "",
+      "group": "Silent Carousel",
+      "note": "Explore the snowy gaps between halls for Silent Carousel. Look for the miniature on display or as the extra souvenir in the barrel. Place your original between two Black Marks to copy it.",
+      "trail": "",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_pony",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_tickets",
+      "title": "",
+      "group": "Silent Carousel",
+      "note": "Explore the snowy gaps between halls for Silent Carousel. Look for the miniature on display or as the extra souvenir in the barrel. Place your original between two Black Marks to copy it.",
+      "trail": "",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_tickets",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_pavilion",
+      "title": "",
+      "group": "Silent Carousel",
+      "note": "Explore the snowy gaps between halls for Silent Carousel. Look for the miniature on display or as the extra souvenir in the barrel. Place your original between two Black Marks to copy it.",
+      "trail": "",
+      "cells": [
+        "jugcraft:krampus_black_mark",
+        "jugcraft:krampus_pavilion",
+        "jugcraft:krampus_black_mark",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "count": 2
+    },
+    {
+      "icon": "jugcraft:krampus_aurora_globe",
+      "title": "",
+      "group": "Lost carols",
+      "note": "Copy your four globes before crafting. Play the concert with an empty hand. Finish within twelve blocks for five minutes of Speed, Haste II and night vision, plus a short heal.",
+      "trail": "",
+      "cells": [
+        "",
+        "jugcraft:krampus_sleigh_globe",
+        "",
+        "jugcraft:krampus_village_globe",
+        "jugcraft:krampus_midnight_star",
+        "jugcraft:krampus_airship_globe",
+        "",
+        "jugcraft:krampus_fair_globe",
+        ""
+      ],
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_coal_sack",
+      "title": "",
+      "group": "Elf patrol",
+      "note": "Each Cinder Elf and Bell Thief has a small chance to drop this sack.",
+      "trail": "",
+      "cells": [],
+      "count": 1
+    }
+  ],
+  "goals": [
+    {
+      "icon": "jugcraft:krampus_crossing_bell",
+      "title": "advancements.jugcraft.long_night.root.title",
+      "group": "Milestones",
+      "note": "advancements.jugcraft.long_night.root.description",
+      "trail": "",
+      "goal": "root",
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_bottomless_hamper",
+      "title": "advancements.jugcraft.long_night.bottomless_hamper.title",
+      "group": "Milestones",
+      "note": "advancements.jugcraft.long_night.bottomless_hamper.description",
+      "trail": "depot",
+      "goal": "bottomless_hamper",
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_standard",
+      "title": "advancements.jugcraft.long_night.camp.title",
+      "group": "Milestones",
+      "note": "advancements.jugcraft.long_night.camp.description",
+      "trail": "",
+      "goal": "camp",
+      "count": 4
+    },
+    {
+      "icon": "jugcraft:krampus_stars_colors",
+      "title": "advancements.jugcraft.long_night.colors.title",
+      "group": "Milestones",
+      "note": "advancements.jugcraft.long_night.colors.description",
+      "trail": "",
+      "goal": "colors",
+      "count": 4
+    },
+    {
+      "icon": "jugcraft:krampus_long_night_crown",
+      "title": "advancements.jugcraft.long_night.crown.title",
+      "group": "Milestones",
+      "note": "advancements.jugcraft.long_night.crown.description",
+      "trail": "hall",
+      "goal": "crown",
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_false_stamp",
+      "title": "advancements.jugcraft.long_night.depot.title",
+      "group": "Milestones",
+      "note": "advancements.jugcraft.long_night.depot.description",
+      "trail": "depot",
+      "goal": "depot",
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_aurora_globe",
+      "title": "advancements.jugcraft.long_night.encore.title",
+      "group": "Milestones",
+      "note": "advancements.jugcraft.long_night.encore.description",
+      "trail": "",
+      "goal": "encore",
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_brass_key",
+      "title": "advancements.jugcraft.long_night.fort.title",
+      "group": "Milestones",
+      "note": "advancements.jugcraft.long_night.fort.description",
+      "trail": "fort",
+      "goal": "fort",
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_glass_slippers",
+      "title": "advancements.jugcraft.long_night.glass_slippers.title",
+      "group": "Milestones",
+      "note": "advancements.jugcraft.long_night.glass_slippers.description",
+      "trail": "theatre",
+      "goal": "glass_slippers",
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_aurora_bridle",
+      "title": "advancements.jugcraft.long_night.hart.title",
+      "group": "Milestones",
+      "note": "advancements.jugcraft.long_night.hart.description",
+      "trail": "hall",
+      "goal": "hart",
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_rimeheart",
+      "title": "advancements.jugcraft.long_night.heart.title",
+      "group": "Milestones",
+      "note": "advancements.jugcraft.long_night.heart.description",
+      "trail": "belfry",
+      "goal": "heart",
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_royal_seal",
+      "title": "advancements.jugcraft.long_night.houses.title",
+      "group": "Milestones",
+      "note": "advancements.jugcraft.long_night.houses.description",
+      "trail": "hall",
+      "goal": "houses",
+      "count": 4
+    },
+    {
+      "icon": "jugcraft:krampus_kindly_wick",
+      "title": "advancements.jugcraft.long_night.kindly_wick.title",
+      "group": "Milestones",
+      "note": "advancements.jugcraft.long_night.kindly_wick.description",
+      "trail": "waxworks",
+      "goal": "kindly_wick",
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_throne",
+      "title": "advancements.jugcraft.long_night.mantel.title",
+      "group": "Milestones",
+      "note": "advancements.jugcraft.long_night.mantel.description",
+      "trail": "hall",
+      "goal": "mantel",
+      "count": 8
+    },
+    {
+      "icon": "jugcraft:krampus_black_mark",
+      "title": "advancements.jugcraft.long_night.payday.title",
+      "group": "Milestones",
+      "note": "advancements.jugcraft.long_night.payday.description",
+      "trail": "",
+      "goal": "payday",
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_regent_watch",
+      "title": "advancements.jugcraft.long_night.regent_watch.title",
+      "group": "Milestones",
+      "note": "advancements.jugcraft.long_night.regent_watch.description",
+      "trail": "fort",
+      "goal": "regent_watch",
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_winter_seal",
+      "title": "advancements.jugcraft.long_night.seal.title",
+      "group": "Milestones",
+      "note": "advancements.jugcraft.long_night.seal.description",
+      "trail": "belfry",
+      "goal": "seal",
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_sleigh_globe",
+      "title": "advancements.jugcraft.long_night.snowfall.title",
+      "group": "Milestones",
+      "note": "advancements.jugcraft.long_night.snowfall.description",
+      "trail": "",
+      "goal": "snowfall",
+      "count": 4
+    },
+    {
+      "icon": "jugcraft:krampus_midnight_star",
+      "title": "advancements.jugcraft.long_night.star.title",
+      "group": "Milestones",
+      "note": "advancements.jugcraft.long_night.star.description",
+      "trail": "hall",
+      "goal": "star",
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_glass_rose",
+      "title": "advancements.jugcraft.long_night.theatre.title",
+      "group": "Milestones",
+      "note": "advancements.jugcraft.long_night.theatre.description",
+      "trail": "theatre",
+      "goal": "theatre",
+      "count": 1
+    },
+    {
+      "icon": "jugcraft:krampus_living_wick",
+      "title": "advancements.jugcraft.long_night.waxworks.title",
+      "group": "Milestones",
+      "note": "advancements.jugcraft.long_night.waxworks.description",
+      "trail": "waxworks",
+      "goal": "waxworks",
+      "count": 1
+    }
+  ]
+}

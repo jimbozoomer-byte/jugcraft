@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AGA",
+    " B ",
+    "LLL"
+  ],
+  "key": {
+    "A": "minecraft:amethyst_shard",
+    "G": "minecraft:glowstone",
+    "B": "jugcraft:meridian_bearing",
+    "L": "minecraft:lapis_lazuli"
+  },
+  "result": {
+    "id": "jugcraft:meridian_orrery"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

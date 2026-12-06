@@ -1,0 +1,77 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "millworks_board_cast": "jugcraft:block/home/millworks_board_cast",
+    "particle": "jugcraft:block/home/millworks_board_cast"
+  },
+  "elements": [
+    {
+      "from": [
+        2.0,
+        0,
+        2.0
+      ],
+      "to": [
+        14.0,
+        16,
+        14.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#millworks_board_cast",
+          "uv": [
+            2.0,
+            0,
+            14.0,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#millworks_board_cast",
+          "uv": [
+            2.0,
+            0,
+            14.0,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#millworks_board_cast",
+          "uv": [
+            2.0,
+            0,
+            14.0,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#millworks_board_cast",
+          "uv": [
+            2.0,
+            0,
+            14.0,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#millworks_board_cast",
+          "uv": [
+            2.0,
+            2.0,
+            14.0,
+            14.0
+          ]
+        },
+        "down": {
+          "texture": "#millworks_board_cast",
+          "uv": [
+            2.0,
+            2.0,
+            14.0,
+            14.0
+          ]
+        }
+      }
+    }
+  ]
+}

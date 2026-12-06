@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jugcraft:millworks_shutter",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "jugcraft:millworks_shutter",
+            "state": {
+              "part": "top"
+            }
+          }
+        }
+      ],
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
+    }
+  ],
+  "random_sequence": "jugcraft:blocks/millworks_shutter"
+}

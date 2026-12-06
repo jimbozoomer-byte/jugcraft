@@ -1,0 +1,15 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:pressing",
+  "ingredient": "jugcraft:millworks_board_cast",
+  "result": {
+    "id": "jugcraft:millworks_fluted",
+    "count": 1
+  },
+  "time": 60
+}

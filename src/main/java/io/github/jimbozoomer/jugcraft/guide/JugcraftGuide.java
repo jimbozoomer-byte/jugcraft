@@ -23,5 +23,6 @@ public final class JugcraftGuide {
 				new EngineersHandbookItem(new Item.Properties().setId(key).stacksTo(1)));
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(output -> output.accept(ENGINEERS_HANDBOOK));
 		Encyclopedia.register();
+		FieldJournal.register();
 	}
 }

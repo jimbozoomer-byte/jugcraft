@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "jugcraft:block/chocolate_shop_dark",
+    "top": "jugcraft:block/chocolate_shop_dark",
+    "side": "jugcraft:block/chocolate_shop_dark"
+  }
+}

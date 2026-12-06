@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "ingredients": [
+    "minecraft:cyan_stained_glass",
+    "minecraft:light_blue_stained_glass",
+    "minecraft:blue_stained_glass",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "jugcraft:tidal_glass",
+    "count": 1
+  }
+}

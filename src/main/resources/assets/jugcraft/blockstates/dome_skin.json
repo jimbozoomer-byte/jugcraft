@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/home/dome_skin"
+    },
+    "facing=east": {
+      "model": "jugcraft:block/home/dome_skin",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/home/dome_skin",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/home/dome_skin",
+      "y": 270
+    }
+  }
+}

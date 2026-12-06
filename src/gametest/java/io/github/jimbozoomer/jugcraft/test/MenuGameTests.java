@@ -100,6 +100,35 @@ public class MenuGameTests {
 
 	// ---------------------------------------------------------------- setting dishes down
 
+	@GameTest(maxTicks = 40)
+	public void everyMenuDishFacesItsOwnerAndReturnsOnce(GameTestHelper helper) {
+		floor(helper);
+		BlockPos shelf = new BlockPos(3, 2, 3);
+		helper.setBlock(shelf, Blocks.GLASS);
+		BlockPos serving = shelf.above();
+		ServerPlayer player = player(helper, shelf.south(2), ItemStack.EMPTY);
+		for (Direction side : Direction.Plane.HORIZONTAL) {
+			Vec3 feet = Vec3.atBottomCenterOf(helper.absolutePos(shelf.relative(side, 2)));
+			player.setPos(feet.x, feet.y, feet.z);
+			player.setYRot(side.getOpposite().toYRot());
+			for (MenuDishes.Dish dish : MenuDishes.PLACED) {
+				Item food = item(dish.id());
+				String label = dish.id() + " facing " + side;
+				player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(food));
+				player.setShiftKeyDown(true);
+				useTop(helper, player, shelf);
+				player.setShiftKeyDown(false);
+				var state = helper.getBlockState(serving);
+				helper.assertTrue(state.is(block(dish.id())) && state.getValue(PlacedDishBlock.FACING) == side
+						&& player.getMainHandItem().isEmpty(), "Set down " + label);
+				use(helper, player, serving);
+				helper.assertTrue(helper.getBlockState(serving).isAir() && player.getMainHandItem().is(food)
+						&& found(helper, player, food) == 1, "Take back exactly one " + label);
+			}
+		}
+		helper.succeed();
+	}
+
 	/**
 	 * Every dish can be set down, a block named as its food. Not sneaking, a player eats rather than sets down; sneaking,
 	 * they set a Beef Stew down facing them, and it is used up. Holding something, using the dish leaves it; an empty

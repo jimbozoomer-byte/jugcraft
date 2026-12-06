@@ -9,6 +9,7 @@ import io.github.jimbozoomer.jugcraft.lineage.Gift;
 import io.github.jimbozoomer.jugcraft.lineage.Line;
 import io.github.jimbozoomer.jugcraft.lineage.Lineage;
 import io.github.jimbozoomer.jugcraft.lineage.Trait;
+import io.github.jimbozoomer.jugcraft.lineage.StableCare;
 import io.github.jimbozoomer.jugcraft.mixin.CompanionShearingInvoker;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -21,6 +22,10 @@ import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DispenserBlock;
+import net.minecraft.world.level.block.entity.DispenserBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
@@ -382,6 +387,73 @@ public class LineageGameTests {
 		return table.getRandomItems(params);
 	}
 
+	@GameTest(maxTicks = 60)
+	public void muleKeepsVanillaBasesAndInheritsSilk(GameTestHelper h) {
+		ServerLevel level=h.getLevel();
+		Line best=line(Line.MAX_GRADE, Map.of(Gift.SILK_DOWN.id,2));
+		var mare=animal(h,EntityTypes.HORSE,new BlockPos(2,2,2),best);
+		var jack=animal(h,EntityTypes.DONKEY,new BlockPos(3,2,2),best);
+		mare.setAge(0);
+		jack.setAge(0);
+		mare.spawnChildFromBreeding(level,jack);
+		var foals=level.getEntitiesOfClass(Animal.class,new AABB(mare.blockPosition()).inflate(4),a->a.getType()==EntityTypes.MULE);
+		h.assertTrue(foals.size()==1,"Expected a mule");
+		var mule=foals.getFirst();
+		Line inherited=Lineage.line(mule);
+		h.assertTrue(inherited.generation()==1 && inherited.shows(Gift.SILK_DOWN),"Mule lost inherited line");
+		double jump=mule.getAttributeBaseValue(Attributes.JUMP_STRENGTH);
+		double speed=mule.getAttributeBaseValue(Attributes.MOVEMENT_SPEED);
+		double health=mule.getAttributeBaseValue(Attributes.MAX_HEALTH);
+		Lineage.applyVigour(mule,inherited);
+		h.assertTrue(Math.abs(mule.getAttributeValue(Attributes.MOVEMENT_SPEED)-speed*1.15)<1e-5
+				&& Math.abs(mule.getMaxHealth()-health*1.6)<1e-4
+				&& mule.getAttributeValue(Attributes.JUMP_STRENGTH)==jump,"Mount bonuses must apply exactly once");
+		Lineage.applyVigour(mule,line(0,Map.of()));
+		h.assertTrue(mule.getAttributeValue(Attributes.MOVEMENT_SPEED)==speed
+				&& Math.abs(mule.getMaxHealth()-health)<1e-4,"Base values must survive");
+		h.assertTrue(StableCare.entries(level,mare.blockPosition()).size()>=9,"Ledger should list three mounts");
+		h.assertTrue(StableCare.entries(level,mare.blockPosition().east(16)).size()==1,"Ledger range");
+		h.succeed();
+	}
+
+	@GameTest(maxTicks = 60)
+	public void silkDownRequiresAnAdultAndRegrows(GameTestHelper h) {
+		ServerPlayer p=TestPlayers.mock(h);
+		p.setGameMode(GameType.SURVIVAL);
+		p.setShiftKeyDown(true);
+		var hand=InteractionHand.MAIN_HAND;
+		p.setItemInHand(hand,new ItemStack(Items.BRUSH));
+		var a=animal(h,EntityTypes.LLAMA,new BlockPos(2,2,2),line(5,Map.of(Gift.SILK_DOWN.id,2)));
+		a.setAge(-500);
+		StableCare.brush(p,h.getLevel(),hand,a);
+		h.assertTrue(p.getItemInHand(hand).getDamageValue()==0,"Leave young coats alone");
+		a.setAge(0);
+		StableCare.brush(p,h.getLevel(),hand,a);
+		StableCare.brush(p,h.getLevel(),hand,a);
+		h.assertTrue(p.getInventory().countItem(Items.STRING)==3 && p.getItemInHand(hand).getDamageValue()==1,"One combing per day");
+		a.setAttached(Lineage.SHORN,h.getLevel().getGameTime()-Lineage.REGROW_TICKS);
+		StableCare.brush(p,h.getLevel(),hand,a);
+		h.assertTrue(p.getInventory().countItem(Items.STRING)==6 && p.getItemInHand(hand).getDamageValue()==2,"Regrown coat");
+		h.succeed();
+	}
+
+	@GameTest(maxTicks = 60)
+	public void dispenserClipsOneVisibleCoat(GameTestHelper h) {
+		BlockPos pos = new BlockPos(2, 1, 2);
+		h.setBlock(pos, Blocks.DISPENSER.defaultBlockState().setValue(DispenserBlock.FACING, Direction.UP));
+		Animal goat = animal(h, EntityTypes.GOAT, pos.above(), line(0, Map.of(Gift.ANGORA.id, 2)));
+		goat.setNoAi(true);
+		h.assertTrue(Lineage.visibleCoat(goat), "Mature coat must be visible");
+		var dispenser = h.getBlockEntity(pos, DispenserBlockEntity.class);
+		dispenser.setItem(0, new ItemStack(Items.SHEARS));
+		h.setBlock(pos.east(), Blocks.REDSTONE_BLOCK);
+		h.succeedWhen(() -> {
+			ItemStack tool = dispenser.getItem(0);
+			h.assertTrue(tool.getDamageValue() == 1 && !Lineage.visibleCoat(goat), "Waiting for one clipping");
+			h.assertTrue(!Lineage.dispenseShears(h.getLevel(), h.absolutePos(pos.above()), tool), "Cannot double clip");
+		});
+	}
+
 	/**
 	 * Shears used on an Angora goat give white wool and wear the shears; used again before a day has passed, nothing;
 	 * a goat that only carries Angora, or a Woolly Coat pig's baby, is not shorn; a Woolly Coat pig gives brown wool.
@@ -397,6 +469,7 @@ public class LineageGameTests {
 		Animal pig = animal(helper, EntityTypes.PIG, new BlockPos(1, 2, 4), line(0, Map.of(Gift.WOOLLY_COAT.id, 2)));
 		Animal piglet = animal(helper, EntityTypes.PIG, new BlockPos(4, 2, 4), line(0, Map.of(Gift.WOOLLY_COAT.id, 2)));
 		piglet.setAge(-24000);
+		helper.assertTrue(!Lineage.visibleCoat(carrier) && !Lineage.visibleCoat(piglet), "Only mature expressed coats show");
 		InteractionResult first = shear(player, level, goat);
 		helper.assertTrue(first == InteractionResult.SUCCESS && player.getMainHandItem().getDamageValue() == 1, "An Angora goat is shorn, and the shears wear");
 		helper.assertTrue(shear(player, level, goat) == InteractionResult.PASS, "Its coat has not grown back: not again today");

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BBB",
+    "BCB",
+    "BGB"
+  ],
+  "key": {
+    "B": "jugcraft:meridian_brass_frame",
+    "C": "jugcraft:meridian_mantel_clock",
+    "G": "jugcraft:meridian_bearing"
+  },
+  "result": {
+    "id": "jugcraft:meridian_tower_clock"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

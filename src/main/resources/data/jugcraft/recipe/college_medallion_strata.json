@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:smooth_stone",
+    "minecraft:brick",
+    "minecraft:brown_dye"
+  ],
+  "result": {
+    "id": "jugcraft:college_medallion_strata",
+    "count": 1
+  }
+}

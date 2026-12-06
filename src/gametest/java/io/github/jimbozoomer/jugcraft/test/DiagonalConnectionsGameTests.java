@@ -407,6 +407,56 @@ public class DiagonalConnectionsGameTests {
 		helper.succeed();
 	}
 
+	@GameTest
+	public void winterBrickTools(GameTestHelper helper) {
+		floor(helper);
+		ServerPlayer miner = player(helper);
+		for (String material : java.util.List.of("ice", "snow")) {
+			for (String suffix : java.util.List.of("s", "_stairs", "_slab", "_wall", "_wall_diagonal")) {
+				String id = "ecology_" + material + "_brick" + suffix.replace("_diagonal", "");
+				if (suffix.endsWith("_diagonal")) id = "diagonal_" + id;
+				var state = BuiltInRegistries.BLOCK.getValue(Jugcraft.id(id)).defaultBlockState();
+				var pos = helper.absolutePos(FIRST);
+				miner.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+				float bare = state.getDestroyProgress(miner, helper.getLevel(), pos);
+				for (var tool : java.util.List.of(Items.IRON_PICKAXE, Items.IRON_SHOVEL)) {
+					if (material.equals("ice") && tool == Items.IRON_SHOVEL) continue;
+					miner.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(tool));
+					helper.assertTrue(!state.isAir() && state.getDestroyProgress(miner, helper.getLevel(), pos) > bare,
+							tool + " should speed up " + id);
+				}
+			}
+		}
+		helper.succeed();
+	}
+
+	@GameTest
+	public void anIceBrickWallMinesEquallyFastWhenItTurnsDiagonal(GameTestHelper helper) {
+		floor(helper);
+		Block wall = BuiltInRegistries.BLOCK.getValue(Jugcraft.id("ecology_ice_brick_wall"));
+		set(helper, FIRST.south(), wall);
+		set(helper, FIRST, wall);
+		BlockState straight = helper.getBlockState(FIRST);
+		helper.assertTrue(straight.is(wall) && straight.getValue(WallBlock.SOUTH) != WallSide.NONE, "Expected a straight ice brick wall");
+
+		ServerPlayer miner = player(helper);
+		BlockPos pos = helper.absolutePos(FIRST);
+		miner.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+		float straightHand = straight.getDestroyProgress(miner, helper.getLevel(), pos);
+		miner.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_PICKAXE));
+		float straightPick = straight.getDestroyProgress(miner, helper.getLevel(), pos);
+
+		set(helper, NORTH_EAST, wall);
+		BlockState diagonal = helper.getBlockState(FIRST);
+		helper.assertTrue(diagonal.getBlock() == DiagonalWalls.of(wall), "Expected the ice brick wall to turn diagonal");
+		float diagonalPick = diagonal.getDestroyProgress(miner, helper.getLevel(), pos);
+		miner.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+		float diagonalHand = diagonal.getDestroyProgress(miner, helper.getLevel(), pos);
+		helper.assertTrue(straightPick > straightHand && diagonalPick > diagonalHand && straightPick == diagonalPick,
+				"Iron pickaxe mining progress should exceed bare-hand progress in both orientations and match across them");
+		helper.succeed();
+	}
+
 	/**
 	 * A diagonal wall is the vanilla wall to players and to other blocks: a vanilla wall beside it joins it, it is a wall
 	 * by tag, it is named, picked and dropped as the vanilla wall. When its last diagonal goes it is the vanilla wall

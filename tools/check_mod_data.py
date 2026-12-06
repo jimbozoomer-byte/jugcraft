@@ -327,14 +327,15 @@ def item_models(definition):
 
 
 def check_assets(registered):
+    import bulk_furnaces
     import vehicle_bays
     import starter_workshop
     import storage_crates
     import newest_registry
-    native_blocks = newest_registry.entries()["block"] | civic_registry.BLOCKS | {"chess_table", "checkers_table", "giant_turkey_feast"}
+    native_blocks = set(bulk_furnaces.SIZES) | newest_registry.entries()["block"] | civic_registry.BLOCKS | {"chess_table", "checkers_table", "giant_turkey_feast"}
     crates = [metal + '_crate' for metal, _ in storage_crates.TIERS]
     lang = load(ASSETS / "lang" / "en_us.json") or {}
-    for block in (all_blocks() + machine_blocks() + ag.all_blocks() + petro.petro_blocks() + deposits.all_blocks()
+    for block in (list(bulk_furnaces.SIZES) + all_blocks() + machine_blocks() + ag.all_blocks() + petro.petro_blocks() + deposits.all_blocks()
                   + list(tank_display.BLOCKS) + plastic.blocks() + ph.blocks() + (town_assets.blocks() + styx.blocks()) + seasons.BLOCKS
                   + construction.blocks() + control_electronics.blocks() + rocketry.blocks() + dieselworks.blocks() + kaiserworks.blocks() + trenchworks.blocks() + fortifications.blocks() + bunkerworks.blocks() + aged_wood.blocks() + fire_control.blocks()
                   + concordance.blocks() + guns.blocks() + industrial_forms.blocks() + list(vehicle_bays.BLOCKS) + menagerie.blocks() + starter_workshop.BLOCKS + ["cursed_mirror"]
@@ -527,6 +528,9 @@ def household_tag_items(ref):
 
 def item_units(ref):
     """Returns {metal: units} for an item or tag reference."""
+    import bulk_furnaces
+    if ref in {f"{MOD}:{name}" for name in bulk_furnaces.SIZES}:
+        return {}  # Finished machines have no ingot recovery, like their smaller controllers.
     import vehicle_bays
     if ref in {'#jugcraft:supps_blackboard_white', '#jugcraft:supps_straw', '#jugcraft:scrapwater_trade_signs'}:
         # A slot consumes one real member, never every optional compatibility
@@ -600,6 +604,13 @@ def item_units(ref):
             return {metal: table[path]}
     if path.startswith("washed_") and path.endswith("_ore"):
         return {path[len("washed_"):-len("_ore")]: 9}
+    if path == "ceramic_crucible":
+        return {}
+    if path == "batch_metal_press":
+        # Two blocks, two four-plate gears and two loose plates. Installed shafts are machinery.
+        return {"steel": 162 + 10 * PART_UNITS["plate"]}
+    if path == "casting_basin":
+        return {"steel": 2 * PART_UNITS["plate"]}
     if path == "bronze_blend":
         return {"bronze": 9}
     for form, metals in COMPONENTS.items():
@@ -818,7 +829,7 @@ def check_machine_recipe_files(registered):
 # Jugcraft entries of registries other than blocks and items that tags may name.
 # Vanilla 26.3's damage types that Jugcraft's damage type tags name (the electric harm the Grounding Strap halves).
 VANILLA_DAMAGE_TYPES = {"minecraft:lightning_bolt", "minecraft:thorns"}
-OTHER_ENTRIES = {"worldgen": {"pixel_hollows", al.BIOME, al.VILLAGE} | set(bm.BIOMES), "point_of_interest_type": {"arcade_cabinet"},
+OTHER_ENTRIES = {"worldgen": {"pixel_hollows", al.BIOME, al.VILLAGE} | set(bm.BIOMES), "point_of_interest_type": {"arcade_cabinet", "astrologer"},
                  "villager_trade": {f"retro_trader/{name}" for name in ph.TRADES},
                  "spell": set(concordance.INVOCATIONS) | {"composed"}}
 
@@ -941,6 +952,7 @@ def wilds_boss_entities():
 
 
 def check_tags():
+    import bulk_furnaces
     import vehicle_bays
     import starter_workshop
     import storage_crates
@@ -966,6 +978,7 @@ def check_tags():
                                                     + concordance.items() + concordance.blocks() + concordance.itemless_blocks())
         import nouveau_content
         known = set(known)
+        if registry in ('block', 'item'): known.update(bulk_furnaces.SIZES)
         if registry == 'block': known.update(civic_registry.BLOCKS)
         if registry == 'item': known.update(civic_registry.ITEMS)
         if registry == 'block': known.update(pharmacology.blocks())
@@ -1047,6 +1060,9 @@ def check_tags():
             # These entity IDs have no same-named item. Derive them from actual registrations.
             scary = (JAVA_ROOT / "creatures" / "scary" / "ScaryMod.java").read_text(encoding="utf-8")
             known |= set(re.findall(r'Registry\.register\(BuiltInRegistries\.ENTITY_TYPE,\s*id\("([a-z_]+)"\)', scary))
+            reindeer = (JAVA_ROOT / "agriculture" / "Reindeer.java").read_text(encoding="utf-8")
+            if "Registry.register(BuiltInRegistries.ENTITY_TYPE, typeKey," in reindeer:
+                known.update(re.findall(r'typeKey = ResourceKey\.create\(Registries\.ENTITY_TYPE, Jugcraft\.id\("([a-z_]+)"\)\)', reindeer))
             # The lairs' bosses and creatures, and the agriculture branch's (the Headless Horseman): their registrations name them.
             for java in [*(JAVA_ROOT / "lair").rglob("*.java"), JAVA_ROOT / "agriculture" / "JugcraftAgriculture.java"]:
                 known |= set(re.findall(r'entity\("([a-z_]+)",\s*EntityType\.Builder', java.read_text(encoding="utf-8")))
@@ -3870,7 +3886,7 @@ def check_machines(registered):
     """Audits machine recipes for metal and keeps Java machine stats in sync with tools/machines.py."""
     for machine, recipes in machine_recipes().items():
         for recipe in recipes:
-            inputs = recipe.get("inputs") or [[recipe["input"], 1]]
+            inputs = recipe.get("inputs") or [[recipe["input"], recipe.get("input_count", 1)]]
             label = f"{machine} {' + '.join(ref for ref, _ in inputs)}"
             for ref in [ref for ref, _ in inputs] + [recipe["output"]]:
                 if split(ref)[0] == MOD and split(ref)[1] not in registered:
@@ -4352,12 +4368,18 @@ def check_machine_rotors():
     data = load(ASSETS / "machine_rotor_quads.json")
     if data is None:
         return
-    if set(data) != set(ROTORS) | set(industrial_forms.ROTORS):
+    import bulk_furnaces
+    import batch_press
+    hearths = {**bulk_furnaces.drives(), **batch_press.drives()}
+    for key, expected in hearths.items():
+        if data.get(key) != expected:
+            err(f"Stale workshop drive {key}. Regenerate machine_rotor_quads.json")
+    if set(data) != set(ROTORS) | set(industrial_forms.ROTORS) | set(hearths):
         err(f"machine_rotor_quads.json has {sorted(data)}, giant_models.ROTORS and industrial_forms.ROTORS "
-            f"{sorted(set(ROTORS) | set(industrial_forms.ROTORS))}: run generate_material_data.py")
+            f"{sorted(set(ROTORS) | set(industrial_forms.ROTORS) | set(hearths))}: run generate_material_data.py")
     opaque = {}
     for name, rotor in data.items():
-        form = rotor.get("block") in industrial_forms.FORMS
+        form = rotor.get("block") in industrial_forms.FORMS or name in hearths
         if not (form or rotor.get("block") in ENLARGED) or rotor.get("axis") not in ("x", "y", "z"):
             err(f"machine rotor {name}: block {rotor.get('block')} is not a big machine or a form, or its axis is wrong")
         if not form and rotor.get("when", {}).get("compact") != "false":
@@ -4369,7 +4391,9 @@ def check_machine_rotors():
                 err(f"machine rotor {name} has no {key}")
         for quad in rotor.get("quads", []):
             texture = quad["texture"]
-            png = ASSETS / "textures" / "block" / f"{texture}.png"
+            # Mirror QuadModel.parse. A slash denotes a path relative to textures/.
+            subpath = texture if "/" in texture else "block/" + texture
+            png = ASSETS / "textures" / f"{subpath}.png"
             if texture not in opaque:
                 if not png.is_file() or png.with_name(png.name + ".mcmeta").is_file():
                     err(f"machine rotor {name}: texture {texture} is missing or animated (the renderer draws the whole image)")
@@ -4455,6 +4479,79 @@ def check_handbook(registered):
     for ref in refs:
         if split(ref)[0] == MOD and split(ref)[1] not in registered:
             err(f"handbook: unknown item {ref}")
+
+
+def check_journal_prints_and_client_sources():
+    """Catch missing title presentation before an incremental client can hide a misplaced class."""
+    client = ROOT / "src/client"
+    config = load(client / "resources/jugcraft.client.mixins.json")
+    for name in config["client"]:
+        source = client / "java" / ((config["package"] + "." + name).replace(".", "/") + ".java")
+        if not source.is_file():
+            err(f"Client mixin {name} is outside its compiled source path {source}")
+    if "JournalTitleMixin" not in config["client"]:
+        err("Missing client journal title renderer")
+
+    paths = load(DATA / MOD / "field_journal.json")
+    keys = {path["goals"][0]["id"] for path in paths}
+    titles = (JAVA_ROOT / "guide/JournalHonours.java").read_text(encoding="utf8")
+    prints = (client / "java/io/github/jimbozoomer/jugcraft/client/StampAlbum.java").read_text(encoding="utf8")
+    names = re.findall(r'Map\.entry\("([^"]+)",\s*"([^"]+)"\)', titles)
+    dies = re.findall(r'Map\.entry\("([^"]+)",\s*new int\[\]\{([\d, ]+)\}', prints)
+    if len(keys) != len(paths) or len(keys) > 20:
+        err("Check permanent stamp IDs and the four-row album capacity")
+    for kind, pairs in (("title", names), ("die", dies)):
+        if len(pairs) != len(keys) or {k for k, _ in pairs} != keys:
+            err(f"Every journal path needs one {kind} keyed to its first objective")
+    for key, rows in dies:
+        bits = [int(v) for v in rows.split(",")]
+        if len(bits) != 9 or not any(bits) or max(bits) >= 512:
+            err(f"Journal stamp {key} needs a nonblank nine by nine die")
+
+
+def check_guide_projects(registered):
+    """Stable search keys and readings must survive recipe, chapter and goal edits."""
+    import field_sources
+    sources = load(ASSETS / "encyclopedia/sources.json") or []
+    if sources != json.loads(field_sources.build()):
+        err("Stale gathering notes. Run python tools/field_sources.py")
+    for source in sources:
+        for key in [source["icon"], *source["items"]]:
+            ns, item = split(key)
+            if ns not in (MOD, "minecraft") or (ns == MOD and item not in registered):
+                err(f"Unknown field source item {key}")
+    rows = load(ASSETS / "encyclopedia/projects.json") or []
+    if {p["route"] for p in rows} != {"technology", "magic"}:
+        err("Field projects need both collections")
+    ids = {p["id"] for p in rows}
+    if len(ids) != len(rows):
+        err("Field projects share a bookmark ID")
+    chapters = load(ASSETS / "handbook/en_us.json")["chapters"]
+    books = [f"book/{c['title']}/{p['title']}" for c in chapters for p in c["pages"]]
+    maps = {r["id"]: {"map/" + s["id"] for g in r["groups"] for s in g["steps"]}
+            for r in load(RES / "jugcraft/progression_routes.json")["routes"]}
+    service = (JAVA_ROOT / "guide/encyclopedia/Encyclopedia.java").read_text(encoding="utf8")
+    pages = {"page/" + name for name in re.findall(r'page\("([a-z_]+)"', service)}
+    goals = {g["id"] for p in load(DATA / MOD / "field_journal.json") for g in p["goals"]}
+    for p in rows:
+        name = "Field project " + p["id"]
+        if not re.fullmatch("[a-z0-9-]+", p["id"]) or not p["title"].strip() or not p["shortTitle"].strip() or not p["intro"].strip():
+            err(f"{name} needs a stable ID, title and introduction")
+        if p["next"] and (p["next"] not in ids or p["next"] == p["id"]):
+            err(f"{name} has an invalid related project")
+        if p["goal"] and p["goal"] not in goals:
+            err(f"{name} has no matching advancement in the journal")
+        if len(p["steps"]) != 4:
+            err(f"{name} needs four stops")
+        for step in p["steps"]:
+            key = step["read"]
+            if books.count(key) != 1 and key not in pages and key not in maps.get(p["route"], set()):
+                err(f"{name} has a missing or ambiguous reading {key}")
+            ns, item = split(step["item"])
+            if ns not in (MOD, "minecraft") or (ns == MOD and item not in registered):
+                err(f"{name} links to unknown item {step['item']}")
+            if not step["title"].strip() or not step["text"].strip():
+                err(f"{name} has an empty stop")
 
 
 def check_encyclopedia_routes(registered):
@@ -5122,6 +5219,8 @@ def check_menu():
     """The menu (tools/menu.py): MenuDishes, PlacedDishBlock and the pet food match it; no dish gives more than
     COOK_BONUS hunger over its ingredients; every dish set down has its model, a blockstate for each facing, loot that
     gives its food back, and words; the corn foods give their cob back; the Cooking Pot wears the owner's pot."""
+    import check_tabletop_servings
+    check_tabletop_servings.check(err)
     java = {path.stem: path.read_text(encoding="utf-8") for path in AGRICULTURE_JAVA.glob("*.java")}
     main = java.get("JugcraftAgriculture", "")
     lang = load(ASSETS / "lang" / "en_us.json") or {}
@@ -13810,6 +13909,10 @@ def check_acquisition(registered):
     # of #336, paid the old way, is not asked for any): the loot class its row names (an explicit path, as the Yeti
     # King's is lair/yeti/YetiKingLoot.java) rolls the table its pages describe, and that table gives what they say.
     tables_for = {key: set() for key in pages}
+    for key, routes in aq.hollow_sources().items():
+        tables_for[key] = {DATA / MOD / "loot_table" / f"{route}.json" for route in routes}
+        for missing in tables_for[key].difference(dropped.get(f"{MOD}:{key}", [])):
+            err(f"{missing.relative_to(DATA)} no longer gives {key} as described by its JEI page")
     for boss, info in aq.BOSSES.items():
         his, him = info["pronouns"]
         # Its trophy table: bosses/<its id>, or the row's own name for it (the Alpha Werewolf's is bosses/werewolf_alpha).
@@ -19085,12 +19188,16 @@ def check_pixel_hollows():
     for name, java in (("radius", "RADIUS"), ("step", "STEP"), ("vertical_step", "VERTICAL_STEP"), ("start_y", "START_Y")):
         if f"{java} = {ph.MAP_SEARCH[name]};" not in maps:
             err(f"PixelHollowsMaps.{java} differs from MAP_SEARCH in tools/pixel_hollows.py")
+    # This directory is shared by retro traders and astrologers. The latter also
+    # sell furnishings registered outside the agriculture material generator.
+    import home_interiors
+    trade_items = (set(all_items()) | set(ph.blocks()) | set(ph.items()) | set(ag.all_blocks())
+                   | set(ag.all_items()) | set(home_interiors.CATALOG) | {"night_letter"})
     for path in sorted((DATA / MOD / "villager_trade").rglob("*.json")):
         trade = load(path) or {}
         for key in ("wants", "additional_wants", "gives"):
             ref = trade.get(key, {}).get("id", "")
-            if split(ref)[0] == MOD and split(ref)[1] not in (set(all_items()) | set(ph.blocks()) | set(ph.items())
-                                                   | set(ag.all_blocks()) | set(ag.all_items())):
+            if split(ref)[0] == MOD and split(ref)[1] not in trade_items:
                 err(f"villager_trade {path.stem}: unknown item {ref}")
 
     # Cheapest shard sale: a discount can bring the price down to 1 emerald. Best buyback: price multiplier 0 means no
@@ -29137,7 +29244,8 @@ def KINDLE_MOTE_STEPS_FIT(co):
 
 def registered_items():
     import vehicle_bays
-    registered = (civic_registry.ITEMS | set(all_blocks()) | set(all_items()) | set(machine_blocks()) | set(machine_items())
+    import bulk_furnaces
+    registered = (set(bulk_furnaces.SIZES) | civic_registry.ITEMS | set(all_blocks()) | set(all_items()) | set(machine_blocks()) | set(machine_items())
                   | set(ag.all_blocks()) | set(ag.all_items()) | set(petro.petro_items()) | set(petro.petro_blocks())
                   | set(deposits.all_blocks()) | set(guide_books.BOOKS) | set(tank_display.BLOCKS) | set(exchange_blocks.BLOCKS) | set(exchange_poker.BLOCKS) | set(exchange_casino.BLOCKS) | set(exchange_casino.ITEMS)
                   | set(arms.items()) | set(arms_variants.items()) | set(thanksgiving_weapons.items())
@@ -29279,6 +29387,8 @@ def main():
     check_guide_books()
     check_handbook(registered)
     check_encyclopedia_routes(registered)
+    check_guide_projects(registered)
+    check_journal_prints_and_client_sources()
     check_agriculture()
     check_kitchen()
     check_feasts()
@@ -30115,7 +30225,10 @@ def check_encyclopedia(root, lang):
         source = text(ROOT / "src" / "client" / "java" / "io" / "github" / "jimbozoomer" / "jugcraft" / "mixin" / "client" / f"{mixin}.java")
         # Owner-requested recipe selector uses only left/top accessors, not encyclopedia rendering.
         recipe_accessor = mixin == "CraftingScreenAccess" and "@Accessor(\"leftPos\")" in source and "@Accessor(\"topPos\")" in source and "@Inject" not in source
-        if not recipe_accessor and re.search(r"@Mixin\([^)]*(InventoryScreen|AbstractContainerScreen|CreativeModeInventoryScreen|RecipeBook)", source):
+        # Creative filtering owns the vanilla search results. The encyclopedia must stay on Fabric events.
+        creative_filter = (mixin == "CreativeCatalogMixin" and "@Mixin(CreativeModeInventoryScreen.class)" in source
+                           and "refreshSearchResults" in source and "encyclopedia" not in source.lower())
+        if not (recipe_accessor or creative_filter) and re.search(r"@Mixin\([^)]*(InventoryScreen|AbstractContainerScreen|CreativeModeInventoryScreen|RecipeBook)", source):
             err(f"mixin/client/{mixin}.java: the encyclopedia's button needs no mixin on the inventory screens")
     if 'Jugcraft.id("encyclopedia/inventory_button")' not in client_files["EncyclopediaInventoryButton.java"] \
             or "textures/gui/sprites/encyclopedia/inventory_button.png" not in en.OWNER_FILES:

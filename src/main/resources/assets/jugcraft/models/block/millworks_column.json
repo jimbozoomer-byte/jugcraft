@@ -1,0 +1,351 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "millworks_edge": "jugcraft:block/home/millworks_edge",
+    "millworks_iron": "jugcraft:block/home/millworks_iron",
+    "millworks_steel": "jugcraft:block/home/millworks_steel",
+    "particle": "jugcraft:block/home/millworks_iron"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        16,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#millworks_iron",
+          "uv": [
+            2,
+            0,
+            14,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#millworks_iron",
+          "uv": [
+            2,
+            0,
+            14,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#millworks_iron",
+          "uv": [
+            2,
+            0,
+            4,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#millworks_iron",
+          "uv": [
+            12,
+            0,
+            14,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#millworks_iron",
+          "uv": [
+            2,
+            2,
+            14,
+            4
+          ]
+        },
+        "down": {
+          "texture": "#millworks_iron",
+          "uv": [
+            2,
+            12,
+            14,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        0,
+        12
+      ],
+      "to": [
+        14,
+        16,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#millworks_iron",
+          "uv": [
+            2,
+            0,
+            14,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#millworks_iron",
+          "uv": [
+            2,
+            0,
+            14,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#millworks_iron",
+          "uv": [
+            12,
+            0,
+            14,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#millworks_iron",
+          "uv": [
+            2,
+            0,
+            4,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#millworks_iron",
+          "uv": [
+            2,
+            12,
+            14,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#millworks_iron",
+          "uv": [
+            2,
+            2,
+            14,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        0,
+        4
+      ],
+      "to": [
+        9,
+        16,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#millworks_steel",
+          "uv": [
+            7,
+            0,
+            9,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#millworks_steel",
+          "uv": [
+            7,
+            0,
+            9,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#millworks_steel",
+          "uv": [
+            4,
+            0,
+            12,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#millworks_steel",
+          "uv": [
+            4,
+            0,
+            12,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#millworks_steel",
+          "uv": [
+            7,
+            4,
+            9,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#millworks_steel",
+          "uv": [
+            7,
+            4,
+            9,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        0,
+        1.8
+      ],
+      "to": [
+        3,
+        16,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#millworks_edge",
+          "uv": [
+            13,
+            0,
+            14,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#millworks_edge",
+          "uv": [
+            2,
+            0,
+            3,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#millworks_edge",
+          "uv": [
+            1.8,
+            0,
+            2.0,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#millworks_edge",
+          "uv": [
+            14,
+            0,
+            14.2,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#millworks_edge",
+          "uv": [
+            2,
+            1.8,
+            3,
+            2.0
+          ]
+        },
+        "down": {
+          "texture": "#millworks_edge",
+          "uv": [
+            2,
+            14,
+            3,
+            14.2
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        13,
+        0,
+        14
+      ],
+      "to": [
+        14,
+        16,
+        14.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#millworks_edge",
+          "uv": [
+            2,
+            0,
+            3,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#millworks_edge",
+          "uv": [
+            13,
+            0,
+            14,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#millworks_edge",
+          "uv": [
+            14,
+            0,
+            14.2,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#millworks_edge",
+          "uv": [
+            1.8,
+            0,
+            2.0,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#millworks_edge",
+          "uv": [
+            13,
+            14,
+            14,
+            14.2
+          ]
+        },
+        "down": {
+          "texture": "#millworks_edge",
+          "uv": [
+            13,
+            1.8,
+            14,
+            2.0
+          ]
+        }
+      }
+    }
+  ]
+}

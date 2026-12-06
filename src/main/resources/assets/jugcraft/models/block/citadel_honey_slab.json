@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "top": "jugcraft:block/home/citadel_honey",
+    "bottom": "jugcraft:block/home/citadel_honey",
+    "side": "jugcraft:block/home/citadel_honey"
+  }
+}

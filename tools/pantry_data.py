@@ -56,8 +56,8 @@ TEXT = {
     "message.jugcraft.canning_kettle.heating": "%s jars in; the water isn't boiling yet (the next needs %s s at the boil)",
     "message.jugcraft.canning_kettle.processing": "%s jars in the boiling water; the next seals in %s s",
     "message.jugcraft.canning_kettle.lifted": "You lift out %s jars, %s of them sealed",
-    "message.jugcraft.pantry_shelf.full": "The shelf is full",
-    "message.jugcraft.pantry_shelf.empty": "The shelf is bare",
+    "message.jugcraft.pantry_shelf.full": "All six spots are full. Aim with an empty hand to take something down.",
+    "message.jugcraft.pantry_shelf.empty": "Use an item to display it. Aim with an empty hand to take it back.",
 }
 
 

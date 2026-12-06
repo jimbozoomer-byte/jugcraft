@@ -52,7 +52,8 @@ def fluids():
 
 
 def entities():
-    return {e['id'] for e in CATALOG['species']+GROVE['species']+FABLE['species']+COMPANION['species']+ECOLOGY['species']+MUTANT['species']+BEAST['species']+LANDSCAPE['species']+CAVERN['species']+ROTTEN['species']} | {f'ecology_{wood}_{kind}' for wood in ['azalea','flowering_azalea','coconut','maple','walnut'] for kind in ['boat','chest_boat']} | {id for c in [LANDSCAPE,CAVERN] for id in c['items'] if id.endswith('_boat')} | {'cavern_burrowing_arrow','cavern_seeking_arrow','beast_ancient_dart','beast_shark_tooth_arrow','beast_straddleboard','cavern_projectile','cavern_submarine','rotten_hunter_wolf','recovered_creature_part','herbal_pumpkling','veil_ghost','fable_dart','fable_wisp_purse'}
+    from aurora_hart import ID as aurora_hart_id
+    return {aurora_hart_id} | {e['id'] for e in CATALOG['species']+GROVE['species']+FABLE['species']+COMPANION['species']+ECOLOGY['species']+MUTANT['species']+BEAST['species']+LANDSCAPE['species']+CAVERN['species']+ROTTEN['species']} | {f'ecology_{wood}_{kind}' for wood in ['azalea','flowering_azalea','coconut','maple','walnut'] for kind in ['boat','chest_boat']} | {id for c in [LANDSCAPE,CAVERN] for id in c['items'] if id.endswith('_boat')} | {'cavern_burrowing_arrow','cavern_seeking_arrow','beast_ancient_dart','beast_shark_tooth_arrow','beast_straddleboard','cavern_projectile','cavern_submarine','rotten_hunter_wolf','recovered_creature_part','herbal_pumpkling','veil_ghost','fable_dart','fable_wisp_purse'}
 
 
 def feature():

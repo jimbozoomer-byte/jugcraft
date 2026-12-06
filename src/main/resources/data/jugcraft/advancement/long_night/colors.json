@@ -1,0 +1,62 @@
+{
+  "display": {
+    "icon": {
+      "id": "jugcraft:krampus_stars_colors"
+    },
+    "frame": "challenge",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.jugcraft.long_night.colors.title"
+    },
+    "description": {
+      "translate": "advancements.jugcraft.long_night.colors.description"
+    }
+  },
+  "criteria": {
+    "runners_colors": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:krampus_runners_colors"
+          }
+        ]
+      }
+    },
+    "tins_colors": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:krampus_tins_colors"
+          }
+        ]
+      }
+    },
+    "choir_colors": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:krampus_choir_colors"
+          }
+        ]
+      }
+    },
+    "stars_colors": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:krampus_stars_colors"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "jugcraft:long_night/payday",
+  "rewards": {
+    "experience": 125
+  }
+}

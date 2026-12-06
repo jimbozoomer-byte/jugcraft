@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:redstone",
+    "minecraft:iron_ingot",
+    "minecraft:cyan_dye",
+    "minecraft:copper_ingot"
+  ],
+  "result": {
+    "id": "jugcraft:dome_motor",
+    "count": 1
+  }
+}

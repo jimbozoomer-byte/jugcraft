@@ -120,7 +120,11 @@ public class MachineBlockEntity extends BaseContainerBlockEntity implements Worl
 	public static final int DATA_INDUSTRIAL_HEAT_TARGET = DATA_INDUSTRIAL_HEAT + 1;
 	public static final int DATA_BLADE_REQUIRED=DATA_INDUSTRIAL_HEAT_TARGET+1;
     public static final int DATA_BLADE_INSTALLED=DATA_BLADE_REQUIRED+1;
-    public static final int DATA_COUNT=DATA_BLADE_INSTALLED+1;
+    public static final int DATA_FRONT=DATA_BLADE_INSTALLED+1;
+    public static final int DATA_SIZE=DATA_FRONT+1;
+    public static final int DATA_FILTERED=DATA_SIZE+1;
+    public static final int DATA_ANCHOR=DATA_FILTERED+1;
+    public static final int DATA_COUNT=DATA_ANCHOR+MachineAnchor.WORDS;
 	/** Fluid processors push their output tanks into pipes and neighbouring tanks every this many ticks... */
 	public static final int FLUID_PUSH_INTERVAL = 4;
 	/** ...up to this many mB from each output tank. */
@@ -159,7 +163,15 @@ public class MachineBlockEntity extends BaseContainerBlockEntity implements Worl
 			: BatteryInstallation.pairs(level, worldPosition, facing(getBlockState()));
 	}
 	private long flowPhysicalMb() { return (1L + flowPairs()) * MachineKind.FLOW_BATTERY_TANK; }
-	private boolean batteryAvailable() {
+	// The local meter reads the last normal work decision. Never run a second
+	// recipe search, redstone scan or simulated transfer just to paint a screen.
+	String lastWork() { return companionStatus.name(); }
+	int reservePercent() { return batteryReserve; }
+	int policy() { return batteryMode; }
+	long outputLimit() { return batteryRate()*batteryOutput/100; }
+	boolean reserveReady() { return ((BatteryEnergyStorage)energy).aboveReserve(); }
+
+	boolean batteryAvailable() {
 		return kind != MachineKind.FLOW_BATTERY || reservoir == null
 			|| reservoir.amount <= flowPhysicalMb() * FluidNetworks.DROPLETS_PER_MB;
 	}
@@ -258,13 +270,17 @@ public class MachineBlockEntity extends BaseContainerBlockEntity implements Worl
 				case DATA_FORMED -> formed ? 1 : 0;
 				case DATA_TANK -> tank;
 				case DATA_SIDES -> sides.pack();
+				case DATA_FRONT -> facing(getBlockState()).get3DDataValue();
+				case DATA_SIZE -> footprint(getBlockState()).size();
+				case DATA_FILTERED -> companionPort.filter.empty() ? 0 : 1;
 				case DATA_BATTERY_MODE -> batteryMode;
 				case DATA_BATTERY_RESERVE -> batteryReserve;
 				case DATA_BATTERY_PRIORITY -> batteryPriority + 1;
 				case DATA_BATTERY_OUTPUT -> batteryOutput;
 				case DATA_BATTERY_MODULES -> flowPairs() + (batteryAvailable() ? 0 : 16)
-					+ (batteryRate() > kind.maxInput ? 32 : 0);
-				default -> tanks != null && index >= DATA_TANKS && index < DATA_TANKS + 2 * tanks.size()
+					+ (batteryRate() > kind.maxInput ? 32 : 0) + (kind.isBattery() && !reserveReady() ? 64 : 0);
+				default -> index>=DATA_ANCHOR ? MachineAnchor.word(worldPosition,index-DATA_ANCHOR)
+                        : tanks != null && index >= DATA_TANKS && index < DATA_TANKS + 2 * tanks.size()
 						? tanks.data(index - DATA_TANKS) : 0;
 			};
 		}
@@ -378,7 +394,7 @@ public class MachineBlockEntity extends BaseContainerBlockEntity implements Worl
 	public @Nullable Storage<FluidVariant> fluidFor(@Nullable Direction side) {
 		if (tanks != null) {
 			if (kind == MachineKind.CHEMICAL_REACTOR) {
-				if (side == Direction.UP) return new net.fabricmc.fabric.api.transfer.v1.storage.base.CombinedStorage<>(List.of(tanks.input(2), tanks.input(0), tanks.input(1), tanks.output(0)));
+				if (MachineSockets.offered(kind,2,side)) return new net.fabricmc.fabric.api.transfer.v1.storage.base.CombinedStorage<>(List.of(tanks.input(2), tanks.input(0), tanks.input(1), tanks.output(0)));
 				return new net.fabricmc.fabric.api.transfer.v1.storage.base.CombinedStorage<>(List.of(tanks.input(0), tanks.input(1), tanks.output(0)));
 			}
 			return tanks.exposed();
@@ -610,8 +626,12 @@ public class MachineBlockEntity extends BaseContainerBlockEntity implements Worl
 		};
 		if (companionJobs.length > 0 && lastProcessorTick != level.getGameTime()) {
 			resetCompanionEffort();
-			if (!sides.redstone().allows(poweredByRedstone(level, pos, state))) companionStatus = local.peepo.CompanionStatus.REDSTONE_DISABLED;
+			if (!redstoneAllows(level, pos, state)) companionStatus = local.peepo.CompanionStatus.REDSTONE_DISABLED;
 			else if (energy.getAmount() < (kind.isProcessor() ? upgrades().use(kind.usePerTick) : kind.usePerTick)) companionStatus = local.peepo.CompanionStatus.NO_POWER;
+		}
+		if (state.getBlock() instanceof BulkHearth hearth && (state.getValue(MachineBlock.LIT) != active
+				|| ((level.getGameTime() + pos.asLong()) & 63) == 0)) {
+			hearth.display(level, pos, state, active);
 		}
 		if (state.getValue(MachineBlock.LIT) != active) {
 			level.setBlock(pos, state.setValue(MachineBlock.LIT, active), 3);
@@ -835,7 +855,7 @@ public class MachineBlockEntity extends BaseContainerBlockEntity implements Worl
 				: advanced ? MachineKind.ADVANCED_ENGINE_OUTPUT : MachineKind.DIESEL_ENGINE_OUTPUT;
 		maxBurn = output;
 		maxProgress = output;
-		if (!sides.redstone().allows(poweredByRedstone(level, pos, state))) {
+		if (!redstoneAllows(level, pos, state)) {
 			return false;
 		}
 		FluidTank fuel = tanks.input(0);
@@ -894,7 +914,9 @@ public class MachineBlockEntity extends BaseContainerBlockEntity implements Worl
 	private boolean tickBattery(ServerLevel level, BlockPos pos, BlockState state) {
 		Direction front = state.getValue(MachineBlock.FACING);
 		Footprint footprint = footprint(state);
-		((BatteryEnergyStorage) energy).tickPolicy();
+		boolean ready=reserveReady();
+        ((BatteryEnergyStorage) energy).tickPolicy();
+        if(ready!=reserveReady()) setChanged();
 		long budget = batteryRate() * batteryOutput / 100;
 		for (int part = 0; part < footprint.size() && budget > 0; part++) {
 			budget -= EnergyNetworks.pushToNeighbors(level, footprint.partPos(pos, facing(state), part), energy, budget, List.of(front));
@@ -950,7 +972,7 @@ public class MachineBlockEntity extends BaseContainerBlockEntity implements Worl
 			return false;
 		}
 
-		if (!sides.redstone().allows(poweredByRedstone(level, pos, state))) {
+		if (!redstoneAllows(level, pos, state)) {
 			processorStatus(local.peepo.CompanionStatus.REDSTONE_DISABLED);
 			return false; // Keeps progress; resumes when the redstone condition is met.
 		}
@@ -967,11 +989,14 @@ public class MachineBlockEntity extends BaseContainerBlockEntity implements Worl
 			industrialHeat = Math.min(5000, industrialHeat + 5);
 			if (industrialHeat < industrialHeatTarget) { setChanged(); return true; }
 		}
-		int steps = 1;
-		// Boost gas (oxygen in the foundry, argon in the arc furnace): a second step this tick, for the gas.
-		if (kind.boostPerTick() > 0 && tank >= kind.boostPerTick() && progress + steps < maxProgress) {
-			tank -= kind.boostPerTick();
-			steps++;
+		int rate = state.getBlock() instanceof BulkHearth ? BulkHearth.RATE : 1;
+		int steps = Math.min(rate, Math.max(1, maxProgress - progress));
+		// Pay for each useful extra step, including the final partial tick in a bulk foundry.
+		int price = kind.boostPerTick();
+		if (price > 0 && progress + steps < maxProgress) {
+			int extra = Math.min(Math.min(rate, tank / price), maxProgress - progress - steps);
+			tank -= extra * price;
+			steps += extra;
 		}
 		advanceProcessor(level, result.get(), steps + companionBonus(use, maxProgress - progress - steps, result.get().companionEffort()));
 		return true;
@@ -1121,7 +1146,7 @@ public class MachineBlockEntity extends BaseContainerBlockEntity implements Worl
 			processorStatus(local.peepo.CompanionStatus.FULL);
 			return false; // Keep paid progress; spend and roll nothing while maximum output space is unavailable.
 		}
-		if (!sides.redstone().allows(poweredByRedstone(level, pos, state))) {
+		if (!redstoneAllows(level, pos, state)) {
 			return false;
 		}
         if (recipe.tool().isPresent() && (!kind.hasProcessTool()
@@ -1185,7 +1210,7 @@ public class MachineBlockEntity extends BaseContainerBlockEntity implements Worl
 		FluidTank tank = tanks.output(0);
 		if (!tank.fits(PetroFluids.CRUDE_OIL.source(), MachineKind.PUMPJACK_RATE)) return processorStopped(local.peepo.CompanionStatus.FULL);
 		if (!formed
-				|| !sides.redstone().allows(poweredByRedstone(level, pos, state)) || energy.getAmount() < kind.usePerTick) {
+				|| !redstoneAllows(level, pos, state) || energy.getAmount() < kind.usePerTick) {
 			return false;
 		}
 		int pumped = OilReservoirs.extract(level, chunk, OilReservoirs.Kind.CONVENTIONAL, MachineKind.PUMPJACK_RATE);
@@ -1224,7 +1249,7 @@ public class MachineBlockEntity extends BaseContainerBlockEntity implements Worl
 		Fluid ar = PetroFluids.ARGON.fluid();
 		if (!nitrogen.fits(n2, MachineKind.ASU_NITROGEN_PER_TICK) || !oxygen.fits(o2, MachineKind.ASU_OXYGEN_PER_TICK)
 				|| !argon.fits(ar, 1)) return processorStopped(local.peepo.CompanionStatus.FULL);
-		if (!sides.redstone().allows(poweredByRedstone(level, pos, state)) || energy.getAmount() < kind.usePerTick) {
+		if (!redstoneAllows(level, pos, state) || energy.getAmount() < kind.usePerTick) {
 			return false;
 		}
 		energy.setAmount(energy.getAmount() - kind.usePerTick);
@@ -1273,7 +1298,7 @@ public class MachineBlockEntity extends BaseContainerBlockEntity implements Worl
 				|| !tanks.output(1).fits(PetroFluids.REFINERY_GAS.fluid(), gasShare)
 				|| !tanks.output(2).fits(PetroFluids.FLOWBACK_WATER.source(), MachineKind.FRACK_FLOWBACK_PER_TICK)) return processorStopped(local.peepo.CompanionStatus.FULL);
 		if (!formed || !fluid.has(PetroFluids.FRACKING_FLUID.source(), MachineKind.FRACK_FLUID_PER_TICK)
-				|| !sides.redstone().allows(poweredByRedstone(level, pos, state)) || energy.getAmount() < kind.usePerTick) {
+				|| !redstoneAllows(level, pos, state) || energy.getAmount() < kind.usePerTick) {
 			return false;
 		}
 		int freed = OilReservoirs.extract(level, chunk, OilReservoirs.Kind.SHALE, MachineKind.FRACK_OIL_PER_TICK);
@@ -1321,7 +1346,7 @@ public class MachineBlockEntity extends BaseContainerBlockEntity implements Worl
 		boolean room = energy.getAmount() + output <= energy.getCapacity();
 		FluidTank lubricant = tanks.spec().inputTanks().size() > 1 ? tanks.input(1) : null;
 		boolean oiled = lubricant == null || lubricant.millibuckets() > 0;
-		if (room && oiled && sides.redstone().allows(poweredByRedstone(level, pos, state))) {
+		if (room && oiled && redstoneAllows(level, pos, state)) {
 			FluidTank fuel = tanks.input(0);
 			while (burn < output && fuel.millibuckets() > 0) {
 				int value = FluidFuels.jePerMb(kind, fuel.variant.getFluid());
@@ -1376,7 +1401,7 @@ public class MachineBlockEntity extends BaseContainerBlockEntity implements Worl
 		int recovered = 0;
 		long room = energy.getCapacity() - energy.getAmount();
 		if (room > 0 && water.millibuckets() > 0 && lubricant.millibuckets() > 0
-				&& sides.redstone().allows(poweredByRedstone(level, pos, state))) {
+				&& redstoneAllows(level, pos, state)) {
 			// The most heat worth taking: what fits in the buffer and what the water in the tank can carry away.
 			long limit = Math.min(room, (long) water.millibuckets() * MachineKind.RECOVERY_JE_PER_WATER) * 100 / MachineKind.RECOVERY_PERCENT;
 			Footprint footprint = footprint(state);
@@ -1498,7 +1523,7 @@ public class MachineBlockEntity extends BaseContainerBlockEntity implements Worl
 		}
 		ItemStack mined = new ItemStack(ore.getBlock().asItem());
 		if (resultSlotFor(mined) < 0) return processorStopped(local.peepo.CompanionStatus.FULL);
-		if (!sides.redstone().allows(poweredByRedstone(level, pos, state))) {
+		if (!redstoneAllows(level, pos, state)) {
 			return false;
 		}
 		MachineUpgrades.Effect upgrades = upgrades();
@@ -1532,7 +1557,7 @@ public class MachineBlockEntity extends BaseContainerBlockEntity implements Worl
 		if (sides.eject() && level.getGameTime() % EJECT_INTERVAL == 0) {
 			eject(level, pos, state);
 		}
-		if (!sides.redstone().allows(poweredByRedstone(level, pos, state))) {
+		if (!redstoneAllows(level, pos, state)) {
 			return false;
 		}
 		BlockPos target = null;
@@ -1643,7 +1668,7 @@ public class MachineBlockEntity extends BaseContainerBlockEntity implements Worl
 		if (sides.eject() && level.getGameTime() % EJECT_INTERVAL == 0) eject(level, pos, state);
 		boolean deep = DeepDrillingAssemblyBlock.installed(level, pos, state);
 		if (deep != deepDepositMode) { deepDepositMode = deep; depositSources.clear(); }
-		if (!sides.redstone().allows(poweredByRedstone(level, pos, state))) return false;
+		if (!redstoneAllows(level, pos, state)) return false;
 		if (deep) {
 			BlockPos center = DeepDrillingAssemblyBlock.center(pos, state);
 			for (int dx : new int[]{-4, 4}) for (int dz : new int[]{-4, 4})
@@ -1744,7 +1769,7 @@ public class MachineBlockEntity extends BaseContainerBlockEntity implements Worl
 		}
 		ItemStack cobble = new ItemStack(Items.COBBLESTONE);
 		if (!canOutput(cobble)) return processorStopped(local.peepo.CompanionStatus.FULL);
-		if (!formed || !sides.redstone().allows(poweredByRedstone(level, pos, state))) {
+		if (!formed || !redstoneAllows(level, pos, state)) {
 			return false;
 		}
 		MachineUpgrades.Effect upgrades = upgrades();
@@ -1838,7 +1863,7 @@ public class MachineBlockEntity extends BaseContainerBlockEntity implements Worl
 			}
 		}
 		if (!canOutput(result) || (!remainder.isEmpty() && byproductSlotFor(remainder) < 0)) return processorStopped(local.peepo.CompanionStatus.FULL);
-		if (result.isEmpty() || !sides.redstone().allows(poweredByRedstone(level, pos, state))) {
+		if (result.isEmpty() || !redstoneAllows(level, pos, state)) {
 			return false;
 		}
 		MachineUpgrades.Effect upgrades = upgrades();
@@ -1889,7 +1914,7 @@ public class MachineBlockEntity extends BaseContainerBlockEntity implements Worl
 			}
 			return false;
 		}
-		if (!sides.redstone().allows(poweredByRedstone(level, pos, state))) {
+		if (!redstoneAllows(level, pos, state)) {
 			return false;
 		}
 		MachineUpgrades.Effect upgrades = upgrades();
@@ -1952,6 +1977,11 @@ public class MachineBlockEntity extends BaseContainerBlockEntity implements Worl
 	}
 
 	/** Whether any block of the machine receives a redstone signal. */
+	private boolean redstoneAllows(ServerLevel level, BlockPos pos, BlockState state) {
+		var mode = sides.redstone();
+		return mode == SideConfig.Redstone.IGNORED || mode.allows(poweredByRedstone(level, pos, state));
+	}
+
 	private boolean poweredByRedstone(ServerLevel level, BlockPos pos, BlockState state) {
 		Footprint footprint = footprint(state);
 		Direction facing = state.getValue(MachineBlock.FACING);
@@ -2089,6 +2119,7 @@ public class MachineBlockEntity extends BaseContainerBlockEntity implements Worl
 
 	@Override
 	protected Component getDefaultName() {
+		if (getBlockState().getBlock() instanceof BulkHearth hearth) return hearth.getName();
 		return Component.translatable("container.jugcraft." + kind.id);
 	}
 
@@ -2253,6 +2284,8 @@ public class MachineBlockEntity extends BaseContainerBlockEntity implements Worl
 		companionPort.load(input);
 		batteryMode = Math.clamp(input.getIntOr("batteryMode", 0), 0, 3);
 		batteryReserve = Math.clamp(input.getIntOr("batteryReserve", 0), 0, 90);
+        if(energy instanceof BatteryEnergyStorage battery)
+            battery.restoreReady(input.getBooleanOr("batteryReady",false));
 		batteryPriority = Math.clamp(input.getIntOr("batteryPriority", 0), -1, 1);
 		int savedOutput = input.getIntOr("batteryOutput", 100);
 		batteryOutput = savedOutput == 25 || savedOutput == 50 ? savedOutput : 100;
@@ -2296,6 +2329,7 @@ public class MachineBlockEntity extends BaseContainerBlockEntity implements Worl
 		if (kind.isBattery()) {
 			output.putInt("batteryMode", batteryMode);
 			output.putInt("batteryReserve", batteryReserve);
+            output.putBoolean("batteryReady",reserveReady());
 			output.putInt("batteryPriority", batteryPriority);
 			output.putInt("batteryOutput", batteryOutput);
 		}

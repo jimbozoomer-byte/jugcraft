@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:flower_pot",
+    "minecraft:oxeye_daisy",
+    "minecraft:oak_slab",
+    "minecraft:birch_planks",
+    "minecraft:white_dye"
+  ],
+  "result": {
+    "id": "jugcraft:hall_flower_cubby",
+    "count": 1
+  }
+}

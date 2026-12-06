@@ -25,10 +25,12 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.gamerules.GameRules;
+import net.minecraft.world.level.levelgen.presets.WorldPresets;
+import net.minecraft.world.phys.AABB;
 
 /**
  * The opt-in client frame benchmark (docs/features/server-load-benchmark.md, "Client frame benchmark"): a fixed scene
- * drawn from a fixed camera, warmed up, then sampled frame by frame. Written, not run.
+ * drawn from a fixed camera, warmed up, then sampled frame by frame.
  * <p>
  * The scene is the server benchmark's factory (ServerLoadGameTests.factoryKinds: 80 machines in five rows) and its
  * crowd (24 costumed villains, standing still so every frame shows the same thing) on a stone floor at noon in clear
@@ -88,9 +90,16 @@ public class FrameBenchmarkClientGameTests implements FabricClientGameTest {
 			client.options.framerateLimit().set(UNLIMITED);
 		});
 		try (TestSingleplayerContext singleplayer = context.worldBuilder()
-				.adjustSettings(creator -> creator.setGameMode(WorldCreationUiState.SelectedGameMode.CREATIVE)).create()) {
-			singleplayer.getConnection().waitForChunksRender();
-			BlockPos origin = context.computeOnClient(client -> BlockPos.containing(client.player.position()));
+				.adjustSettings(creator -> {
+					creator.setGameMode(WorldCreationUiState.SelectedGameMode.CREATIVE);
+					// Keep unrelated terrain, trees and structures out of the timed scene.
+					var flat = creator.getNormalPresetList().stream()
+							.filter(preset -> preset.preset().is(WorldPresets.FLAT)).findFirst().orElseThrow();
+					creator.setWorldType(flat);
+					creator.setGenerateStructures(false);
+				}).create()) {
+			// Wait for rendering at the actual camera, after constructing the scene.
+			BlockPos origin = context.computeOnClient(client -> BlockPos.containing(client.player.position()).above(12));
 			int x = origin.getX();
 			int y = origin.getY();
 			int z = origin.getZ();
@@ -112,7 +121,21 @@ public class FrameBenchmarkClientGameTests implements FabricClientGameTest {
 			server.runCommand("setblock %d %d %d minecraft:barrier".formatted(x + 16, y + 7, z - 3));
 			server.runCommand(String.format(Locale.ROOT, "tp @p %.1f %d %.1f 0 30", x + 16.5, y + 8, z - 2.5));
 			context.waitTicks(20);
-			singleplayer.getConnection().waitForChunksRender();
+			// The full square of distant chunks can include unsent corners. Require the entire
+			// measured workload on the client, then wait for rendering of the loaded chunks.
+			var bounds = new AABB(origin).expandTowards(40, 6, 40);
+			var kinds = ServerLoadGameTests.factoryKinds();
+			context.waitFor(client -> {
+				for (int row = 0; row < kinds.size(); row++) {
+					var machine = JugcraftMachines.MACHINES.get(kinds.get(row).kind());
+					for (int i = 0; i < 16; i++) {
+						if (!client.level.getBlockState(origin.offset(2 + i * 2, 0, 2 + row * 3)).is(machine)) return false;
+					}
+				}
+				return client.level.getEntitiesOfClass(Mob.class, bounds,
+						mob -> ServerLoadGameTests.villains().contains(mob.getType())).size() == 24;
+			}, 1200);
+			singleplayer.getConnection().waitForChunksRender(false);
 			context.takeScreenshot("jugcraft_frame_benchmark_scene");
 
 			long clientThread = context.computeOnClient(client -> Thread.currentThread().threadId());
@@ -127,7 +150,7 @@ public class FrameBenchmarkClientGameTests implements FabricClientGameTest {
 			environment.put("windowHeight", context.computeOnClient(client -> client.getWindow().getHeight()));
 			environment.put("renderDistance", context.computeOnClient(client -> client.options.renderDistance().get()));
 			environment.put("framerateLimit", context.computeOnClient(client -> client.options.framerateLimit().get()));
-			environment.put("scene", "80 machines (16 each of 5 kinds) and 24 still villains on a 48 x 48 floor, noon, clear");
+			environment.put("scene", "Flat world without structures, 80 machines (16 each of 5 kinds) and 24 still villains on a 48 x 48 floor, noon, clear");
 			environment.put("frame", "wall time of one waitTick: a client tick and a rendered frame in lockstep, the integrated server's tick alongside");
 			environment.put("warmupFrames", warmup);
 			environment.put("sampleFrames", samples);

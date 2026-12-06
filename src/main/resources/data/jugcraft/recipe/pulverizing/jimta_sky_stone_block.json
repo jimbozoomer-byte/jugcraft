@@ -1,0 +1,15 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:pulverizing",
+  "ingredient": "jugcraft:jimta_sky_stone_block",
+  "result": {
+    "id": "jugcraft:jimta_sky_dust",
+    "count": 1
+  },
+  "time": 100
+}

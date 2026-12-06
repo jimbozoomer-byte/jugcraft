@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:wool",
+    "minecraft:egg",
+    "minecraft:leather",
+    "minecraft:feather",
+    "minecraft:rabbit_hide"
+  ]
+}

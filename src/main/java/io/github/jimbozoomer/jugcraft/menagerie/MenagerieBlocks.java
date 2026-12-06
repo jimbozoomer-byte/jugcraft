@@ -1,6 +1,10 @@
 package io.github.jimbozoomer.jugcraft.menagerie;
 
 import com.google.gson.JsonObject;
+import java.util.List;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.storage.loot.LootParams;
 import io.github.jimbozoomer.jugcraft.Jugcraft;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.*;
@@ -36,10 +40,12 @@ public final class MenagerieBlocks {
             else if(name.endsWith("_wall"))b=new WallBlock(props);
             else if(name.endsWith("_pane"))b=new IronBarsBlock(props.noOcclusion().sound(SoundType.GLASS));
             else if(name.contains("froglass"))b=new TransparentBlock(props.noOcclusion().sound(SoundType.GLASS));
+            else if(name.equals("ostrich_egg") || name.equals("tortoise_egg"))
+                b=new BredEgg(name.replace("_egg",""),props.randomTicks().strength(.5F).noOcclusion());
             else if(name.endsWith("_egg"))b=new Egg(name.replace("_egg",""),props.randomTicks().strength(.5F).noOcclusion());
             else if(name.equals("ant_hill"))b=new Nursery("ant",props.randomTicks());
             else if(name.equals("chrysalis"))b=new Chrysalis(props.randomTicks().noOcclusion());
-            else if(name.equals("snail_eggs"))b=new Nursery("snail",props.randomTicks().noOcclusion());
+            else if(name.equals("snail_eggs"))b=new SnailClutch(props.randomTicks().noOcclusion());
             else if(name.equals("snail_shell"))b=new Shell(props.noOcclusion());
             else if(name.equals("plush_bear"))b=new Facing(props.noOcclusion().sound(SoundType.WOOL));
             else if(name.equals("glow_goop"))b=new Goop(props.noOcclusion().noCollision().lightLevel(s->7));
@@ -49,14 +55,15 @@ public final class MenagerieBlocks {
             Menagerie.BLOCKS.put(id,Registry.register(BuiltInRegistries.BLOCK,key,b));
             Menagerie.item(id,p->name.endsWith("starfish")?new MenagerieItems.CapturedDecoration(b,p.useBlockDescriptionPrefix()):new BlockItem(b,p.useBlockDescriptionPrefix()));
         });
+        FamilyClutch.register();
     }
     private static boolean hatch(ServerLevel l,BlockPos p,String species){
         if(l.getEntitiesOfClass(MenagerieAnimal.class,new net.minecraft.world.phys.AABB(p).inflate(12)).size()>=12)return false;
         var type=Menagerie.TYPES.get("wildlife_"+species);if(type==null)return false;
         var a=type.create(l,EntitySpawnReason.BREEDING);if(a==null)return false;a.setBaby(true);a.snapTo(p.getX()+.5,p.getY()+1,p.getZ()+.5,0,0);
-        return l.noCollision(a)&&l.addFreshEntity(a);
+        return FamilyClutch.hatch(l, p, a);
     }
-    private static final class Egg extends TurtleEggBlock {
+    private static class Egg extends TurtleEggBlock {
         private final String species;
         Egg(String species,Properties p){super(p);this.species=species;}
         @Override protected void randomTick(BlockState state,ServerLevel l,BlockPos p,RandomSource random){
@@ -65,7 +72,32 @@ public final class MenagerieBlocks {
             else if(hatch(l,p,species)){int eggs=state.getValue(EGGS);if(eggs>1)l.setBlock(p,state.setValue(EGGS,eggs-1).setValue(HATCH,0),3);else l.removeBlock(p,false);}
         }
     }
-    private static final class Nursery extends Block {
+    private static final class BredEgg extends Egg implements EntityBlock {
+        BredEgg(String species, Properties p) { super(species, p); }
+        @Override public FamilyClutch newBlockEntity(BlockPos p, BlockState s) { return new FamilyClutch(p, s); }
+        @Override public void setPlacedBy(Level l, BlockPos p, BlockState s, LivingEntity by, ItemStack stack) {
+            super.setPlacedBy(l, p, s, by, stack);
+            FamilyClutch.placed(l, p, stack);
+        }
+        @Override protected List<ItemStack> getDrops(BlockState s, LootParams.Builder params) {
+            return FamilyClutch.drops(params, super.getDrops(s, params));
+        }
+        @Override protected boolean canBeReplaced(BlockState s, BlockPlaceContext c) {
+            return super.canBeReplaced(s, c) && FamilyClutch.mayStack(c);
+        }
+    }
+    private static final class SnailClutch extends Nursery implements EntityBlock {
+        SnailClutch(Properties p) { super("snail", p); }
+        @Override public FamilyClutch newBlockEntity(BlockPos p, BlockState s) { return new FamilyClutch(p, s); }
+        @Override public void setPlacedBy(Level l, BlockPos p, BlockState s, LivingEntity by, ItemStack stack) {
+            super.setPlacedBy(l, p, s, by, stack);
+            FamilyClutch.placed(l, p, stack);
+        }
+        @Override protected List<ItemStack> getDrops(BlockState s, LootParams.Builder params) {
+            return FamilyClutch.drops(params, super.getDrops(s, params));
+        }
+    }
+    private static class Nursery extends Block {
         static final BooleanProperty OPEN=BooleanProperty.create("open"),HAS_QUEEN=BooleanProperty.create("has_queen");private final String species;
         Nursery(String species,Properties p){super(p);this.species=species;registerDefaultState(defaultBlockState().setValue(OPEN,false).setValue(HAS_QUEEN,species.equals("ant")));}
         @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(OPEN,HAS_QUEEN);}

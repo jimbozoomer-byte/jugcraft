@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:green_dye",
+    "minecraft:spruce_planks",
+    "minecraft:white_wool"
+  ],
+  "result": {
+    "id": "jugcraft:vesper_seat",
+    "count": 1
+  }
+}

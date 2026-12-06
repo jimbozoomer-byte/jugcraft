@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "jugcraft:block/jimta_steam_kinetic_generator"
+    "model": "jugcraft:block/thermal/steam_kinetic_generator"
   }
 }

@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "jugcraft:krampus_black_mark"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.jugcraft.long_night.payday.title"
+    },
+    "description": {
+      "translate": "advancements.jugcraft.long_night.payday.description"
+    }
+  },
+  "criteria": {
+    "mark": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:krampus_black_mark"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "jugcraft:long_night/root",
+  "rewards": {
+    "experience": 15
+  }
+}

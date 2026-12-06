@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jugcraft:desk_globe"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "jugcraft:blocks/desk_globe"
+}

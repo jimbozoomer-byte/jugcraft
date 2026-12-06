@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " R ",
+    "MCM",
+    " G "
+  ],
+  "key": {
+    "R": "jugcraft:krampus_stolen_ribbon",
+    "M": "jugcraft:krampus_black_mark",
+    "C": "minecraft:compass",
+    "G": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "jugcraft:krampus_wayfinder",
+    "count": 1
+  }
+}

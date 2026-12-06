@@ -145,7 +145,7 @@ Every mark carries a waxed sign facing the player, with a cryptic line: "YOU TOO
 
 - **Guards glance.** A town guard (any guard role, the mecha guard included) that sees him within 32 blocks turns to look at him for 2 seconds, once per encounter, then goes back to its rounds (`HerobrineGlanceGoal`, one line in `Townsfolk`). It is a look only. He is neither a monster nor an enemy, so no guard's attack goal and no automated gun ever takes him as a target.
 - **Styxhexenhammer knows.** To anyone who has seen Herobrine, Styx adds one of four lines that show he recognises it and will not explain it ("White eyes at the edge of the trees? The observatory's oldest logs have a word for that. I am not going to say it."). Whether someone has seen him is this session's record, or the schedule's saved one through `HerobrineDirector.hasSeen`.
-- **The Cursed Mirror's reflection.** `HerobrineEncounters.reflection(player)` stands him quietly right behind a player who looks into the mirror: a faint sigh and no Darkness. It keeps the close-encounter rules (calm, already introduced, one at a time) under reservation `MIRROR`. The mirror is on its own branch (https://github.com/jimbozoomer-byte/jugcraft/pull/498), so the one call from `CursedMirrorBlock` is left for whichever of the two merges second; it is not wired on this branch.
+- **The Cursed Mirror's reflection.** A rare nighttime look into the original pane can call a quiet visitor behind an introduced player. See [conditions and decoration variants](cursed-mirror.md).
 
 ## Tests
 
@@ -212,4 +212,4 @@ Verification (27 October 2026):
 ## Still to build (owner-approved plan, not implemented)
 
 - **A human playtest:** whether the follower's footsteps are audible, and how the cave mouth, the marks and the pyramids look and feel in play. The automated client tests already show the eyes in a dark tunnel.
-- **The Cursed Mirror call:** one line in the mirror calling `HerobrineEncounters.reflection` (when a player looks into it at night, rarely), once both branches are on main.
+- Check the mirror timing during a normal survival session.

@@ -16,10 +16,11 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 public final class JugcraftWorkshop {
-    public static final String[] STATIONS = {"workshop_bench", "small_ceramic_kiln", "small_crucible_furnace"};
+    public static final String[] STATIONS = {"workshop_bench", "small_ceramic_kiln", "small_crucible_furnace", "casting_basin", "batch_metal_press"};
     public static final Map<String, Item> ITEMS = new LinkedHashMap<>();
-    public static final WorkshopBlock[] BLOCKS = new WorkshopBlock[3];
+    public static final WorkshopBlock[] BLOCKS = new WorkshopBlock[STATIONS.length];
     public static BlockEntityType<WorkshopBlockEntity> ENTITY;
+    public static BlockEntityType<BatchPressEntity> PRESS_ENTITY;
     public static BellowsBlock BELLOWS;
     public static BlockEntityType<BellowsBlockEntity> BELLOWS_ENTITY;
     public static ExtendedMenuType<WorkshopMenu, WorkshopCatalog> MENU;
@@ -28,18 +29,24 @@ public final class JugcraftWorkshop {
     private JugcraftWorkshop() { }
     public static void register() {
         for (String name : new String[]{"workshop_hammer", "wire_cutters", "soldering_tool", "unfired_ceramic_lining",
-                "basic_ceramic_lining", "unfired_ceramic_crucible", "ceramic_crucible", "unfired_insulator", "crucible_heat_insert"}) {
+                "basic_ceramic_lining", "unfired_ceramic_crucible", "ceramic_crucible", "unfired_insulator", "crucible_heat_insert",
+                "green_fireclay_lining", "fired_fireclay_lining", "green_gear_mould", "green_shaft_mould", "green_beam_mould",
+                "steel_gear_mould", "steel_shaft_mould", "steel_beam_mould",
+                "green_plate_die","green_rod_die","green_beam_die","plate_die","rod_die","beam_die"}) {
             var key = ResourceKey.create(Registries.ITEM, Jugcraft.id(name));
             var properties = new Item.Properties().setId(key);
-            if (name.equals("workshop_hammer") || name.equals("wire_cutters") || name.equals("soldering_tool")) properties.stacksTo(1);
+            if (name.endsWith("_die") || name.endsWith("_mould") || name.equals("workshop_hammer") || name.equals("wire_cutters") || name.equals("soldering_tool")) properties.stacksTo(1);
             ITEMS.put(name, Registry.register(BuiltInRegistries.ITEM, key, new Item(properties)));
         }
         for (int i = 0; i < STATIONS.length; i++) {
             String name = STATIONS[i];
             var bk = ResourceKey.create(Registries.BLOCK, Jugcraft.id(name));
-            BLOCKS[i] = Registry.register(BuiltInRegistries.BLOCK, bk, new WorkshopBlock(
-                BlockBehaviour.Properties.ofFullCopy(i == 0 ? Blocks.CRAFTING_TABLE : Blocks.BRICKS).setId(bk)
-                    .strength(2.5F).noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.IMMOVEABLE), i));
+            var props = BlockBehaviour.Properties.ofFullCopy(i == 0 ? Blocks.CRAFTING_TABLE : Blocks.BRICKS).setId(bk)
+                    .strength(2.5F).noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.IMMOVEABLE);
+            BLOCKS[i] = Registry.register(BuiltInRegistries.BLOCK, bk, i == CastingBasin.STATION
+                ? new CastingBasin(props.lightLevel(s -> s.getValue(WorkshopBlock.LIT) ? 11 : 0))
+                : i==BatchPress.STATION ? new BatchPress(props.sound(net.minecraft.world.level.block.SoundType.METAL))
+                : new WorkshopBlock(props, i));
             var ik = ResourceKey.create(Registries.ITEM, Jugcraft.id(name));
             ITEMS.put(name, Registry.register(BuiltInRegistries.ITEM, ik, new BlockItem(BLOCKS[i], new Item.Properties().setId(ik).useBlockDescriptionPrefix())));
         }
@@ -53,7 +60,10 @@ public final class JugcraftWorkshop {
         BELLOWS_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,Jugcraft.id("crucible_bellows"),
             FabricBlockEntityTypeBuilder.create(BellowsBlockEntity::new,BELLOWS).build());
         ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Jugcraft.id("starter_workshop"),
-            FabricBlockEntityTypeBuilder.create(WorkshopBlockEntity::new, BLOCKS).build());
+            FabricBlockEntityTypeBuilder.create(WorkshopBlockEntity::new,
+                java.util.Arrays.stream(BLOCKS).filter(b->b.station!=BatchPress.STATION).toArray(WorkshopBlock[]::new)).build());
+        PRESS_ENTITY=Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,Jugcraft.id("batch_metal_press"),
+            FabricBlockEntityTypeBuilder.create(BatchPressEntity::new,BLOCKS[BatchPress.STATION]).build());
         MENU = Registry.register(BuiltInRegistries.MENU, Jugcraft.id("starter_workshop"),
             new ExtendedMenuType<>(WorkshopMenu::new, WorkshopCatalog.STREAM_CODEC));
         RECIPES = Registry.register(BuiltInRegistries.RECIPE_TYPE, Jugcraft.id("starter_working"), new RecipeType<>() {

@@ -1,0 +1,102 @@
+{
+  "display": {
+    "icon": {
+      "id": "jugcraft:krampus_throne"
+    },
+    "frame": "challenge",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.jugcraft.long_night.mantel.title"
+    },
+    "description": {
+      "translate": "advancements.jugcraft.long_night.mantel.description"
+    }
+  },
+  "criteria": {
+    "diva_figure": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:krampus_diva_figure"
+          }
+        ]
+      }
+    },
+    "regent_figure": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:krampus_regent_figure"
+          }
+        ]
+      }
+    },
+    "miser_figure": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:krampus_miser_figure"
+          }
+        ]
+      }
+    },
+    "claus_figure": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:krampus_claus_figure"
+          }
+        ]
+      }
+    },
+    "king": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:krampus_king"
+          }
+        ]
+      }
+    },
+    "wreath": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:krampus_wreath"
+          }
+        ]
+      }
+    },
+    "sleigh": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:krampus_sleigh"
+          }
+        ]
+      }
+    },
+    "throne": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:krampus_throne"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "jugcraft:long_night/crown",
+  "rewards": {
+    "experience": 200
+  }
+}

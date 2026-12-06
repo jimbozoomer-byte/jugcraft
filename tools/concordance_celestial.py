@@ -67,7 +67,10 @@ MASTERY_PATTERNS = 3  # distinct patterns observed to master Celestial Attunemen
 
 # ------------------------------------------------------------------------------------------------- research
 
+import star_manger
+
 RESEARCH = {
+    "star_husbandry": star_manger.RESEARCH,
     "celestial_attunement": {
         "name": "Celestial Attunement",
         "principle": "radiance",
@@ -145,8 +148,9 @@ ITEMS = {
     "astrolabe": {"name": "Astrolabe",
                   "tooltip": "Draw resonance from an observatory; use it under a risen pattern to attune to it."},
 }
-BLOCKS = {"observatory": {"name": "Orrery Observatory"}}
+BLOCKS = {"observatory": {"name": "Orrery Observatory"}, "star_manger":{"name":"Star Manger"}}
 DEVICE_TOOLTIPS = {
+    "star_manger":"Offer food under a sign and use an Astrolabe. An empty hand retrieves the offering. See Star Husbandry.",
     "observatory": "Under the open sky it gathers Astral Resonance from each celestial pattern once. Use it with an "
                    "empty hand for the forecast.",
 }
@@ -313,6 +317,7 @@ def codex():
                  "sky), something hiding the sky, not in the Overworld, full, already gathered, or too soon."),
             ],
         },
+        ("sky","star_husbandry"):star_manger.PAGE,
         ("sky", "attunement"): {
             "name": "Attunement", "x": 2, "y": 2, "icon": rid("astrolabe"), "condition": (art, "understood"),
             "description": "The astrolabe and what it gives",
@@ -352,6 +357,9 @@ def pattern_json(key):
 
 
 def tags(tags):
+    tags.add("block","minecraft:mineable/axe",star_manger.ID)
+    for item in ("#minecraft:wool","minecraft:egg","minecraft:leather","minecraft:feather","minecraft:rabbit_hide"):
+        tags.add("item","jugcraft:husbandry_specimens",item)
     for ref in CELESTIAL_SPECIMENS:
         tags.add("item", CELESTIAL_SPECIMEN_TAG, ref)
     tags.add("block", "minecraft:mineable/pickaxe", rid("observatory"))
@@ -359,6 +367,8 @@ def tags(tags):
 
 def write_all(write, assets, data, lang, condition, self_drop):
     lang_entries(lang)
+    lang["tag.item.jugcraft.husbandry_specimens"]="Farm Products"
+    star_manger.generate(write,assets,data,lang,condition,self_drop)
     # The observatory: GeckoLib draws it; its block model is only the breaking particles.
     write(assets / "geckolib" / "models" / "block" / "observatory.geo.json", observatory_geo())
     write(assets / "geckolib" / "animations" / "block" / "observatory.animation.json", observatory_animations())

@@ -1,0 +1,215 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "millworks_chalkstone": "jugcraft:block/home/millworks_chalkstone",
+    "millworks_kiln": "jugcraft:block/home/millworks_kiln",
+    "millworks_pearl": "jugcraft:block/home/millworks_pearl",
+    "particle": "jugcraft:block/home/millworks_kiln"
+  },
+  "elements": [
+    {
+      "from": [
+        0.0,
+        12,
+        0.0
+      ],
+      "to": [
+        16.0,
+        16,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#millworks_kiln",
+          "uv": [
+            0.0,
+            0,
+            16.0,
+            4
+          ]
+        },
+        "south": {
+          "texture": "#millworks_kiln",
+          "uv": [
+            0.0,
+            0,
+            16.0,
+            4
+          ]
+        },
+        "west": {
+          "texture": "#millworks_kiln",
+          "uv": [
+            0.0,
+            0,
+            16.0,
+            4
+          ]
+        },
+        "east": {
+          "texture": "#millworks_kiln",
+          "uv": [
+            0.0,
+            0,
+            16.0,
+            4
+          ]
+        },
+        "up": {
+          "texture": "#millworks_kiln",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#millworks_kiln",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5.5,
+        8,
+        -0.1
+      ],
+      "to": [
+        10.5,
+        16.1,
+        16.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#millworks_chalkstone",
+          "uv": [
+            5.5,
+            0,
+            10.5,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#millworks_chalkstone",
+          "uv": [
+            5.5,
+            0,
+            10.5,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#millworks_chalkstone",
+          "uv": [
+            0.0,
+            0,
+            16.0,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#millworks_chalkstone",
+          "uv": [
+            0.0,
+            0,
+            16.0,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#millworks_chalkstone",
+          "uv": [
+            5.5,
+            0.0,
+            10.5,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#millworks_chalkstone",
+          "uv": [
+            5.5,
+            0.0,
+            10.5,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5.3,
+        9,
+        -0.2
+      ],
+      "to": [
+        10.7,
+        15,
+        16.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#millworks_pearl",
+          "uv": [
+            5.3,
+            1,
+            10.7,
+            7
+          ]
+        },
+        "south": {
+          "texture": "#millworks_pearl",
+          "uv": [
+            5.3,
+            1,
+            10.7,
+            7
+          ]
+        },
+        "west": {
+          "texture": "#millworks_pearl",
+          "uv": [
+            0.0,
+            1,
+            16.0,
+            7
+          ]
+        },
+        "east": {
+          "texture": "#millworks_pearl",
+          "uv": [
+            0.0,
+            1,
+            16.0,
+            7
+          ]
+        },
+        "up": {
+          "texture": "#millworks_pearl",
+          "uv": [
+            5.3,
+            0.0,
+            10.7,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#millworks_pearl",
+          "uv": [
+            5.3,
+            0.0,
+            10.7,
+            16.0
+          ]
+        }
+      }
+    }
+  ]
+}

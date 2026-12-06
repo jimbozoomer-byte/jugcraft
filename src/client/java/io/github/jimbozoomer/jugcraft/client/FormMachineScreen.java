@@ -82,6 +82,14 @@ public class FormMachineScreen extends AbstractContainerScreen<FormMachineMenu> 
 		minecraft.gui.setScreen(new MachineRecipeScreen(this, menu));
 	}
 
+	public void openLines() {
+		recipePageOpen = true;
+		minecraft.gui.setScreen(new FactoryScreen(io.github.jimbozoomer.jugcraft.machine.FactoryRoutes.station(menu.form()),menu,()->{
+			returnFromRecipes();
+			minecraft.gui.setScreen(minecraft.player!=null && minecraft.player.containerMenu==menu?this:null);
+		}));
+	}
+
 	void returnFromRecipes() {
 		recipePageOpen = false;
 	}
@@ -110,6 +118,8 @@ public class FormMachineScreen extends AbstractContainerScreen<FormMachineMenu> 
 	@Override
 	protected void init() {
 		super.init();
+		addRenderableWidget(new ScreenKit.TextButton(leftPos + 182, topPos, 80, 12, theme,
+			Component.literal("Factory lines"), b -> openLines()));
 		titleLabelX = MachineSkin.TITLE_X;
 		titleLabelY = MachineSkin.TITLE_Y;
 		int x = leftPos + BUTTON_X;
@@ -268,7 +278,7 @@ public class FormMachineScreen extends AbstractContainerScreen<FormMachineMenu> 
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-		graphics.text(font, title, titleLabelX, titleLabelY, theme.label(), false);
+		graphics.text(font, ScreenKit.fit(font,title.getString(),164), titleLabelX, titleLabelY, theme.label(), false);
 		statusPane(graphics);
 		MachineForm form = menu.form();
 		if (form.sockets().isEmpty() && form.upgradeSlots() == 0) {

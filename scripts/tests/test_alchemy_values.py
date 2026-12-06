@@ -108,7 +108,13 @@ class AlchemyValueTests(unittest.TestCase):
             self.assertGreaterEqual(value('minecraft:'+item),value('minecraft:bucket'))
 
     def test_all_authored_item_types_have_explicit_records(self):
+        registry=set(json.loads((ROOT/'docs/audits/survival-item-registry.json').read_text(encoding='utf-8')))
         for p in (ROOT/'src/main/resources/assets/jugcraft/items').glob('*.json'):
+            if p.stem == 'ice_course_wand':
+                # RaceSurvey applies this item model to a vanilla blaze rod.
+                self.assertNotIn('jugcraft:ice_course_wand', VALUES)
+                self.assertNotIn('jugcraft:ice_course_wand',registry)
+                continue
             self.assertIn('jugcraft:'+p.stem,VALUES,p.name)
 
     def test_prices_are_positive_bounded_rationals_and_provenanced(self):

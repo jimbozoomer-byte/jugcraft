@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:lantern",
+    "minecraft:lapis_lazuli",
+    "minecraft:copper_ingot"
+  ],
+  "result": {
+    "id": "jugcraft:oriel_lantern",
+    "count": 1
+  }
+}

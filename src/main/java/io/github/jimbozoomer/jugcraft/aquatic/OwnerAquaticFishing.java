@@ -18,6 +18,7 @@ import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 public final class OwnerAquaticFishing {
     private OwnerAquaticFishing(){}
     public static void register(){
+        AnglerLog.register();
         LootTableEvents.MODIFY.register((key,table,source,registries)->{
             if(!source.isBuiltin()||!key.equals(BuiltInLootTables.FISHING))return;
             var lookup=registries.lookupOrThrow(Registries.LOOT_TABLE);
@@ -35,12 +36,12 @@ public final class OwnerAquaticFishing {
     }
     public static ObjectArrayList<ItemStack> caught(ObjectArrayList<ItemStack> original,FishingHook hook,ItemStack rod,String tackle,int luck){
         if(!(hook.getPlayerOwner() instanceof ServerPlayer p)||original.isEmpty())return original;
-        if(!(rod.getItem() instanceof OwnerAquaticGear.Rod)){OwnerFishWeights.assign(original,p.getRandom());return original;}
+        if(!(rod.getItem() instanceof OwnerAquaticGear.Rod)){OwnerFishWeights.assign(original,p.getRandom());AnglerLog.record(p,hook.blockPosition(),original);return original;}
         var result=new ObjectArrayList<ItemStack>(original);
         if(tackle.equals("double")&&p.getRandom().nextFloat()<.1f){
             var params=new LootParams.Builder(p.level()).withParameter(LootContextParams.ORIGIN,hook.position()).withParameter(LootContextParams.TOOL,rod).withParameter(LootContextParams.THIS_ENTITY,hook).withLuck(luck+p.getLuck()).create(LootContextParamSets.FISHING);
             result.addAll(p.level().getServer().reloadableRegistries().getLootTable(BuiltInLootTables.FISHING).getRandomItems(params));
         }
-        OwnerFishWeights.assign(result,p.getRandom());OwnerAquaticGear.payBait(p,rod);return result;
+        OwnerFishWeights.assign(result,p.getRandom());OwnerAquaticGear.payBait(p,rod);AnglerLog.record(p,hook.blockPosition(),result);return result;
     }
 }

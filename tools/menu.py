@@ -9,9 +9,7 @@ their IDs, recipes and food; and that popcorn set down becomes their striped pop
 (slice 4), and the owner's crop icons for the garden crops (slice 7).
 
 Every dish is set down by a sneaking player using it on a block (as vanilla's pumpkin pie is, tools/feasts.py), and taken
-back by using it with an empty hand. Its model is fitted to the owner's icon (MODEL: a template and where on the icon its
-parts are drawn): a soup bowl, a wide plate, a stacked sandwich, the icon extruded lying flat, the icon extruded standing
-(mugs and bottles), or the popcorn box.
+back by using it with an empty hand. Each model entry names the placement outline. The menu writer chooses the sculpted model by dish name.
 
 Balance (docs/BALANCE.md): a dish gives at most COOK_BONUS more hunger than its ingredients, each counted as the most it
 would give (as itself, as what a furnace makes of it, as what a board cuts it into, or, for an ingredient that is not
@@ -29,25 +27,25 @@ COOK_BONUS = 3
 # bucket of milk), "pet" (fed to a tamed wolf or horse: tools/menu.py PETS).
 DISHES = {
     # Drinks, in the owner's glass mugs and bottle.
-    "hot_cocoa": {"display": "Hot Cocoa", "food": [3, 0.4], "kind": "drink", "effect": ["REGENERATION", 8], "model": ["stand"]},
+    "hot_cocoa": {"display": "Hot Cocoa", "food": [3, 0.4], "kind": "drink", "effect": ["REGENERATION", 8], "model": ["mug"]},
     "creamy_corn_drink": {"display": "Creamy Corn Drink", "food": [4, 0.5], "kind": "drink", "effect": ["ABSORPTION", 30],
-                          "model": ["stand"]},
-    "melon_juice": {"display": "Melon Juice", "food": [4, 0.4], "kind": "drink", "effect": ["SPEED", 45], "model": ["stand"]},
+                          "model": ["tumbler"]},
+    "melon_juice": {"display": "Melon Juice", "food": [4, 0.4], "kind": "drink", "effect": ["SPEED", 45], "model": ["tumbler"]},
     "glow_berry_custard": {"display": "Glow Berry Custard", "food": [6, 0.6], "kind": "drink", "effect": ["NIGHT_VISION", 30],
                            "model": ["stand"]},
-    "milk_bottle": {"display": "Milk Bottle", "kind": "milk", "model": ["stand"]},
+    "milk_bottle": {"display": "Milk Bottle", "kind": "milk", "model": ["bottle"]},
     # Soups and stews in the owner's small bowl.
-    "beef_stew": {"display": "Beef Stew", "food": [11, 0.8], "kind": "stew", "model": ["bowl", {"heap": 1}]},
+    "beef_stew": {"display": "Beef Stew", "food": [11, 0.8], "kind": "stew", "model": ["bowl"]},
     "chicken_soup": {"display": "Chicken Soup", "food": [10, 0.8], "kind": "stew", "model": ["bowl"]},
-    "baked_cod_stew": {"display": "Baked Cod Stew", "food": [10, 0.8], "kind": "stew", "model": ["bowl", {"heap": 1}]},
-    "fish_stew": {"display": "Fish Stew", "food": [10, 0.8], "kind": "stew", "model": ["bowl", {"heap": 1}]},
+    "baked_cod_stew": {"display": "Baked Cod Stew", "food": [10, 0.8], "kind": "stew", "model": ["bowl"]},
+    "fish_stew": {"display": "Fish Stew", "food": [10, 0.8], "kind": "stew", "model": ["bowl"]},
     "bone_broth": {"display": "Bone Broth", "food": [6, 0.6], "kind": "stew", "model": ["bowl"]},
     "corn_soup": {"display": "Corn Soup", "food": [9, 0.6], "kind": "stew", "model": ["bowl"]},
     "noodle_soup": {"display": "Noodle Soup", "food": [9, 0.8], "kind": "stew", "model": ["bowl"]},
     "tomato_sauce": {"display": "Tomato Sauce", "food": [5, 0.5], "kind": "stew", "model": ["bowl"]},
-    "fruit_salad": {"display": "Fruit Salad", "food": [8, 0.6], "kind": "stew", "model": ["bowl", {"heap": 2, "content": [3, 2, 13, 8]}]},
-    "nether_salad": {"display": "Nether Salad", "food": [3, 0.6], "kind": "stew", "effect": ["NAUSEA", 4], "model": ["bowl", {"heap": 1}]},
-    "creamed_corn": {"display": "Creamed Corn", "food": [8, 0.6], "kind": "stew", "model": ["flat"]},
+    "fruit_salad": {"display": "Fruit Salad", "food": [8, 0.6], "kind": "stew", "model": ["bowl"]},
+    "nether_salad": {"display": "Nether Salad", "food": [3, 0.6], "kind": "stew", "effect": ["NAUSEA", 4], "model": ["bowl"]},
+    "creamed_corn": {"display": "Creamed Corn", "food": [8, 0.6], "kind": "stew", "model": ["bowl"]},
     # Meals on the owner's wide plate.
     "bacon_and_eggs": {"display": "Bacon and Eggs", "food": [10, 0.8], "kind": "stew", "model": ["plate"]},
     "steak_and_potatoes": {"display": "Steak and Potatoes", "food": [13, 0.8], "kind": "stew", "model": ["plate"]},
@@ -61,33 +59,33 @@ DISHES = {
     "cornbread_stuffing": {"display": "Cornbread Stuffing", "food": [9, 0.7], "kind": "stew", "model": ["plate"]},
     # Sandwiches and other food in hand.
     "hamburger": {"display": "Hamburger", "food": [11, 0.8], "kind": "meal",
-                  "model": ["stack", {"lo": [3, 0, 4], "hi": [13, 6, 12], "top": [3, 2, 13, 6], "side": [1, 6, 15, 13]}]},
+                  "model": ["stack"]},
     "bacon_sandwich": {"display": "Bacon Sandwich", "food": [10, 0.8], "kind": "meal",
-                       "model": ["stack", {"lo": [3, 0, 4], "hi": [13, 5, 12], "top": [3, 3, 13, 7], "side": [1, 7, 15, 12]}]},
+                       "model": ["stack"]},
     "chicken_sandwich": {"display": "Chicken Sandwich", "food": [10, 0.8], "kind": "meal",
-                         "model": ["stack", {"lo": [3, 0, 4], "hi": [13, 5, 12], "top": [3, 3, 13, 7], "side": [1, 7, 15, 12]}]},
+                         "model": ["stack"]},
     "egg_sandwich": {"display": "Egg Sandwich", "food": [8, 0.8], "kind": "meal",
-                     "model": ["stack", {"lo": [3, 0, 5], "hi": [13, 4, 11], "top": [3, 5, 13, 8], "side": [2, 8, 14, 12]}]},
-    "mutton_wrap": {"display": "Mutton Wrap", "food": [8, 0.8], "kind": "meal", "model": ["flat"]},
-    "taco": {"display": "Taco", "food": [9, 0.8], "kind": "meal", "model": ["flat"]},
-    "stuffed_potato": {"display": "Stuffed Potato", "food": [10, 0.8], "kind": "meal", "model": ["flat"]},
-    "dumplings": {"display": "Dumplings", "food": [4, 0.6], "kind": "meal", "model": ["flat"]},
-    "ham": {"display": "Ham", "food": [5, 0.3], "kind": "meal", "model": ["flat"]},
-    "smoked_ham": {"display": "Smoked Ham", "food": [14, 0.8], "kind": "meal", "model": ["flat"]},
-    "barbecue_stick": {"display": "Barbecue Stick", "food": [7, 0.8], "kind": "treat", "model": ["flat"]},
-    "corn_dog": {"display": "Corn Dog", "food": [8, 0.8], "kind": "treat", "model": ["flat"]},
-    "classic_corn_dog": {"display": "Classic Corn Dog", "food": [10, 0.8], "kind": "treat", "model": ["flat"]},
+                     "model": ["stack"]},
+    "mutton_wrap": {"display": "Mutton Wrap", "food": [8, 0.8], "kind": "meal", "model": ["plate"]},
+    "taco": {"display": "Taco", "food": [9, 0.8], "kind": "meal", "model": ["stack"]},
+    "stuffed_potato": {"display": "Stuffed Potato", "food": [10, 0.8], "kind": "meal", "model": ["plate"]},
+    "dumplings": {"display": "Dumplings", "food": [4, 0.6], "kind": "meal", "model": ["plate"]},
+    "ham": {"display": "Ham", "food": [5, 0.3], "kind": "meal", "model": ["plate"]},
+    "smoked_ham": {"display": "Smoked Ham", "food": [14, 0.8], "kind": "meal", "model": ["plate"]},
+    "barbecue_stick": {"display": "Barbecue Stick", "food": [7, 0.8], "kind": "treat", "model": ["plate"]},
+    "corn_dog": {"display": "Corn Dog", "food": [8, 0.8], "kind": "treat", "model": ["plate"]},
+    "classic_corn_dog": {"display": "Classic Corn Dog", "food": [10, 0.8], "kind": "treat", "model": ["plate"]},
     # Sweets.
-    "honey_cookie": {"display": "Honey Cookie", "food": [2, 0.2], "kind": "meal", "model": ["flat"]},
-    "sweet_berry_cookie": {"display": "Sweet Berry Cookie", "food": [2, 0.2], "kind": "meal", "model": ["flat"]},
-    "caramel_popcorn": {"display": "Caramel Popcorn", "food": [6, 0.5], "kind": "meal", "model": ["flat"]},
-    "corn_popsicle": {"display": "Corn Popsicle", "food": [3, 0.4], "kind": "treat", "model": ["flat"]},
-    "melon_popsicle": {"display": "Melon Popsicle", "food": [3, 0.4], "kind": "treat", "model": ["flat"]},
+    "honey_cookie": {"display": "Honey Cookie", "food": [2, 0.2], "kind": "meal", "model": ["saucer"]},
+    "sweet_berry_cookie": {"display": "Sweet Berry Cookie", "food": [2, 0.2], "kind": "meal", "model": ["saucer"]},
+    "caramel_popcorn": {"display": "Caramel Popcorn", "food": [6, 0.5], "kind": "meal", "model": ["box"]},
+    "corn_popsicle": {"display": "Corn Popsicle", "food": [3, 0.4], "kind": "treat", "model": ["plate"]},
+    "melon_popsicle": {"display": "Melon Popsicle", "food": [3, 0.4], "kind": "treat", "model": ["plate"]},
     # Corn: on the cob, bread, tortillas and chips.
-    "boiled_corn": {"display": "Boiled Corn", "food": [5, 0.6], "kind": "cob", "compost": "medium_high", "model": ["flat"]},
-    "cornbread": {"display": "Cornbread", "food": [6, 0.6], "kind": "meal", "model": ["flat"]},
-    "tortilla": {"display": "Tortilla", "food": [2, 0.4], "kind": "meal", "model": ["flat"]},
-    "tortilla_chip": {"display": "Tortilla Chip", "food": [1, 0.3], "kind": "meal", "model": ["flat"]},
+    "boiled_corn": {"display": "Boiled Corn", "food": [5, 0.6], "kind": "cob", "compost": "medium_high", "model": ["plate"]},
+    "cornbread": {"display": "Cornbread", "food": [6, 0.6], "kind": "meal", "model": ["plate"]},
+    "tortilla": {"display": "Tortilla", "food": [2, 0.4], "kind": "meal", "model": ["plate"]},
+    "tortilla_chip": {"display": "Tortilla Chip", "food": [1, 0.3], "kind": "meal", "model": ["plate"]},
     # Ingredients.
     "wheat_dough": {"display": "Wheat Dough", "kind": "plain", "compost": "medium"},
     "raw_pasta": {"display": "Raw Pasta", "kind": "plain", "compost": "medium"},
@@ -95,8 +93,8 @@ DISHES = {
     "tortilla_raw": {"display": "Raw Tortilla", "kind": "plain", "compost": "medium"},
     "corncob": {"display": "Corncob", "kind": "plain", "compost": "low"},
     # Feed for pets.
-    "dog_food": {"display": "Dog Food", "kind": "pet", "model": ["bowl", {"heap": 1}]},
-    "horse_feed": {"display": "Horse Feed", "kind": "pet", "model": ["flat"]},
+    "dog_food": {"display": "Dog Food", "kind": "pet", "model": ["bowl"]},
+    "horse_feed": {"display": "Horse Feed", "kind": "pet", "model": ["bowl"]},
 }
 
 # What pet food does, fed by its tamed animal's owner (wolf) or rider-tamer (horse): health restored and effects (seconds).
@@ -108,8 +106,8 @@ PETS = {
 # Foods Jugcraft already had that now wear the owner's art (item texture -> library name), and are set down like the rest.
 RESTYLED = {"onion_soup": "onion_soup", "vegetable_soup": "vegetable_soup", "pumpkin_soup": "pumpkin_soup",
             "cabbage_rolls": "cabbage_rolls", "roasted_corn": "grilled_corn", "mulled_cider": "apple_cider"}
-RESTYLED_MODELS = {"onion_soup": ["bowl"], "vegetable_soup": ["bowl"], "pumpkin_soup": ["bowl"], "cabbage_rolls": ["flat"],
-                   "roasted_corn": ["flat"], "mulled_cider": ["stand"], "popcorn": ["box"]}
+RESTYLED_MODELS = {"onion_soup": ["bowl"], "vegetable_soup": ["bowl"], "pumpkin_soup": ["bowl"], "cabbage_rolls": ["plate"],
+                   "roasted_corn": ["plate"], "mulled_cider": ["tankard"], "popcorn": ["box"]}
 # Roasted Corn now gives its cob back too.
 COB_FOODS = ["roasted_corn", "boiled_corn"]
 COB = "corncob"

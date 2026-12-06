@@ -22,6 +22,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * <li>{@code town place}: build the town round where they stand, in a world that has none (an existing world, or one
  * made before the town existed);</li>
  * <li>{@code town theme <name|auto>}: hold a decor theme (or follow the calendar again) until the server stops;</li>
+ * <li>{@code town fir preview}: inspect the main square Christmas tree. Only a server owner can use
+ * {@code town fir apply} to overwrite ordinary edits in its footprint.</li>
  * <li>{@code jugs give <player> <amount>} and {@code jugs take <player> <amount>}.</li>
  * </ul>
  */
@@ -38,6 +40,11 @@ public final class TownCommand {
 		dispatcher.register(Commands.literal("jugcraft")
 				.then(Commands.literal("town")
 						.then(WesternDistrict.command())
+                        .then(Commands.literal("fir").requires(TownCommand::isOperator)
+                            .executes(c -> repairFir(c.getSource(), false))
+                            .then(Commands.literal("preview").executes(c -> repairFir(c.getSource(), false)))
+                            .then(Commands.literal("apply").requires(s -> Commands.LEVEL_OWNERS.check(s.permissions()))
+                                .executes(c -> repairFir(c.getSource(), true))))
                         .then(Commands.literal("apartments").requires(TownCommand::isOperator)
                             .executes(c -> InnerApartments.command(c.getSource(),false))
                             .then(Commands.literal("apply").executes(c -> InnerApartments.command(c.getSource(),true))))
@@ -136,6 +143,16 @@ public final class TownCommand {
 		source.sendSuccess(() -> Component.translatable("command.jugcraft.town.placed"), true);
 		return 1;
 	}
+
+    private static int repairFir(CommandSourceStack source, boolean apply) {
+        var result = TownDecor.repairFir(source.getServer().overworld(), apply);
+        if (!result.success()) {
+            source.sendFailure(Component.literal(result.message()));
+            return 0;
+        }
+        source.sendSuccess(() -> Component.literal(result.message()), apply);
+        return 1;
+    }
 
     private static int decorPreview(CommandContext<CommandSourceStack> context) {
         String theme = StringArgumentType.getString(context, "theme");

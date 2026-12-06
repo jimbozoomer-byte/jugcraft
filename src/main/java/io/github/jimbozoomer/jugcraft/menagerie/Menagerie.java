@@ -52,7 +52,7 @@ public final class Menagerie {
             if(in==null)throw new IllegalStateException("Missing menagerie catalog");
             root=JsonParser.parseReader(new InputStreamReader(in,StandardCharsets.UTF_8)).getAsJsonObject();
         }catch(IOException e){throw new IllegalStateException(e);}
-        for(String collection:List.of("grove","fable","companion","ecology","mutant","beast","landscape","cavern","rotten"))try(var in=Menagerie.class.getResourceAsStream("/jugcraft/menagerie/"+collection+".json")){
+        for(String collection:List.of("grove","fable","companion","ecology","mutant","beast","landscape","cavern","rotten","hollow"))try(var in=Menagerie.class.getResourceAsStream("/jugcraft/menagerie/"+collection+".json")){
             if(in!=null){var extra=JsonParser.parseReader(new InputStreamReader(in,StandardCharsets.UTF_8)).getAsJsonObject();
                 root.getAsJsonArray("species").addAll(extra.getAsJsonArray("species"));root.getAsJsonArray("sounds").addAll(extra.getAsJsonArray("sounds"));}
         }catch(IOException e){throw new IllegalStateException(e);}
@@ -61,10 +61,11 @@ public final class Menagerie {
             var s=gson.fromJson(value,Species.class);SPECIES.put(s.id(),s);
             var key=ResourceKey.create(Registries.ENTITY_TYPE,Jugcraft.id(s.id()));
             MobCategory category=s.mood().equals("hostile")?MobCategory.MONSTER:s.aquatic()?MobCategory.WATER_CREATURE:s.flying()&&!s.mount()?MobCategory.AMBIENT:MobCategory.CREATURE;
-            var builder=EntityType.Builder.<MenagerieAnimal>of((t,l)->s.id().startsWith("rotten_")?new RottenCreatures.Undead(t,l,s):s.id().startsWith("cavern_")?Caverns.create(t,l,s):s.id().startsWith("beast_")?Beasts.create(t,l,s):s.id().startsWith("mutant_")?Mutations.create(t,l,s):s.mood().equals("hostile")?new FableCreatures.Hostile(t,l,s):new MenagerieAnimal(t,l,s),category).sized(s.width(),s.height()).eyeHeight(s.height()*.8F).clientTrackingRange(10);
+            var builder=EntityType.Builder.<MenagerieAnimal>of((t,l)->s.id().equals(AuroraHart.ID)?new AuroraHart(t,l,s):s.id().startsWith("rotten_")?new RottenCreatures.Undead(t,l,s):s.id().startsWith("cavern_")?Caverns.create(t,l,s):s.id().startsWith("beast_")?Beasts.create(t,l,s):s.id().startsWith("mutant_")?Mutations.create(t,l,s):s.mood().equals("hostile")?new FableCreatures.Hostile(t,l,s):new MenagerieAnimal(t,l,s),category).sized(s.width(),s.height()).eyeHeight(s.height()*.8F).clientTrackingRange(10);
             if(s.id().equals("grove_cindershell")||s.id().equals("mount_firebird")||s.id().equals("rotten_burned")||s.id().equals("rotten_immortal"))builder.fireImmune();
             var type=Registry.register(BuiltInRegistries.ENTITY_TYPE,key,builder.build(key));
-            TYPES.put(s.id(),type);FabricDefaultAttributeRegistry.register(type,s.id().startsWith("rotten_")?RottenCreatures.attributes(s):MenagerieAnimal.attributes(s));
+            TYPES.put(s.id(),type);FabricDefaultAttributeRegistry.register(type,s.id().equals(AuroraHart.ID)?AuroraHart.hartAttributes(s):s.id().startsWith("rotten_")?RottenCreatures.attributes(s):MenagerieAnimal.attributes(s));
+            if (s.habitat().equals("reward")) continue;
             SpawnPlacements.register(type,LavaSwimming.species(s)?SpawnPlacementTypes.NO_RESTRICTIONS:s.aquatic()?SpawnPlacementTypes.IN_WATER:SpawnPlacementTypes.ON_GROUND,Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (t,l,reason,p,r)->(LavaSwimming.species(s)?LavaSwimming.fluid(s,l.getFluidState(p))&&LavaSwimming.fluid(s,l.getFluidState(p.below())):s.aquatic()?l.getFluidState(p).is(Fluids.WATER)&&l.getFluidState(p.below()).is(Fluids.WATER):Mob.checkMobSpawnRules(t,l,reason,p,r)&&l.getBlockState(p.below()).isSolidRender())&&(!Set.of("deep_ocean","cave").contains(s.habitat())||p.getY()<45)&&(!s.mood().equals("hostile")||l.getDifficulty()!=net.minecraft.world.Difficulty.PEACEFUL&&l.getMaxLocalRawBrightness(p)<=7)&&(!s.habitat().equals("storm")||l.getLevel().isThundering()&&l.canSeeSky(p))&&(!s.id().equals("fable_scarecrow")||!FableCreatures.spawnWarded(l,p)));
             BiomeModifications.addSpawn(c->habitat(c,s),category,type,s.habitat().equals("storm")?1:s.mount()?1:s.width()>1.5?2:5,1,s.habitat().equals("storm")?1:s.mount()?1:s.small()?3:2);
@@ -108,7 +109,7 @@ public final class Menagerie {
         if(s.habitat().equals("end"))return c.hasTag(BiomeTags.IS_END)||landscape(c,"end");
         // The landscape collection has none of vanilla's biome tags: its habitats are its own (tools/landscape_habitats.py).
         if(landscape(c,"overworld"))return switch(s.habitat()){
-            case "summoned","mushroom"->false;
+            case "summoned","mushroom","reward"->false;
             case "storm","cave"->!landscape(c,"ocean");
             case "snowy"->c.getBiome().getBaseTemperature()<.15F&&!landscape(c,"ocean");
             case "beach"->landscape(c,"beach")||s.aquatic()&&landscape(c,"ocean");
@@ -116,7 +117,7 @@ public final class Menagerie {
         };
         if(!c.hasTag(BiomeTags.IS_OVERWORLD))return false;
         return switch(s.habitat()){
-            case "summoned"->false;
+            case "summoned","reward"->false;
             case "storm"->!c.hasTag(BiomeTags.IS_OCEAN)&&!biome.contains("mushroom");
             case "mushroom"->biome.equals("mushroom_fields");
             case "ocean"->c.hasTag(BiomeTags.IS_OCEAN);case "deep_ocean"->c.hasTag(BiomeTags.IS_DEEP_OCEAN);

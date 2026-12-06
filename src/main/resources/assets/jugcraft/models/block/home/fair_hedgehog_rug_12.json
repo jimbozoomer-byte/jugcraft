@@ -1,0 +1,78 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "fair_hedgehog_rug_12": "jugcraft:block/home/fair_hedgehog_rug_12",
+    "wine": "jugcraft:block/home/wine",
+    "particle": "jugcraft:block/home/walnut"
+  },
+  "elements": [
+    {
+      "from": [
+        0.0,
+        0,
+        0.0
+      ],
+      "to": [
+        16.0,
+        1,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wine",
+          "uv": [
+            0.0,
+            15,
+            16.0,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#wine",
+          "uv": [
+            0.0,
+            15,
+            16.0,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#wine",
+          "uv": [
+            0.0,
+            15,
+            16.0,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#wine",
+          "uv": [
+            0.0,
+            15,
+            16.0,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#fair_hedgehog_rug_12",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#wine",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        }
+      }
+    }
+  ]
+}

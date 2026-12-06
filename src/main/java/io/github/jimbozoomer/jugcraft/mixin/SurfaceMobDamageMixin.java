@@ -49,6 +49,6 @@ public abstract class SurfaceMobDamageMixin {
         double distance = Math.sqrt(SurfaceHostiles.distanceToSpawnSquared(level, pos));
         double outskirts = Math.clamp((distance - SurfaceHostiles.SPAWN_RADIUS)
                 / (SurfaceHostiles.OUTSKIRTS_RADIUS - SurfaceHostiles.SPAWN_RADIUS), 0.0, 1.0);
-        return (float) (damage * (0.50 + 0.25 * outskirts));
+        return (float) (damage * (0.35 + 0.20 * outskirts));
     }
 }

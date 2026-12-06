@@ -77,6 +77,7 @@ public final class JugcraftConcordance {
 	/** Stratawrighting's specimens: stone and raw Thallite, also Assay's raw matter (tools/concordance_strata.py). */
 	public static final TagKey<Item> STRATA_SPECIMENS = TagKey.create(Registries.ITEM, Jugcraft.id("strata_specimens"));
 	/** What casts Concordance invocations from the main hand. */
+	public static final TagKey<Item> NOUVEAU_INSTRUMENTS = TagKey.create(Registries.ITEM, Jugcraft.id("concordance/instrument"));
 	public static final TagKey<Item> INSTRUMENTS = TagKey.create(Registries.ITEM, Jugcraft.id("concordance_instruments"));
 
 	/** The Radiance in a Kindled Lantern. */

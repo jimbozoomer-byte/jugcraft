@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "concordance"
+    }
+  ],
+  "ingredients": [
+    "jugcraft:starfall_glass",
+    "minecraft:lantern",
+    "minecraft:purple_dye"
+  ],
+  "result": {
+    "id": "jugcraft:starfall_lamp_violet",
+    "count": 2
+  }
+}

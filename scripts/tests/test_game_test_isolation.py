@@ -18,6 +18,8 @@ TEST_PACKAGE = GAMETEST / "io/github/jimbozoomer/jugcraft/test"
 OWN_PLAYER_LIFETIME = {
     # The harness itself: it joins survivors and rejoins identities, and tracks them.
     "TestPlayers.java": "the fixture harness",
+    # Private client world. Mira must leave and reconnect during the same review.
+    "TitleReturnReview.java": "client title persistence test with explicit TestPlayers.leave",
     # The opt-in Concordance load cards measure what their one player is sent; each runs alone in its own server.
     "ConcordanceWorkshopLoadGameTests.java": "opt-in load card, alone in its own server",
     "ConcordancePactHallLoadGameTests.java": "opt-in load card, alone in its own server",
@@ -65,6 +67,14 @@ class DirectJoinFixturesAreTracked(unittest.TestCase):
                     untracked.append(f"{path.relative_to(ROOT)}:{line}")
         self.assertEqual(untracked, [], "A fixture that joins a player itself must hand it to TestPlayers.track right "
                          "after placeNewPlayer, so it leaves (and its transport closes) when its test ends")
+
+    def test_title_review_disconnects_before_and_after_rejoining(self):
+        # This private client review has no server GameTestHelper to own the player.
+        text=(TEST_PACKAGE / 'TitleReturnReview.java').read_text(encoding='utf-8')
+        self.assertIn('implements FabricClientGameTest',text)
+        actions=re.findall(r'join\(server,(?:true|false)\)|TestPlayers\.leave\(',text)
+        self.assertEqual(actions,['join(server,false)','TestPlayers.leave(',
+                                  'join(server,true)','TestPlayers.leave('])
 
     def test_known_direct_join_helpers_are_covered(self):
         # The helpers about 180 server tests share; each was left in the game for the whole run before 12 November 2026.

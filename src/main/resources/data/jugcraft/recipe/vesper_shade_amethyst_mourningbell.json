@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "jugcraft:amethyst_mourningbell",
+    "minecraft:glass",
+    "minecraft:glowstone_dust",
+    "minecraft:copper_ingot"
+  ],
+  "result": {
+    "id": "jugcraft:vesper_shade_amethyst_mourningbell",
+    "count": 1
+  }
+}

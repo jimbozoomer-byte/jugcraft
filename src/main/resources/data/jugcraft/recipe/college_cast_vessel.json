@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:chiseled_deepslate",
+    "minecraft:copper_nugget",
+    "minecraft:glass_bottle"
+  ],
+  "result": {
+    "id": "jugcraft:college_cast_vessel",
+    "count": 1
+  }
+}

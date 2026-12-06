@@ -85,16 +85,24 @@ public record TrackPoint(BlockPos rail, Direction from, Direction to, double t) 
 
 	/** Where this point is, or the rail's middle if the rail is gone. */
 	public Vec3 position(BlockGetter level) {
-		Ends ends = ends(level.getBlockState(rail));
+		BlockState state = level.getBlockState(rail);
+		Ends ends = ends(state);
 		if (ends == null || !ends.has(from) || !ends.has(to)) {
 			return Vec3.atBottomCenterOf(rail).add(0, RAIL_TOP, 0);
 		}
+		if (state.getBlock() instanceof SweepingRail) return SweepingRail.sample(state, this, false);
 		return end(rail, ends, from).lerp(end(rail, ends, to), t);
+	}
+
+	double length(BlockState state, Ends ends) {
+		return state.getBlock() instanceof SweepingRail ? SweepingRail.length(state)
+				: end(rail, ends, from).distanceTo(end(rail, ends, to));
 	}
 
 	/** Whether the rail is still there, still running between this point's ends. */
 	public boolean valid(BlockGetter level) {
-		Ends ends = ends(level.getBlockState(rail));
+		BlockState state = level.getBlockState(rail);
+		Ends ends = ends(state);
 		return ends != null && ends.has(from) && ends.has(to) && from != to;
 	}
 
@@ -105,10 +113,12 @@ public record TrackPoint(BlockPos rail, Direction from, Direction to, double t) 
 
 	/** The way the line runs here, a unit vector (forwards). */
 	public Vec3 heading(BlockGetter level) {
-		Ends ends = ends(level.getBlockState(rail));
+		BlockState state = level.getBlockState(rail);
+		Ends ends = ends(state);
 		if (ends == null || !ends.has(from) || !ends.has(to)) {
 			return new Vec3(to.getStepX(), 0, to.getStepZ());
 		}
+		if (state.getBlock() instanceof SweepingRail) return SweepingRail.sample(state, this, true);
 		return end(rail, ends, to).subtract(end(rail, ends, from)).normalize();
 	}
 
@@ -124,17 +134,18 @@ public record TrackPoint(BlockPos rail, Direction from, Direction to, double t) 
 		double left = distance;
 		TrackPoint at = this;
 		for (int guard = 0; guard < 256; guard++) {
-			Ends ends = ends(level.getBlockState(at.rail));
+			BlockState state = level.getBlockState(at.rail);
+			Ends ends = ends(state);
 			if (ends == null || !ends.has(at.from) || !ends.has(at.to)) {
 				return new Move(at, distance - left, true);
 			}
-			double length = end(at.rail, ends, at.from).distanceTo(end(at.rail, ends, at.to));
+			double length = at.length(state, ends);
 			double room = (1.0 - at.t) * length;
 			if (left <= room) {
 				return new Move(new TrackPoint(at.rail, at.from, at.to, at.t + left / length), distance, false);
 			}
 			left -= room;
-			TrackPoint next = next(level, at.rail, at.to, ends.rise(at.to));
+			TrackPoint next = next(level, at.rail, at.to, ends.rise(at.to), state);
 			if (next == null) {
 				return new Move(new TrackPoint(at.rail, at.from, at.to, 1.0), distance - left, true);
 			}
@@ -147,13 +158,20 @@ public record TrackPoint(BlockPos rail, Direction from, Direction to, double t) 
 	 * The rail the line runs on to past {@code rail}'s {@code exit} end ({@code rise} high), entered from that side: level
 	 * with the exit (a flat join, or a slope starting up), or a block below it (a slope running down from there).
 	 */
-	static @Nullable TrackPoint next(BlockGetter level, BlockPos rail, Direction exit, int rise) {
+	static @Nullable TrackPoint next(BlockGetter level, BlockPos rail, Direction exit, int rise, BlockState current) {
 		BlockPos ahead = rail.relative(exit).above(rise);
 		Direction back = exit.getOpposite();
 		for (BlockPos candidate : List.of(ahead, ahead.below())) {
-			Ends ends = ends(level.getBlockState(candidate));
+			BlockState other = level.getBlockState(candidate);
+			Ends ends = ends(other);
 			if (ends != null && ends.has(back) && ends.rise(back) == ahead.getY() - candidate.getY()) {
-				return new TrackPoint(candidate, back, ends.other(back), 0.0);
+				var next = new TrackPoint(candidate, back, ends.other(back), 0.0);
+				if (current.getBlock() instanceof SweepingRail || other.getBlock() instanceof SweepingRail) {
+					var first = new TrackPoint(rail, ends(current).other(exit), exit, 1.0);
+					// A missing middle piece cannot be bridged with an ordinary corner whose edge misses the arc.
+					if (first.position(level).distanceToSqr(next.position(level)) > 1e-10) return null;
+				}
+				return next;
 			}
 		}
 		return null;
@@ -164,7 +182,8 @@ public record TrackPoint(BlockPos rail, Direction from, Direction to, double t) 
 	 * horizontal direction); null if there is no rail there.
 	 */
 	public static @Nullable TrackPoint onRail(BlockGetter level, BlockPos rail, Vec3 look) {
-		Ends ends = ends(level.getBlockState(rail));
+		BlockState state = level.getBlockState(rail);
+		Ends ends = ends(state);
 		if (ends == null) {
 			return null;
 		}

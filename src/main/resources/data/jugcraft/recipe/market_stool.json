@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:spruce_slab",
+    "minecraft:pink_wool",
+    "minecraft:gold_nugget"
+  ],
+  "result": {
+    "id": "jugcraft:market_stool",
+    "count": 1
+  }
+}

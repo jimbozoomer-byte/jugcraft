@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:white_wool",
+    "minecraft:string",
+    "minecraft:brown_wool",
+    "minecraft:red_dye",
+    "minecraft:oak_button"
+  ],
+  "result": {
+    "id": "jugcraft:fair_sheep",
+    "count": 1
+  }
+}

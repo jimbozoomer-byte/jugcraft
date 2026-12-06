@@ -1,0 +1,84 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "tower": "jugcraft:block/meridian/tower",
+    "bronze": "jugcraft:block/home/bronze",
+    "particle": "jugcraft:block/home/bronze"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tower",
+          "uv": [
+            10.666666666666666,
+            5.333333333333333,
+            16.0,
+            10.666666666666666
+          ],
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#tower",
+          "uv": [
+            0.0,
+            5.333333333333333,
+            5.333333333333333,
+            10.666666666666666
+          ],
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#bronze",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#bronze",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "cullface": "east"
+        },
+        "up": {
+          "texture": "#bronze",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#bronze",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}

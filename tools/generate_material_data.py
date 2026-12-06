@@ -591,6 +591,7 @@ def write_alternate_pack(lang):
     style = model_writer.alternate_style()
     pack = PACKS / model_writer.PACK_ID
     model_writer.WRITERS[style](pack / "assets" / MOD, MACHINES, PARTS, FLUID_BLOCKS)
+    write(pack / "assets" / MOD / "machine_style.json", dict(detailed=style == "steampunk"))
     write(pack / "pack.mcmeta", model_writer.pack_metadata(style))
     lang[f"pack.{MOD}.{model_writer.PACK_ID}"] = f"Jugcraft: {model_writer.STYLE_NAMES[style]}"
 
@@ -602,9 +603,13 @@ def machine_assets(lang):
         lang[f"container.{MOD}.{machine}"] = info["display"]
     for part, display in PARTS.items():
         lang[f"block.{MOD}.{part}"] = display
+    import stock_relay
+    lang[f"block.{MOD}.stock_relay"] = "Stock Relay"
+    stock_relay.generate(write, ASSETS, RES / "data/jugcraft")
     for block, info in FLUID_BLOCKS.items():
         lang[f"block.{MOD}.{block}"] = info["display"]
     model_writer.WRITERS[model_writer.DEFAULT_STYLE](ASSETS, MACHINES, PARTS, FLUID_BLOCKS)
+    write(ASSETS / "machine_style.json", dict(detailed=model_writer.DEFAULT_STYLE == "steampunk"))
     write_alternate_pack(lang)
 
     import pipe_models
@@ -947,6 +952,8 @@ def machine_recipe_files(out):
                 name = recipe["input"].split(":")[1]
                 data["ingredient"] = recipe["input"]
             data["result"] = {"id": recipe["output"], "count": recipe["count"]}
+            if recipe.get("input_count", 1) != 1:
+                data["input_count"] = recipe["input_count"]
             data["time"] = recipe["ticks"]
             if recipe.get("byproducts"):
                 data["byproducts"] = []
@@ -1129,13 +1136,15 @@ def pixel_hollows_assets(lang):
     for event, subtitle in ph.SUBTITLES.items():
         lang[f"subtitles.{MOD}.{event}"] = subtitle
     import choir_sounds
+    import santa_flight
+    lang.update(santa_flight.LANG)
     import diesel_sounds
     import drone_sounds
     import nuclear
     import concordance
     import guns
     # The diesel generators' start, run and stop, and the Geiger counter's clicks (made in game, GeigerSound.java).
-    write(ASSETS / "sounds.json", {**drone_sounds.SOUNDS, **ph.SOUNDS, **choir_sounds.SOUNDS, **diesel_sounds.SOUNDS,
+    write(ASSETS / "sounds.json", {**santa_flight.SOUNDS, **drone_sounds.SOUNDS, **ph.SOUNDS, **choir_sounds.SOUNDS, **diesel_sounds.SOUNDS,
                                    **nuclear.sound_events(), **concordance.sounds(), **guns.SOUNDS})
 
 
@@ -2029,6 +2038,8 @@ def main():
     # Separately authored importers also contribute to these shared resources;
     # preserve their enumerated additions after the final tag and atlas writers.
     owner_resource_patches.apply(phase='final')
+    import winter_furniture
+    winter_furniture.couch_ends(ASSETS)
     # Finished pharmacy maps own only their named items after the final shared model passes.
     import pharmacy_item_art
     pharmacy_item_art.write_all(write, ASSETS)
@@ -2048,10 +2059,55 @@ def main():
     christmas_candy_bowl.models(write, ASSETS)
     import coquette_decor
     coquette_decor.generate(write, ASSETS, RES / "data/jugcraft")
+    import home_interiors
+    home_interiors.generate(write, ASSETS, RES / "data/jugcraft")
     import christmas_guard_art
     import christmas_guard_data
     christmas_guard_art.models(write, ASSETS)
     christmas_guard_data.generate(write, ASSETS, RES / "data/jugcraft")
+    import meridian_data
+    meridian_data.generate(write, ASSETS, RES / "data/jugcraft")
+    import reverie_workshop
+    reverie_workshop.generate(write, ASSETS, RES / "data/jugcraft")
+    import bluebell_data
+    bluebell_data.generate(write, ASSETS, RES / "data/jugcraft")
+    import ice_skiffs
+    ice_skiffs.generate(write, ASSETS, RES / "data/jugcraft")
+    import krampus_data
+    krampus_data.generate(write, ASSETS, RES / "data/jugcraft")
+    import civic_studies
+    civic_studies.generate(write, ASSETS, RES / "data/jugcraft")
+    import merchant_yard
+    merchant_yard.generate(write, ASSETS, RES / "data/jugcraft")
+    import looking_glass
+    looking_glass.generate(write, ASSETS, RES / "data/jugcraft")
+    import blackpine_atlas
+    blackpine_atlas.generate(write, ASSETS, RES / "data/jugcraft")
+    import field_journal
+    field_journal.generate(write, ASSETS, RES / "data/jugcraft")
+    import winter_fair
+    winter_fair.generate(write, ASSETS, RES / "data/jugcraft")
+    import builders_yard
+    builders_yard.generate(write, ASSETS, RES / "data/jugcraft")
+    import railway_station
+    railway_station.generate(write, ASSETS, RES / "data/jugcraft")
+    import sweeping_rail
+    sweeping_rail.generate(write, ASSETS, RES / "data/jugcraft")
+    import starfall
+    starfall.generate(write, ASSETS, RES / "data/jugcraft")
+    import tideworks
+    tideworks.generate(write, ASSETS, RES / "data/jugcraft")
+    import winter_shops
+    winter_shops.generate(write, ASSETS, RES / "data/jugcraft")
+    import ice_circuit
+    ice_circuit.generate(write, ASSETS, RES / "data/jugcraft")
+    import bulk_furnaces
+    bulk_furnaces.integrate(write, ASSETS, RES / "data/jugcraft")
+    # Imported food names can arrive after the serving models are built.
+    langpath = ASSETS / "lang/en_us.json"
+    labels = json.loads(langpath.read_bytes())
+    food_servings.serving_names(labels, json.loads((food_servings.ROOT / "tools/food_servings_catalog.json").read_bytes()))
+    food_servings.write(langpath, labels)
     from generated_resource_cleanup import prune
     prune(RES, previous, WRITTEN_RESOURCES)
     # Include finished server recipes after removing obsolete generated recipes.

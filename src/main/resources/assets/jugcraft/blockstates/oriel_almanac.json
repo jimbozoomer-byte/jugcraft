@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/home/oriel_almanac"
+    },
+    "facing=east": {
+      "model": "jugcraft:block/home/oriel_almanac",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/home/oriel_almanac",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/home/oriel_almanac",
+      "y": 270
+    }
+  }
+}

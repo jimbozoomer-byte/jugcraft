@@ -1,6 +1,8 @@
 package io.github.jimbozoomer.jugcraft.test;
 
 import com.google.gson.JsonElement;
+import io.github.jimbozoomer.jugcraft.menagerie.Menagerie;
+import net.minecraft.world.entity.EntitySpawnReason;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
@@ -21,6 +23,16 @@ public final class ImportedModelAtlasClientTests implements FabricClientGameTest
         c.runOnClient(mc -> {
             verifyInheritedMaterials();
             var resources = mc.getResourceManager();
+            for (var species : Menagerie.SPECIES.values()) {
+                if (!species.id().startsWith("wildlife_")) continue; // Other collections also use non-Gecko renderers.
+                for (var variant : species.variants()) {
+                    for (String mesh : new String[]{variant.model(), variant.babyModel()}) {
+                        if (mesh == null || mesh.isEmpty()) continue;
+                        var id = Identifier.parse("jugcraft:geckolib/models/entity/menagerie/" + mesh + ".geo.json");
+                        if (resources.getResource(id).isEmpty()) throw new AssertionError("Missing animal mesh " + id);
+                    }
+                }
+            }
             var blocks = mc.getAtlasManager().getAtlasOrThrow(AtlasIds.BLOCKS);
             var items = mc.getAtlasManager().getAtlasOrThrow(AtlasIds.ITEMS);
             var definitions = new HashMap<Identifier, ModelDefinition>();
@@ -140,6 +152,64 @@ public final class ImportedModelAtlasClientTests implements FabricClientGameTest
                 });
                 c.waitTicks(15);c.takeScreenshot("nov1_original_art_gallery_"+(start/54));
                 c.runOnClient(mc->mc.player.closeContainer());
+            }
+            if (Boolean.getBoolean("jugcraft.recoveryPhotos")) {
+                var server = world.getServer();
+                var pos = c.computeOnClient(mc -> mc.player.blockPosition().above(16));
+                int x = pos.getX(), y = pos.getY(), z = pos.getZ();
+                server.runCommand("gamemode spectator @p");
+                server.runCommand("time set noon");
+                server.runCommand("weather clear");
+                c.getInput().pressKey(com.mojang.blaze3d.platform.InputConstants.KEY_F1);
+                server.runCommand("fill %d %d %d %d %d %d minecraft:smooth_sandstone"
+                    .formatted(x-7,y-1,z-4,x+7,y-1,z+6));
+                server.runCommand("setblock %d %d %d minecraft:spruce_planks".formatted(x+2,y,z-3));
+                String[] furniture = {"oak_chair","spruce_sofa","oak_grandfather_clock[part=bottom]",
+                    "oak_wall_clock[facing=south]","telescope[facing=south]"};
+                for (int i=0; i<furniture.length; i++)
+                    server.runCommand("setblock %d %d %d jugcraft:homeworks_%s".formatted(x-4+i*2,y,z-2,furniture[i]));
+                server.runCommand("setblock %d %d %d jugcraft:homeworks_oak_grandfather_clock[part=middle]".formatted(x,y+1,z-2));
+                server.runCommand("setblock %d %d %d jugcraft:homeworks_oak_grandfather_clock[part=top]".formatted(x,y+2,z-2));
+                String[] cables = {"copper", "insulated_copper", "glass", "insulated_iron", "gold"};
+                int[] colors = {0,4,15,6,0};
+                for (int i=0; i<cables.length; i++) {
+                    String block = cables[i];
+                    String dye = colors[i]==0 ? "" : "[color=" + colors[i] + "]";
+                    server.runCommand("fill %d %d %d %d %d %d jugcraft:jimta_%s_cable%s"
+                        .formatted(x-4+2*i,y,z,x-4+2*i,y,z+3,block,dye));
+                }
+                TabletopDrinkClientGameTests.photograph(c,world,x+3.5,y+3,z+7,x+.5,y+.6,z+1,"recovered_cables");
+                server.runCommand("fill %d %d %d %d %d %d air".formatted(x-6,y,z-3,x+6,y+4,z+4));
+                server.runOnServer(s -> {
+                    var level = s.getPlayerList().getPlayers().getFirst().level();
+                    int i=0;
+                    for (String id : java.util.List.of("alligator", "capybara", "zebra")) {
+                        var young = Menagerie.TYPES.get("wildlife_"+id).create(level, EntitySpawnReason.COMMAND);
+                        young.setAge(-24000);
+                        young.setNoAi(true);
+                        young.snapTo(x-1.5+2*i++, y, z+.5, -25, 0);
+                        level.addFreshEntity(young);
+                    }
+                });
+                TabletopDrinkClientGameTests.photograph(c,world,x+.5,y+.3,z+4,x+.5,y+.4,z+.5,"recovered_wildlife");
+
+                // Face the opposite end of the platform for the reported machine and held-item checks.
+                String[] blocks = {"inscriber","drive","quantum_ring","quantum_link","spellbooks_portal_frame"};
+                for (int i=0; i<blocks.length; i++)
+                    server.runCommand("setblock %d %d %d jugcraft:jimta_%s".formatted(x+2-i,y,z+5,blocks[i]));
+                TabletopDrinkClientGameTests.photograph(c,world,x+.5,y+.5,z+1.8,x+.5,y+.5,z+5.5,"reported_blocks");
+                server.runCommand("tp @p %d %d %d 0 16".formatted(x,y,z+2));
+                server.runCommand("gamemode creative @p");
+                c.getInput().pressKey(com.mojang.blaze3d.platform.InputConstants.KEY_F1);
+                for (String name : java.util.List.of("certus_quartz_crystal", "engineering_processor_press",
+                        "calculation_processor_press", "printed_silicon", "blue_lumen_paint_ball", "quantum_link",
+                        "item_storage_cell_1k", "fluid_storage_cell_1k", "color_applicator", "annihilation_core",
+                        "formation_core", "crafting_card", "spellbooks_portal_frame", "spellbooks_blaze_spell_book",
+                        "insulated_copper_cable")) {
+                    server.runCommand("item replace entity @p weapon.mainhand with jugcraft:jimta_" + name);
+                    c.waitTicks(12);
+                    c.takeScreenshot("held_" + name);
+                }
             }
         }
     }

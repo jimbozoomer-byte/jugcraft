@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "SMS",
+    " P "
+  ],
+  "key": {
+    "A": "minecraft:dark_oak_log",
+    "M": "minecraft:torch",
+    "S": "minecraft:stick",
+    "P": "#minecraft:planks"
+  },
+  "result": {
+    "id": "jugcraft:vanity_walnut_sconce"
+  }
+}

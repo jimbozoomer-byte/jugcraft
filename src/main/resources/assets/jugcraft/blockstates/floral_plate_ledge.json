@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/home/floral_plate_ledge"
+    },
+    "facing=east": {
+      "model": "jugcraft:block/home/floral_plate_ledge",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/home/floral_plate_ledge",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/home/floral_plate_ledge",
+      "y": 270
+    }
+  }
+}

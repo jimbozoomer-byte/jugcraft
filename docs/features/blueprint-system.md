@@ -4,6 +4,7 @@ Status: first slice implemented on the drone branch; the full design is proposal
 Owner: Narvisius
 
 ## Player experience
+- See [Merchant Yard](merchant-yard.md) for the four player shops, public pavilion and single-claim alignment command.
 - **Craft a Blueprint Table** (3 paper, 4 planks, 1 copper ingot) and right-click it.
   - It is a drafting station two blocks wide (an MBS placed by one item, like a bed; it needs the block to your right free): steel trestle legs, a tilted drawing board with a blueprint taped on, a drafting arm and scales, a pencil ledge, a shelf of drawings and rolled plans, and a swing-arm lamp. Breaking either half breaks the whole table and drops it once.
   - The screen is a drafting sheet on a steel board, with folder tabs (below). The left is the drawing register; the selected blueprint turns slowly in the middle (drawn in blueprint blue with white ink, one turn every 14 seconds) over a dimension line, with its bill of materials and a title block (title, type, block count, source) on the right. The red **PRINT** stamp gives you the blueprint for free.

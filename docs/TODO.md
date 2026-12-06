@@ -1,8 +1,178 @@
 # Jugcraft TODO
 
+## December 5 — Daylight play review
+
+The [play route and local checks](plans/daylight-play-review.md) cover 84 new building pieces, two steel machines, guide navigation, magic layouts and fishing. The [creative examples and survival lists](examples/BUILDING_LISTS.md) now cover five buildings and 284 crafting recipes.
+
+- [x] Add four [First builds](features/first-builds.md) for cable, circuits, casting and pressing. Connect stock lists to harvest notes.
+- [x] Add the 40-piece Pattern Shop, reusable tool display and optional example. Export whole-batch shopping lists and layer plans.
+- [x] Preserve chapter reading history, add keyboard navigation and keep a linked fish selected while the log loads.
+- [ ] Review both new buildings at player scale and try a fresh survival run through casting and pressing. Check narration and controller comfort separately.
+
+## December 5 — Fishing waters
+
+- [x] [Angler’s log](features/field-journal.md#anglers-log) checks the float biome, searches 38 rod catches, compares personal records and links to item sources. The guide also indexes sealed boxes and open-water treasure.
+
+## December 5 — Ritual layouts
+
+- [x] [Magic recipes](features/field-journal.md#magic-recipes) reads 752 standard station entries from the server, follows ingredients, counts pack supplies and copies missing items. Plate, gateway and forge drawings compare placed blocks and offer temporary outlines.
+
+## December 5 — Daylight factories
+
+- [x] [Sunline Works](features/sunline.md) adds 44 aluminum building pieces, connected windows and skylights, opening transoms, bay selectors and redstone lane signals. The dispatch hall and Pattern Shop examples both reload in new chunks.
+- [x] Factory supply plans separate electricity, shaft work, optional powered bellows and heating fuel. Gather rows open item notes.
+
+## December 5 — Finding materials
+
+- [x] [Find items](features/field-journal.md#find-items) connects shopping rows, grid alternatives and quest finds to ore depths, public treasure notes, seasonal rewards, learned recipes and factory jobs.
+
+## December 5 — Personal quests and bulk steel
+
+- [x] [Personal quests and route tracing](features/field-journal.md#following-a-quest) cover 91 objectives across 20 paths. Pinned collections suggest missing items.
+- [x] [Collectible book stamps and optional titles](features/field-journal.md#stamps-and-titles) reward complete paths, including earlier completions.
+- [x] [Bulk Coke Oven and Bulk Steel Foundry](features/bulk-furnaces.md) add optional higher throughput, working models and a connected guide project. The optional casting floor follows it.
+- [x] [Batch Metal Press](features/bulk-furnaces.md#press-batches) runs from a shaft, retains three interchangeable dies and handles sixteen plate metals, rod stock and structural beams. The probe, handbook and Field Guide cover setup.
+- [x] [Foundry Casting Basin](features/bulk-furnaces.md#cast-parts) adds reusable gear, shaft and beam moulds, fired lining, manual or shaft bellows and a Field Guide project. Page through every workshop job, including the previously hidden bench recipes.
+
+## December 5 — Factories, castles and the deeper Meridian
+
+[Workshop and Reverie play review](plans/workshop-play-review.md) covers the packaged server, wide and compact clients, paired duet and remaining player checks.
+
+- [x] [Factory lines](features/factory-lines.md) unifies recipe lookup, supply planning, item routing and connection maps. The mill and press share 60 additional jobs. Four full-size machines show their working parts.
+- [x] [Four guided factory builds](features/factory-lines.md#follow-a-working-example) include a parts list, rotatable placement outlines and startup checks. The probe compares sockets, charts stores and measures delivered power, fluid and shaft work. Fourteen utility housings, clearer heat controls and optional automatic outlets connect the steam stages.
+- [x] [Pump house and machine sockets](features/factory-utilities.md) adds pump controls, bank readings, battery reserve memory and a recipe-aware port map with world markers. [Nine factory measurements](plans/factory-measurements.md) cover different viewer counts, chunk edges and protected receivers.
+- [x] [Four drive drawings and conversion meters](features/factory-utilities.md#measure-a-conversion) cover nine machines. The probe flags a motor feeding itself through a dynamo.
+- [x] [Stock Relay and four more drawings](features/factory-utilities.md#shift-change) keep bells quiet through small deliveries, show full stores, warn of low charge and refill a tank automatically.
+- [x] [Pipe maintenance](features/factory-utilities.md#walk-a-fluid-line) checks installed outlets and lets builders follow the route to a blocked joint.
+- [x] [Online strain clock](features/pharmacology-strain.md#reading-the-clock-in-play) separates the current wait to reach Stable from the next-use preview. The handbook gives a worked example.
+- [x] [Rotation tracing](features/factory-utilities.md#follow-rotation) follows gearboxes and inclined belts. Inspect a flywheel from either side of its store.
+- [x] [Cargo and power tracing](features/factory-utilities.md#follow-cargo-and-power) checks filter samples, storage room, reserve and the lowest cable rating found. Pin a route to follow it on foot.
+- [x] [Guided projects](features/field-journal.md#guided-projects) adds 19 workshop and 10 magic projects to the searchable guide with 116 reading links, live job lookup and existing goal pins.
+- [x] [Construction orders](features/factory-lines.md#start-from-a-field-guide-build-list) take missing materials from the book. Allocate stores, reorder steps and reuse earlier guaranteed surplus. The [industrial review](plans/factory-integration.md) tracks remaining ideas.
+- [x] [Millworks](features/builders-yard.md#the-mill) adds 120 factory and base pieces, including working shutters, meters and shift signals.
+- [x] [Pattern Shop](features/builders-yard.md#pattern-shop) adds 40 foundry building pieces, a six-place tool display, a working stock cupboard and a sample casting floor.
+- [x] [Citadel](features/builders-yard.md#the-three-banners) adds 80 medieval pieces. The gatehouse and great hall exercise joined standards, tables, windows and the portcullis.
+- [x] [Three optional building templates](examples/three-buildings/README.md) include complete exteriors, a climbable loft and working entrances. All three passed local import and placement checks.
+- [x] Fixed the Classic Machines gas holder and fracking rig model load errors. The art audit now rejects cuboids without faces.
+- [x] [The Thirteenth Hour](features/meridian.md#the-thirteenth-hour) opens below the existing market. Three towering peaceful keepers, personal puzzles, a mirrored skyline and 15 placeable instruments and inlays.
+- [x] [Reverie Workshop](features/reverie-workshop.md) adds six playable studies and 72 placeables. The second half adds 27 paper plays, a tide collection and six duets for two people or a solo echo. Check the sound mix with players before release.
+
+- [x] Repeated the [factory measurements](plans/factory-measurements.md#december-5-repeat-with-sparse-tank-rows) with sparse tank updates. Two connected clients received independent updates. Checked an unloaded neighbour and silence after the last close.
+- [ ] Use the [paired play route](plans/workshop-play-review.md#try-it-in-play) for speaker and visual review. Compare each music box at two distances and check the clockwork view with the preferred shader pack.
+
+## December 4 — Field guide, farms, tide power and travel
+
+- [x] [Joined monitors](features/jimtafacts-computers.md#december-4-monitor-and-computer-review) have a continuous dark backing and centred text with matching touch coordinates.
+- [x] [Industrial workshop review](features/industrial-workshop-review.md) covers 55 existing entries and adds two dedicated fluid checks.
+- [x] [Habitat poses](features/young-wildlife.md#habitat-poses) bring eleven archived clips to nine adult wildlife models.
+
+- [x] [Rail Bender](features/railway-stations.md#broad-curves) lays a 5×5 or 9×9 quarter turn from ordinary rails.
+
+- [x] [First builds](features/first-builds.md) walks through a working generator line and an independent first steel heat. Tested both starting baskets and the trade shortcuts locally. Survival timing remains open.
+
+- [x] [Build list](features/field-journal.md#planning-a-build) in the Field Guide. Look up ingredients or results, choose which parts to make and pin an inventory-aware shopping list.
+
+- [x] [Falling Stars](features/falling-stars.md) adds eight forecast showers, a personal specimen album, a musical completion reward and 77 placeable pieces.
+
+- [x] [Railway stations](features/railway-stations.md) with boarding, timetables, redstone holds, wagon transfers and 47 placeable pieces.
+
+- [x] [Harbor Tideworks](features/harbor-tideworks.md) adds the working tidal generator, eight-day almanac, comparator gauge, high-water bell and 41 matching harbor pieces.
+
+- [x] [Search, saved pages and tracked goals](features/field-journal.md) in the inventory book. The local build links live topics, both route maps, the Handbook and the Hollow atlas. It follows 91 existing advancements across 20 optional paths.
+- [x] [Winter County Fair](features/winter-county-fair.md) with judging, local standings, reusable personal awards, 16 more animal kinds, family eggs and four brushable materials. The 60 modeled pieces include four matching textile sets.
+
+## December 4 — Winter requests and player reports
+
+- [x] [Meet the market](features/market-neighbors.md) adds 39 individual residents to the directory, directions, delivery news, relationships and 17 placeable study pieces. Existing towns keep their residents. Try `/neighbors`.
+
+See the [December workshop](features/december-workshop.md) and [first spell](features/jug-nouveau.md) instructions. These entries track local development.
+
+
+- [x] Check ice and snow bricks, stairs, slabs and walls for effective tools, including diagonal connections. Straight ice walls had a local fix. Verify the whole families.
+- [x] Fix all Crafted couch arms on joins, splits and corners. Audit kitchen fronts in every direction, including sinks, cabinets and the Confection Oven.
+- [x] Make the Pantry Shelf an understandable six-position display for ordinary items. Keep existing preserves and saved contents.
+- [x] Have Toy Soldiers and Gingerbread Men intercept Hunter Wolves while protecting tame animals and respecting their posts.
+- [x] Reduce roaming Overworld surface pressure and make wild werewolves much rarer. Keep deliberate encounters available.
+- [x] Make creative inventory browsing and searches useful across the full catalog.
+- [x] Teach Jug Nouveau in game, including a worked first spell and help inside the Spell Composer.
+- [x] Model 15 light blue and pastel Girl Christmas decorations plus 15 coordinated building blocks.
+- [x] Expand the chocolate masonry collection with brickwork and related confectionery materials.
+- [x] Build ice racing boats with distinct, visible speed classes so track hosts can set a fair race pace.
+- [x] Build an optional [Krampus dimension](features/krampus-hollow.md) with a twisted Christmas landscape, hostile elves, places to explore, worthwhile rewards and a reliable route home.
+
+- [x] Add thirteen collectible Hollow decorations, a furnished toy shop and a chocolatier set with matching counters, chairs and lights.
+- [x] Add [custom course tools](features/ice-racing.md) for player-built tracks, including editable 3D boundaries, overpasses, ordered timing gates and permanent per-course, per-class standings. Include all 115 placeable pieces in the offline guide.
+- [x] Add the [Blackpine Pop-Up Atlas](features/krampus-hollow.md#blackpine-pop-up-atlas). Type `/krampus book` or place the craftable book. Turn through eight modeled scenes, search 120 finds, follow recipes, aim a Wayfinder and see personal progress on all 21 milestones.
+- [x] Expand [Krampus Hollow](features/krampus-hollow.md) with Sugarplum Theatre, Clockwork Fort, Hollow Waxworks, Crooked Depot, Blackpine Hall and camps. Give four roaming elf gangs uniforms, rally abilities and collectible standards.
+- [x] Scatter four Lost Carols sites through new Hollow terrain. Add sixteen collectibles, four tunes and a craftable concert globe that buffs nearby listeners.
+- [x] Build four invited keepers, phased ordinary and crowned Krampus fights, valuable strongboxes, reusable group gifts, a wearable crown, the rideable Aurora Hart and 60 more placeables. Add trail navigation, personal advancements and an illustrated offline collection guide.
+- [ ] Review the new sets, race handling and Hollow encounter balance with players before a future matched release. Check solo and group clear times, loot value and patrol spacing.
+
+## December 3 — Further modeling
+
+- [x] Assemble the optional [Winter Walk](features/winter-walk.md) exhibition with all 524 new craftable pieces. Existing builds stay in place.
+- [ ] Owner review of the exhibition, village services, flight camera and animal movement before a matched release.
+
+- [x] Open the [Copper Kettle](features/copper-kettle.md) bakery and supper counters with 24 craftable inn pieces, live price boards and an optional furnished inn.
+
+- [x] Add [Vesper Garden](features/vesper-garden.md), 83 craftable pieces, four field lessons with Styx and eight more real florist stems.
+
+- [x] Build [Current House](features/current-house.md), 48 craftable furnishings, two guide boards, a comparator meter and a working charge-to-light demonstration.
+
+- [x] Build [Rose & Rye](features/rose-and-rye.md) with 100 craftable shop pieces, rearrangeable flowers and pastry displays. Both shops are available together as an optional stocked template.
+
+- [x] Add the [public observatory](features/public-observatory.md), 50 craftable pieces, six working redstone clocks and a free forecast board. The dome is an optional template.
+
+- [x] Add the [House of the Night Letter](features/night-letters.md), a working astrologer profession, eight-night illustrated calendar, nine readings, 60 craftable furnishings and an optional two-floor example shop.
+
+- [x] Give all eight schools [working practical classes and 80 craftable pieces](features/frostward-practicals.md). New College placements include the benches. Older worlds can craft them.
+
+- [x] Add the [stud farm](features/stud-farm.md), visible Angora and pig coats and [46 young wildlife paintings](features/young-wildlife.md#little-birds-and-coloured-coats).
+- [x] Finish the [Midden forge and hidden refuge](features/frostward-secrets.md#fire-and-the-hidden-passage) with 37 furnishings. Fresh Colleges now contain all twelve discoveries.
+
+## December 3 — College, Clockwork Elves and wildlife
+
+- [x] Build the [175-piece collection and its playable rooms](features/dec03-building-guide.md), six faculty, three market traders, Star Husbandry and the wildlife changes. The guide links the individual feature records.
+- [ ] Review the rooms, rewards, audio and multiplayer behavior with the owner. Plan a separate matched client and server release. Keep existing builds intact.
+
+## December 3 — Local build review
+
+- [x] Build the mod and check the combined furniture, food, Santa and Nutcracker changes in a disposable world. All 26 selected server tests passed together with the packaged mod. The [room guide](features/home-interiors.md), [food guide](features/placed-food-remodels.md), [Santa flight](features/santa-flights.md), [Nutcracker uniform](features/winter-building-kits.md#giant-nutcracker-soldier), [updater](features/direct-player-updater.md) and [model repairs](features/dec03-model-repairs.md) have actual Minecraft pictures.
+- [ ] During owner play review, listen to the synthesized Santa greeting and bells on speakers. Local tests checked the sound events with silent output. Try the update flow in a disposable player profile before promotion. The local UI checks used simulated downloads. Preserve the separate live release and restart steps.
+
+## December 3 — Spawn square Christmas tree
+
+- [ ] **Return the live square tree to the seasonal calendar on the next server release.** Before January 6, load the square at `1400 115 504` and run `/jugcraft town fir preview`, then `/jugcraft town fir apply` from the console. Do this even if the manually installed tree needs zero block changes. Apply records the display, preserves gifts and clears only its saved decoration overrides. Confirm the follow-up preview is clean and save the world. See the [square repair guide](features/winter-market.md#repairing-the-spawn-christmas-tree).
+
+## December 2 — Tabletop food and drinks
+
+- [x] **Hot chocolate and coffee mugs.** The Cooking Pot Hot Cocoa has a modeled blue glass handle and two marshmallows. Coffee, dark coffee, iced coffee, beer and the empty mug can all be set on a tabletop and picked up. [Models, recipe and controls](features/placed-food-remodels.md#tabletop-drinks)
+- [x] **Model four seasonal café drinks.** Mulled Cider has a blue glass handle and an apple slice, Pumpkin Spice Latte comes in a round flask, Mint Tea has a tall corked bottle, and the Mug of Egg Nog comes in a square white cup. [Recipes and tabletop controls](features/placed-food-remodels.md#seasonal-café-drinks)
+- [x] **Model six pantry drinks.** Creamy Corn Drink and Melon Juice have garnished glasses. Milk, Orange Juice, Lemonade and Cavern Hot Chocolate each have a distinct bottle based on the inventory artwork. [In-game photo, recipes and effects](features/placed-food-remodels.md#pantry-drinks)
+- [x] **Model six bakery and café servings.** Honey and sweet berry cookies reuse the assorted plate's cookies. Apple Cider Donut, Dumplings, Corn Dog and Barbecue Stick have individual plated models. [Models and recipes](features/placed-food-remodels.md#bakery-and-café-servings)
+- [x] **Model 11 corn dishes and fair snacks.** Classic Corn Dog, both popcorn flavors, both popsicles, boiled and roasted corn, creamed corn, cornbread, tortilla and tortilla chip. [Models and recipes](features/placed-food-remodels.md#corn-dishes-and-fair-snacks)
+- [x] **Finish the 35 remaining menu models.** Sandwiches, wraps, plated meals, bowls, rice, rolls, pet food and a stemmed glow berry custard. [Photos and list](features/placed-food-remodels.md#kitchen-menu)
+- [x] **Check the 52-serving batch together.** Compared the cookies, popcorn and corn dogs in Minecraft. Checked outlines, all four directions, undersides and Survival pickup. [Verification](features/placed-food-remodels.md#december-3-batch-checks)
+- [x] **Serve 38 vanilla foods and six individual cookies.** Include a single mana cookie and match the assorted plate. [Photos and checks](features/placed-food-remodels.md#orchard-butcher-and-biscuit-saucers)
+- [x] **Finish the separate [placed-food catalog](../tools/food_servings_catalog.json).** All 414 entries have modeled servings. The last 350 cover the bakery, garden, deli, fish, pails, meat and bowls. [Photos and checks](features/placed-food-remodels.md#complete-tabletop-catalog) and [instructions for adding food](FOOD_MODELS.md).
+
+## December 2 — Home interiors furniture and decorative blocks
+
+[Open the illustrated modeling checklist and all nine reference images](plans/home-interiors-dec02/README.md). The [Home interiors guide](features/home-interiors.md) has recipes, controls and Minecraft photos. Each room links to individual checkboxes and the original screenshots. Compare shared pieces using the overlapping views.
+
+- [x] [Fireside and gramophone](plans/home-interiors-dec02/README.md#fireside-and-gramophone) — image 1.
+- [x] [Christmas tree and entryway](plans/home-interiors-dec02/README.md#christmas-tree-and-entryway) — image 2.
+- [x] [Kitchen shelves and chandelier](plans/home-interiors-dec02/README.md#kitchen-shelves-and-chandelier) — image 3.
+- [x] [Entry hall and display wall](plans/home-interiors-dec02/README.md#entry-hall-and-display-wall) — image 4.
+- [x] [Refrigerator and stained-glass kitchen](plans/home-interiors-dec02/README.md#refrigerator-and-stained-glass-kitchen) — image 5.
+- [x] [Living room and dining table](plans/home-interiors-dec02/README.md#living-room-and-dining-table) — image 6.
+- [x] [TV corner and tree base](plans/home-interiors-dec02/README.md#tv-corner-and-tree-base) — image 7.
+- [x] [Attic bedroom and study](plans/home-interiors-dec02/README.md#attic-bedroom-and-study) — image 8.
+- [x] [Computer nook under the stairs](plans/home-interiors-dec02/README.md#computer-nook-under-the-stairs) — image 9.
+
 ## December 2 — Player-reported bugs
 
-- [ ] **Ice brick wall mining.** Players report that a pickaxe speeds up mining a diagonal ice brick wall, while the straight wall has no preferred tool. Add the straight wall (`jugcraft:ecology_ice_brick_wall`) to the appropriate pickaxe mining tag. In Survival, compare both orientations with an empty hand and the same pickaxe to verify both get the pickaxe speed bonus.
+- [x] **Ice brick wall mining.** An iron pickaxe now breaks straight and diagonal ice brick walls at the same speed. The dedicated-server Survival test `anIceBrickWallMinesEquallyFastWhenItTurnsDiagonal` verifies that the same wall breaks faster than by hand before and after a diagonal neighbour connects.
 
 ## December 1 — Christmas update backlog
 
@@ -11,10 +181,11 @@
 - [x] **Leave milk and cookies out for Santa.** Craft a glass of milk and a plate of three cookies. Place them separately or together on one table block. [Crafting and in-game photos](features/winter-building-kits.md#milk-and-cookies-for-santa)
 - [x] **Mix cookies on plates and fill bowls with Christmas candy.** Serve three vanilla cookies or arrange eight varieties by hand. Make peppermint pinwheels and put candy canes and mixed sweets in existing bowls. [Serving and crafting](features/winter-building-kits.md#cookie-assortments-and-christmas-candy-bowls)
 - [x] **Make the 20 coquette Christmas decorations.** All 20 decorations in the table are craftable. Hang ornaments on branches, dress a tree with lace, or furnish a mantel and tea table. [Illustrated catalog, recipes and in-game photos](features/winter-building-kits.md#coquette-christmas-decorations)
+- [x] **Add two full-size pink Christmas trees and 20 matching coquette decorations.** The three-block room tree upgrades into a six-block grand fir. Both have switchable lights. [Minecraft photos, placement and all 22 recipes](features/winter-building-kits.md#pink-christmas-trees-and-decorations).
 - [x] **Craftable Gingerbread Man and Toy Soldier guards.** Place a figurine to set its 15-block patrol and defense radius. Both have 80 hearts and heal three hearts per second in combat. Both defeated successive nights of zombies, resumed patrol and kept their original posts after a dedicated-server restart. [Crafting grids and guard photos](features/winter-building-kits.md#christmas-patrol-guards)
-- [ ] **Give every player a chance to see Santa fly past.** Use the [Headless Horseman sighting pattern](features/horseman-sightings.md) with separate Santa visit tracking. Start the sleigh within view of the player, sweep across their skyline and disappear into the distance after **15–20 seconds**. Let nearby players witness the same sleigh. Approach with directional sleigh bells, play one audible **“Ho ho ho!”** at the closest pass, then fade the bells as he flies away. Test solo and with two players on the same street.
-- [ ] **Giant Nutcracker Soldier Iron Golem.** Give a mobile Iron Golem the height and bearing of a giant painted nutcracker, with a tall shako, square jaw, lacquered red coat and brass shoulders. Keep its village defense, heavy walk and arm-swing attack recognizable. Jugcraft already has a gatehouse nutcracker decoration and a wearable costume. This one should walk out to defend the village.
-- [ ] **Redesign the in-game update notice.** Show the target version and the next action clearly. Keep this instruction prominent on the initial notice and beside **Apply & quit** while the player can still read it: **“After Minecraft closes, wait about 30 seconds before pressing Play in Modrinth.”** Repeat it as the game closes. Check both the automatic title-screen offer and the manually opened Updates screen at compact GUI scale. [Existing updater flow](features/direct-player-updater.md)
+- [x] **Give every player a chance to see Santa fly past.** [Flight, settings and Minecraft photos](features/santa-flights.md). Use the [Headless Horseman sighting pattern](features/horseman-sightings.md) with separate Santa visit tracking. Start the sleigh within view of the player, sweep across their skyline and disappear into the distance after **15–20 seconds**. Let nearby players witness the same sleigh. Approach with directional sleigh bells, play one audible **“Ho ho ho!”** at the closest pass, then fade the bells as he flies away. Test solo and with two players on the same street.
+- [x] **Giant Nutcracker Soldier Iron Golem.** [How to dress a golem, recipe and photos](features/winter-building-kits.md#giant-nutcracker-soldier). Give a mobile Iron Golem the height and bearing of a giant painted nutcracker, with a tall shako, square jaw, lacquered red coat and brass shoulders. Keep its village defense, heavy walk and arm-swing attack recognizable. Jugcraft already has a gatehouse nutcracker decoration and a wearable costume. This one should walk out to defend the village.
+- [x] **Redesign the in-game update notice.** Show the target version and the next action clearly. Keep this instruction prominent on the initial notice and beside **Apply & quit** while the player can still read it: **“After Minecraft closes, wait about 30 seconds before pressing Play in Modrinth.”** Repeat it as the game closes. Check both the automatic title-screen offer and the manually opened Updates screen at compact GUI scale. [Existing updater flow](features/direct-player-updater.md)
 
 The two columns are independent collections. Names are proposed designs.
 
@@ -210,7 +381,7 @@ Dispatch status: all four workers resumed and delivered. Codex integrated the co
 - [x] Verified the 19 sawmill log recipes documented in the November economy audit against the approved shared budget. Each consumes 32 essence worth of logs and returns at most 49 essence in planks and sawdust. The full packaged catalogue passed the existing conversion regressions. [Balance decision and verification](features/convenience-transmutation.md#november-30-verification-of-the-wood-recipe-budget).
 - [x] Claude G plus Codex repairs: guard line-of-sight repositioning, intentional raid approaches, bounded recovery and holding without random wandering. Selected raid and full-city scenarios pass; owner builds/claims remain protected.
 - [x] Claude H: opt-in reproducible benchmark tooling and mock-player isolation fixes. Isolation/runtime cleanup checks pass.
-- [ ] Run and record the performance baselines; benchmark tooling alone is not a measured performance result. Separate observer-client validation also remains.
+- [x] Run and record [local server tick, memory and client frame baselines](features/server-load-benchmark.md#results) with two trials per workload. Keep hosted multiplayer capacity separate. The [horse and Pegasus observer review](features/horse-breeds.md) was completed earlier.
 - [x] Prior A–D polish integrated: storage-cell tint, color-applicator faces, connected home geometry, aircraft transforms/HUD, and guest wardrobes/held-item alignment. Selected server/client tests and rendered review pass. Existing recorded weapon/model limitations remain in the feature ledger.
 - [x] Codex: reviewed all delivered patches, preserved the dirty checkout, fixed local integration defects, and completed the 118-test selected server cohort, six client suites, resource/Python checks and personal image review. No publication or deployment.
 
@@ -225,7 +396,9 @@ The original A–D ZIP is retained under `build/nov13-review` (SHA-256 `7e7c416c
 - [x] Claude C: shared aircraft attitude helper and banking regressions integrated; rendered steering, F5 and sound-resource checks passed. Existing bank direction was correct; no extra sign flip applied.
 - [x] Claude D: integrated companion API compatibility, full-affection meals, event-driven outing milestones and ceremony persistence/permission fixes, with adult-only eligibility.
 - [x] Codex: preserved dirty work, integrated all deliveries, corrected race-timeout rewards and Activities layout, and completed combined local validation: 3,795 required server tests, four selected rendered client classes, 23 Python checks, compilation and art/repository checks.
-- [ ] Remaining visual followup: storage-cell LED tint; connected-table/fountain/Christmas-bulb/bathtub-tap/storage-drive/color-applicator candidates. Missing dedicated originals noted by the texture worker remain unresolved; do not equate passing file-reference audits with complete visual acceptance.
+- [x] Review the [connected tables, fountains, Christmas bulbs and bathtub taps](features/dec03-model-repairs.md#connected-decorations) in the packaged client. The [November integration](features/nov14-local-integration.md) covers the storage-cell tint and color applicator repairs. December held views include the applicator and two cells.
+- [x] Review storage-drive geometry. On 3 December, `StorageDriveReview` rendered empty and populated drives, all five item and fluid tiers, and the single-cell chest facing all six ways. Both unpowered bays and powered indicators line up in the native client, including the oblique close-up. The original meshes are unchanged.
+- [ ] Missing donor art and owner visual acceptance remain open.
 
 All four November 12 Claude workers and the November 11 expansion are delivered and integrated locally. See [local integration evidence and limitations](features/nov12-local-integration.md). No release or live restart.
 
@@ -274,12 +447,15 @@ See [ordered work and delegation](features/nov7-priorities.md). First fix tradin
 The chemistry/pharmacy manufacturing foundation, existing drug roster, shared strain rules, visual profiles and item-art batches are implemented locally. The owner accepted the current result for now and requested commit/push/PR preparation on November 4. Remaining work stays open here; the [delivery plan](features/pharmacology-remaining-batches.md) and [latest art/HUD record](features/pharmacology-item-art-6.md) distinguish completed work from future scope. Prepared with OpenAI Codex (GPT-6 family).
 
 - [ ] **Review pharmacy textures in ordinary play.** Revisit all finished drugs, ingredients, stocks, formulas, effect symbols and whole machine models for recognizability, held scale, stack overlays, lighting, color-vision readability and consistency with the existing coffee/crop art. The current 146 item sprites and 39 effect icons are the accepted baseline, not the end of the art review.
+- [x] [Four peripheral visions](features/pharmacology-reverie-visuals.md#december-peripheral-visions) including the large clock faces and moving pendulums. Built-in graphics and comfort checks passed locally.
 - [ ] **Improve drug screen effects.** Review blur, drunk/double vision, sway, contrast, trails/afterimages and each drug's visual identity with native screenshots/clips. Improve the Clockwork imagery and depth; recheck overlapping drugs, overstrain, Reduced Motion, intensity controls, Visual Off and supported graphics/shader configurations. Preserve useful gameplay cues and readable HUD/menus.
-- [ ] **Implement the Clockwork Elf dimension — original Batch 7.** Add the actual realm, authored environment/structures, Clockwork Elves and psychedelic entry requirements. Existing DMT/Clockwork glimpses are previews, not implemented dimension travel. Reuse the shared dimension, claims and progression systems.
-- [ ] **Complete safe Clockwork visits and return travel.** Implement return anchors and visit accounting, bounded/chunk-safe travel and reliable exits after expiry, cancellation, cleansing, damage where appropriate, death, logout/reconnect and server restart. Preserve the player's inventory/body and provide recovery from an unavailable destination without duplication or stranding.
-- [ ] **Implement Clockwork Elf trading and its later progression.** Define the actual offers, prices, rewards, advanced materials/formulas and any realm-linked pharmacy/manufacturing steps from the existing tree. Make the rewards useful and the costs conserved; keep the ordinary chemistry tree, first medicines, alcohol upgrades and basic Ketamine scouting reachable without elven goods. Record any additional endgame branch explicitly before marking it complete.
+- [x] Build the [Meridian Clockwork Elf realm](features/meridian.md), its three animated merchants, entry dial, portable watch, clock tower and furnishings. Local implementation on 3 December.
+- [x] Implement saved visits and bounded returns. The game moves the same player. Native checks cover entry refusal, trading, clearing the vision, a blocked anchor, expiry, damage, falling, manual exit and ticket recovery on rejoin.
+- [x] Add merchant offers, a Dream Bearing craft branch, and a press that uses all three Dream Study imprints. The [stock and costs](features/meridian.md#stock) leave ordinary progression intact.
+- [x] Reopen a saved visit in a fresh Minecraft process and verify the exact return, ticket cleanup and all four purchased bearings. See the [restart fixture](features/meridian.md#process-restart-fixture).
+- [ ] Verify two simultaneous human shoppers on a dedicated host. Review endgame prices and decide whether to extend the optional manufacturing branch beyond the watch, press, instruments and tiles.
 - [ ] **Review full progression and balance.** Play through acquisition, cultivation, machine/tool gates and complete manufacturing chains; tune ingredient/packaging costs, long benefits, XR/patch tradeoffs, premium alcohol grades, family replacement/tolerance, combination strain and high-strain penalties. Retain the positive-first design and no injury/combat-debuff upkeep.
-- [ ] **Close pharmacy integration and validation gaps.** Reconcile current player-facing guides with the final soft-threshold/decaying-strain rules, complete full generated-data/recipe/economy and CI checks, test optional integrations absent and external shader packs, and run a representative performance check plus a human two-client dedicated-server session. Cover private cues, simultaneous machine/trade use, conservation, save migration, reconnect/death and the future dimension's return paths. Earlier automated/native checks remain evidence of their stated scope, not these missing checks.
+- [ ] **Close pharmacy integration and validation gaps.** The English strain guide and forecast now explain online decay. Check remaining localizations, complete full generated-data/recipe/economy and CI checks, test optional integrations absent and external shader packs, and run a representative performance check plus a human two-client dedicated-server session. Cover private cues, simultaneous machine/trade use, conservation, save migration, reconnect/death and the future dimension's return paths. Earlier automated/native checks remain evidence of their stated scope, not these missing checks.
 ## November 15 — current server world climate
 
 - [x] Implement opt-in persistent climate wrapper and preserve procedural valley state.
@@ -295,7 +471,7 @@ Owner request, 3 November 2026. Local working branches only: nothing is committe
 - [x] **B — Companion stable screen implemented and tested locally:** wood/leather styling, portraits, health/bond, status/KO countdown, behavior controls and keyboard navigation. Real client checks pass for recall/deploy, Stay, keyboard selection, recovery lock and 640×480 layout; screenshots reviewed. Not an exhaustive GUI-scale or two-human multiplayer test. [Record](features/pet-inventory-nov2.md#companion-stable-screen-3-november-2026).
 - [x] **C — All eight placed-food remodels integrated locally:** sculpted dishware and ingredients, source generators, textures and collision/opaque-face tests. Rendered client test passes; clean 1280×720 in-game visuals reviewed. The shared [food modelling guide](FOOD_MODELS.md) records the style for future dishes. [Record](features/placed-food-remodels.md).
 - [x] **D–G — Thanksgiving decorations integrated locally:** 19 new craftable blocks plus the Autumn Leaf Table Runner; existing equivalents reused. Placement, drops, garland connections, candle interactions and runner swaps pass combined server checks. Gravy boat refined. Twenty new essence entries generated without changing existing values. Rendered client test passes. [Record](features/thanksgiving-decor.md).
-- [ ] **Thanksgiving group B — woodland harvest crafts (local, Claude Code, 14 November):** eight decorations ([record](features/thanksgiving-woodland-crafts.md)); offline checks pass, Java syntax-parsed only, game tests written but not run. Needs a compile, the server game tests and an in-game look. Owner/Codex follow-up: verify the craft forms and motifs against the three cited pages, which were not fetchable here.
+- [x] **Thanksgiving group B — woodland harvest crafts.** Eight decorations passed the [combined Minecraft review](features/thanksgiving-craft-package-nov14.md). [Museum comparison](features/thanksgiving-woodland-crafts.md#source-notes) distinguishes supported forms from the game designs. The Peabody index was available as catalog text only.
 - [ ] **Before release:** owner visual playtest, optional full-city raid soak test, and separate approval for any live restart. No town decoration migration or owner-placement changes were made. Existing 48 imported-model geometry audit findings remain a separate priority; this batch adds no findings. Whole-repository generator limitations remain recorded in the ledger; do not label the full repository audit green.
 
 ## Thanksgiving festival — November 1
@@ -313,7 +489,7 @@ Owner request, 3 November 2026. Local working branches only: nothing is committe
 
 - [x] **Phase 2 — Remaining food placement.** 397 additional edible items have solid serving models, component-preserving placement/pickup and safe drops; 471 current edible items are covered including existing food blocks. New servings render on Feast Tables. Two resource tests, three server tests and the full-catalog client gallery passed. Local only. [Evidence](features/thanksgiving-festival-nov1.md).
 
-- [ ] Implement the full [Thanksgiving festival request](features/thanksgiving-festival-nov1.md): costumes, raid truce, cloth tables, placed-food corrections/coverage, missing feast dishes, multiblock turkey, protected town cornucopia, chess/checkers and optional Jugs wagers. Keep local until validated.
+- [x] Implement the [Thanksgiving festival request](features/thanksgiving-festival-nov1.md) locally. The nine phase records above cover the original feature list. The [December serving checks](features/placed-food-remodels.md#complete-tabletop-catalog) supersede the historical food counts. Owner review and deployment are tracked separately.
 - [ ] Choose November joke-event ideas from the same feature record; these are proposals, not implemented content.
 
 ## PRIORITY FIXES — October 31 release follow-up
@@ -324,10 +500,10 @@ Owner authorized publishing this update on October 31 with unfinished work kept 
 
 - [x] **P1 — Cross-collection economy and catalog closure (local November 1).** Fixed all eight original Python audit failures: explicit essence values and conversion conservation, Encyclopedia links, JEI catalog/serializer coverage, scaffold/portcullis recipe collision, and the runtime acquisition registry/routes. Added owner-approved balanced progression recipes and restored supplied chest loot. All 296 Python checks pass across the full sweep and six environment retries; the final 10 targeted progression checks and all 14 focused server tests pass. No broad tablet-output expansion, commit or deployment. The 78 previously deferred acquisition entries and model backlog remain separate. [Evidence and regeneration instructions](features/newest-owner-collection-oct29.md).
 
-- [ ] **P1 — Original-model geometry review.** Review the 708 remaining diagnostics: 252 near-coplanar faces, 248 coplanar overlaps and 208 potentially exposed missing faces. Prioritize player-visible flickering/holes; preserve intentional open vessels and supplied designs. These are audit findings, not 708 confirmed broken models. [Detailed findings](reports/newest-original-art-oct31.json).
+- [x] **Original-model geometry review.** The [708 historical candidates](reports/newest-original-art-oct31.json) were narrowed to 48 assembly seams after the overlap repairs. Source-specific checks now cover those openings. [Current audit and limits](features/dec03-model-repairs.md).
 - [ ] **P1 — Recover missing original files and finish their integration.** Two monastery dead-end templates; Home saddle and mangrove-zaisu geometry; two trophy skins; four cherry-waffle door variants; content for the empty Fast Paintings folder. Do not count unavailable originals as completed or silently replace their art.
 - [ ] **P1 — Owner/player visual and survival acceptance.** Check the new furniture, creatures/animations, botanical and arcane machinery, backpacks, equipment slots and crafting routes in ordinary play. Automated checks are recorded in [validation evidence](reports/newest-local-validation-oct31.json); they do not replace this acceptance.
-- [ ] **P1 — Make the expanded full-suite CI memory budget reliable.** The complete local server sweep needed a 6 GB heap; the default 4 GB run exhausted memory in large nuclear fixtures. Use bounded isolated test batches or an appropriate runner budget before claiming an unmodified CI pass.
+- [ ] **P1 — Confirm the expanded suite on hosted CI.** Both game test tasks now use 6 GiB. The [complete local sweep](features/server-load-benchmark.md#full-suite-memory) passed at that budget. Verify runner memory and the hosted job before closing.
 
 ## Owned equipment access — October 29
 
@@ -348,7 +524,7 @@ Owner authorized publishing this update on October 31 with unfinished work kept 
 - [x] Complete the 3,263-test server sweep (3,258 passed, five old expectations failed), repair those five expectations and pass the 58-test combined follow-up without optional integrations, including all 19 NEWEST regressions. Evidence and exact limits are in the collection ledger.
 - [x] Pass native model-reference, data/recipe, diagonal-connection and alchemy reachability audits.
 - [x] Assemble the local candidate and verify its stable archive CRC, checked implementation classes and 49,612 source-matching NEWEST/Ars Additions resources. No publication or personal launcher changes.
-- [ ] Finish original-art visual acceptance: November 1 local repair separates overlapping surfaces in **112 original model templates**, preserving textures, UVs and animation files. The 38,254-model scan is reduced from **708 to 48 open-surface review findings**, with **zero overlap/near-overlap findings**; the remaining assembly/context cases remain explicitly recorded, not silently waived. See [local repair and validation](features/visual-cleanup-nov1.md) and [current findings](reports/visual-cleanup-nov1.json). Combined rendered atlas/aircraft/collection checks passed locally; the screenshot-discovered basket icon correction passed its follow-up check. This is not a deployment claim.
+- [ ] Finish owner visual acceptance of the [November repairs](features/visual-cleanup-nov1.md) and [December local checks](features/dec03-model-repairs.md) on the shipped pack. Preserve original artwork where a donor is still missing.
 - [ ] Recover the five missing Undying Charm animation frames: supplied and runtime PNGs are 16x16, but source metadata requests six frames. Preserve the supplied image; do not claim the absent animation is complete. [November 1 evidence](features/visual-cleanup-nov1.md).
 - [ ] Obtain missing originals when available: two monastery dead-end templates, Home saddle/mangrove-zaisu geometry, two trophy skins, four cherry-waffle doors and content for the empty Fast Paintings folder. These are not counted as supplied completed content.
 - [ ] Owner/player visual/playability acceptance remains a priority fix above. Owner authorized publication on October 31 with these limitations; restart confirmation is still required before live deployment.
@@ -366,15 +542,18 @@ Owner authorized publishing this update on October 31 with unfinished work kept 
 - [x] Make every delivered guide reachable from the contents and remove the old 11-page truncation of newer reference pages.
 - [x] Give existing General Store, Florist and Curios residents free Ask mentor lessons; mayor opens the mentor directory. Preserve shop transactions, NPC identities and the city blueprint.
 - [x] Complete combined local server/client validation and rendered review: 28 server tests, three client test classes and a focused recipe-grid render check passed. Keep this batch local until owner approval. See [implementation and evidence](features/encyclopedia-mentors-oct29.md).
-- [ ] Future expansion: deeper per-item coverage, route graphs and optional quests/rewards; this starter batch does not claim all of those are implemented.
+- [x] [Route tracing, personal quests and cosmetic rewards](features/field-journal.md) are available locally.
+- [x] Extend [Find items](features/field-journal.md#find-items) to 245 local notes plus Blackpine Atlas links. Includes 48 harvest entries and more starting materials.
+- [ ] Continue specialist station and regional sourcing coverage.
 
 ## Outstanding player-reported visual bugs — October 29
 
 Local fixes and validation are tracked in [the October 29 follow-up](features/resource-bank-raid-fixes-oct29.md). Deployment/owner confirmation remains separate from these local checks. The local texture repair now passes runtime atlas and baked-block checks (11,818 textures; 360,887 Jimtafacts block states), and both bank directions passed on all seven aircraft. Keep the deployed-pack reports open until this patch ships and the owner confirms the result.
 
-- [ ] **Missing textures and models remain in the deployed pack.** Owner reports widespread purple-and-black missing-resource rendering, including Certus Quartz; Inscriber Engineering and Calculation Presses; paintballs; quantum entanglement content; 1k ME Item Storage Cell and other storage cells; Charged Staff; Color Applicator; Matter Cannon; Printed Silicon (reported as "print silicon"); Annihilation Core and other cores; crafting cards; Portal Frame; Blaze instruction manuals and related content. Treat these as reported display names/families until exact registry IDs are confirmed, not an exhaustive list. Inspect the supplied original models/textures and repair runtime item definitions, model/texture references and packaging as needed rather than substituting generic artwork.
-- [ ] **Audit the affected JEI pages in-game:** owner sees many missing textures on pages **105–109** and **59–61** at **1920×1080**. Record GUI scale, JEI layout/filter and exact item IDs because page positions can vary. Check the surrounding content families too, including inventory/held rendering and placed blocks where applicable; file-reference checks alone do not establish a visual fix.
-- [ ] **Aircraft banking is still reversed.** Owner confirms planes still tilt the opposite way when turning despite earlier fixes. Correct the visual roll direction and verify left/right turns from the pilot and third-person/external views across aircraft variants, including the supplied models/animations. Keep this open until actual in-game behavior is confirmed correct.
+- [ ] **Confirm the shipped pack with the owner.** [December local repairs and screenshots](features/dec03-model-repairs.md) passed. Keep the original report below for comparison after release. Owner reports widespread purple-and-black missing-resource rendering, including Certus Quartz; Inscriber Engineering and Calculation Presses; paintballs; quantum entanglement content; 1k ME Item Storage Cell and other storage cells; Charged Staff; Color Applicator; Matter Cannon; Printed Silicon (reported as "print silicon"); Annihilation Core and other cores; crafting cards; Portal Frame; Blaze instruction manuals and related content. Treat these as reported display names/families until exact registry IDs are confirmed, not an exhaustive list. Inspect the supplied original models/textures and repair runtime item definitions, model/texture references and packaging as needed rather than substituting generic artwork.
+- [x] **Audit the affected JEI pages locally.** [All 125 pages opened, including the repaired Home crash](features/dec03-model-repairs.md). [Ordered item IDs for the eight requested pages](reports/jei-pages-dec03.json). Original request follows. owner sees many missing textures on pages **105–109** and **59–61** at **1920×1080**. Record GUI scale, JEI layout/filter and exact item IDs because page positions can vary. Check the surrounding content families too, including inventory/held rendering and placed blocks where applicable; file-reference checks alone do not establish a visual fix.
+- [x] Follow the aircraft heading in the pilot seat. In the original test the biplane turned 42 degrees while the pilot kept the same world heading. Both turns now keep the correct wing down in the cockpit and rear view. Checked seven aircraft in Minecraft, including free look and front F5. See [flight checks](features/visual-cleanup-nov1.md#pilot-heading).
+- [ ] Owner flight check on the next matched build. Compare a sustained turn and a quick reversal in the original reported view.
 
 ## Simplified mineral sand processing — October 31 implementation
 
@@ -393,7 +572,10 @@ Observatory's Astral Resonance and the Astrolabe's short attunements
 ([arcane-concordance-celestial.md](features/arcane-concordance-celestial.md)). These ideas give it more uses. The owner
 chose star-bred lines first and it is designed; the others are not scoped yet.
 
-- [ ] **Star-bred lines (designed; animals first).** The plan is
+- [x] Star-bred livestock, read-only Astrawand and [Star Husbandry and the Star Manger](features/star-manger.md). Six visible offerings, paired readings, witnessed mastery and shared recall.
+- [x] Model [Angora and woolly pig coats](features/star-bred-lines.md) with clipping, timed regrowth, saddle clearance and dispenser support.
+- [x] Extend Star Husbandry to [six mount types and 42 stable pieces](features/stud-farm.md), with a readable ledger, storage and Silk Down.
+- [ ] **Star-bred lines, later phases.** Continue the remaining technology, species and crop work. The plan is
   [star-bred-lines-2026-10-28.md](plans/star-bred-lines-2026-10-28.md). Farm animals carry a line: four numbers anyone
   can read (Yield, Vigour, Fertility, Hardiness) and hidden gifts found by breeding. A baby born under a pattern takes
   its sign, which raises one number past its parents'. The owner's answers (28 October 2026):
@@ -406,9 +588,11 @@ chose star-bred lines first and it is designed; the others are not scoped yet.
     and its art and model are drawn new for Jugcraft, not copied (LICENSE_POLICY.md, fan homages). The Astrolabe keeps
     its present work: gathering resonance and attuning.
 
+  The [county fair](features/winter-county-fair.md) expands the playable roster to 30 kinds and adds shows and craft materials. Crop integration remains open.
+
   Phases: star-born animals and the Astrawand; the star rite; the gene lab; more kinds; star-bred crops (reconciled
   with the industrial crops' genes and the Concordance garden's grafts).
-- [ ] **Omens and horoscopes (magical side; the owner likes it).** Each night's sky shifts the world a little, and the
+- [x] **Omens and horoscopes.** [Night Letters](features/night-letters.md) give optional personal bonuses. Encounter and price ideas below remain proposals. Each night's sky shifts the world a little, and the
   forecast says how. Examples:
   - a Full Moon makes the Alpha Werewolf hunt harder and his loot richer;
   - a New Moon thickens Vesperine's souls;
@@ -418,18 +602,19 @@ chose star-bred lines first and it is designed; the others are not scoped yet.
   never gates: core progression must not wait for the right night.
 - [ ] **Sky-tuned engineering (astronomy, tech-focused; needs refining).** Astronomy as the technology branch's tool,
   not magic. Starting ideas:
-  - tidal generators that surge at full and new moon;
-  - astronomical clocks that give redstone signals when a pattern rises, as automation timers;
-  - a town observatory dome (dieselpunk, real-life size) that gives everyone the forecast;
+  - [x] [Tidal generators](features/harbor-tideworks.md) surge at full and new moon. Inland basins work year round and coastal sites produce 50% more.
+  - [x] [Pattern clocks and a public observatory dome](features/public-observatory.md) are available locally. Town siting remains open.
   - rocket launch windows to Mars at planetary alignments, so astronomy plans space travel.
 
-  Needs refining into a tech-first design before it is scoped.
+  Space travel timing still needs a design.
 - [ ] **Star-signs: constellations on gear and spells (needs more thought).** Learned constellations inscribed on gear
   or spells, waxing and waning with their pattern: a blade sharper under the Full Moon, a Lance stronger while the
   Winter Crown is up, a star forge that works only at alignments. Needs thinking through before any design.
-- Also floated, not discussed further yet: meteor falls charted by the forecast, with star-iron and sky-glass as new
-  materials.
-- [ ] Regenerate `alchemy/values.json` with `tools/build_alchemy_values.py --minecraft-jar` and confirm the hand-computed sand records (10 November audit), then run the new sand game tests in a Gradle build.
+- [x] [Forecast meteor falls, star iron and sky glass](features/falling-stars.md). A placed basin brings the event to a chosen spot without craters.
+- [x] [Rebuild against the actual vanilla jar](features/mineral-sand-processing-simple.md#december-check-against-minecraft-263). All 17 current sand records and sources matched.
+- [x] Run the sand game tests against the Gradle build. The packaged server sweep and the mineral sand client checks passed.
+- [x] [Check new prices against recipes, registered items and the basic tablet](plans/alchemy-craft-review.md). Fixed the offline copy calculation and excluded a model-only ID. Installed amounts are unchanged.
+- [ ] Review the 206 provisional entries, earned rewards, machine returns and multi-step conversions before publishing prices.
 
 ## Local cosmetic costume — October 26
 
@@ -513,12 +698,15 @@ the [validation record](features/jimtafacts-integration.md) is the current evide
 - [ ] Validate the locally implemented 113 named spells, source armor/models/animations, encounter behavior and 236 supplied templates across nine structures. The supplied irons_lib dependency now restores original player statue models and 23 poses locally; preserve native spell-level adaptations; see [structures](features/jimtafacts-structures.md) and [encounters](features/jimtafacts-encounters.md). Implementation is not yet a test pass.
 - [ ] Finish network parity beyond the implemented P2P/cards, quantum storage, 32 cable attachment types, facade/anchor system, joined plane geometry, guide/card wallet, meteorites, bounded 2³/16³ spatial exchange and asynchronous dependencies. Physical ingredient escrow, per-face job-tree cancellation, original creative cell, item/fluid I/O fill/empty, fluid partitioning and bounded paid spatial anchors are local. Remaining: 128³/entity migration and the documented source/API differences. Validate all together at the end; see [exact network status](features/jimtafacts-network.md).
 - [ ] Finish IndustrialCraft mapping beyond 22 shared processor housings, rechargeable/fueled gear, 29 crop varieties/genetics, recycling and metal-former production; retain consolidated power/agriculture/nuclear systems and finish distinct process gaps.
-- [ ] Validate the local lathe, boats, luminator, fluid regulator/distributor, solar distiller/steam condenser, four transformers, magnetizer, personal safe, barter/charging stations, six animated engines/dynamo, original glass tank/pump and configurable chute. Original supplied art and recovered geometry are used; combined compilation/gameplay/visual tests have not run.
-- [ ] Validate original-art charging/programming tables, advanced crafting table, manual forge hammer/wire cutters, portable toolbox, finite brewing barrel, fourteen cable families, six terraformer plans, biogas jetpack and construction-foam backpack together. Implementation and conservation scenarios are local; no tests have run for this continuation.
+- [x] Run the [combined industrial review](features/industrial-workshop-review.md) for the lathe, boats, luminator, fluid regulator and distributor, solar distiller, steam condenser, four transformers, magnetizer, safe, barter and charging stations, six engine and dynamo models, glass tank, pump and chute. Added routing and interrupted daylight tests.
+- [x] Review the second workshop set in the same build. The [display fixture](features/industrial-workshop-review.md) covers the charging, programming and advanced crafting tables, forge hammer, cutters, toolbox, brewing barrel, fourteen cable families, six terraformer plans, biogas jetpack and foam pack. The accompanying server suites exercise representative transactions and conservation.
+- [ ] Check long loaded production chains, all six terrain transformations in representative biomes and two-player machine access in play.
 - [x] Implement the 39 native transport variants, including obsidian collection, stripes placement/breaking, resource-specific lapis/daizuli/emzuli routes and filtered wooden item/fluid extraction. Original textures, directional collars, cargo/sample separation and bounded scans are local. This is native instantaneous transport, not the source travelling-item simulation or arbitrary item-use API.
-- [ ] Validate the 39 transport variants (including four independent Emzuli banks), three gate modifiers/parameter editor and five expansions together with lasers, integration tables, 20 robot programs and recovered animated quarry rails/drill. New conservation/filter/parameter tests are authored, not run.
+- [x] Run the 60 required server checks covering the selected computer, transport, robot, paint, workshop table, upgrade and wire fixtures together. See the [December check scope](features/dec03-building-guide.md#workshop-checks). Broader coverage below remains open.
+- [ ] Validate the 39 transport variants (including four independent Emzuli banks), three gate modifiers/parameter editor and five expansions together with lasers, integration tables, 20 robot programs and recovered animated quarry rails/drill. The focused December run covers routing and conservation. Validate the wider combination separately.
 - [ ] Validate the locally implemented construction/paint/scaffold system, seven machine upgrades and fourteen heat/kinetic devices with original wind/water rotors, coolant, two-stage superheated/ordinary steam, 5×5×5 reactor vessel/ports and laser tables. Native boiler headroom interlock replaces source pressure explosions; existing JE/KE systems remain authoritative.
-- [ ] Validate the 23 local computer/terminal/disk/peripheral/turtle entries, source models/animation, wired transfers, paginated printing, linked pockets, 48×24 monitors using the original terminal font, saved programs/integer control flow, bounded speaker clips, loaded cross-dimensional advanced modems and operator-only Command Computers. Full Lua/CraftOS compatibility remains unimplemented; native workshop instructions are explicitly labelled. See [computer scope](features/jimtafacts-computers.md).
+- [x] [Workshop computer review](features/jimtafacts-computers.md#december-4-monitor-and-computer-review). Inspect all 23 entries, the terminal and joined monitor art. Cover paginated printing, linked pockets, saved programs, integer control flow, local wired delivery, speaker limits and ordinary-user command rejection. Fix the see-through monitor margins and align touches with the centred canvas.
+- [ ] Finish computer play checks for audio, two-player permissions, loaded cross-dimensional advanced modems and a successful authorized operator session. Full Lua/CraftOS compatibility remains unimplemented; native workshop instructions are explicitly labelled. See [computer scope](features/jimtafacts-computers.md).
 - [ ] Finish combined survival, economy, visuals, multiplayer, save/restart and performance checks; prepare the local owner playtest before release.
 
 [Scope, supplied files, implemented behavior and pending parity](features/jimtafacts-integration.md). Preserved content is not automatically playable content.
@@ -610,7 +798,17 @@ Do not promote each small addition separately. [Release sequence](SERVER_RELEASE
 - [ ] Confirm final combined CI/merge results in the integration PR before promoting artifacts.
 - [ ] Add food-grade phosphoric-acid/cola production separately from industrial acid; extend MMH/methylamine propellant chemistry on shared machinery. These residual draft ideas are not implemented.
 - [ ] Review eight-group fertilizer/legume tuning against existing nitrogen/phosphate tags; retain current behavior until tested.
-- [ ] Finish college room furnishing and stair-edge/railing review, then the larger curriculum/campus plan.
+- [x] [Furnish both college residences](features/frostward-residences.md), repair three stair treads, protect both landings in each tower and add 24 craftable pieces, a reading loft and a glazed herbarium. New placements only.
+- [x] [Furnish the teaching hall, archive, map gallery, study and private rooms](features/frostward-residences.md) with 20 more craftable pieces. The two sets total 44. New placements receive the layout.
+- [x] [Add a working bakehouse and a tiled bathhouse](features/frostward-residences.md) below the residences, with 24 craftable furnishings, lit stairs, signs and a shallow pool. All three collections total 68.
+- [x] Add six roaming teachers, modeled teaching pieces and optional personal [field lessons](features/frostward-field-lessons.md). Follow with the [eight practical classes](features/frostward-practicals.md). Further curriculum work stays open.
+- [x] [Open the restricted stacks and wake the Relic Hand](features/frostward-secrets.md) with personal journal discoveries and 16 craftable pieces (S02 and S07).
+- [x] Add the apprentice sewing nook, lost glassworker and playable Echo Vault with 18 pieces, plus a carved knuckle for the Hand. See [Frostward secrets](features/frostward-secrets.md) for S03, S04 and S08.
+- [x] Guard public drop-offs on the outer terrace, teaching stairs and upper galleries. See [railings and remaining limits](features/frostward-residences.md#terraces-and-stair-rails).
+- [x] Add the [night garden, sky plates, bridge marks and Augur](features/frostward-secrets.md#sky-and-wind) with 30 craftable pieces, personal journal entries, a private aurora and a new Hall lecture. Covers S05, S10, S11 and S12 on new placements.
+- [x] Exercise the authored bridge, both sides of the court, Hall lecture route and all four tower stair flights in both directions with a standing Survival player. Add diagonal joins to both College rail styles.
+- [x] Finish S06 and S09 and exercise both in a fresh College. See [Fire and the hidden passage](features/frostward-secrets.md#fire-and-the-hidden-passage).
+- [ ] Walk the remaining rooms by hand. Check the bridge-to-terrain transition when terrain-aware placement is implemented. Continue the larger curriculum plan.
 - [ ] Owner: configure Modrinth Server Project/address, stage files, exercise two-account joins/restart and native updating, choose deployment window and promote the tested release.
 - [ ] Custom JUGCRAFT main menu and main server Play button: wait until owner is awake, as requested.
 
@@ -628,6 +826,10 @@ Do not promote each small addition separately. [Release sequence](SERVER_RELEASE
 
 - [x] Preserve all six newly supplied collections with source hashes; recover 278 source model classes without geometry-parser failures and bind 167 species to original geometry/UVs and unchanged supplied skins.
 - [x] Restore native multipart bodies with shared parent health, original locomotion/keyframe declarations, held items and selected source render layers. Add the ferrouslime gel/head-count/merge implementation and 12-species Rotten family with native encounter adapters.
+- [x] Restore [juvenile proportions on 56 shared wildlife meshes](features/young-wildlife.md), check age changes and review twelve live family pairs.
+- [x] Restore [ten species-specific jukebox dances](features/young-wildlife.md) with smooth transitions and real record playback coverage.
+- [x] Connect [eleven habitat clips on nine adult wildlife models](features/young-wildlife.md#habitat-poses), including the mole mound, ostrich, basking, wing and swimming poses. Keep further recovery work open.
+- [x] Connect [45 more wildlife poses](features/young-wildlife.md#rest-treats-and-shell-reactions), including night rest, bear treats, shell reactions and paired client views.
 - [ ] Complete the remaining specialized source-animation helpers, state machines, accessory renderers and encounter systems. The [recovery catalog](../art/owner-library/catalog/creature-recovery-2026-10-19/README.md) distinguishes implemented adapters from outstanding parity; [model coverage](../art/owner-library/catalog/creature-recovery-2026-10-19/model-coverage.csv) lists exact known gaps. Do not mark this as a complete port of every source behavior.
 - [x] Finish the local validation pass and package a preview: 2,004/2,005 broad server tests passed, then the corrected skylight fixture passed in the seven-test focused build; ten Python checks, offline data audit, final 269-image client gallery and 48 in-game audio lookups pass. Exact evidence and checksum are in the [validation record](../art/owner-library/catalog/creature-recovery-2026-10-19/VALIDATION.md) and [artifact report](../art/owner-library/catalog/creature-recovery-2026-10-19/local-validation.json). The full server suite was not repeated after the fixture correction.
 - [ ] Owner-controlled playtest and visual acceptance before pushing. Keep the build local and preserve all existing owner saves.
@@ -639,7 +841,7 @@ Do not promote each small addition separately. [Release sequence](SERVER_RELEASE
 - [x] Verify all runtime base/overlay atlas pairings, preserved snail shell/eye geometry, part hierarchy and bounded declarative extraction with focused offline tests.
 - [x] Complete the new rendered wildlife gallery: all 47 renderer bindings pass, with 49 captured views reviewed for original anatomy and skin placement.
 - [ ] Owner-playtest and accept the recovered animal appearance before publishing. Automated screenshot completion does not establish owner acceptance.
-- [ ] Obtain missing baby-bird skins and compatible missing baby dye overlays. Current safe display uses scaled original adult birds and normal infant skins where an overlay is incompatible.
+- [x] Fill 46 young bird, bear and capybara texture gaps with [new nursery artwork](features/young-wildlife.md#little-birds-and-coloured-coats). Keep the source inventory honest. The original missing paintings are still welcome.
 - [x] Recover newly supplied model data for the other collections; see the October 19 recovery section above. Specialized behavioral animation and remaining original-model gaps are tracked there.
 - Source and limitations: [wildlife recovery catalog](../art/owner-library/catalog/naturalist-models-2026-10-19/README.md).
 
@@ -801,26 +1003,23 @@ behavior does not complete its checklist entry.
   portable copies from guards (crouch + use), and conversation pauses.
   See [town NPCs and wayfinding](features/town-npcs-and-wayfinding.md).
 - [ ] Owner review of NPC appearances, sign readability and map navigation.
-- [ ] NPC quality: daytime work, evening tavern gatherings and night rest, with
+- [x] [Market routines](features/market-neighbors.md) include daytime work, evening tavern gatherings and night rest, with
   posted shop hours and an always-available essential-trade fallback.
-- [ ] NPC quality: role-specific idle/work animations (baker kneading, florist
-  tending, guards watching gates), prioritizing readable actions over constant motion.
-- [ ] NPC quality: local dialogue about their work, directions and recent events;
-  make bakery/tavern services real before advertising them as functional shops.
-- [ ] NPC quality: small civic commissions using Jugs and the existing contribution
+- [x] Give seven town jobs [work animations with distinct actions and rests](features/rose-and-rye.md#town-movement), including kneading, tending flowers and watching the gates.
+- [x] Give the baker and innkeeper working food menus and update signs in new towns. See [Copper Kettle](features/copper-kettle.md).
+- [x] Expand local dialogue about work, directions and recent events.
+- [x] NPC quality: small civic commissions using Jugs and the existing contribution
   systems; rewards should introduce farming, technology and magic without gating them.
-- [ ] NPC quality: give repeated residents individual hairstyle/accessory variants
+- [x] NPC quality: give repeated residents individual hairstyle/accessory variants
   and relationships; preserve names, persistent identities and the approved Styx likeness.
-- [ ] NPC quality: branch mentors with short, practical lessons using existing
+- [x] [Styx](features/vesper-garden.md) and [Current House](features/current-house.md) provide branch mentors with short, practical lessons using existing
   research and encyclopedia routes. Let Styx demonstrate botany/astronomy and a
   public workshop demonstrate electrical power charging a Ley Pylon; avoid a
   second mandatory quest gate or a duplicate magic progression system.
-- [ ] Proposed next slice: one public workshop demonstrating connected technology
+- [x] [Current House](features/current-house.md) provides one public workshop demonstrating connected technology
   and magic using existing machines, benches and encyclopedia guidance.
-- [ ] Design civic commissions, NPC routines and an outer player workshop/shop
-  district using existing currency and protection hooks. Plot ownership still
-  needs a design or compatible claim integration. These are proposals,
-  not implemented systems.
+- [x] Design the [Merchant Yard](features/merchant-yard.md) with four printable shops, a central pavilion, 24 craftable furnishings, plot alignment and searchable local offers. Each owner uses a separate existing land claim. Jugs sales stay in the Exchange.
+- [ ] Choose an actual site with the players before laying out any shared street. Check trades between two different landowners alongside the [public commissions and resident routines](features/market-neighbors.md).
 
 ## Selected technology completion queue — 14 October 2026
 
@@ -941,6 +1140,8 @@ Local consolidation checkpoint: four recommended machines share the former nine 
 Local October 13 checkpoint: [fluorochemistry and PTFE](features/fluorochemistry-playtest.md) uses main's regional fluorite deposits and adds concentrated acid, HF, named fluorocarbon intermediates, PTFE powder/shaping/sintering, useful seals/fittings/liners and a larger two-lane reactor. It extends the [ordinary polymer factory](features/polymer-factory-playtest.md). Included in the owner-authorized factory integration.
 
 
+December 4 local follow-up. The [field index](features/field-journal.md) adds cross-book search, personal bookmarks and a tracked goal. Goals follow individual vanilla advancement triggers with no extra payout or item cost. The Handbook remains readable. The original owner review below stays open, including editorial coverage, accessibility and multiplayer acceptance.
+
 Local implementation, 12 October: [coastal magnesium, staged titanium and Polymer Molding Press playtest](features/coastal-metals-and-polymer-playtest.md). Eight new stations, six reusable molds and current product consumers; validation/package details are tracked in that record. Local-only, not merged to main. Broader alloys, polymer grades and bulk plants remain follow-ups.
 
 **12 October local implementation:** [Expanded fermentation and first aluminum refinery](features/biorefinery-and-aluminum-playtest.md) adds seven stations, connected ethanol/stillage processing and staged bauxite/lye recovery to existing aluminum products. Local playtest branch; not published to main. Larger variants, demanding fuel dehydration, alloys and new specialized aluminum products remain future work.
@@ -958,33 +1159,40 @@ This is future gameplay, as recorded in the [roadmap](ROADMAP.md#owner-requested
 
 ## Jugcraft Encyclopedia
 
+- [x] Local illustrated [quest pages and route tracing](features/field-journal.md#following-a-quest). Workshop, Magic and Hollow share the existing personal advancement record. Two local clients retained different finds and pins across reconnect. A fresh independent server loaded the saved world and restored the pin, partial credit and next missing item. Ordinary advancement rewards stay intact. Party sharing and any new reward policy remain open.
+- [x] Follow ingredient amounts, tools, stations, alternative production and later uses in both example maps. Return through map history and open learned recipes from the selected step. Broader specialty coverage remains below.
+
+December 4 local follow-up. The [field index](features/field-journal.md) adds cross-book search, personal bookmarks and a tracked goal. Goals follow individual vanilla advancement triggers with no extra payout or item cost. The Handbook remains readable. The original owner review below stays open, including editorial coverage, accessibility and multiplayer acceptance.
+
 Local implementation, 12 October: [acid factory and first Encyclopedia](features/acid-factory-and-encyclopedia.md) adds inventory/K access, searchable canonical guides, suggested route diagrams and personal advancement-backed goals. Await local review; the broader polish/editorial checklist below is not all complete.
 
 Owner-requested 6 October 2026. Independent feature brief: [Jugcraft Encyclopedia](features/jugcraft-encyclopedia.md). All ten supplied screenshots are included in the [reference gallery](#reference-gallery) below and archived in the [reference folder](images/jugcraft-encyclopedia/README.md).
 
 - [ ] **Build the full Jugcraft Encyclopedia UI**, covering technology, magic, detailed pathways and integrated quests.
 - [x] Add an inventory entry button and a configurable keybind. Both open the same Encyclopedia without crafting, carrying or using an Encyclopedia item. (Concordance Chunk A's first slice; its client test passed in CI run 38435014953; not yet merged; [record](features/arcane-concordance-first-route.md).)
-- [ ] Provide a home view explaining the overall machinery/technology route and the overall magic route.
+- [x] Both main routes open from Contents with milestone, chapter and map views.
 - [ ] Add chapter/specialty navigation and in-depth pages for each pathway within both routes, including useful products, entry requirements, process steps and optional branches.
-- [ ] Explain the essential technology path and the substantial pre-electric workshop's sideways possibilities. Show steel and electricity as parallel capabilities under the owner's planning direction.
+- [x] The [project reader](features/field-journal.md#guided-projects) and existing maps explain the essential technology path and the substantial pre-electric workshop's sideways possibilities. Show steel and electricity as parallel capabilities under the owner's planning direction.
 - [ ] Cover technology specialties such as ceramics/construction, mechanical power, metals, electricity, logistics, industrial agriculture, mineral separation, chemical refining, recovery/pollution and later precision/expedition systems as those features become available.
 - [ ] Give magic its own overview and detailed school/ritual/spell/apparatus/reagent pathways, with useful crafting, cultivation, exploration and combat applications.
 - [ ] Design route graphs with readable connections, grouped nodes and prominent milestones. Distinguish actual required materials/capabilities from recommendations, trade alternatives and suggested quest order.
 - [ ] Provide detailed machine/material/spell/ritual entries and recipe/process links using canonical game data; clearly label planned versus implemented content.
-- [ ] Include quests linked to their pathway explanations, with objectives and visible progress/completion. Keep the guide useful without requiring every player to complete every branch.
-- [ ] Decide quest objective types, detection/consumption rules, reward policy, spoiler rules and individual/shared-party progress before implementing those behaviors.
-- [ ] Implement authoritative quest completion and any approved rewards with stable identifiers, persistence and duplicate-claim prevention.
-- [ ] Design search, navigation/history, accessibility and readable states across supported GUI scales; consider optional bookmarks and pinned goals.
+- [x] Include quests linked to their pathway explanations, with objectives and visible progress/completion. Keep the guide useful without requiring every player to complete every branch.
+- [x] The [Field Guide](features/field-journal.md) tracks each player’s advancement objectives, respects hidden discoveries, consumes no items on claim and awards collectible stamps and cosmetic titles.
+- [x] Implement authoritative quest completion and any approved rewards with stable identifiers, persistence and duplicate-claim prevention. The server records earned stamps by path.
+- [x] Add in-book keyboard help, focus indicators, search and stamp shortcuts and a chapter history that restores the reading position in both directions.
+- [ ] Finish keyboard and narration checks throughout the book. The [Field Guide](features/field-journal.md) now includes search, bookmarks, pinned goals and a build list.
 - [ ] Decide compatibility for the existing Engineer's Handbook while preserving saved registrations. The new Encyclopedia itself is not an item.
 - [ ] Build an original Jugcraft visual presentation informed by the ten references, without importing their depicted artwork or requiring an external quest mod by assumption.
 - [ ] Verify both entry points, route/content accuracy, GUI behavior, bounded performance, and relevant two-client/restart/reconnect/quest persistence behavior.
 
-A [first-slice prototype](features/jugcraft-encyclopedia.md#first-slice-entry-points-and-route-home) of the entry points and the home's two routes is proposed in a community draft PR. These boxes stay open until the owner accepts it and it is verified in game. Exact visuals, the final default key, quests/rewards and release order remain to design. The feature is broader than the industrial plan: it must independently explain magic and the deeper pathways in both routes.
+The [initial proposal](features/jugcraft-encyclopedia.md#first-slice-entry-points-and-route-home) has since grown into the local [Field Guide](features/field-journal.md). Checked entries describe implementation in this checkout. Whole-book review and release acceptance remain separate.
 
 ## Progression and balance
 
 - [ ] Tune the minimum fresh-world route to first electricity toward **2–4 active hours when following known recipes**, excluding optional building detours. This is an approximate playtest target, not a timed gate or a measured result.
-- [ ] Map the reachable essential ceramics/mechanical workshop/electrical component route and its bootstrap requirements, with parallel steel progression.
+- [x] Extend the [tested electricity and parallel steel starts](features/first-builds.md) through ceramic insulation, circuits, casting and shaft pressing. Six working baskets now have stock, fuel, jobs and installed equipment views.
+- [ ] Time the six paths in multiplayer survival and extend them to later ceramics and electrical parts.
 - [ ] Place substantial construction, agricultural, mineral and recovery choices beside the essential route; do not require completing every specialty before moving to another capability.
 - [ ] Validate the route in representative solo and trade scenarios, then adjust material quantities, processing time and power costs from actual playtest evidence.
 
@@ -996,10 +1204,8 @@ Related owner planning records: [industrial agriculture, PR #208](https://github
 
 The contributor reviewed the textures Claude made for their fork and flagged these for better versions. Some are still only on unmerged fork branches. Show redrawn art to the contributor before applying it, and follow [ITEM_ICONS.md](ITEM_ICONS.md) and [NATURAL_TEXTURES.md](NATURAL_TEXTURES.md).
 
-- [ ] Fluid textures (`textures/block/<fluid>_still.png`, and `_flow.png` for liquids): biogas, carbon dioxide, carbon monoxide, concentrated sulfuric acid, dinitrogen tetroxide, electronic-grade sulfuric acid, ethylene dichloride, hydrazine, hydrochloric acid, hydrogen chloride, liquid hydrogen, liquid methane, methane, methanol, methyl chloride, methylamine, monomethylhydrazine, phosphoric acid, raw syngas, sodium hypochlorite, sulfur dioxide, sulfur trioxide, vinyl acetate.
-- [ ] Bucket icons (`textures/item/<fluid>_bucket.png`): concentrated sulfuric acid, dinitrogen tetroxide, electronic-grade sulfuric acid, ethylene dichloride, hydrazine, hydrochloric acid, liquid hydrogen, liquid methane, methanol, methylamine, monomethylhydrazine, phosphoric acid, sodium hypochlorite.
-- [ ] Blocks: `aged_maple_planks`, `magnalium_block`, and the lead-acid battery's `el_battery_case`, `el_lead` and `el_terminal_red`.
-- [ ] Items: `cola`, `control_rod_assembly`, `glucose_syrup`.
+- [x] [Redraw the flagged assets available in this checkout](features/material-art-dec03.md). Nine gases, ten liquids with still and flowing frames, ten corresponding buckets, aged maple, cola, control rod assembly and glucose syrup. Preserve PVAc glue.
+- [ ] Revisit the remaining art when the corresponding content is present. Methanol, methylamine, sodium hypochlorite and vinyl acetate lack the flagged fluid sprites here. The first three also lack their bucket icons. Magnalium block and the battery's `el_battery_case`, `el_lead` and `el_terminal_red` are absent under those names.
 - [ ] Titanium tools: axe, hoe, paxel, pickaxe, shovel, sword.
 - PVAc glue keeps its redrawn icon (`claude/pvac-glue`, e1092c00b); it is not flagged.
 
@@ -1077,7 +1283,8 @@ Owner-requested 7 October 2026. Independent briefs: [industrial chemistry and fu
 - [ ] Detail H2/chlorine -> HCl and selected refinery-derived ethylene -> ethylene dichloride -> vinyl chloride -> PVC, with appropriate HCl recovery/reuse; retain existing PVC, butadiene rubber and natural-rubber routes. The ethylene dichloride route with HCl reuse is implemented ([PVC with HCl recovery](features/industrial-pvc-hcl-recovery.md)); the existing routes are kept.
 - [ ] Expand process-specific reagents, useful rigid/flexible/protective/heat-resistant polymers and advanced ceramic linings/insulators/cutting/precision parts. Limit purity grades to meaningful consumers; prioritize refining/electronics over broad new everyday finishes. Silicone rubber: [methyl chloride → silicone → gaskets](features/silicone.md).
 - [x] Develop titanium mineral treatment -> crude titanium chloride -> purification -> magnesium reduction -> titanium sponge -> melting using compatible shared equipment. Supply first magnesium through **seawater pumped from beach or ocean biomes -> concentration -> magnesium hydroxide/HCl chloride preparation -> dry MgCl2 item -> internally heated molten-salt electrolysis**. Reuse shared distillation, integrate paid sponge cleanup and recycle separated MgCl2 from the first titanium installation. Define source validation and account for chlorine, water/residues and shared alloy demand, with independent earlier construction and no magnesium from freshwater/pure sodium-chloride brine. Preserve existing routes until replacements work.
-- [ ] Add aluminum's affordable bulk electrical/lightweight structural/panel/vehicle roles; titanium advanced process/precision equipment and vehicle components; and stronger titanium tools/armor above steel with balanced statistics. Aluminum plates now stand in for steel in a bulk aluminum-sheathed cable, the zeppelin's frame and the heliostat ([aluminum roles](features/aluminum-roles.md)). Titanium plates now make rocket casings at twice steel's yield ([titanium rocket casings](features/titanium-rocket-casing.md)). Titanium tools, the paxel and 3D knight armor are implemented ([titanium gear](features/titanium-gear.md)); final integration evidence is recorded on the integration PR.
+- [x] Add aluminum's affordable bulk electrical/lightweight structural/panel/vehicle roles ([Sunline Works](features/sunline.md) adds panel and truss uses). Review of later process equipment is tracked separately below.
+- [ ] Continue titanium uses in advanced processing, precision equipment and vehicles. Review gear balance against steel. Aluminum plates now stand in for steel in a bulk aluminum-sheathed cable, the zeppelin's frame and the heliostat ([aluminum roles](features/aluminum-roles.md)). Titanium plates now make rocket casings at twice steel's yield ([titanium rocket casings](features/titanium-rocket-casing.md)). Titanium tools, the paxel and 3D knight armor are implemented ([titanium gear](features/titanium-gear.md)); final integration evidence is recorded on the integration PR.
 
 - [x] Build the selected shared **Polymer Molding Press with reusable molds** for housings, fittings, insulation, gaskets, flexible hoses and vehicle panels; use earlier supplies for the first station/tooling.
 - [ ] Implement ceramic powders -> blanks -> firing -> shared grinding/polishing where needed: clay foundation, porcelain-style insulators and alumina, then specialist zirconia; shared finishing also serves metals/optics and clay-based first steel casting remains reachable.
@@ -1121,13 +1328,14 @@ Owner-requested 7 October 2026. Independent briefs: [industrial chemistry and fu
 - [x] Linked investigations: a sighting across water, then a grove, then a torch tunnel whose sign points to a shoreline pyramid (raised if none is near). Implemented; native game tests pass; CI and a human playtest pending.
 - [x] Part 3, massive shoreline brick pyramids: checked sites, incremental building with revalidation, an authored interior and a modest journal (`HerobrinePyramids`). Implemented; native game tests pass; CI and a human playtest pending.
 - [x] Jugcraft connections: guards glancing at him (never targeting), Styx's lines, and the Cursed Mirror reflection seam (`HerobrineEncounters.reflection`). Implemented; native game tests pass; CI and a human playtest pending.
-- [ ] Wire the Cursed Mirror to call `HerobrineEncounters.reflection` once the mirror (https://github.com/jimbozoomer-byte/jugcraft/pull/498) and Herobrine are both on main.
+- [x] Wire the original Cursed Mirror to the quiet reflection encounter. Require a clear look into the front at night.
 
 ## Trains — 26 October 2026
 
 - [x] The train framework: a diesel locomotive, a passenger coach, a cargo wagon and the Coupler, on any rails ([trains.md](features/trains.md)). Implemented; CI pending, not yet played in a client.
 - [ ] The armoured train on the framework: an armoured locomotive and a turret car reusing the Landship's cannon ([raiders.md](features/raiders.md), idea 4).
-- [ ] Later, if wanted: signals and stations, timetables, a goods loader, longer curves.
+- [x] [Signals, stations, timetables and goods loading](features/railway-stations.md) for Jugcraft trains.
+- [x] [Rail Bender](features/railway-stations.md#broad-curves) for two radii, reversible placement previews, partial repairs and smooth train movement.
 
 ## Reference gallery
 
@@ -1267,7 +1475,7 @@ limits and exact results belong in features/jimtafacts-b-h-local.md.
 ## Cursed Mirror — 27 October 2026
 
 - [x] The Cursed Mirror: a gilt standing mirror that gives seven days of vanilla Bad Luck when a player breaks it, with a night-time face flicker on the client ([cursed-mirror.md](features/cursed-mirror.md)). Implemented; CI pending, not yet seen in a client.
-- [ ] Still ideas, if the owner wants them: a matched set of smaller wall mirrors, and a rare chance the face in the glass is a specific unmasked crook.
+- [x] Add eight [small wall mirrors and matching lights](features/cursed-mirror.md). Keep the new glass harmless. The optional alternate face remains an idea.
 
 
 NEWEST ADDITION local continuation: mana sparks, original-model controls/brewing,
@@ -1370,7 +1578,8 @@ none of this continuation has been compiled or launched. Preserve local-only wor
 ## Persistent companion inventory (owner request, November 2)
 - [x] Locally implement and validate pet roster, knockout/recall/resummon, ownership adapters, modes, levels and abilities (84 server tests and disposable client walkthrough). See [local record](features/pet-inventory-nov2.md). November joke events are on hold. Keep this work local.
 
-- [ ] Pet inventory: owner multiplayer/visual playtest before publication; refine conservative nearby-container closure to exact pet menus.
+- [x] Close only the stored pet’s own inventory or orders menu on recall and knockout.
+- [ ] Pet inventory owner multiplayer and visual playtest before publication.
 
 ## Server utilities and custom NPCs (November 2, local)
 - [x] Public warp/spawn and nearby mutually confirmed held-item trading; OP warp management, god mode and read-only inventory inspection.

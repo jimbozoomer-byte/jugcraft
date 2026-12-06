@@ -29,11 +29,14 @@ public final class JugcraftTrains {
 	public static Item PASSENGER_CAR_ITEM;
 	public static Item CARGO_WAGON_ITEM;
 	public static Item COUPLER;
+	public static Item BENDER;
 
 	private JugcraftTrains() {
 	}
 
 	public static void register() {
+		RailBender.register();
+		BENDER = item("rail_bender", RailBender::new);
 		LOCOMOTIVE = entity("locomotive", Locomotive::new, Locomotive.WIDTH, Locomotive.HEIGHT);
 		PASSENGER_CAR = entity("passenger_car", PassengerCar::new, PassengerCar.WIDTH, PassengerCar.HEIGHT);
 		CARGO_WAGON = entity("cargo_wagon", CargoWagon::new, CargoWagon.WIDTH, CargoWagon.HEIGHT);
@@ -62,6 +65,7 @@ public final class JugcraftTrains {
 			output.accept(PASSENGER_CAR_ITEM);
 			output.accept(CARGO_WAGON_ITEM);
 			output.accept(COUPLER);
+			output.accept(BENDER);
 		});
 	}
 

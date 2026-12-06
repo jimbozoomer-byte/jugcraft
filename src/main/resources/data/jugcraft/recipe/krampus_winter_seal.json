@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " G ",
+    "RHR",
+    " R "
+  ],
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "R": "jugcraft:krampus_stolen_ribbon",
+    "H": "minecraft:honeycomb"
+  },
+  "result": {
+    "id": "jugcraft:krampus_winter_seal",
+    "count": 1
+  }
+}

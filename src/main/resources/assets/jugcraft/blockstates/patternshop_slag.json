@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/patternshop_slag",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "jugcraft:block/patternshop_slag",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/patternshop_slag",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/patternshop_slag",
+      "y": 270
+    }
+  }
+}

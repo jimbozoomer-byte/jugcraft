@@ -21,7 +21,7 @@
           "babyTexture": "menagerie/wildlife/entity/alligator/alligator_baby",
           "weight": 1,
           "model": "wildlife/alligator/alligator_model",
-          "babyModel": "wildlife/alligator/alligator_babyModel"
+          "babyModel": "wildlife/alligator/alligator_juvenile_mesh"
         }
       ],
       "clips": [
@@ -54,7 +54,7 @@
           "babyTexture": "menagerie/wildlife/entity/anglerfish/glow",
           "weight": 0,
           "model": "wildlife/anglerfish/glow_model",
-          "babyModel": "wildlife/anglerfish/glow_babyModel"
+          "babyModel": "wildlife/anglerfish/glow_juvenile_mesh"
         },
         {
           "name": "red",
@@ -62,7 +62,7 @@
           "babyTexture": "menagerie/wildlife/entity/anglerfish/red",
           "weight": 1,
           "model": "wildlife/anglerfish/red_model",
-          "babyModel": "wildlife/anglerfish/red_babyModel"
+          "babyModel": "wildlife/anglerfish/red_juvenile_mesh"
         }
       ],
       "clips": [
@@ -95,7 +95,7 @@
           "babyTexture": "menagerie/wildlife/entity/ant",
           "weight": 1,
           "model": "wildlife/ant/ant_model",
-          "babyModel": "wildlife/ant/ant_babyModel"
+          "babyModel": "wildlife/ant/ant_juvenile_mesh"
         }
       ],
       "clips": [
@@ -128,7 +128,7 @@
           "babyTexture": "menagerie/wildlife/entity/bass",
           "weight": 10,
           "model": "wildlife/bass/bass_model",
-          "babyModel": "wildlife/bass/bass_babyModel"
+          "babyModel": "wildlife/bass/bass_juvenile_mesh"
         },
         {
           "name": "bass_large",
@@ -136,7 +136,7 @@
           "babyTexture": "menagerie/wildlife/entity/bass_large",
           "weight": 1,
           "model": "wildlife/bass/bass_large_model",
-          "babyModel": "wildlife/bass/bass_large_babyModel"
+          "babyModel": "wildlife/bass/bass_large_juvenile_mesh"
         },
         {
           "name": "bass_medium",
@@ -144,7 +144,7 @@
           "babyTexture": "menagerie/wildlife/entity/bass_medium",
           "weight": 3,
           "model": "wildlife/bass/bass_medium_model",
-          "babyModel": "wildlife/bass/bass_medium_babyModel"
+          "babyModel": "wildlife/bass/bass_medium_juvenile_mesh"
         }
       ],
       "clips": [
@@ -177,7 +177,7 @@
           "babyTexture": "menagerie/wildlife/entity/bear/bear_baby",
           "weight": 1,
           "model": "wildlife/bear/bear_model",
-          "babyModel": "wildlife/bear/bear_babyModel"
+          "babyModel": "wildlife/bear/bear_juvenile_mesh"
         },
         {
           "name": "dye_black",
@@ -185,7 +185,7 @@
           "babyTexture": "menagerie/wildlife/entity/bear/dye/black",
           "weight": 0,
           "model": "wildlife/bear/dye_black_model",
-          "babyModel": "wildlife/bear/dye_black_babyModel"
+          "babyModel": "wildlife/bear/dye_black_juvenile_mesh"
         },
         {
           "name": "dye_blue",
@@ -193,7 +193,7 @@
           "babyTexture": "menagerie/wildlife/entity/bear/dye/blue",
           "weight": 0,
           "model": "wildlife/bear/dye_blue_model",
-          "babyModel": "wildlife/bear/dye_blue_babyModel"
+          "babyModel": "wildlife/bear/dye_blue_juvenile_mesh"
         },
         {
           "name": "dye_brown",
@@ -201,7 +201,7 @@
           "babyTexture": "menagerie/wildlife/entity/bear/dye/brown",
           "weight": 0,
           "model": "wildlife/bear/dye_brown_model",
-          "babyModel": "wildlife/bear/dye_brown_babyModel"
+          "babyModel": "wildlife/bear/dye_brown_juvenile_mesh"
         },
         {
           "name": "dye_cyan",
@@ -209,7 +209,7 @@
           "babyTexture": "menagerie/wildlife/entity/bear/dye/cyan",
           "weight": 0,
           "model": "wildlife/bear/dye_cyan_model",
-          "babyModel": "wildlife/bear/dye_cyan_babyModel"
+          "babyModel": "wildlife/bear/dye_cyan_juvenile_mesh"
         },
         {
           "name": "dye_gray",
@@ -217,7 +217,7 @@
           "babyTexture": "menagerie/wildlife/entity/bear/dye/gray",
           "weight": 0,
           "model": "wildlife/bear/dye_gray_model",
-          "babyModel": "wildlife/bear/dye_gray_babyModel"
+          "babyModel": "wildlife/bear/dye_gray_juvenile_mesh"
         },
         {
           "name": "dye_green",
@@ -225,7 +225,7 @@
           "babyTexture": "menagerie/wildlife/entity/bear/dye/green",
           "weight": 0,
           "model": "wildlife/bear/dye_green_model",
-          "babyModel": "wildlife/bear/dye_green_babyModel"
+          "babyModel": "wildlife/bear/dye_green_juvenile_mesh"
         },
         {
           "name": "dye_light_blue",
@@ -233,7 +233,7 @@
           "babyTexture": "menagerie/wildlife/entity/bear/dye/light_blue",
           "weight": 0,
           "model": "wildlife/bear/dye_light_blue_model",
-          "babyModel": "wildlife/bear/dye_light_blue_babyModel"
+          "babyModel": "wildlife/bear/dye_light_blue_juvenile_mesh"
         },
         {
           "name": "dye_light_gray",
@@ -241,7 +241,7 @@
           "babyTexture": "menagerie/wildlife/entity/bear/dye/light_gray",
           "weight": 0,
           "model": "wildlife/bear/dye_light_gray_model",
-          "babyModel": "wildlife/bear/dye_light_gray_babyModel"
+          "babyModel": "wildlife/bear/dye_light_gray_juvenile_mesh"
         },
         {
           "name": "dye_lime",
@@ -249,7 +249,7 @@
           "babyTexture": "menagerie/wildlife/entity/bear/dye/lime",
           "weight": 0,
           "model": "wildlife/bear/dye_lime_model",
-          "babyModel": "wildlife/bear/dye_lime_babyModel"
+          "babyModel": "wildlife/bear/dye_lime_juvenile_mesh"
         },
         {
           "name": "dye_magenta",
@@ -257,7 +257,7 @@
           "babyTexture": "menagerie/wildlife/entity/bear/dye/magenta",
           "weight": 0,
           "model": "wildlife/bear/dye_magenta_model",
-          "babyModel": "wildlife/bear/dye_magenta_babyModel"
+          "babyModel": "wildlife/bear/dye_magenta_juvenile_mesh"
         },
         {
           "name": "dye_orange",
@@ -265,7 +265,7 @@
           "babyTexture": "menagerie/wildlife/entity/bear/dye/orange",
           "weight": 0,
           "model": "wildlife/bear/dye_orange_model",
-          "babyModel": "wildlife/bear/dye_orange_babyModel"
+          "babyModel": "wildlife/bear/dye_orange_juvenile_mesh"
         },
         {
           "name": "dye_pink",
@@ -273,7 +273,7 @@
           "babyTexture": "menagerie/wildlife/entity/bear/dye/pink",
           "weight": 0,
           "model": "wildlife/bear/dye_pink_model",
-          "babyModel": "wildlife/bear/dye_pink_babyModel"
+          "babyModel": "wildlife/bear/dye_pink_juvenile_mesh"
         },
         {
           "name": "dye_purple",
@@ -281,7 +281,7 @@
           "babyTexture": "menagerie/wildlife/entity/bear/dye/purple",
           "weight": 0,
           "model": "wildlife/bear/dye_purple_model",
-          "babyModel": "wildlife/bear/dye_purple_babyModel"
+          "babyModel": "wildlife/bear/dye_purple_juvenile_mesh"
         },
         {
           "name": "dye_red",
@@ -289,7 +289,7 @@
           "babyTexture": "menagerie/wildlife/entity/bear/dye/red",
           "weight": 0,
           "model": "wildlife/bear/dye_red_model",
-          "babyModel": "wildlife/bear/dye_red_babyModel"
+          "babyModel": "wildlife/bear/dye_red_juvenile_mesh"
         },
         {
           "name": "dye_white",
@@ -297,7 +297,7 @@
           "babyTexture": "menagerie/wildlife/entity/bear/dye/white",
           "weight": 0,
           "model": "wildlife/bear/dye_white_model",
-          "babyModel": "wildlife/bear/dye_white_babyModel"
+          "babyModel": "wildlife/bear/dye_white_juvenile_mesh"
         },
         {
           "name": "dye_yellow",
@@ -305,7 +305,7 @@
           "babyTexture": "menagerie/wildlife/entity/bear/dye/yellow",
           "weight": 0,
           "model": "wildlife/bear/dye_yellow_model",
-          "babyModel": "wildlife/bear/dye_yellow_babyModel"
+          "babyModel": "wildlife/bear/dye_yellow_juvenile_mesh"
         }
       ],
       "clips": [
@@ -338,7 +338,7 @@
           "babyTexture": "menagerie/wildlife/entity/bird/american_robin",
           "weight": 3,
           "model": "wildlife/bird/american_robin_model",
-          "babyModel": "wildlife/bird/american_robin_babyModel"
+          "babyModel": "wildlife/bird/american_robin_juvenile_mesh"
         },
         {
           "name": "blue_jay",
@@ -346,7 +346,7 @@
           "babyTexture": "menagerie/wildlife/entity/bird/blue_jay",
           "weight": 3,
           "model": "wildlife/bird/blue_jay_model",
-          "babyModel": "wildlife/bird/blue_jay_babyModel"
+          "babyModel": "wildlife/bird/blue_jay_juvenile_mesh"
         },
         {
           "name": "carolina_chickadee",
@@ -354,7 +354,7 @@
           "babyTexture": "menagerie/wildlife/entity/bird/carolina_chickadee",
           "weight": 1,
           "model": "wildlife/bird/carolina_chickadee_model",
-          "babyModel": "wildlife/bird/carolina_chickadee_babyModel"
+          "babyModel": "wildlife/bird/carolina_chickadee_juvenile_mesh"
         },
         {
           "name": "northern_cardinal",
@@ -362,7 +362,7 @@
           "babyTexture": "menagerie/wildlife/entity/bird/northern_cardinal",
           "weight": 3,
           "model": "wildlife/bird/northern_cardinal_model",
-          "babyModel": "wildlife/bird/northern_cardinal_babyModel"
+          "babyModel": "wildlife/bird/northern_cardinal_juvenile_mesh"
         },
         {
           "name": "red_winged_blackbird",
@@ -370,7 +370,7 @@
           "babyTexture": "menagerie/wildlife/entity/bird/red_winged_blackbird",
           "weight": 3,
           "model": "wildlife/bird/red_winged_blackbird_model",
-          "babyModel": "wildlife/bird/red_winged_blackbird_babyModel"
+          "babyModel": "wildlife/bird/red_winged_blackbird_juvenile_mesh"
         },
         {
           "name": "stellers_jay",
@@ -378,7 +378,7 @@
           "babyTexture": "menagerie/wildlife/entity/bird/stellers_jay",
           "weight": 1,
           "model": "wildlife/bird/stellers_jay_model",
-          "babyModel": "wildlife/bird/stellers_jay_babyModel"
+          "babyModel": "wildlife/bird/stellers_jay_juvenile_mesh"
         },
         {
           "name": "tufted_titmouse",
@@ -386,7 +386,7 @@
           "babyTexture": "menagerie/wildlife/entity/bird/tufted_titmouse",
           "weight": 1,
           "model": "wildlife/bird/tufted_titmouse_model",
-          "babyModel": "wildlife/bird/tufted_titmouse_babyModel"
+          "babyModel": "wildlife/bird/tufted_titmouse_juvenile_mesh"
         },
         {
           "name": "white_throated_sparrow",
@@ -394,7 +394,7 @@
           "babyTexture": "menagerie/wildlife/entity/bird/white_throated_sparrow",
           "weight": 1,
           "model": "wildlife/bird/white_throated_sparrow_model",
-          "babyModel": "wildlife/bird/white_throated_sparrow_babyModel"
+          "babyModel": "wildlife/bird/white_throated_sparrow_juvenile_mesh"
         },
         {
           "name": "dye_black",
@@ -402,7 +402,7 @@
           "babyTexture": "menagerie/wildlife/entity/bird/dye/black",
           "weight": 0,
           "model": "wildlife/bird/dye_black_model",
-          "babyModel": "wildlife/bird/dye_black_babyModel"
+          "babyModel": "wildlife/bird/dye_black_juvenile_mesh"
         },
         {
           "name": "dye_blue",
@@ -410,7 +410,7 @@
           "babyTexture": "menagerie/wildlife/entity/bird/dye/blue",
           "weight": 0,
           "model": "wildlife/bird/dye_blue_model",
-          "babyModel": "wildlife/bird/dye_blue_babyModel"
+          "babyModel": "wildlife/bird/dye_blue_juvenile_mesh"
         },
         {
           "name": "dye_brown",
@@ -418,7 +418,7 @@
           "babyTexture": "menagerie/wildlife/entity/bird/dye/brown",
           "weight": 0,
           "model": "wildlife/bird/dye_brown_model",
-          "babyModel": "wildlife/bird/dye_brown_babyModel"
+          "babyModel": "wildlife/bird/dye_brown_juvenile_mesh"
         },
         {
           "name": "dye_cyan",
@@ -426,7 +426,7 @@
           "babyTexture": "menagerie/wildlife/entity/bird/dye/cyan",
           "weight": 0,
           "model": "wildlife/bird/dye_cyan_model",
-          "babyModel": "wildlife/bird/dye_cyan_babyModel"
+          "babyModel": "wildlife/bird/dye_cyan_juvenile_mesh"
         },
         {
           "name": "dye_gray",
@@ -434,7 +434,7 @@
           "babyTexture": "menagerie/wildlife/entity/bird/dye/gray",
           "weight": 0,
           "model": "wildlife/bird/dye_gray_model",
-          "babyModel": "wildlife/bird/dye_gray_babyModel"
+          "babyModel": "wildlife/bird/dye_gray_juvenile_mesh"
         },
         {
           "name": "dye_green",
@@ -442,7 +442,7 @@
           "babyTexture": "menagerie/wildlife/entity/bird/dye/green",
           "weight": 0,
           "model": "wildlife/bird/dye_green_model",
-          "babyModel": "wildlife/bird/dye_green_babyModel"
+          "babyModel": "wildlife/bird/dye_green_juvenile_mesh"
         },
         {
           "name": "dye_light_blue",
@@ -450,7 +450,7 @@
           "babyTexture": "menagerie/wildlife/entity/bird/dye/light_blue",
           "weight": 0,
           "model": "wildlife/bird/dye_light_blue_model",
-          "babyModel": "wildlife/bird/dye_light_blue_babyModel"
+          "babyModel": "wildlife/bird/dye_light_blue_juvenile_mesh"
         },
         {
           "name": "dye_light_gray",
@@ -458,7 +458,7 @@
           "babyTexture": "menagerie/wildlife/entity/bird/dye/light_gray",
           "weight": 0,
           "model": "wildlife/bird/dye_light_gray_model",
-          "babyModel": "wildlife/bird/dye_light_gray_babyModel"
+          "babyModel": "wildlife/bird/dye_light_gray_juvenile_mesh"
         },
         {
           "name": "dye_lime",
@@ -466,7 +466,7 @@
           "babyTexture": "menagerie/wildlife/entity/bird/dye/lime",
           "weight": 0,
           "model": "wildlife/bird/dye_lime_model",
-          "babyModel": "wildlife/bird/dye_lime_babyModel"
+          "babyModel": "wildlife/bird/dye_lime_juvenile_mesh"
         },
         {
           "name": "dye_magenta",
@@ -474,7 +474,7 @@
           "babyTexture": "menagerie/wildlife/entity/bird/dye/magenta",
           "weight": 0,
           "model": "wildlife/bird/dye_magenta_model",
-          "babyModel": "wildlife/bird/dye_magenta_babyModel"
+          "babyModel": "wildlife/bird/dye_magenta_juvenile_mesh"
         },
         {
           "name": "dye_orange",
@@ -482,7 +482,7 @@
           "babyTexture": "menagerie/wildlife/entity/bird/dye/orange",
           "weight": 0,
           "model": "wildlife/bird/dye_orange_model",
-          "babyModel": "wildlife/bird/dye_orange_babyModel"
+          "babyModel": "wildlife/bird/dye_orange_juvenile_mesh"
         },
         {
           "name": "dye_pink",
@@ -490,7 +490,7 @@
           "babyTexture": "menagerie/wildlife/entity/bird/dye/pink",
           "weight": 0,
           "model": "wildlife/bird/dye_pink_model",
-          "babyModel": "wildlife/bird/dye_pink_babyModel"
+          "babyModel": "wildlife/bird/dye_pink_juvenile_mesh"
         },
         {
           "name": "dye_purple",
@@ -498,7 +498,7 @@
           "babyTexture": "menagerie/wildlife/entity/bird/dye/purple",
           "weight": 0,
           "model": "wildlife/bird/dye_purple_model",
-          "babyModel": "wildlife/bird/dye_purple_babyModel"
+          "babyModel": "wildlife/bird/dye_purple_juvenile_mesh"
         },
         {
           "name": "dye_red",
@@ -506,7 +506,7 @@
           "babyTexture": "menagerie/wildlife/entity/bird/dye/red",
           "weight": 0,
           "model": "wildlife/bird/dye_red_model",
-          "babyModel": "wildlife/bird/dye_red_babyModel"
+          "babyModel": "wildlife/bird/dye_red_juvenile_mesh"
         },
         {
           "name": "dye_white",
@@ -514,7 +514,7 @@
           "babyTexture": "menagerie/wildlife/entity/bird/dye/white",
           "weight": 0,
           "model": "wildlife/bird/dye_white_model",
-          "babyModel": "wildlife/bird/dye_white_babyModel"
+          "babyModel": "wildlife/bird/dye_white_juvenile_mesh"
         },
         {
           "name": "dye_yellow",
@@ -522,7 +522,7 @@
           "babyTexture": "menagerie/wildlife/entity/bird/dye/yellow",
           "weight": 0,
           "model": "wildlife/bird/dye_yellow_model",
-          "babyModel": "wildlife/bird/dye_yellow_babyModel"
+          "babyModel": "wildlife/bird/dye_yellow_juvenile_mesh"
         }
       ],
       "clips": [
@@ -555,7 +555,7 @@
           "babyTexture": "menagerie/wildlife/entity/black_bear/black_bear_baby",
           "weight": 1,
           "model": "wildlife/black_bear/black_bear_model",
-          "babyModel": "wildlife/black_bear/black_bear_babyModel"
+          "babyModel": "wildlife/black_bear/black_bear_juvenile_mesh"
         },
         {
           "name": "dye_black",
@@ -563,7 +563,7 @@
           "babyTexture": "menagerie/wildlife/entity/black_bear/dye/black",
           "weight": 0,
           "model": "wildlife/black_bear/dye_black_model",
-          "babyModel": "wildlife/black_bear/dye_black_babyModel"
+          "babyModel": "wildlife/black_bear/dye_black_juvenile_mesh"
         },
         {
           "name": "dye_blue",
@@ -571,7 +571,7 @@
           "babyTexture": "menagerie/wildlife/entity/black_bear/dye/blue",
           "weight": 0,
           "model": "wildlife/black_bear/dye_blue_model",
-          "babyModel": "wildlife/black_bear/dye_blue_babyModel"
+          "babyModel": "wildlife/black_bear/dye_blue_juvenile_mesh"
         },
         {
           "name": "dye_brown",
@@ -579,7 +579,7 @@
           "babyTexture": "menagerie/wildlife/entity/black_bear/dye/brown",
           "weight": 0,
           "model": "wildlife/black_bear/dye_brown_model",
-          "babyModel": "wildlife/black_bear/dye_brown_babyModel"
+          "babyModel": "wildlife/black_bear/dye_brown_juvenile_mesh"
         },
         {
           "name": "dye_cyan",
@@ -587,7 +587,7 @@
           "babyTexture": "menagerie/wildlife/entity/black_bear/dye/cyan",
           "weight": 0,
           "model": "wildlife/black_bear/dye_cyan_model",
-          "babyModel": "wildlife/black_bear/dye_cyan_babyModel"
+          "babyModel": "wildlife/black_bear/dye_cyan_juvenile_mesh"
         },
         {
           "name": "dye_gray",
@@ -595,7 +595,7 @@
           "babyTexture": "menagerie/wildlife/entity/black_bear/dye/gray",
           "weight": 0,
           "model": "wildlife/black_bear/dye_gray_model",
-          "babyModel": "wildlife/black_bear/dye_gray_babyModel"
+          "babyModel": "wildlife/black_bear/dye_gray_juvenile_mesh"
         },
         {
           "name": "dye_green",
@@ -603,7 +603,7 @@
           "babyTexture": "menagerie/wildlife/entity/black_bear/dye/green",
           "weight": 0,
           "model": "wildlife/black_bear/dye_green_model",
-          "babyModel": "wildlife/black_bear/dye_green_babyModel"
+          "babyModel": "wildlife/black_bear/dye_green_juvenile_mesh"
         },
         {
           "name": "dye_light_blue",
@@ -611,7 +611,7 @@
           "babyTexture": "menagerie/wildlife/entity/black_bear/dye/light_blue",
           "weight": 0,
           "model": "wildlife/black_bear/dye_light_blue_model",
-          "babyModel": "wildlife/black_bear/dye_light_blue_babyModel"
+          "babyModel": "wildlife/black_bear/dye_light_blue_juvenile_mesh"
         },
         {
           "name": "dye_light_gray",
@@ -619,7 +619,7 @@
           "babyTexture": "menagerie/wildlife/entity/black_bear/dye/light_gray",
           "weight": 0,
           "model": "wildlife/black_bear/dye_light_gray_model",
-          "babyModel": "wildlife/black_bear/dye_light_gray_babyModel"
+          "babyModel": "wildlife/black_bear/dye_light_gray_juvenile_mesh"
         },
         {
           "name": "dye_lime",
@@ -627,7 +627,7 @@
           "babyTexture": "menagerie/wildlife/entity/black_bear/dye/lime",
           "weight": 0,
           "model": "wildlife/black_bear/dye_lime_model",
-          "babyModel": "wildlife/black_bear/dye_lime_babyModel"
+          "babyModel": "wildlife/black_bear/dye_lime_juvenile_mesh"
         },
         {
           "name": "dye_magenta",
@@ -635,7 +635,7 @@
           "babyTexture": "menagerie/wildlife/entity/black_bear/dye/magenta",
           "weight": 0,
           "model": "wildlife/black_bear/dye_magenta_model",
-          "babyModel": "wildlife/black_bear/dye_magenta_babyModel"
+          "babyModel": "wildlife/black_bear/dye_magenta_juvenile_mesh"
         },
         {
           "name": "dye_orange",
@@ -643,7 +643,7 @@
           "babyTexture": "menagerie/wildlife/entity/black_bear/dye/orange",
           "weight": 0,
           "model": "wildlife/black_bear/dye_orange_model",
-          "babyModel": "wildlife/black_bear/dye_orange_babyModel"
+          "babyModel": "wildlife/black_bear/dye_orange_juvenile_mesh"
         },
         {
           "name": "dye_pink",
@@ -651,7 +651,7 @@
           "babyTexture": "menagerie/wildlife/entity/black_bear/dye/pink",
           "weight": 0,
           "model": "wildlife/black_bear/dye_pink_model",
-          "babyModel": "wildlife/black_bear/dye_pink_babyModel"
+          "babyModel": "wildlife/black_bear/dye_pink_juvenile_mesh"
         },
         {
           "name": "dye_purple",
@@ -659,7 +659,7 @@
           "babyTexture": "menagerie/wildlife/entity/black_bear/dye/purple",
           "weight": 0,
           "model": "wildlife/black_bear/dye_purple_model",
-          "babyModel": "wildlife/black_bear/dye_purple_babyModel"
+          "babyModel": "wildlife/black_bear/dye_purple_juvenile_mesh"
         },
         {
           "name": "dye_red",
@@ -667,7 +667,7 @@
           "babyTexture": "menagerie/wildlife/entity/black_bear/dye/red",
           "weight": 0,
           "model": "wildlife/black_bear/dye_red_model",
-          "babyModel": "wildlife/black_bear/dye_red_babyModel"
+          "babyModel": "wildlife/black_bear/dye_red_juvenile_mesh"
         },
         {
           "name": "dye_white",
@@ -675,7 +675,7 @@
           "babyTexture": "menagerie/wildlife/entity/black_bear/dye/white",
           "weight": 0,
           "model": "wildlife/black_bear/dye_white_model",
-          "babyModel": "wildlife/black_bear/dye_white_babyModel"
+          "babyModel": "wildlife/black_bear/dye_white_juvenile_mesh"
         },
         {
           "name": "dye_yellow",
@@ -683,7 +683,7 @@
           "babyTexture": "menagerie/wildlife/entity/black_bear/dye/yellow",
           "weight": 0,
           "model": "wildlife/black_bear/dye_yellow_model",
-          "babyModel": "wildlife/black_bear/dye_yellow_babyModel"
+          "babyModel": "wildlife/black_bear/dye_yellow_juvenile_mesh"
         }
       ],
       "clips": [
@@ -716,7 +716,7 @@
           "babyTexture": "menagerie/wildlife/entity/blobfish/pink",
           "weight": 1,
           "model": "wildlife/blobfish/blobfish_model",
-          "babyModel": "wildlife/blobfish/blobfish_babyModel"
+          "babyModel": "wildlife/blobfish/blobfish_juvenile_mesh"
         }
       ],
       "clips": [
@@ -749,7 +749,7 @@
           "babyTexture": "menagerie/wildlife/entity/boar_baby",
           "weight": 1,
           "model": "wildlife/boar/boar_model",
-          "babyModel": "wildlife/boar/boar_babyModel"
+          "babyModel": "wildlife/boar/boar_juvenile_mesh"
         }
       ],
       "clips": [
@@ -782,7 +782,7 @@
           "babyTexture": "menagerie/wildlife/entity/butterfly/blue_morpho",
           "weight": 1,
           "model": "wildlife/butterfly/blue_morpho_model",
-          "babyModel": "wildlife/butterfly/blue_morpho_babyModel"
+          "babyModel": "wildlife/butterfly/blue_morpho_juvenile_mesh"
         },
         {
           "name": "clouded_yellow",
@@ -790,7 +790,7 @@
           "babyTexture": "menagerie/wildlife/entity/butterfly/clouded_yellow",
           "weight": 1,
           "model": "wildlife/butterfly/clouded_yellow_model",
-          "babyModel": "wildlife/butterfly/clouded_yellow_babyModel"
+          "babyModel": "wildlife/butterfly/clouded_yellow_juvenile_mesh"
         },
         {
           "name": "jade_green_swallowtail",
@@ -798,7 +798,7 @@
           "babyTexture": "menagerie/wildlife/entity/butterfly/jade_green_swallowtail",
           "weight": 1,
           "model": "wildlife/butterfly/jade_green_swallowtail_model",
-          "babyModel": "wildlife/butterfly/jade_green_swallowtail_babyModel"
+          "babyModel": "wildlife/butterfly/jade_green_swallowtail_juvenile_mesh"
         },
         {
           "name": "monarch",
@@ -806,7 +806,7 @@
           "babyTexture": "menagerie/wildlife/entity/butterfly/monarch",
           "weight": 1,
           "model": "wildlife/butterfly/monarch_model",
-          "babyModel": "wildlife/butterfly/monarch_babyModel"
+          "babyModel": "wildlife/butterfly/monarch_juvenile_mesh"
         },
         {
           "name": "purple_emperor",
@@ -814,7 +814,7 @@
           "babyTexture": "menagerie/wildlife/entity/butterfly/purple_emperor",
           "weight": 1,
           "model": "wildlife/butterfly/purple_emperor_model",
-          "babyModel": "wildlife/butterfly/purple_emperor_babyModel"
+          "babyModel": "wildlife/butterfly/purple_emperor_juvenile_mesh"
         },
         {
           "name": "red_admiral",
@@ -822,7 +822,7 @@
           "babyTexture": "menagerie/wildlife/entity/butterfly/red_admiral",
           "weight": 1,
           "model": "wildlife/butterfly/red_admiral_model",
-          "babyModel": "wildlife/butterfly/red_admiral_babyModel"
+          "babyModel": "wildlife/butterfly/red_admiral_juvenile_mesh"
         },
         {
           "name": "swallowtail",
@@ -830,7 +830,7 @@
           "babyTexture": "menagerie/wildlife/entity/butterfly/green_swallowtail",
           "weight": 1,
           "model": "wildlife/butterfly/swallowtail_model",
-          "babyModel": "wildlife/butterfly/swallowtail_babyModel"
+          "babyModel": "wildlife/butterfly/swallowtail_juvenile_mesh"
         }
       ],
       "clips": [
@@ -863,7 +863,7 @@
           "babyTexture": "menagerie/wildlife/entity/capybara/capybara_baby",
           "weight": 1,
           "model": "wildlife/capybara/capybara_model",
-          "babyModel": "wildlife/capybara/capybara_babyModel"
+          "babyModel": "wildlife/capybara/capybara_juvenile_mesh"
         },
         {
           "name": "dye_black",
@@ -871,7 +871,7 @@
           "babyTexture": "menagerie/wildlife/entity/capybara/dye/black_baby",
           "weight": 0,
           "model": "wildlife/capybara/dye_black_model",
-          "babyModel": "wildlife/capybara/dye_black_babyModel"
+          "babyModel": "wildlife/capybara/dye_black_juvenile_mesh"
         },
         {
           "name": "dye_black_baby",
@@ -879,7 +879,7 @@
           "babyTexture": "menagerie/wildlife/entity/capybara/dye/black_baby",
           "weight": 0,
           "model": "wildlife/capybara/dye_black_baby_model",
-          "babyModel": "wildlife/capybara/dye_black_baby_babyModel"
+          "babyModel": "wildlife/capybara/dye_black_baby_juvenile_mesh"
         },
         {
           "name": "dye_blue",
@@ -887,7 +887,7 @@
           "babyTexture": "menagerie/wildlife/entity/capybara/dye/blue_baby",
           "weight": 0,
           "model": "wildlife/capybara/dye_blue_model",
-          "babyModel": "wildlife/capybara/dye_blue_babyModel"
+          "babyModel": "wildlife/capybara/dye_blue_juvenile_mesh"
         },
         {
           "name": "dye_blue_baby",
@@ -895,7 +895,7 @@
           "babyTexture": "menagerie/wildlife/entity/capybara/dye/blue_baby",
           "weight": 0,
           "model": "wildlife/capybara/dye_blue_baby_model",
-          "babyModel": "wildlife/capybara/dye_blue_baby_babyModel"
+          "babyModel": "wildlife/capybara/dye_blue_baby_juvenile_mesh"
         },
         {
           "name": "dye_brown",
@@ -903,7 +903,7 @@
           "babyTexture": "menagerie/wildlife/entity/capybara/dye/brown_baby",
           "weight": 0,
           "model": "wildlife/capybara/dye_brown_model",
-          "babyModel": "wildlife/capybara/dye_brown_babyModel"
+          "babyModel": "wildlife/capybara/dye_brown_juvenile_mesh"
         },
         {
           "name": "dye_brown_baby",
@@ -911,7 +911,7 @@
           "babyTexture": "menagerie/wildlife/entity/capybara/dye/brown_baby",
           "weight": 0,
           "model": "wildlife/capybara/dye_brown_baby_model",
-          "babyModel": "wildlife/capybara/dye_brown_baby_babyModel"
+          "babyModel": "wildlife/capybara/dye_brown_baby_juvenile_mesh"
         },
         {
           "name": "dye_cyan",
@@ -919,7 +919,7 @@
           "babyTexture": "menagerie/wildlife/entity/capybara/dye/cyan",
           "weight": 0,
           "model": "wildlife/capybara/dye_cyan_model",
-          "babyModel": "wildlife/capybara/dye_cyan_babyModel"
+          "babyModel": "wildlife/capybara/dye_cyan_juvenile_mesh"
         },
         {
           "name": "dye_gray",
@@ -927,7 +927,7 @@
           "babyTexture": "menagerie/wildlife/entity/capybara/dye/gray_baby",
           "weight": 0,
           "model": "wildlife/capybara/dye_gray_model",
-          "babyModel": "wildlife/capybara/dye_gray_babyModel"
+          "babyModel": "wildlife/capybara/dye_gray_juvenile_mesh"
         },
         {
           "name": "dye_gray_baby",
@@ -935,7 +935,7 @@
           "babyTexture": "menagerie/wildlife/entity/capybara/dye/gray_baby",
           "weight": 0,
           "model": "wildlife/capybara/dye_gray_baby_model",
-          "babyModel": "wildlife/capybara/dye_gray_baby_babyModel"
+          "babyModel": "wildlife/capybara/dye_gray_baby_juvenile_mesh"
         },
         {
           "name": "dye_green",
@@ -943,7 +943,7 @@
           "babyTexture": "menagerie/wildlife/entity/capybara/dye/green_baby",
           "weight": 0,
           "model": "wildlife/capybara/dye_green_model",
-          "babyModel": "wildlife/capybara/dye_green_babyModel"
+          "babyModel": "wildlife/capybara/dye_green_juvenile_mesh"
         },
         {
           "name": "dye_green_baby",
@@ -951,7 +951,7 @@
           "babyTexture": "menagerie/wildlife/entity/capybara/dye/green_baby",
           "weight": 0,
           "model": "wildlife/capybara/dye_green_baby_model",
-          "babyModel": "wildlife/capybara/dye_green_baby_babyModel"
+          "babyModel": "wildlife/capybara/dye_green_baby_juvenile_mesh"
         },
         {
           "name": "dye_light_blue",
@@ -959,7 +959,7 @@
           "babyTexture": "menagerie/wildlife/entity/capybara/dye/light_blue_baby",
           "weight": 0,
           "model": "wildlife/capybara/dye_light_blue_model",
-          "babyModel": "wildlife/capybara/dye_light_blue_babyModel"
+          "babyModel": "wildlife/capybara/dye_light_blue_juvenile_mesh"
         },
         {
           "name": "dye_light_blue_baby",
@@ -967,7 +967,7 @@
           "babyTexture": "menagerie/wildlife/entity/capybara/dye/light_blue_baby",
           "weight": 0,
           "model": "wildlife/capybara/dye_light_blue_baby_model",
-          "babyModel": "wildlife/capybara/dye_light_blue_baby_babyModel"
+          "babyModel": "wildlife/capybara/dye_light_blue_baby_juvenile_mesh"
         },
         {
           "name": "dye_light_gray",
@@ -975,7 +975,7 @@
           "babyTexture": "menagerie/wildlife/entity/capybara/dye/light_gray",
           "weight": 0,
           "model": "wildlife/capybara/dye_light_gray_model",
-          "babyModel": "wildlife/capybara/dye_light_gray_babyModel"
+          "babyModel": "wildlife/capybara/dye_light_gray_juvenile_mesh"
         },
         {
           "name": "dye_lime",
@@ -983,7 +983,7 @@
           "babyTexture": "menagerie/wildlife/entity/capybara/dye/lime_baby",
           "weight": 0,
           "model": "wildlife/capybara/dye_lime_model",
-          "babyModel": "wildlife/capybara/dye_lime_babyModel"
+          "babyModel": "wildlife/capybara/dye_lime_juvenile_mesh"
         },
         {
           "name": "dye_lime_baby",
@@ -991,7 +991,7 @@
           "babyTexture": "menagerie/wildlife/entity/capybara/dye/lime_baby",
           "weight": 0,
           "model": "wildlife/capybara/dye_lime_baby_model",
-          "babyModel": "wildlife/capybara/dye_lime_baby_babyModel"
+          "babyModel": "wildlife/capybara/dye_lime_baby_juvenile_mesh"
         },
         {
           "name": "dye_magenta",
@@ -999,7 +999,7 @@
           "babyTexture": "menagerie/wildlife/entity/capybara/dye/magenta_baby",
           "weight": 0,
           "model": "wildlife/capybara/dye_magenta_model",
-          "babyModel": "wildlife/capybara/dye_magenta_babyModel"
+          "babyModel": "wildlife/capybara/dye_magenta_juvenile_mesh"
         },
         {
           "name": "dye_magenta_baby",
@@ -1007,7 +1007,7 @@
           "babyTexture": "menagerie/wildlife/entity/capybara/dye/magenta_baby",
           "weight": 0,
           "model": "wildlife/capybara/dye_magenta_baby_model",
-          "babyModel": "wildlife/capybara/dye_magenta_baby_babyModel"
+          "babyModel": "wildlife/capybara/dye_magenta_baby_juvenile_mesh"
         },
         {
           "name": "dye_orange",
@@ -1015,7 +1015,7 @@
           "babyTexture": "menagerie/wildlife/entity/capybara/dye/orange",
           "weight": 0,
           "model": "wildlife/capybara/dye_orange_model",
-          "babyModel": "wildlife/capybara/dye_orange_babyModel"
+          "babyModel": "wildlife/capybara/dye_orange_juvenile_mesh"
         },
         {
           "name": "dye_pink",
@@ -1023,7 +1023,7 @@
           "babyTexture": "menagerie/wildlife/entity/capybara/dye/pink",
           "weight": 0,
           "model": "wildlife/capybara/dye_pink_model",
-          "babyModel": "wildlife/capybara/dye_pink_babyModel"
+          "babyModel": "wildlife/capybara/dye_pink_juvenile_mesh"
         },
         {
           "name": "dye_purple",
@@ -1031,7 +1031,7 @@
           "babyTexture": "menagerie/wildlife/entity/capybara/dye/purple",
           "weight": 0,
           "model": "wildlife/capybara/dye_purple_model",
-          "babyModel": "wildlife/capybara/dye_purple_babyModel"
+          "babyModel": "wildlife/capybara/dye_purple_juvenile_mesh"
         },
         {
           "name": "dye_red",
@@ -1039,7 +1039,7 @@
           "babyTexture": "menagerie/wildlife/entity/capybara/dye/red_baby",
           "weight": 0,
           "model": "wildlife/capybara/dye_red_model",
-          "babyModel": "wildlife/capybara/dye_red_babyModel"
+          "babyModel": "wildlife/capybara/dye_red_juvenile_mesh"
         },
         {
           "name": "dye_red_baby",
@@ -1047,7 +1047,7 @@
           "babyTexture": "menagerie/wildlife/entity/capybara/dye/red_baby",
           "weight": 0,
           "model": "wildlife/capybara/dye_red_baby_model",
-          "babyModel": "wildlife/capybara/dye_red_baby_babyModel"
+          "babyModel": "wildlife/capybara/dye_red_baby_juvenile_mesh"
         },
         {
           "name": "dye_white",
@@ -1055,7 +1055,7 @@
           "babyTexture": "menagerie/wildlife/entity/capybara/dye/white_baby",
           "weight": 0,
           "model": "wildlife/capybara/dye_white_model",
-          "babyModel": "wildlife/capybara/dye_white_babyModel"
+          "babyModel": "wildlife/capybara/dye_white_juvenile_mesh"
         },
         {
           "name": "dye_white_baby",
@@ -1063,7 +1063,7 @@
           "babyTexture": "menagerie/wildlife/entity/capybara/dye/white_baby",
           "weight": 0,
           "model": "wildlife/capybara/dye_white_baby_model",
-          "babyModel": "wildlife/capybara/dye_white_baby_babyModel"
+          "babyModel": "wildlife/capybara/dye_white_baby_juvenile_mesh"
         },
         {
           "name": "dye_yellow",
@@ -1071,7 +1071,7 @@
           "babyTexture": "menagerie/wildlife/entity/capybara/dye/yellow",
           "weight": 0,
           "model": "wildlife/capybara/dye_yellow_model",
-          "babyModel": "wildlife/capybara/dye_yellow_babyModel"
+          "babyModel": "wildlife/capybara/dye_yellow_juvenile_mesh"
         }
       ],
       "clips": [
@@ -1104,7 +1104,7 @@
           "babyTexture": "menagerie/wildlife/entity/caterpillar",
           "weight": 1,
           "model": "wildlife/caterpillar/caterpillar_model",
-          "babyModel": "wildlife/caterpillar/caterpillar_babyModel"
+          "babyModel": "wildlife/caterpillar/caterpillar_juvenile_mesh"
         }
       ],
       "clips": [
@@ -1137,7 +1137,7 @@
           "babyTexture": "menagerie/wildlife/entity/catfish",
           "weight": 1,
           "model": "wildlife/catfish/catfish_model",
-          "babyModel": "wildlife/catfish/catfish_babyModel"
+          "babyModel": "wildlife/catfish/catfish_juvenile_mesh"
         }
       ],
       "clips": [
@@ -1170,7 +1170,7 @@
           "babyTexture": "menagerie/wildlife/entity/clam/brown_clam",
           "weight": 1,
           "model": "wildlife/clam/brown_model",
-          "babyModel": "wildlife/clam/brown_babyModel"
+          "babyModel": "wildlife/clam/brown_juvenile_mesh"
         },
         {
           "name": "white",
@@ -1178,7 +1178,7 @@
           "babyTexture": "menagerie/wildlife/entity/clam/white_clam",
           "weight": 1,
           "model": "wildlife/clam/white_model",
-          "babyModel": "wildlife/clam/white_babyModel"
+          "babyModel": "wildlife/clam/white_juvenile_mesh"
         }
       ],
       "clips": [
@@ -1211,7 +1211,7 @@
           "babyTexture": "menagerie/wildlife/entity/crab/blue_crab_baby",
           "weight": 1,
           "model": "wildlife/crab/blue_model",
-          "babyModel": "wildlife/crab/blue_babyModel"
+          "babyModel": "wildlife/crab/blue_juvenile_mesh"
         },
         {
           "name": "brown",
@@ -1219,7 +1219,7 @@
           "babyTexture": "menagerie/wildlife/entity/crab/brown_crab_baby",
           "weight": 1,
           "model": "wildlife/crab/brown_model",
-          "babyModel": "wildlife/crab/brown_babyModel"
+          "babyModel": "wildlife/crab/brown_juvenile_mesh"
         },
         {
           "name": "orange",
@@ -1227,7 +1227,7 @@
           "babyTexture": "menagerie/wildlife/entity/crab/orange_crab_baby",
           "weight": 1,
           "model": "wildlife/crab/orange_model",
-          "babyModel": "wildlife/crab/orange_babyModel"
+          "babyModel": "wildlife/crab/orange_juvenile_mesh"
         },
         {
           "name": "red",
@@ -1235,7 +1235,7 @@
           "babyTexture": "menagerie/wildlife/entity/crab/red_crab_baby",
           "weight": 1,
           "model": "wildlife/crab/red_model",
-          "babyModel": "wildlife/crab/red_babyModel"
+          "babyModel": "wildlife/crab/red_juvenile_mesh"
         },
         {
           "name": "yellow",
@@ -1243,7 +1243,7 @@
           "babyTexture": "menagerie/wildlife/entity/crab/yellow_crab_baby",
           "weight": 1,
           "model": "wildlife/crab/yellow_model",
-          "babyModel": "wildlife/crab/yellow_babyModel"
+          "babyModel": "wildlife/crab/yellow_juvenile_mesh"
         }
       ],
       "clips": [
@@ -1276,7 +1276,7 @@
           "babyTexture": "menagerie/wildlife/entity/deer/deer_baby",
           "weight": 1,
           "model": "wildlife/deer/deer_model",
-          "babyModel": "wildlife/deer/deer_babyModel"
+          "babyModel": "wildlife/deer/deer_juvenile_mesh"
         }
       ],
       "clips": [
@@ -1309,7 +1309,7 @@
           "babyTexture": "menagerie/wildlife/entity/scorpion/desert_scorpion",
           "weight": 1,
           "model": "wildlife/desert_scorpion/desert_scorpion_model",
-          "babyModel": "wildlife/desert_scorpion/desert_scorpion_babyModel"
+          "babyModel": "wildlife/desert_scorpion/desert_scorpion_juvenile_mesh"
         }
       ],
       "clips": [
@@ -1342,7 +1342,7 @@
           "babyTexture": "menagerie/wildlife/entity/dragonfly/blue_dragonfly",
           "weight": 1,
           "model": "wildlife/dragonfly/blue_model",
-          "babyModel": "wildlife/dragonfly/blue_babyModel"
+          "babyModel": "wildlife/dragonfly/blue_juvenile_mesh"
         },
         {
           "name": "green",
@@ -1350,7 +1350,7 @@
           "babyTexture": "menagerie/wildlife/entity/dragonfly/green_dragonfly",
           "weight": 1,
           "model": "wildlife/dragonfly/green_model",
-          "babyModel": "wildlife/dragonfly/green_babyModel"
+          "babyModel": "wildlife/dragonfly/green_juvenile_mesh"
         },
         {
           "name": "red",
@@ -1358,7 +1358,7 @@
           "babyTexture": "menagerie/wildlife/entity/dragonfly/red_dragonfly",
           "weight": 1,
           "model": "wildlife/dragonfly/red_model",
-          "babyModel": "wildlife/dragonfly/red_babyModel"
+          "babyModel": "wildlife/dragonfly/red_juvenile_mesh"
         }
       ],
       "clips": [
@@ -1391,7 +1391,7 @@
           "babyTexture": "menagerie/wildlife/entity/duck/duck_baby",
           "weight": 1,
           "model": "wildlife/duck/duck_model",
-          "babyModel": "wildlife/duck/duck_babyModel"
+          "babyModel": "wildlife/duck/duck_juvenile_mesh"
         },
         {
           "name": "dye_black",
@@ -1399,7 +1399,7 @@
           "babyTexture": "menagerie/wildlife/entity/duck/dye/black",
           "weight": 0,
           "model": "wildlife/duck/dye_black_model",
-          "babyModel": "wildlife/duck/dye_black_babyModel"
+          "babyModel": "wildlife/duck/dye_black_juvenile_mesh"
         },
         {
           "name": "dye_blue",
@@ -1407,7 +1407,7 @@
           "babyTexture": "menagerie/wildlife/entity/duck/dye/blue",
           "weight": 0,
           "model": "wildlife/duck/dye_blue_model",
-          "babyModel": "wildlife/duck/dye_blue_babyModel"
+          "babyModel": "wildlife/duck/dye_blue_juvenile_mesh"
         },
         {
           "name": "dye_brown",
@@ -1415,7 +1415,7 @@
           "babyTexture": "menagerie/wildlife/entity/duck/dye/brown",
           "weight": 0,
           "model": "wildlife/duck/dye_brown_model",
-          "babyModel": "wildlife/duck/dye_brown_babyModel"
+          "babyModel": "wildlife/duck/dye_brown_juvenile_mesh"
         },
         {
           "name": "dye_cyan",
@@ -1423,7 +1423,7 @@
           "babyTexture": "menagerie/wildlife/entity/duck/dye/cyan",
           "weight": 0,
           "model": "wildlife/duck/dye_cyan_model",
-          "babyModel": "wildlife/duck/dye_cyan_babyModel"
+          "babyModel": "wildlife/duck/dye_cyan_juvenile_mesh"
         },
         {
           "name": "dye_gray",
@@ -1431,7 +1431,7 @@
           "babyTexture": "menagerie/wildlife/entity/duck/dye/gray",
           "weight": 0,
           "model": "wildlife/duck/dye_gray_model",
-          "babyModel": "wildlife/duck/dye_gray_babyModel"
+          "babyModel": "wildlife/duck/dye_gray_juvenile_mesh"
         },
         {
           "name": "dye_green",
@@ -1439,7 +1439,7 @@
           "babyTexture": "menagerie/wildlife/entity/duck/dye/green",
           "weight": 0,
           "model": "wildlife/duck/dye_green_model",
-          "babyModel": "wildlife/duck/dye_green_babyModel"
+          "babyModel": "wildlife/duck/dye_green_juvenile_mesh"
         },
         {
           "name": "dye_light_blue",
@@ -1447,7 +1447,7 @@
           "babyTexture": "menagerie/wildlife/entity/duck/dye/light_blue",
           "weight": 0,
           "model": "wildlife/duck/dye_light_blue_model",
-          "babyModel": "wildlife/duck/dye_light_blue_babyModel"
+          "babyModel": "wildlife/duck/dye_light_blue_juvenile_mesh"
         },
         {
           "name": "dye_light_gray",
@@ -1455,7 +1455,7 @@
           "babyTexture": "menagerie/wildlife/entity/duck/dye/light_gray",
           "weight": 0,
           "model": "wildlife/duck/dye_light_gray_model",
-          "babyModel": "wildlife/duck/dye_light_gray_babyModel"
+          "babyModel": "wildlife/duck/dye_light_gray_juvenile_mesh"
         },
         {
           "name": "dye_lime",
@@ -1463,7 +1463,7 @@
           "babyTexture": "menagerie/wildlife/entity/duck/dye/lime",
           "weight": 0,
           "model": "wildlife/duck/dye_lime_model",
-          "babyModel": "wildlife/duck/dye_lime_babyModel"
+          "babyModel": "wildlife/duck/dye_lime_juvenile_mesh"
         },
         {
           "name": "dye_magenta",
@@ -1471,7 +1471,7 @@
           "babyTexture": "menagerie/wildlife/entity/duck/dye/magenta",
           "weight": 0,
           "model": "wildlife/duck/dye_magenta_model",
-          "babyModel": "wildlife/duck/dye_magenta_babyModel"
+          "babyModel": "wildlife/duck/dye_magenta_juvenile_mesh"
         },
         {
           "name": "dye_orange",
@@ -1479,7 +1479,7 @@
           "babyTexture": "menagerie/wildlife/entity/duck/dye/orange",
           "weight": 0,
           "model": "wildlife/duck/dye_orange_model",
-          "babyModel": "wildlife/duck/dye_orange_babyModel"
+          "babyModel": "wildlife/duck/dye_orange_juvenile_mesh"
         },
         {
           "name": "dye_pink",
@@ -1487,7 +1487,7 @@
           "babyTexture": "menagerie/wildlife/entity/duck/dye/pink",
           "weight": 0,
           "model": "wildlife/duck/dye_pink_model",
-          "babyModel": "wildlife/duck/dye_pink_babyModel"
+          "babyModel": "wildlife/duck/dye_pink_juvenile_mesh"
         },
         {
           "name": "dye_purple",
@@ -1495,7 +1495,7 @@
           "babyTexture": "menagerie/wildlife/entity/duck/dye/purple",
           "weight": 0,
           "model": "wildlife/duck/dye_purple_model",
-          "babyModel": "wildlife/duck/dye_purple_babyModel"
+          "babyModel": "wildlife/duck/dye_purple_juvenile_mesh"
         },
         {
           "name": "dye_red",
@@ -1503,7 +1503,7 @@
           "babyTexture": "menagerie/wildlife/entity/duck/dye/red",
           "weight": 0,
           "model": "wildlife/duck/dye_red_model",
-          "babyModel": "wildlife/duck/dye_red_babyModel"
+          "babyModel": "wildlife/duck/dye_red_juvenile_mesh"
         },
         {
           "name": "dye_white",
@@ -1511,7 +1511,7 @@
           "babyTexture": "menagerie/wildlife/entity/duck/dye/white",
           "weight": 0,
           "model": "wildlife/duck/dye_white_model",
-          "babyModel": "wildlife/duck/dye_white_babyModel"
+          "babyModel": "wildlife/duck/dye_white_juvenile_mesh"
         },
         {
           "name": "dye_yellow",
@@ -1519,7 +1519,7 @@
           "babyTexture": "menagerie/wildlife/entity/duck/dye/yellow",
           "weight": 0,
           "model": "wildlife/duck/dye_yellow_model",
-          "babyModel": "wildlife/duck/dye_yellow_babyModel"
+          "babyModel": "wildlife/duck/dye_yellow_juvenile_mesh"
         }
       ],
       "clips": [
@@ -1552,7 +1552,7 @@
           "babyTexture": "menagerie/wildlife/entity/elephant/elephant_baby",
           "weight": 1,
           "model": "wildlife/elephant/elephant_model",
-          "babyModel": "wildlife/elephant/elephant_babyModel"
+          "babyModel": "wildlife/elephant/elephant_juvenile_mesh"
         }
       ],
       "clips": [
@@ -1585,7 +1585,7 @@
           "babyTexture": "menagerie/wildlife/entity/firefly_baby",
           "weight": 1,
           "model": "wildlife/firefly/firefly_model",
-          "babyModel": "wildlife/firefly/firefly_babyModel"
+          "babyModel": "wildlife/firefly/firefly_juvenile_mesh"
         }
       ],
       "clips": [
@@ -1618,7 +1618,7 @@
           "babyTexture": "menagerie/wildlife/entity/giant_isopod/blue",
           "weight": 1,
           "model": "wildlife/giant_isopod/blue_model",
-          "babyModel": "wildlife/giant_isopod/blue_babyModel"
+          "babyModel": "wildlife/giant_isopod/blue_juvenile_mesh"
         },
         {
           "name": "brown",
@@ -1626,7 +1626,7 @@
           "babyTexture": "menagerie/wildlife/entity/giant_isopod/brown",
           "weight": 1,
           "model": "wildlife/giant_isopod/brown_model",
-          "babyModel": "wildlife/giant_isopod/brown_babyModel"
+          "babyModel": "wildlife/giant_isopod/brown_juvenile_mesh"
         }
       ],
       "clips": [
@@ -1659,7 +1659,7 @@
           "babyTexture": "menagerie/wildlife/entity/giraffe/giraffe_baby",
           "weight": 1,
           "model": "wildlife/giraffe/giraffe_model",
-          "babyModel": "wildlife/giraffe/giraffe_babyModel"
+          "babyModel": "wildlife/giraffe/giraffe_juvenile_mesh"
         }
       ],
       "clips": [
@@ -1692,7 +1692,7 @@
           "babyTexture": "menagerie/wildlife/entity/great_white_shark",
           "weight": 1,
           "model": "wildlife/great_white_shark/great_white_shark_model",
-          "babyModel": "wildlife/great_white_shark/great_white_shark_babyModel"
+          "babyModel": "wildlife/great_white_shark/great_white_shark_juvenile_mesh"
         }
       ],
       "clips": [
@@ -1725,7 +1725,7 @@
           "babyTexture": "menagerie/wildlife/entity/hedgehog/brown",
           "weight": 1,
           "model": "wildlife/hedgehog/brown_model",
-          "babyModel": "wildlife/hedgehog/brown_babyModel"
+          "babyModel": "wildlife/hedgehog/brown_juvenile_mesh"
         },
         {
           "name": "dark",
@@ -1733,7 +1733,7 @@
           "babyTexture": "menagerie/wildlife/entity/hedgehog/dark",
           "weight": 1,
           "model": "wildlife/hedgehog/dark_model",
-          "babyModel": "wildlife/hedgehog/dark_babyModel"
+          "babyModel": "wildlife/hedgehog/dark_juvenile_mesh"
         },
         {
           "name": "white",
@@ -1741,7 +1741,7 @@
           "babyTexture": "menagerie/wildlife/entity/hedgehog/white",
           "weight": 1,
           "model": "wildlife/hedgehog/white_model",
-          "babyModel": "wildlife/hedgehog/white_babyModel"
+          "babyModel": "wildlife/hedgehog/white_juvenile_mesh"
         },
         {
           "name": "dye_black",
@@ -1749,7 +1749,7 @@
           "babyTexture": "menagerie/wildlife/entity/hedgehog/dye/black",
           "weight": 0,
           "model": "wildlife/hedgehog/dye_black_model",
-          "babyModel": "wildlife/hedgehog/dye_black_babyModel"
+          "babyModel": "wildlife/hedgehog/dye_black_juvenile_mesh"
         },
         {
           "name": "dye_blue",
@@ -1757,7 +1757,7 @@
           "babyTexture": "menagerie/wildlife/entity/hedgehog/dye/blue",
           "weight": 0,
           "model": "wildlife/hedgehog/dye_blue_model",
-          "babyModel": "wildlife/hedgehog/dye_blue_babyModel"
+          "babyModel": "wildlife/hedgehog/dye_blue_juvenile_mesh"
         },
         {
           "name": "dye_brown",
@@ -1765,7 +1765,7 @@
           "babyTexture": "menagerie/wildlife/entity/hedgehog/dye/brown",
           "weight": 0,
           "model": "wildlife/hedgehog/dye_brown_model",
-          "babyModel": "wildlife/hedgehog/dye_brown_babyModel"
+          "babyModel": "wildlife/hedgehog/dye_brown_juvenile_mesh"
         },
         {
           "name": "dye_cyan",
@@ -1773,7 +1773,7 @@
           "babyTexture": "menagerie/wildlife/entity/hedgehog/dye/cyan",
           "weight": 0,
           "model": "wildlife/hedgehog/dye_cyan_model",
-          "babyModel": "wildlife/hedgehog/dye_cyan_babyModel"
+          "babyModel": "wildlife/hedgehog/dye_cyan_juvenile_mesh"
         },
         {
           "name": "dye_gray",
@@ -1781,7 +1781,7 @@
           "babyTexture": "menagerie/wildlife/entity/hedgehog/dye/gray",
           "weight": 0,
           "model": "wildlife/hedgehog/dye_gray_model",
-          "babyModel": "wildlife/hedgehog/dye_gray_babyModel"
+          "babyModel": "wildlife/hedgehog/dye_gray_juvenile_mesh"
         },
         {
           "name": "dye_green",
@@ -1789,7 +1789,7 @@
           "babyTexture": "menagerie/wildlife/entity/hedgehog/dye/green",
           "weight": 0,
           "model": "wildlife/hedgehog/dye_green_model",
-          "babyModel": "wildlife/hedgehog/dye_green_babyModel"
+          "babyModel": "wildlife/hedgehog/dye_green_juvenile_mesh"
         },
         {
           "name": "dye_light_blue",
@@ -1797,7 +1797,7 @@
           "babyTexture": "menagerie/wildlife/entity/hedgehog/dye/light_blue",
           "weight": 0,
           "model": "wildlife/hedgehog/dye_light_blue_model",
-          "babyModel": "wildlife/hedgehog/dye_light_blue_babyModel"
+          "babyModel": "wildlife/hedgehog/dye_light_blue_juvenile_mesh"
         },
         {
           "name": "dye_light_gray",
@@ -1805,7 +1805,7 @@
           "babyTexture": "menagerie/wildlife/entity/hedgehog/dye/light_gray",
           "weight": 0,
           "model": "wildlife/hedgehog/dye_light_gray_model",
-          "babyModel": "wildlife/hedgehog/dye_light_gray_babyModel"
+          "babyModel": "wildlife/hedgehog/dye_light_gray_juvenile_mesh"
         },
         {
           "name": "dye_lime",
@@ -1813,7 +1813,7 @@
           "babyTexture": "menagerie/wildlife/entity/hedgehog/dye/lime",
           "weight": 0,
           "model": "wildlife/hedgehog/dye_lime_model",
-          "babyModel": "wildlife/hedgehog/dye_lime_babyModel"
+          "babyModel": "wildlife/hedgehog/dye_lime_juvenile_mesh"
         },
         {
           "name": "dye_magenta",
@@ -1821,7 +1821,7 @@
           "babyTexture": "menagerie/wildlife/entity/hedgehog/dye/magenta",
           "weight": 0,
           "model": "wildlife/hedgehog/dye_magenta_model",
-          "babyModel": "wildlife/hedgehog/dye_magenta_babyModel"
+          "babyModel": "wildlife/hedgehog/dye_magenta_juvenile_mesh"
         },
         {
           "name": "dye_orange",
@@ -1829,7 +1829,7 @@
           "babyTexture": "menagerie/wildlife/entity/hedgehog/dye/orange",
           "weight": 0,
           "model": "wildlife/hedgehog/dye_orange_model",
-          "babyModel": "wildlife/hedgehog/dye_orange_babyModel"
+          "babyModel": "wildlife/hedgehog/dye_orange_juvenile_mesh"
         },
         {
           "name": "dye_pink",
@@ -1837,7 +1837,7 @@
           "babyTexture": "menagerie/wildlife/entity/hedgehog/dye/pink",
           "weight": 0,
           "model": "wildlife/hedgehog/dye_pink_model",
-          "babyModel": "wildlife/hedgehog/dye_pink_babyModel"
+          "babyModel": "wildlife/hedgehog/dye_pink_juvenile_mesh"
         },
         {
           "name": "dye_purple",
@@ -1845,7 +1845,7 @@
           "babyTexture": "menagerie/wildlife/entity/hedgehog/dye/purple",
           "weight": 0,
           "model": "wildlife/hedgehog/dye_purple_model",
-          "babyModel": "wildlife/hedgehog/dye_purple_babyModel"
+          "babyModel": "wildlife/hedgehog/dye_purple_juvenile_mesh"
         },
         {
           "name": "dye_red",
@@ -1853,7 +1853,7 @@
           "babyTexture": "menagerie/wildlife/entity/hedgehog/dye/red",
           "weight": 0,
           "model": "wildlife/hedgehog/dye_red_model",
-          "babyModel": "wildlife/hedgehog/dye_red_babyModel"
+          "babyModel": "wildlife/hedgehog/dye_red_juvenile_mesh"
         },
         {
           "name": "dye_white",
@@ -1861,7 +1861,7 @@
           "babyTexture": "menagerie/wildlife/entity/hedgehog/dye/white",
           "weight": 0,
           "model": "wildlife/hedgehog/dye_white_model",
-          "babyModel": "wildlife/hedgehog/dye_white_babyModel"
+          "babyModel": "wildlife/hedgehog/dye_white_juvenile_mesh"
         },
         {
           "name": "dye_yellow",
@@ -1869,7 +1869,7 @@
           "babyTexture": "menagerie/wildlife/entity/hedgehog/dye/yellow",
           "weight": 0,
           "model": "wildlife/hedgehog/dye_yellow_model",
-          "babyModel": "wildlife/hedgehog/dye_yellow_babyModel"
+          "babyModel": "wildlife/hedgehog/dye_yellow_juvenile_mesh"
         }
       ],
       "clips": [
@@ -1902,7 +1902,7 @@
           "babyTexture": "menagerie/wildlife/entity/hippo/hippo_baby",
           "weight": 1,
           "model": "wildlife/hippo/hippo_model",
-          "babyModel": "wildlife/hippo/hippo_babyModel"
+          "babyModel": "wildlife/hippo/hippo_juvenile_mesh"
         }
       ],
       "clips": [
@@ -1935,7 +1935,7 @@
           "babyTexture": "menagerie/wildlife/entity/jellyfish/blue",
           "weight": 1,
           "model": "wildlife/jellyfish/blue_model",
-          "babyModel": "wildlife/jellyfish/blue_babyModel"
+          "babyModel": "wildlife/jellyfish/blue_juvenile_mesh"
         },
         {
           "name": "green",
@@ -1943,7 +1943,7 @@
           "babyTexture": "menagerie/wildlife/entity/jellyfish/green",
           "weight": 1,
           "model": "wildlife/jellyfish/green_model",
-          "babyModel": "wildlife/jellyfish/green_babyModel"
+          "babyModel": "wildlife/jellyfish/green_juvenile_mesh"
         },
         {
           "name": "orange",
@@ -1951,7 +1951,7 @@
           "babyTexture": "menagerie/wildlife/entity/jellyfish/orange",
           "weight": 1,
           "model": "wildlife/jellyfish/orange_model",
-          "babyModel": "wildlife/jellyfish/orange_babyModel"
+          "babyModel": "wildlife/jellyfish/orange_juvenile_mesh"
         },
         {
           "name": "pink",
@@ -1959,7 +1959,7 @@
           "babyTexture": "menagerie/wildlife/entity/jellyfish/pink",
           "weight": 1,
           "model": "wildlife/jellyfish/pink_model",
-          "babyModel": "wildlife/jellyfish/pink_babyModel"
+          "babyModel": "wildlife/jellyfish/pink_juvenile_mesh"
         },
         {
           "name": "white",
@@ -1967,7 +1967,7 @@
           "babyTexture": "menagerie/wildlife/entity/jellyfish/white",
           "weight": 1,
           "model": "wildlife/jellyfish/white_model",
-          "babyModel": "wildlife/jellyfish/white_babyModel"
+          "babyModel": "wildlife/jellyfish/white_juvenile_mesh"
         }
       ],
       "clips": [
@@ -2000,7 +2000,7 @@
           "babyTexture": "menagerie/wildlife/entity/scorpion/black_jungle_scorpion",
           "weight": 1,
           "model": "wildlife/jungle_scorpion/black_model",
-          "babyModel": "wildlife/jungle_scorpion/black_babyModel"
+          "babyModel": "wildlife/jungle_scorpion/black_juvenile_mesh"
         },
         {
           "name": "green",
@@ -2008,7 +2008,7 @@
           "babyTexture": "menagerie/wildlife/entity/scorpion/green_jungle_scorpion",
           "weight": 1,
           "model": "wildlife/jungle_scorpion/green_model",
-          "babyModel": "wildlife/jungle_scorpion/green_babyModel"
+          "babyModel": "wildlife/jungle_scorpion/green_juvenile_mesh"
         }
       ],
       "clips": [
@@ -2041,7 +2041,7 @@
           "babyTexture": "menagerie/wildlife/entity/komodo_dragon",
           "weight": 1,
           "model": "wildlife/komodo_dragon/komodo_dragon_model",
-          "babyModel": "wildlife/komodo_dragon/komodo_dragon_babyModel"
+          "babyModel": "wildlife/komodo_dragon/komodo_dragon_juvenile_mesh"
         }
       ],
       "clips": [
@@ -2074,7 +2074,7 @@
           "babyTexture": "menagerie/wildlife/entity/lion/lion_baby",
           "weight": 1,
           "model": "wildlife/lion/lion_model",
-          "babyModel": "wildlife/lion/lion_babyModel"
+          "babyModel": "wildlife/lion/lion_juvenile_mesh"
         }
       ],
       "clips": [
@@ -2107,7 +2107,7 @@
           "babyTexture": "menagerie/wildlife/entity/lizard/beardie",
           "weight": 1,
           "model": "wildlife/lizard/beardie_model",
-          "babyModel": "wildlife/lizard/beardie_babyModel"
+          "babyModel": "wildlife/lizard/beardie_juvenile_mesh"
         },
         {
           "name": "brown",
@@ -2115,7 +2115,7 @@
           "babyTexture": "menagerie/wildlife/entity/lizard/brown",
           "weight": 1,
           "model": "wildlife/lizard/brown_model",
-          "babyModel": "wildlife/lizard/brown_babyModel"
+          "babyModel": "wildlife/lizard/brown_juvenile_mesh"
         },
         {
           "name": "green",
@@ -2123,7 +2123,7 @@
           "babyTexture": "menagerie/wildlife/entity/lizard/green",
           "weight": 1,
           "model": "wildlife/lizard/green_model",
-          "babyModel": "wildlife/lizard/green_babyModel"
+          "babyModel": "wildlife/lizard/green_juvenile_mesh"
         },
         {
           "name": "leopard_gecko",
@@ -2131,7 +2131,7 @@
           "babyTexture": "menagerie/wildlife/entity/lizard/leopard_gecko",
           "weight": 1,
           "model": "wildlife/lizard/leopard_gecko_model",
-          "babyModel": "wildlife/lizard/leopard_gecko_babyModel"
+          "babyModel": "wildlife/lizard/leopard_gecko_juvenile_mesh"
         },
         {
           "name": "dye_black",
@@ -2139,7 +2139,7 @@
           "babyTexture": "menagerie/wildlife/entity/lizard/dye/black",
           "weight": 0,
           "model": "wildlife/lizard/dye_black_model",
-          "babyModel": "wildlife/lizard/dye_black_babyModel"
+          "babyModel": "wildlife/lizard/dye_black_juvenile_mesh"
         },
         {
           "name": "dye_blue",
@@ -2147,7 +2147,7 @@
           "babyTexture": "menagerie/wildlife/entity/lizard/dye/blue",
           "weight": 0,
           "model": "wildlife/lizard/dye_blue_model",
-          "babyModel": "wildlife/lizard/dye_blue_babyModel"
+          "babyModel": "wildlife/lizard/dye_blue_juvenile_mesh"
         },
         {
           "name": "dye_brown",
@@ -2155,7 +2155,7 @@
           "babyTexture": "menagerie/wildlife/entity/lizard/dye/brown",
           "weight": 0,
           "model": "wildlife/lizard/dye_brown_model",
-          "babyModel": "wildlife/lizard/dye_brown_babyModel"
+          "babyModel": "wildlife/lizard/dye_brown_juvenile_mesh"
         },
         {
           "name": "dye_cyan",
@@ -2163,7 +2163,7 @@
           "babyTexture": "menagerie/wildlife/entity/lizard/dye/cyan",
           "weight": 0,
           "model": "wildlife/lizard/dye_cyan_model",
-          "babyModel": "wildlife/lizard/dye_cyan_babyModel"
+          "babyModel": "wildlife/lizard/dye_cyan_juvenile_mesh"
         },
         {
           "name": "dye_gray",
@@ -2171,7 +2171,7 @@
           "babyTexture": "menagerie/wildlife/entity/lizard/dye/gray",
           "weight": 0,
           "model": "wildlife/lizard/dye_gray_model",
-          "babyModel": "wildlife/lizard/dye_gray_babyModel"
+          "babyModel": "wildlife/lizard/dye_gray_juvenile_mesh"
         },
         {
           "name": "dye_green",
@@ -2179,7 +2179,7 @@
           "babyTexture": "menagerie/wildlife/entity/lizard/dye/green",
           "weight": 0,
           "model": "wildlife/lizard/dye_green_model",
-          "babyModel": "wildlife/lizard/dye_green_babyModel"
+          "babyModel": "wildlife/lizard/dye_green_juvenile_mesh"
         },
         {
           "name": "dye_light_blue",
@@ -2187,7 +2187,7 @@
           "babyTexture": "menagerie/wildlife/entity/lizard/dye/light_blue",
           "weight": 0,
           "model": "wildlife/lizard/dye_light_blue_model",
-          "babyModel": "wildlife/lizard/dye_light_blue_babyModel"
+          "babyModel": "wildlife/lizard/dye_light_blue_juvenile_mesh"
         },
         {
           "name": "dye_light_gray",
@@ -2195,7 +2195,7 @@
           "babyTexture": "menagerie/wildlife/entity/lizard/dye/light_gray",
           "weight": 0,
           "model": "wildlife/lizard/dye_light_gray_model",
-          "babyModel": "wildlife/lizard/dye_light_gray_babyModel"
+          "babyModel": "wildlife/lizard/dye_light_gray_juvenile_mesh"
         },
         {
           "name": "dye_lime",
@@ -2203,7 +2203,7 @@
           "babyTexture": "menagerie/wildlife/entity/lizard/dye/lime",
           "weight": 0,
           "model": "wildlife/lizard/dye_lime_model",
-          "babyModel": "wildlife/lizard/dye_lime_babyModel"
+          "babyModel": "wildlife/lizard/dye_lime_juvenile_mesh"
         },
         {
           "name": "dye_magenta",
@@ -2211,7 +2211,7 @@
           "babyTexture": "menagerie/wildlife/entity/lizard/dye/magenta",
           "weight": 0,
           "model": "wildlife/lizard/dye_magenta_model",
-          "babyModel": "wildlife/lizard/dye_magenta_babyModel"
+          "babyModel": "wildlife/lizard/dye_magenta_juvenile_mesh"
         },
         {
           "name": "dye_orange",
@@ -2219,7 +2219,7 @@
           "babyTexture": "menagerie/wildlife/entity/lizard/dye/orange",
           "weight": 0,
           "model": "wildlife/lizard/dye_orange_model",
-          "babyModel": "wildlife/lizard/dye_orange_babyModel"
+          "babyModel": "wildlife/lizard/dye_orange_juvenile_mesh"
         },
         {
           "name": "dye_pink",
@@ -2227,7 +2227,7 @@
           "babyTexture": "menagerie/wildlife/entity/lizard/dye/pink",
           "weight": 0,
           "model": "wildlife/lizard/dye_pink_model",
-          "babyModel": "wildlife/lizard/dye_pink_babyModel"
+          "babyModel": "wildlife/lizard/dye_pink_juvenile_mesh"
         },
         {
           "name": "dye_purple",
@@ -2235,7 +2235,7 @@
           "babyTexture": "menagerie/wildlife/entity/lizard/dye/purple",
           "weight": 0,
           "model": "wildlife/lizard/dye_purple_model",
-          "babyModel": "wildlife/lizard/dye_purple_babyModel"
+          "babyModel": "wildlife/lizard/dye_purple_juvenile_mesh"
         },
         {
           "name": "dye_red",
@@ -2243,7 +2243,7 @@
           "babyTexture": "menagerie/wildlife/entity/lizard/dye/red",
           "weight": 0,
           "model": "wildlife/lizard/dye_red_model",
-          "babyModel": "wildlife/lizard/dye_red_babyModel"
+          "babyModel": "wildlife/lizard/dye_red_juvenile_mesh"
         },
         {
           "name": "dye_white",
@@ -2251,7 +2251,7 @@
           "babyTexture": "menagerie/wildlife/entity/lizard/dye/white",
           "weight": 0,
           "model": "wildlife/lizard/dye_white_model",
-          "babyModel": "wildlife/lizard/dye_white_babyModel"
+          "babyModel": "wildlife/lizard/dye_white_juvenile_mesh"
         },
         {
           "name": "dye_yellow",
@@ -2259,7 +2259,7 @@
           "babyTexture": "menagerie/wildlife/entity/lizard/dye/yellow",
           "weight": 0,
           "model": "wildlife/lizard/dye_yellow_model",
-          "babyModel": "wildlife/lizard/dye_yellow_babyModel"
+          "babyModel": "wildlife/lizard/dye_yellow_juvenile_mesh"
         }
       ],
       "clips": [
@@ -2292,7 +2292,7 @@
           "babyTexture": "menagerie/wildlife/entity/mammoth/mammoth_baby",
           "weight": 1,
           "model": "wildlife/mammoth/mammoth_model",
-          "babyModel": "wildlife/mammoth/mammoth_babyModel"
+          "babyModel": "wildlife/mammoth/mammoth_juvenile_mesh"
         }
       ],
       "clips": [
@@ -2325,7 +2325,7 @@
           "babyTexture": "menagerie/wildlife/entity/mole",
           "weight": 1,
           "model": "wildlife/mole/mole_model",
-          "babyModel": "wildlife/mole/mole_babyModel"
+          "babyModel": "wildlife/mole/mole_juvenile_mesh"
         }
       ],
       "clips": [
@@ -2358,7 +2358,7 @@
           "babyTexture": "menagerie/wildlife/entity/ostrich/ostrich_baby",
           "weight": 1,
           "model": "wildlife/ostrich/ostrich_model",
-          "babyModel": "wildlife/ostrich/ostrich_babyModel"
+          "babyModel": "wildlife/ostrich/ostrich_juvenile_mesh"
         },
         {
           "name": "dye_black",
@@ -2366,7 +2366,7 @@
           "babyTexture": "menagerie/wildlife/entity/ostrich/dye/black_baby",
           "weight": 0,
           "model": "wildlife/ostrich/dye_black_model",
-          "babyModel": "wildlife/ostrich/dye_black_babyModel"
+          "babyModel": "wildlife/ostrich/dye_black_juvenile_mesh"
         },
         {
           "name": "dye_black_baby",
@@ -2374,7 +2374,7 @@
           "babyTexture": "menagerie/wildlife/entity/ostrich/dye/black_baby",
           "weight": 0,
           "model": "wildlife/ostrich/dye_black_baby_model",
-          "babyModel": "wildlife/ostrich/dye_black_baby_babyModel"
+          "babyModel": "wildlife/ostrich/dye_black_baby_juvenile_mesh"
         },
         {
           "name": "dye_blue",
@@ -2382,7 +2382,7 @@
           "babyTexture": "menagerie/wildlife/entity/ostrich/dye/blue_baby",
           "weight": 0,
           "model": "wildlife/ostrich/dye_blue_model",
-          "babyModel": "wildlife/ostrich/dye_blue_babyModel"
+          "babyModel": "wildlife/ostrich/dye_blue_juvenile_mesh"
         },
         {
           "name": "dye_blue_baby",
@@ -2390,7 +2390,7 @@
           "babyTexture": "menagerie/wildlife/entity/ostrich/dye/blue_baby",
           "weight": 0,
           "model": "wildlife/ostrich/dye_blue_baby_model",
-          "babyModel": "wildlife/ostrich/dye_blue_baby_babyModel"
+          "babyModel": "wildlife/ostrich/dye_blue_baby_juvenile_mesh"
         },
         {
           "name": "dye_brown",
@@ -2398,7 +2398,7 @@
           "babyTexture": "menagerie/wildlife/entity/ostrich/dye/brown_baby",
           "weight": 0,
           "model": "wildlife/ostrich/dye_brown_model",
-          "babyModel": "wildlife/ostrich/dye_brown_babyModel"
+          "babyModel": "wildlife/ostrich/dye_brown_juvenile_mesh"
         },
         {
           "name": "dye_brown_baby",
@@ -2406,7 +2406,7 @@
           "babyTexture": "menagerie/wildlife/entity/ostrich/dye/brown_baby",
           "weight": 0,
           "model": "wildlife/ostrich/dye_brown_baby_model",
-          "babyModel": "wildlife/ostrich/dye_brown_baby_babyModel"
+          "babyModel": "wildlife/ostrich/dye_brown_baby_juvenile_mesh"
         },
         {
           "name": "dye_cyan",
@@ -2414,7 +2414,7 @@
           "babyTexture": "menagerie/wildlife/entity/ostrich/dye/cyan_baby",
           "weight": 0,
           "model": "wildlife/ostrich/dye_cyan_model",
-          "babyModel": "wildlife/ostrich/dye_cyan_babyModel"
+          "babyModel": "wildlife/ostrich/dye_cyan_juvenile_mesh"
         },
         {
           "name": "dye_cyan_baby",
@@ -2422,7 +2422,7 @@
           "babyTexture": "menagerie/wildlife/entity/ostrich/dye/cyan_baby",
           "weight": 0,
           "model": "wildlife/ostrich/dye_cyan_baby_model",
-          "babyModel": "wildlife/ostrich/dye_cyan_baby_babyModel"
+          "babyModel": "wildlife/ostrich/dye_cyan_baby_juvenile_mesh"
         },
         {
           "name": "dye_gray",
@@ -2430,7 +2430,7 @@
           "babyTexture": "menagerie/wildlife/entity/ostrich/dye/gray_baby",
           "weight": 0,
           "model": "wildlife/ostrich/dye_gray_model",
-          "babyModel": "wildlife/ostrich/dye_gray_babyModel"
+          "babyModel": "wildlife/ostrich/dye_gray_juvenile_mesh"
         },
         {
           "name": "dye_gray_baby",
@@ -2438,7 +2438,7 @@
           "babyTexture": "menagerie/wildlife/entity/ostrich/dye/gray_baby",
           "weight": 0,
           "model": "wildlife/ostrich/dye_gray_baby_model",
-          "babyModel": "wildlife/ostrich/dye_gray_baby_babyModel"
+          "babyModel": "wildlife/ostrich/dye_gray_baby_juvenile_mesh"
         },
         {
           "name": "dye_green",
@@ -2446,7 +2446,7 @@
           "babyTexture": "menagerie/wildlife/entity/ostrich/dye/green_baby",
           "weight": 0,
           "model": "wildlife/ostrich/dye_green_model",
-          "babyModel": "wildlife/ostrich/dye_green_babyModel"
+          "babyModel": "wildlife/ostrich/dye_green_juvenile_mesh"
         },
         {
           "name": "dye_green_baby",
@@ -2454,7 +2454,7 @@
           "babyTexture": "menagerie/wildlife/entity/ostrich/dye/green_baby",
           "weight": 0,
           "model": "wildlife/ostrich/dye_green_baby_model",
-          "babyModel": "wildlife/ostrich/dye_green_baby_babyModel"
+          "babyModel": "wildlife/ostrich/dye_green_baby_juvenile_mesh"
         },
         {
           "name": "dye_light_blue",
@@ -2462,7 +2462,7 @@
           "babyTexture": "menagerie/wildlife/entity/ostrich/dye/light_blue_baby",
           "weight": 0,
           "model": "wildlife/ostrich/dye_light_blue_model",
-          "babyModel": "wildlife/ostrich/dye_light_blue_babyModel"
+          "babyModel": "wildlife/ostrich/dye_light_blue_juvenile_mesh"
         },
         {
           "name": "dye_light_blue_baby",
@@ -2470,7 +2470,7 @@
           "babyTexture": "menagerie/wildlife/entity/ostrich/dye/light_blue_baby",
           "weight": 0,
           "model": "wildlife/ostrich/dye_light_blue_baby_model",
-          "babyModel": "wildlife/ostrich/dye_light_blue_baby_babyModel"
+          "babyModel": "wildlife/ostrich/dye_light_blue_baby_juvenile_mesh"
         },
         {
           "name": "dye_light_gray",
@@ -2478,7 +2478,7 @@
           "babyTexture": "menagerie/wildlife/entity/ostrich/dye/light_gray_baby",
           "weight": 0,
           "model": "wildlife/ostrich/dye_light_gray_model",
-          "babyModel": "wildlife/ostrich/dye_light_gray_babyModel"
+          "babyModel": "wildlife/ostrich/dye_light_gray_juvenile_mesh"
         },
         {
           "name": "dye_light_gray_baby",
@@ -2486,7 +2486,7 @@
           "babyTexture": "menagerie/wildlife/entity/ostrich/dye/light_gray_baby",
           "weight": 0,
           "model": "wildlife/ostrich/dye_light_gray_baby_model",
-          "babyModel": "wildlife/ostrich/dye_light_gray_baby_babyModel"
+          "babyModel": "wildlife/ostrich/dye_light_gray_baby_juvenile_mesh"
         },
         {
           "name": "dye_lime",
@@ -2494,7 +2494,7 @@
           "babyTexture": "menagerie/wildlife/entity/ostrich/dye/lime_baby",
           "weight": 0,
           "model": "wildlife/ostrich/dye_lime_model",
-          "babyModel": "wildlife/ostrich/dye_lime_babyModel"
+          "babyModel": "wildlife/ostrich/dye_lime_juvenile_mesh"
         },
         {
           "name": "dye_lime_baby",
@@ -2502,7 +2502,7 @@
           "babyTexture": "menagerie/wildlife/entity/ostrich/dye/lime_baby",
           "weight": 0,
           "model": "wildlife/ostrich/dye_lime_baby_model",
-          "babyModel": "wildlife/ostrich/dye_lime_baby_babyModel"
+          "babyModel": "wildlife/ostrich/dye_lime_baby_juvenile_mesh"
         },
         {
           "name": "dye_magenta",
@@ -2510,7 +2510,7 @@
           "babyTexture": "menagerie/wildlife/entity/ostrich/dye/magenta_baby",
           "weight": 0,
           "model": "wildlife/ostrich/dye_magenta_model",
-          "babyModel": "wildlife/ostrich/dye_magenta_babyModel"
+          "babyModel": "wildlife/ostrich/dye_magenta_juvenile_mesh"
         },
         {
           "name": "dye_magenta_baby",
@@ -2518,7 +2518,7 @@
           "babyTexture": "menagerie/wildlife/entity/ostrich/dye/magenta_baby",
           "weight": 0,
           "model": "wildlife/ostrich/dye_magenta_baby_model",
-          "babyModel": "wildlife/ostrich/dye_magenta_baby_babyModel"
+          "babyModel": "wildlife/ostrich/dye_magenta_baby_juvenile_mesh"
         },
         {
           "name": "dye_orange",
@@ -2526,7 +2526,7 @@
           "babyTexture": "menagerie/wildlife/entity/ostrich/dye/orange_baby",
           "weight": 0,
           "model": "wildlife/ostrich/dye_orange_model",
-          "babyModel": "wildlife/ostrich/dye_orange_babyModel"
+          "babyModel": "wildlife/ostrich/dye_orange_juvenile_mesh"
         },
         {
           "name": "dye_orange_baby",
@@ -2534,7 +2534,7 @@
           "babyTexture": "menagerie/wildlife/entity/ostrich/dye/orange_baby",
           "weight": 0,
           "model": "wildlife/ostrich/dye_orange_baby_model",
-          "babyModel": "wildlife/ostrich/dye_orange_baby_babyModel"
+          "babyModel": "wildlife/ostrich/dye_orange_baby_juvenile_mesh"
         },
         {
           "name": "dye_pink",
@@ -2542,7 +2542,7 @@
           "babyTexture": "menagerie/wildlife/entity/ostrich/dye/pink_baby",
           "weight": 0,
           "model": "wildlife/ostrich/dye_pink_model",
-          "babyModel": "wildlife/ostrich/dye_pink_babyModel"
+          "babyModel": "wildlife/ostrich/dye_pink_juvenile_mesh"
         },
         {
           "name": "dye_pink_baby",
@@ -2550,7 +2550,7 @@
           "babyTexture": "menagerie/wildlife/entity/ostrich/dye/pink_baby",
           "weight": 0,
           "model": "wildlife/ostrich/dye_pink_baby_model",
-          "babyModel": "wildlife/ostrich/dye_pink_baby_babyModel"
+          "babyModel": "wildlife/ostrich/dye_pink_baby_juvenile_mesh"
         },
         {
           "name": "dye_purple",
@@ -2558,7 +2558,7 @@
           "babyTexture": "menagerie/wildlife/entity/ostrich/dye/purple_baby",
           "weight": 0,
           "model": "wildlife/ostrich/dye_purple_model",
-          "babyModel": "wildlife/ostrich/dye_purple_babyModel"
+          "babyModel": "wildlife/ostrich/dye_purple_juvenile_mesh"
         },
         {
           "name": "dye_purple_baby",
@@ -2566,7 +2566,7 @@
           "babyTexture": "menagerie/wildlife/entity/ostrich/dye/purple_baby",
           "weight": 0,
           "model": "wildlife/ostrich/dye_purple_baby_model",
-          "babyModel": "wildlife/ostrich/dye_purple_baby_babyModel"
+          "babyModel": "wildlife/ostrich/dye_purple_baby_juvenile_mesh"
         },
         {
           "name": "dye_red",
@@ -2574,7 +2574,7 @@
           "babyTexture": "menagerie/wildlife/entity/ostrich/dye/red_baby",
           "weight": 0,
           "model": "wildlife/ostrich/dye_red_model",
-          "babyModel": "wildlife/ostrich/dye_red_babyModel"
+          "babyModel": "wildlife/ostrich/dye_red_juvenile_mesh"
         },
         {
           "name": "dye_red_baby",
@@ -2582,7 +2582,7 @@
           "babyTexture": "menagerie/wildlife/entity/ostrich/dye/red_baby",
           "weight": 0,
           "model": "wildlife/ostrich/dye_red_baby_model",
-          "babyModel": "wildlife/ostrich/dye_red_baby_babyModel"
+          "babyModel": "wildlife/ostrich/dye_red_baby_juvenile_mesh"
         },
         {
           "name": "dye_white",
@@ -2590,7 +2590,7 @@
           "babyTexture": "menagerie/wildlife/entity/ostrich/dye/white_baby",
           "weight": 0,
           "model": "wildlife/ostrich/dye_white_model",
-          "babyModel": "wildlife/ostrich/dye_white_babyModel"
+          "babyModel": "wildlife/ostrich/dye_white_juvenile_mesh"
         },
         {
           "name": "dye_white_baby",
@@ -2598,7 +2598,7 @@
           "babyTexture": "menagerie/wildlife/entity/ostrich/dye/white_baby",
           "weight": 0,
           "model": "wildlife/ostrich/dye_white_baby_model",
-          "babyModel": "wildlife/ostrich/dye_white_baby_babyModel"
+          "babyModel": "wildlife/ostrich/dye_white_baby_juvenile_mesh"
         },
         {
           "name": "dye_yellow",
@@ -2606,7 +2606,7 @@
           "babyTexture": "menagerie/wildlife/entity/ostrich/dye/yellow_baby",
           "weight": 0,
           "model": "wildlife/ostrich/dye_yellow_model",
-          "babyModel": "wildlife/ostrich/dye_yellow_babyModel"
+          "babyModel": "wildlife/ostrich/dye_yellow_juvenile_mesh"
         },
         {
           "name": "dye_yellow_baby",
@@ -2614,7 +2614,7 @@
           "babyTexture": "menagerie/wildlife/entity/ostrich/dye/yellow_baby",
           "weight": 0,
           "model": "wildlife/ostrich/dye_yellow_baby_model",
-          "babyModel": "wildlife/ostrich/dye_yellow_baby_babyModel"
+          "babyModel": "wildlife/ostrich/dye_yellow_baby_juvenile_mesh"
         }
       ],
       "clips": [
@@ -2647,7 +2647,7 @@
           "babyTexture": "menagerie/wildlife/entity/piranha",
           "weight": 1,
           "model": "wildlife/piranha/piranha_model",
-          "babyModel": "wildlife/piranha/piranha_babyModel"
+          "babyModel": "wildlife/piranha/piranha_juvenile_mesh"
         }
       ],
       "clips": [
@@ -2680,7 +2680,7 @@
           "babyTexture": "menagerie/wildlife/entity/rat/black",
           "weight": 1,
           "model": "wildlife/rat/black_model",
-          "babyModel": "wildlife/rat/black_babyModel"
+          "babyModel": "wildlife/rat/black_juvenile_mesh"
         },
         {
           "name": "brown",
@@ -2688,7 +2688,7 @@
           "babyTexture": "menagerie/wildlife/entity/rat/brown",
           "weight": 1,
           "model": "wildlife/rat/brown_model",
-          "babyModel": "wildlife/rat/brown_babyModel"
+          "babyModel": "wildlife/rat/brown_juvenile_mesh"
         },
         {
           "name": "white",
@@ -2696,7 +2696,7 @@
           "babyTexture": "menagerie/wildlife/entity/rat/white",
           "weight": 1,
           "model": "wildlife/rat/white_model",
-          "babyModel": "wildlife/rat/white_babyModel"
+          "babyModel": "wildlife/rat/white_juvenile_mesh"
         }
       ],
       "clips": [
@@ -2729,7 +2729,7 @@
           "babyTexture": "menagerie/wildlife/entity/ray/eagle_ray",
           "weight": 1,
           "model": "wildlife/ray/eagle_ray_model",
-          "babyModel": "wildlife/ray/eagle_ray_babyModel"
+          "babyModel": "wildlife/ray/eagle_ray_juvenile_mesh"
         },
         {
           "name": "mobula_ray",
@@ -2737,7 +2737,7 @@
           "babyTexture": "menagerie/wildlife/entity/ray/mobula_ray",
           "weight": 0,
           "model": "wildlife/ray/mobula_ray_model",
-          "babyModel": "wildlife/ray/mobula_ray_babyModel"
+          "babyModel": "wildlife/ray/mobula_ray_juvenile_mesh"
         },
         {
           "name": "stingray",
@@ -2745,7 +2745,7 @@
           "babyTexture": "menagerie/wildlife/entity/ray/stingray",
           "weight": 0,
           "model": "wildlife/ray/stingray_model",
-          "babyModel": "wildlife/ray/stingray_babyModel"
+          "babyModel": "wildlife/ray/stingray_juvenile_mesh"
         }
       ],
       "clips": [
@@ -2778,7 +2778,7 @@
           "babyTexture": "menagerie/wildlife/entity/rhino",
           "weight": 1,
           "model": "wildlife/rhino/rhino_model",
-          "babyModel": "wildlife/rhino/rhino_babyModel"
+          "babyModel": "wildlife/rhino/rhino_juvenile_mesh"
         }
       ],
       "clips": [
@@ -2811,7 +2811,7 @@
           "babyTexture": "menagerie/wildlife/entity/snail/brown",
           "weight": 1,
           "model": "wildlife/snail/snail_model",
-          "babyModel": "wildlife/snail/snail_babyModel"
+          "babyModel": "wildlife/snail/snail_juvenile_mesh"
         }
       ],
       "clips": [
@@ -2844,7 +2844,7 @@
           "babyTexture": "menagerie/wildlife/entity/snake/coral_snake",
           "weight": 1,
           "model": "wildlife/snake/coral_snake_model",
-          "babyModel": "wildlife/snake/coral_snake_babyModel"
+          "babyModel": "wildlife/snake/coral_snake_juvenile_mesh"
         },
         {
           "name": "rattlesnake",
@@ -2852,7 +2852,7 @@
           "babyTexture": "menagerie/wildlife/entity/snake/rattle_snake",
           "weight": 1,
           "model": "wildlife/snake/rattlesnake_model",
-          "babyModel": "wildlife/snake/rattlesnake_babyModel"
+          "babyModel": "wildlife/snake/rattlesnake_juvenile_mesh"
         },
         {
           "name": "snake",
@@ -2860,7 +2860,7 @@
           "babyTexture": "menagerie/wildlife/entity/snake/green_snake",
           "weight": 1,
           "model": "wildlife/snake/snake_model",
-          "babyModel": "wildlife/snake/snake_babyModel"
+          "babyModel": "wildlife/snake/snake_juvenile_mesh"
         }
       ],
       "clips": [
@@ -2893,7 +2893,7 @@
           "babyTexture": "menagerie/wildlife/entity/starfish/blue",
           "weight": 1,
           "model": "wildlife/starfish/blue_model",
-          "babyModel": "wildlife/starfish/blue_babyModel"
+          "babyModel": "wildlife/starfish/blue_juvenile_mesh"
         },
         {
           "name": "orange",
@@ -2901,7 +2901,7 @@
           "babyTexture": "menagerie/wildlife/entity/starfish/orange",
           "weight": 1,
           "model": "wildlife/starfish/orange_model",
-          "babyModel": "wildlife/starfish/orange_babyModel"
+          "babyModel": "wildlife/starfish/orange_juvenile_mesh"
         },
         {
           "name": "purple",
@@ -2909,7 +2909,7 @@
           "babyTexture": "menagerie/wildlife/entity/starfish/purple",
           "weight": 1,
           "model": "wildlife/starfish/purple_model",
-          "babyModel": "wildlife/starfish/purple_babyModel"
+          "babyModel": "wildlife/starfish/purple_juvenile_mesh"
         },
         {
           "name": "red",
@@ -2917,7 +2917,7 @@
           "babyTexture": "menagerie/wildlife/entity/starfish/red",
           "weight": 1,
           "model": "wildlife/starfish/red_model",
-          "babyModel": "wildlife/starfish/red_babyModel"
+          "babyModel": "wildlife/starfish/red_juvenile_mesh"
         }
       ],
       "clips": [
@@ -2950,7 +2950,7 @@
           "babyTexture": "menagerie/wildlife/entity/tiger/black_panther_baby",
           "weight": 1,
           "model": "wildlife/tiger/black_panther_model",
-          "babyModel": "wildlife/tiger/black_panther_babyModel"
+          "babyModel": "wildlife/tiger/black_panther_juvenile_mesh"
         },
         {
           "name": "leopard",
@@ -2958,7 +2958,7 @@
           "babyTexture": "menagerie/wildlife/entity/tiger/leopard_baby",
           "weight": 1,
           "model": "wildlife/tiger/leopard_model",
-          "babyModel": "wildlife/tiger/leopard_babyModel"
+          "babyModel": "wildlife/tiger/leopard_juvenile_mesh"
         },
         {
           "name": "tiger",
@@ -2966,7 +2966,7 @@
           "babyTexture": "menagerie/wildlife/entity/tiger/tiger_baby",
           "weight": 1,
           "model": "wildlife/tiger/tiger_model",
-          "babyModel": "wildlife/tiger/tiger_babyModel"
+          "babyModel": "wildlife/tiger/tiger_juvenile_mesh"
         },
         {
           "name": "white_tiger",
@@ -2974,7 +2974,7 @@
           "babyTexture": "menagerie/wildlife/entity/tiger/white_tiger_baby",
           "weight": 1,
           "model": "wildlife/tiger/white_tiger_model",
-          "babyModel": "wildlife/tiger/white_tiger_babyModel"
+          "babyModel": "wildlife/tiger/white_tiger_juvenile_mesh"
         }
       ],
       "clips": [
@@ -3007,7 +3007,7 @@
           "babyTexture": "menagerie/wildlife/entity/tortoise/black_baby",
           "weight": 1,
           "model": "wildlife/tortoise/black_model",
-          "babyModel": "wildlife/tortoise/black_babyModel"
+          "babyModel": "wildlife/tortoise/black_juvenile_mesh"
         },
         {
           "name": "brown",
@@ -3015,7 +3015,7 @@
           "babyTexture": "menagerie/wildlife/entity/tortoise/brown_baby",
           "weight": 1,
           "model": "wildlife/tortoise/brown_model",
-          "babyModel": "wildlife/tortoise/brown_babyModel"
+          "babyModel": "wildlife/tortoise/brown_juvenile_mesh"
         },
         {
           "name": "green",
@@ -3023,7 +3023,7 @@
           "babyTexture": "menagerie/wildlife/entity/tortoise/green_baby",
           "weight": 1,
           "model": "wildlife/tortoise/green_model",
-          "babyModel": "wildlife/tortoise/green_babyModel"
+          "babyModel": "wildlife/tortoise/green_juvenile_mesh"
         }
       ],
       "clips": [
@@ -3056,7 +3056,7 @@
           "babyTexture": "menagerie/wildlife/entity/turkey",
           "weight": 1,
           "model": "wildlife/turkey/turkey_model",
-          "babyModel": "wildlife/turkey/turkey_babyModel"
+          "babyModel": "wildlife/turkey/turkey_juvenile_mesh"
         }
       ],
       "clips": [
@@ -3089,7 +3089,7 @@
           "babyTexture": "menagerie/wildlife/entity/vulture/vulture_baby",
           "weight": 1,
           "model": "wildlife/vulture/vulture_model",
-          "babyModel": "wildlife/vulture/vulture_babyModel"
+          "babyModel": "wildlife/vulture/vulture_juvenile_mesh"
         }
       ],
       "clips": [
@@ -3122,7 +3122,7 @@
           "babyTexture": "menagerie/wildlife/entity/whale/whale_baby",
           "weight": 1,
           "model": "wildlife/whale/whale_model",
-          "babyModel": "wildlife/whale/whale_babyModel"
+          "babyModel": "wildlife/whale/whale_juvenile_mesh"
         }
       ],
       "clips": [
@@ -3155,7 +3155,7 @@
           "babyTexture": "menagerie/wildlife/entity/zebra_baby",
           "weight": 1,
           "model": "wildlife/zebra/zebra_model",
-          "babyModel": "wildlife/zebra/zebra_babyModel"
+          "babyModel": "wildlife/zebra/zebra_juvenile_mesh"
         }
       ],
       "clips": [

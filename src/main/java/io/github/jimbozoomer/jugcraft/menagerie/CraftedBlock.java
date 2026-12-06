@@ -45,13 +45,33 @@ public class CraftedBlock extends HouseholdBlock implements OptionalWaterloggedB
             return set(s,"shape",shape);
         }
         var f=facing(s); var left=l.getBlockState(pos.relative(f.getCounterClockWise())); var right=l.getBlockState(pos.relative(f.getClockWise()));
+        if (name.endsWith("_couch")) {
+            // The backrest is opposite FACING. Turning toward a seat in front wraps
+            // both backrests around an inside corner. Turning behind makes an outside bend.
+            var ahead = l.getBlockState(pos.relative(f));
+            var behind = l.getBlockState(pos.relative(f.getOpposite()));
+            if (joins(s,ahead) && facing(ahead).getAxis()!=f.getAxis())
+                return set(s,"shape",facing(ahead)==f.getClockWise()?"inner_right":"inner_left");
+            if (joins(s,behind) && facing(behind).getAxis()!=f.getAxis())
+                return set(s,"shape",facing(behind)==f.getClockWise()?"outer_right":"outer_left");
+            // A perpendicular neighbor on the row is itself the bend. Leave that seam open.
+            boolean west = joins(s,left) && facing(left)!=f.getOpposite();
+            boolean east = joins(s,right) && facing(right)!=f.getOpposite();
+            return set(s,"shape",west ? (east ? "middle" : "right") : (east ? "left" : "single"));
+        }
         boolean a=joins(s,left)&&facing(left)==f,b=joins(s,right)&&facing(right)==f;
         s=set(s,"shape",a?(b?"middle":"right"):(b?"left":"single"));
-        // Corner benches/couches use the same clockwise convention as vanilla stair connections.
+        // Corner benches use the same clockwise convention as vanilla stair connections.
         var front=l.getBlockState(pos.relative(f)); var back=l.getBlockState(pos.relative(f.getOpposite()));
         if(joins(s,front)&&facing(front).getAxis()!=f.getAxis()) s=set(s,"shape",facing(front)==f.getCounterClockWise()?"outer_left":"outer_right");
         else if(joins(s,back)&&facing(back).getAxis()!=f.getAxis()) s=set(s,"shape",facing(back)==f.getCounterClockWise()?"inner_left":"inner_right");
         return s;
+    }
+    @Override protected BlockState mirror(BlockState state, net.minecraft.world.level.block.Mirror mirror) {
+        var result = super.mirror(state,mirror);
+        if (!name.endsWith("_couch") || mirror == net.minecraft.world.level.block.Mirror.NONE) return result;
+        String part = value(state,"shape");
+        return set(result,"shape",part.endsWith("left") ? part.replace("left","right") : part.replace("right","left"));
     }
     @Override public @Nullable BlockState getStateForPlacement(BlockPlaceContext c) {
         var s=super.getStateForPlacement(c); if(s==null)return null;
@@ -80,16 +100,16 @@ public class CraftedBlock extends HouseholdBlock implements OptionalWaterloggedB
         String item=net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
         String color=stack.has(net.minecraft.core.component.DataComponents.DYE)?stack.get(net.minecraft.core.component.DataComponents.DYE).getSerializedName():item.startsWith("crafted_")&&item.endsWith("_cushion")?item.substring(8,item.length()-8):"";
         if(!color.isEmpty()&&getStateDefinition().getProperty("color")!=null&&!value(s,"color").equals(color)){
-            var next=set(s,"color",color);if(next!=s){if(!l.isClientSide()){l.setBlockAndUpdate(p,next);stack.consume(1,player);}return InteractionResult.SUCCESS;}
+            var next=set(s,"color",color);if(next!=s){if(!l.isClientSide()){l.setBlockAndUpdate(p,connect(next,l,p));stack.consume(1,player);}return InteractionResult.SUCCESS;}
         }
         for(String property:new String[]{"pieces","jars","books"})if(getStateDefinition().getProperty(property)!=null&&stack.is(asItem())){
             var next=set(s,property,Integer.toString(Integer.parseInt(value(s,property))+1));
-            if(next!=s){if(!l.isClientSide()){l.setBlockAndUpdate(p,next);stack.consume(1,player);}return InteractionResult.SUCCESS;}
+            if(next!=s){if(!l.isClientSide()){l.setBlockAndUpdate(p,connect(next,l,p));stack.consume(1,player);}return InteractionResult.SUCCESS;}
         }
         if(getStateDefinition().getProperty("counter")!=null && stack.getItem() instanceof BlockItem blockItem){
             var id=net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(blockItem.getBlock());
             var next=id.getNamespace().equals("minecraft")?set(s,"counter",id.getPath()):s;
-            if(next!=s){if(!l.isClientSide()){l.setBlockAndUpdate(p,next);stack.consume(1,player);}return InteractionResult.SUCCESS;}
+            if(next!=s){if(!l.isClientSide()){l.setBlockAndUpdate(p,connect(next,l,p));stack.consume(1,player);}return InteractionResult.SUCCESS;}
         }
         return super.useItemOn(stack,s,l,p,player,hand,hit);
     }
@@ -100,12 +120,12 @@ public class CraftedBlock extends HouseholdBlock implements OptionalWaterloggedB
             if(!lower.is(this)||!upper.is(this)||!Menagerie.mayChange(l,player,base)||!Menagerie.mayChange(l,player,base.above()))return;
             l.setBlock(base,rotateClockwise(lower),UPDATE_CLIENTS);l.setBlock(base.above(),rotateClockwise(upper),UPDATE_ALL);return;
         }
-        if(rotate){l.setBlockAndUpdate(p,rotateClockwise(s));return;}
+        if(rotate){l.setBlockAndUpdate(p,connect(rotateClockwise(s),l,p));return;}
         for(String name:new String[]{"type","trim","seed"}){
             var prop=getStateDefinition().getProperty(name);if(prop==null)continue;
             var values=prop.getPossibleValues().stream().map(Object::toString).toList();
             l.setBlockAndUpdate(p,set(s,name,values.get((values.indexOf(value(s,name))+1)%values.size())));return;
         }
-        l.setBlockAndUpdate(p,rotateClockwise(s));
+        l.setBlockAndUpdate(p,connect(rotateClockwise(s),l,p));
     }
 }

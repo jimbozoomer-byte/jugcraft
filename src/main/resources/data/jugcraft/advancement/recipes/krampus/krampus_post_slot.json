@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "found": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:krampus_black_mark"
+          }
+        ]
+      }
+    },
+    "known": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipes": [
+          "jugcraft:krampus_post_slot"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "found",
+      "known"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "jugcraft:krampus_post_slot"
+    ]
+  }
+}

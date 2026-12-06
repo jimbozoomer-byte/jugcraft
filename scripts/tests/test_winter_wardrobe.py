@@ -10,6 +10,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/"tools"))
 import tailor_shop
+from town_wayfinding import SHOP_LINES
 import winter_costumes
 import winter_wardrobe as wardrobe
 
@@ -64,6 +65,13 @@ class WardrobeTests(unittest.TestCase):
         self.assertFalse(reserved & tailor_shop.square().keys())
         self.assertEqual(len(tailor_shop.square()),61)
         tailor_shop.add_to_blueprint(previous)
+        # Later counter service changed only the lettering at these three posts.
+        changes={(41,3,93):'baker', (55,3,93):'innkeeper', (93,3,121):'innkeeper'}
+        for sign in previous['signs']:
+            role=changes.pop(tuple(sign['pos']),None)
+            if role:
+                sign['lines']=SHOP_LINES[role]
+        self.assertFalse(changes)
         self.assertEqual(actual,previous)
         expected=tailor_shop.western()
         self.assertEqual(expected,tailor_shop.read("western_wardrobe"))

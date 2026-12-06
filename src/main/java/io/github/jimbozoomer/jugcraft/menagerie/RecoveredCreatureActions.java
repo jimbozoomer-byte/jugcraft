@@ -20,7 +20,10 @@ public final class RecoveredCreatureActions {
         } catch (IOException e) { throw new IllegalStateException(e); }
         return Collections.unmodifiableMap(result);
     }
-    public static int duration(String species, String action) { return PROFILES.getOrDefault(species, Map.of()).getOrDefault(action, 0); }
+    public static int duration(String species, String action) {
+        if (WildlifeGestures.bear(species) && (action.equals("taste_honey") || action.equals("taste_berries"))) return 80;
+        return PROFILES.getOrDefault(species, Map.of()).getOrDefault(action, 0);
+    }
     public static void play(MenagerieAnimal animal, String... choices) {
         if (animal.level().isClientSide()) return;
         if(animal.recoveredActionTime(0)>=0&&java.util.Arrays.stream(choices).anyMatch(c->animal.recoveredAction().equals(c)||animal.recoveredAction().startsWith(c+"_")))return;

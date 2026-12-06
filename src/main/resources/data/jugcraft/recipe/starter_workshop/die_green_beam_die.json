@@ -1,0 +1,33 @@
+{
+  "type": "jugcraft:starter_working",
+  "station": 0,
+  "heated": false,
+  "time": 120,
+  "ingredients": [
+    {
+      "ingredient": "#c:plates/steel",
+      "count": 2
+    },
+    {
+      "ingredient": "minecraft:clay_ball",
+      "count": 4
+    },
+    {
+      "ingredient": "minecraft:sand",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "jugcraft:green_beam_die",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "tool": {
+    "id": "jugcraft:workshop_hammer"
+  }
+}

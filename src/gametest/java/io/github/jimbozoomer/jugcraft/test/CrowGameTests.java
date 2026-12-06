@@ -101,7 +101,7 @@ public class CrowGameTests {
 	// ---------------------------------------------------------------- scarecrows
 
 	/** A bare scarecrow guards four blocks across; a pumpkin head eight; a jack o'lantern twelve; six up or down. */
-	@GameTest(maxTicks = 20)
+	@GameTest(maxTicks = 20, padding = 16)
 	public void scarecrowsGuardFartherDressed(GameTestHelper helper) {
 		floor(helper);
 		ScarecrowBlockEntity scarecrow = scarecrow(helper, new BlockPos(0, 1, 0));
@@ -130,14 +130,15 @@ public class CrowGameTests {
 	 * Sent after a ripe crop, a crow lands, pecks for two seconds (the crop still ripe halfway) and sets it back three
 	 * stages, then rests: it won't raid again for a while, nor go after an unripe crop.
 	 */
-	@GameTest(maxTicks = 20)
+	@GameTest(maxTicks = 20, padding = 16)
 	public void aCrowPecksARipeCropBack(GameTestHelper helper) {
 		ServerLevel level = helper.getLevel();
 		floor(helper);
 		BlockPos crop = new BlockPos(4, 2, 4);
 		ripeWheat(helper, crop);
 		Crow crow = crow(helper, crop);
-		helper.assertTrue(crow.raid(level, helper.absolutePos(crop)), "It goes for the ripe wheat");
+		helper.assertTrue(crow.raid(level, helper.absolutePos(crop)), "It goes for the ripe wheat, age=" + age(helper, crop)
+				+ ", guarded=" + guarded(helper, crop) + ", pecking allowed=" + Crow.mayPeck(level));
 		crow.step(level, true);
 		helper.assertTrue(crow.pecking(), "On the crop, it pecks");
 		for (int i = 0; i < Crow.PECK_TICKS / 2; i++) {
@@ -169,7 +170,8 @@ public class CrowGameTests {
 		BlockPos above = helper.absolutePos(crop.above(3));
 		crow.snapTo(above.getX() + 0.5, above.getY(), above.getZ() + 0.5, 0.0F, 0.0F);
 		level.addFreshEntity(crow);
-		helper.assertTrue(crow.raid(level, helper.absolutePos(crop)), "It goes for the ripe wheat");
+		helper.assertTrue(crow.raid(level, helper.absolutePos(crop)), "It goes for the ripe wheat, age=" + age(helper, crop)
+				+ ", guarded=" + guarded(helper, crop) + ", pecking allowed=" + Crow.mayPeck(level));
 		helper.succeedWhen(() -> {
 			helper.assertTrue(age(helper, crop) == RIPE - Crow.SETBACK, "Waiting for it to fly down and peck: at " + crow.position()
 					+ ", crop age=" + age(helper, crop) + ", target=" + crow.crop() + ", fleeing=" + crow.fleeing()
@@ -179,7 +181,7 @@ public class CrowGameTests {
 	}
 
 	/** A scarecrow going up next to the crop it is pecking sends a crow off, the crop spared; no crow goes after it then. */
-	@GameTest(maxTicks = 20)
+	@GameTest(maxTicks = 20, padding = 16)
 	public void scarecrowsKeepCrowsOff(GameTestHelper helper) {
 		ServerLevel level = helper.getLevel();
 		floor(helper);
@@ -206,7 +208,7 @@ public class CrowGameTests {
 	}
 
 	/** A player within six blocks scares a pecking crow off; a sneaking one gets to two and a half; a blow does too. */
-	@GameTest(maxTicks = 20)
+	@GameTest(maxTicks = 20, padding = 16)
 	public void crowsFleePlayersAndBlows(GameTestHelper helper) {
 		ServerLevel level = helper.getLevel();
 		floor(helper);
@@ -237,7 +239,7 @@ public class CrowGameTests {
 	}
 
 	/** At nightfall a crow gives up its crop and climbs away, gone once high over the ground. */
-	@GameTest(maxTicks = 20)
+	@GameTest(maxTicks = 20, padding = 16)
 	public void crowsLeaveAtNightfall(GameTestHelper helper) {
 		ServerLevel level = helper.getLevel();
 		floor(helper);
@@ -265,7 +267,7 @@ public class CrowGameTests {
 	 * The spawner finds a ripe field open to the sky, and not one under a roof (crows look down from the sky); it brings a
 	 * flock of two or three crows, in the sky above the field.
 	 */
-	@GameTest(maxTicks = 20)
+	@GameTest(maxTicks = 20, padding = 16)
 	public void aFlockComesToARipeField(GameTestHelper helper) {
 		ServerLevel level = helper.getLevel();
 		for (int x = 0; x <= 7; x++) {

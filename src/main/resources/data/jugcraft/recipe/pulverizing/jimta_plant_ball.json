@@ -1,0 +1,15 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:pulverizing",
+  "ingredient": "jugcraft:jimta_plant_ball",
+  "result": {
+    "id": "jugcraft:jimta_biochaff",
+    "count": 2
+  },
+  "time": 100
+}

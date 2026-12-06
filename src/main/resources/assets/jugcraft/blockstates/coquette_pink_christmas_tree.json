@@ -1,0 +1,379 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "part": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_pink_christmas_tree_0"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "0",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_pink_christmas_tree_0_false"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "0",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_pink_christmas_tree_0_true"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_pink_christmas_tree_1"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "1",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_pink_christmas_tree_1_false"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "1",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_pink_christmas_tree_1_true"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_pink_christmas_tree_2"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "2",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_pink_christmas_tree_2_false"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "2",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_pink_christmas_tree_2_true"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_pink_christmas_tree_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "0",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_pink_christmas_tree_0_false",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "0",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_pink_christmas_tree_0_true",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_pink_christmas_tree_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "1",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_pink_christmas_tree_1_false",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "1",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_pink_christmas_tree_1_true",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_pink_christmas_tree_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "2",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_pink_christmas_tree_2_false",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "2",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_pink_christmas_tree_2_true",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_pink_christmas_tree_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "0",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_pink_christmas_tree_0_false",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "0",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_pink_christmas_tree_0_true",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_pink_christmas_tree_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "1",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_pink_christmas_tree_1_false",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "1",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_pink_christmas_tree_1_true",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_pink_christmas_tree_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "2",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_pink_christmas_tree_2_false",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "2",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_pink_christmas_tree_2_true",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_pink_christmas_tree_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "0",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_pink_christmas_tree_0_false",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "0",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_pink_christmas_tree_0_true",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_pink_christmas_tree_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "1",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_pink_christmas_tree_1_false",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "1",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_pink_christmas_tree_1_true",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_pink_christmas_tree_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "2",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_pink_christmas_tree_2_false",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "2",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_pink_christmas_tree_2_true",
+        "y": 270
+      }
+    }
+  ]
+}

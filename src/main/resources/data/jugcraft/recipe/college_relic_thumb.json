@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:polished_diorite",
+    "minecraft:chiseled_stone_bricks",
+    "minecraft:flint"
+  ],
+  "result": {
+    "id": "jugcraft:college_relic_thumb",
+    "count": 1
+  }
+}

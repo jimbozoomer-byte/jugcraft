@@ -24,9 +24,12 @@ public final class PlayerRules extends SavedData {
     public static PlayerRules get(MinecraftServer server) { return server.overworld().getDataStorage().computeIfAbsent(TYPE); }
     public boolean keeps(UUID id) { return keepInventory.contains(id); }
     public void set(UUID id, boolean enabled) { if (enabled ? keepInventory.add(id) : keepInventory.remove(id)) setDirty(); }
-    /** Whether a death keeps everything, as keepInventory does: the player's own rule, or dying in a lair (a boss fight). */
+    /** Whether a death keeps everything, as keepInventory does: the player's own rule, a boss lair or a ticketed dream visit. */
     public static boolean keeps(Player player) {
         if (Lairs.keepsBelongings(player)) return true;
+        if (player instanceof net.minecraft.server.level.ServerPlayer visitor
+                && player.level().dimension().equals(io.github.jimbozoomer.jugcraft.clockwork.Clockwork.REALM)
+                && io.github.jimbozoomer.jugcraft.clockwork.MeridianVisits.record(visitor).trip().isPresent()) return true;
         var server = player.level().getServer();
         return server != null && get(server).keeps(player.getUUID());
     }

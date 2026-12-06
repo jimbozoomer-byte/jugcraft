@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "top": "jugcraft:block/home/millworks_greenstone",
+    "bottom": "jugcraft:block/home/millworks_greenstone",
+    "side": "jugcraft:block/home/millworks_greenstone"
+  }
+}

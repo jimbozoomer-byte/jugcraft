@@ -1,0 +1,68 @@
+{
+  "variants": {
+    "facing=north,clockwise=false,counterclockwise=false": {
+      "model": "jugcraft:block/patternshop_roller",
+      "y": 0
+    },
+    "facing=east,clockwise=false,counterclockwise=false": {
+      "model": "jugcraft:block/patternshop_roller",
+      "y": 90
+    },
+    "facing=south,clockwise=false,counterclockwise=false": {
+      "model": "jugcraft:block/patternshop_roller",
+      "y": 180
+    },
+    "facing=west,clockwise=false,counterclockwise=false": {
+      "model": "jugcraft:block/patternshop_roller",
+      "y": 270
+    },
+    "facing=north,clockwise=false,counterclockwise=true": {
+      "model": "jugcraft:block/patternshop_roller_01",
+      "y": 0
+    },
+    "facing=east,clockwise=false,counterclockwise=true": {
+      "model": "jugcraft:block/patternshop_roller_01",
+      "y": 90
+    },
+    "facing=south,clockwise=false,counterclockwise=true": {
+      "model": "jugcraft:block/patternshop_roller_01",
+      "y": 180
+    },
+    "facing=west,clockwise=false,counterclockwise=true": {
+      "model": "jugcraft:block/patternshop_roller_01",
+      "y": 270
+    },
+    "facing=north,clockwise=true,counterclockwise=false": {
+      "model": "jugcraft:block/patternshop_roller_10",
+      "y": 0
+    },
+    "facing=east,clockwise=true,counterclockwise=false": {
+      "model": "jugcraft:block/patternshop_roller_10",
+      "y": 90
+    },
+    "facing=south,clockwise=true,counterclockwise=false": {
+      "model": "jugcraft:block/patternshop_roller_10",
+      "y": 180
+    },
+    "facing=west,clockwise=true,counterclockwise=false": {
+      "model": "jugcraft:block/patternshop_roller_10",
+      "y": 270
+    },
+    "facing=north,clockwise=true,counterclockwise=true": {
+      "model": "jugcraft:block/patternshop_roller_11",
+      "y": 0
+    },
+    "facing=east,clockwise=true,counterclockwise=true": {
+      "model": "jugcraft:block/patternshop_roller_11",
+      "y": 90
+    },
+    "facing=south,clockwise=true,counterclockwise=true": {
+      "model": "jugcraft:block/patternshop_roller_11",
+      "y": 180
+    },
+    "facing=west,clockwise=true,counterclockwise=true": {
+      "model": "jugcraft:block/patternshop_roller_11",
+      "y": 270
+    }
+  }
+}

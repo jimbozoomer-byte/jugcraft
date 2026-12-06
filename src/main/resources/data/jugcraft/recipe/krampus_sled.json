@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " M ",
+    "RVR",
+    " M "
+  ],
+  "key": {
+    "M": "jugcraft:krampus_black_mark",
+    "R": "jugcraft:krampus_stolen_ribbon",
+    "V": "minecraft:spruce_planks"
+  },
+  "result": {
+    "id": "jugcraft:krampus_sled",
+    "count": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:barrel",
+    "minecraft:blue_dye",
+    "minecraft:copper_ingot"
+  ],
+  "result": {
+    "id": "jugcraft:works_drawer",
+    "count": 1
+  }
+}

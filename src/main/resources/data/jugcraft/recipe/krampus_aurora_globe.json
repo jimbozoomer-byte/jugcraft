@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " S ",
+    "VMA",
+    " F "
+  ],
+  "key": {
+    "S": "jugcraft:krampus_sleigh_globe",
+    "V": "jugcraft:krampus_village_globe",
+    "M": "jugcraft:krampus_midnight_star",
+    "A": "jugcraft:krampus_airship_globe",
+    "F": "jugcraft:krampus_fair_globe"
+  },
+  "result": {
+    "id": "jugcraft:krampus_aurora_globe",
+    "count": 1
+  }
+}

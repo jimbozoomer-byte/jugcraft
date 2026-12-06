@@ -244,6 +244,38 @@ public class PantryGameTests {
 		});
 	}
 
+	@GameTest
+	public void ordinaryItemsStayInTheirOwnSpots(GameTestHelper helper) {
+		floor(helper);
+		var player = TestPlayers.survivor(helper);
+		var pos = new BlockPos(2, 2, 2);
+		var world = helper.getLevel();
+		var at = helper.absolutePos(pos);
+		for (var face : Direction.Plane.HORIZONTAL) {
+			world.setBlockAndUpdate(at, block("pantry_shelf").defaultBlockState()
+					.setValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING, face));
+			var shelf = helper.getBlockEntity(pos, PantryShelfBlockEntity.class);
+			var stack = new ItemStack(Items.COOKIE, 2);
+			stack.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.literal("Oat"));
+			player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+			var hit = new BlockHitResult(Vec3.atCenterOf(at).relative(face, .5).relative(face.getClockWise(), .29).add(0,-.24,0), face, at, false);
+			player.gameMode.useItemOn(player, world, stack, InteractionHand.MAIN_HAND, hit);
+			helper.assertTrue(stack.getCount() == 1 && ItemStack.isSameItemSameComponents(stack, shelf.contents().get(5)), "Lower end spot on " + face);
+			shelf.store(new ItemStack(Items.APPLE), 0);
+			var saved = shelf.saveWithoutMetadata(world.registryAccess());
+			shelf.take(5);
+			shelf.loadWithComponents(net.minecraft.world.level.storage.TagValueInput.create(
+					net.minecraft.util.ProblemReporter.DISCARDING, world.registryAccess(), saved));
+			helper.assertTrue(shelf.count() == 2 && ItemStack.isSameItemSameComponents(stack, shelf.contents().get(5)),
+					"A named item should retain its exact shelf position across a save");
+			player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+			player.gameMode.useItemOn(player, world, ItemStack.EMPTY, InteractionHand.MAIN_HAND, hit);
+			helper.assertTrue(shelf.count() == 1 && shelf.contents().getFirst().is(Items.APPLE), "Only remove the aimed item");
+			shelf.take(0);
+		}
+		helper.succeed();
+	}
+
 	// ---------------------------------------------------------------- the pantry shelf
 
 	/** A shelf holds six jars (a seventh is refused), comparators read 15, an empty hand takes the last; broken, it spills them. */
@@ -263,7 +295,7 @@ public class PantryGameTests {
 		helper.assertTrue(level.getBlockState(absolute).getAnalogOutputSignal(level, absolute, Direction.NORTH) == 15, "A full shelf reads 15");
 		player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.STICK));
 		use(helper, player, pos);
-		helper.assertTrue(shelf.count() == PantryShelfBlockEntity.SLOTS, "A stick doesn't go up");
+		helper.assertTrue(shelf.count() == PantryShelfBlockEntity.SLOTS, "A full shelf refuses a seventh item");
 		player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
 		use(helper, player, pos);
 		helper.assertTrue(shelf.count() == PantryShelfBlockEntity.SLOTS - 1, "An empty hand takes one down");

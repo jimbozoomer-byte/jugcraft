@@ -138,6 +138,12 @@ public class MachineBlock extends BaseEntityBlock implements EnergyConnectable {
 	@Override
 	protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
 			InteractionHand hand, BlockHitResult hit) {
+		if (stack.getItem() instanceof io.github.jimbozoomer.jugcraft.logistics.BrassWrenchItem) {
+			return InteractionResult.PASS;
+		}
+		if (stack.getItem() == io.github.jimbozoomer.jugcraft.jimtafacts.industry.FactoryDiagnostics.DEBUGGER) {
+			return FactoryPortReport.inspect(player, hit);
+		}
 		MachineBlockEntity machine = machineAt(level, pos, state);
 		if (kind == MachineKind.DEPOSIT_DRILL && stack.is(io.github.jimbozoomer.jugcraft.deposit.JugcraftDeposits.DEEP_DRILLING_ASSEMBLY.asItem())) {
 			return io.github.jimbozoomer.jugcraft.deposit.DeepDrillingAssemblyBlock.install(stack, level, pos, state, player);

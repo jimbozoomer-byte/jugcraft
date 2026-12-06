@@ -1,8 +1,8 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "particle": "jugcraft:block/jimtafacts/cables/blockSplitterCable",
-    "wire": "jugcraft:block/jimtafacts/cables/blockSplitterCable"
+    "particle": "jugcraft:block/jimtafacts/cables/splitter",
+    "wire": "jugcraft:block/jimtafacts/cables/splitter"
   },
   "elements": [
     {

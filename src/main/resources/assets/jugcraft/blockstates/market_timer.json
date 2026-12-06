@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/home/market_timer"
+    },
+    "facing=east": {
+      "model": "jugcraft:block/home/market_timer",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/home/market_timer",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/home/market_timer",
+      "y": 270
+    }
+  }
+}

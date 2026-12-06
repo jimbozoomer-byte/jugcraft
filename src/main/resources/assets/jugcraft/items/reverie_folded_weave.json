@@ -1,0 +1,152 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "jugcraft:block/reverie/folded_weave",
+    "tints": [
+      {
+        "type": "jugcraft:weave_cell",
+        "cell": 0
+      },
+      {
+        "type": "jugcraft:weave_cell",
+        "cell": 1
+      },
+      {
+        "type": "jugcraft:weave_cell",
+        "cell": 2
+      },
+      {
+        "type": "jugcraft:weave_cell",
+        "cell": 3
+      },
+      {
+        "type": "jugcraft:weave_cell",
+        "cell": 4
+      },
+      {
+        "type": "jugcraft:weave_cell",
+        "cell": 5
+      },
+      {
+        "type": "jugcraft:weave_cell",
+        "cell": 6
+      },
+      {
+        "type": "jugcraft:weave_cell",
+        "cell": 7
+      },
+      {
+        "type": "jugcraft:weave_cell",
+        "cell": 8
+      },
+      {
+        "type": "jugcraft:weave_cell",
+        "cell": 9
+      },
+      {
+        "type": "jugcraft:weave_cell",
+        "cell": 10
+      },
+      {
+        "type": "jugcraft:weave_cell",
+        "cell": 11
+      },
+      {
+        "type": "jugcraft:weave_cell",
+        "cell": 12
+      },
+      {
+        "type": "jugcraft:weave_cell",
+        "cell": 13
+      },
+      {
+        "type": "jugcraft:weave_cell",
+        "cell": 14
+      },
+      {
+        "type": "jugcraft:weave_cell",
+        "cell": 15
+      },
+      {
+        "type": "jugcraft:weave_cell",
+        "cell": 16
+      },
+      {
+        "type": "jugcraft:weave_cell",
+        "cell": 17
+      },
+      {
+        "type": "jugcraft:weave_cell",
+        "cell": 18
+      },
+      {
+        "type": "jugcraft:weave_cell",
+        "cell": 19
+      },
+      {
+        "type": "jugcraft:weave_cell",
+        "cell": 20
+      },
+      {
+        "type": "jugcraft:weave_cell",
+        "cell": 21
+      },
+      {
+        "type": "jugcraft:weave_cell",
+        "cell": 22
+      },
+      {
+        "type": "jugcraft:weave_cell",
+        "cell": 23
+      },
+      {
+        "type": "jugcraft:weave_cell",
+        "cell": 24
+      },
+      {
+        "type": "jugcraft:weave_cell",
+        "cell": 25
+      },
+      {
+        "type": "jugcraft:weave_cell",
+        "cell": 26
+      },
+      {
+        "type": "jugcraft:weave_cell",
+        "cell": 27
+      },
+      {
+        "type": "jugcraft:weave_cell",
+        "cell": 28
+      },
+      {
+        "type": "jugcraft:weave_cell",
+        "cell": 29
+      },
+      {
+        "type": "jugcraft:weave_cell",
+        "cell": 30
+      },
+      {
+        "type": "jugcraft:weave_cell",
+        "cell": 31
+      },
+      {
+        "type": "jugcraft:weave_cell",
+        "cell": 32
+      },
+      {
+        "type": "jugcraft:weave_cell",
+        "cell": 33
+      },
+      {
+        "type": "jugcraft:weave_cell",
+        "cell": 34
+      },
+      {
+        "type": "jugcraft:weave_cell",
+        "cell": 35
+      }
+    ]
+  }
+}

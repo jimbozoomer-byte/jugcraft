@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,open=false": {
+      "model": "jugcraft:block/home/cream_kitchen_drawers"
+    },
+    "facing=north,open=true": {
+      "model": "jugcraft:block/home/cream_kitchen_drawers_open"
+    },
+    "facing=east,open=false": {
+      "model": "jugcraft:block/home/cream_kitchen_drawers",
+      "y": 90
+    },
+    "facing=east,open=true": {
+      "model": "jugcraft:block/home/cream_kitchen_drawers_open",
+      "y": 90
+    },
+    "facing=south,open=false": {
+      "model": "jugcraft:block/home/cream_kitchen_drawers",
+      "y": 180
+    },
+    "facing=south,open=true": {
+      "model": "jugcraft:block/home/cream_kitchen_drawers_open",
+      "y": 180
+    },
+    "facing=west,open=false": {
+      "model": "jugcraft:block/home/cream_kitchen_drawers",
+      "y": 270
+    },
+    "facing=west,open=true": {
+      "model": "jugcraft:block/home/cream_kitchen_drawers_open",
+      "y": 270
+    }
+  }
+}

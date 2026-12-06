@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:spyglass",
+    "minecraft:prismarine_crystals",
+    "minecraft:copper_ingot"
+  ],
+  "result": {
+    "id": "jugcraft:dome_objective",
+    "count": 1
+  }
+}

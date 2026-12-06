@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:leather",
+    "minecraft:copper_ingot",
+    "minecraft:oak_slab"
+  ],
+  "result": {
+    "id": "jugcraft:works_pulley",
+    "count": 1
+  }
+}

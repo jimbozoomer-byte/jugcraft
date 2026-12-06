@@ -106,16 +106,67 @@ public class EncyclopediaRoutesScreen extends Screen {
 
     private static Component ui(String key, Object... args) { return ComposerScreen.ui(key, args); }
     public int route() { return route; }
-    public void showRoute(int index) { route = index; cursor = 0; milestones = true; map = false; directory = null; rebuildWidgets(); }
+    public void showRoute(int index) { clearTrail(); route = index; cursor = 0; milestones = true; map = false; directory = null; rebuildWidgets(); }
     /** Shows the route's Map tab (tests and the keyboard use it too). */
-    public void showMap(int index) { route = index; cursor = -1; map = true; directory = null; rebuildWidgets(); }
+    public void showMap(int index) { clearTrail(); route = index; cursor = -1; map = true; directory = null; rebuildWidgets(); }
+    void openStep(String id,String node) {
+        for (int i=0;i<routes.size();i++) if (routes.get(i).id().equals(id)) {
+            showMap(i);
+            for (int j=0;j<steps.size();j++) if (steps.get(j).id().equals(node)) {
+                selectStep(j);
+                return;
+            }
+        }
+    }
     public boolean mapShown() { return route >= 0 && map; }
     /** The Map tab's tiles, in the route's order (tests read their bounds). */
     public List<? extends Button> mapNodes() { return List.copyOf(nodes); }
     /** The selected step's id on the Map tab, or "". */
     public String selectedStep() { return map && cursor >= 0 && cursor < steps.size() ? steps.get(cursor).id() : ""; }
     /** Selects the Map tab's {@code index}-th step. */
-    public void selectStep(int index) { cursor = index; rebuildWidgets(); }
+    private record Visit(int cursor,boolean trace,double left,double right) {}
+    private final java.util.Deque<Visit> previous=new java.util.ArrayDeque<>(), forward=new java.util.ArrayDeque<>();
+    private boolean trace;
+    private Visit restore;
+    private int detailStep=-2;
+    private final List<GuideProjects.Project> projects=GuideProjects.load();
+    private void clearTrail(){
+        previous.clear();forward.clear();trace=false;restore=null;detailStep=-2;
+    }
+    private Visit position(){
+        return new Visit(cursor,trace,directory==null?0:directory.scrollAmount(),details==null?0:details.scrollAmount());
+    }
+    private void travel(java.util.Deque<Visit> from,java.util.Deque<Visit> to){
+        if(from.isEmpty())return;
+        to.push(position());
+        restore=from.pop();
+        cursor=restore.cursor();trace=restore.trace();
+        rebuildWidgets();
+        restore=null;
+    }
+    public void selectStep(int index) { visit(index,false,true); }
+    private void visit(int index,boolean branch,boolean center){
+        if(index<0 || index>=steps.size())return;
+        if(cursor!=index || trace!=branch){
+            previous.push(position());
+            if(previous.size()>64)previous.removeLast();
+            forward.clear();
+        }
+        boolean changedMode=trace!=branch;
+        cursor=index;trace=branch;detailStep=-2;
+        if(changedMode)directory=null;
+        rebuildWidgets();
+        if(!trace && (center || changedMode)) {
+            var node=nodes.get(index);
+            directory.setScrollAmount(directory.scrollAmount()+node.getY()-directory.getY()-directory.getHeight()/2.0+12);
+            directory.setFocused(node);setFocused(directory);
+        }
+    }
+    private int detailLink(int y,String name,String hint,String icon,Runnable action){
+        details.add(new BookArt.Tab(left+panelWidth/2+16,0,pageWidth-8,21,Component.literal(name),
+                Component.literal(hint),icon,false,false,unused->action.run()),y);
+        return y+24;
+    }
     private void showHome() { route = -1; directory = null; rebuildWidgets(); }
     @Override public void onClose() { minecraft.gui.setScreen(parent); }
     @Override public boolean isPauseScreen() { return false; }
@@ -123,7 +174,9 @@ public class EncyclopediaRoutesScreen extends Screen {
         panelWidth = Math.min(700, width - 20); panelHeight = Math.min(410, height - 18);
         left = (width - panelWidth) / 2; top = (height - panelHeight) / 2; pageWidth = panelWidth / 2 - 34;
         codexLoaded = BookDataManager.get().getBook(CODEX) != null;
-        tab(left + 18, top + panelHeight - 29, Math.min(100, pageWidth), 18, ui("contents"), "", false, this::onClose);
+        boolean fromProject=parent instanceof ProjectScreen;
+        int backWidth=Math.min(100,(pageWidth-3)/2);
+        tab(left + 18, top + panelHeight - 39, backWidth, 18, fromProject?Component.literal("Back"):ui("contents"), "", false, this::onClose);
         if (route < 0 || route >= routes.size()) {
             route = -1;
             for (int i = 0; i < routes.size(); i++) {
@@ -135,6 +188,16 @@ public class EncyclopediaRoutesScreen extends Screen {
             return;
         }
         Route shown = routes.get(route);
+        if (!fromProject) tab(left+21+backWidth,top+panelHeight-39,pageWidth-backWidth-3,18,
+                Component.literal("Projects"),"",false,()->minecraft.gui.setScreen(new ProjectScreen(this,shown.id(),"")));
+        if (shown.id().equals("technology")) {
+            int ax = left + panelWidth / 2 + 15;
+            int half = (pageWidth - 3) / 2;
+            tab(ax + half + 3, top + panelHeight - 39, half, 18, Component.literal(pageWidth<200?"Lines":"Factory lines"),
+                    pageWidth<200?"":"jugcraft:metal_press", false, () -> minecraft.gui.setScreen(new FactoryScreen(null, null, () -> minecraft.gui.setScreen(this))));
+            tab(ax, top + panelHeight - 39, half, 18, Component.literal(pageWidth<200?"Builds":"First builds"),
+                    pageWidth<200?"":"jugcraft:coal_generator", false, () -> minecraft.gui.setScreen(new FirstBuildsScreen(this)));
+        }
         // Three tabs sharing the page's width, each as wide as its label where they fit.
         Component[] labels = {ui("book.chapters"), ui("book.progression"), ui("book.route_map")};
         int[] widths = new int[labels.length];
@@ -148,14 +211,14 @@ public class EncyclopediaRoutesScreen extends Screen {
             boolean selected = i == 2 ? map : !map && milestones == (i == 1);
             Component hint = i == 2 ? ui("book.route_map.hint") : Component.empty();
             addRenderableWidget(new BookArt.Tab(tx, top + 42, w, 20, labels[i], hint, "", selected, false, unused -> {
-                map = mode == 2; milestones = mode == 1; cursor = -1; directory = null; rebuildWidgets();
-            }));
+                clearTrail(); map = mode == 2; milestones = mode == 1; cursor = -1; directory = null; rebuildWidgets();
+            }).narrow(i==1?"Steps":labels[i].getString()));
             tx += w + 2;
         }
         if (map) { initMap(shown); return; }
         mapped = null; steps = List.of(); nodes.clear();
         double scroll = directory == null ? 0 : directory.scrollAmount();
-        directory = addRenderableWidget(new ComposerScroll(minecraft, left + 18, top + 68, pageWidth + 4, panelHeight - 109, unused -> {}));
+        directory = addRenderableWidget(new ComposerScroll(minecraft, left + 18, top + 68, pageWidth + 4, panelHeight - 114, unused -> {}));
         entries = milestones ? shown.milestones() : shown.chapters();
         entryButtons.clear();
         int cy = 0;
@@ -167,7 +230,7 @@ public class EncyclopediaRoutesScreen extends Screen {
         }
         directory.arrange(scroll);
         int rx = left + panelWidth / 2 + 15;
-        details = addRenderableWidget(new ComposerScroll(minecraft, rx, top + 82, pageWidth + 3, panelHeight - 140, unused -> {}));
+        details = addRenderableWidget(new ComposerScroll(minecraft, rx, top + 82, pageWidth + 3, panelHeight - 148, unused -> {}));
         int dy = 0;
         if (cursor < 0 || cursor >= entries.size()) {
             dy = paragraph(dy, ui("book.choose_topic"));
@@ -177,7 +240,7 @@ public class EncyclopediaRoutesScreen extends Screen {
             dy = paragraph(dy, Component.literal(entry.title()).withColor(BookArt.INK & 0xFFFFFF));
             if (!entry.text().isBlank()) dy = paragraph(dy + 7, Component.literal(entry.text()));
             dy = paragraph(dy + 10, entry.link().describe());
-            Button read = tab(rx, top + panelHeight - 51, pageWidth, 20, ui("book.read"), "", true, () -> follow(entry.link()));
+            Button read = tab(rx, top + panelHeight - 61, pageWidth, 20, ui("book.read"), "", true, () -> follow(entry.link()));
             read.active = available(entry.link());
             if (!read.active) paragraph(dy + 6, Component.translatable("screen.jugcraft.routes.unavailable"));
         }
@@ -189,11 +252,14 @@ public class EncyclopediaRoutesScreen extends Screen {
         steps = mapped == null ? List.of() : mapped.steps();
         entries = List.of(); entryButtons.clear(); nodes.clear();
         if (cursor >= steps.size()) cursor = -1;
-        double scroll = directory == null ? 0 : directory.scrollAmount();
+        double scroll = restore!=null?restore.left():directory==null?0:directory.scrollAmount();
+        boolean keepScroll=detailStep==cursor && details!=null;
+        double rightScroll = restore!=null?restore.right():detailStep==cursor && details!=null?details.scrollAmount():0;
+        detailStep=cursor;
         int mapX = left + 22, mapWidth = pageWidth - 14;
-        directory = addRenderableWidget(new ComposerScroll(minecraft, left + 18, top + 68, pageWidth + 4, panelHeight - 109, unused -> {}));
+        directory = addRenderableWidget(new ComposerScroll(minecraft, left + 18, top + 68, pageWidth + 4, panelHeight - 114, unused -> {}));
         int rx = left + panelWidth / 2 + 15;
-        details = addRenderableWidget(new ComposerScroll(minecraft, rx, top + 82, pageWidth + 3, panelHeight - 140, unused -> {}));
+        details = addRenderableWidget(new ComposerScroll(minecraft, rx, top + 82, pageWidth + 3, panelHeight - 148, unused -> {}));
         if (mapped == null) {
             paragraph(0, Component.translatable("screen.jugcraft.routes.missing"));
             directory.arrange(0); details.arrange(0);
@@ -205,31 +271,60 @@ public class EncyclopediaRoutesScreen extends Screen {
             ProgressionRoutes.Step step = steps.get(i);
             EncyclopediaRouteMap.Place place = layout.places().get(i);
             nodes.add(new EncyclopediaRouteMap.Node(mapX + place.dx(), step, cursor == i, mapped.accent(), role(step),
-                unused -> { cursor = at; rebuildWidgets(); }));
+                unused -> visit(at,false,false)));
         }
         // The headings and lines first, so the tiles are drawn over them.
-        directory.add(new EncyclopediaRouteMap.Canvas(mapX, mapWidth, font, mapped, layout, List.copyOf(nodes), cursor), 0);
-        for (int i = 0; i < nodes.size(); i++) directory.add(nodes.get(i), layout.places().get(i).dy());
-        directory.arrange(scroll);
+        String toggle=trace?"Full map":"Trace";
+        tab(rx,top+45,23,21,Component.literal("<"),"",false,()->travel(previous,forward)).active=!previous.isEmpty();
+        tab(rx+pageWidth-23,top+45,23,21,Component.literal(">"),"",false,()->travel(forward,previous)).active=!forward.isEmpty();
+        var focus=tab(rx+26,top+45,pageWidth-52,21,Component.literal(toggle),"",trace,()->visit(cursor,!trace,true));
+        focus.active=cursor>=0;
+        focus.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(cursor<0?"Choose a step first":
+                trace?"Return to this step on the full map":"Follow inputs, other routes and later uses")));
+        if(trace && cursor>=0){
+            new RouteTrace(directory,pageWidth-8,s->visit(steps.indexOf(s),s!=steps.get(cursor),true)).draw(mapped,steps.get(cursor));
+            if(restore!=null || keepScroll)directory.setScrollAmount(scroll);
+        }else{
+            directory.add(new EncyclopediaRouteMap.Canvas(mapX, mapWidth, font, mapped, layout, List.copyOf(nodes), cursor), 0);
+            for (int i = 0; i < nodes.size(); i++) directory.add(nodes.get(i), layout.places().get(i).dy());
+            directory.arrange(scroll);
+        }
         int dy = 0;
         if (cursor < 0) {
             dy = paragraph(dy, ui("book.map.choose"));
+            dy = paragraph(dy + 2, Component.literal("Choose a step and press Trace to follow its sources and uses. Jump to a chapter below."));
+            for(var group:mapped.groups()) if(!group.steps().isEmpty()){
+                var start=group.steps().getFirst();
+                dy=detailLink(dy,group.title(),group.text(),start.item().toString(),()->selectStep(steps.indexOf(start)));
+            }
             dy = paragraph(dy + 5, ui("book.map.legend"));
             for (String text : mapped.summary()) dy = paragraph(dy + 5, Component.literal(text));
-            details.arrange(0);
+            details.arrange(rightScroll);
             return;
         }
         ProgressionRoutes.Step step = steps.get(cursor);
         dy = paragraph(dy, EncyclopediaRouteMap.name(step).copy().withColor(BookArt.INK & 0xFFFFFF));
-        dy = paragraph(dy + 2, role(step));
+        dy = paragraph(dy + 2, role(step).copy().append(step.milestone()?"":" in this example"));
+        var availableRows=pageRows(mapped.page());
+        if(availableRows!=null){
+            var here=stepRows(availableRows,cursor);
+            if(!here.isEmpty() && here.getFirst().stateOf()==EncyclopediaPayload.StepState.BLOCKED)
+                dy=paragraph(dy+2,ui("book.map.not_here"));
+        }
         if (!step.milestone()) {
             Station station = station(step);
             if (station != null) dy = paragraph(dy + 4, ui("book.map.method." + step.method()).copy().append(" ").append(station.name()));
         }
         if (!step.inputs().isEmpty()) {
             dy = paragraph(dy + 4, ui("book.map.needs"));
-            dy = stacks(dy, step.inputs());
-            for (ProgressionRoutes.Part part : step.inputs()) dy = paragraph(dy, source(part));
+            for (var part : step.inputs()) {
+                var prior=part.fromRoute()?mapped.step(part.fromStep()):null;
+                String label=part.count()+" × "+itemName(part.item()).getString();
+                if(prior!=null)dy=detailLink(dy,label,"Trace "+EncyclopediaRouteMap.name(prior).getString(),part.item().toString(),
+                        ()->visit(steps.indexOf(prior),true,true));
+                else dy=detailLink(dy,label,source(part).getString()+"\nLook up learned recipes",part.item().toString(),
+                        ()->minecraft.gui.setScreen(new BuildListScreen(this,ProgressionRoutes.item(part.item()),part.count())));
+            }
         }
         if (!step.outputs().isEmpty()) {
             dy = paragraph(dy + 4, ui("book.map.makes"));
@@ -254,14 +349,25 @@ public class EncyclopediaRoutesScreen extends Screen {
             dy = paragraph(dy + 4, ui("book.map.alternatives", ways));
         }
         if (!step.advice().isBlank()) dy = paragraph(dy + 4, Component.literal(step.advice()));
+        if(!step.milestone()){
+            dy=detailLink(dy+3,"Plan supplies","Look up learned recipes for "+itemName(step.item()).getString(),step.item().toString(),
+                    ()->minecraft.gui.setScreen(new BuildListScreen(this,ProgressionRoutes.item(step.item()),1)));
+            for(var p:projects)if(p.route().equals(mapped.id()) && p.steps().stream().anyMatch(s->s.item().equals(step.item().toString())))
+                dy=detailLink(dy,p.title(),"Open the project",p.icon(),()->minecraft.gui.setScreen(
+                        parent instanceof ProjectScreen old && old.showing(p.id())?old:new ProjectScreen(this,p.route(),p.id())));
+        }
+        for(var group:mapped.groups())if(group.steps().contains(step) && !group.text().isBlank()){
+            dy=paragraph(dy+4,Component.literal(group.title()));
+            dy=paragraph(dy,Component.literal(group.text()));
+        }
         dy = live(dy + 6, cursor);
-        details.arrange(0);
+        details.arrange(rightScroll);
         int half = (pageWidth - 3) / 2;
         Link link = link(step.entry());
-        Button open = tab(rx, top + panelHeight - 51, half, 20, ui("book.open_entry"), "", true, () -> follow(link));
+        Button open = tab(rx, top + panelHeight - 61, half, 20, ui("book.open_entry"), "", true, () -> follow(link));
         open.active = available(link);
         int at = cursor;
-        Button recipe = tab(rx + half + 3, top + panelHeight - 51, pageWidth - half - 3, 20, ui("book.recipe_page"), "", false,
+        Button recipe = tab(rx + half + 3, top + panelHeight - 61, pageWidth - half - 3, 20, ui("book.recipe_page"), "", false,
             () -> openLiveRecipe(at));
         recipe.active = !step.milestone() && pageRows(mapped.page()) != null;
     }
@@ -305,7 +411,7 @@ public class EncyclopediaRoutesScreen extends Screen {
         if (rows == null) return paragraph(y, ui("book.map.waiting"));
         List<EncyclopediaPayload.Row> own = stepRows(rows, step);
         if (own.isEmpty()) return y;
-        if (own.getFirst().stateOf() == EncyclopediaPayload.StepState.BLOCKED) return paragraph(y, ui("book.map.not_here"));
+        if (own.getFirst().stateOf() == EncyclopediaPayload.StepState.BLOCKED) return y;
         for (EncyclopediaPayload.Row row : own) {
             if (row.grid().isPresent()) {
                 y = paragraph(y, ui("book.map.live"));
@@ -368,7 +474,9 @@ public class EncyclopediaRoutesScreen extends Screen {
         return y + widget.getHeight() + 3;
     }
     private Button tab(int x, int y, int w, int h, Component label, String icon, boolean selected, Runnable action) {
-        return addRenderableWidget(new BookArt.Tab(x, y, w, h, label, Component.empty(), icon, selected, false, unused -> action.run()));
+        String brief=label.equals(ui("book.open_entry"))?"Entry":label.equals(ui("book.recipe_page"))?"Recipe":
+                label.equals(ui("contents"))?"Book":label.getString().equals("Projects")?"Plans":label.getString();
+        return addRenderableWidget(new BookArt.Tab(x, y, w, h, label, Component.empty(), icon, selected, false, unused -> action.run()).narrow(brief));
     }
 	private boolean available(Link link) {
 		return !link.type().equals("codex") || codexLoaded;
@@ -399,14 +507,15 @@ public class EncyclopediaRoutesScreen extends Screen {
             return true;
         }
         if (route < 0) return super.keyPressed(event);
+        if (map && (event.input()==InputConstants.KEY_LEFT || trace && event.input()==InputConstants.KEY_BACKSPACE) && !previous.isEmpty()){travel(previous,forward);return true;}
+        if (map && event.input()==InputConstants.KEY_RIGHT && !forward.isEmpty()){travel(forward,previous);return true;}
         if (event.input() == InputConstants.KEY_BACKSPACE) { showHome(); return true; }
         if (map) {
+            if (trace) return super.keyPressed(event);
             if (event.input() == InputConstants.KEY_DOWN || event.input() == InputConstants.KEY_UP) {
                 if (!steps.isEmpty()) {
                     int step = event.input() == InputConstants.KEY_DOWN ? 1 : -1;
-                    cursor = cursor < 0 ? (step > 0 ? 0 : steps.size() - 1) : Math.floorMod(cursor + step, steps.size());
-                    rebuildWidgets();
-                    if (cursor < nodes.size()) { directory.setFocused(nodes.get(cursor)); setFocused(directory); }
+                    selectStep(cursor < 0 ? (step > 0 ? 0 : steps.size() - 1) : Math.floorMod(cursor + step, steps.size()));
                 }
                 return true;
             }
@@ -429,12 +538,13 @@ public class EncyclopediaRoutesScreen extends Screen {
     @Override public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
         g.fill(0, 0, width, height, 0xB20C1118); BookArt.book(g, left, top, panelWidth, panelHeight);
         String title = route < 0 ? ui("book.guides").getString() : routes.get(route).title();
+        if(route>=0 && pageWidth<150)title=routes.get(route).id().equals("technology")?"Technology":"Magic";
         g.text(font, BookArt.fit(font, title, pageWidth), left + 20, top + 21, BookArt.INK, false);
         BookArt.rule(g, left + 20, top + 36, pageWidth - 4);
         int rx = left + panelWidth / 2 + 15;
         g.text(font, ui("book.field_notes"), rx, top + 21, BookArt.INK, false);
         BookArt.rule(g, rx, top + 36, pageWidth - 4);
-        if (route >= 0) {
+        if (route >= 0 && !map) {
             String icon = map ? (cursor >= 0 && cursor < steps.size() ? steps.get(cursor).item().toString() : routes.get(route).icon())
                 : cursor >= 0 && cursor < entries.size() ? entries.get(cursor).icon() : routes.get(route).icon();
             int cx = rx + pageWidth / 2;

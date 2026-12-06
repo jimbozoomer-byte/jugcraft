@@ -84,6 +84,7 @@ public final class Sky {
 	public static final String SOURCE = "jugcraft:attunement";
 
 	public static Block OBSERVATORY;
+	public static Block STAR_MANGER;
 	public static Item ASTROLABE;
 	public static BlockEntityType<ObservatoryBlockEntity> OBSERVATORY_ENTITY;
 	/** The Astral Resonance an astrolabe carries. */
@@ -110,6 +111,11 @@ public final class Sky {
 		RESONANT = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, Jugcraft.id("resonant"),
 				DataComponentType.<Unit>builder().persistent(MapCodec.unitCodec(Unit.INSTANCE)).networkSynchronized(Unit.STREAM_CODEC).build());
 		ATTUNEMENT = AttachmentRegistry.<Attunement>builder().persistent(Saved.versioned("celestial_attunement", ATTUNEMENT_CODEC)).buildAndRegister(Jugcraft.id("celestial_attunement"));
+		StarManger.registerClaims();
+		STAR_MANGER = block("star_manger", StarManger::new, BlockBehaviour.Properties.of().strength(2.0F)
+				.sound(SoundType.WOOD).noOcclusion().pushReaction(PushReaction.IMMOVEABLE));
+		Item manger = item("star_manger", properties -> new SkyItem(STAR_MANGER, properties), new Item.Properties().useBlockDescriptionPrefix());
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(output -> output.accept(manger));
 		OBSERVATORY = block("observatory", ObservatoryBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.GOLD)
 				.strength(2.5F, 6.0F).sound(SoundType.COPPER).requiresCorrectToolForDrops().noOcclusion().pushReaction(PushReaction.IMMOVEABLE));
 		Item observatory = item("observatory", properties -> new SkyItem(OBSERVATORY, properties), new Item.Properties().useBlockDescriptionPrefix());

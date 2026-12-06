@@ -13,6 +13,7 @@ import net.minecraft.world.item.Items;
 import io.github.jimbozoomer.jugcraft.agriculture.BroomRackBlock;
 import io.github.jimbozoomer.jugcraft.agriculture.CuriosityCabinetBlock;
 import io.github.jimbozoomer.jugcraft.agriculture.FoodDisplay;
+import io.github.jimbozoomer.jugcraft.agriculture.MarketDisplay;
 import io.github.jimbozoomer.jugcraft.agriculture.FoodDisplayBlock;
 import io.github.jimbozoomer.jugcraft.agriculture.ShowcaseBlockEntity;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -50,7 +51,7 @@ public class ShowcaseRenderer implements BlockEntityRenderer<ShowcaseBlockEntity
 	private static final float[][] HINGES = {{1.5F, 2.8F}, {14.5F, 2.8F}};
 	private static final float DOOR_SWING = 105.0F;
 	private final ItemModelResolver itemModels;
-	private final Map<Identifier, ItemStack> platedCookies = new HashMap<>();
+	private final Map<Identifier, ItemStack> displayModels = new HashMap<>();
 
 	public static final class State extends BlockEntityRenderState {
 		final ItemStackRenderState[] things = new ItemStackRenderState[CuriosityCabinetBlock.PLACES];
@@ -93,10 +94,10 @@ public class ShowcaseRenderer implements BlockEntityRenderer<ShowcaseBlockEntity
 		for (int i = 0; i < state.places; i++) {
 			ItemStack shown = showcase.get(i);
 			ItemDisplayContext context = ItemDisplayContext.FIXED;
-			if (state.block instanceof CookiePlateBlock && !shown.isEmpty()) {
-				var model = CookiePlateBlock.cookieModel(shown);
+			if ((state.block instanceof CookiePlateBlock || state.block instanceof MarketDisplay) && !shown.isEmpty()) {
+				var model = state.block instanceof MarketDisplay market ? market.visual(shown) : CookiePlateBlock.cookieModel(shown);
 				if (model != null) {
-					shown = platedCookies.computeIfAbsent(model, id -> {
+					shown = displayModels.computeIfAbsent(model, id -> {
 						ItemStack visual = new ItemStack(Items.COOKIE);
 						visual.set(DataComponents.ITEM_MODEL, id);
 						return visual;
@@ -146,6 +147,16 @@ public class ShowcaseRenderer implements BlockEntityRenderer<ShowcaseBlockEntity
 				pose.pushPose();
 				pose.translate(CookiePlateBlock.x(i, state.withMilk) / 16, 0.5F + 1.5F / 16, CookiePlateBlock.z(i, state.withMilk) / 16);
 				pose.rotateDegrees(Axis.YP, 90.0F * i);
+				state.things[i].submit(pose, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+				pose.popPose();
+			}
+		} else if (state.block instanceof MarketDisplay market) {
+			for (int i = 0; i < state.places; i++) {
+				if (state.things[i].isEmpty()) continue;
+				float scale = market.flowers() ? 1 : .46F;
+				pose.pushPose();
+				pose.translate(market.x(i) / 16, market.y(i) / 16 + scale * .5F, market.z(i) / 16);
+				pose.scale(scale, scale, scale);
 				state.things[i].submit(pose, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
 				pose.popPose();
 			}

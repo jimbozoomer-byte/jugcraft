@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "top": "jugcraft:block/home/citadel_basalt",
+    "bottom": "jugcraft:block/home/citadel_basalt",
+    "side": "jugcraft:block/home/citadel_basalt"
+  }
+}

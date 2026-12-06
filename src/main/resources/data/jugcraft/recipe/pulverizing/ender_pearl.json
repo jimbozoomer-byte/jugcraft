@@ -1,0 +1,15 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:pulverizing",
+  "ingredient": "minecraft:ender_pearl",
+  "result": {
+    "id": "jugcraft:jimta_ender_dust",
+    "count": 1
+  },
+  "time": 100
+}

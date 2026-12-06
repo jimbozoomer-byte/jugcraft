@@ -28,6 +28,7 @@ public final class MachineRecipes {
 	}
 
 	public static void register() {
+		FactoryNetwork.register();
 		ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((server, resources, success) -> clearCache());
 		ServerLifecycleEvents.SERVER_STARTED.register(server -> clearCache());
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> clearCache());
@@ -35,6 +36,7 @@ public final class MachineRecipes {
 
 	private static synchronized void clearCache() {
 		MULTI_CACHE.clear();
+		FactoryNetwork.invalidate();
 		MachineCompanionPort.clearCatalog();
         local.peepo.VanillaCompanionPort.clearCatalog();
 	}

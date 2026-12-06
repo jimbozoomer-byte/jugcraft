@@ -1,0 +1,78 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "lamp": "jugcraft:block/coquette_lamp",
+    "particle": "jugcraft:block/home/cream"
+  },
+  "elements": [
+    {
+      "from": [
+        5.53,
+        1.51,
+        5.53
+      ],
+      "to": [
+        10.47,
+        8.0,
+        10.47
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lamp",
+          "uv": [
+            5.53,
+            8.0,
+            10.47,
+            14.49
+          ]
+        },
+        "south": {
+          "texture": "#lamp",
+          "uv": [
+            5.53,
+            8.0,
+            10.47,
+            14.49
+          ]
+        },
+        "west": {
+          "texture": "#lamp",
+          "uv": [
+            5.53,
+            8.0,
+            10.47,
+            14.49
+          ]
+        },
+        "east": {
+          "texture": "#lamp",
+          "uv": [
+            5.53,
+            8.0,
+            10.47,
+            14.49
+          ]
+        },
+        "up": {
+          "texture": "#lamp",
+          "uv": [
+            5.53,
+            5.53,
+            10.47,
+            10.47
+          ]
+        },
+        "down": {
+          "texture": "#lamp",
+          "uv": [
+            5.53,
+            5.53,
+            10.47,
+            10.47
+          ]
+        }
+      },
+      "light_emission": 15
+    }
+  ]
+}

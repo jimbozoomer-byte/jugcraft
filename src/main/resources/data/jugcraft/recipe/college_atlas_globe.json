@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:blue_dye",
+    "minecraft:green_dye",
+    "minecraft:clay_ball",
+    "minecraft:gold_nugget",
+    "minecraft:spruce_slab"
+  ],
+  "result": {
+    "id": "jugcraft:college_atlas_globe",
+    "count": 1
+  }
+}

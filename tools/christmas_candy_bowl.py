@@ -111,6 +111,30 @@ def bonbon(x, y, z, color, angle=0):
     return pieces
 
 
+def flat_cane(x, floor, end):
+    parts = cane(x, 0, 0, 0)
+    for e in parts:
+        lo, hi = e["from"], e["to"]
+        e["from"] = [lo[0], floor + 1 - hi[2], end + lo[1]]
+        e["to"] = [hi[0], floor + 1 - lo[2], end + hi[1]]
+        old_faces = dict(e["faces"])
+        for face, old in zip(("up", "down", "north", "south"), ("north", "south", "down", "up")):
+            e["faces"][face] = old_faces[old]
+    return parts
+
+
+def single_sweet(name, particle):
+    import cookie_plate_art as cups
+    pieces = cups.tea_saucer()
+    if name == PINWHEEL:
+        pieces.extend(mint(8, cups.FLOOR, 8))
+    else:
+        assert name in CANES
+        pieces.extend(flat_cane(6.28, cups.FLOOR, 5.2))
+    return cups.finished(pieces, {**cups.DISH_TEXTURES, "sugar":"jugcraft:block/" + SUGAR,
+                                  "particle":particle, "dish":particle})
+
+
 def candy_pile(mask, fill):
     # Stage 1 sits on the bowl floor. Stages 2 and 3 build real layers beneath the visible pieces.
     parts = []
@@ -127,15 +151,7 @@ def candy_pile(mask, fill):
                 parts.extend(bonbon(x, floor, z, (index + layer) % 3, (0, 22.5, -22.5)[index]))
             else:
                 # Canes underneath lie on their side. Rotate all five pieces together around their shared pivot.
-                for e in cane(x - 1.6, 0, 0, 0):
-                    lo, hi = e["from"], e["to"]
-                    end = 5.1 + index * .4
-                    e["from"] = [lo[0], floor + 1 - hi[2], end + lo[1]]
-                    e["to"] = [hi[0], floor + 1 - lo[2], end + hi[1]]
-                    old_faces = dict(e["faces"])
-                    for face, old in zip(("up", "down", "north", "south"), ("north", "south", "down", "up")):
-                        e["faces"][face] = old_faces[old]
-                    parts.append(e)
+                parts.extend(flat_cane(x - 1.6, floor, 5.1 + index * .4))
     top = 1 + 1.1 * layers
     if mask & 2:
         parts.extend(cane(7.15 if mask == 2 else 7.7, top - (1.2 if layers else 0), 9.1, -22.5))

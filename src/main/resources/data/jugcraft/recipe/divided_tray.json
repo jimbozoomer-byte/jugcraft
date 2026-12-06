@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:clay_ball",
+    "minecraft:red_dye",
+    "minecraft:blue_dye",
+    "minecraft:white_dye"
+  ],
+  "result": {
+    "id": "jugcraft:divided_tray",
+    "count": 1
+  }
+}

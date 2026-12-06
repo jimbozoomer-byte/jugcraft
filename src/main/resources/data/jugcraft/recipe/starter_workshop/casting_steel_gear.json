@@ -1,0 +1,26 @@
+{
+  "type": "jugcraft:starter_working",
+  "station": 3,
+  "ingredients": [
+    {
+      "ingredient": "#c:ingots/steel",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "jugcraft:steel_gear",
+    "count": 1
+  },
+  "time": 160,
+  "heated": true,
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "tool": {
+    "id": "jugcraft:steel_gear_mould"
+  },
+  "high_heat": true
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "jugcraft:block/home/fall_basalt",
+    "top": "jugcraft:block/home/fall_basalt",
+    "side": "jugcraft:block/home/fall_basalt"
+  }
+}

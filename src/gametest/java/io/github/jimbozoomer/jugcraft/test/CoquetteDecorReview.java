@@ -168,11 +168,15 @@ public final class CoquetteDecorReview implements FabricClientGameTest {
     }
 
     private static void checkModels(ClientGameTestContext c) {
+        checkModels(c, DECORATIONS);
+    }
+
+    static void checkModels(ClientGameTestContext c, List<String> names) {
         c.runOnClient(mc -> {
             var models = mc.getModelManager().getBlockStateModelSet();
             var missing = mc.getAtlasManager().getAtlasOrThrow(AtlasIds.BLOCKS).missingSprite();
             int states = 0;
-            for (String name : DECORATIONS) {
+            for (String name : names) {
                 var id = Jugcraft.id("coquette_" + name);
                 var stack = new ItemStack(BuiltInRegistries.ITEM.getValue(id));
                 if (stack.isEmpty()) throw new AssertionError("Missing item " + id);
@@ -197,7 +201,7 @@ public final class CoquetteDecorReview implements FabricClientGameTest {
                     states++;
                 }
             }
-            System.out.println("COQUETTE_MODELS " + states + " block states, 40 item contexts");
+            System.out.println("COQUETTE_MODELS " + states + " block states, " + (2 * names.size()) + " item contexts");
         });
     }
 

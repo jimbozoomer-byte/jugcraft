@@ -130,6 +130,25 @@ public record Line(List<Integer> grades, Map<String, Integer> gifts, String sign
 		return new Line(grades, out, sign, generation);
 	}
 
+	/** Copy the stronger grade to its partner without touching other traits or birth history. */
+	public Line fixed(Trait trait) {
+		int[] out = array();
+		int i = trait.ordinal() * 2;
+		out[i] = out[i + 1] = Math.max(out[i], out[i + 1]);
+		return Line.of(out, gifts, sign, generation);
+	}
+
+	/** The manger can reveal an existing carrier. Birth under a comet has a separate rule. */
+	public Line reveal(EntityType<?> type) {
+		for (Gift gift : Gift.of(type)) {
+			if (copies(gift) != 1) continue;
+			Map<String, Integer> out = new LinkedHashMap<>(gifts);
+			out.put(gift.id, 2);
+			return new Line(grades, out, sign, generation);
+		}
+		return this;
+	}
+
 	int[] array() {
 		int[] out = new int[GRADES];
 		for (int i = 0; i < GRADES; i++) {

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/home/stable_reel"
+    },
+    "facing=east": {
+      "model": "jugcraft:block/home/stable_reel",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/home/stable_reel",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/home/stable_reel",
+      "y": 270
+    }
+  }
+}

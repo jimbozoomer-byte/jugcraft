@@ -78,6 +78,38 @@ def extend(root, edge, evidence, items):
         route(java + 'pharmacology/DreamStudyMenu.java',
               ['dream_study_plinth', 'dream_folio', 'study_canvas', doses], [reward],
               'complete_authorized_overworld_dream_lesson')
+    import reverie_workshop as workshop
+    for name in sorted(workshop.LABELS.keys()-workshop.RECIPES.keys()):
+        if name.endswith('_music_box'):
+            route(java+'pharmacology/DreamDuet.java',['dream_folio','study_canvas','reverie_duet_stand','psilocybin'],['reverie_'+name],'reverie_'+name)
+            continue
+        if name in workshop.tides.LABELS:
+            materials=(['reverie_'+k+'_mosaic' for k in workshop.tides.KIN] if name=='tide_crown'
+                       else ['minecraft:water_bucket','minecraft:'+workshop.tides.BASES[workshop.tides.KIN.index(name[:-7])].lower().replace(' ','_')])
+            route(java+'pharmacology/DreamWorkshop.java',['dream_folio','study_canvas','reverie_tide_basin','psilocybin',*materials],['reverie_'+name],'reverie_'+name)
+            continue
+        if name.endswith('_silk'):
+            pieces=['reverie_'+p+'_puppet' for p in name.split('_')[:3]]
+            route(java+'pharmacology/DreamWorkshop.java',['dream_folio','study_canvas','reverie_shadow_theatre','psilocybin',*pieces],['reverie_'+name],'reverie_'+name)
+            continue
+        station,vision=('folding_loom','lsd') if name=='folded_weave' else ('sky_prism','mescaline') if name.endswith('_lantern') else ('listening_stump','psilocybin')
+        route(java+'pharmacology/DreamWorkshop.java',['dream_folio','study_canvas','reverie_'+station,vision],['reverie_'+name],'reverie_'+name)
+    import meridian_data as meridian
+    visit = ['meridian_dial', 'dmt']
+    merchant = java + 'clockwork/ClockworkElf.java'
+    press = java + 'clockwork/MeridianPress.java'
+    for i,box in enumerate(meridian.glass.BOXES):
+        route(java+'clockwork/Hours.java', visit, ['meridian_'+box], 'solve_hour_'+box)
+        for material,tile in [('enamel',list(meridian.glass.TILES)[2*i]),('ivory_brick',list(meridian.glass.TILES)[2*i+1])]:
+            route(press,['meridian_gear_press','meridian_'+material,'meridian_'+box],['meridian_'+tile],'press_'+tile)
+    route(merchant, visit + ['oneiric_imprint','minecraft:gold_ingot'], ['meridian_bearing'], 'meridian_bearings')
+    for k in sorted(meridian.art.TILES.keys() - meridian.art.PANELS.keys()):
+        route(merchant, visit + ['minecraft:amethyst_shard'], ['meridian_'+k], 'meridian_tiles_'+k)
+    for k in sorted(meridian.art.PROPS.keys() - meridian.RECIPES.keys()):
+        route(merchant, visit + ['minecraft:emerald'], ['meridian_'+k], 'meridian_gifts_'+k)
+    route(press, ['meridian_gear_press','lucid_imprint','pattern_imprint'], ['meridian_bearing'], 'press_bearing')
+    for k,study in [('dawn','lucid'),('tide','pattern'),('eclipse','oneiric')]:
+        route(press, ['meridian_gear_press','meridian_enamel',study+'_imprint'], ['meridian_'+k+'_frieze'], 'press_'+k)
     route('tools/agriculture.py:CIDER', ['cider_press', 'minecraft:apple', 'minecraft:glass_bottle'], ['sweet_cider', 'apple_pomace'], 'cider_press')
     route('tools/agriculture.py:CIDER', ['cider_barrel', 'sweet_cider'], ['sparkling_cider', 'aged_cider'], 'fermentation')
     for base, products in ag.CANDY['makes'].items():

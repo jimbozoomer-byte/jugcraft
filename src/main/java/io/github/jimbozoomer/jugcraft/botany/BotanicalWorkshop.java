@@ -269,7 +269,7 @@ public final class BotanicalWorkshop extends BlockEntity implements WorldlyConta
     private boolean terraBase(ServerLevel s){
         for(int x=-1;x<=1;x++)for(int z=-1;z<=1;z++){
             var p=worldPosition.offset(x,-1,z);if(!s.hasChunkAt(p))return false;var state=s.getBlockState(p);
-            if((Math.abs(x)+Math.abs(z))%2==0?!state.is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK,io.github.jimbozoomer.jugcraft.Jugcraft.id("jugtania_terra_plate_base"))):!state.is(Blocks.LAPIS_BLOCK))return false;
+            if(!io.github.jimbozoomer.jugcraft.guide.magic.MagicLayouts.lapis(x,z)?!state.is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK,io.github.jimbozoomer.jugcraft.Jugcraft.id("jugtania_terra_plate_base"))):!state.is(Blocks.LAPIS_BLOCK))return false;
         }return true;
     }
     private void daisy(ServerLevel s,ServerPlayer actor){
@@ -279,7 +279,7 @@ public final class BotanicalWorkshop extends BlockEntity implements WorldlyConta
             for(String type:List.of("pure_daisy","state_copying_pure_daisy"))for(var recipe:JugtaniaRecipes.of(type))if(recipe.blockInput(old)){found=recipe;break;}
             if(found==null){daisyTime[i]=0;daisyState[i]=null;continue;}
             if(!old.equals(daisyState[i])||!found.id().equals(daisyRecipe[i])){daisyTime[i]=0;daisyState[i]=old;daisyRecipe[i]=found.id();}
-            daisyTime[i]+=20;setChanged();int duration=found.data().has("time")?Math.clamp(found.data().get("time").getAsInt()*8,20,24000):1200;
+            daisyTime[i]+=20;setChanged();int duration=found.daisyTicks();
             if(daisyTime[i]>=duration&&s.setBlock(p,found.blockOutput(old),3)){daisyTime[i]=0;s.sendParticles(ParticleTypes.HAPPY_VILLAGER,p.getX()+.5,p.getY()+1,p.getZ()+.5,5,.3,.2,.3,0);}
         }
     }

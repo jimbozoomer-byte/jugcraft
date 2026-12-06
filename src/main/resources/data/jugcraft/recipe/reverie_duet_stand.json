@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "PNP",
+    "S S"
+  ],
+  "key": {
+    "G": "minecraft:gold_nugget",
+    "P": "minecraft:paper",
+    "N": "minecraft:note_block",
+    "S": "minecraft:spruce_planks"
+  },
+  "result": {
+    "id": "jugcraft:reverie_duet_stand"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

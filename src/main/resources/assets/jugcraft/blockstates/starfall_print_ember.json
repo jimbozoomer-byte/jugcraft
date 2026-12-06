@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/home/starfall_print_ember",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "jugcraft:block/home/starfall_print_ember",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/home/starfall_print_ember",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/home/starfall_print_ember",
+      "y": 270
+    }
+  }
+}

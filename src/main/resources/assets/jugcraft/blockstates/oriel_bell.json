@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/home/oriel_bell"
+    },
+    "facing=east": {
+      "model": "jugcraft:block/home/oriel_bell",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/home/oriel_bell",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/home/oriel_bell",
+      "y": 270
+    }
+  }
+}

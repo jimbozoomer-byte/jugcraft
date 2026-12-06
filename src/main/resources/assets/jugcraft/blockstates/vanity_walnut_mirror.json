@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/vanity_walnut_mirror",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "jugcraft:block/vanity_walnut_mirror",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/vanity_walnut_mirror",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/vanity_walnut_mirror",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:iron_bars",
+    "minecraft:gravel",
+    "minecraft:raw_gold",
+    "minecraft:dark_oak_slab"
+  ],
+  "result": {
+    "id": "jugcraft:college_rock_sieve",
+    "count": 1
+  }
+}

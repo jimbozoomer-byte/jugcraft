@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "jugcraft:krampus_long_night_crown"
+    },
+    "frame": "challenge",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.jugcraft.long_night.crown.title"
+    },
+    "description": {
+      "translate": "advancements.jugcraft.long_night.crown.description"
+    }
+  },
+  "criteria": {
+    "crown": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:krampus_long_night_crown"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "jugcraft:long_night/houses",
+  "rewards": {
+    "experience": 300
+  }
+}

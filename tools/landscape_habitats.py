@@ -20,7 +20,7 @@ TAG = f"{MOD}:landscape_habitat"
 # The habitats Menagerie.habitat reads from these tags, and the ones it decides by its own rule (or never by biome).
 TAGGED = ("forest", "plains", "meadow", "mountain", "swamp", "jungle", "beach", "ocean", "deep_ocean", "river", "desert",
           "savanna", "badlands", "nether", "end")
-BY_RULE = ("storm", "cave", "snowy", "summoned", "mushroom")
+BY_RULE = ("storm", "cave", "snowy", "summoned", "mushroom", "reward")
 
 # What each kind holds, as vanilla's biomes of that kind do (forest and taiga are both "forest" to the menagerie). Arid
 # and magic land differ biome by biome (BIOMES); volcanic land and the coastal cliffs hold only the climate's creatures.

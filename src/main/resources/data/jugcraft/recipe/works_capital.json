@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:cut_copper",
+    "minecraft:blue_dye",
+    "minecraft:quartz_block"
+  ],
+  "result": {
+    "id": "jugcraft:works_capital",
+    "count": 4
+  }
+}

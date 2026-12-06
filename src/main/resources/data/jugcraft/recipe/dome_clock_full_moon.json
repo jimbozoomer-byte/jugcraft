@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:clock",
+    "minecraft:redstone",
+    "minecraft:copper_ingot",
+    "minecraft:white_dye"
+  ],
+  "result": {
+    "id": "jugcraft:dome_clock_full_moon",
+    "count": 1
+  }
+}

@@ -6,6 +6,8 @@ Owner: @jimbozoomer-byte.
 Tier: Discovery, with later optional connections to magical and technological agriculture.
 Role: a resident dark wizard, herbalist, and keeper of an unusual living flower collection.
 
+For the optional botany and sky lessons, crouch and speak with an empty hand. See [Vesper Garden](vesper-garden.md).
+
 ## Try this prototype
 
 Use Minecraft 26.3, Fabric Loader 0.19.3 and Fabric API 0.161.0+26.3, with this branch's built Jugcraft JAR. No added runtime dependency. Start with a backed-up test world.

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:iron_bars",
+    "minecraft:white_dye",
+    "minecraft:birch_slab"
+  ],
+  "result": {
+    "id": "jugcraft:white_loft_rail",
+    "count": 4
+  }
+}

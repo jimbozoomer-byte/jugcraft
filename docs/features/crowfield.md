@@ -179,3 +179,7 @@ Part 2, the Pumpkin King ([pumpkin-king.md](pumpkin-king.md)), adds:
 - his loot: the King's Ember, two new Arms VII trophies (the Hallowreap and the Crowbill, with the Fright boon), the Crowward Charm, the Pumpkin King's Crown, and the Witching Season's event loot during Halloween.
 
 The owner chose for the King's trophies to come with part 2, not as a part of their own.
+
+## Shared test field spacing
+
+OpenAI Codex (GPT-6). The full December suite intermittently failed the first unguarded wheat check. A lit scarecrow can reach twelve blocks across a test boundary. Give the raid, flock and guard fixtures the same sixteen blocks of separation as the flying test. Log crop age, protection and the pecking rule if the precondition fails again. This addresses a possible source of cross-test interference. The original failure did not log which condition failed. In-world rules are unchanged.

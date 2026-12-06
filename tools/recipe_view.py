@@ -40,12 +40,17 @@ def build():
         rows = []
         for recipe in recipes[key]:
             rows.append({
-                "in": [[ref, count] for ref, count in (recipe.get("inputs") or [[recipe["input"], 1]])],
+                "in": [[ref, count] for ref, count in (recipe.get("inputs") or [[recipe["input"], recipe.get("input_count", 1)]])],
                 "out": [recipe["output"], recipe["count"]],
                 "extra": [[item, count, chance] for item, count, chance, _ in recipe.get("byproducts", [])],
                 "ticks": recipe["ticks"],
             })
         machines.append({"block": f"{MOD}:{block}", "type": kind, "recipes": rows})
+    # Include independently generated Crusher jobs alongside their matching Pulverizer routes.
+    from machines import _other_crushing
+    crushing = next(m for m in machines if m["type"] == "crushing")
+    crushing["recipes"].extend({"in": [[r["input"], 1]], "out": [r["output"], r["count"]],
+                                "extra": [], "ticks": r["ticks"]} for r in _other_crushing())
     # These five native processors use the same MachineRecipe/JEI shape but
     # retain their owner-authored industrial recipe catalog.
     import jimtafacts_industry
@@ -90,7 +95,10 @@ def build():
             if index == 2:
                 retained = [len(inputs), len(inputs)+1]
                 inputs += [['jugcraft:basic_ceramic_lining',1],['jugcraft:ceramic_crucible',1]]
-            if r.get('high_heat'):
+            if index == 3:
+                retained += list(range(len(inputs),len(inputs)+3))
+                inputs += [['jugcraft:fired_fireclay_lining',1],['jugcraft:crucible_bellows',1],['jugcraft:bulk_steel_foundry',1]]
+            elif r.get('high_heat'):
                 retained += [len(inputs),len(inputs)+1]
                 inputs += [['jugcraft:crucible_heat_insert',1],['jugcraft:crucible_bellows',1]]
             rows.append(dict(items=inputs, fluids=[], fluid_results=[], results=[[r['result']['id'],r['result']['count']]],

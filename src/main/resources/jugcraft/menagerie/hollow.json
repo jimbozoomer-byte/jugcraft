@@ -1,0 +1,34 @@
+{
+  "species": [
+    {
+      "source": "aurora_hart",
+      "id": "mount_aurora_hart",
+      "name": "Aurora Hart",
+      "shape": "hart",
+      "movement": "land",
+      "habitat": "reward",
+      "mood": "neutral",
+      "width": 1.38,
+      "height": 2.22,
+      "health": 60,
+      "feed": "minecraft:golden_carrot",
+      "mount": true,
+      "model": "mount_aurora_hart",
+      "variants": [
+        {
+          "name": "polar",
+          "texture": "menagerie/mount/model/entity/aurora_hart",
+          "babyTexture": "menagerie/mount/model/entity/aurora_hart",
+          "weight": 1
+        }
+      ],
+      "clips": [
+        "animation.mount.idle",
+        "animation.mount.walk",
+        "animation.mount.sit"
+      ],
+      "armorTextures": {}
+    }
+  ],
+  "sounds": []
+}

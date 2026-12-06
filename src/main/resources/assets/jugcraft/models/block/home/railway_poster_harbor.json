@@ -1,0 +1,216 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "depot_green": "jugcraft:block/home/depot_green",
+    "depot_poster_harbor": "jugcraft:block/home/depot_poster_harbor",
+    "gilt": "jugcraft:block/home/gilt",
+    "walnut": "jugcraft:block/home/walnut",
+    "particle": "jugcraft:block/home/walnut"
+  },
+  "elements": [
+    {
+      "from": [
+        2.58,
+        0.37,
+        14.11
+      ],
+      "to": [
+        13.42,
+        15.63,
+        15.73
+      ],
+      "faces": {
+        "north": {
+          "texture": "#walnut",
+          "uv": [
+            2.58,
+            0.37,
+            13.42,
+            15.63
+          ]
+        },
+        "south": {
+          "texture": "#walnut",
+          "uv": [
+            2.58,
+            0.37,
+            13.42,
+            15.63
+          ]
+        },
+        "west": {
+          "texture": "#walnut",
+          "uv": [
+            14.11,
+            0.37,
+            15.73,
+            15.63
+          ]
+        },
+        "east": {
+          "texture": "#walnut",
+          "uv": [
+            0.27,
+            0.37,
+            1.89,
+            15.63
+          ]
+        },
+        "up": {
+          "texture": "#walnut",
+          "uv": [
+            2.58,
+            14.11,
+            13.42,
+            15.73
+          ]
+        },
+        "down": {
+          "texture": "#walnut",
+          "uv": [
+            2.58,
+            0.27,
+            13.42,
+            1.89
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3.01,
+        0.82,
+        13.935
+      ],
+      "to": [
+        12.99,
+        15.19,
+        14.145
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gilt",
+          "uv": [
+            3.01,
+            0.81,
+            12.99,
+            15.18
+          ]
+        },
+        "south": {
+          "texture": "#gilt",
+          "uv": [
+            3.01,
+            0.81,
+            12.99,
+            15.18
+          ]
+        },
+        "west": {
+          "texture": "#gilt",
+          "uv": [
+            13.935,
+            0.81,
+            14.145,
+            15.18
+          ]
+        },
+        "east": {
+          "texture": "#gilt",
+          "uv": [
+            1.855,
+            0.81,
+            2.065,
+            15.18
+          ]
+        },
+        "up": {
+          "texture": "#gilt",
+          "uv": [
+            3.01,
+            13.935,
+            12.99,
+            14.145
+          ]
+        },
+        "down": {
+          "texture": "#gilt",
+          "uv": [
+            3.01,
+            1.855,
+            12.99,
+            2.065
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3.27,
+        1.09,
+        13.765
+      ],
+      "to": [
+        12.73,
+        14.91,
+        13.975
+      ],
+      "faces": {
+        "north": {
+          "texture": "#depot_poster_harbor",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#depot_green",
+          "uv": [
+            3.27,
+            1.09,
+            12.73,
+            14.91
+          ]
+        },
+        "west": {
+          "texture": "#depot_green",
+          "uv": [
+            13.765,
+            1.09,
+            13.975,
+            14.91
+          ]
+        },
+        "east": {
+          "texture": "#depot_green",
+          "uv": [
+            2.025,
+            1.09,
+            2.235,
+            14.91
+          ]
+        },
+        "up": {
+          "texture": "#depot_green",
+          "uv": [
+            3.27,
+            13.765,
+            12.73,
+            13.975
+          ]
+        },
+        "down": {
+          "texture": "#depot_green",
+          "uv": [
+            3.27,
+            2.025,
+            12.73,
+            2.235
+          ]
+        }
+      }
+    }
+  ]
+}

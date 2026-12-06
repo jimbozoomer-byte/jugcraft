@@ -1,0 +1,282 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "honey": "jugcraft:block/home/honey",
+    "oak": "jugcraft:block/home/oak",
+    "particle": "jugcraft:block/home/honey"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        6.07,
+        0
+      ],
+      "to": [
+        16,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#honey",
+          "uv": [
+            0,
+            8,
+            16,
+            9.93
+          ]
+        },
+        "south": {
+          "texture": "#honey",
+          "uv": [
+            0,
+            8,
+            16,
+            9.93
+          ]
+        },
+        "west": {
+          "texture": "#honey",
+          "uv": [
+            0,
+            8,
+            8,
+            9.93
+          ]
+        },
+        "east": {
+          "texture": "#honey",
+          "uv": [
+            8,
+            8,
+            16,
+            9.93
+          ]
+        },
+        "up": {
+          "texture": "#honey",
+          "uv": [
+            0,
+            0,
+            16,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#honey",
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        14.07,
+        8
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#honey",
+          "uv": [
+            0,
+            0,
+            16,
+            1.93
+          ]
+        },
+        "south": {
+          "texture": "#honey",
+          "uv": [
+            0,
+            0,
+            16,
+            1.93
+          ]
+        },
+        "west": {
+          "texture": "#honey",
+          "uv": [
+            8,
+            0,
+            16,
+            1.93
+          ]
+        },
+        "east": {
+          "texture": "#honey",
+          "uv": [
+            0,
+            0,
+            8,
+            1.93
+          ]
+        },
+        "up": {
+          "texture": "#honey",
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#honey",
+          "uv": [
+            0,
+            0,
+            16,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        1.36,
+        6.07,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#oak",
+          "uv": [
+            14.64,
+            9.93,
+            16.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#oak",
+          "uv": [
+            0,
+            9.93,
+            1.36,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#oak",
+          "uv": [
+            0,
+            9.93,
+            8,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#oak",
+          "uv": [
+            8,
+            9.93,
+            16,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#oak",
+          "uv": [
+            0,
+            0,
+            1.36,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#oak",
+          "uv": [
+            0,
+            8,
+            1.36,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        8
+      ],
+      "to": [
+        1.36,
+        14.07,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#oak",
+          "uv": [
+            14.64,
+            1.93,
+            16.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#oak",
+          "uv": [
+            0,
+            1.93,
+            1.36,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#oak",
+          "uv": [
+            8,
+            1.93,
+            16,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#oak",
+          "uv": [
+            0,
+            1.93,
+            8,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#oak",
+          "uv": [
+            0,
+            8,
+            1.36,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#oak",
+          "uv": [
+            0,
+            0,
+            1.36,
+            8
+          ]
+        }
+      }
+    }
+  ]
+}

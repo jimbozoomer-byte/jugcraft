@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:red_carpet",
+    "minecraft:white_dye",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "jugcraft:coral_dot_rug",
+    "count": 2
+  }
+}

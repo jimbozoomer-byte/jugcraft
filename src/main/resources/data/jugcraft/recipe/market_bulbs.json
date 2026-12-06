@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:beetroot_seeds",
+    "minecraft:spruce_slab",
+    "minecraft:paper"
+  ],
+  "result": {
+    "id": "jugcraft:market_bulbs",
+    "count": 1
+  }
+}

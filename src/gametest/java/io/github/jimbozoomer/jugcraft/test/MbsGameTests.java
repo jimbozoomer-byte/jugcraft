@@ -4,7 +4,7 @@ import io.github.jimbozoomer.jugcraft.blueprint.Blueprint;
 import io.github.jimbozoomer.jugcraft.machine.MachineKind;
 import io.github.jimbozoomer.jugcraft.machine.MachineBlockEntity;
 import io.github.jimbozoomer.jugcraft.chemistry.PetroFluids;
-import io.github.jimbozoomer.jugcraft.machine.form.FormMachineBlock;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import io.github.jimbozoomer.jugcraft.fluid.JugcraftFluids;
 import io.github.jimbozoomer.jugcraft.machine.EnlargedMachineBlock;
 import io.github.jimbozoomer.jugcraft.machine.JugcraftMachines;
@@ -355,9 +355,9 @@ public class MbsGameTests {
 		clearItems(helper, origin);
 		var footprint = machine.footprint(state);
 		for (int part = 0; part < footprint.size(); part++) {
-			BlockState cell = machine instanceof FormMachineBlock form
-					? state.setValue(form.partProperty(), part)
-					: state.hasProperty(LargeMachineBlock.PART) ? state.setValue(LargeMachineBlock.PART, part) : state;
+			// Each large shell can have its own range. Every installed cell must carry its actual index.
+			BlockState cell = machine.getStateDefinition().getProperty("part") instanceof IntegerProperty index
+					? state.setValue(index, part) : state;
 			helper.getLevel().setBlock(footprint.partPos(origin, state.getValue(MachineBlock.FACING), part), cell, Block.UPDATE_ALL);
 		}
 		boolean reactor = machine == JugcraftMachines.MACHINES.get(MachineKind.CHEMICAL_REACTOR);

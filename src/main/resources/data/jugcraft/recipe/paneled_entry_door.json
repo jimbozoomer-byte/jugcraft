@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:dark_oak_door",
+    "minecraft:glass_pane",
+    "minecraft:gold_nugget"
+  ],
+  "result": {
+    "id": "jugcraft:paneled_entry_door",
+    "count": 1
+  }
+}

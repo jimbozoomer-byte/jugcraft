@@ -21,6 +21,7 @@ public final class JugtaniaRecipes extends SimpleJsonResourceReloadListener<Json
     public record Recipe(String id,String type,JsonObject data,List<JsonElement> ingredients,int mana) {
         public ItemStack output(){var value=data.has("output")?data.get("output"):data.get("result");if(value!=null&&value.isJsonArray()){var a=value.getAsJsonArray();if(a.size()!=1)return ItemStack.EMPTY;value=a.get(0);}return NouveauRecipes.stack(value);}
         public int[] match(List<ItemStack> slots){int[] used=new int[slots.size()];return assign(ingredients,0,slots,used,new int[]{4096})?used:null;}
+        public int daisyTicks(){return data.has("time")?Math.clamp(data.get("time").getAsInt()*8,20,24000):1200;}
         public boolean blockInput(BlockState state){
             var input=data.getAsJsonObject("input");
             if(input.has("block"))return BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString().equals(input.get("block").getAsString());

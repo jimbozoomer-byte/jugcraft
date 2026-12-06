@@ -1,0 +1,8 @@
+{
+  "feature": "jugcraft:lost_carols",
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

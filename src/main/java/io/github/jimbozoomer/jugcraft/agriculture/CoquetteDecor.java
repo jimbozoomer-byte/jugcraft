@@ -46,6 +46,85 @@ final class CoquetteDecor {
     static void register() {
         var wool = Blocks.WOOL.pink();
         var wood = Blocks.SPRUCE_PLANKS;
+        WinterMasonry.register();
+        MarketStudies.register();
+        MerchantFittings.register();
+        LookingGlass.register();
+        BlackpineAtlas.register();
+        CarolGlobe.register();
+        registerShops();
+        // The Hollow souvenirs share placement, support and light behavior with the holiday collection.
+        ChristmasFurnishings.register("krampus_toll_bell", wood, p -> new Chimes(p,2,1,2,14,16,14));
+        ChristmasFurnishings.register("krampus_wreath", wood, p -> new Piece(p.noCollision(),Mount.WALL,2,0,12,14,16,16));
+        souvenir("rose_cloche",false,2,0,2,14,15,14);
+        souvenir("vanity",true,1,0,4,15,15,12);
+        souvenir("slippers",false,1,0,1,15,6,15);
+        souvenir("toy_stage",true,0,0,3,16,16,12);
+        souvenir("harp",false,1,0,2,14,15,14);
+        souvenir("opera_cake",false,1,0,1,15,16,15);
+        souvenir("parade_clock",false,1,0,4,15,16,11);
+        souvenir("drum",false,2,0,2,14,12,14);
+        souvenir("turnkey",false,2,0,3,14,15,13);
+        souvenir("toy_train",true,0,0,4,16,11,12);
+        souvenir("toy_fort",true,0,0,3,16,16,13);
+        souvenir("rocker",false,1,0,5,15,14,11);
+        souvenir("vigil",true,2,0,2,14,15,14);
+        souvenir("lantern",true,3,0,3,13,16,13);
+        souvenir("dipper",false,1,0,4,15,14,12);
+        souvenir("organ",false,0,0,4,16,15,12);
+        souvenir("toy_abbey",true,1,0,3,15,16,13);
+        souvenir("skull",true,3,0,3,13,16,13);
+        souvenir("trap",false,3,0,2,13,13,14);
+        souvenir("sorter",false,0,0,3,16,12,12);
+        souvenir("chimney",false,2,0,3,14,15,13);
+        souvenir("deer",true,2,0,5,16,15,11);
+        souvenir("toy_depot",true,0,0,0,16,13,13);
+        souvenir("stampdesk",false,1,0,3,15,7,13);
+        for (var crew:io.github.jimbozoomer.jugcraft.krampus.ElfCrew.values())
+            souvenir(crew.standard(),false,0,0,4,16,16,12);
+        souvenir("diva_figure",false,1,0,3,15,15,13);
+        souvenir("regent_figure",false,3,0,3,13,16,13);
+        souvenir("miser_figure",true,3,0,3,13,16,13);
+        souvenir("claus_figure",false,3,0,3,13,15,13);
+        souvenir("throne",true,1,0,2,15,16,14);
+        souvenir("purse",false,2,0,1,15,9,14);
+        souvenir("standard",false,2,0,5,15,16,11);
+        souvenir("pack",false,2,0,4,14,13,12);
+        souvenir("fire",true,2,0,2,14,16,14);
+        souvenir("scales",true,0,0,4,16,15,12);
+        souvenir("soup",false,0,0,1,16,13,15);
+        souvenir("bedroll",false,2,0,0,14,3,16);
+        souvenir("sled",false,1,0,4,15,9,12);
+        souvenir("post_slot",false,1,0,3,15,14,12);
+        souvenir("loom",false,1,0,5,15,12,11);
+        souvenir("bell_rack",false,1,0,5,15,14,11);
+        souvenir("letterbox",false,3,0,2,13,14,13);
+        souvenir("ledger",false,1,0,2,15,11,14);
+        souvenir("raven",false,3,0,2,13,13,14);
+        souvenir("spindle",false,1,0,3,15,13,13);
+        souvenir("imp",false,3,0,3,13,15,11);
+        souvenir("bent_fir",true,1,0,2,15,16,15);
+        souvenir("tower",true,2,0,2,14,16,14);
+        souvenir("candelabrum",true,1,0,4,15,15,12);
+        souvenir("king",false,3,0,3,13,16,13);
+        souvenir("sleigh",false,0,0,4,16,11,12);
+        souvenir("coal_sack",false,2,0,2,14,14,14);
+        piece("bluebell_theatre", wood, Mount.SURFACE, 0,0,4,16,16,12);
+        piece("bluebell_ballerina", wood, Mount.SURFACE, 3,0,3,13,16,13);
+        piece("bluebell_carriage", wood, Mount.SURFACE, 1,0,2,15,16,14);
+        piece("bluebell_polar_bear", wood, Mount.SURFACE, 2,0,3,14,15,13);
+        piece("bluebell_seal_pup", wood, Mount.SURFACE, 1,0,1,15,12,16);
+        piece("bluebell_piano", wood, Mount.SURFACE, 1,0,4,15,14,13);
+        piece("bluebell_macaron_stand", wood, Mount.SURFACE, 2,0,2,14,15,14);
+        piece("bluebell_cocoa_tray", wood, Mount.SURFACE, 1,0,1,15,8,15);
+        lamp("bluebell_porcelain_fir", Mount.SURFACE, 2,0,2,14,16,14);
+        lamp("bluebell_moon", Mount.BRANCH, 2,0,5,14,16,9);
+        piece("bluebell_snow_mobile", wood, Mount.BRANCH, 0,0,3,16,16,13);
+        lamp("bluebell_bells", Mount.BRANCH, 1,0,5,15,16,11);
+        piece("bluebell_stockings", wood, Mount.WALL, 1,0,12,15,16,17);
+        piece("bluebell_bunny_wreath", wood, Mount.WALL, 1,0,10,15,15,16);
+        piece("bluebell_cuckoo_chalet", wood, Mount.WALL, 2,0,11,14,16,16);
+        lamp("bluebell_toy_train", Mount.SURFACE, 1,0,4,15,14,11);
         piece("velvet_tree_bow", wool, Mount.WALL, 1, 1, 10, 15, 15, 16);
         piece("pearl_swag", wool, Mount.WALL, 0, 0, 10, 16, 14, 16);
         piece("ballet_stocking", wool, Mount.WALL, 1, 1, 10, 14, 16, 16);
@@ -66,6 +145,85 @@ final class CoquetteDecor {
         ChristmasFurnishings.register("coquette_angel_chimes", Blocks.CLAY, Chimes::new);
         piece("bonbon_tray", Blocks.CLAY, Mount.SURFACE, 1.8, 0, 2.5, 14.2, 9, 13.5);
         piece("fireside_cushion", wool, Mount.SURFACE, 1.3, 0, 2.6, 14.7, 4.5, 13.7);
+
+        ChristmasFurnishings.register("coquette_pink_christmas_tree", wood, BlushFir.Parlor::new);
+        ChristmasFurnishings.register("coquette_grand_pink_christmas_tree", wood, BlushFir.Grand::new);
+        piece("rocking_horse", wood, Mount.SURFACE, 0,0,5,16,13,11);
+        piece("porcelain_fawn", Blocks.CLAY, Mount.SURFACE, 3,0,4,14,15,10);
+        piece("ribbon_teddy", wool, Mount.SURFACE, 3,0,4,13,13,11);
+        piece("sugarplum_dancer", Blocks.CLAY, Mount.SURFACE, 3,0,3,13,16,13);
+        ChristmasFurnishings.register("coquette_winter_carousel", wood, p -> new MusicBox(p, true));
+        piece("pink_poinsettia", Blocks.CLAY, Mount.SURFACE, 2,0,2,14,11,14);
+        piece("macaron_tree", Blocks.CLAY, Mount.SURFACE, 2,0,2,14,13,14);
+        piece("strawberry_showcake", Blocks.CLAY, Mount.SURFACE, 2,0,2,14,9,14);
+        piece("gift_sleigh", wood, Mount.SURFACE, 0,0,3,15,10,12);
+        piece("heart_wreath", wool, Mount.WALL, 1,1,11,15,15,16);
+        piece("ribbon_festoon", wool, Mount.WALL, 0,4,12,16,15,16);
+        piece("bow_mirror", Blocks.GLASS, Mount.WALL, 2,1,12,14,16,16);
+        piece("heart_mittens", wool, Mount.WALL, 2,1,13,14,16,16);
+        piece("ribbon_skates", wool, Mount.WALL, 0,1,13,16,16,16);
+        piece("gilt_star", Blocks.CLAY, Mount.BRANCH, 3,1,6,13,16,9);
+        ChristmasFurnishings.register("coquette_sleigh_bells", Blocks.CLAY,
+                p -> new Chimes(p, 2.6,2.6,5,13.4,16,11));
+        piece("crystal_icicles", Blocks.GLASS, Mount.BRANCH, 4,0,3,12,16,12);
+        lamp("snow_cottage", Mount.SURFACE, 2,0,2,14,11,14);
+        lamp("peppermint_lantern", Mount.SURFACE, 4,0,4,12,15,12);
+        lamp("pearl_chandelier", Mount.BRANCH, 1,1,1,15,16,15);
+    }
+
+    private static void registerShops() {
+        shop("chocolate_shop_counter", Mount.SURFACE, false, 0,0,0,16,16,16);
+        shop("chocolate_shop_case", Mount.SURFACE, false, 0,0,0,16,16,16);
+        ChristmasFurnishings.register("chocolate_shop_chair", Blocks.SPRUCE_PLANKS, p -> new HomeInteriors.Chair(
+                p, 10, new double[]{1,0,2,15,10,14}, new double[]{1,10,12,15,15,15}));
+        shop("chocolate_shop_heart_box", Mount.SURFACE, false, 1,0,2,15,10,13);
+        shop("chocolate_shop_fountain", Mount.SURFACE, false, 1,0,1,15,16,15);
+        shop("chocolate_shop_bowl", Mount.SURFACE, false, 1,0,2,15,14,14);
+        shop("chocolate_shop_scales", Mount.SURFACE, false, 0,0,5,16,16,11);
+        shop("chocolate_shop_tins", Mount.SURFACE, false, 1,0,4,15,13,13);
+        shop("chocolate_shop_wafers", Mount.SURFACE, false, 3,0,3,13,15,13);
+        shop("chocolate_shop_fondue", Mount.SURFACE, false, 0,0,2,16,13,14);
+        shop("chocolate_shop_bars", Mount.SURFACE, false, 1,0,3,15,3,13);
+        shop("chocolate_shop_sign", Mount.WALL, false, 6,1,2,10,16,16);
+        shop("chocolate_shop_awning", Mount.WALL, false, 0,5,0,16,15,16);
+        shop("chocolate_shop_pendant", Mount.BRANCH, true, 3,1,3,13,16,13);
+        shop("chocolate_shop_till", Mount.SURFACE, true, 1,0,2,15,15,13);
+        shop("bluebell_counter", Mount.SURFACE, false, 0,0,0,16,16,16);
+        ChristmasFurnishings.register("bluebell_chair", Blocks.SPRUCE_PLANKS, p -> new HomeInteriors.Chair(
+                p, 10, new double[]{1,0,2,15,10,14}, new double[]{1,10,12,15,15,15}));
+        shop("bluebell_drummer", Mount.SURFACE, false, 3,0,3,13,16,13);
+        shop("bluebell_swan", Mount.SURFACE, false, 0,0,4,16,15,12);
+        shop("bluebell_dollhouse", Mount.SURFACE, true, 1,0,3,15,16,13);
+        shop("bluebell_globe", Mount.SURFACE, true, 1,0,3,15,16,13);
+        shop("bluebell_letters", Mount.SURFACE, false, 1,0,3,15,12,13);
+        shop("bluebell_parcels", Mount.SURFACE, false, 1,0,2,15,14,14);
+        shop("bluebell_crest", Mount.WALL, true, 3,1,11,13,14,16);
+        shop("bluebell_rail", Mount.WALL, false, 0,4,11,16,14,16);
+        shop("bluebell_reel", Mount.SURFACE, false, 0,0,2,16,9,12);
+        shop("bluebell_awning", Mount.WALL, false, 0,5,0,16,15,16);
+
+        for (String sign : new String[]{"lagoon_board", "citrus_board", "comet_board", "left", "right"})
+            shop("ice_race_" + sign, Mount.SURFACE, false, 0,0,5,16,15,11);
+        for (String metal : new String[]{"gold", "silver", "bronze"})
+            shop("ice_race_" + metal + "_cup", Mount.SURFACE, false, 2,0,4,14,14,12);
+        shop("ice_race_flag", Mount.SURFACE, false, 1,0,5,15,16,11);
+        shop("ice_race_signal", Mount.SURFACE, true, 1,0,5,15,16,11);
+    }
+
+    private static void shop(String name, Mount mount, boolean lamp, double... bounds) {
+        ChristmasFurnishings.register(name, Blocks.SPRUCE_PLANKS, p -> {
+            if (mount != Mount.SURFACE) p.noCollision();
+            return lamp ? new Lamp(p,mount,bounds) : new Piece(p,mount,bounds);
+        });
+    }
+
+    private static void souvenir(String id, boolean lamp, double... bounds) {
+        shop("krampus_" + id, Mount.SURFACE, lamp, bounds);
+    }
+
+    private static void lamp(String name, Mount mount, double... bounds) {
+        ChristmasFurnishings.register("coquette_" + name, Blocks.GLASS,
+                p -> new Lamp(mount == Mount.SURFACE ? p : p.noCollision(), mount, bounds));
     }
 
     private static void piece(String name, Block material, Mount mount, double... bounds) {
@@ -82,6 +240,10 @@ final class CoquetteDecor {
         private final Mount mount;
 
         Piece(Properties properties, Mount mount, double... bounds) {
+            this(properties,mount,new double[][] {bounds});
+        }
+
+        Piece(Properties properties, Mount mount, double[][] bounds) {
             super(properties, bounds);
             this.mount = mount;
         }
@@ -123,6 +285,30 @@ final class CoquetteDecor {
                 BlockPos pos, Direction side, BlockPos neighborPos, BlockState neighbor, RandomSource random) {
             if (side == support(state) && !state.canSurvive(level, pos)) return Blocks.AIR.defaultBlockState();
             return super.updateShape(state, level, ticks, pos, side, neighborPos, neighbor, random);
+        }
+    }
+
+    private static final class Lamp extends Piece {
+        private static final BooleanProperty LIT = BlockStateProperties.LIT;
+
+        Lamp(Properties props, Mount mount, double[] bounds) {
+            super(props.sound(SoundType.LANTERN).lightLevel(s -> s.getValue(LIT) ? 12 : 0), mount, bounds);
+            registerDefaultState(defaultBlockState().setValue(LIT, true));
+        }
+
+        @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+            super.createBlockStateDefinition(builder);
+            builder.add(LIT);
+        }
+
+        @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+            if (!player.mayBuild() || !player.getMainHandItem().isEmpty()) return InteractionResult.PASS;
+            if (!level.isClientSide()) {
+                if (!level.setBlockAndUpdate(pos, state.cycle(LIT))) return InteractionResult.FAIL;
+                level.playSound(null, pos, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, .32F, state.getValue(LIT) ? .8F : 1.2F);
+                level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
+            }
+            return InteractionResult.SUCCESS;
         }
     }
 
@@ -257,8 +443,16 @@ final class CoquetteDecor {
         private static final int[] BEATS = {5, 5, 8, 5, 5, 8, 6};
         private static final IntegerProperty NOTE = IntegerProperty.create("note", 0, NOTES.length - 1);
 
-        MusicBox(Properties props) {
-            super(props, Mount.SURFACE, 2.5, 0, 3.5, 15.5, 9, 13);
+        // Opening phrase of Deck the Halls. Both melodies use the same eight note states.
+        private static final int[] CAROL = {7, 5, 4, 2, 0, 2, 4, 0};
+        private static final int[] RHYTHM = {9, 3, 6, 6, 6, 6, 6};
+        private final boolean carousel;
+
+        MusicBox(Properties props) { this(props, false); }
+
+        MusicBox(Properties props, boolean carousel) {
+            super(props, Mount.SURFACE, carousel ? new double[]{1,0,1,15,16,15} : new double[]{2.5,0,3.5,15.5,9,13});
+            this.carousel = carousel;
             registerDefaultState(defaultBlockState().setValue(NOTE, 0));
         }
 
@@ -268,11 +462,11 @@ final class CoquetteDecor {
         }
 
         private void play(BlockState state, ServerLevel level, BlockPos pos, int index) {
-            float pitch = (float) Math.pow(2, NOTES[index] / 12.0);
-            level.playSound(null, pos, SoundEvents.NOTE_BLOCK_HARP.value(), SoundSource.BLOCKS, .6F, pitch);
+            float pitch = (float) Math.pow(2, (carousel ? CAROL : NOTES)[index] / 12.0);
+            level.playSound(null, pos, (carousel ? SoundEvents.NOTE_BLOCK_CHIME : SoundEvents.NOTE_BLOCK_HARP).value(), SoundSource.BLOCKS, .6F, pitch);
             int next = (index + 1) % NOTES.length;
             level.setBlock(pos, state.setValue(NOTE, next), Block.UPDATE_CLIENTS);
-            if (next != 0) level.scheduleTick(pos, this, BEATS[index]);
+            if (next != 0) level.scheduleTick(pos, this, (carousel ? RHYTHM : BEATS)[index]);
         }
 
         @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
@@ -288,7 +482,11 @@ final class CoquetteDecor {
     }
 
     private static final class Chimes extends Piece {
-        Chimes(Properties props) { super(props.noCollision().sound(SoundType.LANTERN), Mount.BRANCH, 4.5, 1.7, 5.8, 11.5, 16, 10.3); }
+        Chimes(Properties props) { this(props, 4.5, 1.7, 5.8, 11.5, 16, 10.3); }
+
+        Chimes(Properties props, double... bounds) {
+            super(props.noCollision().sound(SoundType.LANTERN), Mount.BRANCH, bounds);
+        }
 
         @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
             if (!player.getMainHandItem().isEmpty()) return InteractionResult.PASS;

@@ -1,5 +1,13 @@
 # Jug Nouveau integration
 
+## First spell, December 4
+
+OpenAI Codex (GPT-6). Hold a Novice Spell Book in the main hand and use it in open air. A blank book opens the Spell Composer. Sneak-use a written book to edit it again. **Guide** explains each step and offers an undoable example when the draft is empty and all three words are available. The example only fills the draft. The server still checks it and the player must choose **Inscribe**.
+
+For night vision, pick **Self** under Reach, **Burst** under Target and **Conjure Magelight** under Effect. Skip Refine. Read the preview, inscribe, close and use the book normally. Capacity limits the draft. Casting spends personal Focus. Workshop machines use shared Ley Charge. The first Jug Nouveau Encyclopedia entry includes the same example.
+
+The Composer accepts the generated Nouveau instrument tag alongside the existing Concordance wand tag. The wand progression keeps its own prerequisites. Explicit book use requests the screen separately from normal state refreshes, so background updates cannot reopen it. The client test exercises an actual fresh book through night vision.
+
 Owner request: 18 October 2026. Implementation: OpenAI Codex. Local branch:
 `local/jug-nouveau-oct18`, with base commit `b418263b1c0bb3c88aafc63ae1c4d0ce08214d3e` and uncommitted local changes. No publication is authorized by
 this implementation record. Existing local technology and town work is preserved.

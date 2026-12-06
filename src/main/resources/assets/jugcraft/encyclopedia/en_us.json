@@ -296,7 +296,7 @@
         {
           "title": "Logistics",
           "icon": "jugcraft:brass_item_pipe",
-          "text": "Machine Sides, Brass Item Pipe, Pneumatic Extractor and more",
+          "text": "Factory lines, Your first line, When a line stops and more",
           "link": {
             "type": "handbook",
             "chapter": 15,
@@ -440,6 +440,86 @@
           "link": {
             "type": "handbook",
             "chapter": 29,
+            "page": 0
+          }
+        },
+        {
+          "title": "Winter County Fair",
+          "icon": "jugcraft:fair_desk",
+          "text": "Hold a county fair, Read a family, Northern Hart sewing and more",
+          "link": {
+            "type": "handbook",
+            "chapter": 30,
+            "page": 0
+          }
+        },
+        {
+          "title": "Harbor Tideworks",
+          "icon": "jugcraft:tidal_generator",
+          "text": "Read the tide, Build an intake, Wire a harbor and more",
+          "link": {
+            "type": "handbook",
+            "chapter": 31,
+            "page": 0
+          }
+        },
+        {
+          "title": "Railway Stations",
+          "icon": "jugcraft:railway_station_bed",
+          "text": "Make a stop, Set departures, Read the platform and more",
+          "link": {
+            "type": "handbook",
+            "chapter": 32,
+            "page": 0
+          }
+        },
+        {
+          "title": "Falling Stars",
+          "icon": "jugcraft:starfall_basin",
+          "text": "Catch a falling star, Keep a collection, Use spare stones and more",
+          "link": {
+            "type": "handbook",
+            "chapter": 33,
+            "page": 0
+          }
+        },
+        {
+          "title": "Castles of the Three Banners",
+          "icon": "jugcraft:citadel_griffin",
+          "text": "Lay the curtain wall, Build the gatehouse, Roof and upper rooms and more",
+          "link": {
+            "type": "handbook",
+            "chapter": 34,
+            "page": 0
+          }
+        },
+        {
+          "title": "Millworks and Factory Building",
+          "icon": "jugcraft:millworks_column",
+          "text": "Set out a mill, Cast the foundations, Raise the steel frame and more",
+          "link": {
+            "type": "handbook",
+            "chapter": 35,
+            "page": 0
+          }
+        },
+        {
+          "title": "Pattern Shop",
+          "icon": "jugcraft:patternshop_rack",
+          "text": "Fit a casting floor, Keep the tools to hand, Hang the hoist and more",
+          "link": {
+            "type": "handbook",
+            "chapter": 36,
+            "page": 0
+          }
+        },
+        {
+          "title": "Sunline Works",
+          "icon": "jugcraft:sunline_wings",
+          "text": "Build a daylight hall, Let in light, Round the street corner and more",
+          "link": {
+            "type": "handbook",
+            "chapter": 37,
             "page": 0
           }
         }

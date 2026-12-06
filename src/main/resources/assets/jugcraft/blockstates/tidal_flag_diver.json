@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/home/tidal_flag_diver",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "jugcraft:block/home/tidal_flag_diver",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/home/tidal_flag_diver",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/home/tidal_flag_diver",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:flower_pot",
+    "minecraft:jungle_leaves",
+    "minecraft:vine"
+  ],
+  "result": {
+    "id": "jugcraft:potted_split_leaf",
+    "count": 1
+  }
+}

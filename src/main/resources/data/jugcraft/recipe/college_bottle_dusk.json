@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:lantern",
+    "minecraft:glass_bottle",
+    "minecraft:copper_nugget",
+    "minecraft:amethyst_shard"
+  ],
+  "result": {
+    "id": "jugcraft:college_bottle_dusk",
+    "count": 1
+  }
+}

@@ -3,6 +3,9 @@ package io.github.jimbozoomer.jugcraft.test;
 import com.google.gson.*;
 import com.mojang.serialization.JsonOps;
 import io.github.jimbozoomer.jugcraft.Jugcraft;
+import io.github.jimbozoomer.jugcraft.concordance.assay.Assaying;
+import io.github.jimbozoomer.jugcraft.concordance.assay.TabletOutputs;
+import io.github.jimbozoomer.jugcraft.concordance.equivalence.Assay;
 import io.github.jimbozoomer.jugcraft.agriculture.CuttingRecipe;
 import io.github.jimbozoomer.jugcraft.agriculture.CookingPotRecipe;
 import io.github.jimbozoomer.jugcraft.menagerie.HouseholdConstruction;
@@ -194,10 +197,30 @@ public class SurvivalRecipeGameTests {
             var path = java.nio.file.Path.of(System.getProperty("jugcraft.survivalRegistryOutput", "survival-item-registry.json"));
             var ids = BuiltInRegistries.ITEM.keySet().stream().map(Object::toString).sorted().toList();
             java.nio.file.Files.writeString(path, new GsonBuilder().setPrettyPrinting().create().toJson(ids) + "\n", StandardCharsets.UTF_8);
+            String audit = System.getProperty("jugcraft.tabletAuditOutput");
+            if (audit != null) exportTablet(h, java.nio.file.Path.of(audit));
         } catch (IOException e) { throw new UncheckedIOException(e); }
         h.assertTrue(!BuiltInRegistries.ITEM.containsKey(Jugcraft.id("companion_roly_pack")), "Animal overlay is not a survival item");
         h.succeed();
     }
+    /** Optional offline review. Mirror the sample and input checks on the basic tablet for default stacks. */
+    private static void exportTablet(GameTestHelper h, java.nio.file.Path path) throws IOException {
+        var catalogue = Assaying.catalog();
+        var items = new TreeMap<String, List<Long>>();
+        for (Item item : BuiltInRegistries.ITEM) {
+            var stack = item.getDefaultInstance();
+            if (!Assaying.eligibility(stack).isEmpty()) continue;
+            String id = BuiltInRegistries.ITEM.getKey(item).toString();
+            var m = catalogue.material(id);
+            if (m == null || !m.dissolvable()) continue;
+            long cost = m.formable() && TabletOutputs.allowed(stack) ? Assay.form(m, 1) : 0L;
+            items.put(id, List.of(cost, m.value().numerator(), m.value().denominator()));
+        }
+        var recipes = h.getLevel().getServer().getRecipeManager().getRecipes().stream()
+                .map(r -> r.id().identifier().toString()).sorted().toList();
+        java.nio.file.Files.writeString(path, new Gson().toJson(Map.of("plain", items, "recipes", recipes)));
+    }
+
     @GameTest(maxTicks = 20)
     public void capsidMusicDiscConversionHasRealSurvivalInputs(GameTestHelper h) {
         var root = read("/jugcraft/menagerie/beast.json").getAsJsonObject(); boolean found = false;

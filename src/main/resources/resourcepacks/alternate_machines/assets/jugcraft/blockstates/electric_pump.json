@@ -1,6 +1,9 @@
 {
   "variants": {
-    "": {
+    "lit=false": {
+      "model": "jugcraft:block/electric_pump"
+    },
+    "lit=true": {
       "model": "jugcraft:block/electric_pump"
     }
   }

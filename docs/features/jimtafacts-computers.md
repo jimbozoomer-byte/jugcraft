@@ -190,6 +190,17 @@ goto 5
 
 This continuation does not add Lua syntax, execute original ROM programs, provide a host filesystem/HTTP API or claim full source VM compatibility. Those remain genuine additional work, not completed content hidden behind a translated label.
 
+## December 4 monitor and computer review
+
+OpenAI Codex (GPT-6), local development. This review supersedes the earlier deferred test notes for the cases below.
+
+A wide monitor wall previously showed the building through the unused part of the frame. The joined display now has a dark backing. Its 48-column, 24-row canvas keeps the original font proportions and sits in the middle of the available area. The touch handler uses the same margins and scale. Touches in the unused border do nothing. No world conversion is needed.
+
+* Run `WorkshopComputerDisplayTests` to inspect all 16 device blocks and seven document or pocket items. The last view uses eight advanced monitors arranged four across and two high. Look for a continuous backing, even margins, a mark at each corner of the text area and complete words across panel boundaries. The departure board is example text for checking the font.
+* Run `JimtafactsComputersClientGameTests` to check the terminal, inventory visibility and turtle attachments.
+* Run `JimtafactsComputerGameTests` to check the program shelf, native instructions, turtle work, modem delivery and printing. The newer cases check cell centres and margins at all 48 wall sizes, two-page paper and ink costs, a rejected job with too little ink, pocket ownership and range, speaker buffer limits and rejection of an ordinary owner's command.
+* A visual sample and a bounded audio packet test leave listening quality, two-human sessions, loaded cross-dimensional modem travel and an authorized operator session for further checks. Native program coverage makes no guarantee about other runtimes.
+
 ## Validation status
 
 ### Additional local turtle instructions

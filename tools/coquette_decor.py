@@ -1,7 +1,8 @@
-"""Crafting, placements and blockstates for the twenty coquette Christmas decorations."""
+"""Crafting, placements and blockstates for the coquette Christmas decorations."""
 from copy import deepcopy
 import json
 
+import blush_decor
 from model_writer import FACING_Y
 from santa_table import LOAD_CONDITIONS
 
@@ -28,6 +29,7 @@ CATALOG = {
     "bonbon_tray": ("Tiered Peppermint Bonbon Tray", "jugcraft:plate jugcraft:peppermint_pinwheel jugcraft:peppermint_pinwheel gold_nugget sweet_berries"),
     "fireside_cushion": ("Bow-Backed Fireside Cushion", "pink_wool red_wool feather string"),
 }
+CATALOG.update(blush_decor.CATALOG)
 
 
 def model(name, facing):
@@ -38,6 +40,8 @@ def model(name, facing):
 
 
 def states(name):
+    if name in blush_decor.TREES + blush_decor.LAMPS:
+        return blush_decor.states(name, model)
     parts = []
     for facing in FACING_Y:
         def add(part, **condition):
@@ -86,6 +90,9 @@ def loot(name):
     block = "jugcraft:coquette_" + name
     pool = {"rolls": 1, "condition": {"type": "minecraft:survives_explosion"},
             "entries": [{"type": "minecraft:item", "name": block}]}
+    if name in blush_decor.TREES:
+        pool["condition"] = {"type": "minecraft:all_of", "terms": [pool["condition"],
+                             {"type": "minecraft:match_block", "blocks": block, "state": {"part": "0"}}]}
     pools = [pool]
     if name == "lace_tree_skirt":
         for center, item in (("tree", "jugcraft:coquette_bottlebrush_tree"), ("trunk", "minecraft:spruce_log")):
@@ -105,6 +112,7 @@ def textures(assets):
     def save(image, group, name):
         save_rgba(image, assets / "textures" / group / (name + ".png"))
 
+    blush_decor.art.textures(assets)
     coquette_tree_art.draw_all(save)
     coquette_mantel_art.draw_all(save)
 
@@ -116,6 +124,7 @@ def generate(write, assets, data):
     coquette_tree_art.models(write, assets)
     coquette_mantel_art.models(write, assets)
     skirt_models(write, assets)
+    blush_decor.models(write, assets)
     lang = assets / "lang/en_us.json"
     labels = json.loads(lang.read_bytes())
     for name, (title, recipe) in CATALOG.items():

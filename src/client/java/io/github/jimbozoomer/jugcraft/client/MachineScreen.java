@@ -79,7 +79,34 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> implemen
 	private MachineSkin.@Nullable IconButton sidesButton;
 	private boolean sidesView;
 	private final Button[] batteryButtons = new Button[4];
+	private ScreenKit.TextButton linesButton;
+	private boolean shownFilter;
 	private int shownSides = -1;
+    private int shownBattery=-1;
+	private net.minecraft.core.Direction shownFront;
+	private boolean workshopOpen;
+	private ScreenKit.TextButton layoutButton;
+
+	public void openLines() {
+		workshopOpen = true;
+		minecraft.gui.setScreen(new FactoryScreen(io.github.jimbozoomer.jugcraft.machine.FactoryRoutes.station(menu.kind()),
+				menu, this::returnFromWorkshop));
+	}
+
+	public void openLayouts() {
+		if (!menu.kind().isProcessor()) return;
+		workshopOpen = true;
+		minecraft.gui.setScreen(new ItemLayoutScreen(this));
+	}
+
+	void returnFromWorkshop() {
+		workshopOpen = false;
+		minecraft.gui.setScreen(minecraft.player != null && minecraft.player.containerMenu == menu ? this : null);
+	}
+
+	@Override public void removed() {
+		if (!workshopOpen) super.removed();
+	}
 	private final MachineScreenThemes.Theme theme;
 	/** Energy and progress a second ago (20 ticks of samples), for the rate, the time left and the status. */
 	private final long[] energyHistory = new long[20];
@@ -97,11 +124,15 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> implemen
 		titleLabelX = MachineSkin.TITLE_X;
 		titleLabelY = MachineSkin.TITLE_Y;
 		shownSides = -1;
+        shownBattery=-1;
+		shownFilter = false;
+		linesButton = addRenderableWidget(new ScreenKit.TextButton(leftPos + 182, topPos, 80, 12, theme,
+			Component.literal("Factory lines"), b -> openLines()));
 		if (menu.kind().isBattery()) {
 			for (int i = 0; i < batteryButtons.length; i++) {
 				int id = 20 + i;
-				batteryButtons[i] = addRenderableWidget(Button.builder(Component.empty(), button -> click(id))
-					.bounds(leftPos + 30, topPos + 19 + i * 13, 140, 12).build());
+				batteryButtons[i] = addRenderableWidget(new ScreenKit.TextButton(leftPos + (i%2==0?27:111),
+                        topPos + 43 + i/2*15,i%2==0?82:62,14,theme,Component.empty(),button->click(id)));
 			}
 			refreshBatteryButtons();
 		}
@@ -122,12 +153,16 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> implemen
 				button -> click(SideConfig.EJECT_BUTTON)));
 		sidesButton = addRenderableWidget(new MachineSkin.IconButton(leftPos + BUTTON_X + 2 * BUTTON_STEP, topPos + BUTTON_Y, theme,
 				MachineSkin.Icon.SIDES, TAB_SIDES, Component.translatable("container.jugcraft.button.sides"), button -> showSides(!sidesView)));
+		layoutButton = addRenderableWidget(new ScreenKit.TextButton(leftPos + HELP_X, topPos + HELP_BOTTOM - 16,
+				HELP_WIDTH, 16, theme, Component.literal("Layouts"), b -> openLayouts()));
+		layoutButton.setTooltip(Tooltip.create(Component.literal("Preview item routes and compass directions")));
 		showSides(sidesView);
 	}
 
 	/** Shows the machine's faces in the status pane, or its status again. Public for the client game test. */
 	public void showSides(boolean show) {
 		sidesView = show;
+		if (layoutButton != null) layoutButton.visible = show;
 		for (MachineSkin.FaceButton button : faceButtons) {
 			if (button != null) {
 				button.visible = show;
@@ -150,12 +185,17 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> implemen
 		if (!menu.kind().isBattery() || batteryButtons[0] == null) return;
 		int mode = Math.clamp(menu.data(MachineBlockEntity.DATA_BATTERY_MODE), 0, 3);
 		int priority = Math.clamp(menu.data(MachineBlockEntity.DATA_BATTERY_PRIORITY), 0, 2);
-		batteryButtons[0].setMessage(Component.translatable("container.jugcraft.battery.mode",
-			Component.translatable("container.jugcraft.battery.mode." + mode)));
-		batteryButtons[1].setMessage(Component.translatable("container.jugcraft.battery.reserve", menu.data(MachineBlockEntity.DATA_BATTERY_RESERVE)));
-		batteryButtons[2].setMessage(Component.translatable("container.jugcraft.battery.priority",
-			Component.translatable("container.jugcraft.battery.priority." + priority)));
-		batteryButtons[3].setMessage(Component.translatable("container.jugcraft.battery.output", menu.data(MachineBlockEntity.DATA_BATTERY_OUTPUT)));
+        int reserve=menu.data(MachineBlockEntity.DATA_BATTERY_RESERVE);
+        int output=menu.data(MachineBlockEntity.DATA_BATTERY_OUTPUT);
+        int flags=menu.data(MachineBlockEntity.DATA_BATTERY_MODULES);
+        int settings=mode | priority<<2 | reserve<<4 | output<<11 | flags<<18;
+        if(settings==shownBattery) return;
+        shownBattery=settings;
+        batteryButtons[0].setMessage(Component.translatable("container.jugcraft.battery.mode."+mode));
+        batteryButtons[1].setMessage(Component.literal("Keep "+reserve+"%"));
+        batteryButtons[2].setMessage(Component.translatable("container.jugcraft.battery.priority",
+                Component.translatable("container.jugcraft.battery.priority."+priority)));
+        batteryButtons[3].setMessage(Component.literal("Out "+output+"%"));
 		batteryButtons[1].setTooltip(Tooltip.create(Component.translatable("container.jugcraft.battery.reserve.help")));
 		batteryButtons[2].setTooltip(Tooltip.create(Component.translatable("container.jugcraft.battery.priority.help")));
 		batteryButtons[3].setTooltip(Tooltip.create(Component.translatable("container.jugcraft.battery.output.help")));
@@ -170,17 +210,18 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> implemen
 	/** Recolours the side buttons when the synced configuration changes. */
 	private void refreshSideButtons() {
 		int packed = menu.data(MachineBlockEntity.DATA_SIDES);
-		if (ejectButton == null || redstoneButton == null || packed == shownSides) {
+		if (ejectButton == null || redstoneButton == null || (packed == shownSides && menu.front() == shownFront)) {
 			return;
 		}
 		shownSides = packed;
+		shownFront = menu.front();
 		SideConfig config = SideConfig.of(packed);
 		for (SideConfig.Face face : SideConfig.Face.values()) {
 			SideConfig.Mode mode = config.mode(face);
 			MachineSkin.FaceButton button = faceButtons[face.ordinal()];
 			button.setColor(MODE_COLORS[mode.ordinal()]);
 			button.setTooltip(Tooltip.create(Component.translatable("container.jugcraft.side",
-					Component.translatable("container.jugcraft.side." + face.name().toLowerCase()),
+					Component.translatable("container.jugcraft.side." + face.name().toLowerCase()).append(" (" + ItemLayoutScreen.name(SideConfig.direction(face,menu.front()).name()) + ")"),
 					Component.translatable("container.jugcraft.mode." + mode.name().toLowerCase()))));
 		}
 		ejectButton.setLit(config.eject());
@@ -306,6 +347,13 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> implemen
 	@Override
 	protected void containerTick() {
 		super.containerTick();
+		boolean filtered=menu.data(MachineBlockEntity.DATA_FILTERED)!=0 &&
+				io.github.jimbozoomer.jugcraft.machine.FactoryOutput.supports(menu.kind());
+		if (filtered!=shownFilter) {
+			shownFilter=filtered;
+			linesButton.setMessage(Component.literal(filtered?"Lines • Filter":"Factory lines"));
+			linesButton.setTooltip(filtered?Tooltip.create(Component.literal("An output filter is active. Open Factory lines to review it.")):null);
+		}
 		energyHistory[samples % energyHistory.length] = menu.energy();
 		progressHistory[samples % progressHistory.length] = menu.data(MachineBlockEntity.DATA_PROGRESS);
 		samples++;
@@ -450,12 +498,16 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> implemen
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-		graphics.text(font, title, titleLabelX, titleLabelY, theme.label(), false);
+		graphics.text(font, ScreenKit.fit(font,title.getString(),164), titleLabelX, titleLabelY, theme.label(), false);
 		slotLabels(graphics);
 		if (menu.kind().usesPower() && bare(menu.kind()) && !menu.kind().isBattery()) {
 			String percent = menu.energy() * 100 / Math.max(1, menu.capacity()) + "%";
 			graphics.text(font, percent, CHARGE_X + 61 - font.width(percent) / 2, CHARGE_Y + 31, theme.text(), false);
 		}
+        if(menu.kind().isBattery()) {
+            batteryPane(graphics);
+            return;
+        }
 		if (sidesView) {
 			sides(graphics);
 		} else {
@@ -464,6 +516,48 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> implemen
 					sidesButton != null ? HELP_Y : MachineSkin.HELP_TOP, HELP_WIDTH, HELP_BOTTOM, theme.help());
 		}
 	}
+
+    private void batteryPane(GuiGraphicsExtractor g) {
+        long capacity=menu.capacity(),charge=menu.energy();
+        int reserve=menu.data(MachineBlockEntity.DATA_BATTERY_RESERVE);
+        int flags=menu.data(MachineBlockEntity.DATA_BATTERY_MODULES);
+        int mode=menu.data(MachineBlockEntity.DATA_BATTERY_MODE);
+        long floor=io.github.jimbozoomer.jugcraft.energy.BatteryEnergyStorage.cutoff(capacity,reserve);
+        long resume=io.github.jimbozoomer.jugcraft.energy.BatteryEnergyStorage.restart(capacity,reserve);
+        boolean held=charge<=floor || (flags&64)!=0;
+        long rate=((flags&32)!=0?16384:menu.kind().maxInput)*menu.data(MachineBlockEntity.DATA_BATTERY_OUTPUT)/100;
+        long net=energyRate();
+        String face=menu.front().getName();
+        int x=27,end=173,y=30;
+        g.text(font,ScreenKit.fit(font,String.format(java.util.Locale.ROOT,"%,d / %,d JE",charge,capacity),146),
+                x,17,theme.label(),false);
+        g.fill(x,y,end,y+7,theme.slotDark());
+        int fill=x+(int)Math.clamp((end-x)*charge/Math.max(1,capacity),0L,(long)(end-x));
+        if(fill>x) g.fill(x,y+1,fill,y+6,0xff67b7eb);
+        if(reserve>0) {
+            int cut=x+146*reserve/100,release=x+146*(reserve+5)/100;
+            g.fill(x,y+1,Math.min(cut,fill),y+6,0xffaa7d49);
+            // The stop mark points down, the restart mark up. Both have a text legend.
+            g.fill(cut,y-2,cut+1,y+7,0xffffbf68);
+            g.fill(cut-2,y-3,cut+3,y-1,0xffffbf68);
+            g.fill(release,y,release+1,y+9,0xff92f0c2);
+            g.fill(release-2,y+8,release+3,y+10,0xff92f0c2);
+        }
+        String state=(flags&16)!=0?"Check modules":mode==3?"Isolated":mode==1?"Charge only":
+                held?(reserve>0?"Reserve held":"Empty"):"Output ready";
+        g.text(font,ScreenKit.fit(font,state,STATUS_WIDTH),STATUS_X,16,held||((flags&16)!=0)?theme.warn():theme.text(),false);
+        g.text(font,"Net "+(net>0?"+":"")+net+" JE/t",STATUS_X,27,theme.dim(),false);
+        g.text(font,reserve==0?"No cutoff":"Stop "+reserve+"%",STATUS_X,39,0xffffbf68,false);
+        g.text(font,reserve==0?"Any charge":"Restart "+(reserve+5)+"%",STATUS_X,50,0xff92f0c2,false);
+        g.text(font,ScreenKit.fit(font,"Out "+face,STATUS_WIDTH),STATUS_X,62,theme.text(),false);
+        String advice;
+        if((flags&16)!=0) advice="Restore tank pairs or remove extra electrolyte to resume.";
+        else if(mode==3) advice="Select a running mode to connect this bank.";
+        else if(mode==1) advice="Select Automatic to supply the "+face+" face.";
+        else if(held) advice=(mode==2?"Enable charging. ":"")+"Reach "+resume+" JE to supply "+face+". Feed any other face.";
+        else advice="Up to "+rate+" JE/t "+face+"."+(reserve>0?" Stops at "+floor+" JE.":"")+(mode==2?" Charging off.":" Other faces charge.");
+        MachineSkin.wrap(g,font,Component.literal(advice),HELP_X,MachineSkin.HELP_TOP,HELP_WIDTH,HELP_BOTTOM,theme.help());
+    }
 
 	/** IN and OUT over a processor's slots, where they fit without touching another slot. */
 	private void slotLabels(GuiGraphicsExtractor graphics) {
@@ -542,13 +636,13 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> implemen
 	/** The sides view: its heading over the faces (which draw themselves), and the faces' key in the help box. */
 	private void sides(GuiGraphicsExtractor graphics) {
 		graphics.text(font, Component.translatable("container.jugcraft.terminal.sides"), STATUS_X, STATUS_Y - 1, theme.text(), false);
-		int y = MachineSkin.wrap(graphics, font, Component.translatable("container.jugcraft.sides.help"), HELP_X, HELP_Y, HELP_WIDTH,
-				HELP_BOTTOM, theme.help());
-		y += 2;
-		for (int mode = 0; mode < MODE_KEYS.length && y + 9 <= HELP_BOTTOM; mode++) {
+		int y = HELP_Y;
+		graphics.text(font, "Click a face", HELP_X, y, theme.help(), false);
+		y += 11;
+		for (int mode = 0; mode < MODE_KEYS.length && y + 8 <= HELP_BOTTOM - 16; mode++) {
 			graphics.fill(HELP_X, y + 1, HELP_X + 6, y + 7, MODE_COLORS[mode]);
 			graphics.text(font, Component.translatable("container.jugcraft.sides.key." + MODE_KEYS[mode]), HELP_X + 9, y, theme.help(), false);
-			y += 9;
+			y += 8;
 		}
 	}
 
