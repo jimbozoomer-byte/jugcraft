@@ -1,0 +1,7 @@
+{
+  "parent": "jugcraft:block/thermal/radioisotope_generator",
+  "textures": {
+    "panel": "jugcraft:block/thermal/radioisotope_generator_active",
+    "particle": "#panel"
+  }
+}

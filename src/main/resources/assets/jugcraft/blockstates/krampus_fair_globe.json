@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/krampus_fair_globe",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "jugcraft:block/krampus_fair_globe",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/krampus_fair_globe",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/krampus_fair_globe",
+      "y": 270
+    }
+  }
+}

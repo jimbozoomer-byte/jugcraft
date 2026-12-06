@@ -243,6 +243,14 @@ def build(registry_path=None):
     referenced_templates = set()
     for p in (DATA / 'worldgen').rglob('*.json'):
         referenced_templates.update(strings(read(p)))
+    # Lost Carols picks a template in Java rather than naming it directly in
+    # worldgen JSON. Still require the actual template and its chest binding.
+    if 'jugcraft:lost_carols' in referenced_templates:
+        placer = ROOT / 'src/main/java/io/github/jimbozoomer/jugcraft/krampus/LostCarols.java'
+        sites = re.search(r'\bSITES\s*=\s*List\.of\(([^)]*)\)', placer.read_text(encoding='utf-8'))
+        if sites is None:
+            raise ValueError('Review the Lost Carols template selector')
+        referenced_templates.update('jugcraft:' + name for name in re.findall(r'"([a-z0-9_/]+)"', sites[1]))
     def nbt_strings(v):
         if isinstance(v, str): yield v
         elif isinstance(v, dict):

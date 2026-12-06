@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/home/iron_scroll_screen"
+    },
+    "facing=east": {
+      "model": "jugcraft:block/home/iron_scroll_screen",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/home/iron_scroll_screen",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/home/iron_scroll_screen",
+      "y": 270
+    }
+  }
+}

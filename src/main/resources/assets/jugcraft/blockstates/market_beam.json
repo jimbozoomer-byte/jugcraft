@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/home/market_beam"
+    },
+    "facing=east": {
+      "model": "jugcraft:block/home/market_beam",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/home/market_beam",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/home/market_beam",
+      "y": 270
+    }
+  }
+}

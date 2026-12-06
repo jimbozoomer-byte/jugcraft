@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "ingredients": [
+    "minecraft:oak_planks",
+    "minecraft:stick",
+    "minecraft:copper_ingot",
+    "minecraft:gold_nugget",
+    "minecraft:spruce_slab"
+  ],
+  "result": {
+    "id": "jugcraft:tidal_wheel",
+    "count": 1
+  }
+}

@@ -1,0 +1,2326 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "market_blush": "jugcraft:block/home/market_blush",
+    "market_lilac": "jugcraft:block/home/market_lilac",
+    "market_paper": "jugcraft:block/home/market_paper",
+    "market_pink": "jugcraft:block/home/market_pink",
+    "oak": "jugcraft:block/home/oak",
+    "walnut": "jugcraft:block/home/walnut",
+    "particle": "jugcraft:block/home/walnut"
+  },
+  "elements": [
+    {
+      "from": [
+        1.0,
+        0,
+        5.0
+      ],
+      "to": [
+        15.0,
+        1,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#walnut",
+          "uv": [
+            1.0,
+            15,
+            15.0,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#walnut",
+          "uv": [
+            1.0,
+            15,
+            15.0,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#walnut",
+          "uv": [
+            5.0,
+            15,
+            11.0,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#walnut",
+          "uv": [
+            5.0,
+            15,
+            11.0,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#walnut",
+          "uv": [
+            1.0,
+            5.0,
+            15.0,
+            11.0
+          ]
+        },
+        "down": {
+          "texture": "#walnut",
+          "uv": [
+            1.0,
+            5.0,
+            15.0,
+            11.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0.7,
+        1,
+        6.712
+      ],
+      "to": [
+        5.3,
+        1.38,
+        9.288
+      ],
+      "faces": {
+        "north": {
+          "texture": "#market_paper",
+          "uv": [
+            10.7,
+            14.62,
+            15.3,
+            15.0
+          ]
+        },
+        "south": {
+          "texture": "#market_paper",
+          "uv": [
+            0.7,
+            14.62,
+            5.3,
+            15.0
+          ]
+        },
+        "west": {
+          "texture": "#market_paper",
+          "uv": [
+            6.712,
+            14.62,
+            9.288,
+            15.0
+          ]
+        },
+        "east": {
+          "texture": "#market_paper",
+          "uv": [
+            6.712,
+            14.62,
+            9.288,
+            15.0
+          ]
+        },
+        "up": {
+          "texture": "#market_paper",
+          "uv": [
+            0.7,
+            6.712,
+            5.3,
+            9.288
+          ]
+        },
+        "down": {
+          "texture": "#market_paper",
+          "uv": [
+            0.7,
+            6.712,
+            5.3,
+            9.288
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1.712,
+        1,
+        5.7
+      ],
+      "to": [
+        4.288,
+        1.38,
+        6.712
+      ],
+      "faces": {
+        "north": {
+          "texture": "#market_paper",
+          "uv": [
+            11.712,
+            14.62,
+            14.288,
+            15.0
+          ]
+        },
+        "south": {
+          "texture": "#market_paper",
+          "uv": [
+            1.712,
+            14.62,
+            4.288,
+            15.0
+          ]
+        },
+        "west": {
+          "texture": "#market_paper",
+          "uv": [
+            5.7,
+            14.62,
+            6.712,
+            15.0
+          ]
+        },
+        "east": {
+          "texture": "#market_paper",
+          "uv": [
+            9.288,
+            14.62,
+            10.3,
+            15.0
+          ]
+        },
+        "up": {
+          "texture": "#market_paper",
+          "uv": [
+            1.712,
+            5.7,
+            4.288,
+            6.712
+          ]
+        },
+        "down": {
+          "texture": "#market_paper",
+          "uv": [
+            1.712,
+            9.288,
+            4.288,
+            10.3
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1.712,
+        1,
+        9.288
+      ],
+      "to": [
+        4.288,
+        1.38,
+        10.3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#market_paper",
+          "uv": [
+            11.712,
+            14.62,
+            14.288,
+            15.0
+          ]
+        },
+        "south": {
+          "texture": "#market_paper",
+          "uv": [
+            1.712,
+            14.62,
+            4.288,
+            15.0
+          ]
+        },
+        "west": {
+          "texture": "#market_paper",
+          "uv": [
+            9.288,
+            14.62,
+            10.3,
+            15.0
+          ]
+        },
+        "east": {
+          "texture": "#market_paper",
+          "uv": [
+            5.7,
+            14.62,
+            6.712,
+            15.0
+          ]
+        },
+        "up": {
+          "texture": "#market_paper",
+          "uv": [
+            1.712,
+            9.288,
+            4.288,
+            10.3
+          ]
+        },
+        "down": {
+          "texture": "#market_paper",
+          "uv": [
+            1.712,
+            5.7,
+            4.288,
+            6.712
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1.07,
+        1.38,
+        6.9192
+      ],
+      "to": [
+        4.93,
+        6.38,
+        9.0808
+      ],
+      "faces": {
+        "north": {
+          "texture": "#market_blush",
+          "uv": [
+            11.07,
+            9.62,
+            14.93,
+            14.62
+          ]
+        },
+        "south": {
+          "texture": "#market_blush",
+          "uv": [
+            1.07,
+            9.62,
+            4.93,
+            14.62
+          ]
+        },
+        "west": {
+          "texture": "#market_blush",
+          "uv": [
+            6.9192,
+            9.62,
+            9.0808,
+            14.62
+          ]
+        },
+        "east": {
+          "texture": "#market_blush",
+          "uv": [
+            6.9192,
+            9.62,
+            9.0808,
+            14.62
+          ]
+        },
+        "up": {
+          "texture": "#market_blush",
+          "uv": [
+            1.07,
+            6.9192,
+            4.93,
+            9.0808
+          ]
+        },
+        "down": {
+          "texture": "#market_blush",
+          "uv": [
+            1.07,
+            6.9192,
+            4.93,
+            9.0808
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1.9192,
+        1.38,
+        6.07
+      ],
+      "to": [
+        4.0808,
+        6.38,
+        6.9192
+      ],
+      "faces": {
+        "north": {
+          "texture": "#market_blush",
+          "uv": [
+            11.9192,
+            9.62,
+            14.0808,
+            14.62
+          ]
+        },
+        "south": {
+          "texture": "#market_blush",
+          "uv": [
+            1.9192,
+            9.62,
+            4.0808,
+            14.62
+          ]
+        },
+        "west": {
+          "texture": "#market_blush",
+          "uv": [
+            6.07,
+            9.62,
+            6.9192,
+            14.62
+          ]
+        },
+        "east": {
+          "texture": "#market_blush",
+          "uv": [
+            9.0808,
+            9.62,
+            9.93,
+            14.62
+          ]
+        },
+        "up": {
+          "texture": "#market_blush",
+          "uv": [
+            1.9192,
+            6.07,
+            4.0808,
+            6.9192
+          ]
+        },
+        "down": {
+          "texture": "#market_blush",
+          "uv": [
+            1.9192,
+            9.0808,
+            4.0808,
+            9.93
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1.9192,
+        1.38,
+        9.0808
+      ],
+      "to": [
+        4.0808,
+        6.38,
+        9.93
+      ],
+      "faces": {
+        "north": {
+          "texture": "#market_blush",
+          "uv": [
+            11.9192,
+            9.62,
+            14.0808,
+            14.62
+          ]
+        },
+        "south": {
+          "texture": "#market_blush",
+          "uv": [
+            1.9192,
+            9.62,
+            4.0808,
+            14.62
+          ]
+        },
+        "west": {
+          "texture": "#market_blush",
+          "uv": [
+            9.0808,
+            9.62,
+            9.93,
+            14.62
+          ]
+        },
+        "east": {
+          "texture": "#market_blush",
+          "uv": [
+            6.07,
+            9.62,
+            6.9192,
+            14.62
+          ]
+        },
+        "up": {
+          "texture": "#market_blush",
+          "uv": [
+            1.9192,
+            9.0808,
+            4.0808,
+            9.93
+          ]
+        },
+        "down": {
+          "texture": "#market_blush",
+          "uv": [
+            1.9192,
+            6.07,
+            4.0808,
+            6.9192
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0.7,
+        6.38,
+        6.712
+      ],
+      "to": [
+        5.3,
+        6.76,
+        9.288
+      ],
+      "faces": {
+        "north": {
+          "texture": "#market_paper",
+          "uv": [
+            10.7,
+            9.24,
+            15.3,
+            9.62
+          ]
+        },
+        "south": {
+          "texture": "#market_paper",
+          "uv": [
+            0.7,
+            9.24,
+            5.3,
+            9.62
+          ]
+        },
+        "west": {
+          "texture": "#market_paper",
+          "uv": [
+            6.712,
+            9.24,
+            9.288,
+            9.62
+          ]
+        },
+        "east": {
+          "texture": "#market_paper",
+          "uv": [
+            6.712,
+            9.24,
+            9.288,
+            9.62
+          ]
+        },
+        "up": {
+          "texture": "#market_paper",
+          "uv": [
+            0.7,
+            6.712,
+            5.3,
+            9.288
+          ]
+        },
+        "down": {
+          "texture": "#market_paper",
+          "uv": [
+            0.7,
+            6.712,
+            5.3,
+            9.288
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1.712,
+        6.38,
+        5.7
+      ],
+      "to": [
+        4.288,
+        6.76,
+        6.712
+      ],
+      "faces": {
+        "north": {
+          "texture": "#market_paper",
+          "uv": [
+            11.712,
+            9.24,
+            14.288,
+            9.62
+          ]
+        },
+        "south": {
+          "texture": "#market_paper",
+          "uv": [
+            1.712,
+            9.24,
+            4.288,
+            9.62
+          ]
+        },
+        "west": {
+          "texture": "#market_paper",
+          "uv": [
+            5.7,
+            9.24,
+            6.712,
+            9.62
+          ]
+        },
+        "east": {
+          "texture": "#market_paper",
+          "uv": [
+            9.288,
+            9.24,
+            10.3,
+            9.62
+          ]
+        },
+        "up": {
+          "texture": "#market_paper",
+          "uv": [
+            1.712,
+            5.7,
+            4.288,
+            6.712
+          ]
+        },
+        "down": {
+          "texture": "#market_paper",
+          "uv": [
+            1.712,
+            9.288,
+            4.288,
+            10.3
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1.712,
+        6.38,
+        9.288
+      ],
+      "to": [
+        4.288,
+        6.76,
+        10.3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#market_paper",
+          "uv": [
+            11.712,
+            9.24,
+            14.288,
+            9.62
+          ]
+        },
+        "south": {
+          "texture": "#market_paper",
+          "uv": [
+            1.712,
+            9.24,
+            4.288,
+            9.62
+          ]
+        },
+        "west": {
+          "texture": "#market_paper",
+          "uv": [
+            9.288,
+            9.24,
+            10.3,
+            9.62
+          ]
+        },
+        "east": {
+          "texture": "#market_paper",
+          "uv": [
+            5.7,
+            9.24,
+            6.712,
+            9.62
+          ]
+        },
+        "up": {
+          "texture": "#market_paper",
+          "uv": [
+            1.712,
+            9.288,
+            4.288,
+            10.3
+          ]
+        },
+        "down": {
+          "texture": "#market_paper",
+          "uv": [
+            1.712,
+            5.7,
+            4.288,
+            6.712
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2.4,
+        6.76,
+        7.4
+      ],
+      "to": [
+        3.6,
+        7.27,
+        8.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#oak",
+          "uv": [
+            12.4,
+            8.73,
+            13.6,
+            9.24
+          ]
+        },
+        "south": {
+          "texture": "#oak",
+          "uv": [
+            2.4,
+            8.73,
+            3.6,
+            9.24
+          ]
+        },
+        "west": {
+          "texture": "#oak",
+          "uv": [
+            7.4,
+            8.73,
+            8.6,
+            9.24
+          ]
+        },
+        "east": {
+          "texture": "#oak",
+          "uv": [
+            7.4,
+            8.73,
+            8.6,
+            9.24
+          ]
+        },
+        "up": {
+          "texture": "#oak",
+          "uv": [
+            2.4,
+            7.4,
+            3.6,
+            8.6
+          ]
+        },
+        "down": {
+          "texture": "#oak",
+          "uv": [
+            2.4,
+            7.4,
+            3.6,
+            8.6
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2.535,
+        0.9,
+        5.85
+      ],
+      "to": [
+        3.465,
+        4.25,
+        6.15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#market_blush",
+          "uv": [
+            12.535,
+            11.75,
+            13.465,
+            15.0
+          ]
+        },
+        "south": {
+          "texture": "#market_blush",
+          "uv": [
+            2.535,
+            11.75,
+            3.465,
+            15.0
+          ]
+        },
+        "west": {
+          "texture": "#market_blush",
+          "uv": [
+            5.85,
+            11.75,
+            6.15,
+            15.0
+          ]
+        },
+        "east": {
+          "texture": "#market_blush",
+          "uv": [
+            9.85,
+            11.75,
+            10.15,
+            15.0
+          ]
+        },
+        "up": {
+          "texture": "#market_blush",
+          "uv": [
+            2.535,
+            5.85,
+            3.465,
+            6.15
+          ]
+        },
+        "down": {
+          "texture": "#market_blush",
+          "uv": [
+            2.535,
+            9.85,
+            3.465,
+            10.15
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5.7,
+        1,
+        6.712
+      ],
+      "to": [
+        10.3,
+        1.38,
+        9.288
+      ],
+      "faces": {
+        "north": {
+          "texture": "#market_paper",
+          "uv": [
+            5.7,
+            14.62,
+            10.3,
+            15.0
+          ]
+        },
+        "south": {
+          "texture": "#market_paper",
+          "uv": [
+            5.7,
+            14.62,
+            10.3,
+            15.0
+          ]
+        },
+        "west": {
+          "texture": "#market_paper",
+          "uv": [
+            6.712,
+            14.62,
+            9.288,
+            15.0
+          ]
+        },
+        "east": {
+          "texture": "#market_paper",
+          "uv": [
+            6.712,
+            14.62,
+            9.288,
+            15.0
+          ]
+        },
+        "up": {
+          "texture": "#market_paper",
+          "uv": [
+            5.7,
+            6.712,
+            10.3,
+            9.288
+          ]
+        },
+        "down": {
+          "texture": "#market_paper",
+          "uv": [
+            5.7,
+            6.712,
+            10.3,
+            9.288
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.712,
+        1,
+        5.7
+      ],
+      "to": [
+        9.288,
+        1.38,
+        6.712
+      ],
+      "faces": {
+        "north": {
+          "texture": "#market_paper",
+          "uv": [
+            6.712,
+            14.62,
+            9.288,
+            15.0
+          ]
+        },
+        "south": {
+          "texture": "#market_paper",
+          "uv": [
+            6.712,
+            14.62,
+            9.288,
+            15.0
+          ]
+        },
+        "west": {
+          "texture": "#market_paper",
+          "uv": [
+            5.7,
+            14.62,
+            6.712,
+            15.0
+          ]
+        },
+        "east": {
+          "texture": "#market_paper",
+          "uv": [
+            9.288,
+            14.62,
+            10.3,
+            15.0
+          ]
+        },
+        "up": {
+          "texture": "#market_paper",
+          "uv": [
+            6.712,
+            5.7,
+            9.288,
+            6.712
+          ]
+        },
+        "down": {
+          "texture": "#market_paper",
+          "uv": [
+            6.712,
+            9.288,
+            9.288,
+            10.3
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.712,
+        1,
+        9.288
+      ],
+      "to": [
+        9.288,
+        1.38,
+        10.3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#market_paper",
+          "uv": [
+            6.712,
+            14.62,
+            9.288,
+            15.0
+          ]
+        },
+        "south": {
+          "texture": "#market_paper",
+          "uv": [
+            6.712,
+            14.62,
+            9.288,
+            15.0
+          ]
+        },
+        "west": {
+          "texture": "#market_paper",
+          "uv": [
+            9.288,
+            14.62,
+            10.3,
+            15.0
+          ]
+        },
+        "east": {
+          "texture": "#market_paper",
+          "uv": [
+            5.7,
+            14.62,
+            6.712,
+            15.0
+          ]
+        },
+        "up": {
+          "texture": "#market_paper",
+          "uv": [
+            6.712,
+            9.288,
+            9.288,
+            10.3
+          ]
+        },
+        "down": {
+          "texture": "#market_paper",
+          "uv": [
+            6.712,
+            5.7,
+            9.288,
+            6.712
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.07,
+        1.38,
+        6.9192
+      ],
+      "to": [
+        9.93,
+        8.38,
+        9.0808
+      ],
+      "faces": {
+        "north": {
+          "texture": "#market_pink",
+          "uv": [
+            6.07,
+            7.62,
+            9.93,
+            14.62
+          ]
+        },
+        "south": {
+          "texture": "#market_pink",
+          "uv": [
+            6.07,
+            7.62,
+            9.93,
+            14.62
+          ]
+        },
+        "west": {
+          "texture": "#market_pink",
+          "uv": [
+            6.9192,
+            7.62,
+            9.0808,
+            14.62
+          ]
+        },
+        "east": {
+          "texture": "#market_pink",
+          "uv": [
+            6.9192,
+            7.62,
+            9.0808,
+            14.62
+          ]
+        },
+        "up": {
+          "texture": "#market_pink",
+          "uv": [
+            6.07,
+            6.9192,
+            9.93,
+            9.0808
+          ]
+        },
+        "down": {
+          "texture": "#market_pink",
+          "uv": [
+            6.07,
+            6.9192,
+            9.93,
+            9.0808
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.9192,
+        1.38,
+        6.07
+      ],
+      "to": [
+        9.0808,
+        8.38,
+        6.9192
+      ],
+      "faces": {
+        "north": {
+          "texture": "#market_pink",
+          "uv": [
+            6.9192,
+            7.62,
+            9.0808,
+            14.62
+          ]
+        },
+        "south": {
+          "texture": "#market_pink",
+          "uv": [
+            6.9192,
+            7.62,
+            9.0808,
+            14.62
+          ]
+        },
+        "west": {
+          "texture": "#market_pink",
+          "uv": [
+            6.07,
+            7.62,
+            6.9192,
+            14.62
+          ]
+        },
+        "east": {
+          "texture": "#market_pink",
+          "uv": [
+            9.0808,
+            7.62,
+            9.93,
+            14.62
+          ]
+        },
+        "up": {
+          "texture": "#market_pink",
+          "uv": [
+            6.9192,
+            6.07,
+            9.0808,
+            6.9192
+          ]
+        },
+        "down": {
+          "texture": "#market_pink",
+          "uv": [
+            6.9192,
+            9.0808,
+            9.0808,
+            9.93
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.9192,
+        1.38,
+        9.0808
+      ],
+      "to": [
+        9.0808,
+        8.38,
+        9.93
+      ],
+      "faces": {
+        "north": {
+          "texture": "#market_pink",
+          "uv": [
+            6.9192,
+            7.62,
+            9.0808,
+            14.62
+          ]
+        },
+        "south": {
+          "texture": "#market_pink",
+          "uv": [
+            6.9192,
+            7.62,
+            9.0808,
+            14.62
+          ]
+        },
+        "west": {
+          "texture": "#market_pink",
+          "uv": [
+            9.0808,
+            7.62,
+            9.93,
+            14.62
+          ]
+        },
+        "east": {
+          "texture": "#market_pink",
+          "uv": [
+            6.07,
+            7.62,
+            6.9192,
+            14.62
+          ]
+        },
+        "up": {
+          "texture": "#market_pink",
+          "uv": [
+            6.9192,
+            9.0808,
+            9.0808,
+            9.93
+          ]
+        },
+        "down": {
+          "texture": "#market_pink",
+          "uv": [
+            6.9192,
+            6.07,
+            9.0808,
+            6.9192
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5.7,
+        8.38,
+        6.712
+      ],
+      "to": [
+        10.3,
+        8.76,
+        9.288
+      ],
+      "faces": {
+        "north": {
+          "texture": "#market_paper",
+          "uv": [
+            5.7,
+            7.24,
+            10.3,
+            7.62
+          ]
+        },
+        "south": {
+          "texture": "#market_paper",
+          "uv": [
+            5.7,
+            7.24,
+            10.3,
+            7.62
+          ]
+        },
+        "west": {
+          "texture": "#market_paper",
+          "uv": [
+            6.712,
+            7.24,
+            9.288,
+            7.62
+          ]
+        },
+        "east": {
+          "texture": "#market_paper",
+          "uv": [
+            6.712,
+            7.24,
+            9.288,
+            7.62
+          ]
+        },
+        "up": {
+          "texture": "#market_paper",
+          "uv": [
+            5.7,
+            6.712,
+            10.3,
+            9.288
+          ]
+        },
+        "down": {
+          "texture": "#market_paper",
+          "uv": [
+            5.7,
+            6.712,
+            10.3,
+            9.288
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.712,
+        8.38,
+        5.7
+      ],
+      "to": [
+        9.288,
+        8.76,
+        6.712
+      ],
+      "faces": {
+        "north": {
+          "texture": "#market_paper",
+          "uv": [
+            6.712,
+            7.24,
+            9.288,
+            7.62
+          ]
+        },
+        "south": {
+          "texture": "#market_paper",
+          "uv": [
+            6.712,
+            7.24,
+            9.288,
+            7.62
+          ]
+        },
+        "west": {
+          "texture": "#market_paper",
+          "uv": [
+            5.7,
+            7.24,
+            6.712,
+            7.62
+          ]
+        },
+        "east": {
+          "texture": "#market_paper",
+          "uv": [
+            9.288,
+            7.24,
+            10.3,
+            7.62
+          ]
+        },
+        "up": {
+          "texture": "#market_paper",
+          "uv": [
+            6.712,
+            5.7,
+            9.288,
+            6.712
+          ]
+        },
+        "down": {
+          "texture": "#market_paper",
+          "uv": [
+            6.712,
+            9.288,
+            9.288,
+            10.3
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.712,
+        8.38,
+        9.288
+      ],
+      "to": [
+        9.288,
+        8.76,
+        10.3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#market_paper",
+          "uv": [
+            6.712,
+            7.24,
+            9.288,
+            7.62
+          ]
+        },
+        "south": {
+          "texture": "#market_paper",
+          "uv": [
+            6.712,
+            7.24,
+            9.288,
+            7.62
+          ]
+        },
+        "west": {
+          "texture": "#market_paper",
+          "uv": [
+            9.288,
+            7.24,
+            10.3,
+            7.62
+          ]
+        },
+        "east": {
+          "texture": "#market_paper",
+          "uv": [
+            5.7,
+            7.24,
+            6.712,
+            7.62
+          ]
+        },
+        "up": {
+          "texture": "#market_paper",
+          "uv": [
+            6.712,
+            9.288,
+            9.288,
+            10.3
+          ]
+        },
+        "down": {
+          "texture": "#market_paper",
+          "uv": [
+            6.712,
+            5.7,
+            9.288,
+            6.712
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.4,
+        8.76,
+        7.4
+      ],
+      "to": [
+        8.6,
+        9.27,
+        8.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#oak",
+          "uv": [
+            7.4,
+            6.73,
+            8.6,
+            7.24
+          ]
+        },
+        "south": {
+          "texture": "#oak",
+          "uv": [
+            7.4,
+            6.73,
+            8.6,
+            7.24
+          ]
+        },
+        "west": {
+          "texture": "#oak",
+          "uv": [
+            7.4,
+            6.73,
+            8.6,
+            7.24
+          ]
+        },
+        "east": {
+          "texture": "#oak",
+          "uv": [
+            7.4,
+            6.73,
+            8.6,
+            7.24
+          ]
+        },
+        "up": {
+          "texture": "#oak",
+          "uv": [
+            7.4,
+            7.4,
+            8.6,
+            8.6
+          ]
+        },
+        "down": {
+          "texture": "#oak",
+          "uv": [
+            7.4,
+            7.4,
+            8.6,
+            8.6
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.535,
+        0.9,
+        5.85
+      ],
+      "to": [
+        8.465,
+        5.55,
+        6.15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#market_pink",
+          "uv": [
+            7.535,
+            10.45,
+            8.465,
+            15.0
+          ]
+        },
+        "south": {
+          "texture": "#market_pink",
+          "uv": [
+            7.535,
+            10.45,
+            8.465,
+            15.0
+          ]
+        },
+        "west": {
+          "texture": "#market_pink",
+          "uv": [
+            5.85,
+            10.45,
+            6.15,
+            15.0
+          ]
+        },
+        "east": {
+          "texture": "#market_pink",
+          "uv": [
+            9.85,
+            10.45,
+            10.15,
+            15.0
+          ]
+        },
+        "up": {
+          "texture": "#market_pink",
+          "uv": [
+            7.535,
+            5.85,
+            8.465,
+            6.15
+          ]
+        },
+        "down": {
+          "texture": "#market_pink",
+          "uv": [
+            7.535,
+            9.85,
+            8.465,
+            10.15
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        10.7,
+        1,
+        6.712
+      ],
+      "to": [
+        15.3,
+        1.38,
+        9.288
+      ],
+      "faces": {
+        "north": {
+          "texture": "#market_paper",
+          "uv": [
+            0.7,
+            14.62,
+            5.3,
+            15.0
+          ]
+        },
+        "south": {
+          "texture": "#market_paper",
+          "uv": [
+            10.7,
+            14.62,
+            15.3,
+            15.0
+          ]
+        },
+        "west": {
+          "texture": "#market_paper",
+          "uv": [
+            6.712,
+            14.62,
+            9.288,
+            15.0
+          ]
+        },
+        "east": {
+          "texture": "#market_paper",
+          "uv": [
+            6.712,
+            14.62,
+            9.288,
+            15.0
+          ]
+        },
+        "up": {
+          "texture": "#market_paper",
+          "uv": [
+            10.7,
+            6.712,
+            15.3,
+            9.288
+          ]
+        },
+        "down": {
+          "texture": "#market_paper",
+          "uv": [
+            10.7,
+            6.712,
+            15.3,
+            9.288
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        11.712,
+        1,
+        5.7
+      ],
+      "to": [
+        14.288,
+        1.38,
+        6.712
+      ],
+      "faces": {
+        "north": {
+          "texture": "#market_paper",
+          "uv": [
+            1.712,
+            14.62,
+            4.288,
+            15.0
+          ]
+        },
+        "south": {
+          "texture": "#market_paper",
+          "uv": [
+            11.712,
+            14.62,
+            14.288,
+            15.0
+          ]
+        },
+        "west": {
+          "texture": "#market_paper",
+          "uv": [
+            5.7,
+            14.62,
+            6.712,
+            15.0
+          ]
+        },
+        "east": {
+          "texture": "#market_paper",
+          "uv": [
+            9.288,
+            14.62,
+            10.3,
+            15.0
+          ]
+        },
+        "up": {
+          "texture": "#market_paper",
+          "uv": [
+            11.712,
+            5.7,
+            14.288,
+            6.712
+          ]
+        },
+        "down": {
+          "texture": "#market_paper",
+          "uv": [
+            11.712,
+            9.288,
+            14.288,
+            10.3
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        11.712,
+        1,
+        9.288
+      ],
+      "to": [
+        14.288,
+        1.38,
+        10.3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#market_paper",
+          "uv": [
+            1.712,
+            14.62,
+            4.288,
+            15.0
+          ]
+        },
+        "south": {
+          "texture": "#market_paper",
+          "uv": [
+            11.712,
+            14.62,
+            14.288,
+            15.0
+          ]
+        },
+        "west": {
+          "texture": "#market_paper",
+          "uv": [
+            9.288,
+            14.62,
+            10.3,
+            15.0
+          ]
+        },
+        "east": {
+          "texture": "#market_paper",
+          "uv": [
+            5.7,
+            14.62,
+            6.712,
+            15.0
+          ]
+        },
+        "up": {
+          "texture": "#market_paper",
+          "uv": [
+            11.712,
+            9.288,
+            14.288,
+            10.3
+          ]
+        },
+        "down": {
+          "texture": "#market_paper",
+          "uv": [
+            11.712,
+            5.7,
+            14.288,
+            6.712
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        11.07,
+        1.38,
+        6.9192
+      ],
+      "to": [
+        14.93,
+        5.38,
+        9.0808
+      ],
+      "faces": {
+        "north": {
+          "texture": "#market_lilac",
+          "uv": [
+            1.07,
+            10.62,
+            4.93,
+            14.62
+          ]
+        },
+        "south": {
+          "texture": "#market_lilac",
+          "uv": [
+            11.07,
+            10.62,
+            14.93,
+            14.62
+          ]
+        },
+        "west": {
+          "texture": "#market_lilac",
+          "uv": [
+            6.9192,
+            10.62,
+            9.0808,
+            14.62
+          ]
+        },
+        "east": {
+          "texture": "#market_lilac",
+          "uv": [
+            6.9192,
+            10.62,
+            9.0808,
+            14.62
+          ]
+        },
+        "up": {
+          "texture": "#market_lilac",
+          "uv": [
+            11.07,
+            6.9192,
+            14.93,
+            9.0808
+          ]
+        },
+        "down": {
+          "texture": "#market_lilac",
+          "uv": [
+            11.07,
+            6.9192,
+            14.93,
+            9.0808
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        11.9192,
+        1.38,
+        6.07
+      ],
+      "to": [
+        14.0808,
+        5.38,
+        6.9192
+      ],
+      "faces": {
+        "north": {
+          "texture": "#market_lilac",
+          "uv": [
+            1.9192,
+            10.62,
+            4.0808,
+            14.62
+          ]
+        },
+        "south": {
+          "texture": "#market_lilac",
+          "uv": [
+            11.9192,
+            10.62,
+            14.0808,
+            14.62
+          ]
+        },
+        "west": {
+          "texture": "#market_lilac",
+          "uv": [
+            6.07,
+            10.62,
+            6.9192,
+            14.62
+          ]
+        },
+        "east": {
+          "texture": "#market_lilac",
+          "uv": [
+            9.0808,
+            10.62,
+            9.93,
+            14.62
+          ]
+        },
+        "up": {
+          "texture": "#market_lilac",
+          "uv": [
+            11.9192,
+            6.07,
+            14.0808,
+            6.9192
+          ]
+        },
+        "down": {
+          "texture": "#market_lilac",
+          "uv": [
+            11.9192,
+            9.0808,
+            14.0808,
+            9.93
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        11.9192,
+        1.38,
+        9.0808
+      ],
+      "to": [
+        14.0808,
+        5.38,
+        9.93
+      ],
+      "faces": {
+        "north": {
+          "texture": "#market_lilac",
+          "uv": [
+            1.9192,
+            10.62,
+            4.0808,
+            14.62
+          ]
+        },
+        "south": {
+          "texture": "#market_lilac",
+          "uv": [
+            11.9192,
+            10.62,
+            14.0808,
+            14.62
+          ]
+        },
+        "west": {
+          "texture": "#market_lilac",
+          "uv": [
+            9.0808,
+            10.62,
+            9.93,
+            14.62
+          ]
+        },
+        "east": {
+          "texture": "#market_lilac",
+          "uv": [
+            6.07,
+            10.62,
+            6.9192,
+            14.62
+          ]
+        },
+        "up": {
+          "texture": "#market_lilac",
+          "uv": [
+            11.9192,
+            9.0808,
+            14.0808,
+            9.93
+          ]
+        },
+        "down": {
+          "texture": "#market_lilac",
+          "uv": [
+            11.9192,
+            6.07,
+            14.0808,
+            6.9192
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        10.7,
+        5.38,
+        6.712
+      ],
+      "to": [
+        15.3,
+        5.76,
+        9.288
+      ],
+      "faces": {
+        "north": {
+          "texture": "#market_paper",
+          "uv": [
+            0.7,
+            10.24,
+            5.3,
+            10.62
+          ]
+        },
+        "south": {
+          "texture": "#market_paper",
+          "uv": [
+            10.7,
+            10.24,
+            15.3,
+            10.62
+          ]
+        },
+        "west": {
+          "texture": "#market_paper",
+          "uv": [
+            6.712,
+            10.24,
+            9.288,
+            10.62
+          ]
+        },
+        "east": {
+          "texture": "#market_paper",
+          "uv": [
+            6.712,
+            10.24,
+            9.288,
+            10.62
+          ]
+        },
+        "up": {
+          "texture": "#market_paper",
+          "uv": [
+            10.7,
+            6.712,
+            15.3,
+            9.288
+          ]
+        },
+        "down": {
+          "texture": "#market_paper",
+          "uv": [
+            10.7,
+            6.712,
+            15.3,
+            9.288
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        11.712,
+        5.38,
+        5.7
+      ],
+      "to": [
+        14.288,
+        5.76,
+        6.712
+      ],
+      "faces": {
+        "north": {
+          "texture": "#market_paper",
+          "uv": [
+            1.712,
+            10.24,
+            4.288,
+            10.62
+          ]
+        },
+        "south": {
+          "texture": "#market_paper",
+          "uv": [
+            11.712,
+            10.24,
+            14.288,
+            10.62
+          ]
+        },
+        "west": {
+          "texture": "#market_paper",
+          "uv": [
+            5.7,
+            10.24,
+            6.712,
+            10.62
+          ]
+        },
+        "east": {
+          "texture": "#market_paper",
+          "uv": [
+            9.288,
+            10.24,
+            10.3,
+            10.62
+          ]
+        },
+        "up": {
+          "texture": "#market_paper",
+          "uv": [
+            11.712,
+            5.7,
+            14.288,
+            6.712
+          ]
+        },
+        "down": {
+          "texture": "#market_paper",
+          "uv": [
+            11.712,
+            9.288,
+            14.288,
+            10.3
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        11.712,
+        5.38,
+        9.288
+      ],
+      "to": [
+        14.288,
+        5.76,
+        10.3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#market_paper",
+          "uv": [
+            1.712,
+            10.24,
+            4.288,
+            10.62
+          ]
+        },
+        "south": {
+          "texture": "#market_paper",
+          "uv": [
+            11.712,
+            10.24,
+            14.288,
+            10.62
+          ]
+        },
+        "west": {
+          "texture": "#market_paper",
+          "uv": [
+            9.288,
+            10.24,
+            10.3,
+            10.62
+          ]
+        },
+        "east": {
+          "texture": "#market_paper",
+          "uv": [
+            5.7,
+            10.24,
+            6.712,
+            10.62
+          ]
+        },
+        "up": {
+          "texture": "#market_paper",
+          "uv": [
+            11.712,
+            9.288,
+            14.288,
+            10.3
+          ]
+        },
+        "down": {
+          "texture": "#market_paper",
+          "uv": [
+            11.712,
+            5.7,
+            14.288,
+            6.712
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        12.4,
+        5.76,
+        7.4
+      ],
+      "to": [
+        13.6,
+        6.27,
+        8.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#oak",
+          "uv": [
+            2.4,
+            9.73,
+            3.6,
+            10.24
+          ]
+        },
+        "south": {
+          "texture": "#oak",
+          "uv": [
+            12.4,
+            9.73,
+            13.6,
+            10.24
+          ]
+        },
+        "west": {
+          "texture": "#oak",
+          "uv": [
+            7.4,
+            9.73,
+            8.6,
+            10.24
+          ]
+        },
+        "east": {
+          "texture": "#oak",
+          "uv": [
+            7.4,
+            9.73,
+            8.6,
+            10.24
+          ]
+        },
+        "up": {
+          "texture": "#oak",
+          "uv": [
+            12.4,
+            7.4,
+            13.6,
+            8.6
+          ]
+        },
+        "down": {
+          "texture": "#oak",
+          "uv": [
+            12.4,
+            7.4,
+            13.6,
+            8.6
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        12.535,
+        0.9,
+        5.85
+      ],
+      "to": [
+        13.465,
+        3.6,
+        6.15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#market_lilac",
+          "uv": [
+            2.535,
+            12.4,
+            3.465,
+            15.0
+          ]
+        },
+        "south": {
+          "texture": "#market_lilac",
+          "uv": [
+            12.535,
+            12.4,
+            13.465,
+            15.0
+          ]
+        },
+        "west": {
+          "texture": "#market_lilac",
+          "uv": [
+            5.85,
+            12.4,
+            6.15,
+            15.0
+          ]
+        },
+        "east": {
+          "texture": "#market_lilac",
+          "uv": [
+            9.85,
+            12.4,
+            10.15,
+            15.0
+          ]
+        },
+        "up": {
+          "texture": "#market_lilac",
+          "uv": [
+            12.535,
+            5.85,
+            13.465,
+            6.15
+          ]
+        },
+        "down": {
+          "texture": "#market_lilac",
+          "uv": [
+            12.535,
+            9.85,
+            13.465,
+            10.15
+          ]
+        }
+      }
+    }
+  ]
+}

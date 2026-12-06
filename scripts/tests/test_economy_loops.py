@@ -131,6 +131,8 @@ RECORDED_MINTING = {
     'jugcraft/recipe/sawing/planks': (8, 12),
     # Crusher: 1 cobblestone (1) -> 1 gravel (4).
     'jugcraft/recipe/crushing/cobblestone': (1, 4),
+    # The powered pulverizer also runs this exact crusher job, at the same yield.
+    'jugcraft/recipe/pulverizing/cobblestone': (1, 4),
     # Sifter: 1 gravel (4) -> flint (4), 12% iron nugget and 8% tin nugget (256/9 each), all counted whole.
     'jugcraft/recipe/sifting/gravel': (4, Fraction(548, 9)),
     # Sifter: 1 coarse dirt (5/2) -> dirt (1), 15% cotton seeds (1) and 10% wheat seeds (16), counted whole.
@@ -240,6 +242,11 @@ class TransmutationOutputConversionTests(unittest.TestCase):
                          + str({k: (str(v[0]), str(v[1])) for k, v in found.items() if k not in RECORDED_MINTING}))
         for name, numbers in RECORDED_MINTING.items():
             self.assertEqual(numbers, found[name], name)
+
+    def test_pulverizer_shares_only_the_existing_cobble_rate(self):
+        # A change to ingredients, quantities or byproducts needs a fresh review.
+        self.assertEqual(RECIPES['jugcraft/recipe/crushing/cobblestone'],
+                         RECIPES['jugcraft/recipe/pulverizing/cobblestone'])
 
     def test_conversion_audit_detects_a_minting_recipe(self):
         """Negative case: the scan sees a formable input that returns more essence than it costs."""

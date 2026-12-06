@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "jugcraft:blue_desk_clock",
+    "minecraft:iron_nugget",
+    "minecraft:gold_nugget"
+  ],
+  "result": {
+    "id": "jugcraft:twin_bell_clock",
+    "count": 1
+  }
+}

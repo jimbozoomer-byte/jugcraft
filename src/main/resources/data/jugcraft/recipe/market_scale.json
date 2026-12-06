@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:gold_ingot",
+    "minecraft:bowl",
+    "minecraft:heavy_weighted_pressure_plate"
+  ],
+  "result": {
+    "id": "jugcraft:market_scale",
+    "count": 1
+  }
+}

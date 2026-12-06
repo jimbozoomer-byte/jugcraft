@@ -206,13 +206,65 @@ public class MachineMenu extends AbstractContainerMenu {
 		}
 		addStandardInventorySlots(inventory, 8, 84);
 		addDataSlots(data);
+		addDataSlot(undoAvailable);
 	}
 
-	/** Side-configuration buttons (ids 0..5 cycle a face, 6 toggles ejecting); only the server applies them. */
+	public static final int UNDO_LAYOUT = 44;
+	private final net.minecraft.world.inventory.DataSlot undoAvailable = net.minecraft.world.inventory.DataSlot.standalone();
+	private int priorSides, appliedSides;
+
+	public boolean canUndoLayout() {
+		return undoAvailable.get() != 0;
+	}
+
+	@Override
+	public void broadcastChanges() {
+		if (canUndoLayout() && container instanceof MachineBlockEntity machine && machine.sides().pack() != appliedSides) {
+			undoAvailable.set(0);
+		}
+		super.broadcastChanges();
+	}
+
+	MachineBlockEntity controller() {
+		return container instanceof MachineBlockEntity m ? m : null;
+	}
+
+	public boolean outputOnly() {
+		return kind.isProcessor() && kind.outputSlot() == 0;
+	}
+
+	public net.minecraft.core.Direction front() {
+		var d = net.minecraft.core.Direction.from3DDataValue(data(MachineBlockEntity.DATA_FRONT));
+		return d.getAxis().isHorizontal() ? d : net.minecraft.core.Direction.NORTH;
+	}
+
+	/** Only the active, nearby menu can edit the real block. A preset never touches contents. */
 	@Override
 	public boolean clickMenuButton(Player player, int id) {
-		return stillValid(player) && container instanceof MachineBlockEntity machine
-			&& (machine.clickBatteryButton(id) || machine.clickSideButton(id));
+		if (!stillValid(player) || !(container instanceof MachineBlockEntity machine) || player.isSpectator()) return false;
+		var layout = SideConfig.Layout.fromButton(id);
+		if (layout == null && id != UNDO_LAYOUT) return machine.clickBatteryButton(id) || machine.clickSideButton(id);
+		if (!kind.isProcessor() || player.containerMenu != this) return false;
+		if (!(machine.getLevel() instanceof net.minecraft.server.level.ServerLevel level) ||
+				player.level() != level || !io.github.jimbozoomer.jugcraft.concordance.Authority.mayChange(level, player, machine.getBlockPos())) {
+			player.sendOverlayMessage(net.minecraft.network.chat.Component.literal("You cannot change the item layout here."));
+			return false;
+		}
+		var sides = machine.sides();
+		if (id == UNDO_LAYOUT) {
+			if (!canUndoLayout() || sides.pack() != appliedSides) return false;
+			sides.unpack(priorSides);
+			undoAvailable.set(0);
+		} else {
+			int next = layout.preview(sides, outputOnly()).pack();
+			if (next == sides.pack()) return true;
+			priorSides = sides.pack();
+			appliedSides = next;
+			sides.unpack(next);
+			undoAvailable.set(1);
+		}
+		machine.setChanged();
+		return true;
 	}
 
 	public MachineKind kind() {

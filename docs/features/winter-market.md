@@ -130,6 +130,20 @@ With the default US calendar, the cornucopia stays up throughout Thanksgiving we
 
 At season’s end the city tree accepts collections only. Once all gifts have been taken, the next seasonal pass restores the square. A player build in the canopy’s path also holds up installation, and clearing that space lets the town try again.
 
+### Repairing the spawn Christmas tree
+
+The December 3 source adds a one-time repair for the main square. The original Christmas release `20261202.1` predates these commands. Check command availability before using them. Keep the square loaded and make a world backup before overwriting edits.
+
+1. During the Christmas season, run `/jugcraft town fir preview` as an operator. It reports the number of changes, saved decoration protections and example coordinates. A refusal identifies the chunks to load or obstructions to address. Preview leaves the square unchanged.
+2. Review the affected positions. From the server console or an owner-level account, run `/jugcraft town fir apply`. This can replace ordinary player blocks where the fir goes. It removes surviving pieces of the former display and leaves unrelated builds in the gaps. Storage, overlapping protected sites and players in the way can prevent placement.
+3. Look for the verified completion message, then preview again. Expect zero changes and zero saved protections to clear. Save the world. If a write was interrupted, resolve the reported obstruction and repeat the repair.
+
+Use the same apply command to return a manually placed matching fir to the seasonal calendar, even when the preview reports zero changes. The command verifies the tree and gift inventory before recording ownership. Existing parcels remain collectible. Only the repaired display loses its saved decoration overrides. The harbour fir, other town decorations and future automatic placement checks keep their usual protections.
+
+On December 3, 2026, Jugcraft Summer received the tree by console on release `20261202.1`. All 1,393 positions matched, including the gift base at `1400 115 504` and the tip of the star at `1400 145 504`. The world was saved and the temporary pack disabled. Run the adoption step above when the command reaches the server. Other worlds use their own town origin.
+
+OpenAI Codex (GPT-6) implemented the command and tested it on a dedicated server. `CityChristmasTreeGameTests` covers refusal with stored items, replacement of an ordinary edit, adoption without rewriting an existing tree, preservation of parcels and nearby builds, and seasonal cleanup after the last collection.
+
 ## Art and town placement
 
 Follow [the pack art guide](../ART_DIRECTION.md). Broad warm-cream bands and different lantern fittings distinguish the two lamps. Give the fir a stepped canopy, an open skirt, a visible trunk and a topper readable from the entrance. The dark basalt, weathered timber and folded blue wool belong together at the hot spring. Check visible backs, undersides, real placement footprints and scale against a one-block table.

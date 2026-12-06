@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "jugcraft:item/ice_racing_boat_150cc"
+  }
+}

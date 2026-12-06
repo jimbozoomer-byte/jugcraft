@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "facing=north,post=false": {
+      "model": "jugcraft:block/home/fair_canopy",
+      "y": 0
+    },
+    "facing=north,post=true": {
+      "model": "jugcraft:block/home/fair_canopy_supported",
+      "y": 0
+    },
+    "facing=east,post=false": {
+      "model": "jugcraft:block/home/fair_canopy",
+      "y": 90
+    },
+    "facing=east,post=true": {
+      "model": "jugcraft:block/home/fair_canopy_supported",
+      "y": 90
+    },
+    "facing=south,post=false": {
+      "model": "jugcraft:block/home/fair_canopy",
+      "y": 180
+    },
+    "facing=south,post=true": {
+      "model": "jugcraft:block/home/fair_canopy_supported",
+      "y": 180
+    },
+    "facing=west,post=false": {
+      "model": "jugcraft:block/home/fair_canopy",
+      "y": 270
+    },
+    "facing=west,post=true": {
+      "model": "jugcraft:block/home/fair_canopy_supported",
+      "y": 270
+    }
+  }
+}

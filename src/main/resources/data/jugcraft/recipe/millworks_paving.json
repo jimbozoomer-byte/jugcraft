@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "jugcraft:concrete",
+    "minecraft:stone_slab",
+    "minecraft:gravel"
+  ],
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "result": {
+    "id": "jugcraft:millworks_paving",
+    "count": 4
+  }
+}

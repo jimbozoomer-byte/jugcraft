@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MVM"
+  ],
+  "key": {
+    "M": "jugcraft:krampus_black_mark",
+    "V": "jugcraft:krampus_fair_globe"
+  },
+  "result": {
+    "id": "jugcraft:krampus_fair_globe",
+    "count": 2
+  }
+}

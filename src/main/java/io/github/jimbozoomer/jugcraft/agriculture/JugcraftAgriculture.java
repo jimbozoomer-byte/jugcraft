@@ -1553,6 +1553,7 @@ public final class JugcraftAgriculture {
 				.sized(1.4F, 2.9F).eyeHeight(2.5F).fireImmune().clientTrackingRange(10).updateInterval(1));
 		FabricDefaultAttributeRegistry.register(HORSEMAN_RIDER, HorsemanRider.createAttributes());
 		HorsemanSightings.register();
+		SantaSightings.register();
 		Block lantern = registerBlock("horseman_lantern", LanternBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE)
 				.strength(1.0F).sound(SoundType.LANTERN).lightLevel(state -> 15).noOcclusion().pushReaction(PushReaction.POPPED));
 		registerItem("horseman_lantern", props -> new BlockItem(lantern, props), new Item.Properties().useBlockDescriptionPrefix()

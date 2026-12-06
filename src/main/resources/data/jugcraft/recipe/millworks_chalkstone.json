@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:calcite",
+    "minecraft:diorite",
+    "minecraft:stone"
+  ],
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "result": {
+    "id": "jugcraft:millworks_chalkstone",
+    "count": 4
+  }
+}

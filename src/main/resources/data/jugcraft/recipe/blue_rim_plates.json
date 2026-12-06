@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:brick",
+    "minecraft:brick",
+    "minecraft:white_dye",
+    "minecraft:blue_dye"
+  ],
+  "result": {
+    "id": "jugcraft:blue_rim_plates",
+    "count": 1
+  }
+}

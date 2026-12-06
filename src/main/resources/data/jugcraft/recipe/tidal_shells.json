@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "ingredients": [
+    "minecraft:nautilus_shell",
+    "minecraft:pink_dye",
+    "minecraft:orange_dye",
+    "minecraft:spruce_slab"
+  ],
+  "result": {
+    "id": "jugcraft:tidal_shells",
+    "count": 1
+  }
+}

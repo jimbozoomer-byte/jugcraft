@@ -350,9 +350,93 @@ def _ritual_page(key):
             f"({info['ley'] * info['steps'] * parts['channel']} in all).")
 
 
+def hollow_sources():
+    """Exact drop routes described in the Hollow pages, including picking up placed decor."""
+    from hollow_keepsakes import GROUPS
+    elves = {"entities/cinder_elf", "entities/bell_thief"}
+    boss = "entities/krampus"
+    from hollow_registry import HOUSES
+    from hollow_treasury import SETS
+    sites = {"chests/misfit_post", "chests/ribbon_mill", "chests/silent_belfry"} | {"chests/"+k for k in HOUSES}
+    sources = {
+        "stolen_ribbon": elves | sites | {boss},
+        "winter_seal": {"chests/silent_belfry"},
+        "gilt_bellstone": {boss, "blocks/krampus_gilt_bellstone"},
+        "rimeheart": {boss},
+        "coal_sack": elves | {"blocks/krampus_coal_sack"},
+    }
+    for group, items in GROUPS.items():
+        for key in items:
+            sources[key] = {boss if group == "krampus" else "chests/" + group, "blocks/krampus_" + key}
+    for k in ("winter_seal","stolen_ribbon","tower","toll_bell","candelabrum"):
+        sources[k].add("chests/blackpine_hall")
+    sources["black_mark"]=elves | sites | {boss,"chests/hollow_strongbox","chests/blackpine_hall"}
+    for site,h in HOUSES.items():
+        enemy="entities/"+h.lord
+        sources["black_mark"].add(enemy)
+        sources[h.altar]={"blocks/krampus_"+h.altar}
+        sources[h.token]={enemy}
+        sources[h.effigy]={enemy,"blocks/krampus_"+h.effigy}
+        for key in SETS[site]:
+            sources[key]={enemy,"chests/"+site,"blocks/krampus_"+key}
+    for key in ("stolen_ribbon","black_mark"):sources[key].add("chests/cinder_camp")
+    sources["wayfinder"]={"chests/cinder_camp"}
+    from hollow_bands import FLAGS
+    for key in FLAGS:sources[key]={"blocks/krampus_"+key}
+    from hollow_snowfall import SITES
+    for site,(_,pieces) in SITES.items():
+        for key in pieces:sources[key]={"blocks/krampus_"+key,"chests/"+site}
+        for key in ("black_mark","stolen_ribbon"):sources[key].add("chests/"+site)
+    sources["throne"]={"blocks/krampus_throne"}
+    for k in ("vigil","lantern","parade_clock","rose_cloche"):sources[k].add("chests/blackpine_hall")
+    return {"krampus_" + key: routes for key, routes in sources.items()}
+
+
+def _hollow_pages():
+    from hollow_keepsakes import GROUPS
+    pages = {
+        "crossing_bell": "Stand on solid ground in the Overworld and ring into the air. In the Hollow, sneak and ring to find a landmark. Ring normally to go home. Lost the bell? Use /krampus home.",
+        "stolen_ribbon": "Cinder Elves drop one ribbon and Bell Thieves drop two. Every landmark chest also holds ribbons and Krampus drops twelve. Save three for a Seal of the Long Night.",
+        "winter_seal": "Find one in a Silent Belfry chest or craft it with three ribbons. Use it on Gilt Bellstone inside Krampus Hollow. Leave open floor nearby. When the bells ring twice, move outside the snowflake circle before the third toll.",
+        "gilt_bellstone": "Look for a gold bell on a dark stone pedestal in the Silent Belfry. Krampus also drops one. Use a Seal of the Long Night on this block anywhere in Krampus Hollow to summon Krampus.",
+        "rimeheart": "Defeat Krampus in the Hollow for a guaranteed Rimeheart. Gold and diamonds turn it into a Midnight Star.",
+        "midnight_star": "Carry the star in your off hand to refresh night vision and Haste. It stays intact when used.",
+        "coal_sack": "Cinder Elves and Bell Thieves sometimes drop this little sack in Krampus Hollow. Each has a six percent chance.",
+    }
+    for group, items in GROUPS.items():
+        names = ", ".join(name for name, _ in items.values())
+        source = "Krampus drops" if group == "krampus" else f"Each {group.replace('_', ' ').title()} chest in Krampus Hollow holds"
+        for key in items:
+            pages[key] = f"{source} one of these three keepsakes. {names}."
+    from hollow_registry import HOUSES, HINTS
+    from hollow_treasury import SETS
+    pages.update(HINTS)
+    pages["wayfinder"]+=" Craft it or search the barrel beneath the little striped tents between halls."
+    pages["stolen_ribbon"]+=" Use one on a keeper's mask in the Hollow. See /krampus guide for all eight destinations."
+    pages["gilt_bellstone"]+=" Find one in the Silent Belfry or Blackpine Hall. Krampus drops two."
+    from hollow_bands import CREWS
+    for crew,(name,*_) in CREWS.items():
+        pages[crew+"_colors"]="Defeat the "+name+" captain in Krampus Hollow. Copy the standard between two Black Marks."
+    from hollow_snowfall import SITES, GLOBES
+    for site,(title,pieces) in SITES.items():
+        for key in pieces:
+            pages[key]=f"Look between the large buildings in Krampus Hollow for {title}. "
+            pages[key]+= ("Its barrel always has this globe. Use it empty-handed for a carol. Save copies of all four to combine around a Midnight Star." if key in GLOBES
+                          else "Collect this miniature on site or try the barrel for a bonus souvenir.")
+            pages[key]+=" Place one between two Black Marks to make a copy."
+    pages["throne"]="Defeat crowned Krampus with a Seal of the Four Houses. Only that encounter drops the miniature throne."
+    for site,h in HOUSES.items():
+        directions=f"In Krampus Hollow use /krampus trail {h.trail} to find {h.title}. Offer a Stolen Ribbon to the mask to challenge {h.title_lord}."
+        pages[h.token]+=" "+directions
+        pages[h.effigy]=directions+" A victory always awards this figurine."
+        for key in SETS[site]:
+            pages[key]=directions+" Search the main chest or defeat the keeper for a chance. Craft one between two Black Marks to make a second copy."
+    return {"krampus_" + key: text + " These details apply " + DEFAULT + "." for key, text in pages.items()}
+
+
 def pages():
     """Each page's words: item -> text."""
-    return {**_boss_pages(), **{item: _ritual_page(ritual) for item, ritual in RITUALS.items()}}
+    return {**_hollow_pages(), **_boss_pages(), **{item: _ritual_page(ritual) for item, ritual in RITUALS.items()}}
 
 
 def rows():

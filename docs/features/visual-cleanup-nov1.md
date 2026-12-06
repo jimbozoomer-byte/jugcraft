@@ -99,3 +99,9 @@ were invented in this model/texture cleanup. Some unused template/special-render
 particle aliases still produce loading warnings; resolved block faces and effective
 ordinary materials are checked separately. The 48 component-level open-surface
 diagnostics remain in the report for exhaustive assembled-state acceptance.
+
+## Pilot heading
+
+December 3, OpenAI Codex (GPT-6). The earlier roll transform already lowers the inside wing. During the new cockpit comparison, a biplane reached −42 degrees of heading with the rider still looking at zero. A longer turn brings the opposite side of the craft into view. The local pilot now faces forward on boarding and follows the actual change in heading each tick. Turning the mouse still lets you look off to either side. Other seats retain free observation.
+
+AircraftFlightClientGameTests uses actual left and right inputs, compares heading and roll, checks a deliberate 23-degree look offset and photographs the cockpit, rear and front views. Recheck in the owner's usual camera setup after release. A front-facing camera mirrors the pilot's left and right on screen.

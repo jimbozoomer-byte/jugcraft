@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jugcraft · The winter builder’s guide</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf7ef;color:#192d2b;font:16px/1.55 system-ui,sans-serif}button,input{font:inherit;color:inherit}button{cursor:pointer;border:1px solid #bdbfb2;background:transparent;border-radius:7px;padding:.46em .83em}button:hover,button[aria-pressed=true]{background:#174840;color:white;border-color:#174840}button:focus-visible,input:focus-visible{outline:3px solid #d07928;outline-offset:2px}header{background:#113c37;color:#fff9e9;padding:25px 0 29px;border-bottom:4px solid #ce9753}main,header>div{width:min(1200px,92%);margin:auto}small,.label{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.13em}header small{color:#f4cb89}h1,h2{font:normal clamp(2rem,5vw,4rem)/1.08 Georgia,serif;margin:.3em 0}h2{font-size:clamp(1.65rem,3vw,2.45rem)}p{margin:.65em 0 1em}header p{margin-bottom:0;color:#dce9dd}nav,.row,.filters{display:flex;align-items:center;gap:9px;flex-wrap:wrap}nav{margin:20px 0}nav button{padding:.6em 1.3em}main{padding-bottom:48px}.filters button{font-size:.92rem}.tools{display:flex;align-items:center;gap:14px;margin:18px 0;flex-wrap:wrap}.tools input{min-width:0;flex:1 1 320px;padding:.72em 1em;border-radius:7px;border:1px solid #84918a;background:#fffef9}#grid,#tour{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:16px}#tour{grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr))}.card{padding:0;overflow:hidden;text-align:left;display:flex;flex-direction:column;background:#fffef9;border-color:#d6d6c9}.card img,dialog img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.card small{color:#875628;padding:13px 16px 0}.card:hover small{color:#ffdc99}.card strong{padding:3px 16px 17px;line-height:1.35}dialog{width:min(1060px,96%);max-width:96%;max-height:94dvh;padding:0;background:#fffdf6;border:none;border-radius:12px;color:inherit}dialog::backdrop{background:#091917cc}dialog>footer{position:sticky;top:0;background:#fffdf6;z-index:2;border-bottom:1px solid #ddd6c5;padding:10px 14px}#close{margin-left:auto}.detail{display:grid;grid-template-columns:1.25fr 1fr;align-items:start}.detail section{padding:22px;min-width:0}.recipe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:16px 0}.recipe span{display:grid;align-items:center;text-align:center;font-size:.82rem;overflow-wrap:anywhere;min-height:52px;padding:5px;background:#e9e9dc;border-radius:3px}.recipe span:empty{background:#f5f3ea}code{overflow-wrap:anywhere;display:block;background:#eeede2;padding:10px;border-radius:5px}.tour .detail{display:block}.tour .detail section{padding:18px 24px}.tour .detail img{object-fit:contain;max-height:52vh;background:#102321}.detail small{color:#835121}#position{font-variant-numeric:tabular-nums;font-size:.9rem}#caption{margin:10px 0}#more{margin-top:16px}.muted{color:#56655d;font-size:.93rem}#empty{padding:20px 0} [hidden]{display:none!important}
+@media(max-width:710px){.detail{display:block}.detail section{padding:15px}dialog>footer{gap:5px!important;padding:8px}dialog button{font-size:.88rem}#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card strong{font-size:.9rem;padding:5px 10px 12px}.card small{font-size:.65rem;padding:9px 10px 0}.filters button{font-size:.82rem}#position{font-size:.78rem}nav button{padding:.5em .75em}}
+details{margin:.9rem 0;border-top:1px solid #c0bcae;padding-top:.55rem}summary{cursor:pointer;font-weight:600;color:#176059}details svg{display:block;width:100%;max-width:500px;margin:.6rem auto}.walk-help{max-width:820px}details p{font-size:.94rem}#spot{font-variant-numeric:tabular-nums}
+#basket{padding:.75rem 0;margin:.5rem 0 1rem;border-bottom:1px solid #c0bcae}#basket li{display:flex;align-items:center;gap:.5rem;margin:.5rem 0;flex-wrap:wrap}#basket ul{padding-left:0}#basket li span{flex:1;min-width:9em}#basket ol{columns:2;list-style:none;padding:0}#basket ol li{display:block;break-inside:avoid;margin:0}#basket input{width:5rem;min-width:0;padding:.35em}#add{background:#174840;color:white;margin:.6em .3em .2em 0}#added{font-size:.88rem}#copy{margin:.5em .35em .5em 0}@media(max-width:710px){#basket ol{columns:1}}
+</style></head><body>
+<header><div><small>Jugcraft &nbsp; / &nbsp; Local edition &nbsp; / &nbsp; 03 Dec 2026</small><h1>The winter builder’s guide</h1><p>524 craftable pieces photographed in Minecraft. Browse the rooms or look up a recipe.</p></div></header>
+<main><nav aria-label="Guide"><button id="browse">Find a piece</button><button id="visit">Tour the world</button></nav>
+<details class="walk-help"><summary>Walk through all 524 pieces in Minecraft</summary><p>Use a spare creative Superflat world with commands enabled and the matching Jugcraft build. Add Winter-Walk.zip to that world’s data packs. If the world is open, run <code>/reload</code>. Keep the zip intact. Choose a clear site with at least 60 blocks to either side, 54 north and south, and 28 blocks of height. Stand on the ground in the middle and let the chunks load. Placement will replace blocks.</p><code>/place template winter_walk:exhibition ~-60 ~-1 ~-54</code><p>You start just north of the fountain. Open any recipe and expand its map. Gold circles mark copies of that piece. The blue diamond marks where you stood to place the exhibition.</p></details>
+<details id="basket"><summary id="basketLabel">Building list</summary><p>Open a recipe and add a piece here. Enter how many blocks you want. The list rounds up to whole crafts and combines the ingredients. Save a text copy to keep your list after closing the page.</p><ul></ul><ol></ol><button id="saveList" disabled>Save list as text</button></details>
+<section id="catalog"><div class="filters" aria-label="Collection"></div><div class="tools"><input type="search" placeholder="Search by name, ingredient or block ID" aria-label="Search pieces"><span id="count" aria-live="polite"></span></div><div id="grid"></div><p id="empty" hidden>Try a shorter search or select All.</p></section>
+<section id="scenes" hidden><p>Open a collection to step through the pictures. The controls and arrow keys move between views.</p><p class="muted">These are local test worlds. Some residents and animals were staged for the photographs. The College views reveal hidden rooms. Only use template commands in clear space in a spare world, because they can overwrite blocks.</p><div id="tour"></div></section></main>
+<dialog aria-labelledby="title"><footer class="row"><button id="back">← Prev</button><button id="next">Next →</button><span id="position"></span><button id="close">Close</button></footer><div class="detail"><img id="photo" alt=""><section><small id="group"></small><h2 id="title"></h2><strong id="method"></strong><p id="how"></p><div class="recipe"></div><button id="add">Add to building list</button><span id="added" role="status"></span><p id="tip"></p><code id="key"></code><button id="copy" type="button">Copy</button><details id="where"><summary>Find on the Winter Walk map</summary><div id="map"></div><p id="spot"></p></details><button id="more"></button></section></div></dialog>
+<script>
+const [all,rooms]=/*COLLECTION*/,el=s=>document.querySelector(s),d=el('dialog'),search=el('input');
+let group='All',shown=[],i=0,room=null;
+function node(tag,t){let n=document.createElement(tag);if(t!==undefined)n.textContent=t;return n}
+function text(id,t){let n=el('#'+id);n.textContent=t||'';n.hidden=!t}
+function card(src,k,title,fn){let n=node('button'),im=new Image();n.className='card';im.loading='lazy';im.alt='';im.src=src;n.append(im,node('small',k),node('strong',title));n.onclick=fn;return n}
+function tab(t){el('#catalog').hidden=t;el('#scenes').hidden=!t;el('#browse').setAttribute('aria-pressed',!t);el('#visit').setAttribute('aria-pressed',t)}
+const wish=new Map();
+function list(){
+ const ul=el('#basket ul'),ol=el('#basket ol'),totals=new Map(),lines=[];
+ ul.replaceChildren();ol.replaceChildren();
+ text('basketLabel','Building list'+(wish.size?' · '+wish.size+' selected':''));
+ el('#saveList').disabled=!wish.size;
+ for(const [c,n] of wish){
+  let times=Math.ceil(n/c.count),line=n+' × '+c.name+'  ('+times+' craft'+(times>1?'s':'')+', makes '+times*c.count+')';
+  lines.push(line);
+  let li=node('li',''),num=node('input',''),remove=node('button','Remove');
+  num.type='number';num.min='1';num.max='9999';num.value=n;num.setAttribute('aria-label','Quantity of '+c.name);
+  num.onchange=()=>{wish.set(c,Math.min(9999,Math.max(1,Math.round(+num.value||1))));list()};
+  remove.setAttribute('aria-label','Remove '+c.name);remove.onclick=()=>{wish.delete(c);list()};
+  li.append(node('span',line),num,remove);ul.append(li);
+  for(let k of c.grid)totals.set(k,(totals.get(k)||0)+times);
+ }
+ lines.push('','Ingredients');
+ for(let [k,n] of [...totals].sort(([a],[b])=>a.localeCompare(b))){let s=n+' × '+k;lines.push(s);ol.append(node('li',s))}
+ el('#saveList').onclick=()=>{let a=node('a',''),url=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}));a.href=url;a.download='Jugcraft building list.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000)};
+}
+function locate(c){
+ const where=el('#where');where.hidden=!!room;if(room)return;
+ const rect=(x,z,w,h,color)=>'<rect x="'+x+'" y="'+z+'" width="'+w+'" height="'+h+'" rx="1.1" fill="'+color+'"/>';
+ const name=(x,z,s)=>'<text x="'+x+'" y="'+z+'" fill="#fff9e7" font-size="4.4" text-anchor="middle">'+s+'</text>';
+ let plan=rect(0,-7,121,123,'#19382f')+rect(0,41,121,44,'#c8b18a')+rect(57,41,7,44,'#ede2c5')+rect(0,60,121,7,'#ede2c5');
+ for(let [x,z,w,h,t] of [[4,4,33,37,'Dome'],[41,0,39,41,'Garden'],[86,14,29,27,'Workshop'],[10,85,21,23,'Letters'],[45,85,31,23,'Shops'],[88,85,25,23,'Inn']])plan+=rect(x,z,w,h,'#386459')+name(x+w/2,z+h/2,t);
+ for(let z of [52,74])for(let x of [9,23,37,51,69,83,97,111])plan+=rect(x-6,z-1,13,4,'#854a39');
+ plan+=name(60,-2,'NORTH ↑')+'<circle cx="60.5" cy="63.5" r="3" fill="#48808d"/><path d="M60.5 51.5l3 3-3 3-3-3z" fill="#1a8afb" stroke="#113042" stroke-width=".7"/>';
+ for(let [x,y,z] of c.spots)plan+='<circle cx="'+(x+.5)+'" cy="'+(z+.5)+'" r="2.2" fill="#ffda4d" stroke="#231909" stroke-width=".72"/>';
+ el('#map').innerHTML='<svg role="img" aria-label="North-up plan of the Winter Walk" viewBox="0 -7 121 123">'+plan+'</svg>';
+ let dir=(n,a,b)=>n?Math.abs(n)+' '+(n>0?a:b):'';
+ const dist=([x,y,z])=>Math.hypot(x-60,y-1,z-54);
+ const [x,y,z]=c.spots.slice().sort((a,b)=>dist(a)-dist(b))[0];
+ text('spot',(c.spots.length>1?'Nearest of '+c.spots.length+' copies':'One copy')+' from the blue starting diamond. Walk '+[dir(x-60,'east','west'),dir(z-54,'south','north')].filter(Boolean).join(' and ')+'. Look '+(y===1?'at foot level':Math.abs(y-1)+' block'+(Math.abs(y-1)===1?'':'s')+(y>1?' above':' below')+' foot level')+'.');
+}
+function show(j){
+ let len=room?room.photos.length:shown.length;if(!len)return;i=(j+len)%len;
+ let c=room||shown[i],im=el('#photo'),more=el('#more'),r=el('.recipe');d.classList.toggle('tour',!!room);
+ text('position',(i+1)+' / '+len);im.src=room?room.photos[i]:c.img;im.alt=room?room.title+' · view '+(i+1):c.name;
+ r.hidden=!!room;r.replaceChildren();more.hidden=false;
+ if(room){text('group',room.group||'In motion');text('title',room.title);text('method',room.size?'Template size · '+room.size+' blocks (X × Y × Z)':'');text('how',room.desc);text('tip',room.template?'Use in a spare world on clear ground. Placement can overwrite blocks. The template does not spawn the photographed residents.':'');text('key',room.template==='winter_walk:exhibition'?'/place template winter_walk:exhibition ~-60 ~-1 ~-54':room.template?'/place template jugcraft:town/'+room.template+' ~ ~-1 ~':'');more.hidden=!room.group;more.textContent='Browse these pieces';more.onclick=()=>{group=room.group;search.value='';d.close();tab(false);render();scrollTo(0,0)}}
+ else{text('group',c.group);text('title',c.name);text('method','Makes '+c.count+' · Best tool: '+c.tool);text('how','Use one of each ingredient shown, in any order. Repeated squares mean repeated ingredients.');text('tip',c.tip);text('key','jugcraft:'+c.id);r.replaceChildren(...Array.from({length:9},(_,j)=>node('span',c.grid[j]||'')));more.textContent='See this collection in game';more.onclick=()=>{room=rooms.find(t=>t.group===c.group);show(0)}}
+ let add=el('#add');add.hidden=!!room;text('added',wish.has(c)?wish.get(c)+' selected':'');
+ add.onclick=()=>{wish.set(c,Math.min(9999,(wish.get(c)||0)+1));list();text('added',wish.get(c)+' selected')};
+ let copy=el('#copy');copy.hidden=!!room&&!room.template;copy.textContent=room?'Copy placement command':'Copy /give command';
+ copy.onclick=async()=>{let s=room?el('#key').textContent:'/give @s jugcraft:'+c.id;try{await navigator.clipboard.writeText(s);copy.textContent='Copied'}catch{window.prompt('Copy this command',s)}};
+ locate(c);if(!d.open)d.showModal();d.scrollTop=0
+}
+function render(){
+ let terms=search.value.toLowerCase().trim().split(/\s+/);shown=all.filter(c=>(group==='All'||group===c.group)&&terms.every(t=>[c.name,'jugcraft:'+c.id,c.group,c.tip,...c.grid].join(' ').toLowerCase().includes(t)));
+ text('count',shown.length+' / '+all.length);el('#empty').hidden=shown.length>0;
+ for(let n of el('.filters').children)n.setAttribute('aria-pressed',n.textContent===group);
+ el('#grid').replaceChildren(...shown.map((c,j)=>card(c.img,c.group,c.name,()=>{room=null;show(j)})))
+}
+for(let g of ['All',...rooms.map(t=>t.group).filter(Boolean)]){let n=node('button',g);n.onclick=()=>{group=g;render()};el('.filters').append(n)}
+for(let t of rooms)el('#tour').append(card(t.photos[0],t.photos.length+' views',t.title,()=>{room=t;show(0)}));
+el('#browse').onclick=()=>tab(false);el('#visit').onclick=()=>tab(true);search.oninput=render;
+el('#back').onclick=()=>show(i-1);el('#next').onclick=()=>show(i+1);el('#close').onclick=()=>d.close();
+d.onkeydown=e=>{if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)};d.onclick=e=>{if(e.target===d)d.close()};tab(false);render()
+</script></body></html>

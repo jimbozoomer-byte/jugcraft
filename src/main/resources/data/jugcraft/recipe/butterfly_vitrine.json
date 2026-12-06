@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:glass",
+    "minecraft:glass_pane",
+    "minecraft:iron_bars",
+    "minecraft:glowstone_dust",
+    "minecraft:yellow_dye",
+    "minecraft:honeycomb"
+  ],
+  "result": {
+    "id": "jugcraft:butterfly_vitrine",
+    "count": 1
+  }
+}

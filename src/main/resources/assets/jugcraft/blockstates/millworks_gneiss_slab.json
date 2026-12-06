@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=double": {
+      "model": "jugcraft:block/millworks_gneiss"
+    },
+    "type=bottom": {
+      "model": "jugcraft:block/millworks_gneiss_slab"
+    },
+    "type=top": {
+      "model": "jugcraft:block/millworks_gneiss_slab_top"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:barrel",
+    "minecraft:spruce_planks",
+    "minecraft:gold_nugget",
+    "minecraft:tripwire_hook"
+  ],
+  "result": {
+    "id": "jugcraft:stable_tack_locker",
+    "count": 1
+  }
+}

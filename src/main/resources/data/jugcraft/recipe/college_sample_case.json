@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:chest",
+    "minecraft:amethyst_shard",
+    "minecraft:raw_copper",
+    "minecraft:quartz",
+    "minecraft:flint"
+  ],
+  "result": {
+    "id": "jugcraft:college_sample_case",
+    "count": 1
+  }
+}

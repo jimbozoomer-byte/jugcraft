@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:green_wool",
+    "minecraft:gold_nugget",
+    "jugcraft:citadel_honey",
+    "minecraft:iron_nugget"
+  ],
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "result": {
+    "id": "jugcraft:citadel_sun_pennon",
+    "count": 2
+  }
+}

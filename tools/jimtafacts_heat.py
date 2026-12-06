@@ -89,6 +89,11 @@ def generate(shared=True):
  dump(RES/'data/jugcraft/recipe/jimtafacts_heat/construction_foam.json',{'type':'jugcraft:chemical_reaction','items':[{'ingredient':'jugcraft:jimta_cf_powder','count':1}],'fluids':[{'fluid':'minecraft:water','amount':1000}],'fluid_results':[{'fluid':'jugcraft:jimta_construction_foam_fluid','amount':3200}],'time':100,'energy_per_tick':8})
  from jimtafacts_fluid_recipes import recipes as coolant_recipes
  dump(RES/'data/jugcraft/recipe/chemical_reaction/jimta_coolant.json',coolant_recipes()['jimta_coolant'])
+ # Keep every original model available under its existing path for the classic pack.
+ import thermal_housings
+ thermal_housings.install(dump,RES,DEVICES)
+ for gas in ('jimta_steam','jimta_superheated_steam'):
+  lang['block.jugcraft.'+gas]=lang['fluid.jugcraft.'+gas]
  if shared:
   path=RES/'assets/jugcraft/lang/en_us.json';data=json.loads(path.read_text(encoding='utf-8'));data.update(lang);dump(path,data)
   for name in ('mineable/pickaxe','needs_stone_tool'):

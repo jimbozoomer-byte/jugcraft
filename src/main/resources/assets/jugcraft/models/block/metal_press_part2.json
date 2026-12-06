@@ -2,6 +2,7 @@
   "ambientocclusion": false,
   "textures": {
     "dp_chrome": "jugcraft:block/dp_chrome",
+    "dp_hazard": "jugcraft:block/dp_hazard",
     "dp_rubber": "jugcraft:block/dp_rubber",
     "dr_amber": "jugcraft:block/dr_amber",
     "dr_band": "jugcraft:block/dr_band",
@@ -184,6 +185,32 @@
         },
         "down": {
           "texture": "#dr_rust_pipe"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        10.24,
+        0
+      ],
+      "to": [
+        8.0,
+        10.35,
+        4.0
+      ],
+      "faces": {
+        "south": {
+          "texture": "#sp_die"
+        },
+        "east": {
+          "texture": "#sp_die"
+        },
+        "up": {
+          "texture": "#sp_die"
+        },
+        "down": {
+          "texture": "#sp_die"
         }
       }
     },

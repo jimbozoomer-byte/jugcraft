@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "RTR",
+    "III"
+  ],
+  "key": {
+    "C": "minecraft:comparator",
+    "T": "minecraft:redstone_torch",
+    "R": "minecraft:redstone",
+    "I": "minecraft:copper_ingot"
+  },
+  "result": {
+    "id": "jugcraft:stock_relay",
+    "count": 1
+  }
+}

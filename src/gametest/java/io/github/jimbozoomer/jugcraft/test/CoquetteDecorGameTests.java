@@ -2,6 +2,7 @@ package io.github.jimbozoomer.jugcraft.test;
 
 import com.google.gson.JsonParser;
 import io.github.jimbozoomer.jugcraft.Jugcraft;
+import io.github.jimbozoomer.jugcraft.agriculture.MultiDecorationBlock;
 import java.util.ArrayList;
 import java.util.List;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
@@ -32,15 +33,20 @@ import net.minecraft.world.phys.Vec3;
 
 public final class CoquetteDecorGameTests {
     private static final String ARENA = "jugcraft-test:tatterlace_arena";
-    private static final List<String> WALL = List.of("velvet_tree_bow", "pearl_swag", "ballet_stocking", "velvet_wreath");
-    private static final List<String> HANG = List.of("rosebud_baubles", "heart_locket", "mistletoe", "angel_chimes");
+    private static final List<String> WALL = List.of("velvet_tree_bow", "pearl_swag", "ballet_stocking", "velvet_wreath",
+            "heart_wreath", "ribbon_festoon", "bow_mirror", "heart_mittens", "ribbon_skates");
+    private static final List<String> HANG = List.of("rosebud_baubles", "heart_locket", "mistletoe", "angel_chimes",
+            "gilt_star", "sleigh_bells", "crystal_icicles", "pearl_chandelier");
     private static final List<String> STAND = List.of("bottlebrush_tree", "lace_tree_skirt", "fairy_topper", "porcelain_swan",
-            "slipper_globe", "ribbon_music_box", "bow_candlesticks", "teacup_candle", "hatbox_gifts", "velvet_runner", "bonbon_tray", "fireside_cushion");
+            "slipper_globe", "ribbon_music_box", "bow_candlesticks", "teacup_candle", "hatbox_gifts", "velvet_runner", "bonbon_tray", "fireside_cushion",
+            "rocking_horse", "porcelain_fawn", "ribbon_teddy", "sugarplum_dancer", "winter_carousel", "pink_poinsettia",
+            "macaron_tree", "strawberry_showcake", "gift_sleigh", "snow_cottage", "peppermint_lantern");
+    private static final List<String> TREES = List.of("pink_christmas_tree", "grand_pink_christmas_tree");
 
     @GameTest
     public void everyListedRecipeCraftsItsOwnDecoration(GameTestHelper h) throws Exception {
         var level = h.getLevel();
-        for (var group : List.of(WALL, HANG, STAND)) for (String name : group) {
+        for (var group : List.of(WALL, HANG, STAND, TREES)) for (String name : group) {
             var block = block(name);
             h.assertTrue(block != Blocks.AIR && block.asItem() != Items.AIR, "Block item exists for " + name);
             var stacks = new ArrayList<ItemStack>();
@@ -62,7 +68,7 @@ public final class CoquetteDecorGameTests {
     }
 
     @GameTest(structure = ARENA)
-    public void allTwentyPlaceRotateAndDropOnLosingTheirSupport(GameTestHelper h) {
+    public void piecesPlaceRotateAndDropOnLosingTheirSupport(GameTestHelper h) {
         var level = h.getLevel();
         var player = TestPlayers.survivor(h);
         int index = 0;
@@ -88,6 +94,17 @@ public final class CoquetteDecorGameTests {
                 var direction = rotated.getValue(BlockStateProperties.HORIZONTAL_FACING);
                 rotated = rotated.rotate(Rotation.CLOCKWISE_90);
                 h.assertTrue(rotated.getValue(BlockStateProperties.HORIZONTAL_FACING) == direction.getClockWise(), "Quarter-turn " + rotated);
+            }
+            if (List.of("snow_cottage", "peppermint_lantern", "pearl_chandelier").contains(name)) {
+                h.assertTrue(state.getLightEmission() == 12, "Lamp starts lit");
+                click(player, pos, face, ItemStack.EMPTY);
+                h.assertTrue(level.getBlockState(pos).getLightEmission() == 0, "Switch off " + name);
+                click(player, pos, face, ItemStack.EMPTY);
+                h.assertTrue(level.getBlockState(pos).equals(state), "Switch back on " + name);
+            }
+            if (name.equals("winter_carousel")) {
+                click(player, pos, face, ItemStack.EMPTY);
+                h.assertTrue(level.getBlockTicks().hasScheduledTick(pos, block), "The carousel plays its carol");
             }
             level.removeBlock(support, false);
             h.assertTrue(level.getBlockState(pos).isAir() && drops(h, pos, block.asItem()) == 1,
@@ -207,6 +224,78 @@ public final class CoquetteDecorGameTests {
                     && !level.getBlockTicks().hasScheduledTick(pos, music), "Melody ends without a permanent tick");
             h.succeed();
         });
+    }
+
+    @GameTest(structure = ARENA)
+    public void pinkTreesPlaceLightAndPackAsOne(GameTestHelper h) {
+        var level = h.getLevel();
+        var player = TestPlayers.survivor(h);
+        for (String name : TREES) {
+            boolean grand = name.startsWith("grand");
+            var tree = (MultiDecorationBlock) block(name);
+            var root = h.absolutePos(new BlockPos(grand ? 18 : 8, 2, 10));
+            var top = root.above(grand ? 5 : 2);
+            level.setBlockAndUpdate(root.below(), Blocks.STONE.defaultBlockState());
+            player.snapTo(Vec3.atCenterOf(root.north(3)));
+            player.setYRot(0);
+            var stack = new ItemStack(tree, 2);
+            level.setBlockAndUpdate(top, Blocks.STONE.defaultBlockState());
+            click(player, root.below(), Direction.UP, stack);
+            h.assertTrue(stack.getCount() == 2 && level.isEmptyBlock(root) && level.getBlockState(top).is(Blocks.STONE),
+                    "A blocked topper cancels placement without consuming " + name);
+            level.removeBlock(top, false);
+            click(player, root.below(), Direction.UP, stack);
+            h.assertTrue(stack.getCount() == 1 && level.getBlockState(top).is(tree), "Place the entire " + name);
+            h.assertTrue(tree.cells().length == (grand ? 34 : 3), "Expected tree footprint");
+            player.snapTo(Vec3.atCenterOf(top.north(2)));
+            click(player, top, Direction.NORTH, ItemStack.EMPTY);
+            for (int i = 0; i < tree.cells().length; i++) {
+                var pos = tree.partPos(root, Direction.NORTH, i);
+                var s = level.getBlockState(pos);
+                h.assertTrue(s.is(tree) && tree.part(s) == i && s.getLightEmission() == 0
+                        && !s.getShape(level, pos).isEmpty(), "Topper switches every selectable part off " + i);
+            }
+            click(player, top, Direction.NORTH, ItemStack.EMPTY);
+            h.assertTrue(level.getBlockState(root).getLightEmission() > 0, "Relight from the top");
+            h.assertTrue(player.gameMode.destroyBlock(top), "Break the topper");
+            for (int i = 0; i < tree.cells().length; i++) {
+                h.assertTrue(level.isEmptyBlock(tree.partPos(root, Direction.NORTH, i)), "Remove part " + i);
+            }
+            h.assertTrue(drops(h, root, tree.asItem()) == 1 && drops(h, top, tree.asItem()) == 0, "One drop at the trunk");
+        }
+        h.succeed();
+    }
+
+    @GameTest(structure = ARENA)
+    public void grandTreeFitsUnderSlopedEavesAndPacksWhenFloorIsRemoved(GameTestHelper h) {
+        var level = h.getLevel();
+        var player = TestPlayers.survivor(h);
+        var tree = (MultiDecorationBlock) block("grand_pink_christmas_tree");
+        for (int n = 0; n < 4; n++) {
+            var root = h.absolutePos(new BlockPos(6 + n * 7, 2, 8));
+            var facing = Direction.NORTH;
+            for (int i = 0; i < n; i++) facing = facing.getClockWise();
+            var eave = root.east().south().above(3);
+            level.setBlockAndUpdate(eave, Blocks.STONE.defaultBlockState());
+            level.setBlockAndUpdate(root.below(), Blocks.STONE.defaultBlockState());
+            player.snapTo(Vec3.atCenterOf(root.relative(facing, 3)));
+            player.setYRot(90 * n);
+            h.assertTrue(click(player, root.below(), Direction.UP, new ItemStack(tree)).consumesAction(),
+                    "Place under the eave facing " + facing + " with topper space " + level.getBlockState(root.above(5)));
+            for (int i = 0; i < tree.cells().length; i++) {
+                var cell = tree.partPos(root, facing, i);
+                var state = level.getBlockState(cell);
+                h.assertTrue(state.is(tree) && tree.part(state) == i && tree.masterPos(cell, state).equals(root)
+                        && !state.getShape(level, cell).isEmpty(), "Rotated tree part " + i + " facing " + facing + " got " + state);
+            }
+            level.removeBlock(root.below(), false);
+            for (int i = 0; i < tree.cells().length; i++) {
+                h.assertTrue(level.isEmptyBlock(tree.partPos(root, facing, i)), "No orphan part " + i);
+            }
+            h.assertTrue(level.getBlockState(eave).is(Blocks.STONE) && drops(h, root, tree.asItem()) == 1,
+                    "The eave survives and the tree drops once");
+        }
+        h.succeed();
     }
 
     private static Block block(String name) {

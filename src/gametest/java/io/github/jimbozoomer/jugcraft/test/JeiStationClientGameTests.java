@@ -28,10 +28,56 @@ public class JeiStationClientGameTests implements FabricClientGameTest {
         public void onRuntimeAvailable(IJeiRuntime value) { runtime = value; }
         public void onRuntimeUnavailable() { runtime = null; }
     }
+    // Opt-in because a full ingredient list can have hundreds of pages. The log
+    // ties each photo to the exact visible item IDs, even when pack order changes.
+    private static void photographPages(ClientGameTestContext c) {
+        c.runOnClient(client -> {
+            client.options.guiScale().set(Integer.getInteger("jugcraft.jeiScale", 3));
+            client.resizeGui();
+            client.gui.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(client.player));
+            runtime.getIngredientFilter().setFilterText(System.getProperty("jugcraft.jeiSearch", ""));
+        });
+        c.waitTicks(12);
+        var first = visible(c);
+        check(!first.isEmpty(), "No visible JEI items");
+        for (int page = 1; page <= 500; page++) {
+            var ids = visible(c);
+            System.out.println("JEI_PAGE " + page + " " + String.join(" ", ids));
+            c.takeScreenshot(String.format(Locale.ROOT, "jei_page_%03d", page));
+            // JEI receives the wheel through Fabric's input event, outside Screen.
+            var delta = c.computeOnClient(client -> new double[] {
+                client.getWindow().getWidth() - 45 * client.getWindow().getGuiScale() - client.mouseHandler.xpos(),
+                client.getWindow().getHeight() / 2.0 - client.mouseHandler.ypos()
+            });
+            c.getInput().moveCursor(delta[0], delta[1]);
+            c.getInput().scroll(-1);
+            c.getInput().moveCursor(-delta[0], -delta[1]);
+            c.waitTicks(2);
+            var next = visible(c);
+            if (next.equals(first) || next.equals(ids)) {
+                if (System.getProperty("jugcraft.jeiSearch", "").isEmpty())
+                    check(page >= 109, "List stopped before the reported pages at " + page);
+                c.runOnClient(client -> client.gui.setScreen(null));
+                return;
+            }
+        }
+        throw new AssertionError("JEI never returned to its first page");
+    }
+
+    private static List<String> visible(ClientGameTestContext c) {
+        return c.computeOnClient(client -> runtime.getIngredientListOverlay()
+            .getVisibleIngredients(VanillaTypes.ITEM_STACK).stream()
+            .map(stack -> BuiltInRegistries.ITEM.getKey(stack.getItem()).toString()).toList());
+    }
+
     static void run(ClientGameTestContext c) {
         try (var world = c.worldBuilder().create()) {
             for (int i = 0; i < 120 && runtime == null; i++) c.waitTicks(10);
             check(runtime != null, "JEI did not start");
+            if (Boolean.getBoolean("jugcraft.jeiPages")) {
+                photographPages(c);
+                return;
+            }
             c.runOnClient(client -> {
                 var manager = runtime.getRecipeManager();
                 var focusFactory = runtime.getJeiHelpers().getFocusFactory();

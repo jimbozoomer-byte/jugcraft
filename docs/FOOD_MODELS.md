@@ -55,7 +55,10 @@ Pick the dish that lets the food read, and keep it the same across dishes that s
 | --- | --- | --- |
 | **Wooden plate** (`plate()` on `meal_wood_*`) | <ul><li>A foot.</li><li>A floor at 1.5 with stepped corners.</li><li>A rim one pixel high (top at 2.5), 12 across.</li><li>The rim lined inside.</li></ul> | The default: the owner's icons show their meals on wood. |
 | **Glazed plate** (`plate()` on `meal_glazed_*`) | <ul><li>The same plate.</li><li>The cream and blue of Jugcraft's own Plate.</li></ul> | Food that would vanish on wood (squid-ink pasta), and saucy pasta. |
+| **Cookie saucer** (`cookie_plate_art.single_cookie`) | An eight-pixel glazed dish with a low lip. | A single cookie. Reuse the assorted plate's cookie geometry, size and textures. |
+| **Popcorn carton** (`popcorn_carton()`) | Stepped striped paper with a folded lip and a heap of split kernels. The paper and popcorn share the serving's two textures. | Regular and caramel popcorn. The box outline spans 4..12 and rises to 9.5. |
 | **Wooden bowl** (`bowl()`) | <ul><li>A foot and a body.</li><li>Walls that flare as they rise, each ring overhanging the one below, the corners stepped.</li><li>Lined inside.</li><li>The contents fill it as a cap below the rim.</li></ul> | Soups, sauces, noodles: anything in liquid or heaped deep. |
+| **Glass or pewter mug** | A foot, stepped body, raised rim and open handle. Fill to just below the lip, or line the inside down to the floor of an empty mug. | [Hot Cocoa, coffee and beer](features/placed-food-remodels.md#tabletop-drinks). Pick the glaze, fill color and toppings from the drink's own artwork. |
 | **An existing vessel** | The owner's own model, for example the Skillet, unchanged, shortened only to stay inside the outline. | Food that is cooked and served in its pan. |
 
 ## The shapes
@@ -117,13 +120,17 @@ Each dish wears two textures of its own, as the owner's Shepherd's Pie does: `<d
 
 - **Model:** add the dish to `MEALS` in `tools/menu_meal_models.py`: its dish, its food function, and a bowl's contents or a pan's bed.
 - **Textures:** add its palette, materials and details to `MEALS` in `tools/menu_meal_textures.py`, with the source drawing named in a comment.
-- **Routing:** `tools/menu_data.py` `dish_model` sends every dish listed there to the sculpted path. Everything else keeps its template in `tools/feast_meal_models.py`.
+- For the separate serving catalog, register the namespaced item through `tools/table_produce.py` and its category modules (`table_bakery.py`, `table_catch.py` and siblings). Use the common dish and paint helpers. Reuse the same geometry as the cookie plate or Christmas candy bowl for matching flavors. Keep existing solid source models when they already read as tabletop objects. The generator rejects unmodeled flat items. Regenerate both the serving data and meal textures and check the result on glass.
+- For the kitchen menu, `tools/menu_kitchen.py` keeps each dish’s geometry, side patterns and palette in one registration. Both shared writers import it. Use `TabletopMealClientGameTests` for counter, facing and underside photos and `MenuGameTests` for the Survival round trip.
+- Both `tools/menu_data.py` and `tools/food_servings.py` use `menu_meal_models.model` for sculpted meals in their respective catalogs. Keep each food in its existing placement system. For single cookies, use the saucer with the matching flavor in `tools/cookie_plate_art.py`.
 - **Regeneration:** `tools/generate_material_data.py` writes the models and `tools/generate_textures.py` the textures. Never hand-edit the generated JSON or PNG.
 - **Nothing else changes in a remodel:** IDs, blockstates, recipes, food values, eating, setting down and drops.
   - Portion stages would need Java and blockstate changes. They are a separate feature.
 - **Food in decorations:** food that is part of a decoration rather than a placed dish keeps the same look and is built in that prop's own generator. Examples are the pies on the Pie Stand and the rolls in the Bread Basket (`tools/thanksgiving_decor_data.py`).
 
 ## Checks before a dish is done
+
+Run `python tools/check_tabletop_servings.py` for a quick check of the separate catalog, facings, bounds and contact between axis-aligned parts. This also runs inside `check_mod_data.py`. In the Minecraft client test JVM, give `TabletopMealClientGameTests` a gallery such as `-Djugcraft.servingPhotos=jugcraft/apple_pie_slice,minecraft/cod_bucket`. It takes one counter photo per four entries. For close, directional and underside photos, add a named course and run with `servingPhotos` unset.
 
 1. **Regeneration:**
    - only the new or remodelled dish's files change, and every other placed dish regenerates byte for byte the same;

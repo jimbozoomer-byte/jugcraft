@@ -23,6 +23,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 public final class AcademyWardBlockEntity extends BlockEntity {
 	private UUID instance = UUID.randomUUID();
 	private boolean instructorSpawned;
+	private int facultySpawned;
 	private final Map<UUID, AcademyPuzzle.Attempt> attempts = new HashMap<>();
 	public AcademyWardBlockEntity(BlockPos pos, BlockState state) { super(JugcraftAcademy.WARD_ENTITY, pos, state); }
 	public BlockPos runePosition(int rune) {
@@ -39,6 +40,14 @@ public final class AcademyWardBlockEntity extends BlockEntity {
 			AcademyRegions.get(server).remember(new AcademySite(worldPosition, facing, getBlockState().getValue(AcademyWardBlock.REFLECTED)));
 			attempts.entrySet().removeIf(e -> now < e.getValue().tick() || now - e.getValue().tick() > AcademyPuzzle.TIMEOUT);
 			spawnInstructor(server);
+			if ((facultySpawned & AcademyFaculty.MASK) != AcademyFaculty.MASK) {
+				for (var staff : AcademyFaculty.ALL) {
+					if ((facultySpawned & staff.bit) == 0 && staff.spawn(server,worldPosition,getBlockState(),instance)) {
+						facultySpawned |= staff.bit;
+						setChanged();
+					}
+				}
+			}
 		}
 		int rune = AcademyPuzzle.shownRune(now);
 		if (rune >= 0 && now % 4 == 0) {
@@ -94,6 +103,7 @@ public final class AcademyWardBlockEntity extends BlockEntity {
 	@Override protected void loadAdditional(ValueInput input) {
 		super.loadAdditional(input);
 		instance = input.read("instance", UUIDUtil.CODEC).orElseGet(UUID::randomUUID);
+		facultySpawned = input.getIntOr("faculty_spawned", 0);
 		instructorSpawned = input.getBooleanOr("instructor_spawned", false);
 		attempts.clear();
 	}
@@ -101,6 +111,7 @@ public final class AcademyWardBlockEntity extends BlockEntity {
 		super.saveAdditional(output);
 		output.store("instance", UUIDUtil.CODEC, instance);
 		io.github.jimbozoomer.jugcraft.concordance.Saved.stamp(output, 1);
+		output.putInt("faculty_spawned",facultySpawned);
 		output.putBoolean("instructor_spawned", instructorSpawned);
 	}
 }

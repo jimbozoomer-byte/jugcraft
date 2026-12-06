@@ -1,4 +1,26 @@
 {
+  "santa.bells": {
+    "subtitle": "subtitles.jugcraft.santa.bells",
+    "sounds": [
+      {
+        "name": "jugcraft:santa/bells_1",
+        "attenuation_distance": 112
+      },
+      {
+        "name": "jugcraft:santa/bells_2",
+        "attenuation_distance": 112
+      }
+    ]
+  },
+  "santa.greeting": {
+    "subtitle": "subtitles.jugcraft.santa.greeting",
+    "sounds": [
+      {
+        "name": "jugcraft:santa/greeting",
+        "attenuation_distance": 112
+      }
+    ]
+  },
   "drone.hum": {
     "subtitle": "subtitles.jugcraft.drone.hum",
     "sounds": [

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "ingredients": [
+    "minecraft:painting",
+    "minecraft:orange_dye",
+    "minecraft:rail"
+  ],
+  "result": {
+    "id": "jugcraft:railway_poster_harbor",
+    "count": 1
+  }
+}

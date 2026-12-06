@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jugcraft · Winter field guide</title>
+<style>
+:root{--ink:#1d2934;--blue:#225470;--muted:#536674;--red:#a32b41;--paper:#faf7ef;--line:#d4d6cf;--ice:#daebf0}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.52 system-ui,sans-serif}
+main,header,footer{width:min(1240px,94%);margin:auto}
+header,footer,.row,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer{justify-content:space-between;padding:18px 0}
+header strong,.eyebrow,small{font-size:.75rem;font-weight:750;letter-spacing:.13em;text-transform:uppercase}
+header strong:before{content:'✦';color:var(--red);margin-right:9px;font-size:1.2rem}
+a{color:var(--blue);text-underline-offset:.2em}
+nav a{font-size:.89rem;margin-left:.8rem}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.04;font-weight:500;letter-spacing:-.035em}
+h1{font-size:clamp(3.4rem,7.6vw,7.4rem);margin:12px 0 20px}
+h2{font-size:clamp(2.2rem,4.3vw,4rem);margin:10px 0}
+h3{font-size:1.9rem;margin:10px 0}
+p{max-width:62ch}
+.hero{display:grid;grid-template-columns:4fr 6fr;background:#193846;color:white;overflow:hidden;border-radius:16px;border-bottom:5px solid var(--red)}
+.intro{padding:clamp(22px,3.5vw,50px);align-self:center}
+.intro .eyebrow{color:#ffe3a6}
+.intro p{color:#e4f1f4;max-width:33ch}
+.intro a{display:inline-block;background:#fff2cf;color:#1b3139;padding:11px 21px;border-radius:30px;text-decoration:none;margin-top:24px;font-weight:700}
+.hero img{width:100%;height:100%;object-fit:cover}
+section{margin:52px 0}
+section>.eyebrow,.accent{color:var(--red)}
+button,input{font:inherit}
+button{color:inherit;cursor:pointer;background:transparent;border:1px solid #a8b0ad;border-radius:24px;padding:8px 16px;min-height:42px}
+button:hover{background:#e1ecef}
+button[aria-pressed=true],button.solid{background:var(--ink);color:white;border-color:var(--ink)}
+:focus-visible{outline:3px solid #00749b;outline-offset:3px}
+#tabs,#filters{margin:18px 0}
+.tour{display:grid;grid-template-columns:3fr 2fr;background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.shot{display:block;width:100%;padding:0;background:#162731;border:0;border-radius:0}
+.shot:hover{background:#162731}
+.shot img{width:100%;display:block;aspect-ratio:16/9;object-fit:contain}
+.story{padding:clamp(16px,2.4vw,34px);display:flex;flex-direction:column;align-items:flex-start}
+.story p{margin:6px 0 12px}
+.story .row{margin-top:auto}
+.story .row span{font-variant-numeric:tabular-nums;min-width:48px;text-align:center}
+code{font-size:.91rem;background:#eef1ed;display:block;overflow-wrap:anywhere;padding:10px;border-radius:6px;margin:10px 0;user-select:all;max-width:100%}
+#catalog{border-top:1px solid var(--line);padding-top:36px}
+.search{margin-top:24px;display:flex;gap:10px;align-items:center}
+input{min-width:0;width:min(640px,100%);border:1px solid #8a9799;padding:12px 15px;color:inherit;border-radius:8px;background:white}
+#total,.muted,footer{color:var(--muted);font-size:.91rem}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(215px,100%),1fr));gap:16px;margin-top:16px}
+.card{display:flex;flex-direction:column;align-items:stretch;overflow:hidden;text-align:left;padding:0;border:1px solid var(--line);border-radius:10px;background:white;line-height:1.3}
+.card:hover{border-color:var(--blue);background:#eef6fa}
+.card img{width:100%;display:block;aspect-ratio:1}
+.card span{padding:0 14px 14px;font-weight:670}
+.card small{color:var(--blue);font-size:.65rem;letter-spacing:.07em;padding:14px 14px 6px}
+dialog{max-width:min(94vw,920px);max-height:94dvh;width:100%;border:none;border-radius:12px;padding:0;color:inherit;background:var(--paper)}
+dialog::backdrop{background:#111c27dc}
+.bar{position:sticky;top:0;background:var(--paper);padding:9px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);z-index:1}
+.detail{display:grid;grid-template-columns:1fr 1fr}
+.detail>img{width:100%;align-self:start}
+.copy{padding:22px;min-width:0}
+.copy p{margin:10px 0}
+.craft{display:grid;grid-template-columns:repeat(3,38px);gap:3px;align-content:start}
+.craft b,.badge{display:grid;place-items:center;background:#dce8ee;color:#173f54;border-radius:4px;min-height:35px}
+.craft b:empty{background:#eae9e4}
+.badge{display:inline-grid;width:24px;min-height:24px;font-weight:700;margin-right:6px}
+.ingredients{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;margin:12px 0}
+.ingredients button{padding:2px 0;min-height:28px;color:var(--blue);border:none;text-decoration:underline;text-align:left}
+.ingredients div div{margin-bottom:4px}
+#viewer{width:min(96vw,1560px);max-width:96vw}
+#viewer img{display:block;width:100%;max-height:78dvh;object-fit:contain;background:#101c25}
+footer{border-top:1px solid var(--line)}
+@media(max-width:780px){.hero,.tour,.detail{grid-template-columns:1fr}.hero img{max-height:38vh}.intro{padding:26px}.intro p{max-width:100%}.row{gap:6px}button{padding:7px 12px}nav a{margin:0 8px 0 0}#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card span{font-size:.9rem;padding:0 10px 12px}.card small{padding:10px 10px 6px}.detail>img{max-height:38dvh;object-fit:contain;background:#eae2d0}.story{min-height:300px}.copy{padding:16px}.search{align-items:stretch}.search button{font-size:.86rem}}
+#course{border-top:1px solid var(--line);padding-top:36px}
+.setup{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(14px,3vw,44px);margin-top:24px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:start}
+.fields label{font-weight:650;font-size:.9rem}
+.fields input,.fields select{display:block;width:100%;min-width:0;box-sizing:border-box;font:inherit;color:inherit;background:white;border:1px solid #889498;border-radius:7px;padding:10px;margin-top:5px}
+.fields .wide{grid-column:1/-1}
+#actions details{border-bottom:1px solid var(--line);padding:10px 0}
+#actions summary{cursor:pointer;font-weight:700;padding:6px 0}
+#actions .line{display:flex;align-items:center;gap:10px;justify-content:space-between;margin:4px 0 14px}
+#actions code{flex:1;margin:0;min-width:0}
+#actions p{font-size:.94rem;margin-top:10px}
+#courseError{color:var(--red)}
+@media(max-width:780px){.setup{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header id="top"><strong>Jugcraft</strong><nav><a href="#tour">Field notes</a><a href="#course">Race setup</a><a href="#catalog">Item index</a></nav><small>04 Dec 2026</small></header>
+<main>
+<div class="hero"><div class="intro"><div class="eyebrow">Jugcraft &nbsp; / &nbsp; December preview</div><h1>Winter<br>workshop</h1><p>Time a race on your own track, furnish a winter shop and follow the bells into Krampus Hollow.</p><a href="#catalog">Browse the collection ↓</a></div><img id="cover" alt="Surveyed lanes at two heights in a Minecraft test world"></div>
+<section id="tour"><div class="eyebrow">01 &nbsp; / &nbsp; Field notes</div><h2 id="chapter"></h2><p id="sub"></p>
+<div id="tabs" class="row" aria-label="Chapters"></div>
+<div class="tour"><button class="shot" aria-label="Enlarge screenshot"><img id="scene" alt=""></button>
+<div class="story"><small id="number" class="accent"></small><h3 id="caption" aria-live="polite"></h3><p id="description"></p><div id="command"></div><div class="row"><button id="prev" aria-label="Previous photograph">←</button><span id="position"></span><button id="next" aria-label="Next photograph">→</button><button id="large">Enlarge</button></div></div></div></section>
+<section id="course"><div class="eyebrow">02 &nbsp; / &nbsp; Track tools</div>
+<h2>Set up your race</h2><p>Enter your course name to get commands you can paste into Minecraft. This guide runs offline. Only commands you run in the game change your course. Operators set up the track. Everyone can race.</p>
+<div class="setup"><div class="fields" id="fields">
+<label class="wide">Course name<input id="routeId" value="harbor" maxlength="32" spellcheck="false" autocapitalize="none" autocomplete="off"></label>
+<label>Format<select id="format"><option value="loop">Loop</option><option value="sprint">Sprint</option></select></label>
+<label>Laps<input id="laps" type="number" min="1" max="99" value="1"></label>
+<label class="wide">Between checkpoints<select id="limits"><option value="true">Stay inside the lane</option><option value="false">Choose any line</option></select></label>
+<label>Gate to edit<input id="gate" type="number" min="1" max="256" value="1"></label>
+<label>Height in blocks<input id="clearance" type="number" min="0.5" max="32" step="any" value="2.5"></label>
+<p id="courseError" role="status" class="wide"></p>
+<p class="wide">On a bridge, mark the lower ice on its own pass and the upper ice when the route reaches it. Keep the lower ceiling below the upper road. The blue edges follow both slopes.</p>
+<p class="wide">Open the editor by using the wand in the air. Sneak and use a block to cancel a pending mark.</p>
+</div><div id="actions"></div></div></section>
+<section id="catalog"><div class="eyebrow">03 &nbsp; / &nbsp; Item index</div><h2>Inside the collection</h2>
+<p>Open a piece for its crafting grid or treasure source. Select a blue ingredient name to see how to make it.</p>
+<div class="search"><input type="search" id="query" placeholder="Search by name, material, ingredient or source" aria-label="Search the collection"><button id="clear">Reset</button></div>
+<div id="filters" class="row" aria-label="Collections"></div><p id="total" role="status"></p><div id="grid"></div></section>
+</main>
+<footer><span>Captured in Minecraft · Local development build · Works offline</span><a href="#top">Back to top ↑</a></footer>
+<dialog id="detail" aria-label="Item details"><div class="bar"><button id="back">Back</button><button data-close>Close ×</button></div><div id="content"></div></dialog>
+<dialog id="viewer" aria-label="Full photograph"><div class="bar"><strong id="photoTitle"></strong><button data-close>Close ×</button></div><img id="full" alt=""></dialog>
+<script>
+const {cards,chapters,cover}=/*GUIDE*/null;
+const $=id=>document.getElementById(id);
+function make(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
+function button(text,fn){const e=make('button',text);e.onclick=fn;return e}
+function image(src,alt){const e=make('img');e.alt=alt;e.loading='lazy';e.src=src;return e}
+let chapter=0,slide=0,group='All',trail=[];
+$('cover').src=cover;
+chapters.forEach((c,i)=>$('tabs').append(button(c.title,()=>{chapter=i;slide=0;show()})));
+function show(){
+ const c=chapters[chapter],s=c.slides[slide];
+ Array.from($('tabs').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===chapter));
+ $('chapter').textContent=c.title;$('sub').textContent=c.sub;
+ $('scene').src=s.image;$('scene').alt=s.name;$('caption').textContent=s.name;
+ $('description').textContent=s.body;$('command').replaceChildren();
+ if(s.cmd)$('command').append(make('code',s.cmd));
+ $('number').textContent='Chapter '+(chapter+1)+' of '+chapters.length;
+ $('position').textContent=(slide+1)+' / '+c.slides.length;
+}
+function step(d){const n=chapters[chapter].slides.length;slide=(slide+d+n)%n;show()}
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('large').onclick=document.querySelector('.shot').onclick=()=>{const s=chapters[chapter].slides[slide];$('photoTitle').textContent=s.name;$('full').src=s.image;$('full').alt=s.name;$('viewer').showModal()};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+const byId=new Map(cards.map(c=>['jugcraft:'+c.key,c]));
+function details(c,push=true){
+ if(push)trail.push(c);
+ $('back').style.visibility=trail.length>1?'visible':'hidden';
+ const wrap=make('div',null,'detail'),copy=make('div',null,'copy');
+ wrap.append(image(c.image,c.name),copy);
+ copy.append(make('small',c.group,'accent'),make('h3',c.name),make('code','/give @s jugcraft:'+c.key));
+ if(c.tip)copy.append(make('p',c.tip));
+ if(c.source)copy.append(make('small','Where to find it'),make('p',c.source));
+ else{
+  copy.append(make('small',(c.shaped?'Match the grid':'Any arrangement')+' · Makes '+c.count));
+  const line=make('div',null,'ingredients'),grid=make('div',null,'craft'),list=make('div');
+  grid.setAttribute('aria-label','Recipe numbered by ingredient');
+  c.grid.forEach(id=>{const i=c.ingredients.findIndex(v=>v.id===id);const cell=make('b',i<0?'':i+1);cell.title=i<0?'Empty':c.ingredients[i].name;grid.append(cell)});
+  c.ingredients.forEach((v,i)=>{const row=make('div'),text=v.n+' × '+v.name;row.append(make('span',i+1,'badge'),byId.has(v.id)?button(text,()=>details(byId.get(v.id))):document.createTextNode(text));list.append(row)});
+  line.append(grid,list);copy.append(line);
+ }
+ $('content').replaceChildren(wrap);
+ if(!$('detail').open)$('detail').showModal();
+ $('detail').scrollTop=0;$('detail').querySelector('[data-close]').focus({preventScroll:true});
+}
+$('detail').onclose=()=>{trail=[]};
+$('back').onclick=()=>{if(trail.length>1){trail.pop();details(trail.at(-1),false)}};
+const groups=['All',...new Set(cards.map(c=>c.group).sort())];
+for(const g of groups)$('filters').append(button(g,()=>{group=g;filter()}));
+function normalize(s){return s.toLowerCase().replace(/[_-]/g,' ')}
+for(const c of cards)c.search=normalize(['jugcraft:'+c.key,c.name,c.group,c.tip,c.source,...(c.ingredients||[]).map(v=>v.name),c.group.includes('Bluebell')||c.group==='Toy boutique'?'pastel light blue girl christmas':'',c.source?'loot treasure':'craft recipe'].join(' '));
+function filter(){
+ Array.from($('filters').children).forEach((b,i)=>b.setAttribute('aria-pressed',groups[i]===group));
+ const words=normalize($('query').value).trim().split(/\s+/);
+ const visible=cards.filter(c=>(group==='All'||group===c.group)&&words.every(w=>c.search.includes(w)));
+ $('total').textContent=visible.length?visible.length+' of '+cards.length+' pieces':'No matches. Try another material or reset the filters.';
+ $('grid').replaceChildren(...visible.map(c=>{const b=button('',()=>details(c));b.className='card';b.append(image(c.image,''),make('small',c.group),make('span',c.name));return b}));
+}
+$('query').oninput=filter;$('clear').onclick=()=>{group='All';$('query').value='';filter();$('query').focus()};
+function raceCommands(){
+ const id=$('routeId').value.trim(),loop=$('format').value==='loop',gate=$('gate').value,limits=$('limits').value;
+ $('laps').disabled=!loop;
+ const error=!/^[a-z0-9_-]{1,32}$/.test(id)?'Use lowercase letters, digits, underscores or hyphens.':
+   ['laps','gate','clearance'].some(k=>!$(k).disabled && (!$(k).value || !$(k).validity.valid))?'Use 1–99 laps, gate 1–256 and a height from 0.5 to 32 blocks.':'';
+ $('courseError').textContent=error;
+ const opened=Array.from($('actions').children,d=>d.open);
+ $('actions').replaceChildren();
+ if(error)return;
+ function group(title,entries){
+  const d=make('details');d.open=opened[$('actions').childElementCount]??!$('actions').childElementCount;
+  d.append(make('summary',title));
+  for(const [hint,cmd] of entries){
+   const value='/icerace '+cmd,code=make('code',value),row=make('div',null,'line');
+   const copy=button('Copy',async()=>{
+    try{await navigator.clipboard.writeText(value);copy.textContent='Copied'}
+    catch{const r=document.createRange();r.selectNodeContents(code);const s=getSelection();s.removeAllRanges();s.addRange(r);copy.textContent='Selected'}
+    setTimeout(()=>copy.textContent='Copy',2200);
+   });
+   copy.setAttribute('aria-label','Copy '+value);
+   row.append(code,copy);d.append(make('p',hint),row);
+  }
+  $('actions').append(d);
+ }
+ group('1. Survey and publish',[
+  ['Create once. Face forward and mark each pair left to right.', 'create '+id],
+  [loop?'Return to gate 1. Use at least three distinct gates.':'Finish at the last gate. Use at least two gates.',loop?'laps '+id+' '+Number($('laps').value):'sprint '+id],
+  ['Apply your choice of track limits. Both modes check every gate in order.', 'bounds '+id+' '+limits],
+  ['Inspect the arrows and lane edges. Use /icerace hide when done.', 'show '+id],
+  ['Open this layout for timing. Layout changes start a new edition and archive the previous standings.', 'publish '+id],
+  ['Look at a sign within six blocks to link it. Racers use it with an empty hand.', 'bind '+id]
+ ]);
+ group('2. Adjust a gate',[
+  ['Resume a draft or edit a published course.', 'edit '+id],
+  ['Open the menu at the closest gate.', 'editor '+id],
+  ['Mark only the left edge again.', 'left '+id+' '+Number(gate)],
+  ['Mark only the right edge again.', 'right '+id+' '+Number(gate)],
+  ['Set the ceiling above the marked surface.', 'height '+id+' '+Number(gate)+' '+Number($('clearance').value)],
+  ['Reverse the arrow.', 'flip '+id+' '+Number(gate)],
+  ['Insert another pair after this gate to follow a bend or crest.', 'insert '+id+' '+Number(gate)],
+  ...(loop?[['Move the start of this loop here.', 'start '+id+' '+Number(gate)]]:[]),
+  ['Check the gate list. Publish again when satisfied.', 'info '+id]
+ ]);
+ group('3. Race and check times',[
+  ['Find courses and their start coordinates.', 'list'],
+  ['Choose a course if several share the same start. Drive through in the arrow direction.', 'select '+id],
+  ['Read the ten fastest drivers and your best in each class.', 'board '+id],
+  ['Read the first edition. Replace 1 with another edition number for later layouts.', 'board '+id+' 1'],
+  ['Abandon a run.', 'stop'],['Return to automatic start detection.', 'auto']
+ ]);
+}
+$('fields').addEventListener('input',raceCommands);
+raceCommands();show();filter();
+</script>
+</html>

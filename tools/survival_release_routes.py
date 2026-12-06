@@ -17,6 +17,26 @@ def extend(root, edge, evidence, items):
     def found(names, source, note):
         for n in names:
             evidence[j(n)].append(dict(kind='native_acquisition', source=java+source+'.java', note=note))
+    # Conditional awards belong in the evidence graph. A brush, desk or
+    # basin alone does not guarantee an animal gift, prize or meteor sample.
+    for gift, animal in [('winter_velvet', 'reindeer'), ('hearth_fleece', 'hedgehog'),
+                         ('sunny_down', 'duck'), ('pearl_flake', 'snail')]:
+        found(['fair_' + gift], 'lineage/StableCare',
+              'Crouch and brush a bred adult ' + animal + ' with the matching lineage gift once its coat is ready.')
+    for trait in ('fertility', 'hardiness', 'vigour', 'yield'):
+        found(['fair_' + trait + '_rosette'], 'agriculture/WinterFair',
+              'Enter an eligible adult scoring at least six in ' + trait + ' at the fair desk.')
+    found(['fair_champion'], 'agriculture/WinterFair',
+          'Enter an eligible adult scoring at least eight in every trait at the fair desk.')
+    for shower in ('crown', 'petal', 'sail', 'pine', 'eclipse', 'ember', 'drift', 'twin'):
+        found(['starfall_sample_' + shower], 'concordance/sky/FallingStars',
+              'Catch the ' + shower + ' shower at an open-sky Starfall Basin on its matching Overworld night.')
+    found(['starfall_iron', 'starfall_glass'], 'concordance/sky/FallingStars',
+          'Awarded alongside a successful nightly catch at a Starfall Basin.')
+    found(['krampus_long_night_crown', 'krampus_aurora_bridle', 'krampus_throne'], 'krampus/WinterCourt',
+          'Dropped by the crowned Winter Court boss.')
+    found(['krampus_' + crew + '_colors' for crew in ('choir', 'runners', 'stars', 'tins')],
+          'krampus/WinterCourt', 'A Winter Court patrol captain drops the standard of its own crew.')
     # A signed book is one concrete route through the wrapping counter. The output is addressed
     # to a second player and the original book is kept by the parcel ledger until collection.
     route('town/WinterGiftPost', ['jugcraft:winter_wrapping_counter','minecraft:written_book'],

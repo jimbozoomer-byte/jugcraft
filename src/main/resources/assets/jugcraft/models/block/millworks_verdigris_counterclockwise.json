@@ -1,0 +1,77 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "millworks_jade": "jugcraft:block/home/millworks_jade",
+    "particle": "jugcraft:block/home/millworks_jade"
+  },
+  "elements": [
+    {
+      "from": [
+        0.005,
+        0,
+        6.55
+      ],
+      "to": [
+        1.255,
+        16,
+        9.45
+      ],
+      "faces": {
+        "north": {
+          "texture": "#millworks_jade",
+          "uv": [
+            14.745,
+            0,
+            15.995,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#millworks_jade",
+          "uv": [
+            0.005,
+            0,
+            1.255,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#millworks_jade",
+          "uv": [
+            6.55,
+            0,
+            9.45,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#millworks_jade",
+          "uv": [
+            6.55,
+            0,
+            9.45,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#millworks_jade",
+          "uv": [
+            0.005,
+            6.55,
+            1.255,
+            9.45
+          ]
+        },
+        "down": {
+          "texture": "#millworks_jade",
+          "uv": [
+            0.005,
+            6.55,
+            1.255,
+            9.45
+          ]
+        }
+      }
+    }
+  ]
+}

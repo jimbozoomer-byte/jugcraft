@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:red_carpet",
+    "minecraft:yellow_dye",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "jugcraft:market_runner",
+    "count": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:spruce_slab",
+    "minecraft:iron_bars",
+    "minecraft:green_dye"
+  ],
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "result": {
+    "id": "jugcraft:patternshop_stool",
+    "count": 2
+  }
+}

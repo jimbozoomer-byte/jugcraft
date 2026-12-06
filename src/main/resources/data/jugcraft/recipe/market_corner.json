@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:barrel",
+    "minecraft:green_dye",
+    "minecraft:quartz_slab"
+  ],
+  "result": {
+    "id": "jugcraft:market_corner",
+    "count": 1
+  }
+}

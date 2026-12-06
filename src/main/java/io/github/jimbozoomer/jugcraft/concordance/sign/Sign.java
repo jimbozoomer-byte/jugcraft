@@ -35,7 +35,8 @@ public enum Sign {
 	LIGHT("light", Kind.EXECUTION, 6),
 	CHARM("charm", Kind.EXECUTION, 6),
 	TOUCH("touch", Kind.EXECUTION, 6),
-	UNMAKE("unmake", Kind.EXECUTION, 6);
+	UNMAKE("unmake", Kind.EXECUTION, 6),
+	METEOR("meteor", Kind.EXECUTION, 8);
 
 	/** What a sign tells: getting ready, doing, done, lacking, or dangerous. */
 	public enum Kind {

@@ -9,12 +9,21 @@ Owner: jimbozoomer-byte
 Target milestone and tier: the Halloween hunt, any tier
 Primary specialty and supported player role: decoration and spooky atmosphere
 
-## Player experience
+## December 4 additions
+
+OpenAI Codex (GPT-6) connected the rare reflection encounter and modeled eight small mirror and light pairs.
+
+![All eight wall sets in Minecraft](../images/looking-glass.jpg)
+
+From top left, the pairs are Sun King, Water Lily, Rose Ribbon, Glacier Star, Mariner’s, Moon Abbey, Walnut Hall and Holly Bough. Put a glass pane between two sticks, a plank below and one accent above. Use a torch in place of glass for a matching wall light. The accents in picture order are gold ingot, lily pad, pink dye, packed ice, prismarine shard, amethyst shard, dark oak log and sweet berries. Each piece hangs on a wall. The glass has painted highlights. These sixteen pieces are safe to move.
+
+## Original Cursed Mirror
 
 A tall gilt-framed standing mirror with a dark, silvered pane.
 
 - **It hangs on a wall like a picture:** place it and it faces you. It is one block.
 - **A face in the glass.** At night a pale face sometimes flickers in the pane for a moment, then is gone — a faint wisp in front of the glass. It is only a trick of the light (drawn on the client), nothing to fight.
+- **A visitor behind you.** With hauntings enabled, a calm, active Overworld player who has already seen the watcher can catch a rare visit after dark. Look directly at the original glass within four blocks. A wall, the frame and the back do not count. The server rolls once per second at one chance in ninety. A qualifying attempt has a twenty-minute cooldown per connected player. Looking never gives Bad Luck. The ordinary face flicker still works independently.
 - **Break it and you're cursed.** Shattering the mirror with a tool brings seven days of **Bad Luck** (vanilla's `minecraft:unluck`, so fishing and other loot rolls go against you for a while). The glass breaks with a crash and a scatter of shards. The mirror still drops, so you can hang it again — the curse is the price of having broken it.
 - **No curse in creative,** and none from the mirror simply being mined by anything that is not a player (it drops as normal).
 

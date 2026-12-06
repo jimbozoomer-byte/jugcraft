@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:chest",
+    "minecraft:bookshelf",
+    "minecraft:birch_planks",
+    "minecraft:iron_nugget"
+  ],
+  "result": {
+    "id": "jugcraft:birch_drawer_bookcase",
+    "count": 1
+  }
+}

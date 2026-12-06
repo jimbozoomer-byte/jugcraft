@@ -573,6 +573,23 @@ public class HerobrineGameTests {
 	}
 
 	@GameTest(structure = ARENA, padding = 48, maxTicks = 60)
+	public void aMirrorMustActuallyBeInView(GameTestHelper helper) {
+		floor(helper);
+		ServerPlayer viewer = player(helper, new BlockPos(24, 1, 24), 0.0F);
+		BlockPos glass = new BlockPos(24, 2, 27);
+		var mirror = io.github.jimbozoomer.jugcraft.curse.CursedMirror.BLOCK.defaultBlockState();
+		var facing = net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING;
+		helper.setBlock(glass, mirror.setValue(facing, net.minecraft.core.Direction.NORTH));
+		helper.assertTrue(HerobrineEncounters.lookingIntoMirror(viewer), "Facing the glass");
+		helper.setBlock(glass, mirror.setValue(facing, net.minecraft.core.Direction.SOUTH));
+		helper.assertTrue(!HerobrineEncounters.lookingIntoMirror(viewer), "The back cannot reflect");
+		helper.setBlock(glass, mirror.setValue(facing, net.minecraft.core.Direction.NORTH));
+		helper.setBlock(glass.north(), net.minecraft.world.level.block.Blocks.STONE);
+		helper.assertTrue(!HerobrineEncounters.lookingIntoMirror(viewer), "A wall blocks the sighting");
+		helper.succeed();
+	}
+
+	@GameTest(structure = ARENA, padding = 48, maxTicks = 60)
 	public void aMirrorReflectionIsQuietAndKeepsTheRules(GameTestHelper helper) {
 		floor(helper);
 		ServerPlayer player = player(helper, new BlockPos(24, 1, 24), 0.0F);

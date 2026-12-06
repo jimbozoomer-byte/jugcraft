@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:daylight_detector",
+    "minecraft:flower_pot",
+    "minecraft:copper_ingot"
+  ],
+  "result": {
+    "id": "jugcraft:vesper_reader",
+    "count": 1
+  }
+}

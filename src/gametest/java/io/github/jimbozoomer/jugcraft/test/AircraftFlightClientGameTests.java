@@ -28,6 +28,29 @@ public final class AircraftFlightClientGameTests implements FabricClientGameTest
                     throw new AssertionError("Shared attitude differs from the PoseStack turns: "+a.spec().name()+" yaw="+yaw);
         }
     }
+    private static void pilotView(ClientGameTestContext c,String kind,String side) {
+        c.runOnClient(mc -> {
+            var a=(Aircraft)mc.player.getVehicle();
+            if(Math.abs(net.minecraft.util.Mth.wrapDegrees(mc.player.getYRot()-a.getYRot()))>4)
+                throw new AssertionError("Pilot lost the nose in "+kind+" "+side+" turn");
+            if((a.getYRot()-a.yRotO)*a.bank(1)<0)
+                throw new AssertionError("Bank opposes actual heading change in "+kind+" "+side);
+            mc.options.setCameraType(CameraType.FIRST_PERSON);
+        });
+        c.waitTicks(6);
+        c.takeScreenshot("cockpit_"+kind+"_"+side);
+        c.runOnClient(mc->mc.player.setYRot(mc.player.getYRot()+23));
+        c.waitTicks(6);
+        c.runOnClient(mc->{
+            var a=(Aircraft)mc.player.getVehicle();
+            if(Math.abs(net.minecraft.util.Mth.wrapDegrees(mc.player.getYRot()-a.getYRot()-23))>4)
+                throw new AssertionError("Free look was lost in "+kind);
+            mc.player.setYRot(a.getYRot());
+        });
+        c.runOnClient(mc -> mc.options.setCameraType(CameraType.THIRD_PERSON_BACK));
+        c.waitTicks(4);
+    }
+
     @Override public void runTest(ClientGameTestContext c){
         try(var world=c.worldBuilder().adjustSettings(s->s.setGameMode(WorldCreationUiState.SelectedGameMode.CREATIVE)).create()){
             var server=world.getServer();world.getConnection().waitForChunksRender();
@@ -39,7 +62,7 @@ public final class AircraftFlightClientGameTests implements FabricClientGameTest
                     for(var old:p.level().getEntitiesOfClass(Aircraft.class,p.getBoundingBox().inflate(150)))old.discard();
                     p.teleportTo(origin.getX(),220,origin.getZ());
                     var a=JugcraftAircraft.TYPES.get(kind).create(p.level(),EntitySpawnReason.COMMAND);
-                    a.snapTo(p.getX(),220,p.getZ(),0,0);a.setOwner(p.getUUID());p.level().addFreshEntity(a);
+                    a.snapTo(p.getX(),220,p.getZ(),kind.equals("biplane")?165:0,0);a.setOwner(p.getUUID());p.level().addFreshEntity(a);
                     for(int i=0;i<a.spec().sockets().size();i++)if(a.spec().sockets().get(i).type().equals("boiler"))a.inventory().setItem(i,new ItemStack(Items.COAL,64));
                     p.startRiding(a);
                 });
@@ -64,14 +87,16 @@ public final class AircraftFlightClientGameTests implements FabricClientGameTest
                     }catch(ReflectiveOperationException e){throw new AssertionError(e);}
                 });
                 c.takeScreenshot("aircraft_oct25_"+kind+"_turning");
+                pilotView(c,kind,"left");
                 c.getInput().releaseKey(o->o.keyLeft);
-                c.getInput().holdKey(o->o.keyRight);c.waitTicks(35);
+                c.getInput().holdKey(o->o.keyRight);c.waitTicks(kind.equals("biplane")?115:35);
                 c.runOnClient(mc->{
                     var a=(Aircraft)mc.player.getVehicle();
                     if(a.animatedControl(1,1)>-.5||a.bank(1)<=0)throw new AssertionError("Right turn must lower the right wing: "+kind);
                     assertRenderedWingDirection(a,false);
                 });
                 c.takeScreenshot("aircraft_oct29_"+kind+"_right");
+                pilotView(c,kind,"right");
                 c.getInput().releaseKey(o->o.keyRight);c.getInput().releaseKey(o->o.keyUp);
                 c.runOnClient(mc->mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT));c.waitTicks(12);
                 c.runOnClient(mc->{

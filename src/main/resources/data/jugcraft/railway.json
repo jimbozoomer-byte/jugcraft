@@ -1,0 +1,566 @@
+[
+  {
+    "id": "railway_station_bed",
+    "kind": "station",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      16,
+      16
+    ]
+  },
+  {
+    "id": "railway_signal",
+    "kind": "indicator",
+    "box": [
+      4.6,
+      0,
+      4.25,
+      11.4,
+      15.72,
+      10.9
+    ]
+  },
+  {
+    "id": "railway_board",
+    "kind": "indicator",
+    "box": [
+      0,
+      0,
+      6.24,
+      16,
+      15.96,
+      9.76
+    ]
+  },
+  {
+    "id": "railway_loader",
+    "kind": "loader",
+    "box": [
+      0.1,
+      0,
+      0.05,
+      15.9,
+      14.66,
+      15.9
+    ]
+  },
+  {
+    "id": "railway_unloader",
+    "kind": "unloader",
+    "box": [
+      0.1,
+      0,
+      0.05,
+      15.9,
+      14.66,
+      15.9
+    ]
+  },
+  {
+    "id": "railway_bench",
+    "kind": "bench",
+    "box": [
+      0,
+      0,
+      2.5,
+      16,
+      16,
+      13.875
+    ]
+  },
+  {
+    "id": "railway_clock",
+    "kind": "clock",
+    "box": [
+      0.59,
+      0.58,
+      12.05,
+      15.41,
+      15.51,
+      15.29
+    ]
+  },
+  {
+    "id": "railway_cases",
+    "kind": "prop",
+    "box": [
+      0.97,
+      0,
+      3.285,
+      15.03,
+      13.77,
+      12.595
+    ]
+  },
+  {
+    "id": "railway_suitcase",
+    "kind": "prop",
+    "box": [
+      1.47,
+      0,
+      3.785,
+      14.53,
+      8.4,
+      12.095
+    ]
+  },
+  {
+    "id": "railway_hatbox",
+    "kind": "prop",
+    "box": [
+      3.04,
+      0,
+      3.04,
+      12.96,
+      4.47,
+      12.96
+    ]
+  },
+  {
+    "id": "railway_trolley",
+    "kind": "prop",
+    "box": [
+      0.16,
+      0,
+      2.49,
+      15.84,
+      13.66,
+      13.51
+    ]
+  },
+  {
+    "id": "railway_parcels",
+    "kind": "prop",
+    "box": [
+      1.46,
+      0,
+      2.96,
+      14.55,
+      9.887,
+      13.04
+    ]
+  },
+  {
+    "id": "railway_cap",
+    "kind": "prop",
+    "box": [
+      2.55,
+      0,
+      0.835,
+      13.45,
+      3.67,
+      13.76
+    ]
+  },
+  {
+    "id": "railway_tickets",
+    "kind": "prop",
+    "box": [
+      2.75,
+      0,
+      1.295,
+      12.05,
+      5.98,
+      12.0
+    ]
+  },
+  {
+    "id": "railway_counter",
+    "kind": "prop",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      16,
+      16
+    ]
+  },
+  {
+    "id": "railway_grille",
+    "kind": "prop",
+    "box": [
+      0,
+      0,
+      6.99,
+      16,
+      16,
+      9.01
+    ]
+  },
+  {
+    "id": "railway_scale",
+    "kind": "prop",
+    "box": [
+      1.97,
+      0,
+      2.39,
+      14.03,
+      11.307,
+      13.61
+    ]
+  },
+  {
+    "id": "railway_news",
+    "kind": "prop",
+    "box": [
+      1.0,
+      0,
+      4.0,
+      15.0,
+      15,
+      12.0
+    ]
+  },
+  {
+    "id": "railway_sacks",
+    "kind": "prop",
+    "box": [
+      0.72,
+      0,
+      3.47,
+      14.88,
+      12.0,
+      11.28
+    ]
+  },
+  {
+    "id": "railway_postbox",
+    "kind": "iron",
+    "box": [
+      2.58,
+      0,
+      2.39,
+      13.42,
+      15.94,
+      13.42
+    ]
+  },
+  {
+    "id": "railway_desk_bell",
+    "kind": "counter_bell",
+    "box": [
+      4.34,
+      0,
+      4.34,
+      11.66,
+      4.85,
+      11.66
+    ]
+  },
+  {
+    "id": "railway_column",
+    "kind": "iron",
+    "box": [
+      5.07,
+      0,
+      5.07,
+      10.93,
+      16,
+      10.93
+    ]
+  },
+  {
+    "id": "railway_truss",
+    "kind": "iron",
+    "box": [
+      0,
+      0,
+      6.435,
+      16,
+      16,
+      9.565
+    ]
+  },
+  {
+    "id": "railway_roof",
+    "kind": "iron",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      2.27,
+      16
+    ]
+  },
+  {
+    "id": "railway_lamp",
+    "kind": "light",
+    "box": [
+      4.66,
+      0,
+      4.66,
+      11.34,
+      13.02,
+      11.34
+    ]
+  },
+  {
+    "id": "railway_pendant",
+    "kind": "light",
+    "box": [
+      4.66,
+      3.53,
+      4.66,
+      11.34,
+      16,
+      11.34
+    ]
+  },
+  {
+    "id": "railway_edge",
+    "kind": "paving",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      16,
+      16
+    ]
+  },
+  {
+    "id": "railway_slate",
+    "kind": "paving",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      16,
+      16
+    ]
+  },
+  {
+    "id": "railway_cream",
+    "kind": "tile",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      16,
+      16
+    ]
+  },
+  {
+    "id": "railway_green",
+    "kind": "tile",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      16,
+      16
+    ]
+  },
+  {
+    "id": "railway_red",
+    "kind": "tile",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      16,
+      16
+    ]
+  },
+  {
+    "id": "railway_sign_1",
+    "kind": "sign",
+    "box": [
+      0.03,
+      5.02,
+      12.6,
+      15.97,
+      16,
+      13.4
+    ]
+  },
+  {
+    "id": "railway_sign_2",
+    "kind": "sign",
+    "box": [
+      0.03,
+      5.02,
+      12.6,
+      15.97,
+      16,
+      13.4
+    ]
+  },
+  {
+    "id": "railway_sign_3",
+    "kind": "sign",
+    "box": [
+      0.03,
+      5.02,
+      12.6,
+      15.97,
+      16,
+      13.4
+    ]
+  },
+  {
+    "id": "railway_sign_4",
+    "kind": "sign",
+    "box": [
+      0.03,
+      5.02,
+      12.6,
+      15.97,
+      16,
+      13.4
+    ]
+  },
+  {
+    "id": "railway_sign_5",
+    "kind": "sign",
+    "box": [
+      0.03,
+      5.02,
+      12.6,
+      15.97,
+      16,
+      13.4
+    ]
+  },
+  {
+    "id": "railway_sign_6",
+    "kind": "sign",
+    "box": [
+      0.03,
+      5.02,
+      12.6,
+      15.97,
+      16,
+      13.4
+    ]
+  },
+  {
+    "id": "railway_sign_exit",
+    "kind": "sign",
+    "box": [
+      0.03,
+      5.02,
+      12.6,
+      15.97,
+      16,
+      13.4
+    ]
+  },
+  {
+    "id": "railway_sign_mail",
+    "kind": "sign",
+    "box": [
+      0.03,
+      5.02,
+      12.6,
+      15.97,
+      16,
+      13.4
+    ]
+  },
+  {
+    "id": "railway_sign_express",
+    "kind": "sign",
+    "box": [
+      0.03,
+      5.02,
+      12.6,
+      15.97,
+      16,
+      13.4
+    ]
+  },
+  {
+    "id": "railway_sign_tickets",
+    "kind": "sign",
+    "box": [
+      0.03,
+      5.02,
+      12.6,
+      15.97,
+      16,
+      13.4
+    ]
+  },
+  {
+    "id": "railway_sign_cafe",
+    "kind": "sign",
+    "box": [
+      0.03,
+      5.02,
+      12.6,
+      15.97,
+      16,
+      13.4
+    ]
+  },
+  {
+    "id": "railway_sign_local",
+    "kind": "sign",
+    "box": [
+      0.03,
+      5.02,
+      12.6,
+      15.97,
+      16,
+      13.4
+    ]
+  },
+  {
+    "id": "railway_poster_alpine",
+    "kind": "sign",
+    "box": [
+      2.58,
+      0.37,
+      13.765,
+      13.42,
+      15.63,
+      15.73
+    ]
+  },
+  {
+    "id": "railway_poster_hollow",
+    "kind": "sign",
+    "box": [
+      2.58,
+      0.37,
+      13.765,
+      13.42,
+      15.63,
+      15.73
+    ]
+  },
+  {
+    "id": "railway_poster_harbor",
+    "kind": "sign",
+    "box": [
+      2.58,
+      0.37,
+      13.765,
+      13.42,
+      15.63,
+      15.73
+    ]
+  },
+  {
+    "id": "railway_poster_express",
+    "kind": "sign",
+    "box": [
+      2.58,
+      0.37,
+      13.765,
+      13.42,
+      15.63,
+      15.73
+    ]
+  }
+]

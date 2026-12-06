@@ -37,7 +37,9 @@ final class OwnerHomeRenderer implements BlockEntityRenderer<OwnerHome.Data,Owne
         MenuScreens.register(OwnerHomeMenu.COUNTER,OwnerHomeScreen::new);MenuScreens.register(OwnerHomeMenu.DRAWER,OwnerHomeScreen::new);
     }
     private ModelPart model(String name){return models.computeIfAbsent(name,key->{
-        try(var reader=Minecraft.getInstance().getResourceManager().getResourceOrThrow(Jugcraft.id("newest_home_models/"+key+".json")).openAsReader()){
+        // Keep the supplied rig names in the catalog. Resource IDs must be lowercase.
+        String path=key.replaceAll("(?<!^)(?=[A-Z])","_").toLowerCase(java.util.Locale.ROOT);
+        try(var reader=Minecraft.getInstance().getResourceManager().getResourceOrThrow(Jugcraft.id("newest_home_models/"+path+".json")).openAsReader()){
             return RecoveredWildlifeModel.bake(JsonParser.parseReader(reader).getAsJsonObject());
         }catch(java.io.IOException e){throw new IllegalStateException("Missing supplied Home model "+key,e);}
     });}
@@ -50,8 +52,12 @@ final class OwnerHomeRenderer implements BlockEntityRenderer<OwnerHome.Data,Owne
         BlockEntityRenderState.extractBase(data,s,overlay);var state=data.getBlockState();var block=(OwnerHomeBlock)state.getBlock();
         s.name=block.name;s.rig=block.rig;s.function=block.function;s.color=data.color;s.triggered=HouseholdBlock.flag(state,"triggered");s.tucked=HouseholdBlock.flag(state,"tucked");
         s.visible=!s.function.equals("grandfather_clock")||OwnerHomeBlock.stateValue(state,"part").equals("top");
-        String rotation=OwnerHomeBlock.stateValue(state,"rotation");s.rotation=rotation.isEmpty()?180-HouseholdBlock.facing(state).toYRot():Integer.parseInt(rotation)*22.5F+180;
-        if(s.name.equals("quartz_grandfather_clock"))s.rotation-=180;
+        // The X flip in draw already turns the supplied north-facing seats and dials
+        // toward south at rotation zero. A second half-turn buries the wall clock face.
+        String rotation=OwnerHomeBlock.stateValue(state,"rotation");
+        float facing=HouseholdBlock.facing(state).toYRot();
+        s.rotation=rotation.isEmpty() ? (s.function.equals("wall_clock") ? facing : 180-facing)
+                : Integer.parseInt(rotation)*22.5F;
         s.time=data.getLevel()==null?0:data.getLevel().getDefaultClockTime()+partial;s.yaw=data.yaw;s.pitch=data.pitch;
         s.cushion=data.cushion.isEmpty()?"":BuiltInRegistries.ITEM.getKey(data.cushion.getItem()).getPath().replaceFirst("^homeworks_","");
         s.cushionColor=DyedItemColor.getOrDefault(data.cushion,-1);

@@ -126,16 +126,20 @@ public class StarterWorkshopGameTests {
 
     @GameTest(structure=ARENA) public void starterWorkshopEveryManualReceiptMatchesPoweredYieldAndApprovedWorkTime(GameTestHelper h) {
         var be=place(h,0); var player=worker(h,be);
-        var original=Set.of("iron_plate","copper_plate","tin_plate","zinc_plate","lead_plate","bronze_plate","brass_plate","copper_wire","basic_circuit","basic_circuit_raw","basic_circuit_wired","basic_circuit_soldered");
+        var original=Set.of("iron_plate","copper_plate","tin_plate","zinc_plate","lead_plate","bronze_plate","brass_plate","steel_plate","copper_wire","basic_circuit","basic_circuit_raw","basic_circuit_wired","basic_circuit_soldered");
         var sanding=Set.of("sands_smooth_sandstone","sands_smooth_red_sandstone");
         var approved=new HashSet<String>(original); approved.addAll(sanding);
+        var blanks=Set.of("casting_green_gear_mould","casting_green_shaft_mould","casting_green_beam_mould","casting_green_fireclay_lining",
+                "die_green_plate_die","die_green_rod_die","die_green_beam_die");
+        approved.addAll(blanks);
         var actual=new HashSet<String>();
         for(var entry:be.catalog().entries()) actual.add(entry.id().getPath().substring("starter_workshop/".length()));
-        h.assertTrue(actual.equals(approved) && be.catalog().entries().size()==14,
-            "All twelve manufacturing choices plus the two approved sanding operations");
+        h.assertTrue(actual.equals(approved) && be.catalog().entries().size()==22,
+            "Thirteen manufacturing choices, two sanding operations and seven tooling blanks");
         for (var entry:be.catalog().entries()) {
             var r=entry.recipe(); be.select(entry.id()); be.setItem(5,ItemStack.EMPTY);
             String name=entry.id().getPath().substring("starter_workshop/".length());
+            if(blanks.contains(name)) continue; // Firing and tooling are exercised by CastingGameTests.
             if(sanding.contains(name)) {
                 boolean red=name.equals("sands_smooth_red_sandstone");
                 h.assertTrue(r.station()==0 && r.time()==200 && !r.heated() && !r.highHeat()
@@ -186,6 +190,7 @@ public class StarterWorkshopGameTests {
         var be=place(h,1); be.setItem(4,new ItemStack(Items.COAL));
         int paid=0;
         for(var entry:be.catalog().entries()) {
+            if(entry.id().getPath().matches("starter_workshop/(casting|die)_.*"))continue; // Separate fuel accounts in the tooling tests.
             var r=entry.recipe(); be.select(entry.id()); var part=r.parts().getFirst();
             be.setItem(0,new ItemStack(part.ingredient().items().findFirst().orElseThrow(),part.count())); be.setItem(5,ItemStack.EMPTY);
             tick(h,be,null,r.time()); paid+=r.time();

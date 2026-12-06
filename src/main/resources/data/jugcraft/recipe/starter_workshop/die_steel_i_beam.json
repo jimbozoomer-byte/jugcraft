@@ -1,0 +1,25 @@
+{
+  "type": "jugcraft:starter_working",
+  "station": 4,
+  "heated": false,
+  "time": 180,
+  "ingredients": [
+    {
+      "ingredient": "#c:ingots/steel",
+      "count": 7
+    }
+  ],
+  "result": {
+    "id": "jugcraft:steel_i_beam",
+    "count": 6
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "tool": {
+    "id": "jugcraft:beam_die"
+  }
+}

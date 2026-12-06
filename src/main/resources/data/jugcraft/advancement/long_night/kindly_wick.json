@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "jugcraft:krampus_kindly_wick"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.jugcraft.long_night.kindly_wick.title"
+    },
+    "description": {
+      "translate": "advancements.jugcraft.long_night.kindly_wick.description"
+    }
+  },
+  "criteria": {
+    "favor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:krampus_kindly_wick"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "jugcraft:long_night/waxworks",
+  "rewards": {
+    "experience": 60
+  }
+}

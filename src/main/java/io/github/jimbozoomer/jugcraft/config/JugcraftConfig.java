@@ -91,6 +91,7 @@ public final class JugcraftConfig {
             Map.entry("companions.paths_per_tick", "8"), Map.entry("companions.searches_per_tick", "4"),
 			Map.entry("halloween.start", "10-20"), Map.entry("halloween.end", "11-03"), Map.entry("halloween.timezone", "UTC"),
 			Map.entry("halloween.mode", "auto"), Map.entry("halloween.harvest_moon", "10-31"),
+			Map.entry("december.santa_flights", "on"),
 			Map.entry("halloween.horseman_sightings", "on"), Map.entry("halloween.blood_moon", "on"),
 			Map.entry("halloween.graveyard_rising", "on"),
 			Map.entry("costumes.disguises", "on"),

@@ -52,6 +52,71 @@ def preview(image, destination):
     canvas.save(destination)
 
 
+# Each robe carries a personal device, visible on the back at classroom distance.
+STAFF = {
+    "student": (451,"354f93","9ccfd7","bc7739",["...x...","..xxx..",".x.x.x.","x..x..x",".x.x.x.","..xxx..","...x..."]),
+    "verdance":(452,"355540","c6d995","d8ac49",["....xx.","...xxx.","..x.x..","xxx.x..",".xxx.xx","...xxx.","...x..."]),
+    "kitchen": (453,"894634","f2dfba","df9d45",["...x...",".x.x.x.",".xxxxx.","...x...",".x.x.x.","..xxx..","...x..."]),
+    "archive": (454,"493455","c88d56","ebc875",[".......","xxx.xxx","x..x..x","x..x..x","x..x..x","xxx.xxx","...x..."]),
+    "tempest": (456,"233c73","bbcddf","6ebee5",["....xx.","...xx..","..xx...",".xxxxx.","...xx..","..xx...",".xx...."]),
+    "magister":(457,"222340","e0b44e","ae88de",["...x...",".x.x.x.","..xxx..","xxxxxxx","..xxx..",".x.x.x.","...x..."]),
+}
+
+
+def uniform(role,base,trim,accent,mark):
+    def draw(s,rng,tone,hair):
+        dress(base,trim)(s,rng,tone,hair)
+        sides=["front","back","left","right"]
+        for side in ("left","right"):
+            s.fill(side+"_sleeve",trim,sides=sides,rows=(7,8))
+            s.fill(side+"_sleeve",accent,sides=sides,rows=(8,9))
+            s.fill(side+"_pants",trim,sides=sides,rows=(9,10))
+        for i in range(8):
+            s.dot("jacket","front",i,8,(77,47,31))
+            s.dot("jacket","front",i,min(i,7-i),trim)
+        for i in (3,4):
+            s.dot("jacket","front",i,8,accent)
+            s.dot("jacket","front",i,4,accent)
+        for y,row in enumerate(mark,2):
+            for x,v in enumerate(row):
+                if v=="x":s.dot("jacket","back",x,y,trim)
+        if role=="kitchen":
+            s.fill("hat",trim,sides=["top"])
+            s.fill("hat",trim,sides=sides,rows=(0,2))
+            for y in range(3,12):
+                for x in range(1,7):s.dot("jacket","front",x,y,trim if y!=8 else accent)
+            for side in ("left","right"):s.fill(side+"_pants",trim,sides=["front"],rows=(0,5))
+        elif role=="archive":
+            for x in range(1,7):s.dot("hat","front",x,4,(92,54,29))
+            for x in (1,3,4,6):s.dot("hat","front",x,3,trim)
+            for i in range(8):s.dot("jacket","front",i,7-i,accent)
+        elif role=="magister":
+            s.fill("hat",trim,sides=sides,rows=(1,2))
+            for i in (0,3,4,7):s.dot("hat","front",i,0,trim)
+            for i in (3,4):s.dot("hat","front",i,2,accent)
+            for side in ("left","right"):s.fill(side+"_sleeve",accent,sides=sides,rows=(0,2))
+        elif role=="verdance":
+            for x in range(8):s.dot("hat","front",x,1+x%2,(74,111,53))
+            for x in (1,4,6):s.dot("hat","front",x,1,accent)
+        elif role=="tempest":
+            s.fill("hat",base,sides=["top","back"])
+            for face in ("left","right"):s.fill("hat",base,sides=[face],rows=(0,6))
+            for x in range(8):s.dot("hat","front",x,abs(x-3)//2,trim)
+        else:
+            for x in range(8):
+                s.dot("jacket","front",x,2+x,(107,63,36))
+                s.dot("jacket","front",x,3+x,accent)
+            for x in range(5,8):
+                for y in range(8,12):s.dot("jacket","front",x,y,accent if y<10 else (112,62,29))
+    return draw
+
+
+def faculty():
+    for role,(seed,*data) in STAFF.items():
+        colours=[tuple(bytes.fromhex(h)) for h in data[:3]]
+        person(seed,uniform(role,*colours,data[3]),clean=True).save(OUT / ("academy_"+role+".png"))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--preview-only", type=Path, help="render the existing runtime skin without rewriting it")
@@ -62,3 +127,4 @@ if __name__ == "__main__":
         raise SystemExit(0)
     OUT.mkdir(parents=True, exist_ok=True)
     person(441, robes, clean=True).save(OUT / "academy_radiance.png")
+    faculty()

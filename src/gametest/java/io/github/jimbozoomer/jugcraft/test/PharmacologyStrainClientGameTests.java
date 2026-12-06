@@ -55,6 +55,8 @@ public class PharmacologyStrainClientGameTests implements FabricClientGameTest {
 			context.waitTicks(5);context.takeScreenshot("strain_a_critical_and_combination_forecast");
 			context.runOnClient(c -> {
 				var lines=new ArrayList<Component>();ItemTooltipCallback.EVENT.invoker().getTooltip(c.player.getMainHandItem(),Item.TooltipContext.of(c.level),TooltipFlag.NORMAL,lines);
+				if(lines.stream().noneMatch(x -> x.getString().contains("Stable in about") && x.getString().contains("–")))throw new AssertionError("Missing online wait range");
+				if(lines.stream().noneMatch(x -> x.getString().contains("falling 6 per online minute")))throw new AssertionError("Missing current decay rate");
 				if(lines.stream().noneMatch(x -> x.getString().contains("+25 combination strain")))throw new AssertionError("Hover tooltip must explain combination strain");
 				ConcordanceClientOptions.setDrugVisuals(new DrugVisualOptions(false,75,70,60,70));
 			});

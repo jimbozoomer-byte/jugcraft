@@ -33,6 +33,7 @@ final class LandProtection {
 	}
 
 	static void register() {
+		MerchantYard.register();
         net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.ALLOW_DAMAGE.register((target, source, amount) ->
                 mayFightWithoutClaimAccess(target) || !(source.getEntity() instanceof Player player)
                 || LandRegistry.mayBuild(player, target.level(), target.blockPosition()));
@@ -41,6 +42,8 @@ final class LandProtection {
 				allowed(player, level, pos) ? InteractionResult.PASS : InteractionResult.FAIL);
 		UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
 			BlockPos clicked = hit.getBlockPos();
+			var board=MerchantYard.read(player,level,hand,clicked);
+			if(board!=InteractionResult.PASS)return board;
 			// Published vendors perform their own bounded trade/menu action. Never grant build/container access.
 			var shopUse=io.github.jimbozoomer.jugcraft.jimtafacts.industry.PersonalWorkshops.publicUse(player,level,clicked);
 			if(shopUse!=InteractionResult.PASS)return shopUse;

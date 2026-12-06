@@ -103,5 +103,8 @@
         0
       ]
     }
+  },
+  "textures": {
+    "particle": "jugcraft:newest/jugtania/block/elementium_block"
   }
 }

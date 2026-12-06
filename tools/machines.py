@@ -379,6 +379,8 @@ ALT_CRAFTING = {
 }
 
 CRAFTING = {
+    "stock_relay": ([" C ", "RTR", "III"], {"C": "minecraft:comparator", "T": "minecraft:redstone_torch",
+                                          "R": "minecraft:redstone", "I": "minecraft:copper_ingot"}, 1),
     "machine_casing": (["BZB", "Z Z", "BZB"], {"B": "#c:ingots/bronze", "Z": "#c:ingots/zinc"}, 1),
     "copper_cable": (["CTC"], {"C": "#c:ingots/copper", "T": "#c:ingots/tin"}, 4),
     # Faster cables: silver wire (wire drawer), then aluminum wire armored with steel.
@@ -960,7 +962,107 @@ def machine_recipes():
     import advanced_electronics
     for machine, additions in advanced_electronics.MACHINE_RECIPES.items():
         recipes[machine] = recipes[machine] + additions
+    _shared_workshop(recipes)
     return recipes
+
+
+from functools import cache as _cache
+
+
+@_cache
+def _other_crushing():
+    """These four checked-in packs have their own generators outside the material generator.
+
+    Read their finished inputs. Never read our own generated pulverizing directory back in.
+    Reject richer rules rather than silently dropping a condition, a second input or a bonus.
+    """
+    import json
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1] / "src/main/resources/data/jugcraft/recipe"
+    rows = []
+    for folder in ("jimtafacts/network", "jimtafacts_industry", "jimtafacts_crops", "jimtafacts_production"):
+        for path in sorted((root / folder).glob("*.json")):
+            source = json.loads(path.read_bytes())
+            if source.get("type") != "jugcraft:crushing":
+                continue
+            if set(source) - {"type", "ingredient", "result", "time", "fabric:load_conditions"}:
+                raise ValueError(f"Review shared machine requirements in {path}")
+            features = ["machines"]
+            for condition in source.get("fabric:load_conditions", []):
+                if condition.get("condition") != "jugcraft:feature_enabled":
+                    raise ValueError(f"Review shared machine condition in {path}")
+                if condition["feature"] not in features:
+                    features.append(condition["feature"])
+            result = source["result"]
+            if set(result) - {"id", "count"} or not isinstance(source["ingredient"], str):
+                raise ValueError(f"Review shared machine product in {path}")
+            rows.append(dict(input=source["ingredient"], output=result["id"], count=result.get("count", 1),
+                             ticks=source["time"], features=features))
+    return tuple(rows)
+
+
+@_cache
+def _pressor_stock():
+    """Share plate forming, laminating and reclaiming. Blocks and high compression stay specialist jobs.
+    Steel and lead plate already have different press dies. Never shadow either existing product.
+    """
+    import json
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1] / "src/main/resources/data/jugcraft/recipe/jimtafacts_industry"
+    ids = ["carbon_plate", "compress_gold_plate", "compress_obsidian_plate", "compress_lapis_plate"]
+    ids += [f"dense_{m}_plate" for m in ("bronze", "copper", "gold", "iron", "lapis", "obsidian", "tin")]
+    ids += [f"recover_{m}_casings" for m in ("bronze", "copper", "gold", "iron", "lead", "steel", "tin")]
+    rows = []
+    for name in ids:
+        r = json.loads((root / f"{name}.json").read_bytes())
+        if (r.get("type") != "jugcraft:jimta_compressing" or
+                set(r) - {"type", "ingredient", "input_count", "result", "time"} or
+                set(r["result"]) - {"id", "count"} or not isinstance(r["ingredient"], str)):
+            raise ValueError(f"Review shared press job {name}")
+        rows.append(dict(input=r["ingredient"], input_count=r.get("input_count", 1),
+                         output=r["result"]["id"], count=r["result"].get("count", 1), ticks=r["time"],
+                         features=["machines"], powered_only=True))
+    return tuple(rows)
+
+
+def _shared_workshop(recipes):
+    """Let the larger mill take over ordinary breaking without changing any established dust result.
+
+    Generate ordinary removable recipes so a pack can change either machine independently. Only
+    inherit single concrete ingredients. A tag, tool or multi-input job deserves its own review.
+    """
+    mill = recipes["pulverizer"]
+    native = {r["input"] for r in mill}
+    for r in (*recipes["crusher"], *_other_crushing()):
+        item = r.get("input", "")
+        if item in native or not item or item.startswith("#"):
+            continue
+        assert set(r) <= {"input", "output", "count", "ticks", "features", "ore"}
+        mill.append(dict(r))
+
+    def run(machine, source, target, count, ticks, *features):
+        recipes[machine].append(dict(input="jugcraft:" + source, output="jugcraft:" + target,
+                                     count=count, ticks=ticks, features=["machines", *features]))
+
+    used = {r["input"] for r in recipes["metal_press"]}
+    for r in _pressor_stock():
+        if r["input"] in used:
+            raise ValueError(f"Conflicting press input {r['input']}")
+        recipes["metal_press"].append(dict(r))
+        used.add(r["input"])
+
+    # One plate represents one ingot. Drawing leftover plate must never beat drawing that ingot.
+    for metal in ("copper", "aluminum"):
+        run("wire_drawer", metal + "_plate", metal + "_wire", 3, 100)
+
+    # Finish building stock straight off the line. Keep every manual building recipe available.
+    run("metal_press", "steel_plate", "millworks_siding", 4, 120)
+    run("metal_press", "millworks_plate", "millworks_tread", 1, 60)
+    run("metal_press", "concrete", "millworks_paving", 2, 100)
+    run("metal_press", "millworks_board_cast", "millworks_fluted", 1, 60)
+    recipes["arc_furnace"].append(dict(name="mill_clinker", inputs=[["jugcraft:millworks_kiln", 1]],
+                                         output="jugcraft:millworks_clinker", count=1, ticks=100,
+                                         features=["machines"]))
 
 
 def _arc_furnace():
@@ -983,7 +1085,7 @@ def _arc_dusts():
 def machine_blocks():
     from drones import drone_blocks
     from tower import tower_blocks
-    return (list(MACHINES) + list(PARTS) + list(CABLES) + list(PIPES) + list(FLUID_BLOCKS)
+    return (["stock_relay"] + list(MACHINES) + list(PARTS) + list(CABLES) + list(PIPES) + list(FLUID_BLOCKS)
             + list(ITEM_PIPES) + list(LOGISTICS_BLOCKS) + list(STORAGE_BLOCKS) + list(KINETIC_BLOCKS) + list(TOOL_BLOCKS)
             + list(SLOPE_BLOCKS) + list(ELECTRONICS_BLOCKS) + list(FARMING_BLOCKS) + list(CROPS)
             + drone_blocks() + tower_blocks() + list(__import__('blueprints').STAKE) + __import__('power_lines').blocks()

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:fern",
+    "minecraft:copper_ingot"
+  ],
+  "result": {
+    "id": "jugcraft:vesper_manual",
+    "count": 1
+  }
+}

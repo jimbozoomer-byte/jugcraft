@@ -46,6 +46,74 @@ public final class JimtaWorkshopTableGameTests {
             for(Direction side:Direction.values())h.assertTrue(regulator.port(side).extract(water,81000,tx)==0,"External extraction cannot bypass configured deliveries");}
         regulator.step();h.assertTrue(regulator.input.millibuckets()==400,"Repeated same-tick request does not deliver twice");h.succeed();
     }
+    @GameTest(environment="jugcraft-test:workshop_day",maxTicks=220)
+    public void solarWaterPausesUnderCoverAndPreservesPartialProgress(GameTestHelper h) {
+        var owner=JimtafactsComputerGameTests.player(h);
+        var pos=new BlockPos(2,2,2);
+        h.setBlock(pos,IndustrialFluidServices.BLOCKS.get("solar_distiller"));
+        var still=h.getBlockEntity(pos,IndustrialFluidServices.Node.class);
+        still.owner=owner.getUUID();
+        still.input.fill(net.minecraft.world.level.material.Fluids.WATER,2);
+        h.runAfterDelay(40,()->{
+            h.assertTrue(still.input.millibuckets()==2 && still.output.millibuckets()==0,"No early batch");
+            h.setBlock(pos.above(2),net.minecraft.world.level.block.Blocks.STONE);
+        });
+        h.runAfterDelay(125,()->{
+            h.assertTrue(still.input.millibuckets()==2 && still.output.millibuckets()==0 && still.status==5,
+                    "A full cycle under a roof spends no water");
+            // Clear glass admits direct skylight even while the old lighting is queued.
+            h.setBlock(pos.above(2),net.minecraft.world.level.block.Blocks.GLASS);
+        });
+        h.runAfterDelay(135,()->h.assertTrue(still.status==0 && still.input.millibuckets()==2
+                && still.output.millibuckets()==0,"Glass resumes the partial batch without granting a free cycle"));
+        h.runAfterDelay(175,()->{
+            h.assertTrue(still.input.millibuckets()==1 && still.output.millibuckets()==1
+                    && still.output.has(IndustrialFluidServices.DISTILLED.source(),1),
+                    "Partial daylight survives the pause and yields exactly one mB");
+            h.succeed();
+        });
+    }
+
+    @GameTest(maxTicks=95)
+    public void distributorRespectsIntakeAndPauseAndFindsTheRemainingOutlet(GameTestHelper h) {
+        var owner=JimtafactsComputerGameTests.player(h);
+        var pos=new BlockPos(3,2,3);
+        h.setBlock(pos,IndustrialFluidServices.BLOCKS.get("fluid_distributor").defaultBlockState()
+                .setValue(IndustrialFluidServices.FACING,Direction.NORTH));
+        var hub=h.getBlockEntity(pos,IndustrialFluidServices.Node.class);
+        hub.owner=owner.getUUID();
+        hub.input.fill(net.minecraft.world.level.material.Fluids.WATER,500);
+        for(var side:new BlockPos[]{pos.north(),pos.west(),pos.east()}) {
+            h.setBlock(side,IndustrialFluidServices.BLOCKS.get("solar_distiller"));
+            h.setBlock(side.above(2),net.minecraft.world.level.block.Blocks.STONE);
+            h.getBlockEntity(side,IndustrialFluidServices.Node.class).owner=hub.owner;
+        }
+        var front=h.getBlockEntity(pos.north(),IndustrialFluidServices.Node.class);
+        var west=h.getBlockEntity(pos.west(),IndustrialFluidServices.Node.class);
+        var east=h.getBlockEntity(pos.east(),IndustrialFluidServices.Node.class);
+        h.setBlock(pos.above(),net.minecraft.world.level.block.Blocks.REDSTONE_BLOCK);
+        h.runAfterDelay(22,()->{
+            h.assertTrue(hub.input.millibuckets()==500,"Redstone holds the full input");
+            h.setBlock(pos.above(),net.minecraft.world.level.block.Blocks.AIR);
+        });
+        int[] before=new int[1];
+        h.runAfterDelay(44,()->{
+            int a=west.input.millibuckets(),b=east.input.millibuckets();
+            h.assertTrue(a>0 && a==b && front.input.millibuckets()==0 && a+b+hub.input.millibuckets()==500,
+                    "Both side tanks receive equal shares and no water leaves through the inlet");
+            hub.alternate=true;
+            west.input.fill(net.minecraft.world.level.material.Fluids.WATER,10000-a);
+            before[0]=b;
+        });
+        h.runAfterDelay(67,()->{
+            int b=east.input.millibuckets();
+            h.assertTrue(b>before[0] && b+before[0]+hub.input.millibuckets()==500
+                    && west.input.millibuckets()==10000 && front.input.millibuckets()==0,
+                    "Alternate routing skips full outlets and conserves the remaining water");
+            h.succeed();
+        });
+    }
+
     @GameTest(maxTicks=60) public void steamRecoveryMatchesTheNativeBoilerExpansion(GameTestHelper h){
         var p=JimtafactsComputerGameTests.player(h);var pos=new BlockPos(2,2,2);h.setBlock(pos,IndustrialFluidServices.BLOCKS.get("steam_condenser"));var node=h.getBlockEntity(pos, IndustrialFluidServices.Node.class);node.owner=p.getUUID();node.input.fill(IndustrialHeat.STEAM.fluid(),1000);
         h.runAfterDelay(21,()->{h.assertTrue(node.input.millibuckets()==0&&node.output.has(IndustrialFluidServices.DISTILLED.source(),100)&&node.output.millibuckets()==100,"1000 steam recovers exactly the 100 water used to create it");h.succeed();});

@@ -38,7 +38,7 @@ Aging costs acid and gains nothing but the look. Aged planks made into sticks gi
 
 ## Dependencies and assets
 
-There are no new dependencies. `tools/aged_wood.py` draws the textures from Jugcraft's own pine and maple plank textures, keeping their grain. Each tone moves by brightness rank onto an aged ramp (seven tones for pine, four for maple). No Mojang texture is read, traced or recoloured.
+There are no new dependencies. `tools/aged_wood.py` maps Jugcraft's pine grain by brightness onto a seven-tone aged ramp. Maple now uses [its own five-tone grain](material-art-dec03.md). No Mojang texture is read, traced or recoloured.
 
 ## Verification
 

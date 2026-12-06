@@ -1,0 +1,4420 @@
+[
+  {
+    "id": "citadel_ashlar",
+    "kind": "cube",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_ashlar_slab",
+    "kind": "slab",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "citadel_ashlar"
+  },
+  {
+    "id": "citadel_ashlar_stairs",
+    "kind": "stairs",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "citadel_ashlar"
+  },
+  {
+    "id": "citadel_ashlar_wall",
+    "kind": "wall",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "citadel_ashlar"
+  },
+  {
+    "id": "citadel_honey",
+    "kind": "cube",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_honey_slab",
+    "kind": "slab",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "citadel_honey"
+  },
+  {
+    "id": "citadel_honey_stairs",
+    "kind": "stairs",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "citadel_honey"
+  },
+  {
+    "id": "citadel_honey_wall",
+    "kind": "wall",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "citadel_honey"
+  },
+  {
+    "id": "citadel_basalt",
+    "kind": "cube",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_basalt_slab",
+    "kind": "slab",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "citadel_basalt"
+  },
+  {
+    "id": "citadel_basalt_stairs",
+    "kind": "stairs",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "citadel_basalt"
+  },
+  {
+    "id": "citadel_basalt_wall",
+    "kind": "wall",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "citadel_basalt"
+  },
+  {
+    "id": "citadel_flint",
+    "kind": "cube",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_flint_slab",
+    "kind": "slab",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "citadel_flint"
+  },
+  {
+    "id": "citadel_flint_stairs",
+    "kind": "stairs",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "citadel_flint"
+  },
+  {
+    "id": "citadel_flint_wall",
+    "kind": "wall",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "citadel_flint"
+  },
+  {
+    "id": "citadel_slate",
+    "kind": "cube",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_slate_slab",
+    "kind": "slab",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "citadel_slate"
+  },
+  {
+    "id": "citadel_slate_stairs",
+    "kind": "stairs",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "citadel_slate"
+  },
+  {
+    "id": "citadel_pantile",
+    "kind": "cube",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_pantile_slab",
+    "kind": "slab",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "citadel_pantile"
+  },
+  {
+    "id": "citadel_pantile_stairs",
+    "kind": "stairs",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "citadel_pantile"
+  },
+  {
+    "id": "citadel_slate_ridge",
+    "kind": "prop",
+    "material": "stone",
+    "boxes": [
+      [
+        0,
+        0,
+        0,
+        16,
+        3,
+        16
+      ],
+      [
+        2,
+        3,
+        0,
+        14,
+        6,
+        16
+      ],
+      [
+        4,
+        6,
+        0,
+        12,
+        9,
+        16
+      ],
+      [
+        6,
+        9,
+        0,
+        10,
+        12,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_pantile_ridge",
+    "kind": "prop",
+    "material": "stone",
+    "boxes": [
+      [
+        0,
+        0,
+        0,
+        16,
+        3,
+        16
+      ],
+      [
+        2,
+        3,
+        0,
+        14,
+        6,
+        16
+      ],
+      [
+        4,
+        6,
+        0,
+        12,
+        9,
+        16
+      ],
+      [
+        6,
+        9,
+        0,
+        10,
+        12,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_foot",
+    "kind": "prop",
+    "material": "stone",
+    "boxes": [
+      [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_shaft",
+    "kind": "prop",
+    "material": "stone",
+    "boxes": [
+      [
+        2.0,
+        0,
+        2.0,
+        14.0,
+        16,
+        14.0
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_crown",
+    "kind": "prop",
+    "material": "stone",
+    "boxes": [
+      [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_arch_left",
+    "kind": "prop",
+    "material": "stone",
+    "boxes": [
+      [
+        13,
+        0,
+        0,
+        16,
+        4,
+        16
+      ],
+      [
+        11,
+        4,
+        0,
+        16,
+        8,
+        16
+      ],
+      [
+        8,
+        8,
+        0,
+        16,
+        11,
+        16
+      ],
+      [
+        4,
+        11,
+        0,
+        16,
+        14,
+        16
+      ],
+      [
+        0,
+        14,
+        0,
+        16,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_arch_right",
+    "kind": "prop",
+    "material": "stone",
+    "boxes": [
+      [
+        0,
+        0,
+        0,
+        3,
+        4,
+        16
+      ],
+      [
+        0,
+        4,
+        0,
+        5,
+        8,
+        16
+      ],
+      [
+        0,
+        8,
+        0,
+        8,
+        11,
+        16
+      ],
+      [
+        0,
+        11,
+        0,
+        12,
+        14,
+        16
+      ],
+      [
+        0,
+        14,
+        0,
+        16,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_key",
+    "kind": "prop",
+    "material": "stone",
+    "boxes": [
+      [
+        0,
+        13,
+        0,
+        16,
+        16,
+        16
+      ],
+      [
+        5,
+        6,
+        0,
+        11,
+        13,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_corbel",
+    "kind": "prop",
+    "material": "stone",
+    "boxes": [
+      [
+        2,
+        0,
+        12,
+        14,
+        14,
+        16
+      ],
+      [
+        1,
+        13,
+        0,
+        15,
+        16,
+        16
+      ],
+      [
+        3,
+        7,
+        5,
+        13,
+        13,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_merlon",
+    "kind": "prop",
+    "material": "stone",
+    "boxes": [
+      [
+        0,
+        0,
+        2.0,
+        16,
+        16,
+        14.0
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_slit",
+    "kind": "prop",
+    "material": "stone",
+    "boxes": [
+      [
+        0,
+        0,
+        0,
+        7,
+        16,
+        16
+      ],
+      [
+        9,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      [
+        7,
+        0,
+        0,
+        9,
+        2,
+        16
+      ],
+      [
+        7,
+        14,
+        0,
+        9,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_rose",
+    "kind": "prop",
+    "material": "stone",
+    "boxes": [
+      [
+        0,
+        0,
+        4.37,
+        16,
+        16,
+        11.63
+      ]
+    ],
+    "light": 7,
+    "base": ""
+  },
+  {
+    "id": "citadel_oriel",
+    "kind": "prop",
+    "material": "stone",
+    "boxes": [
+      [
+        0,
+        0,
+        4.0,
+        16,
+        16,
+        16
+      ]
+    ],
+    "light": 3,
+    "base": ""
+  },
+  {
+    "id": "citadel_stud",
+    "kind": "prop",
+    "material": "wood",
+    "boxes": [
+      [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_cross",
+    "kind": "prop",
+    "material": "wood",
+    "boxes": [
+      [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_spire",
+    "kind": "prop",
+    "material": "stone",
+    "boxes": [
+      [
+        2.0,
+        0,
+        2.0,
+        14.0,
+        16,
+        14.0
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_gate",
+    "kind": "gate",
+    "material": "metal",
+    "boxes": [
+      [
+        4.0,
+        0,
+        6.0,
+        12.0,
+        16,
+        10.0
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_bell",
+    "kind": "bell",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0.9,
+        2.0,
+        16,
+        16,
+        14.0
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_stag_banner",
+    "kind": "standard",
+    "material": "cloth",
+    "boxes": [
+      [
+        0,
+        0.5,
+        12.35,
+        16,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_stag_runner",
+    "kind": "cloth",
+    "material": "cloth",
+    "boxes": [
+      [
+        0,
+        0,
+        0,
+        16,
+        0.45,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_stag_pennon",
+    "kind": "cloth",
+    "material": "cloth",
+    "boxes": [
+      [
+        0.25,
+        0,
+        7.3,
+        15.75,
+        16,
+        8.7
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_stag_glass",
+    "kind": "prop",
+    "material": "stone",
+    "boxes": [
+      [
+        0,
+        0,
+        5.0,
+        16,
+        16,
+        11.0
+      ]
+    ],
+    "light": 5,
+    "base": ""
+  },
+  {
+    "id": "citadel_swan_banner",
+    "kind": "standard",
+    "material": "cloth",
+    "boxes": [
+      [
+        0,
+        0.5,
+        12.35,
+        16,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_swan_runner",
+    "kind": "cloth",
+    "material": "cloth",
+    "boxes": [
+      [
+        0,
+        0,
+        0,
+        16,
+        0.45,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_swan_pennon",
+    "kind": "cloth",
+    "material": "cloth",
+    "boxes": [
+      [
+        0.25,
+        0,
+        7.3,
+        15.75,
+        16,
+        8.7
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_swan_glass",
+    "kind": "prop",
+    "material": "stone",
+    "boxes": [
+      [
+        0,
+        0,
+        5.0,
+        16,
+        16,
+        11.0
+      ]
+    ],
+    "light": 5,
+    "base": ""
+  },
+  {
+    "id": "citadel_sun_banner",
+    "kind": "standard",
+    "material": "cloth",
+    "boxes": [
+      [
+        0,
+        0.5,
+        12.35,
+        16,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_sun_runner",
+    "kind": "cloth",
+    "material": "cloth",
+    "boxes": [
+      [
+        0,
+        0,
+        0,
+        16,
+        0.45,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_sun_pennon",
+    "kind": "cloth",
+    "material": "cloth",
+    "boxes": [
+      [
+        0.25,
+        0,
+        7.3,
+        15.75,
+        16,
+        8.7
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_sun_glass",
+    "kind": "prop",
+    "material": "stone",
+    "boxes": [
+      [
+        0,
+        0,
+        5.0,
+        16,
+        16,
+        11.0
+      ]
+    ],
+    "light": 5,
+    "base": ""
+  },
+  {
+    "id": "citadel_throne",
+    "kind": "chair",
+    "material": "wood",
+    "boxes": [
+      [
+        1,
+        0,
+        2,
+        15,
+        8,
+        14
+      ],
+      [
+        1,
+        8,
+        11,
+        15,
+        16,
+        14
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_crest",
+    "kind": "prop",
+    "material": "wood",
+    "boxes": [
+      [
+        1.5,
+        0,
+        10.85,
+        14.5,
+        16,
+        13.15
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_chair",
+    "kind": "chair",
+    "material": "wood",
+    "boxes": [
+      [
+        1,
+        0,
+        2,
+        15,
+        8,
+        14
+      ],
+      [
+        1,
+        8,
+        11,
+        15,
+        16,
+        14
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_bench",
+    "kind": "chair",
+    "material": "wood",
+    "boxes": [
+      [
+        0,
+        0,
+        2.5,
+        16,
+        8.0,
+        13.5
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_table",
+    "kind": "table",
+    "material": "wood",
+    "boxes": [
+      [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_place",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        0.5,
+        0,
+        3.0,
+        15.3,
+        5.2,
+        15.5
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_bread",
+    "kind": "prop",
+    "material": "wood",
+    "boxes": [
+      [
+        1.0,
+        0,
+        1.0,
+        15.0,
+        4.41,
+        15.0
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_roast",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        1.0,
+        0,
+        1.0,
+        15.0,
+        5.4,
+        15.0
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_goblets",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        3.5,
+        0,
+        4.5,
+        12.5,
+        5.2,
+        11.5
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_ewer",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        3.4,
+        0,
+        4.4,
+        12.5,
+        10.4,
+        11.6
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_candles",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        1.35,
+        0,
+        4.9,
+        14.65,
+        15.8,
+        11.1
+      ]
+    ],
+    "light": 13,
+    "base": ""
+  },
+  {
+    "id": "citadel_sconce",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        6.0,
+        3,
+        6.35,
+        10.0,
+        11.9,
+        16
+      ]
+    ],
+    "light": 12,
+    "base": ""
+  },
+  {
+    "id": "citadel_chandelier",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        1.05,
+        2,
+        1.05,
+        14.95,
+        16,
+        14.95
+      ]
+    ],
+    "light": 15,
+    "base": ""
+  },
+  {
+    "id": "citadel_brazier",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        2.0,
+        0,
+        2.0,
+        14.0,
+        15.95,
+        14.0
+      ]
+    ],
+    "light": 15,
+    "base": ""
+  },
+  {
+    "id": "citadel_hearth",
+    "kind": "prop",
+    "material": "stone",
+    "boxes": [
+      [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    ],
+    "light": 14,
+    "base": ""
+  },
+  {
+    "id": "citadel_desk",
+    "kind": "prop",
+    "material": "wood",
+    "boxes": [
+      [
+        0,
+        0,
+        2.5,
+        16,
+        16,
+        15.5
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_book",
+    "kind": "prop",
+    "material": "wood",
+    "boxes": [
+      [
+        1.5,
+        0,
+        2.6,
+        14.5,
+        1.55,
+        12.5
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_scrolls",
+    "kind": "prop",
+    "material": "wood",
+    "boxes": [
+      [
+        0.5,
+        0,
+        2.4,
+        15.5,
+        16,
+        13.6
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_shrine",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        1.5,
+        0,
+        3.5,
+        14.5,
+        14.7,
+        12.5
+      ]
+    ],
+    "light": 9,
+    "base": ""
+  },
+  {
+    "id": "citadel_coffer",
+    "kind": "coffer",
+    "material": "wood",
+    "boxes": [
+      [
+        1.0,
+        0,
+        2.19,
+        15.0,
+        11.55,
+        13.15
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_lute",
+    "kind": "lute",
+    "material": "wood",
+    "boxes": [
+      [
+        4.0,
+        0,
+        5.5,
+        12.0,
+        15.2,
+        10.5
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_harp",
+    "kind": "harp",
+    "material": "wood",
+    "boxes": [
+      [
+        1.0,
+        0,
+        5.5,
+        15.0,
+        15.7,
+        10.5
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_loom",
+    "kind": "prop",
+    "material": "wood",
+    "boxes": [
+      [
+        0.5,
+        0,
+        3.5,
+        15.5,
+        15.4,
+        12.5
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_wheel",
+    "kind": "prop",
+    "material": "wood",
+    "boxes": [
+      [
+        0.4,
+        0,
+        5.5,
+        15.5,
+        13.4,
+        10.5
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_chess",
+    "kind": "prop",
+    "material": "wood",
+    "boxes": [
+      [
+        1.0,
+        0,
+        1.0,
+        15.0,
+        4.8,
+        15.0
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_map",
+    "kind": "cloth",
+    "material": "wood",
+    "boxes": [
+      [
+        0,
+        2,
+        13.3,
+        16,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_griffin",
+    "kind": "prop",
+    "material": "stone",
+    "boxes": [
+      [
+        1.5,
+        0,
+        1.0,
+        14.5,
+        15,
+        14.5
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "citadel_hound",
+    "kind": "prop",
+    "material": "stone",
+    "boxes": [
+      [
+        1.5,
+        0,
+        0.725,
+        14.5,
+        14.8,
+        14.5
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_granite",
+    "kind": "cube",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_granite_slab",
+    "kind": "slab",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_granite"
+  },
+  {
+    "id": "millworks_granite_stairs",
+    "kind": "stairs",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_granite"
+  },
+  {
+    "id": "millworks_granite_wall",
+    "kind": "wall",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_granite"
+  },
+  {
+    "id": "millworks_greenstone",
+    "kind": "cube",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_greenstone_slab",
+    "kind": "slab",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_greenstone"
+  },
+  {
+    "id": "millworks_greenstone_stairs",
+    "kind": "stairs",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_greenstone"
+  },
+  {
+    "id": "millworks_greenstone_wall",
+    "kind": "wall",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_greenstone"
+  },
+  {
+    "id": "millworks_gneiss",
+    "kind": "cube",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_gneiss_slab",
+    "kind": "slab",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_gneiss"
+  },
+  {
+    "id": "millworks_gneiss_stairs",
+    "kind": "stairs",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_gneiss"
+  },
+  {
+    "id": "millworks_gneiss_wall",
+    "kind": "wall",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_gneiss"
+  },
+  {
+    "id": "millworks_chalkstone",
+    "kind": "cube",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_chalkstone_slab",
+    "kind": "slab",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_chalkstone"
+  },
+  {
+    "id": "millworks_chalkstone_stairs",
+    "kind": "stairs",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_chalkstone"
+  },
+  {
+    "id": "millworks_chalkstone_wall",
+    "kind": "wall",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_chalkstone"
+  },
+  {
+    "id": "millworks_board_cast",
+    "kind": "cube",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_board_cast_slab",
+    "kind": "slab",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_board_cast"
+  },
+  {
+    "id": "millworks_board_cast_stairs",
+    "kind": "stairs",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_board_cast"
+  },
+  {
+    "id": "millworks_board_cast_wall",
+    "kind": "wall",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_board_cast"
+  },
+  {
+    "id": "millworks_tie_cast",
+    "kind": "cube",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_tie_cast_slab",
+    "kind": "slab",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_tie_cast"
+  },
+  {
+    "id": "millworks_tie_cast_stairs",
+    "kind": "stairs",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_tie_cast"
+  },
+  {
+    "id": "millworks_tie_cast_wall",
+    "kind": "wall",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_tie_cast"
+  },
+  {
+    "id": "millworks_aggregate",
+    "kind": "cube",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_aggregate_slab",
+    "kind": "slab",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_aggregate"
+  },
+  {
+    "id": "millworks_aggregate_stairs",
+    "kind": "stairs",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_aggregate"
+  },
+  {
+    "id": "millworks_aggregate_wall",
+    "kind": "wall",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_aggregate"
+  },
+  {
+    "id": "millworks_fluted",
+    "kind": "cube",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_fluted_slab",
+    "kind": "slab",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_fluted"
+  },
+  {
+    "id": "millworks_fluted_stairs",
+    "kind": "stairs",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_fluted"
+  },
+  {
+    "id": "millworks_fluted_wall",
+    "kind": "wall",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_fluted"
+  },
+  {
+    "id": "millworks_paving",
+    "kind": "cube",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_paving_slab",
+    "kind": "slab",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_paving"
+  },
+  {
+    "id": "millworks_paving_stairs",
+    "kind": "stairs",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_paving"
+  },
+  {
+    "id": "millworks_paving_wall",
+    "kind": "wall",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_paving"
+  },
+  {
+    "id": "millworks_kiln",
+    "kind": "cube",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_kiln_slab",
+    "kind": "slab",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_kiln"
+  },
+  {
+    "id": "millworks_kiln_stairs",
+    "kind": "stairs",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_kiln"
+  },
+  {
+    "id": "millworks_kiln_wall",
+    "kind": "wall",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_kiln"
+  },
+  {
+    "id": "millworks_buff",
+    "kind": "cube",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_buff_slab",
+    "kind": "slab",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_buff"
+  },
+  {
+    "id": "millworks_buff_stairs",
+    "kind": "stairs",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_buff"
+  },
+  {
+    "id": "millworks_buff_wall",
+    "kind": "wall",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_buff"
+  },
+  {
+    "id": "millworks_clinker",
+    "kind": "cube",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_clinker_slab",
+    "kind": "slab",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_clinker"
+  },
+  {
+    "id": "millworks_clinker_stairs",
+    "kind": "stairs",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_clinker"
+  },
+  {
+    "id": "millworks_clinker_wall",
+    "kind": "wall",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_clinker"
+  },
+  {
+    "id": "millworks_ivory",
+    "kind": "cube",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_ivory_slab",
+    "kind": "slab",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_ivory"
+  },
+  {
+    "id": "millworks_ivory_stairs",
+    "kind": "stairs",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_ivory"
+  },
+  {
+    "id": "millworks_ivory_wall",
+    "kind": "wall",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_ivory"
+  },
+  {
+    "id": "millworks_jade",
+    "kind": "cube",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_jade_slab",
+    "kind": "slab",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_jade"
+  },
+  {
+    "id": "millworks_jade_stairs",
+    "kind": "stairs",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_jade"
+  },
+  {
+    "id": "millworks_jade_wall",
+    "kind": "wall",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_jade"
+  },
+  {
+    "id": "millworks_tread",
+    "kind": "cube",
+    "material": "metal",
+    "boxes": [],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_tread_slab",
+    "kind": "slab",
+    "material": "metal",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_tread"
+  },
+  {
+    "id": "millworks_tread_stairs",
+    "kind": "stairs",
+    "material": "metal",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_tread"
+  },
+  {
+    "id": "millworks_tread_wall",
+    "kind": "wall",
+    "material": "metal",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_tread"
+  },
+  {
+    "id": "millworks_plate",
+    "kind": "cube",
+    "material": "metal",
+    "boxes": [],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_plate_slab",
+    "kind": "slab",
+    "material": "metal",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_plate"
+  },
+  {
+    "id": "millworks_plate_stairs",
+    "kind": "stairs",
+    "material": "metal",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_plate"
+  },
+  {
+    "id": "millworks_plate_wall",
+    "kind": "wall",
+    "material": "metal",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_plate"
+  },
+  {
+    "id": "millworks_siding",
+    "kind": "cube",
+    "material": "metal",
+    "boxes": [],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_siding_slab",
+    "kind": "slab",
+    "material": "metal",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_siding"
+  },
+  {
+    "id": "millworks_siding_stairs",
+    "kind": "stairs",
+    "material": "metal",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_siding"
+  },
+  {
+    "id": "millworks_siding_wall",
+    "kind": "wall",
+    "material": "metal",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_siding"
+  },
+  {
+    "id": "millworks_oxide",
+    "kind": "cube",
+    "material": "metal",
+    "boxes": [],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_oxide_slab",
+    "kind": "slab",
+    "material": "metal",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_oxide"
+  },
+  {
+    "id": "millworks_oxide_stairs",
+    "kind": "stairs",
+    "material": "metal",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_oxide"
+  },
+  {
+    "id": "millworks_oxide_wall",
+    "kind": "wall",
+    "material": "metal",
+    "boxes": [],
+    "light": 0,
+    "base": "millworks_oxide"
+  },
+  {
+    "id": "millworks_column",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        2,
+        0,
+        2,
+        14,
+        16,
+        4
+      ],
+      [
+        2,
+        0,
+        12,
+        14,
+        16,
+        14
+      ],
+      [
+        7,
+        0,
+        4,
+        9,
+        16,
+        12
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_beam",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        1,
+        2,
+        16,
+        3,
+        14
+      ],
+      [
+        0,
+        13,
+        2,
+        16,
+        15,
+        14
+      ],
+      [
+        0,
+        3,
+        7,
+        16,
+        13,
+        9
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_shoe",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_truss",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        5.6,
+        16,
+        16,
+        10.4
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_rising",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        5.6,
+        16,
+        16,
+        10.4
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_falling",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        5.6,
+        16,
+        16,
+        10.4
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_left_knee",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        4.82,
+        16,
+        16,
+        11.18
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_right_knee",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        4.82,
+        16,
+        16,
+        11.18
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_base",
+    "kind": "prop",
+    "material": "stone",
+    "boxes": [
+      [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_post",
+    "kind": "prop",
+    "material": "stone",
+    "boxes": [
+      [
+        2.0,
+        0,
+        2.0,
+        14.0,
+        16,
+        14.0
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_cap",
+    "kind": "prop",
+    "material": "stone",
+    "boxes": [
+      [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_pier",
+    "kind": "prop",
+    "material": "stone",
+    "boxes": [
+      [
+        1.0,
+        0,
+        0,
+        15.0,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_arch_left",
+    "kind": "prop",
+    "material": "stone",
+    "boxes": [
+      [
+        14,
+        0,
+        0,
+        16,
+        4,
+        16
+      ],
+      [
+        12,
+        4,
+        0,
+        16,
+        7,
+        16
+      ],
+      [
+        10,
+        7,
+        0,
+        16,
+        9,
+        16
+      ],
+      [
+        6,
+        9,
+        0,
+        16,
+        11,
+        16
+      ],
+      [
+        2,
+        11,
+        0,
+        16,
+        12,
+        16
+      ],
+      [
+        0,
+        12,
+        0,
+        16,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_arch_right",
+    "kind": "prop",
+    "material": "stone",
+    "boxes": [
+      [
+        0,
+        0,
+        0,
+        2,
+        4,
+        16
+      ],
+      [
+        0,
+        4,
+        0,
+        4,
+        7,
+        16
+      ],
+      [
+        0,
+        7,
+        0,
+        6,
+        9,
+        16
+      ],
+      [
+        0,
+        9,
+        0,
+        10,
+        11,
+        16
+      ],
+      [
+        0,
+        11,
+        0,
+        14,
+        12,
+        16
+      ],
+      [
+        0,
+        12,
+        0,
+        16,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_arch_centre",
+    "kind": "prop",
+    "material": "stone",
+    "boxes": [
+      [
+        0,
+        12,
+        0,
+        16,
+        16,
+        16
+      ],
+      [
+        5,
+        8,
+        0,
+        11,
+        12,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_cornice",
+    "kind": "prop",
+    "material": "stone",
+    "boxes": [
+      [
+        0,
+        0,
+        2,
+        16,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_sash",
+    "kind": "window",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        6.5,
+        16,
+        16,
+        9.5
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_verdigris",
+    "kind": "window",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        6.5,
+        16,
+        16,
+        9.5
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_cream",
+    "kind": "window",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        6.5,
+        16,
+        16,
+        9.5
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_transom",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        2.436,
+        16,
+        16,
+        10.5
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_vent",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        5.5,
+        16,
+        16,
+        10.5
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_extractor",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        3.0,
+        16,
+        16,
+        10.5
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_saw",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_gutter",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        4,
+        7.55,
+        16,
+        10.1,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_deck",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        13,
+        0,
+        16,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_rail",
+    "kind": "row",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        6.5,
+        16,
+        16,
+        9.5
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_ladder",
+    "kind": "ladder",
+    "material": "metal",
+    "boxes": [
+      [
+        1.5,
+        0,
+        14.0,
+        14.5,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_shutter",
+    "kind": "shutter",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        5.9,
+        16,
+        16,
+        10.1
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_bollard",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        3.5,
+        0,
+        3.5,
+        12.5,
+        14.5,
+        12.5
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_left_stripe",
+    "kind": "stripe",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_right_stripe",
+    "kind": "stripe",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_drain",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_wall_light",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        3.5,
+        3.4,
+        3.5,
+        12.5,
+        15,
+        16
+      ]
+    ],
+    "light": 15,
+    "base": ""
+  },
+  {
+    "id": "millworks_drop_light",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        3.5,
+        3.4,
+        3.5,
+        12.5,
+        16,
+        12.5
+      ]
+    ],
+    "light": 15,
+    "base": ""
+  },
+  {
+    "id": "millworks_red_beacon",
+    "kind": "beacon",
+    "material": "metal",
+    "boxes": [
+      [
+        3.0,
+        0,
+        3.0,
+        13.0,
+        9,
+        13.0
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_amber_beacon",
+    "kind": "beacon",
+    "material": "metal",
+    "boxes": [
+      [
+        3.0,
+        0,
+        3.0,
+        13.0,
+        9,
+        13.0
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_green_beacon",
+    "kind": "beacon",
+    "material": "metal",
+    "boxes": [
+      [
+        3.0,
+        0,
+        3.0,
+        13.0,
+        9,
+        13.0
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_energy_meter",
+    "kind": "energy",
+    "material": "metal",
+    "boxes": [
+      [
+        1.0,
+        1,
+        9.98,
+        15.0,
+        15,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_tank_meter",
+    "kind": "tank",
+    "material": "metal",
+    "boxes": [
+      [
+        1.0,
+        1,
+        9.98,
+        15.0,
+        15,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_stock_meter",
+    "kind": "stock",
+    "material": "metal",
+    "boxes": [
+      [
+        1.0,
+        1,
+        9.98,
+        15.0,
+        15,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_locker",
+    "kind": "coffer",
+    "material": "metal",
+    "boxes": [
+      [
+        0.4,
+        0,
+        0.09,
+        15.6,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_cabinet",
+    "kind": "coffer",
+    "material": "metal",
+    "boxes": [
+      [
+        0.4,
+        0,
+        0.085,
+        15.6,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_bench",
+    "kind": "row",
+    "material": "wood",
+    "boxes": [
+      [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_drawing",
+    "kind": "prop",
+    "material": "wood",
+    "boxes": [
+      [
+        0.5,
+        0,
+        2.0,
+        15.5,
+        1.7,
+        15.0
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_clock",
+    "kind": "clock",
+    "material": "metal",
+    "boxes": [
+      [
+        2.0,
+        0,
+        5.5,
+        14.0,
+        15,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_shift",
+    "kind": "shift",
+    "material": "metal",
+    "boxes": [
+      [
+        3.0,
+        0.9,
+        9.0,
+        13.0,
+        14,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_clipboard",
+    "kind": "cloth",
+    "material": "wood",
+    "boxes": [
+      [
+        3.0,
+        1,
+        14.31,
+        13.0,
+        15,
+        15.8
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "millworks_spool",
+    "kind": "prop",
+    "material": "wood",
+    "boxes": [
+      [
+        2.55,
+        0,
+        2.0,
+        13.45,
+        13,
+        14.0
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "patternshop_firebrick",
+    "kind": "cube",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "patternshop_firebrick_slab",
+    "kind": "slab",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "patternshop_firebrick"
+  },
+  {
+    "id": "patternshop_firebrick_stairs",
+    "kind": "stairs",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "patternshop_firebrick"
+  },
+  {
+    "id": "patternshop_firebrick_wall",
+    "kind": "wall",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "patternshop_firebrick"
+  },
+  {
+    "id": "patternshop_engineer",
+    "kind": "cube",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "patternshop_engineer_slab",
+    "kind": "slab",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "patternshop_engineer"
+  },
+  {
+    "id": "patternshop_engineer_stairs",
+    "kind": "stairs",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "patternshop_engineer"
+  },
+  {
+    "id": "patternshop_engineer_wall",
+    "kind": "wall",
+    "material": "stone",
+    "boxes": [],
+    "light": 0,
+    "base": "patternshop_engineer"
+  },
+  {
+    "id": "patternshop_rack",
+    "kind": "shelf",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        1.8,
+        16,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "patternshop_roller",
+    "kind": "row",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        7,
+        2,
+        16,
+        10.4,
+        14
+      ],
+      [
+        1,
+        0,
+        2,
+        3,
+        7,
+        4
+      ],
+      [
+        1,
+        0,
+        12,
+        3,
+        7,
+        14
+      ],
+      [
+        13,
+        0,
+        2,
+        15,
+        7,
+        4
+      ],
+      [
+        13,
+        0,
+        12,
+        15,
+        7,
+        14
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "patternshop_bench",
+    "kind": "prop",
+    "material": "wood",
+    "boxes": [
+      [
+        1,
+        0,
+        2,
+        3,
+        9,
+        4
+      ],
+      [
+        1,
+        0,
+        12,
+        3,
+        9,
+        14
+      ],
+      [
+        13,
+        0,
+        2,
+        15,
+        9,
+        4
+      ],
+      [
+        13,
+        0,
+        12,
+        15,
+        9,
+        14
+      ],
+      [
+        0,
+        9,
+        1,
+        16,
+        10.5,
+        15
+      ],
+      [
+        1,
+        2,
+        3,
+        15,
+        6,
+        13
+      ],
+      [
+        2,
+        10.5,
+        3,
+        15,
+        12,
+        13
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "patternshop_sand",
+    "kind": "prop",
+    "material": "wood",
+    "boxes": [
+      [
+        1,
+        0,
+        1.8,
+        15,
+        10.2,
+        14
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "patternshop_slag",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        1,
+        0,
+        1.8,
+        15,
+        12,
+        14
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "patternshop_flask",
+    "kind": "prop",
+    "material": "wood",
+    "boxes": [
+      [
+        0.9,
+        0,
+        1.9,
+        15.1,
+        7,
+        14.1
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "patternshop_gear",
+    "kind": "prop",
+    "material": "wood",
+    "boxes": [
+      [
+        1,
+        1,
+        12,
+        15,
+        15,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "patternshop_bay",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        1,
+        1,
+        13,
+        15,
+        15,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "patternshop_clock",
+    "kind": "prop",
+    "material": "wood",
+    "boxes": [
+      [
+        1,
+        1,
+        9.8,
+        15,
+        15,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "patternshop_plan",
+    "kind": "prop",
+    "material": "wood",
+    "boxes": [
+      [
+        1,
+        1,
+        11,
+        15,
+        15,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "patternshop_coat",
+    "kind": "prop",
+    "material": "wood",
+    "boxes": [
+      [
+        1,
+        1,
+        11.7,
+        15,
+        15,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "patternshop_ladle",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        3,
+        0,
+        3,
+        13,
+        8.3,
+        13
+      ],
+      [
+        0,
+        4,
+        7,
+        16,
+        7,
+        9
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "patternshop_cart",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        1,
+        0,
+        2,
+        15,
+        4,
+        14
+      ],
+      [
+        3,
+        4,
+        3,
+        13,
+        12.3,
+        13
+      ],
+      [
+        1,
+        8,
+        7,
+        15,
+        11,
+        9
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "patternshop_sling",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        3,
+        1,
+        3,
+        13,
+        9.3,
+        13
+      ],
+      [
+        1,
+        6,
+        7,
+        3,
+        14,
+        9
+      ],
+      [
+        13,
+        6,
+        7,
+        15,
+        14,
+        9
+      ],
+      [
+        2,
+        13,
+        7,
+        14,
+        14,
+        9
+      ],
+      [
+        7,
+        14,
+        7,
+        9,
+        16,
+        9
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "patternshop_pallet",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        1,
+        16,
+        7.25,
+        15
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "patternshop_cooling",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        1,
+        0,
+        2,
+        15,
+        9,
+        14
+      ]
+    ],
+    "light": 6,
+    "base": ""
+  },
+  {
+    "id": "patternshop_rail",
+    "kind": "row",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        5,
+        16,
+        16,
+        11
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "patternshop_trolley",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        3,
+        12,
+        5,
+        13,
+        16,
+        11
+      ],
+      [
+        3,
+        4,
+        4,
+        13,
+        12,
+        12
+      ],
+      [
+        7,
+        0,
+        7,
+        9,
+        4,
+        9
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "patternshop_chain",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        7,
+        0,
+        7,
+        9,
+        16,
+        9
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "patternshop_hook",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        5,
+        1,
+        6,
+        11,
+        16,
+        10
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "patternshop_hood",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        0,
+        16,
+        4,
+        16
+      ],
+      [
+        2,
+        4,
+        2,
+        14,
+        8,
+        14
+      ],
+      [
+        4,
+        8,
+        4,
+        12,
+        16,
+        12
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "patternshop_duct",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        3.5,
+        0,
+        3.5,
+        12.5,
+        16,
+        12.5
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "patternshop_elbow",
+    "kind": "elbow",
+    "material": "metal",
+    "boxes": [
+      [
+        3.5,
+        0,
+        3.5,
+        12.5,
+        12,
+        12.5
+      ],
+      [
+        3.5,
+        3.5,
+        0,
+        12.5,
+        12.5,
+        4
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "patternshop_cap",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        4,
+        0,
+        4,
+        12,
+        12,
+        12
+      ],
+      [
+        2,
+        12,
+        2,
+        14,
+        16,
+        14
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "patternshop_cross",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        3.5,
+        3.5,
+        0,
+        12.5,
+        12.5,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "patternshop_fan",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        1,
+        1,
+        9.4,
+        15,
+        15,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "patternshop_line",
+    "kind": "cloth",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        6,
+        16,
+        0.25,
+        10
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "patternshop_lamp",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        4,
+        2,
+        9,
+        12,
+        14,
+        16
+      ]
+    ],
+    "light": 14,
+    "base": ""
+  },
+  {
+    "id": "patternshop_desk",
+    "kind": "prop",
+    "material": "wood",
+    "boxes": [
+      [
+        1,
+        0,
+        2,
+        3,
+        9,
+        4
+      ],
+      [
+        1,
+        0,
+        12,
+        3,
+        9,
+        14
+      ],
+      [
+        13,
+        0,
+        2,
+        15,
+        9,
+        4
+      ],
+      [
+        13,
+        0,
+        12,
+        15,
+        9,
+        14
+      ],
+      [
+        0,
+        9,
+        1,
+        16,
+        10,
+        15
+      ],
+      [
+        1,
+        6,
+        3,
+        15,
+        9,
+        13
+      ],
+      [
+        11,
+        10,
+        9,
+        14,
+        15.4,
+        12
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "patternshop_stool",
+    "kind": "chair",
+    "material": "metal",
+    "boxes": [
+      [
+        3,
+        0,
+        3,
+        13,
+        8,
+        13
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "patternshop_bell",
+    "kind": "bell",
+    "material": "metal",
+    "boxes": [
+      [
+        4,
+        0.5,
+        3,
+        12,
+        15,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "patternshop_locker",
+    "kind": "coffer",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        0.35,
+        16,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_skin",
+    "kind": "cube",
+    "material": "metal",
+    "boxes": [],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_skin_slab",
+    "kind": "slab",
+    "material": "metal",
+    "boxes": [],
+    "light": 0,
+    "base": "sunline_skin"
+  },
+  {
+    "id": "sunline_skin_stairs",
+    "kind": "stairs",
+    "material": "metal",
+    "boxes": [],
+    "light": 0,
+    "base": "sunline_skin"
+  },
+  {
+    "id": "sunline_milk",
+    "kind": "cube",
+    "material": "metal",
+    "boxes": [],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_milk_slab",
+    "kind": "slab",
+    "material": "metal",
+    "boxes": [],
+    "light": 0,
+    "base": "sunline_milk"
+  },
+  {
+    "id": "sunline_milk_stairs",
+    "kind": "stairs",
+    "material": "metal",
+    "boxes": [],
+    "light": 0,
+    "base": "sunline_milk"
+  },
+  {
+    "id": "sunline_lagoon",
+    "kind": "cube",
+    "material": "metal",
+    "boxes": [],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_lagoon_slab",
+    "kind": "slab",
+    "material": "metal",
+    "boxes": [],
+    "light": 0,
+    "base": "sunline_lagoon"
+  },
+  {
+    "id": "sunline_lagoon_stairs",
+    "kind": "stairs",
+    "material": "metal",
+    "boxes": [],
+    "light": 0,
+    "base": "sunline_lagoon"
+  },
+  {
+    "id": "sunline_graphite",
+    "kind": "cube",
+    "material": "metal",
+    "boxes": [],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_graphite_slab",
+    "kind": "slab",
+    "material": "metal",
+    "boxes": [],
+    "light": 0,
+    "base": "sunline_graphite"
+  },
+  {
+    "id": "sunline_graphite_stairs",
+    "kind": "stairs",
+    "material": "metal",
+    "boxes": [],
+    "light": 0,
+    "base": "sunline_graphite"
+  },
+  {
+    "id": "sunline_tube",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        5,
+        0,
+        10.9,
+        11,
+        16,
+        16
+      ]
+    ],
+    "light": 14,
+    "base": ""
+  },
+  {
+    "id": "sunline_planter",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        0.5,
+        0,
+        0.5,
+        15.5,
+        15.9,
+        15.5
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_lane",
+    "kind": "beacon",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        1,
+        10.75,
+        16,
+        15,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_bend",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        7,
+        4,
+        16,
+        9
+      ],
+      [
+        4,
+        0,
+        8,
+        6,
+        16,
+        10
+      ],
+      [
+        6,
+        0,
+        10,
+        8,
+        16,
+        12
+      ],
+      [
+        7,
+        0,
+        12,
+        9,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_view",
+    "kind": "window",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        6,
+        16,
+        16,
+        10
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_reed",
+    "kind": "window",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        6,
+        16,
+        16,
+        10
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_roof",
+    "kind": "skylight",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        13,
+        0,
+        16,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_wire",
+    "kind": "skylight",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        13,
+        0,
+        16,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_vent",
+    "kind": "transom",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        6,
+        16,
+        16,
+        10
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_door",
+    "kind": "swing",
+    "material": "metal",
+    "boxes": [
+      [
+        4.0,
+        0,
+        6,
+        12.0,
+        16,
+        10.1
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_stripe",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_arc",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        0,
+        6,
+        16,
+        16
+      ],
+      [
+        6,
+        0,
+        1,
+        10,
+        16,
+        16
+      ],
+      [
+        10,
+        0,
+        3,
+        13,
+        16,
+        16
+      ],
+      [
+        13,
+        0,
+        6,
+        15,
+        16,
+        16
+      ],
+      [
+        15,
+        0,
+        10,
+        16,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_porch",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        10,
+        0,
+        16,
+        16,
+        16
+      ]
+    ],
+    "light": 13,
+    "base": ""
+  },
+  {
+    "id": "sunline_tip",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        10,
+        0,
+        6,
+        16,
+        16
+      ],
+      [
+        6,
+        10,
+        1,
+        10,
+        16,
+        16
+      ],
+      [
+        10,
+        10,
+        3,
+        13,
+        16,
+        16
+      ],
+      [
+        13,
+        10,
+        6,
+        15,
+        16,
+        16
+      ],
+      [
+        15,
+        10,
+        10,
+        16,
+        16,
+        16
+      ]
+    ],
+    "light": 13,
+    "base": ""
+  },
+  {
+    "id": "sunline_pier",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        3,
+        0,
+        3,
+        13,
+        16,
+        13
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_truss",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        5,
+        16,
+        16,
+        11
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_brace",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        5,
+        16,
+        16,
+        11
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_tie",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        5,
+        5,
+        16,
+        11,
+        11
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_louver",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        9,
+        16,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_fin",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        6,
+        0,
+        0,
+        10,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_shade",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        10,
+        0,
+        16,
+        15,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_sill",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        0.9,
+        16,
+        4,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_strip",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        11,
+        4.9,
+        16,
+        16,
+        11
+      ]
+    ],
+    "light": 15,
+    "base": ""
+  },
+  {
+    "id": "sunline_lamp",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        4.7,
+        1,
+        8.7,
+        11.3,
+        15,
+        16
+      ]
+    ],
+    "light": 14,
+    "base": ""
+  },
+  {
+    "id": "sunline_tower",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        3,
+        0,
+        3,
+        13,
+        16,
+        13
+      ]
+    ],
+    "light": 15,
+    "base": ""
+  },
+  {
+    "id": "sunline_wings",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        3,
+        10.7,
+        16,
+        12.3,
+        16
+      ]
+    ],
+    "light": 10,
+    "base": ""
+  },
+  {
+    "id": "sunline_number",
+    "kind": "bay",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        11,
+        16,
+        16,
+        16
+      ]
+    ],
+    "light": 10,
+    "base": ""
+  },
+  {
+    "id": "sunline_clock",
+    "kind": "clock",
+    "material": "metal",
+    "boxes": [
+      [
+        0.5,
+        0.5,
+        10.8,
+        15.5,
+        15.5,
+        16
+      ]
+    ],
+    "light": 8,
+    "base": ""
+  },
+  {
+    "id": "sunline_chair",
+    "kind": "chair",
+    "material": "metal",
+    "boxes": [
+      [
+        2,
+        0,
+        2,
+        14,
+        15,
+        15
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_cabinet",
+    "kind": "coffer",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_counter",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  },
+  {
+    "id": "sunline_board",
+    "kind": "prop",
+    "material": "metal",
+    "boxes": [
+      [
+        1,
+        0,
+        4,
+        15,
+        16,
+        12
+      ]
+    ],
+    "light": 0,
+    "base": ""
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "type": "jugcraft:starter_working",
+  "station": 4,
+  "heated": false,
+  "time": 100,
+  "ingredients": [
+    {
+      "ingredient": "jugcraft:invar_ingot",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "jugcraft:invar_plate",
+    "count": 4
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "tool": {
+    "id": "jugcraft:plate_die"
+  }
+}

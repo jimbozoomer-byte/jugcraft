@@ -1,0 +1,548 @@
+{
+  "variants": {
+    "facing=north,lit=false,reading=0": {
+      "model": "jugcraft:block/stock_relay/0_off",
+      "y": 0
+    },
+    "facing=east,lit=false,reading=0": {
+      "model": "jugcraft:block/stock_relay/0_off",
+      "y": 90
+    },
+    "facing=south,lit=false,reading=0": {
+      "model": "jugcraft:block/stock_relay/0_off",
+      "y": 180
+    },
+    "facing=west,lit=false,reading=0": {
+      "model": "jugcraft:block/stock_relay/0_off",
+      "y": 270
+    },
+    "facing=north,lit=true,reading=0": {
+      "model": "jugcraft:block/stock_relay/0_on",
+      "y": 0
+    },
+    "facing=east,lit=true,reading=0": {
+      "model": "jugcraft:block/stock_relay/0_on",
+      "y": 90
+    },
+    "facing=south,lit=true,reading=0": {
+      "model": "jugcraft:block/stock_relay/0_on",
+      "y": 180
+    },
+    "facing=west,lit=true,reading=0": {
+      "model": "jugcraft:block/stock_relay/0_on",
+      "y": 270
+    },
+    "facing=north,lit=false,reading=1": {
+      "model": "jugcraft:block/stock_relay/1_off",
+      "y": 0
+    },
+    "facing=east,lit=false,reading=1": {
+      "model": "jugcraft:block/stock_relay/1_off",
+      "y": 90
+    },
+    "facing=south,lit=false,reading=1": {
+      "model": "jugcraft:block/stock_relay/1_off",
+      "y": 180
+    },
+    "facing=west,lit=false,reading=1": {
+      "model": "jugcraft:block/stock_relay/1_off",
+      "y": 270
+    },
+    "facing=north,lit=true,reading=1": {
+      "model": "jugcraft:block/stock_relay/1_on",
+      "y": 0
+    },
+    "facing=east,lit=true,reading=1": {
+      "model": "jugcraft:block/stock_relay/1_on",
+      "y": 90
+    },
+    "facing=south,lit=true,reading=1": {
+      "model": "jugcraft:block/stock_relay/1_on",
+      "y": 180
+    },
+    "facing=west,lit=true,reading=1": {
+      "model": "jugcraft:block/stock_relay/1_on",
+      "y": 270
+    },
+    "facing=north,lit=false,reading=2": {
+      "model": "jugcraft:block/stock_relay/2_off",
+      "y": 0
+    },
+    "facing=east,lit=false,reading=2": {
+      "model": "jugcraft:block/stock_relay/2_off",
+      "y": 90
+    },
+    "facing=south,lit=false,reading=2": {
+      "model": "jugcraft:block/stock_relay/2_off",
+      "y": 180
+    },
+    "facing=west,lit=false,reading=2": {
+      "model": "jugcraft:block/stock_relay/2_off",
+      "y": 270
+    },
+    "facing=north,lit=true,reading=2": {
+      "model": "jugcraft:block/stock_relay/2_on",
+      "y": 0
+    },
+    "facing=east,lit=true,reading=2": {
+      "model": "jugcraft:block/stock_relay/2_on",
+      "y": 90
+    },
+    "facing=south,lit=true,reading=2": {
+      "model": "jugcraft:block/stock_relay/2_on",
+      "y": 180
+    },
+    "facing=west,lit=true,reading=2": {
+      "model": "jugcraft:block/stock_relay/2_on",
+      "y": 270
+    },
+    "facing=north,lit=false,reading=3": {
+      "model": "jugcraft:block/stock_relay/3_off",
+      "y": 0
+    },
+    "facing=east,lit=false,reading=3": {
+      "model": "jugcraft:block/stock_relay/3_off",
+      "y": 90
+    },
+    "facing=south,lit=false,reading=3": {
+      "model": "jugcraft:block/stock_relay/3_off",
+      "y": 180
+    },
+    "facing=west,lit=false,reading=3": {
+      "model": "jugcraft:block/stock_relay/3_off",
+      "y": 270
+    },
+    "facing=north,lit=true,reading=3": {
+      "model": "jugcraft:block/stock_relay/3_on",
+      "y": 0
+    },
+    "facing=east,lit=true,reading=3": {
+      "model": "jugcraft:block/stock_relay/3_on",
+      "y": 90
+    },
+    "facing=south,lit=true,reading=3": {
+      "model": "jugcraft:block/stock_relay/3_on",
+      "y": 180
+    },
+    "facing=west,lit=true,reading=3": {
+      "model": "jugcraft:block/stock_relay/3_on",
+      "y": 270
+    },
+    "facing=north,lit=false,reading=4": {
+      "model": "jugcraft:block/stock_relay/4_off",
+      "y": 0
+    },
+    "facing=east,lit=false,reading=4": {
+      "model": "jugcraft:block/stock_relay/4_off",
+      "y": 90
+    },
+    "facing=south,lit=false,reading=4": {
+      "model": "jugcraft:block/stock_relay/4_off",
+      "y": 180
+    },
+    "facing=west,lit=false,reading=4": {
+      "model": "jugcraft:block/stock_relay/4_off",
+      "y": 270
+    },
+    "facing=north,lit=true,reading=4": {
+      "model": "jugcraft:block/stock_relay/4_on",
+      "y": 0
+    },
+    "facing=east,lit=true,reading=4": {
+      "model": "jugcraft:block/stock_relay/4_on",
+      "y": 90
+    },
+    "facing=south,lit=true,reading=4": {
+      "model": "jugcraft:block/stock_relay/4_on",
+      "y": 180
+    },
+    "facing=west,lit=true,reading=4": {
+      "model": "jugcraft:block/stock_relay/4_on",
+      "y": 270
+    },
+    "facing=north,lit=false,reading=5": {
+      "model": "jugcraft:block/stock_relay/5_off",
+      "y": 0
+    },
+    "facing=east,lit=false,reading=5": {
+      "model": "jugcraft:block/stock_relay/5_off",
+      "y": 90
+    },
+    "facing=south,lit=false,reading=5": {
+      "model": "jugcraft:block/stock_relay/5_off",
+      "y": 180
+    },
+    "facing=west,lit=false,reading=5": {
+      "model": "jugcraft:block/stock_relay/5_off",
+      "y": 270
+    },
+    "facing=north,lit=true,reading=5": {
+      "model": "jugcraft:block/stock_relay/5_on",
+      "y": 0
+    },
+    "facing=east,lit=true,reading=5": {
+      "model": "jugcraft:block/stock_relay/5_on",
+      "y": 90
+    },
+    "facing=south,lit=true,reading=5": {
+      "model": "jugcraft:block/stock_relay/5_on",
+      "y": 180
+    },
+    "facing=west,lit=true,reading=5": {
+      "model": "jugcraft:block/stock_relay/5_on",
+      "y": 270
+    },
+    "facing=north,lit=false,reading=6": {
+      "model": "jugcraft:block/stock_relay/6_off",
+      "y": 0
+    },
+    "facing=east,lit=false,reading=6": {
+      "model": "jugcraft:block/stock_relay/6_off",
+      "y": 90
+    },
+    "facing=south,lit=false,reading=6": {
+      "model": "jugcraft:block/stock_relay/6_off",
+      "y": 180
+    },
+    "facing=west,lit=false,reading=6": {
+      "model": "jugcraft:block/stock_relay/6_off",
+      "y": 270
+    },
+    "facing=north,lit=true,reading=6": {
+      "model": "jugcraft:block/stock_relay/6_on",
+      "y": 0
+    },
+    "facing=east,lit=true,reading=6": {
+      "model": "jugcraft:block/stock_relay/6_on",
+      "y": 90
+    },
+    "facing=south,lit=true,reading=6": {
+      "model": "jugcraft:block/stock_relay/6_on",
+      "y": 180
+    },
+    "facing=west,lit=true,reading=6": {
+      "model": "jugcraft:block/stock_relay/6_on",
+      "y": 270
+    },
+    "facing=north,lit=false,reading=7": {
+      "model": "jugcraft:block/stock_relay/7_off",
+      "y": 0
+    },
+    "facing=east,lit=false,reading=7": {
+      "model": "jugcraft:block/stock_relay/7_off",
+      "y": 90
+    },
+    "facing=south,lit=false,reading=7": {
+      "model": "jugcraft:block/stock_relay/7_off",
+      "y": 180
+    },
+    "facing=west,lit=false,reading=7": {
+      "model": "jugcraft:block/stock_relay/7_off",
+      "y": 270
+    },
+    "facing=north,lit=true,reading=7": {
+      "model": "jugcraft:block/stock_relay/7_on",
+      "y": 0
+    },
+    "facing=east,lit=true,reading=7": {
+      "model": "jugcraft:block/stock_relay/7_on",
+      "y": 90
+    },
+    "facing=south,lit=true,reading=7": {
+      "model": "jugcraft:block/stock_relay/7_on",
+      "y": 180
+    },
+    "facing=west,lit=true,reading=7": {
+      "model": "jugcraft:block/stock_relay/7_on",
+      "y": 270
+    },
+    "facing=north,lit=false,reading=8": {
+      "model": "jugcraft:block/stock_relay/8_off",
+      "y": 0
+    },
+    "facing=east,lit=false,reading=8": {
+      "model": "jugcraft:block/stock_relay/8_off",
+      "y": 90
+    },
+    "facing=south,lit=false,reading=8": {
+      "model": "jugcraft:block/stock_relay/8_off",
+      "y": 180
+    },
+    "facing=west,lit=false,reading=8": {
+      "model": "jugcraft:block/stock_relay/8_off",
+      "y": 270
+    },
+    "facing=north,lit=true,reading=8": {
+      "model": "jugcraft:block/stock_relay/8_on",
+      "y": 0
+    },
+    "facing=east,lit=true,reading=8": {
+      "model": "jugcraft:block/stock_relay/8_on",
+      "y": 90
+    },
+    "facing=south,lit=true,reading=8": {
+      "model": "jugcraft:block/stock_relay/8_on",
+      "y": 180
+    },
+    "facing=west,lit=true,reading=8": {
+      "model": "jugcraft:block/stock_relay/8_on",
+      "y": 270
+    },
+    "facing=north,lit=false,reading=9": {
+      "model": "jugcraft:block/stock_relay/9_off",
+      "y": 0
+    },
+    "facing=east,lit=false,reading=9": {
+      "model": "jugcraft:block/stock_relay/9_off",
+      "y": 90
+    },
+    "facing=south,lit=false,reading=9": {
+      "model": "jugcraft:block/stock_relay/9_off",
+      "y": 180
+    },
+    "facing=west,lit=false,reading=9": {
+      "model": "jugcraft:block/stock_relay/9_off",
+      "y": 270
+    },
+    "facing=north,lit=true,reading=9": {
+      "model": "jugcraft:block/stock_relay/9_on",
+      "y": 0
+    },
+    "facing=east,lit=true,reading=9": {
+      "model": "jugcraft:block/stock_relay/9_on",
+      "y": 90
+    },
+    "facing=south,lit=true,reading=9": {
+      "model": "jugcraft:block/stock_relay/9_on",
+      "y": 180
+    },
+    "facing=west,lit=true,reading=9": {
+      "model": "jugcraft:block/stock_relay/9_on",
+      "y": 270
+    },
+    "facing=north,lit=false,reading=10": {
+      "model": "jugcraft:block/stock_relay/10_off",
+      "y": 0
+    },
+    "facing=east,lit=false,reading=10": {
+      "model": "jugcraft:block/stock_relay/10_off",
+      "y": 90
+    },
+    "facing=south,lit=false,reading=10": {
+      "model": "jugcraft:block/stock_relay/10_off",
+      "y": 180
+    },
+    "facing=west,lit=false,reading=10": {
+      "model": "jugcraft:block/stock_relay/10_off",
+      "y": 270
+    },
+    "facing=north,lit=true,reading=10": {
+      "model": "jugcraft:block/stock_relay/10_on",
+      "y": 0
+    },
+    "facing=east,lit=true,reading=10": {
+      "model": "jugcraft:block/stock_relay/10_on",
+      "y": 90
+    },
+    "facing=south,lit=true,reading=10": {
+      "model": "jugcraft:block/stock_relay/10_on",
+      "y": 180
+    },
+    "facing=west,lit=true,reading=10": {
+      "model": "jugcraft:block/stock_relay/10_on",
+      "y": 270
+    },
+    "facing=north,lit=false,reading=11": {
+      "model": "jugcraft:block/stock_relay/11_off",
+      "y": 0
+    },
+    "facing=east,lit=false,reading=11": {
+      "model": "jugcraft:block/stock_relay/11_off",
+      "y": 90
+    },
+    "facing=south,lit=false,reading=11": {
+      "model": "jugcraft:block/stock_relay/11_off",
+      "y": 180
+    },
+    "facing=west,lit=false,reading=11": {
+      "model": "jugcraft:block/stock_relay/11_off",
+      "y": 270
+    },
+    "facing=north,lit=true,reading=11": {
+      "model": "jugcraft:block/stock_relay/11_on",
+      "y": 0
+    },
+    "facing=east,lit=true,reading=11": {
+      "model": "jugcraft:block/stock_relay/11_on",
+      "y": 90
+    },
+    "facing=south,lit=true,reading=11": {
+      "model": "jugcraft:block/stock_relay/11_on",
+      "y": 180
+    },
+    "facing=west,lit=true,reading=11": {
+      "model": "jugcraft:block/stock_relay/11_on",
+      "y": 270
+    },
+    "facing=north,lit=false,reading=12": {
+      "model": "jugcraft:block/stock_relay/12_off",
+      "y": 0
+    },
+    "facing=east,lit=false,reading=12": {
+      "model": "jugcraft:block/stock_relay/12_off",
+      "y": 90
+    },
+    "facing=south,lit=false,reading=12": {
+      "model": "jugcraft:block/stock_relay/12_off",
+      "y": 180
+    },
+    "facing=west,lit=false,reading=12": {
+      "model": "jugcraft:block/stock_relay/12_off",
+      "y": 270
+    },
+    "facing=north,lit=true,reading=12": {
+      "model": "jugcraft:block/stock_relay/12_on",
+      "y": 0
+    },
+    "facing=east,lit=true,reading=12": {
+      "model": "jugcraft:block/stock_relay/12_on",
+      "y": 90
+    },
+    "facing=south,lit=true,reading=12": {
+      "model": "jugcraft:block/stock_relay/12_on",
+      "y": 180
+    },
+    "facing=west,lit=true,reading=12": {
+      "model": "jugcraft:block/stock_relay/12_on",
+      "y": 270
+    },
+    "facing=north,lit=false,reading=13": {
+      "model": "jugcraft:block/stock_relay/13_off",
+      "y": 0
+    },
+    "facing=east,lit=false,reading=13": {
+      "model": "jugcraft:block/stock_relay/13_off",
+      "y": 90
+    },
+    "facing=south,lit=false,reading=13": {
+      "model": "jugcraft:block/stock_relay/13_off",
+      "y": 180
+    },
+    "facing=west,lit=false,reading=13": {
+      "model": "jugcraft:block/stock_relay/13_off",
+      "y": 270
+    },
+    "facing=north,lit=true,reading=13": {
+      "model": "jugcraft:block/stock_relay/13_on",
+      "y": 0
+    },
+    "facing=east,lit=true,reading=13": {
+      "model": "jugcraft:block/stock_relay/13_on",
+      "y": 90
+    },
+    "facing=south,lit=true,reading=13": {
+      "model": "jugcraft:block/stock_relay/13_on",
+      "y": 180
+    },
+    "facing=west,lit=true,reading=13": {
+      "model": "jugcraft:block/stock_relay/13_on",
+      "y": 270
+    },
+    "facing=north,lit=false,reading=14": {
+      "model": "jugcraft:block/stock_relay/14_off",
+      "y": 0
+    },
+    "facing=east,lit=false,reading=14": {
+      "model": "jugcraft:block/stock_relay/14_off",
+      "y": 90
+    },
+    "facing=south,lit=false,reading=14": {
+      "model": "jugcraft:block/stock_relay/14_off",
+      "y": 180
+    },
+    "facing=west,lit=false,reading=14": {
+      "model": "jugcraft:block/stock_relay/14_off",
+      "y": 270
+    },
+    "facing=north,lit=true,reading=14": {
+      "model": "jugcraft:block/stock_relay/14_on",
+      "y": 0
+    },
+    "facing=east,lit=true,reading=14": {
+      "model": "jugcraft:block/stock_relay/14_on",
+      "y": 90
+    },
+    "facing=south,lit=true,reading=14": {
+      "model": "jugcraft:block/stock_relay/14_on",
+      "y": 180
+    },
+    "facing=west,lit=true,reading=14": {
+      "model": "jugcraft:block/stock_relay/14_on",
+      "y": 270
+    },
+    "facing=north,lit=false,reading=15": {
+      "model": "jugcraft:block/stock_relay/15_off",
+      "y": 0
+    },
+    "facing=east,lit=false,reading=15": {
+      "model": "jugcraft:block/stock_relay/15_off",
+      "y": 90
+    },
+    "facing=south,lit=false,reading=15": {
+      "model": "jugcraft:block/stock_relay/15_off",
+      "y": 180
+    },
+    "facing=west,lit=false,reading=15": {
+      "model": "jugcraft:block/stock_relay/15_off",
+      "y": 270
+    },
+    "facing=north,lit=true,reading=15": {
+      "model": "jugcraft:block/stock_relay/15_on",
+      "y": 0
+    },
+    "facing=east,lit=true,reading=15": {
+      "model": "jugcraft:block/stock_relay/15_on",
+      "y": 90
+    },
+    "facing=south,lit=true,reading=15": {
+      "model": "jugcraft:block/stock_relay/15_on",
+      "y": 180
+    },
+    "facing=west,lit=true,reading=15": {
+      "model": "jugcraft:block/stock_relay/15_on",
+      "y": 270
+    },
+    "facing=north,lit=false,reading=16": {
+      "model": "jugcraft:block/stock_relay/16_off",
+      "y": 0
+    },
+    "facing=east,lit=false,reading=16": {
+      "model": "jugcraft:block/stock_relay/16_off",
+      "y": 90
+    },
+    "facing=south,lit=false,reading=16": {
+      "model": "jugcraft:block/stock_relay/16_off",
+      "y": 180
+    },
+    "facing=west,lit=false,reading=16": {
+      "model": "jugcraft:block/stock_relay/16_off",
+      "y": 270
+    },
+    "facing=north,lit=true,reading=16": {
+      "model": "jugcraft:block/stock_relay/16_on",
+      "y": 0
+    },
+    "facing=east,lit=true,reading=16": {
+      "model": "jugcraft:block/stock_relay/16_on",
+      "y": 90
+    },
+    "facing=south,lit=true,reading=16": {
+      "model": "jugcraft:block/stock_relay/16_on",
+      "y": 180
+    },
+    "facing=west,lit=true,reading=16": {
+      "model": "jugcraft:block/stock_relay/16_on",
+      "y": 270
+    }
+  }
+}

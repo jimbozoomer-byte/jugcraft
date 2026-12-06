@@ -6,7 +6,6 @@
     "dr_band": "jugcraft:block/dr_band",
     "dr_blue": "jugcraft:block/dr_blue",
     "dr_copper_pipe": "jugcraft:block/dr_copper_pipe",
-    "dr_dome": "jugcraft:block/dr_dome",
     "dr_grate": "jugcraft:block/dr_grate",
     "dr_nut": "jugcraft:block/dr_nut",
     "dr_red": "jugcraft:block/dr_red",
@@ -24,178 +23,45 @@
   "elements": [
     {
       "from": [
+        13.0,
         0,
-        0,
-        0
+        10.0
       ],
       "to": [
-        10.1,
-        12.0,
-        5.0
-      ],
-      "faces": {
-        "south": {
-          "texture": "#dr_dome"
-        },
-        "east": {
-          "texture": "#dr_rust"
-        },
-        "up": {
-          "texture": "#dr_dome"
-        }
-      }
-    },
-    {
-      "from": [
-        0,
-        0,
-        5.0
-      ],
-      "to": [
-        10.1,
-        10.75,
-        8.75
+        15.1,
+        2.0,
+        12.0
       ],
       "faces": {
         "north": {
-          "texture": "#dr_dome"
+          "texture": "#dr_rust_pipe"
         },
         "south": {
-          "texture": "#dr_dome"
+          "texture": "#dr_rust_pipe"
         },
         "east": {
-          "texture": "#dr_rust"
-        },
-        "up": {
-          "texture": "#dr_dome"
-        }
-      }
-    },
-    {
-      "from": [
-        0,
-        0,
-        8.75
-      ],
-      "to": [
-        10.1,
-        7.5,
-        11.0
-      ],
-      "faces": {
-        "north": {
-          "texture": "#dr_dome"
-        },
-        "south": {
-          "texture": "#dr_dome"
-        },
-        "east": {
-          "texture": "#dr_rust"
-        },
-        "up": {
-          "texture": "#dr_dome"
-        }
-      }
-    },
-    {
-      "from": [
-        8.75,
-        0,
-        0
-      ],
-      "to": [
-        10.0,
-        13.25,
-        5.5
-      ],
-      "faces": {
-        "south": {
-          "texture": "#dr_band"
-        },
-        "east": {
-          "texture": "#dr_band"
+          "texture": "#dr_rust_pipe"
         },
         "west": {
-          "texture": "#dr_band"
+          "texture": "#dr_rust_pipe"
         },
         "up": {
-          "texture": "#dr_band"
-        }
-      }
-    },
-    {
-      "from": [
-        8.75,
-        0,
-        5.5
-      ],
-      "to": [
-        10.0,
-        12.0,
-        9.75
-      ],
-      "faces": {
-        "north": {
-          "texture": "#dr_band"
-        },
-        "south": {
-          "texture": "#dr_band"
-        },
-        "east": {
-          "texture": "#dr_band"
-        },
-        "west": {
-          "texture": "#dr_band"
-        },
-        "up": {
-          "texture": "#dr_band"
-        }
-      }
-    },
-    {
-      "from": [
-        8.75,
-        0,
-        9.75
-      ],
-      "to": [
-        10.0,
-        8.25,
-        12.25
-      ],
-      "faces": {
-        "north": {
-          "texture": "#dr_band"
-        },
-        "south": {
-          "texture": "#dr_band"
-        },
-        "east": {
-          "texture": "#dr_band"
-        },
-        "west": {
-          "texture": "#dr_band"
-        },
-        "up": {
-          "texture": "#dr_band"
+          "texture": "#dr_rust_pipe"
         }
       }
     },
     {
       "from": [
         13.0,
-        0,
-        11.0
+        0.0,
+        0
       ],
       "to": [
-        15.1,
-        7.0,
-        13.0
+        15.0,
+        2.0,
+        12.0
       ],
       "faces": {
-        "north": {
-          "texture": "#dr_rust_pipe"
-        },
         "south": {
           "texture": "#dr_rust_pipe"
         },
@@ -207,24 +73,24 @@
         },
         "up": {
           "texture": "#dr_rust_pipe"
+        },
+        "down": {
+          "texture": "#dr_rust_pipe"
         }
       }
     },
     {
       "from": [
-        1.0,
-        5.0,
-        11.0
+        9.0,
+        0.0,
+        0
       ],
       "to": [
         15.0,
-        7.0,
-        13.0
+        2.0,
+        1.0
       ],
       "faces": {
-        "north": {
-          "texture": "#dr_rust_pipe"
-        },
         "south": {
           "texture": "#dr_rust_pipe"
         },
@@ -245,13 +111,13 @@
     {
       "from": [
         12.25,
-        5.25,
-        10.25
+        0.25,
+        9.25
       ],
       "to": [
         15.75,
-        6.75,
-        13.75
+        1.75,
+        12.75
       ],
       "faces": {
         "north": {
@@ -288,19 +154,48 @@
     },
     {
       "from": [
-        1.25,
-        4.25,
-        10.25
+        12.25,
+        0,
+        0
       ],
       "to": [
+        15.75,
         2.75,
-        7.75,
-        13.75
+        0.75
       ],
       "faces": {
-        "north": {
+        "south": {
+          "texture": "#dr_nut",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
           "texture": "#dr_rust_bare"
         },
+        "west": {
+          "texture": "#dr_rust_bare"
+        },
+        "up": {
+          "texture": "#dr_rust_bare"
+        }
+      }
+    },
+    {
+      "from": [
+        9.25,
+        0,
+        0
+      ],
+      "to": [
+        10.75,
+        2.75,
+        1.75
+      ],
+      "faces": {
         "south": {
           "texture": "#dr_rust_bare"
         },
@@ -323,9 +218,6 @@
           ]
         },
         "up": {
-          "texture": "#dr_rust_bare"
-        },
-        "down": {
           "texture": "#dr_rust_bare"
         }
       }

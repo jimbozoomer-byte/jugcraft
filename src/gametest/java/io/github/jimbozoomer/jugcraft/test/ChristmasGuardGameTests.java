@@ -2,6 +2,7 @@ package io.github.jimbozoomer.jugcraft.test;
 
 import io.github.jimbozoomer.jugcraft.Jugcraft;
 import io.github.jimbozoomer.jugcraft.agriculture.ChristmasGuard;
+import io.github.jimbozoomer.jugcraft.menagerie.RottenStorage;
 import java.util.ArrayList;
 import java.util.List;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
@@ -154,6 +155,27 @@ public final class ChristmasGuardGameTests {
         test.runAfterDelay(430, () -> {
             test.assertTrue(cameHome[0] && guard.post().equals(post), "A displaced guard makes it back to its original post");
             test.succeed();
+        });
+    }
+
+    @GameTest(structure = ARENA, environment = NIGHTS, maxTicks = 300)
+    public void soldierInterceptsHuntingWolves(GameTestHelper test) {
+        var player = TestPlayers.survivor(test);
+        BlockPos post = courtyard(test);
+        var guard = place(test, player, SOLDIER, post.below());
+        var pet = test.spawn(RottenStorage.HUNTER_WOLF, CENTER.west(2));
+        pet.tame(player);
+        var wolf = test.spawn(RottenStorage.HUNTER_WOLF, CENTER.east(5));
+        wolf.setNoAi(true);
+        test.assertTrue(!guard.canAttack(wolf), "Spare a neutral wolf");
+        wolf.setTarget(guard);
+        pet.setTarget(guard);
+        pet.setNoAi(true);
+        test.assertTrue(!guard.canAttack(pet) && guard.canAttack(wolf), "Only the hostile untamed wolf is eligible");
+        float health = wolf.getHealth();
+        test.succeedWhen(() -> {
+            test.assertTrue(wolf.getHealth() < health, "Soldier must find, reach and hit the wolf without manual targeting");
+            test.assertTrue(pet.getHealth() == pet.getMaxHealth(), "Leave the tame wolf alone");
         });
     }
 

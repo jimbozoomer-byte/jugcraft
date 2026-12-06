@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/home/college_manual_tempest"
+    },
+    "facing=east": {
+      "model": "jugcraft:block/home/college_manual_tempest",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/home/college_manual_tempest",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/home/college_manual_tempest",
+      "y": 270
+    }
+  }
+}

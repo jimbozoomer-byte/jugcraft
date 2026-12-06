@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "concordance"
+    }
+  ],
+  "ingredients": [
+    "jugcraft:starfall_glass",
+    "minecraft:gold_nugget",
+    "minecraft:paper"
+  ],
+  "result": {
+    "id": "jugcraft:starfall_loupe",
+    "count": 1
+  }
+}

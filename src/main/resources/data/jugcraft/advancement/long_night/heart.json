@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "jugcraft:krampus_rimeheart"
+    },
+    "frame": "challenge",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.jugcraft.long_night.heart.title"
+    },
+    "description": {
+      "translate": "advancements.jugcraft.long_night.heart.description"
+    }
+  },
+  "criteria": {
+    "heart": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:krampus_rimeheart"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "jugcraft:long_night/seal",
+  "rewards": {
+    "experience": 100
+  }
+}

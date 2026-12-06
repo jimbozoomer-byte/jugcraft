@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "jugcraft:sunline_skin",
+    "minecraft:glass_pane",
+    "minecraft:glass_pane",
+    "minecraft:iron_bars"
+  ],
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "result": {
+    "id": "jugcraft:sunline_reed",
+    "count": 4
+  }
+}

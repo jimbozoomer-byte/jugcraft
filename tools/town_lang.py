@@ -197,7 +197,7 @@ ROUTINE_LINES = {
     },
 }
 
-SHOP_NAMES = {"general": "General Store", "seasonal": "Seasonal Stall", "curios": "Curiosities", "florist": "Florist",
+SHOP_NAMES = {"bakery_counter": "The Bakery", "tavern_supper": "Tavern Supper", "general": "General Store", "seasonal": "Seasonal Stall", "curios": "Curiosities", "florist": "Florist",
               "deepstead_lampwright": "Deepstead Lampwright", "deepstead_outfitter": "Deepstead Survey Outfitters"}
 
 
@@ -213,6 +213,8 @@ def lang():
         "message.jugcraft.shop.out_of_season": "That isn't on sale this time of year",
         "message.jugcraft.shop.hours": "%s: open %s to %s",
         "message.jugcraft.shop.closed": "Sorry, the %s is closed. We open at %s and shut at %s. The taverns sell essentials all night.",
+        "message.jugcraft.shop.baker_hint": "Crouch and talk to buy bread and pastries from 7 am to 6 pm. The inn serves supper all night.",
+        "message.jugcraft.shop.inn_hint": "Crouch and talk to order soup, rolls and drinks at any hour. Talk normally for supplies.",
         "message.jugcraft.shop.closed_now": "The shop has closed for the day. It opens again at %s.",
         "message.jugcraft.townsfolk.asleep": "%s is fast asleep. Come back in the morning; the taverns stay open all night.",
         "screen.jugcraft.shop.essentials": "Tavern Essentials",

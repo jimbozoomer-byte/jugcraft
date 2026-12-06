@@ -173,13 +173,13 @@ public final class MenagerieGameTests {
     }
     @GameTest(maxTicks=20)
     public void everySpeciesConstructsBreedsAndSaves(GameTestHelper h){
-        h.assertTrue(Menagerie.TYPES.size()==278,"Complete native roster including the Highland Yak");
+        h.assertTrue(Menagerie.TYPES.size()==279,"Complete native roster including the Aurora Hart");
         for(var entry:Menagerie.TYPES.entrySet()){
             var type=entry.getValue();var a=type.create(h.getLevel(),EntitySpawnReason.COMMAND);var b=type.create(h.getLevel(),EntitySpawnReason.COMMAND);
             h.assertTrue(a!=null&&b!=null,"Construct "+entry.getKey());
             a.variant(a.species().variants().size()-1);a.setAge(0);b.setAge(0);var keeper=java.util.UUID.randomUUID();a.tame(keeper);b.tame(keeper);a.sit(true);
             h.assertTrue(a.isFood(new ItemStack(Menagerie.feed(a.species())))!=a.species().mood().equals("hostile")&&!Menagerie.feed(a.species()).equals(Items.AIR),"Food only breeds non-hostile wildlife: "+entry.getKey());
-            var child=(MenagerieAnimal)a.getBreedOffspring(h.getLevel(),b);h.assertTrue(a.species().mood().equals("hostile")?child==null:child!=null&&child.getType()==type&&keeper.equals(child.owner()),"Same-species offspring or non-breedable enemy: "+entry.getKey());
+            var child=(MenagerieAnimal)a.getBreedOffspring(h.getLevel(),b);h.assertTrue((a.species().mood().equals("hostile")||a.species().habitat().equals("reward"))?child==null:child!=null&&child.getType()==type&&keeper.equals(child.owner()),"Same-species offspring or non-breedable enemy: "+entry.getKey());
             var out=TagValueOutput.createWithContext(ProblemReporter.DISCARDING,h.getLevel().registryAccess());a.saveWithoutId(out);
             b.load(TagValueInput.create(ProblemReporter.DISCARDING,h.getLevel().registryAccess(),out.buildResult()));
             h.assertTrue(b.variant()==a.variant()&&b.sitting()&&keeper.equals(b.owner()),"Variant, owner, stay survive save "+entry.getKey());

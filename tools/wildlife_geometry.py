@@ -224,7 +224,9 @@ def adapt(catalog):
                 baby=texture+'_baby'
                 if (ASSET/'textures'/(baby+'.png')).exists():variant['babyTexture']=baby
             for field,skin in [('model','texture'),('babyModel','babyTexture')]:
-                model_name=f"wildlife/{species['source']}/{variant['name']}_{field}"
+                # Keep the catalog's camelCase key, but use a legal Minecraft resource path.
+                suffix='juvenile_mesh' if field=='babyModel' else 'model'
+                model_name=f"wildlife/{species['source']}/{variant['name']}_{suffix}"
                 model=apply_skin(deepcopy(base),variant[skin]);model['minecraft:geometry'][0]['description']['identifier']='geometry.'+model_name.replace('/','.')
                 write(ASSET/f'geckolib/models/entity/menagerie/{model_name}.geo.json',model);variant[field]=model_name;count+=1
     return count

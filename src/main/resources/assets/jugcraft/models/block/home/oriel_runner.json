@@ -1,0 +1,78 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "oriel_carpet": "jugcraft:block/home/oriel_carpet",
+    "oriel_midnight": "jugcraft:block/home/oriel_midnight",
+    "particle": "jugcraft:block/home/walnut"
+  },
+  "elements": [
+    {
+      "from": [
+        0.0,
+        0,
+        0.0
+      ],
+      "to": [
+        16.0,
+        0.54,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#oriel_midnight",
+          "uv": [
+            0.0,
+            15.46,
+            16.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#oriel_midnight",
+          "uv": [
+            0.0,
+            15.46,
+            16.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#oriel_midnight",
+          "uv": [
+            0.0,
+            15.46,
+            16.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#oriel_midnight",
+          "uv": [
+            0.0,
+            15.46,
+            16.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#oriel_carpet",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#oriel_midnight",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        }
+      }
+    }
+  ]
+}

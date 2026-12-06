@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "concordance"
+    }
+  ],
+  "ingredients": [
+    "jugcraft:starfall_sample_crown",
+    "minecraft:glass"
+  ],
+  "result": {
+    "id": "jugcraft:starfall_glass",
+    "count": 4
+  }
+}

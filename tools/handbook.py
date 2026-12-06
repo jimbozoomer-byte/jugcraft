@@ -53,10 +53,10 @@ ABOUT = {
     "ore_washer": "Washes one ore into three washed ores, using 500 mB of water each time. Grind them in the pulverizer.",
     "sieve": "Sifts gravel into flint and soul sand into soul soil, with a small chance of nuggets or quartz.",
     "sawmill": "Cuts logs into six planks (four by hand) with sawdust, and planks into three sticks.",
-    "coke_oven": "Two blocks tall, needs no power. Bakes coal into coal coke, a hotter fuel and the carbon for steel.",
+    "coke_oven": "Reserve two by two blocks and three high. Coal bakes into coke for steel. The optional Bulk Coke Oven doubles output per minute on a four by four base, six high.",
     "steel_foundry": "Two by two and five tall, needs no power. Refines one iron ingot with one coke into one steel "
                      "ingot. Pipe oxygen into it (from the air separation unit) and it blows the charge: twice as "
-                     "fast, for 2 mB of oxygen a tick.",
+                     "fast, for 2 mB of oxygen a tick. The Bulk Steel Foundry doubles throughput and oxygen flow. Allow five across, six deep and six high. See Bulk furnaces under Projects.",
     "copper_cable": "Carries power between generators, batteries and machines. It connects by itself to anything that stores "
                     "or uses power on the touching face.",
     "silver_cable": "A faster cable: 1,024 JE/t, four times copper. Cable tiers join into one network, which carries "
@@ -348,7 +348,7 @@ def craft(result):
 def recipe_rows(machine, limit=4):
     rows = []
     for recipe in machine_recipes()[RECIPE_LISTS[machine]]:
-        inputs = recipe.get("inputs") or [[recipe["input"], 1]]
+        inputs = recipe.get("inputs") or [[recipe["input"], recipe.get("input_count", 1)]]
         if any(ref.split(":")[-1].startswith("deepslate_") for ref, _ in inputs):
             continue  # Same as the stone ore's row.
         row = {"in": [[item_for(ref), count] for ref, count in inputs], "out": [recipe["output"], recipe["count"]]}
@@ -1223,6 +1223,92 @@ def build():
                 "from a block at one end."]},
         ]},
         {"title": "Logistics", "icon": f"{MOD}:brass_item_pipe", "pages": [
+            {"title": "Factory lines", "icon": f"{MOD}:wire_drawer", "text": [
+                "Open Factory lines from a machine or from Technology. Search for copper plate. Pick an input to find suppliers, or a result to see where it goes.",
+                "Pick a batch count. Plan lets you choose the source for each input. Gather totals your supplies. Run order starts with the earliest job. Copy list keeps a text copy.",
+                "A plan stays until reload or disconnect. It leaves your machines alone."]},
+            {"title": "Your first line", "icon": f"{MOD}:metal_press", "text": [
+                "Stand facing the front of a powered Metal Press. Put a powered Wire Drawer on your right facing the same way. Put a barrel to its right.",
+                "On both machines open Sides, then Layouts. Preview Left to right. Apply to accept items from your left and push results right.",
+                "Put copper in the press. One plate goes to the drawer. Three wires arrive in the barrel. In a hurry? Feed the ingot straight to the drawer."]},
+            {"title": "When a line stops", "icon": f"{MOD}:brass_item_pipe", "text": [
+                "Use Port map for the connection layer and compass face. Touch that face with the Workshop Diagnostic Probe to check it. Check power, redstone and room for bonus drops.",
+                "Two jobs use the same input? On an idle item processor, choose the job in Factory lines and set its Output filter. This also guides helpers.",
+                "Clear the filter to switch back. Use companion settings for stock targets and longer lists."]},
+            {"title": "Read a running line", "icon": f"{MOD}:copper_cable", "text": [
+                "Sneak and use the Workshop Diagnostic Probe on a machine, pipe, cable, shaft, tank or electric pump. Pick a compass face to compare both ends of that joint. Move away to close.",
+                "Stored amounts plots the last 30 seconds while open. A flat line can mean steady production. Check the receiving store too. Matching directions still need space, permission and compatible contents."]},
+            {"title": "Power a wire line", "icon": f"{MOD}:battery_box", "text": [
+                "Face a Solid Heat Generator and a Stirling Generator toward each other. Feed coal to the heater. Put a Battery Box against the back of the Stirling with the battery front pointing away.",
+                "Cable the battery front to the press and drawer. Route plates and wires with Layouts. Below reserve, recharge five percentage points above the setting before discharge resumes. At zero reserve there is no restart band."]},
+            {"title": "Stack a steam line", "icon": f"{MOD}:bronze_fluid_pipe", "text": [
+                "Point a heat source into the front of a heat-fed Steam Generator. Pipe water into a side. Place a Steam Kinetic Generator below with its front aimed along a shaft toward a load.",
+                "Switch the boiler outlet to Auto down. It can also send through a pipe. Use a second turbine for superheated exhaust. Feed ordinary condensate down to a tank. Redstone pauses sending. Switch back to Pull only for an external extractor."]},
+            {"title": "Measure delivery", "icon": f"{MOD}:battery_box", "text": [
+                "Sneak and use the probe on the sending block. Choose Sent here and pick a face. Watch delivered charge, fluid and shaft work, even when the storage level stays flat.",
+                "Totals start when you open the probe. Rates average the last five game seconds. Only standard network pushes count. Inspect the source, since passing lines, pulls and item transfers do not register."]},
+            {"title": "Build a first line", "icon": f"{MOD}:pulverizer", "text": [
+                "Choose Build guides in Factory lines, or use the Workshop Diagnostic Probe in the air. Pick a drawing. Stand where part 1 belongs. Turn the drawing if needed and pin it.",
+                "Hold the probe in either hand to see nearby outlines. Gold needs a block, red needs a correction, green fits. Blue marks the front or shaft axis.",
+                "Parts counts what to bring and opens known recipes. Use a brass wrench to turn a small machine. Check fuel and settings with Start + test. Clear the pin in the guide or leave the game."]},
+            {"title": "Run a pump", "icon": f"{MOD}:electric_pump", "text": [
+                "Put water below an Electric Pump and a tank above. Supply JE on any face. Open the pump with an empty hand. Build guide shows a complete example.",
+                "Select Always, run with a signal, run without one, or pause. Switch individual outlets on or off. These settings control automatic delivery. Another machine can still pull from the buffer.",
+                "To change liquids, select Intake open to close the intake. Keep power connected until the panel reads Drained. Change the supply and reopen intake."]},
+            {"title": "Read joined tanks", "icon": f"{MOD}:glass_tank", "text": [
+                "Use a bucket to fill or empty a tank. Use an empty hand to inspect it. The left side compares the visible bank with one selected tank. Here marks the block you opened.",
+                "The lowest tanks fill first. The highest drain first. One reading covers up to 64 connected, loaded tanks you may inspect. Breaking a tank keeps its own share.",
+                "If different liquids touch, separate the groups or drain one liquid before refilling."]},
+            {"title": "Read a reserve", "icon": f"{MOD}:battery_box", "text": [
+                "The front sends charge. Other faces receive it. Keep sets the share held back. Out limits the rate. Charge chooses priority when several banks compete for supply.",
+                "At Keep 10%, a bank stops sending at 10% and waits until 15% to restart. In between, read Reserve held or Output ready. The bank remembers which mark it crossed. Keep 0% removes the restart band.",
+                "Net measures the change in stored energy. A steady level can mean equal supply and demand. Use Sent here on the probe to measure actual pushes."]},
+            {"title": "Mark a machine socket", "icon": f"{MOD}:brine_concentrator", "text": [
+                "At an installed machine, open Factory lines and select a recipe. Open Port map. Each marked liquid shows its share of one batch. Keep means the recipe needs the liquid present and leaves it in place.",
+                "Choose a connection. On a shared casing, Other face cycles through exposed alternatives. Pin face and return to the world. Hold the Workshop Diagnostic Probe to see a frame, a flow arrow and the coordinates for the adjoining pipe.",
+                "Use the probe in air and select Clear socket to return to your build drawing. The mark is personal. It never rotates the machine or changes a pipe."]},
+            {"title": "Read a conversion", "icon": f"{MOD}:dynamo", "text": [
+                "Sneak and use the Workshop Diagnostic Probe on a motor, dynamo, electric heater, electric shaft generator or Stirling generator. Conversion shows the last actual trade, totals and a short average. JE is charge, KE is shaft work and HU is heat.",
+                "A dynamo keeps fractions. If it gets 1 KE at 75%, the first turn makes zero whole JE and keeps 75 hundredths. The next 3 KE bring it to 3 JE. Sent here shows what left the machine later.",
+                "Open Build guide for an example with a source and load. Drives switches from the four starter drawings to four more."]},
+            {"title": "Choose a drive", "icon": f"{MOD}:electric_motor", "text": [
+                "Use cable to move charge and a shaft to move rotation. A furnace accepts both. Convert only where a machine or an existing line needs the other kind.",
+                "A full copper motor stroke costs 128 JE for 96 KE. A copper dynamo turns that back into just 72 JE. Put a shaft between them to stop the dynamo feeding its own motor. The probe warns about this loop where the two touch.",
+                "Try Loss bench to see four conversions in series. Keep redstone away from heat machines. Switch on just the workshop dynamo. Its rear takes shaft work and its front sends charge."]},
+            {"title": "From a build list", "icon": f"{MOD}:metal_press", "text": [
+                "In the Field Guide build a list, then choose Factory order. The order brings over missing supplies. It already credits your pack. A separate machine plan stays available through Resume.",
+                "Select a material. Use stock assigns part of your extra storage to this input. Enter the total you own once, then choose how much this branch can use. Apply saves the estimate. No items move.",
+                "If the pack or list changes, reopen Factory order. You can keep the old worksheet or start over from the new shortages."]},
+            {"title": "Use earlier leftovers", "icon": f"{MOD}:wire_drawer", "text": [
+                "Suppose a step makes three plates and you need two. A later step can use the spare. Earlier moves the selected branch ahead of its neighbor so you control which step gets first choice.",
+                "Only guaranteed output counts. For interchangeable materials, select a source or pick Exact only in Use stock to draw that variant. Tools and retained liquid stay set aside.",
+                "Gather lists the shortfall. Balance shows how much of each store was used and what extra production remains. Run order starts with dependencies."]},
+            {"title": "Walk a fluid line", "icon": f"{MOD}:bronze_fluid_pipe", "text": [
+                "Open a pump or sneak and use a Workshop Diagnostic Probe on a processor outlet. Choose Connections, the outgoing face and Fluid. The arrows below the reading page through destinations.",
+                "Pin route and hold the probe. Follow blue arrows to the framed joint. Red means blocked, green means space, amber needs checking. The reading has a timestamp. Use the probe in air to clear it.",
+                "Refresh after changes. Scans stop at inaccessible edges and cover up to 48 pipes and 12 results. They check known receivers. Check power, priorities, other mods and actual flow separately under Sent here."]},
+            {"title": "One bell per shortage", "icon": f"{MOD}:stock_relay", "text": [
+                "Point a tank meter away from a glass tank. Put a Stock Relay behind the meter's arrow tip, pointing the same way. Finish with a Shift Bell at the gold arrow. Open the relay with an empty hand.",
+                "Leave Power when low at 3 and 12. Drain to 3 to ring. The signal stays on through small deliveries. Refill to 12 to arm the next warning. A missing input shuts it off."]},
+            {"title": "Refill while away", "icon": f"{MOD}:stock_relay", "text": [
+                "Open Build guides from a relay. In Alerts choose Refill. Rotate the drawing, pin the source at your feet and hold the probe to check placement.",
+                "The meter watches the tank. The relay switches a powered pump set to Signal on. Pipes take the long way back to the tank. Try the Store and Cell drawings for a full barrel light and a low battery warning."]},
+            {"title": "Follow a sample", "icon": f"{MOD}:item_sorter", "text": [
+                "Put one example in your off hand. Sneak and use the probe on an extractor. In Connections choose an outgoing face and Items. Your sample stays put.",
+                "Try an apple. An empty sorter filter stops it. Add an apple to the filter and refresh. Pin the route to follow the arrows to storage.",
+                "Space means the stack fits at least one item there now. Check supply, other branches and throughput separately. Locked, double or unopened loot chests need local inspection."]},
+            {"title": "Find a weak cable", "icon": f"{MOD}:copper_cable", "text": [
+                "In Connections choose the sending face of a generator, battery or cable and press Power. Page through the results and pin a receiver or the slowest cable.",
+                "Even a short side branch can lower the rate. Compare the lowest rating with Sent here under load. Free space and priority describe demand at the instant you checked.",
+                "A partial scan can miss slower branches. Move the probe closer. Check reserve, switches and charge at the source before replacing wire. Refresh to inspect the changed line."]},
+            {"title": "Follow rotation", "icon": f"{MOD}:flywheel", "text": [
+                "Start at the drive. Sneak and use the probe. Choose Connections, the sending face and Shaft. A steam engine drives from the back. A crank pushes along its handle axis.",
+                "Straight shafts only pass work along their axis. Fit a gearbox to turn a corner. Pin a load to follow arrows across a linked belt, even on an incline.",
+                "A flywheel takes work on any unmarked side. Its marked face starts a separate line. Trace again there. Some rotation is lost to friction."]},
+            {"title": "Reuse a machine", "icon": f"{MOD}:pulverizer", "text": [
+                "The Pulverizer covers ordinary Crusher jobs. Compare the two on ore. Some inputs make different products.",
+                "The Metal Press can flatten spare casings in pairs and laminate several dense plates in nines. Keep the Compressor for dense steel and lead, storage blocks and high compression.",
+                "Press steel plate into siding for the factory. Roll a Millworks plate into tread flooring."]},
             {"title": "Machine Sides", "icon": f"{MOD}:crusher", "text": [
                 "Every processing machine's screen has six face buttons: front, back, left, right, top and bottom.",
                 "Click one to cycle: In (blue), Out (orange), Both (green) or Off (gray).",
@@ -1261,10 +1347,11 @@ def build():
     # Keep every registered industrial form discoverable, including later chemistry/farm additions.
     # Existing authored pages keep their positions; only missing station pages are appended.
     import industrial_forms
-    covered = {page.get("icon") for chapter in chapters for page in chapter["pages"]}
+    # A tutorial can borrow a machine icon without explaining its construction.
+    covered = {(page.get("icon"), page["title"]) for chapter in chapters for page in chapter["pages"]}
     chemistry = next(chapter for chapter in chapters if chapter["title"] == "Chemistry")
     for form in industrial_forms.FORMS:
-        if f"{MOD}:{form}" not in covered:
+        if (f"{MOD}:{form}", industrial_forms.FORMS[form]["display"]) not in covered:
             chemistry["pages"].append(form_page(form))
     chemistry["pages"].append({"title": "Four shared process machines", "icon": "jugcraft:brine_concentrator", "text": [
         "Build a Concentrator for seawater or acid; a Gas Scrubber for synthesis gas, biogas or fermentation gas; a Filter Press for aluminate or digestate; and an Industrial Oven for drying, calcination or PTFE sintering. Each handles multiple resources without a separate named machine for every output.",
@@ -1297,4 +1384,20 @@ def build():
     chapters.insert(2, storage_crates.chapter())
     import powered_equipment
     chapters.append({"title": "Powered Ore Surveys", "icon": "jugcraft:jimta_ore_scanner", "pages": powered_equipment.SCANNER_PAGES})
+    import winter_fair
+    chapters.append(winter_fair.chapter())
+    import tideworks
+    chapters.append(tideworks.chapter())
+    import railway_station
+    chapters.append(railway_station.chapter())
+    import starfall
+    chapters.append(starfall.chapter())
+    import citadel
+    chapters.append(citadel.chapter())
+    import millworks
+    chapters.append(millworks.chapter())
+    import pattern_shop
+    chapters.append(pattern_shop.chapter())
+    import sunline
+    chapters.append(sunline.chapter())
     return {"chapters": chapters}

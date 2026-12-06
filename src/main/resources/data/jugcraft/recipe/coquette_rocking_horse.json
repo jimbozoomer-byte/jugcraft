@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:cherry_planks",
+    "minecraft:stick",
+    "minecraft:leather",
+    "minecraft:pink_dye",
+    "minecraft:gold_nugget"
+  ],
+  "result": {
+    "id": "jugcraft:coquette_rocking_horse",
+    "count": 1
+  }
+}

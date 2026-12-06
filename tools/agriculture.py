@@ -1197,8 +1197,8 @@ BROOMSTICK = {"item": "flying_broomstick", "display": "Flying Broomstick", "char
 # a point every `regen_ticks` unless silver wounded it in the last `silver_wound_ticks`. Wolfsbane wards it off (held, or
 # within `ward_reach` blocks); a warded target is left alone `shun_ticks`. Silver: a dagger and arrows; its pelt makes a rug.
 WEREWOLF = {"entity": "werewolf", "display": "Werewolf", "size": [0.9, 2.4], "hide_factor": 0.5, "silver_factor": 2.5,
-            "regen_ticks": 40, "silver_wound_ticks": 100, "shun_ticks": 200, "spawn_ticks": 200, "spawn_chance": 0.3,
-            "min_distance": 24, "max_distance": 40, "near_cap": 2, "level_cap": 8, "ward_reach": 6,
+            "regen_ticks": 40, "silver_wound_ticks": 100, "shun_ticks": 200, "spawn_ticks": 600, "spawn_chance": 0.05,
+            "min_distance": 24, "max_distance": 40, "near_cap": 1, "level_cap": 4, "ward_reach": 6,
             # The landscape collection's woods too, which lack vanilla's kind tags (tools/landscape_kinds.py).
             "haunts": ["#minecraft:is_forest", "#minecraft:is_taiga", "minecraft:grove", landscape_kinds.WOODS_TAG],
             # Which kind comes out: a snow werewolf in snowy biomes; a shadow werewolf `shadow_haunt_chance` of the time

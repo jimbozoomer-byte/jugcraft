@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/millworks_drain",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "jugcraft:block/millworks_drain",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/millworks_drain",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/millworks_drain",
+      "y": 270
+    }
+  }
+}

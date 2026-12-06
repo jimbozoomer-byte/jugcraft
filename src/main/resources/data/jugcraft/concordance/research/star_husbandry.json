@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "principle": "radiance",
+  "tradition": "starwatchers",
+  "stage": "practitioner",
+  "icon": "jugcraft:star_manger",
+  "requires": [
+    {
+      "research": "jugcraft:celestial_attunement",
+      "state": "understood"
+    }
+  ],
+  "states": {
+    "encountered": {
+      "any": [
+        {
+          "type": "examine",
+          "specimens": "#jugcraft:husbandry_specimens"
+        }
+      ]
+    },
+    "observed": {
+      "any": [
+        {
+          "type": "examine",
+          "specimens": "#jugcraft:husbandry_specimens",
+          "distinct": 3
+        }
+      ]
+    },
+    "understood": {
+      "any": [
+        {
+          "type": "study",
+          "station": "jugcraft:lampwright_bench",
+          "specimens": "#jugcraft:husbandry_specimens"
+        },
+        {
+          "type": "notes"
+        }
+      ]
+    },
+    "mastered": {
+      "any": [
+        {
+          "type": "practice",
+          "activity": "jugcraft:star_birth",
+          "distinct": 3
+        }
+      ]
+    }
+  },
+  "unlocks": {}
+}

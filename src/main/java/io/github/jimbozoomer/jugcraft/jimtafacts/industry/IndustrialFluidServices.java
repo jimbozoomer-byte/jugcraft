@@ -129,7 +129,12 @@ public final class IndustrialFluidServices {
                 }
                 if(moved>0){if(kind().equals("fluid_regulator"))energy.setAmount(energy.getAmount()-10);changed=true;}setActive(changed,changed?0:4);
             }else if(kind().equals("solar_distiller")){
-                boolean sun=s.isBrightOutside()&&!s.isRaining()&&s.canSeeSky(worldPosition.above())&&s.dimensionType().hasSkyLight();
+                // The light engine may still report the old roof for several ticks.
+                // The chunk updates its direct skylight boundary with the block change.
+                var above=worldPosition.above();
+                boolean sun=s.dimensionType().hasSkyLight()&&s.isBrightOutside()&&!s.isRaining()
+                        &&above.getY()>=s.getChunkAt(above).getSkyLightSources()
+                                .getLowestSourceY(above.getX()&15,above.getZ()&15);
                 if(!sun){setActive(false,5);return;}if(!input.has(Fluids.WATER,1)||!output.fits(DISTILLED.source(),1)){setActive(false,4);return;}
                 if(++solarTicks>=72){solarTicks=0;input.drain(1);output.fill(DISTILLED.source(),1);changed=true;}else setChanged();setActive(true,0);
             }else if(s.getGameTime()%20==0){

@@ -1,0 +1,254 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "property": "minecraft:has_component",
+    "component": "minecraft:lodestone_tracker",
+    "on_true": {
+      "type": "minecraft:range_dispatch",
+      "property": "minecraft:compass",
+      "target": "lodestone",
+      "wobble": true,
+      "fallback": {
+        "type": "minecraft:model",
+        "model": "jugcraft:item/krampus_wayfinder_16"
+      },
+      "entries": [
+        {
+          "threshold": 0,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/krampus_wayfinder_16"
+          }
+        },
+        {
+          "threshold": 0.015625,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/krampus_wayfinder_17"
+          }
+        },
+        {
+          "threshold": 0.046875,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/krampus_wayfinder_18"
+          }
+        },
+        {
+          "threshold": 0.078125,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/krampus_wayfinder_19"
+          }
+        },
+        {
+          "threshold": 0.109375,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/krampus_wayfinder_20"
+          }
+        },
+        {
+          "threshold": 0.140625,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/krampus_wayfinder_21"
+          }
+        },
+        {
+          "threshold": 0.171875,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/krampus_wayfinder_22"
+          }
+        },
+        {
+          "threshold": 0.203125,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/krampus_wayfinder_23"
+          }
+        },
+        {
+          "threshold": 0.234375,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/krampus_wayfinder_24"
+          }
+        },
+        {
+          "threshold": 0.265625,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/krampus_wayfinder_25"
+          }
+        },
+        {
+          "threshold": 0.296875,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/krampus_wayfinder_26"
+          }
+        },
+        {
+          "threshold": 0.328125,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/krampus_wayfinder_27"
+          }
+        },
+        {
+          "threshold": 0.359375,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/krampus_wayfinder_28"
+          }
+        },
+        {
+          "threshold": 0.390625,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/krampus_wayfinder_29"
+          }
+        },
+        {
+          "threshold": 0.421875,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/krampus_wayfinder_30"
+          }
+        },
+        {
+          "threshold": 0.453125,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/krampus_wayfinder_31"
+          }
+        },
+        {
+          "threshold": 0.484375,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/krampus_wayfinder_00"
+          }
+        },
+        {
+          "threshold": 0.515625,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/krampus_wayfinder_01"
+          }
+        },
+        {
+          "threshold": 0.546875,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/krampus_wayfinder_02"
+          }
+        },
+        {
+          "threshold": 0.578125,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/krampus_wayfinder_03"
+          }
+        },
+        {
+          "threshold": 0.609375,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/krampus_wayfinder_04"
+          }
+        },
+        {
+          "threshold": 0.640625,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/krampus_wayfinder_05"
+          }
+        },
+        {
+          "threshold": 0.671875,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/krampus_wayfinder_06"
+          }
+        },
+        {
+          "threshold": 0.703125,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/krampus_wayfinder_07"
+          }
+        },
+        {
+          "threshold": 0.734375,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/krampus_wayfinder_08"
+          }
+        },
+        {
+          "threshold": 0.765625,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/krampus_wayfinder_09"
+          }
+        },
+        {
+          "threshold": 0.796875,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/krampus_wayfinder_10"
+          }
+        },
+        {
+          "threshold": 0.828125,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/krampus_wayfinder_11"
+          }
+        },
+        {
+          "threshold": 0.859375,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/krampus_wayfinder_12"
+          }
+        },
+        {
+          "threshold": 0.890625,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/krampus_wayfinder_13"
+          }
+        },
+        {
+          "threshold": 0.921875,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/krampus_wayfinder_14"
+          }
+        },
+        {
+          "threshold": 0.953125,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/krampus_wayfinder_15"
+          }
+        },
+        {
+          "threshold": 0.984375,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/krampus_wayfinder_16"
+          }
+        }
+      ]
+    },
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "jugcraft:item/krampus_wayfinder"
+    }
+  }
+}

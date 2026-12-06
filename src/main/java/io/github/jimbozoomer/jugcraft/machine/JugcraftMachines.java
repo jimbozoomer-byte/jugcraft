@@ -17,6 +17,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
+import io.github.jimbozoomer.jugcraft.agriculture.StockRelay;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -32,6 +33,20 @@ public final class JugcraftMachines {
 	public static Block ALUMINUM_CABLE;
 	public static Block MACHINE_CASING;
 	public static Block ARC_FURNACE_CASING;
+	public static Block BULK_COKE_OVEN, BULK_STEEL_FOUNDRY;
+
+	/** Physical shells include upgrades that share a processor and its recipe type. */
+	public static Block[] physicalMachines() {
+		var blocks = new java.util.ArrayList<Block>(MACHINES.values());
+		blocks.add(BULK_COKE_OVEN);
+		blocks.add(BULK_STEEL_FOUNDRY);
+		return blocks.toArray(Block[]::new);
+	}
+
+	private static BlockBehaviour.Properties hearth(String id) {
+		return properties(id, BlockBehaviour.Properties.ofFullCopy(Blocks.FURNACE)).noOcclusion()
+				.lightLevel(state -> state.getValue(MachineBlock.LIT) ? 9 : 0);
+	}
 	public static final Map<MachineKind, MachineBlock> MACHINES = new EnumMap<>(MachineKind.class);
 	public static BlockEntityType<MachineBlockEntity> MACHINE_ENTITY;
 	private static final Map<MachineKind, ExtendedMenuType<MachineMenu, BlockPos>> MENUS = new EnumMap<>(MachineKind.class);
@@ -44,6 +59,8 @@ public final class JugcraftMachines {
 	}
 
 	public static void register() {
+		StockRelay.register((StockRelay)block("stock_relay",new StockRelay(properties("stock_relay",
+                BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.5F).sound(SoundType.COPPER).noOcclusion()))));
 		MachineRecipeTypes.register();
 		FluidRecipes.register();
 		MachineUpgrades.register();
@@ -70,9 +87,11 @@ public final class JugcraftMachines {
 			MENUS.put(kind, Registry.register(BuiltInRegistries.MENU, Jugcraft.id(kind.id), menu));
 		}
 
+		BULK_COKE_OVEN = block("bulk_coke_oven", new BulkHearth.Oven(hearth("bulk_coke_oven")));
+		BULK_STEEL_FOUNDRY = block("bulk_steel_foundry", new BulkHearth.Foundry(hearth("bulk_steel_foundry")));
 		MACHINE_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Jugcraft.id("machine"),
-				FabricBlockEntityTypeBuilder.create(MachineBlockEntity::new, MACHINES.values().toArray(Block[]::new)).build());
-		registerAutomation(MACHINES.values().toArray(Block[]::new));
+				FabricBlockEntityTypeBuilder.create(MachineBlockEntity::new, physicalMachines()).build());
+		registerAutomation(physicalMachines());
 
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(output -> {
 			output.accept(COPPER_CABLE);
@@ -80,6 +99,8 @@ public final class JugcraftMachines {
 			output.accept(ALUMINUM_CABLE);
 			output.accept(MACHINE_CASING);
 			MACHINES.values().forEach(output::accept);
+			output.accept(BULK_COKE_OVEN);
+			output.accept(BULK_STEEL_FOUNDRY);
 			output.accept(ARC_FURNACE_CASING);
 		});
 	}

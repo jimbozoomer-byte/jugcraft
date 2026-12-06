@@ -1,0 +1,78 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "patternshop_hazard": "jugcraft:block/home/patternshop_hazard",
+    "patternshop_p0": "jugcraft:block/home/patternshop_p0",
+    "particle": "jugcraft:block/home/patternshop_p0"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        6
+      ],
+      "to": [
+        16,
+        0.15,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#patternshop_p0",
+          "uv": [
+            0,
+            15.85,
+            16,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#patternshop_p0",
+          "uv": [
+            0,
+            15.85,
+            16,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#patternshop_p0",
+          "uv": [
+            6,
+            15.85,
+            10,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#patternshop_p0",
+          "uv": [
+            6,
+            15.85,
+            10,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#patternshop_hazard",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#patternshop_p0",
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ]
+        }
+      }
+    }
+  ]
+}

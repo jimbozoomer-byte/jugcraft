@@ -490,7 +490,26 @@
           "icon": "jugcraft:copper_cable",
           "text": [
             "Six wires, a tin ingot and two fired insulators make eight copper cables. Two copper ingots and one tin make four directly; adding molded cable insulation makes sixteen. The bronze-blend recipe remains available. Starter ceramics need the machines feature, not drones.",
-            "Use these same alloys and components for existing casings, generators, shafts and powered machines. Nothing here requires a circuit just to make the first furnace, kiln or bench. Advanced ceramics and mechanical expansion remain separate."
+            "Use these same alloys and components for existing casings, generators, shafts and powered machines. Nothing here requires a circuit just to make the first furnace, kiln or bench. Use the arrows or scroll the bench job list to find steel plates and tooling."
+          ]
+        },
+        {
+          "title": "Cast at a bulk foundry",
+          "icon": "jugcraft:casting_basin",
+          "text": [
+            "Place the basin against an outside face on the bottom row of a complete Bulk Steel Foundry. Keep the whole foundry loaded. The basin takes finished steel and its own furnace fuel. You can keep smelting in the foundry.",
+            "Use the Workshop Bench hammer to make one unfired fireclay lining and a mould. Each takes four clay balls, sand and two individual bricks. Fire both in the Small Ceramic Kiln. Fit them in the basin and choose the matching job.",
+            "Point Crucible Bellows at the basin. Press Start Pumping and stay in the menu, or connect eight KE per tick behind the bellows. Four ingots cast a gear. Two make two shaft blanks. Seven make six I-beams. Both fittings stay in place."
+          ]
+        },
+        {
+          "title": "Run a batch press",
+          "icon": "jugcraft:batch_metal_press",
+          "text": [
+            "Mark a space three across, two deep and three high. Face into it and place at the front left. Leave a free block to your left for the drive. Look for a brass socket beside the controls near the floor.",
+            "Hammer steel ingots into plates at a Workshop Bench. On the same bench combine two plates, four clay balls and sand with the hammer to shape the die you need. Fire it for 20 seconds in a Small Ceramic Kiln.",
+            "Fit a plate die to press four matching ingots into four plates. A rod die turns four steel ingots into four shaft blanks. A beam die turns seven into six I-beams. The die stays installed. Feed above and collect below.",
+            "Drive the left socket at 16 KE per working tick. A crank and straight shaft work. Later try a flywheel or motor. Weak feeds can combine. Losing drive pauses the job. Cancel returns the reserved metal when there is room."
           ]
         }
       ]
@@ -2648,9 +2667,93 @@
           ]
         },
         {
+          "title": "Reverie Workshop",
+          "icon": "jugcraft:dream_folio",
+          "text": [
+            "Place the instruments in the Overworld. Carry a Dream Folio. Use the book while looking into the air for prints, clues and your eight latest wool layouts. Use an empty main hand to preview your work. Use a Study Canvas to keep it.",
+            "The stage is private and fades after 45 seconds. Walk more than 16 blocks away to close it. A failed study keeps your supplies."
+          ]
+        },
+        {
+          "title": "The Underchoir",
+          "icon": "minecraft:red_mushroom",
+          "text": [
+            "During Dream Sight or stronger put a log, moss and leaves in a row against the back of a Listening Stump, level with it. Mushroom blocks work in place of moss.",
+            "Change their order for six different singers. Print their chimes and lay a musical path. Walk through or use one for a note and a redstone signal. Sneak to pass quietly."
+          ]
+        },
+        {
+          "title": "Collect a sky",
+          "icon": "minecraft:spyglass",
+          "text": [
+            "Use a Sky Prism in the open during Resonance. Each printed lantern keeps an illustrated miniature. Use it later for a private layered projection, even outside the vision. Use again to close.",
+            "Look for dawn, dusk, stars and a snowy night. Try daylight in snow, desert, ocean and meadow. Catch rain and thunder where rain falls for the last two."
+          ]
+        },
+        {
+          "title": "Weave your own tiles",
+          "icon": "minecraft:loom",
+          "text": [
+            "During Pattern Sight or deeper, lay nine wool blocks in a square touching the back of a Folding Loom at loom height. The far left becomes the first corner. Mirrors fill the rest. Hold a feather off hand for a pinwheel.",
+            "One canvas prints eight matching panels for walls, ceilings or floors. The wool stays. Copy later with a panel off hand and a canvas in your main hand. Copies need no vision or folio."
+          ]
+        },
+        {
+          "title": "The paper theatre",
+          "icon": "jugcraft:reverie_shadow_theatre",
+          "text": [
+            "Open More studies in a Dream Folio. Pick a face, body and tail. Stand in front of a Shadow Theatre and set the three puppets at its height in the row behind it, left to right. Count the brass dots along their bases.",
+            "With Dream Sight and your book, try the play empty-handed. Print with a canvas. Use the lantern anywhere to show or close the play. The folio can find your next missing cast."
+          ]
+        },
+        {
+          "title": "A second shore",
+          "icon": "jugcraft:reverie_tide_basin",
+          "text": [
+            "Stand a Low Water Basin on sand, dried kelp, amethyst, prismarine, clay or moss. Put a water source behind it at bowl height. The folio follows the Overworld sun and counts down to low water twice a day.",
+            "Bring Dream Sight and a folio. Try empty-handed. A canvas prints eight shell tiles. Use a tile to see its guide again. Replace the water with a row of all six different tiles to print the Crown of Tides."
+          ]
+        },
+        {
+          "title": "Mirror duets",
+          "icon": "jugcraft:reverie_duet_stand",
+          "text": [
+            "Open the stand empty-handed with a folio. With Dream Sight, choose a tune and invite a friend or take the solo echo. A friend opens that same stand with their own book and accepts. Only the leader needs sight to start.",
+            "Follow the numbered keys. There is no beat timer. Finish together and both books learn the tune. Close early to stop. You can return later with the book and one canvas per music box. Use a box or switch on redstone for a performance."
+          ]
+        },
+        {
+          "title": "Meridian Market",
+          "icon": "jugcraft:dream_folio",
+          "text": [
+            "Earn an Oneiric Imprint in Reverie. Craft a Dream Dial with a clock, amethyst above, the imprint below and brass ingots at the sides.",
+            "Use it on solid Overworld ground during Clockwork vision. You have up to three minutes. Take amethyst, emeralds and spare imprints to the three shops.",
+            "Use the north dial to go home. Sneak and use it to go deeper. Your watch or /meridian leave always takes you home."
+          ]
+        },
+        {
+          "title": "The Thirteenth Hour",
+          "icon": "minecraft:clock",
+          "text": [
+            "Three giant keepers watch the bridges. Use the numbered keys. Sneak and use for the clue in notes and text. There is no beat to match.",
+            "West repeats. East reverses the order and swaps I with III. North counts from 0 to 12 and wraps. Reach your number and seal it with III.",
+            "Progress lasts between visits. /meridian status shows your clues. /meridian market takes you upstairs. Solve all three and look south."
+          ]
+        },
+        {
+          "title": "Keeper patterns",
+          "icon": "minecraft:note_block",
+          "text": [
+            "Each keeper gives a music box. Finish the hall for the fourth. Use /meridian gifts if your bags were full. Use a box or pulse it with redstone to play.",
+            "Keep the box in your off hand at a Clockmaker\u2019s Press. Press a Dream Bearing for a copy, eight Midnight Enamel for patterned tiles or eight Porcelain Bricks for lights.",
+            "Stonecut Riveted Brass Frame for the three playable keys."
+          ]
+        },
+        {
           "title": "Strain and Redosing",
           "icon": "jugcraft:caffeine_drink",
           "text": [
+            "At 112 strain, waiting with no new effects brings you back to Stable in one to two online minutes. The rate doubles when the last pending or active effect ends. Hover a formulation to see the wait for your current strain separately from the next-use preview. Logging out pauses both clocks.",
             "100 strain is a safe threshold, not a consumption cap. Every new dose immediately adds its full strain cost, including replacements. Strain falls by 6 points per online minute during onset or an active dose, and by 12 per minute when no doses remain active. Long benefits can outlast their strain.",
             "Above 100 through 125: Strained, activity food cost +15% and firearm spread +10%. Above 125 through 150: Overloaded, movement/mining -10%, food cost +25% and spread +20%.",
             "Above 150 through 200: Severe, movement -20%, mining -25%, attack speed -15%, food cost +40% and spread +35%. Above 200: Critical, movement -30%, mining -40%, attack speed -25%, food cost +60% and spread +50%. Matching drug and strain penalties use the stronger value rather than multiplying.",
@@ -2688,7 +2791,7 @@
           "title": "Coke Oven",
           "icon": "jugcraft:coke_oven",
           "text": [
-            "Two blocks tall, needs no power. Bakes coal into coal coke, a hotter fuel and the carbon for steel.",
+            "Reserve two by two blocks and three high. Coal bakes into coke for steel. The optional Bulk Coke Oven doubles output per minute on a four by four base, six high.",
             "Needs no power."
           ],
           "craft": {
@@ -2725,7 +2828,7 @@
           "title": "Steel Foundry",
           "icon": "jugcraft:steel_foundry",
           "text": [
-            "Two by two and five tall, needs no power. Refines one iron ingot with one coke into one steel ingot. Pipe oxygen into it (from the air separation unit) and it blows the charge: twice as fast, for 2 mB of oxygen a tick.",
+            "Two by two and five tall, needs no power. Refines one iron ingot with one coke into one steel ingot. Pipe oxygen into it (from the air separation unit) and it blows the charge: twice as fast, for 2 mB of oxygen a tick. The Bulk Steel Foundry doubles throughput and oxygen flow. Allow five across, six deep and six high. See Bulk furnaces under Projects.",
             "Needs no power."
           ],
           "craft": {
@@ -5969,6 +6072,207 @@
       "icon": "jugcraft:brass_item_pipe",
       "pages": [
         {
+          "title": "Factory lines",
+          "icon": "jugcraft:wire_drawer",
+          "text": [
+            "Open Factory lines from a machine or from Technology. Search for copper plate. Pick an input to find suppliers, or a result to see where it goes.",
+            "Pick a batch count. Plan lets you choose the source for each input. Gather totals your supplies. Run order starts with the earliest job. Copy list keeps a text copy.",
+            "A plan stays until reload or disconnect. It leaves your machines alone."
+          ]
+        },
+        {
+          "title": "Your first line",
+          "icon": "jugcraft:metal_press",
+          "text": [
+            "Stand facing the front of a powered Metal Press. Put a powered Wire Drawer on your right facing the same way. Put a barrel to its right.",
+            "On both machines open Sides, then Layouts. Preview Left to right. Apply to accept items from your left and push results right.",
+            "Put copper in the press. One plate goes to the drawer. Three wires arrive in the barrel. In a hurry? Feed the ingot straight to the drawer."
+          ]
+        },
+        {
+          "title": "When a line stops",
+          "icon": "jugcraft:brass_item_pipe",
+          "text": [
+            "Use Port map for the connection layer and compass face. Touch that face with the Workshop Diagnostic Probe to check it. Check power, redstone and room for bonus drops.",
+            "Two jobs use the same input? On an idle item processor, choose the job in Factory lines and set its Output filter. This also guides helpers.",
+            "Clear the filter to switch back. Use companion settings for stock targets and longer lists."
+          ]
+        },
+        {
+          "title": "Read a running line",
+          "icon": "jugcraft:copper_cable",
+          "text": [
+            "Sneak and use the Workshop Diagnostic Probe on a machine, pipe, cable, shaft, tank or electric pump. Pick a compass face to compare both ends of that joint. Move away to close.",
+            "Stored amounts plots the last 30 seconds while open. A flat line can mean steady production. Check the receiving store too. Matching directions still need space, permission and compatible contents."
+          ]
+        },
+        {
+          "title": "Power a wire line",
+          "icon": "jugcraft:battery_box",
+          "text": [
+            "Face a Solid Heat Generator and a Stirling Generator toward each other. Feed coal to the heater. Put a Battery Box against the back of the Stirling with the battery front pointing away.",
+            "Cable the battery front to the press and drawer. Route plates and wires with Layouts. Below reserve, recharge five percentage points above the setting before discharge resumes. At zero reserve there is no restart band."
+          ]
+        },
+        {
+          "title": "Stack a steam line",
+          "icon": "jugcraft:bronze_fluid_pipe",
+          "text": [
+            "Point a heat source into the front of a heat-fed Steam Generator. Pipe water into a side. Place a Steam Kinetic Generator below with its front aimed along a shaft toward a load.",
+            "Switch the boiler outlet to Auto down. It can also send through a pipe. Use a second turbine for superheated exhaust. Feed ordinary condensate down to a tank. Redstone pauses sending. Switch back to Pull only for an external extractor."
+          ]
+        },
+        {
+          "title": "Measure delivery",
+          "icon": "jugcraft:battery_box",
+          "text": [
+            "Sneak and use the probe on the sending block. Choose Sent here and pick a face. Watch delivered charge, fluid and shaft work, even when the storage level stays flat.",
+            "Totals start when you open the probe. Rates average the last five game seconds. Only standard network pushes count. Inspect the source, since passing lines, pulls and item transfers do not register."
+          ]
+        },
+        {
+          "title": "Build a first line",
+          "icon": "jugcraft:pulverizer",
+          "text": [
+            "Choose Build guides in Factory lines, or use the Workshop Diagnostic Probe in the air. Pick a drawing. Stand where part 1 belongs. Turn the drawing if needed and pin it.",
+            "Hold the probe in either hand to see nearby outlines. Gold needs a block, red needs a correction, green fits. Blue marks the front or shaft axis.",
+            "Parts counts what to bring and opens known recipes. Use a brass wrench to turn a small machine. Check fuel and settings with Start + test. Clear the pin in the guide or leave the game."
+          ]
+        },
+        {
+          "title": "Run a pump",
+          "icon": "jugcraft:electric_pump",
+          "text": [
+            "Put water below an Electric Pump and a tank above. Supply JE on any face. Open the pump with an empty hand. Build guide shows a complete example.",
+            "Select Always, run with a signal, run without one, or pause. Switch individual outlets on or off. These settings control automatic delivery. Another machine can still pull from the buffer.",
+            "To change liquids, select Intake open to close the intake. Keep power connected until the panel reads Drained. Change the supply and reopen intake."
+          ]
+        },
+        {
+          "title": "Read joined tanks",
+          "icon": "jugcraft:glass_tank",
+          "text": [
+            "Use a bucket to fill or empty a tank. Use an empty hand to inspect it. The left side compares the visible bank with one selected tank. Here marks the block you opened.",
+            "The lowest tanks fill first. The highest drain first. One reading covers up to 64 connected, loaded tanks you may inspect. Breaking a tank keeps its own share.",
+            "If different liquids touch, separate the groups or drain one liquid before refilling."
+          ]
+        },
+        {
+          "title": "Read a reserve",
+          "icon": "jugcraft:battery_box",
+          "text": [
+            "The front sends charge. Other faces receive it. Keep sets the share held back. Out limits the rate. Charge chooses priority when several banks compete for supply.",
+            "At Keep 10%, a bank stops sending at 10% and waits until 15% to restart. In between, read Reserve held or Output ready. The bank remembers which mark it crossed. Keep 0% removes the restart band.",
+            "Net measures the change in stored energy. A steady level can mean equal supply and demand. Use Sent here on the probe to measure actual pushes."
+          ]
+        },
+        {
+          "title": "Mark a machine socket",
+          "icon": "jugcraft:brine_concentrator",
+          "text": [
+            "At an installed machine, open Factory lines and select a recipe. Open Port map. Each marked liquid shows its share of one batch. Keep means the recipe needs the liquid present and leaves it in place.",
+            "Choose a connection. On a shared casing, Other face cycles through exposed alternatives. Pin face and return to the world. Hold the Workshop Diagnostic Probe to see a frame, a flow arrow and the coordinates for the adjoining pipe.",
+            "Use the probe in air and select Clear socket to return to your build drawing. The mark is personal. It never rotates the machine or changes a pipe."
+          ]
+        },
+        {
+          "title": "Read a conversion",
+          "icon": "jugcraft:dynamo",
+          "text": [
+            "Sneak and use the Workshop Diagnostic Probe on a motor, dynamo, electric heater, electric shaft generator or Stirling generator. Conversion shows the last actual trade, totals and a short average. JE is charge, KE is shaft work and HU is heat.",
+            "A dynamo keeps fractions. If it gets 1 KE at 75%, the first turn makes zero whole JE and keeps 75 hundredths. The next 3 KE bring it to 3 JE. Sent here shows what left the machine later.",
+            "Open Build guide for an example with a source and load. Drives switches from the four starter drawings to four more."
+          ]
+        },
+        {
+          "title": "Choose a drive",
+          "icon": "jugcraft:electric_motor",
+          "text": [
+            "Use cable to move charge and a shaft to move rotation. A furnace accepts both. Convert only where a machine or an existing line needs the other kind.",
+            "A full copper motor stroke costs 128 JE for 96 KE. A copper dynamo turns that back into just 72 JE. Put a shaft between them to stop the dynamo feeding its own motor. The probe warns about this loop where the two touch.",
+            "Try Loss bench to see four conversions in series. Keep redstone away from heat machines. Switch on just the workshop dynamo. Its rear takes shaft work and its front sends charge."
+          ]
+        },
+        {
+          "title": "From a build list",
+          "icon": "jugcraft:metal_press",
+          "text": [
+            "In the Field Guide build a list, then choose Factory order. The order brings over missing supplies. It already credits your pack. A separate machine plan stays available through Resume.",
+            "Select a material. Use stock assigns part of your extra storage to this input. Enter the total you own once, then choose how much this branch can use. Apply saves the estimate. No items move.",
+            "If the pack or list changes, reopen Factory order. You can keep the old worksheet or start over from the new shortages."
+          ]
+        },
+        {
+          "title": "Use earlier leftovers",
+          "icon": "jugcraft:wire_drawer",
+          "text": [
+            "Suppose a step makes three plates and you need two. A later step can use the spare. Earlier moves the selected branch ahead of its neighbor so you control which step gets first choice.",
+            "Only guaranteed output counts. For interchangeable materials, select a source or pick Exact only in Use stock to draw that variant. Tools and retained liquid stay set aside.",
+            "Gather lists the shortfall. Balance shows how much of each store was used and what extra production remains. Run order starts with dependencies."
+          ]
+        },
+        {
+          "title": "Walk a fluid line",
+          "icon": "jugcraft:bronze_fluid_pipe",
+          "text": [
+            "Open a pump or sneak and use a Workshop Diagnostic Probe on a processor outlet. Choose Connections, the outgoing face and Fluid. The arrows below the reading page through destinations.",
+            "Pin route and hold the probe. Follow blue arrows to the framed joint. Red means blocked, green means space, amber needs checking. The reading has a timestamp. Use the probe in air to clear it.",
+            "Refresh after changes. Scans stop at inaccessible edges and cover up to 48 pipes and 12 results. They check known receivers. Check power, priorities, other mods and actual flow separately under Sent here."
+          ]
+        },
+        {
+          "title": "One bell per shortage",
+          "icon": "jugcraft:stock_relay",
+          "text": [
+            "Point a tank meter away from a glass tank. Put a Stock Relay behind the meter's arrow tip, pointing the same way. Finish with a Shift Bell at the gold arrow. Open the relay with an empty hand.",
+            "Leave Power when low at 3 and 12. Drain to 3 to ring. The signal stays on through small deliveries. Refill to 12 to arm the next warning. A missing input shuts it off."
+          ]
+        },
+        {
+          "title": "Refill while away",
+          "icon": "jugcraft:stock_relay",
+          "text": [
+            "Open Build guides from a relay. In Alerts choose Refill. Rotate the drawing, pin the source at your feet and hold the probe to check placement.",
+            "The meter watches the tank. The relay switches a powered pump set to Signal on. Pipes take the long way back to the tank. Try the Store and Cell drawings for a full barrel light and a low battery warning."
+          ]
+        },
+        {
+          "title": "Follow a sample",
+          "icon": "jugcraft:item_sorter",
+          "text": [
+            "Put one example in your off hand. Sneak and use the probe on an extractor. In Connections choose an outgoing face and Items. Your sample stays put.",
+            "Try an apple. An empty sorter filter stops it. Add an apple to the filter and refresh. Pin the route to follow the arrows to storage.",
+            "Space means the stack fits at least one item there now. Check supply, other branches and throughput separately. Locked, double or unopened loot chests need local inspection."
+          ]
+        },
+        {
+          "title": "Find a weak cable",
+          "icon": "jugcraft:copper_cable",
+          "text": [
+            "In Connections choose the sending face of a generator, battery or cable and press Power. Page through the results and pin a receiver or the slowest cable.",
+            "Even a short side branch can lower the rate. Compare the lowest rating with Sent here under load. Free space and priority describe demand at the instant you checked.",
+            "A partial scan can miss slower branches. Move the probe closer. Check reserve, switches and charge at the source before replacing wire. Refresh to inspect the changed line."
+          ]
+        },
+        {
+          "title": "Follow rotation",
+          "icon": "jugcraft:flywheel",
+          "text": [
+            "Start at the drive. Sneak and use the probe. Choose Connections, the sending face and Shaft. A steam engine drives from the back. A crank pushes along its handle axis.",
+            "Straight shafts only pass work along their axis. Fit a gearbox to turn a corner. Pin a load to follow arrows across a linked belt, even on an incline.",
+            "A flywheel takes work on any unmarked side. Its marked face starts a separate line. Trace again there. Some rotation is lost to friction."
+          ]
+        },
+        {
+          "title": "Reuse a machine",
+          "icon": "jugcraft:pulverizer",
+          "text": [
+            "The Pulverizer covers ordinary Crusher jobs. Compare the two on ore. Some inputs make different products.",
+            "The Metal Press can flatten spare casings in pairs and laminate several dense plates in nines. Keep the Compressor for dense steel and lead, storage blocks and high compression.",
+            "Press steel plate into siding for the factory. Roll a Millworks plate into tread flooring."
+          ]
+        },
+        {
           "title": "Machine Sides",
           "icon": "jugcraft:crusher",
           "text": [
@@ -7080,6 +7384,2015 @@
             "The same battery capacity with better instrumentation: detailed 3x3 sampling costs 1,000 JE; wide 5x5 sampling costs 4,000 JE.",
             "Shift-use to switch mode. Detailed readings add eight-block distance bands, compass bearings and approximate depth bands. Distance refers to the nearest sampled resource.",
             "Sprint and shift-use to reopen the last saved survey without spending energy. Surveying unloaded terrain never generates or loads chunks."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Winter County Fair",
+      "icon": "jugcraft:fair_desk",
+      "pages": [
+        {
+          "title": "Hold a county fair",
+          "icon": "jugcraft:fair_desk",
+          "text": [
+            "Craft a County Fair Judging Desk with a book and quill, spruce planks, a gold nugget, a bell and blue wool. Set it beside a show pen. Bring one adult within five blocks. Use the desk empty handed to see your entrant and the local standings.",
+            "Crouch and use the desk empty handed to enter. The four classes judge Yield, Vigour, Fertility and Hardiness. A six wins that class ribbon. An eight in every class on the same animal wins the cup. The desk records personal bests for its three leading exhibitors in each class.",
+            "The first award of each kind is free per player. Use a gold ingot at a desk to replace your earned set. Right click a score card to count up, or crouch to count down. Ring the show bell when you are ready."
+          ]
+        },
+        {
+          "title": "Read a family",
+          "icon": "jugcraft:fair_champion",
+          "text": [
+            "An Astrawand shows an animal's four scores. Use a Star Manger or plan births under a matching sky to raise them. A young animal inherits from its parents. Two copies of a hidden gift make it show.",
+            "A family clutch takes its sign when it hatches. Keep it apart from loose eggs. Use Silk Touch to move ostrich and tortoise eggs. A captured animal keeps its line and its grooming timer."
+          ]
+        },
+        {
+          "title": "Northern Hart sewing",
+          "icon": "jugcraft:fair_hart_toy",
+          "text": [
+            "Look for Winter Velvet on reindeer, moose and both sorts of deer. Crouch and brush a grown animal showing this gift. Return after one game day. Yield six gives two bundles and nine gives three.",
+            "Place the bundle as a decoration or craft with it. Rugs join their neighbors. The matching stool seats a visitor. Use the recipe viewer for the whole collection."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:fair_hart_toy",
+              "label": "Felt Friend"
+            },
+            {
+              "item": "jugcraft:fair_hart_hanging",
+              "label": "Wall Tapestry"
+            },
+            {
+              "item": "jugcraft:fair_hart_stool",
+              "label": "Embroidered Stool"
+            },
+            {
+              "item": "jugcraft:fair_hart_lamp",
+              "label": "Silk Shade Lamp"
+            },
+            {
+              "item": "jugcraft:fair_hart_throws",
+              "label": "Folded Quilts"
+            },
+            {
+              "item": "jugcraft:fair_hart_hamper",
+              "label": "Blanket Basket"
+            },
+            {
+              "item": "jugcraft:fair_hart_weave",
+              "label": "Woven Cloth"
+            },
+            {
+              "item": "jugcraft:fair_hart_rug",
+              "label": "Bound Rug"
+            }
+          ]
+        },
+        {
+          "title": "Bramble sewing",
+          "icon": "jugcraft:fair_hedgehog_toy",
+          "text": [
+            "Look for Hearth Fleece on Highland yaks, bison, boars, hedgehogs, ferrets and otters. Crouch and brush a grown animal showing this gift. Return after one game day. Yield six gives two bundles and nine gives three.",
+            "Place the bundle as a decoration or craft with it. Rugs join their neighbors. The matching stool seats a visitor. Use the recipe viewer for the whole collection."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:fair_hedgehog_toy",
+              "label": "Felt Friend"
+            },
+            {
+              "item": "jugcraft:fair_hedgehog_hanging",
+              "label": "Wall Tapestry"
+            },
+            {
+              "item": "jugcraft:fair_hedgehog_stool",
+              "label": "Embroidered Stool"
+            },
+            {
+              "item": "jugcraft:fair_hedgehog_lamp",
+              "label": "Silk Shade Lamp"
+            },
+            {
+              "item": "jugcraft:fair_hedgehog_throws",
+              "label": "Folded Quilts"
+            },
+            {
+              "item": "jugcraft:fair_hedgehog_hamper",
+              "label": "Blanket Basket"
+            },
+            {
+              "item": "jugcraft:fair_hedgehog_weave",
+              "label": "Woven Cloth"
+            },
+            {
+              "item": "jugcraft:fair_hedgehog_rug",
+              "label": "Bound Rug"
+            }
+          ]
+        },
+        {
+          "title": "Buttercup sewing",
+          "icon": "jugcraft:fair_duck_toy",
+          "text": [
+            "Look for Sunny Down on ducks, ostriches and the Menagerie turkeys. The original farm turkey keeps Double Yolk. Crouch and brush a grown animal showing this gift. Return after one game day. Yield six gives two bundles and nine gives three.",
+            "Place the bundle as a decoration or craft with it. Rugs join their neighbors. The matching stool seats a visitor. Use the recipe viewer for the whole collection."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:fair_duck_toy",
+              "label": "Felt Friend"
+            },
+            {
+              "item": "jugcraft:fair_duck_hanging",
+              "label": "Wall Tapestry"
+            },
+            {
+              "item": "jugcraft:fair_duck_stool",
+              "label": "Embroidered Stool"
+            },
+            {
+              "item": "jugcraft:fair_duck_lamp",
+              "label": "Silk Shade Lamp"
+            },
+            {
+              "item": "jugcraft:fair_duck_throws",
+              "label": "Folded Quilts"
+            },
+            {
+              "item": "jugcraft:fair_duck_hamper",
+              "label": "Blanket Basket"
+            },
+            {
+              "item": "jugcraft:fair_duck_weave",
+              "label": "Woven Cloth"
+            },
+            {
+              "item": "jugcraft:fair_duck_rug",
+              "label": "Bound Rug"
+            }
+          ]
+        },
+        {
+          "title": "Moon Garden sewing",
+          "icon": "jugcraft:fair_snail_toy",
+          "text": [
+            "Look for Pearl Flake on wildlife tortoises and wildlife snails. Crouch and brush a grown animal showing this gift. Return after one game day. Yield six gives two bundles and nine gives three.",
+            "Place the bundle as a decoration or craft with it. Rugs join their neighbors. The matching stool seats a visitor. Use the recipe viewer for the whole collection."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:fair_snail_toy",
+              "label": "Felt Friend"
+            },
+            {
+              "item": "jugcraft:fair_snail_hanging",
+              "label": "Wall Tapestry"
+            },
+            {
+              "item": "jugcraft:fair_snail_stool",
+              "label": "Embroidered Stool"
+            },
+            {
+              "item": "jugcraft:fair_snail_lamp",
+              "label": "Silk Shade Lamp"
+            },
+            {
+              "item": "jugcraft:fair_snail_throws",
+              "label": "Folded Quilts"
+            },
+            {
+              "item": "jugcraft:fair_snail_hamper",
+              "label": "Blanket Basket"
+            },
+            {
+              "item": "jugcraft:fair_snail_weave",
+              "label": "Woven Cloth"
+            },
+            {
+              "item": "jugcraft:fair_snail_rug",
+              "label": "Bound Rug"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Harbor Tideworks",
+      "icon": "jugcraft:tidal_generator",
+      "pages": [
+        {
+          "title": "Read the tide",
+          "icon": "jugcraft:tidal_gauge",
+          "text": [
+            "Use a Harbor Tide Gauge, High Water Bell or Tidal Generator with an empty hand to open the eight-day almanac. Hover the chart to read a time. Each day runs from dawn to dawn. +1 means after the next dawn.",
+            "Blue tracks water height. Gold tracks potential power. Water runs fastest between high and low. Full and new moons bring the strongest currents. The tide is simulated. Shorelines and builds stay put."
+          ]
+        },
+        {
+          "title": "Build an intake",
+          "icon": "jugcraft:tidal_generator",
+          "text": [
+            "In the Overworld, make a three by three pool of still water. Give the center a second source underneath. Place the generator just above the middle. A roof is fine. Leave all ten intake spaces free of solid blocks.",
+            "Take JE from any face. Copper cable works. The front rotor spins while the station runs. An inland pond makes 5 to 48 JE per tick. Ocean and beach biomes produce half again as much, up to 72.",
+            "The buffer holds 24,000 JE. Read its fill with a comparator. A redstone signal pauses generation within a second. Stored energy can still leave. Reopen the forecast for a fresh site report."
+          ]
+        },
+        {
+          "title": "Wire a harbor",
+          "icon": "jugcraft:tidal_bell",
+          "text": [
+            "A comparator behind a blue gauge reads tide height from zero to fifteen. Crouch and use the gauge empty-handed for gold current mode. This estimates output against the best possible moon, so it works inland and at sea.",
+            "The bell lights, rings once and powers nearby redstone when high water begins. Power lasts throughout high water. Try a pier light or an arrival sign. Instruments work anywhere in the Overworld."
+          ]
+        },
+        {
+          "title": "Dress the pier",
+          "icon": "jugcraft:tidal_lighthouse",
+          "text": [
+            "Stack striped posts under the port, starboard and leading lights. Set out channel buoys and rope pilings. Hang signal flags above painted pier boards. Furnish the chart room with a usable stool and a navigator's collection.",
+            "The instruments on the chart furniture, coils, catch and ship fittings are display pieces. The tide gauge, bell and generator provide working readings."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:tidal_port",
+              "label": "Port Light"
+            },
+            {
+              "item": "jugcraft:tidal_starboard",
+              "label": "Starboard Light"
+            },
+            {
+              "item": "jugcraft:tidal_leading",
+              "label": "Harbor Leading Light"
+            },
+            {
+              "item": "jugcraft:tidal_lighthouse",
+              "label": "Lightkeeper's Model Lighthouse"
+            },
+            {
+              "item": "jugcraft:tidal_buoy",
+              "label": "Lit Channel Buoy"
+            },
+            {
+              "item": "jugcraft:tidal_post",
+              "label": "Striped Pier Lamp Post"
+            },
+            {
+              "item": "jugcraft:tidal_bollard",
+              "label": "Rope-bound Wharf Piling"
+            },
+            {
+              "item": "jugcraft:tidal_cleat",
+              "label": "Iron Mooring Cleat"
+            },
+            {
+              "item": "jugcraft:tidal_coil",
+              "label": "Coil of Dock Rope"
+            },
+            {
+              "item": "jugcraft:tidal_capstan",
+              "label": "Harbor Capstan"
+            },
+            {
+              "item": "jugcraft:tidal_ring",
+              "label": "Life Ring"
+            },
+            {
+              "item": "jugcraft:tidal_floats",
+              "label": "Hanging Lobster Floats"
+            },
+            {
+              "item": "jugcraft:tidal_glass",
+              "label": "Glass Fishing Floats"
+            },
+            {
+              "item": "jugcraft:tidal_pot",
+              "label": "Crab Pot"
+            },
+            {
+              "item": "jugcraft:tidal_catch",
+              "label": "Pail of Herring"
+            },
+            {
+              "item": "jugcraft:tidal_boots",
+              "label": "Yellow Deck Boots"
+            },
+            {
+              "item": "jugcraft:tidal_shells",
+              "label": "Scallop Shell Tray"
+            },
+            {
+              "item": "jugcraft:tidal_gull",
+              "label": "Carved Herring Gull"
+            },
+            {
+              "item": "jugcraft:tidal_pelican",
+              "label": "Carved Pelican"
+            },
+            {
+              "item": "jugcraft:tidal_whale",
+              "label": "Blue Whale Statuette"
+            },
+            {
+              "item": "jugcraft:tidal_sailboat",
+              "label": "Model Regatta Sloop"
+            },
+            {
+              "item": "jugcraft:tidal_wheel",
+              "label": "Ship's Wheel on Stand"
+            },
+            {
+              "item": "jugcraft:tidal_chart",
+              "label": "Harbormaster's Chart Table"
+            },
+            {
+              "item": "jugcraft:tidal_drawers",
+              "label": "Harbormaster's Chart Drawers"
+            },
+            {
+              "item": "jugcraft:tidal_stool",
+              "label": "Captain's Padded Stool"
+            },
+            {
+              "item": "jugcraft:tidal_clock",
+              "label": "Cabin Chronometer"
+            },
+            {
+              "item": "jugcraft:tidal_compass",
+              "label": "Brass Compass Display"
+            },
+            {
+              "item": "jugcraft:tidal_globe",
+              "label": "Navigator's Globe"
+            },
+            {
+              "item": "jugcraft:tidal_sextant",
+              "label": "Brass Sextant on Stand"
+            },
+            {
+              "item": "jugcraft:tidal_scope",
+              "label": "Harbor Telescope"
+            },
+            {
+              "item": "jugcraft:tidal_logs",
+              "label": "Stack of Ship's Logs"
+            },
+            {
+              "item": "jugcraft:tidal_boards_blue",
+              "label": "Deep Blue Pier Boards"
+            },
+            {
+              "item": "jugcraft:tidal_boards_green",
+              "label": "Sea Green Pier Boards"
+            },
+            {
+              "item": "jugcraft:tidal_boards_white",
+              "label": "Salt White Pier Boards"
+            },
+            {
+              "item": "jugcraft:tidal_boards_red",
+              "label": "Oxide Red Pier Boards"
+            },
+            {
+              "item": "jugcraft:tidal_flag_pilot",
+              "label": "Pilot Jack"
+            },
+            {
+              "item": "jugcraft:tidal_flag_diver",
+              "label": "Diver Pennant"
+            },
+            {
+              "item": "jugcraft:tidal_flag_check",
+              "label": "Checkered Harbor Flag"
+            },
+            {
+              "item": "jugcraft:tidal_flag_sun",
+              "label": "Rising Sun Flag"
+            },
+            {
+              "item": "jugcraft:tidal_flag_cross",
+              "label": "Signal Cross Flag"
+            },
+            {
+              "item": "jugcraft:tidal_flag_shoal",
+              "label": "Shoal Flag"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Railway Stations",
+      "icon": "jugcraft:railway_station_bed",
+      "pages": [
+        {
+          "title": "Make a stop",
+          "icon": "jugcraft:railway_station_bed",
+          "text": [
+            "Put a Railway Station Bed directly under a level rail. Use its side with an empty hand to name the stop and set boarding time. A moving locomotive stops here from either direction. Give it a straight approach.",
+            "The default is ten seconds, then automatic departure. A parked engine still needs a driver. Set boarding to signal only for a through line. Power the bed to hold traffic."
+          ]
+        },
+        {
+          "title": "Set departures",
+          "icon": "jugcraft:railway_board",
+          "text": [
+            "Choose a service interval and the first departure by quarter hour. Trains wait for boarding to finish and the next matching world time. With a frozen sky, use on demand.",
+            "Put a board or signal one to four blocks directly north, east, south or west of the bed, at rail height or one block higher. Keep the nearest stop unambiguous. Use either to read or edit the schedule."
+          ]
+        },
+        {
+          "title": "Read the platform",
+          "icon": "jugcraft:railway_signal",
+          "text": [
+            "Dark means there is no usable connection. Green means clear, amber means boarding and red means hold. These show the local stop only. Leave room between trains.",
+            "The wall clock follows world time in quarter hours. Use it for the exact railway time. Set a matching clock over each platform."
+          ]
+        },
+        {
+          "title": "Move goods",
+          "icon": "jugcraft:railway_loader",
+          "text": [
+            "Crouch and use either freight machine on a cargo wagon to allow automatic transfers. Repeat to turn them off. Align the stopped wagon two blocks in front of the machine. Place the machine at rail height or one higher.",
+            "Put storage against the back. Green loads the wagon. Red unloads it. Allow a second per sixteen items and extra time for mixed goods. Power pauses the machine."
+          ]
+        },
+        {
+          "title": "Sort deliveries",
+          "icon": "jugcraft:railway_unloader",
+          "text": [
+            "Use an item on the machine to filter by item type. Crouch with an empty hand to clear. Check the setting with an empty hand. Leave room in the destination.",
+            "Position each machine for the wagon when the engine sits over the bed. Test with a few items before setting a timetable."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:railway_bench",
+              "label": "Connecting Station Bench"
+            },
+            {
+              "item": "jugcraft:railway_clock",
+              "label": "Brass Station Clock"
+            },
+            {
+              "item": "jugcraft:railway_cases",
+              "label": "Stacked Travel Cases"
+            },
+            {
+              "item": "jugcraft:railway_suitcase",
+              "label": "Leather Suitcase"
+            },
+            {
+              "item": "jugcraft:railway_hatbox",
+              "label": "Mint Hatbox"
+            },
+            {
+              "item": "jugcraft:railway_trolley",
+              "label": "Porter's Luggage Trolley"
+            },
+            {
+              "item": "jugcraft:railway_parcels",
+              "label": "Express Parcels"
+            },
+            {
+              "item": "jugcraft:railway_cap",
+              "label": "Stationmaster's Cap"
+            },
+            {
+              "item": "jugcraft:railway_tickets",
+              "label": "Ticket Roll and Punch"
+            },
+            {
+              "item": "jugcraft:railway_counter",
+              "label": "Ticket Counter"
+            },
+            {
+              "item": "jugcraft:railway_grille",
+              "label": "Brass Ticket Grille"
+            },
+            {
+              "item": "jugcraft:railway_scale",
+              "label": "Parcel Scale"
+            },
+            {
+              "item": "jugcraft:railway_news",
+              "label": "Station News Rack"
+            },
+            {
+              "item": "jugcraft:railway_sacks",
+              "label": "Railway Mail Sacks"
+            },
+            {
+              "item": "jugcraft:railway_postbox",
+              "label": "Scarlet Platform Postbox"
+            },
+            {
+              "item": "jugcraft:railway_desk_bell",
+              "label": "Railway Ticket Bell"
+            },
+            {
+              "item": "jugcraft:railway_column",
+              "label": "Platform Canopy Column"
+            },
+            {
+              "item": "jugcraft:railway_truss",
+              "label": "Platform Canopy Truss"
+            },
+            {
+              "item": "jugcraft:railway_roof",
+              "label": "Mint Standing Seam Canopy"
+            },
+            {
+              "item": "jugcraft:railway_lamp",
+              "label": "Platform Post Lamp"
+            },
+            {
+              "item": "jugcraft:railway_pendant",
+              "label": "Hanging Platform Lamp"
+            }
+          ]
+        },
+        {
+          "title": "Furnish a station",
+          "icon": "jugcraft:railway_bench",
+          "text": [
+            "Join benches facing the same way. Raise green columns under trusses and mint roofing. Mark the boarding side with yellow edging. Hang numbered signs and a pair of lamps above each exit.",
+            "Make a ticket window with a counter and grille. Give the parcels office a trolley, scales and mail sacks. Tickets, mail, luggage and posters are scenery."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:railway_edge",
+              "label": "Yellow Line Platform Edge"
+            },
+            {
+              "item": "jugcraft:railway_slate",
+              "label": "Platform Slate Setts"
+            },
+            {
+              "item": "jugcraft:railway_cream",
+              "label": "Clotted Cream Matchboard"
+            },
+            {
+              "item": "jugcraft:railway_green",
+              "label": "Station Green Matchboard"
+            },
+            {
+              "item": "jugcraft:railway_red",
+              "label": "Carriage Red Matchboard"
+            },
+            {
+              "item": "jugcraft:railway_sign_1",
+              "label": "Platform 1 Enamel Sign"
+            },
+            {
+              "item": "jugcraft:railway_sign_2",
+              "label": "Platform 2 Enamel Sign"
+            },
+            {
+              "item": "jugcraft:railway_sign_3",
+              "label": "Platform 3 Enamel Sign"
+            },
+            {
+              "item": "jugcraft:railway_sign_4",
+              "label": "Platform 4 Enamel Sign"
+            },
+            {
+              "item": "jugcraft:railway_sign_5",
+              "label": "Platform 5 Enamel Sign"
+            },
+            {
+              "item": "jugcraft:railway_sign_6",
+              "label": "Platform 6 Enamel Sign"
+            },
+            {
+              "item": "jugcraft:railway_sign_exit",
+              "label": "Exit Enamel Sign"
+            },
+            {
+              "item": "jugcraft:railway_sign_mail",
+              "label": "Mail Enamel Sign"
+            },
+            {
+              "item": "jugcraft:railway_sign_express",
+              "label": "Express Enamel Sign"
+            },
+            {
+              "item": "jugcraft:railway_sign_tickets",
+              "label": "Tickets Enamel Sign"
+            },
+            {
+              "item": "jugcraft:railway_sign_cafe",
+              "label": "Cafe Enamel Sign"
+            },
+            {
+              "item": "jugcraft:railway_sign_local",
+              "label": "Local Enamel Sign"
+            },
+            {
+              "item": "jugcraft:railway_poster_alpine",
+              "label": "Meridian Peaks Travel Poster"
+            },
+            {
+              "item": "jugcraft:railway_poster_hollow",
+              "label": "The Hollow Travel Poster"
+            },
+            {
+              "item": "jugcraft:railway_poster_harbor",
+              "label": "Harbor Crossing Travel Poster"
+            },
+            {
+              "item": "jugcraft:railway_poster_express",
+              "label": "Winter Express Travel Poster"
+            }
+          ]
+        },
+        {
+          "title": "Lay a broad curve",
+          "icon": "jugcraft:rail_bender",
+          "text": [
+            "Use a Rail Bender on the first support. North is up on the survey. Change the heading, turn and size until the gold start and both exits line up. A 5 by 5 bend uses nine ordinary rails. A 9 by 9 bend uses seventeen.",
+            "Provide solid support under the highlighted cells and leave them empty. Connect straight track at both ends. Leave clearance for the car bodies. Put stops on straight track.",
+            "Breaking a piece returns one rail. Repair from the original start with the same heading, size and turn. The bender fills only gaps. Jugcraft trains follow the smooth curve. Ordinary carts use the underlying rail directions."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Falling Stars",
+      "icon": "jugcraft:starfall_basin",
+      "pages": [
+        {
+          "title": "Catch a falling star",
+          "icon": "jugcraft:starfall_basin",
+          "text": [
+            "Combine a cauldron, spyglass, copper ingot and amethyst shard. Set the Starfall Basin outdoors in the Overworld. Leave air above it. Use it empty-handed to read the next eight nights. Select a stone or use the arrow keys.",
+            "Between 18:00 and 06:00 choose tonight and watch the fall. Look up over the bowl. Stay within nine blocks for five seconds. Snow and rain are fine. Friends can watch, then take their own turns. Nothing breaks on landing."
+          ]
+        },
+        {
+          "title": "Keep a collection",
+          "icon": "jugcraft:starfall_orrery",
+          "text": [
+            "Receive the night's specimen, four star iron and four sky glass. Echo Comet nights double both materials. Night Letters also name the shower. Everyone gets one catch per new world night, even across different basins.",
+            "Green marks record your own finds. Trading away a sample keeps the mark. Record all eight for a musical orrery. Use it to play the tune. Crouch and use it to check your album. Craft extras with a clock and a physical set."
+          ]
+        },
+        {
+          "title": "Use spare stones",
+          "icon": "jugcraft:starfall_dial",
+          "text": [
+            "Place samples as exhibits. Use a spare with paper for a print, calcite for eight moon mosaics, an iron nugget for four star iron or glass for four sky glass. These crafts spend the sample. Duplicate prints with paper.",
+            "Use the Shower Signal Dial to cycle to a night. Crouch to go back. It powers nearby redstone during that shower, even under a roof. Pair it with a lamp so you know when to visit the basin."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:starfall_sample_crown",
+              "label": "Sun Crown Specimen"
+            },
+            {
+              "item": "jugcraft:starfall_print_crown",
+              "label": "Sun Crown Observatory Print"
+            },
+            {
+              "item": "jugcraft:starfall_mosaic_crown",
+              "label": "Sun Crown Moon Mosaic"
+            },
+            {
+              "item": "jugcraft:starfall_sample_petal",
+              "label": "Rose Flurry Specimen"
+            },
+            {
+              "item": "jugcraft:starfall_print_petal",
+              "label": "Rose Flurry Observatory Print"
+            },
+            {
+              "item": "jugcraft:starfall_mosaic_petal",
+              "label": "Rose Flurry Moon Mosaic"
+            },
+            {
+              "item": "jugcraft:starfall_sample_sail",
+              "label": "Azure Sail Specimen"
+            },
+            {
+              "item": "jugcraft:starfall_print_sail",
+              "label": "Azure Sail Observatory Print"
+            },
+            {
+              "item": "jugcraft:starfall_mosaic_sail",
+              "label": "Azure Sail Moon Mosaic"
+            },
+            {
+              "item": "jugcraft:starfall_sample_pine",
+              "label": "Aurora Pines Specimen"
+            },
+            {
+              "item": "jugcraft:starfall_print_pine",
+              "label": "Aurora Pines Observatory Print"
+            },
+            {
+              "item": "jugcraft:starfall_mosaic_pine",
+              "label": "Aurora Pines Moon Mosaic"
+            },
+            {
+              "item": "jugcraft:starfall_sample_eclipse",
+              "label": "Violet Eclipse Specimen"
+            },
+            {
+              "item": "jugcraft:starfall_print_eclipse",
+              "label": "Violet Eclipse Observatory Print"
+            },
+            {
+              "item": "jugcraft:starfall_mosaic_eclipse",
+              "label": "Violet Eclipse Moon Mosaic"
+            },
+            {
+              "item": "jugcraft:starfall_sample_ember",
+              "label": "Ember Trail Specimen"
+            },
+            {
+              "item": "jugcraft:starfall_print_ember",
+              "label": "Ember Trail Observatory Print"
+            },
+            {
+              "item": "jugcraft:starfall_mosaic_ember",
+              "label": "Ember Trail Moon Mosaic"
+            },
+            {
+              "item": "jugcraft:starfall_sample_drift",
+              "label": "Silver Drift Specimen"
+            },
+            {
+              "item": "jugcraft:starfall_print_drift",
+              "label": "Silver Drift Observatory Print"
+            },
+            {
+              "item": "jugcraft:starfall_mosaic_drift",
+              "label": "Silver Drift Moon Mosaic"
+            },
+            {
+              "item": "jugcraft:starfall_sample_twin",
+              "label": "Twin Lanterns Specimen"
+            },
+            {
+              "item": "jugcraft:starfall_print_twin",
+              "label": "Twin Lanterns Observatory Print"
+            },
+            {
+              "item": "jugcraft:starfall_mosaic_twin",
+              "label": "Twin Lanterns Moon Mosaic"
+            }
+          ]
+        },
+        {
+          "title": "Fit out the museum",
+          "icon": "jugcraft:starfall_cabinet",
+          "text": [
+            "Try specimen drawers under the prints, plinths for stones and stools at a brass study table. Storage and seating work. The book, transit telescope and lens are displays. Each pendant and standing lantern lights the room."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:starfall_iron",
+              "label": "Star Iron Ingots"
+            },
+            {
+              "item": "jugcraft:starfall_glass",
+              "label": "Sky Glass Shards"
+            },
+            {
+              "item": "jugcraft:starfall_cabinet",
+              "label": "Astronomer's Specimen Drawers"
+            },
+            {
+              "item": "jugcraft:starfall_plinth",
+              "label": "Velvet Mineral Plinth"
+            },
+            {
+              "item": "jugcraft:starfall_table",
+              "label": "Brass Inlay Study Table"
+            },
+            {
+              "item": "jugcraft:starfall_stool",
+              "label": "Plum Observatory Stool"
+            },
+            {
+              "item": "jugcraft:starfall_loupe",
+              "label": "Mineralogist's Lens"
+            },
+            {
+              "item": "jugcraft:starfall_logbook",
+              "label": "Illustrated Meteor Journal"
+            },
+            {
+              "item": "jugcraft:starfall_scope",
+              "label": "Starfall Transit Telescope"
+            },
+            {
+              "item": "jugcraft:starfall_moon_lamp",
+              "label": "Lunar Halo Lamp"
+            },
+            {
+              "item": "jugcraft:starfall_chandelier",
+              "label": "Eight Nights Chandelier"
+            }
+          ]
+        },
+        {
+          "title": "Glaze the dome",
+          "icon": "jugcraft:starfall_glass_aurora",
+          "text": [
+            "Combine sky glass shards with ordinary glass and dye. Corners meet in stars. Two matching blocks give eight panes. Pane edges can meet diagonally. Each color has matching lights."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:starfall_glass_glacier",
+              "label": "Glacier Sky Glass"
+            },
+            {
+              "item": "jugcraft:starfall_glass_glacier_pane",
+              "label": "Glacier Sky Glass Pane"
+            },
+            {
+              "item": "jugcraft:starfall_lamp_glacier",
+              "label": "Glacier Star Lantern"
+            },
+            {
+              "item": "jugcraft:starfall_drop_glacier",
+              "label": "Glacier Pendant Star Lantern"
+            },
+            {
+              "item": "jugcraft:starfall_glass_rose",
+              "label": "Rose Sky Glass"
+            },
+            {
+              "item": "jugcraft:starfall_glass_rose_pane",
+              "label": "Rose Sky Glass Pane"
+            },
+            {
+              "item": "jugcraft:starfall_lamp_rose",
+              "label": "Rose Star Lantern"
+            },
+            {
+              "item": "jugcraft:starfall_drop_rose",
+              "label": "Rose Pendant Star Lantern"
+            },
+            {
+              "item": "jugcraft:starfall_glass_violet",
+              "label": "Violet Sky Glass"
+            },
+            {
+              "item": "jugcraft:starfall_glass_violet_pane",
+              "label": "Violet Sky Glass Pane"
+            },
+            {
+              "item": "jugcraft:starfall_lamp_violet",
+              "label": "Violet Star Lantern"
+            },
+            {
+              "item": "jugcraft:starfall_drop_violet",
+              "label": "Violet Pendant Star Lantern"
+            },
+            {
+              "item": "jugcraft:starfall_glass_honey",
+              "label": "Honey Sky Glass"
+            },
+            {
+              "item": "jugcraft:starfall_glass_honey_pane",
+              "label": "Honey Sky Glass Pane"
+            },
+            {
+              "item": "jugcraft:starfall_lamp_honey",
+              "label": "Honey Star Lantern"
+            },
+            {
+              "item": "jugcraft:starfall_drop_honey",
+              "label": "Honey Pendant Star Lantern"
+            },
+            {
+              "item": "jugcraft:starfall_glass_aurora",
+              "label": "Aurora Sky Glass"
+            },
+            {
+              "item": "jugcraft:starfall_glass_aurora_pane",
+              "label": "Aurora Sky Glass Pane"
+            },
+            {
+              "item": "jugcraft:starfall_lamp_aurora",
+              "label": "Aurora Star Lantern"
+            },
+            {
+              "item": "jugcraft:starfall_drop_aurora",
+              "label": "Aurora Pendant Star Lantern"
+            },
+            {
+              "item": "jugcraft:starfall_glass_pearl",
+              "label": "Pearl Sky Glass"
+            },
+            {
+              "item": "jugcraft:starfall_glass_pearl_pane",
+              "label": "Pearl Sky Glass Pane"
+            },
+            {
+              "item": "jugcraft:starfall_lamp_pearl",
+              "label": "Pearl Star Lantern"
+            },
+            {
+              "item": "jugcraft:starfall_drop_pearl",
+              "label": "Pearl Pendant Star Lantern"
+            }
+          ]
+        },
+        {
+          "title": "Build the gallery",
+          "icon": "jugcraft:starfall_ashlar",
+          "text": [
+            "Combine star iron with basalt, deepslate bricks, calcite or cyan terracotta. Each craft makes sixteen building blocks. Add matching stairs and slabs, moon mosaics and columns with gilded capitals."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:starfall_basalt",
+              "label": "Night Basalt"
+            },
+            {
+              "item": "jugcraft:starfall_basalt_slab",
+              "label": "Night Basalt Slab"
+            },
+            {
+              "item": "jugcraft:starfall_basalt_stairs",
+              "label": "Night Basalt Stairs"
+            },
+            {
+              "item": "jugcraft:starfall_ashlar",
+              "label": "Star Iron Ashlar"
+            },
+            {
+              "item": "jugcraft:starfall_ashlar_slab",
+              "label": "Star Iron Ashlar Slab"
+            },
+            {
+              "item": "jugcraft:starfall_ashlar_stairs",
+              "label": "Star Iron Ashlar Stairs"
+            },
+            {
+              "item": "jugcraft:starfall_ivory",
+              "label": "Moonstone Courses"
+            },
+            {
+              "item": "jugcraft:starfall_ivory_slab",
+              "label": "Moonstone Courses Slab"
+            },
+            {
+              "item": "jugcraft:starfall_ivory_stairs",
+              "label": "Moonstone Courses Stairs"
+            },
+            {
+              "item": "jugcraft:starfall_peacock",
+              "label": "Peacock Observatory Tile"
+            },
+            {
+              "item": "jugcraft:starfall_peacock_slab",
+              "label": "Peacock Observatory Tile Slab"
+            },
+            {
+              "item": "jugcraft:starfall_peacock_stairs",
+              "label": "Peacock Observatory Tile Stairs"
+            },
+            {
+              "item": "jugcraft:starfall_column_foot",
+              "label": "Astrarium Column Base"
+            },
+            {
+              "item": "jugcraft:starfall_column_shaft",
+              "label": "Astrarium Column Shaft"
+            },
+            {
+              "item": "jugcraft:starfall_column_head",
+              "label": "Astrarium Column Capital"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Castles of the Three Banners",
+      "icon": "jugcraft:citadel_griffin",
+      "pages": [
+        {
+          "title": "Lay the curtain wall",
+          "icon": "jugcraft:citadel_merlon",
+          "text": [
+            "Start a tower seven blocks across. Leave a five-block room inside. Mix short runs of flint into grey ashlar. Put the narrow windows at eye height and leave the corners solid.",
+            "Use a stonecutter for stairs, double yields of slabs and matching walls. Cap every other block with a merlon. Set corbels below a projecting wall walk."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:citadel_ashlar",
+              "label": "Highkeep Ashlar"
+            },
+            {
+              "item": "jugcraft:citadel_honey",
+              "label": "Abbey Limestone"
+            },
+            {
+              "item": "jugcraft:citadel_basalt",
+              "label": "Storm Basalt"
+            },
+            {
+              "item": "jugcraft:citadel_flint",
+              "label": "Mortared Flint"
+            },
+            {
+              "item": "jugcraft:citadel_merlon",
+              "label": "Capped Battlement"
+            },
+            {
+              "item": "jugcraft:citadel_corbel",
+              "label": "Abbey Corbel"
+            },
+            {
+              "item": "jugcraft:citadel_slit",
+              "label": "Splayed Castle Window"
+            },
+            {
+              "item": "jugcraft:citadel_rose",
+              "label": "Abbey Rose Window"
+            },
+            {
+              "item": "jugcraft:citadel_oriel",
+              "label": "Projecting Oriel Window"
+            }
+          ]
+        },
+        {
+          "title": "Build the gatehouse",
+          "icon": "jugcraft:citadel_gate",
+          "text": [
+            "Face the courtyard. Stand the columns three clear blocks apart. At least three blocks above the path, set the left arch, keystone and right arch across that gap while looking at the entrance.",
+            "Place one two-high portcullis per lane. Use one to lift up to sixteen adjoining unpowered sections. Touch the rail overhead to lower it. For synchronized gates, run redstone to every section. Ring the bell by hand."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:citadel_foot",
+              "label": "Abbey Column Foot"
+            },
+            {
+              "item": "jugcraft:citadel_shaft",
+              "label": "Abbey Column Shaft"
+            },
+            {
+              "item": "jugcraft:citadel_crown",
+              "label": "Abbey Column Crown"
+            },
+            {
+              "item": "jugcraft:citadel_arch_left",
+              "label": "Gate Arch \u00b7 Left"
+            },
+            {
+              "item": "jugcraft:citadel_key",
+              "label": "Gilt Arch Keystone"
+            },
+            {
+              "item": "jugcraft:citadel_arch_right",
+              "label": "Gate Arch \u00b7 Right"
+            },
+            {
+              "item": "jugcraft:citadel_gate",
+              "label": "Lifting Portcullis"
+            },
+            {
+              "item": "jugcraft:citadel_bell",
+              "label": "Belfry Bell"
+            },
+            {
+              "item": "jugcraft:citadel_griffin",
+              "label": "Gilded Gate Griffin"
+            },
+            {
+              "item": "jugcraft:citadel_hound",
+              "label": "Limestone Courtyard Hound"
+            }
+          ]
+        },
+        {
+          "title": "Roof and upper rooms",
+          "icon": "jugcraft:citadel_spire",
+          "text": [
+            "Build a lighter timber floor above the masonry. Run stair courses up both sides of an odd-width roof and aim the ridge pieces along the peak. Finish the tower with a gilt finial."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:citadel_stud",
+              "label": "Oak and Lime Studwork"
+            },
+            {
+              "item": "jugcraft:citadel_cross",
+              "label": "Crossed Oak and Lime"
+            },
+            {
+              "item": "jugcraft:citadel_slate",
+              "label": "Blue Tower Shingles"
+            },
+            {
+              "item": "jugcraft:citadel_slate_ridge",
+              "label": "Blue Tower Ridge"
+            },
+            {
+              "item": "jugcraft:citadel_pantile",
+              "label": "Wine Tower Pantiles"
+            },
+            {
+              "item": "jugcraft:citadel_pantile_ridge",
+              "label": "Wine Tower Ridge"
+            },
+            {
+              "item": "jugcraft:citadel_spire",
+              "label": "Gilded Spire Finial"
+            }
+          ]
+        },
+        {
+          "title": "Choose a house",
+          "icon": "jugcraft:citadel_swan_banner",
+          "text": [
+            "The Hart wears claret, the Swan wears blue and the Sun wears sea green. Stack matching standards vertically to hang one long banner. Match it to the lancets. Lay carpets down the aisle and hang pennons beneath the beam."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:citadel_stag_banner",
+              "label": "Hart Wall Standard"
+            },
+            {
+              "item": "jugcraft:citadel_stag_runner",
+              "label": "Hart Carpet"
+            },
+            {
+              "item": "jugcraft:citadel_stag_glass",
+              "label": "Hart Lancet"
+            },
+            {
+              "item": "jugcraft:citadel_stag_pennon",
+              "label": "Hart Hanging Pennon"
+            },
+            {
+              "item": "jugcraft:citadel_swan_banner",
+              "label": "Swan Wall Standard"
+            },
+            {
+              "item": "jugcraft:citadel_swan_runner",
+              "label": "Swan Carpet"
+            },
+            {
+              "item": "jugcraft:citadel_swan_glass",
+              "label": "Swan Lancet"
+            },
+            {
+              "item": "jugcraft:citadel_swan_pennon",
+              "label": "Swan Hanging Pennon"
+            },
+            {
+              "item": "jugcraft:citadel_sun_banner",
+              "label": "Sun Wall Standard"
+            },
+            {
+              "item": "jugcraft:citadel_sun_runner",
+              "label": "Sun Carpet"
+            },
+            {
+              "item": "jugcraft:citadel_sun_glass",
+              "label": "Sun Lancet"
+            },
+            {
+              "item": "jugcraft:citadel_sun_pennon",
+              "label": "Sun Hanging Pennon"
+            }
+          ]
+        },
+        {
+          "title": "Set the great hall",
+          "icon": "jugcraft:citadel_throne",
+          "text": [
+            "Place a crown directly above the matching throne, facing the same way. Use the seats with a free hand. Trestle tables join side by side. Set plates, bread and the roast on top as permanent decorations."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:citadel_throne",
+              "label": "Hart Throne"
+            },
+            {
+              "item": "jugcraft:citadel_crest",
+              "label": "Hart Throne Crown"
+            },
+            {
+              "item": "jugcraft:citadel_chair",
+              "label": "High Hall Chair"
+            },
+            {
+              "item": "jugcraft:citadel_bench",
+              "label": "Feasting Bench"
+            },
+            {
+              "item": "jugcraft:citadel_table",
+              "label": "Joining Trestle Table"
+            },
+            {
+              "item": "jugcraft:citadel_place",
+              "label": "Pewter Place Setting"
+            },
+            {
+              "item": "jugcraft:citadel_bread",
+              "label": "Bread Trencher"
+            },
+            {
+              "item": "jugcraft:citadel_roast",
+              "label": "Great Hall Roast"
+            },
+            {
+              "item": "jugcraft:citadel_goblets",
+              "label": "Pair of Gilt Goblets"
+            },
+            {
+              "item": "jugcraft:citadel_ewer",
+              "label": "Banquet Ewer"
+            },
+            {
+              "item": "jugcraft:citadel_candles",
+              "label": "Three Branch Candlestand"
+            },
+            {
+              "item": "jugcraft:citadel_sconce",
+              "label": "Abbey Candle Sconce"
+            },
+            {
+              "item": "jugcraft:citadel_chandelier",
+              "label": "Great Hall Chandelier"
+            },
+            {
+              "item": "jugcraft:citadel_brazier",
+              "label": "Watchfire Brazier"
+            },
+            {
+              "item": "jugcraft:citadel_hearth",
+              "label": "Carved Abbey Hearth"
+            }
+          ]
+        },
+        {
+          "title": "Furnish the gallery",
+          "icon": "jugcraft:citadel_harp",
+          "text": [
+            "Store possessions in a coffer. Touch the strings of the harp or lute from left to right for higher notes. Set the manuscript on a desk. Frame a quiet wall with a map and scrolls, or arrange a weaving room around the tapestry."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:citadel_desk",
+              "label": "Illuminator's Desk"
+            },
+            {
+              "item": "jugcraft:citadel_book",
+              "label": "Illuminated Book of the Hart"
+            },
+            {
+              "item": "jugcraft:citadel_scrolls",
+              "label": "Chancery Scroll Rack"
+            },
+            {
+              "item": "jugcraft:citadel_shrine",
+              "label": "Abbey Reliquary"
+            },
+            {
+              "item": "jugcraft:citadel_coffer",
+              "label": "Banded Dowry Coffer"
+            },
+            {
+              "item": "jugcraft:citadel_lute",
+              "label": "Minstrel's Lute"
+            },
+            {
+              "item": "jugcraft:citadel_harp",
+              "label": "Minstrel's Harp"
+            },
+            {
+              "item": "jugcraft:citadel_loom",
+              "label": "Tapestry Frame"
+            },
+            {
+              "item": "jugcraft:citadel_wheel",
+              "label": "Abbey Spinning Wheel"
+            },
+            {
+              "item": "jugcraft:citadel_chess",
+              "label": "Hall Chessboard"
+            },
+            {
+              "item": "jugcraft:citadel_map",
+              "label": "Map of the Three Keeps"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Millworks and Factory Building",
+      "icon": "jugcraft:millworks_column",
+      "pages": [
+        {
+          "title": "Set out a mill",
+          "icon": "jugcraft:millworks_kiln",
+          "text": [
+            "Space brick piers four blocks apart, leaving three clear blocks for a window or arch. Use clinker for the damp course, red brick up to the sill and buff brick above. Glazed brick makes a washable looking interior.",
+            "Every main material has stairs, slabs and a wall. Cut them on a stonecutter or use ordinary crafting patterns."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:millworks_granite",
+              "label": "Mill Granite Setts"
+            },
+            {
+              "item": "jugcraft:millworks_greenstone",
+              "label": "Mill Greenstone"
+            },
+            {
+              "item": "jugcraft:millworks_gneiss",
+              "label": "Quarry Gneiss"
+            },
+            {
+              "item": "jugcraft:millworks_chalkstone",
+              "label": "Quarry White Ashlar"
+            },
+            {
+              "item": "jugcraft:millworks_kiln",
+              "label": "Kiln Red Brick"
+            },
+            {
+              "item": "jugcraft:millworks_buff",
+              "label": "Buff Mill Brick"
+            },
+            {
+              "item": "jugcraft:millworks_clinker",
+              "label": "Black Clinker Brick"
+            },
+            {
+              "item": "jugcraft:millworks_ivory",
+              "label": "Ivory Glazed Brick"
+            },
+            {
+              "item": "jugcraft:millworks_jade",
+              "label": "Bottle Green Glazed Brick"
+            }
+          ]
+        },
+        {
+          "title": "Cast the foundations",
+          "icon": "jugcraft:millworks_board_cast",
+          "text": [
+            "Use existing cement and concrete for new finishes. Stand a cast column between a footing and a capital. Spring brick arches from the piers with a crown in the centre. Face all three the same way."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:millworks_board_cast",
+              "label": "Board Formed Cement"
+            },
+            {
+              "item": "jugcraft:millworks_tie_cast",
+              "label": "Tie Hole Concrete"
+            },
+            {
+              "item": "jugcraft:millworks_aggregate",
+              "label": "Exposed Aggregate"
+            },
+            {
+              "item": "jugcraft:millworks_fluted",
+              "label": "Fluted Precast Cement"
+            },
+            {
+              "item": "jugcraft:millworks_paving",
+              "label": "Yard Concrete Pavers"
+            },
+            {
+              "item": "jugcraft:millworks_base",
+              "label": "Cast Concrete Footing"
+            },
+            {
+              "item": "jugcraft:millworks_post",
+              "label": "Cast Concrete Column"
+            },
+            {
+              "item": "jugcraft:millworks_cap",
+              "label": "Cast Concrete Capital"
+            },
+            {
+              "item": "jugcraft:millworks_pier",
+              "label": "Mill Brick Pier"
+            },
+            {
+              "item": "jugcraft:millworks_arch_left",
+              "label": "Mill Arch \u00b7 Left Spring"
+            },
+            {
+              "item": "jugcraft:millworks_arch_centre",
+              "label": "Mill Arch \u00b7 Crown"
+            },
+            {
+              "item": "jugcraft:millworks_arch_right",
+              "label": "Mill Arch \u00b7 Right Spring"
+            },
+            {
+              "item": "jugcraft:millworks_cornice",
+              "label": "Dentil Brick Cornice"
+            }
+          ]
+        },
+        {
+          "title": "Raise the steel frame",
+          "icon": "jugcraft:millworks_truss",
+          "text": [
+            "Start each column on a bolted shoe. Rotate the I beams to span between columns. Combine rising and falling braces below the roof. The frame is architectural and needs no power."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:millworks_plate",
+              "label": "Riveted Boiler Plate"
+            },
+            {
+              "item": "jugcraft:millworks_tread",
+              "label": "Steel Diamond Tread"
+            },
+            {
+              "item": "jugcraft:millworks_siding",
+              "label": "Corrugated Steel"
+            },
+            {
+              "item": "jugcraft:millworks_oxide",
+              "label": "Oxide Primer Steel"
+            },
+            {
+              "item": "jugcraft:millworks_column",
+              "label": "Steel H Column"
+            },
+            {
+              "item": "jugcraft:millworks_beam",
+              "label": "Steel I Beam"
+            },
+            {
+              "item": "jugcraft:millworks_shoe",
+              "label": "Bolted Column Shoe"
+            },
+            {
+              "item": "jugcraft:millworks_truss",
+              "label": "Cross Braced Truss"
+            },
+            {
+              "item": "jugcraft:millworks_rising",
+              "label": "Rising Steel Truss"
+            },
+            {
+              "item": "jugcraft:millworks_falling",
+              "label": "Falling Steel Truss"
+            },
+            {
+              "item": "jugcraft:millworks_left_knee",
+              "label": "Left Beam Bracket"
+            },
+            {
+              "item": "jugcraft:millworks_right_knee",
+              "label": "Right Beam Bracket"
+            }
+          ]
+        },
+        {
+          "title": "Glaze and roof",
+          "icon": "jugcraft:millworks_verdigris",
+          "text": [
+            "Place matching sashes facing the same way. Thick outside frames disappear along shared edges. Mix in a tilted vent, a grille or a row of sawtooth roof pieces for the high wall. Ventilation and guttering are decorative."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:millworks_sash",
+              "label": "Iron Factory Sash"
+            },
+            {
+              "item": "jugcraft:millworks_verdigris",
+              "label": "Green Factory Sash"
+            },
+            {
+              "item": "jugcraft:millworks_cream",
+              "label": "Cream Factory Sash"
+            },
+            {
+              "item": "jugcraft:millworks_transom",
+              "label": "Tilted Clerestory"
+            },
+            {
+              "item": "jugcraft:millworks_vent",
+              "label": "Steel Louver"
+            },
+            {
+              "item": "jugcraft:millworks_extractor",
+              "label": "Extractor Grille"
+            },
+            {
+              "item": "jugcraft:millworks_saw",
+              "label": "Sawtooth Roof Monitor"
+            },
+            {
+              "item": "jugcraft:millworks_gutter",
+              "label": "Steel Rain Gutter"
+            },
+            {
+              "item": "jugcraft:millworks_wall_light",
+              "label": "Caged Wall Light"
+            },
+            {
+              "item": "jugcraft:millworks_drop_light",
+              "label": "Enamel Pendant Light"
+            }
+          ]
+        },
+        {
+          "title": "Open a loading bay",
+          "icon": "jugcraft:millworks_shutter",
+          "text": [
+            "Leave solid flooring under the opening. Attach a roller shutter at the top of each empty column, up to sixteen high. Use by hand to open adjoining columns facing the same way. Run power to each column for automatic operation.",
+            "Break the top to recover the shutter. Add safety rails on the catwalk and service ladders against a solid wall."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:millworks_shutter",
+              "label": "Steel Roller Shutter"
+            },
+            {
+              "item": "jugcraft:millworks_deck",
+              "label": "Open Steel Catwalk"
+            },
+            {
+              "item": "jugcraft:millworks_rail",
+              "label": "Yellow Safety Rail"
+            },
+            {
+              "item": "jugcraft:millworks_ladder",
+              "label": "Service Ladder"
+            },
+            {
+              "item": "jugcraft:millworks_bollard",
+              "label": "Hazard Bollard"
+            },
+            {
+              "item": "jugcraft:millworks_left_stripe",
+              "label": "Left Hazard Stripe"
+            },
+            {
+              "item": "jugcraft:millworks_right_stripe",
+              "label": "Right Hazard Stripe"
+            },
+            {
+              "item": "jugcraft:millworks_drain",
+              "label": "Channel Drain"
+            }
+          ]
+        },
+        {
+          "title": "Read a production line",
+          "icon": "jugcraft:millworks_energy_meter",
+          "text": [
+            "Place meters facing out from a machine port, tank or container. A dash means no readable connection. Use a dial for details. A comparator reads fullness from zero to fifteen.",
+            "Wire the comparator to a shift beacon for a light, or to a shift bell for a single ring when power comes on. The meters never transfer contents."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:millworks_energy_meter",
+              "label": "Analog Energy Meter"
+            },
+            {
+              "item": "jugcraft:millworks_tank_meter",
+              "label": "Analog Fluid Meter"
+            },
+            {
+              "item": "jugcraft:millworks_stock_meter",
+              "label": "Analog Stock Meter"
+            },
+            {
+              "item": "jugcraft:millworks_red_beacon",
+              "label": "Red Shift Beacon"
+            },
+            {
+              "item": "jugcraft:millworks_amber_beacon",
+              "label": "Amber Shift Beacon"
+            },
+            {
+              "item": "jugcraft:millworks_green_beacon",
+              "label": "Green Shift Beacon"
+            },
+            {
+              "item": "jugcraft:millworks_shift",
+              "label": "Shift Bell"
+            }
+          ]
+        },
+        {
+          "title": "Fit out the shop",
+          "icon": "jugcraft:millworks_bench",
+          "text": [
+            "Lockers and parts drawers hold items. Join benches side by side. The drawings, clipboard and cable drum are scenery. Use the time clock to read the Overworld workday."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:millworks_locker",
+              "label": "Bottle Green Lockers"
+            },
+            {
+              "item": "jugcraft:millworks_cabinet",
+              "label": "Steel Parts Drawers"
+            },
+            {
+              "item": "jugcraft:millworks_bench",
+              "label": "Joining Workshop Bench"
+            },
+            {
+              "item": "jugcraft:millworks_drawing",
+              "label": "Mill Roof Drawings"
+            },
+            {
+              "item": "jugcraft:millworks_clock",
+              "label": "Factory Time Clock"
+            },
+            {
+              "item": "jugcraft:millworks_clipboard",
+              "label": "Inspection Clipboard"
+            },
+            {
+              "item": "jugcraft:millworks_spool",
+              "label": "Copper Cable Drum"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Pattern Shop",
+      "icon": "jugcraft:patternshop_rack",
+      "pages": [
+        {
+          "title": "Fit a casting floor",
+          "icon": "jugcraft:patternshop_firebrick",
+          "text": [
+            "Lay a blue engineering brick base and a honey firebrick working floor. Both come in slabs, stairs and walls. Turn the thin boundary stripe across an aisle. Mount the hood over a work bay. Stack flues above it or turn an elbow into a horizontal run. Aim high on a side to bend up, low to bend down. Craft either straight flue alone to turn it. These fittings are scenery."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:patternshop_firebrick",
+              "label": "Honey Firebrick"
+            },
+            {
+              "item": "jugcraft:patternshop_engineer",
+              "label": "Blue Engineering Brick"
+            },
+            {
+              "item": "jugcraft:patternshop_line",
+              "label": "Foundry Floor Boundary"
+            },
+            {
+              "item": "jugcraft:patternshop_hood",
+              "label": "Foundry Extraction Hood"
+            },
+            {
+              "item": "jugcraft:patternshop_duct",
+              "label": "Vertical Flue"
+            },
+            {
+              "item": "jugcraft:patternshop_elbow",
+              "label": "Flue Elbow"
+            },
+            {
+              "item": "jugcraft:patternshop_cross",
+              "label": "Horizontal Flue"
+            },
+            {
+              "item": "jugcraft:patternshop_cap",
+              "label": "Rain Cap"
+            },
+            {
+              "item": "jugcraft:patternshop_fan",
+              "label": "Caged Vent Cover"
+            }
+          ]
+        },
+        {
+          "title": "Keep the tools to hand",
+          "icon": "jugcraft:patternshop_rack",
+          "text": [
+            "Put your actual moulds and dies on the six-place shelf. Use a held item to display one. Aim with an empty hand to take it back. A comparator reads occupancy. Keep extra stock in the cupboard.",
+            "Dress the casting floor with a red pattern, packed sand, ladles, cooling stock and a slag tub. The displayed billets and patterns are fixed scenery. Make working parts at the bench, casting basin and press."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:patternshop_rack",
+              "label": "Pattern Tool Shelf"
+            },
+            {
+              "item": "jugcraft:patternshop_locker",
+              "label": "Vented Tool Cupboard"
+            },
+            {
+              "item": "jugcraft:patternshop_bench",
+              "label": "Patternmaker\u2019s Bench"
+            },
+            {
+              "item": "jugcraft:patternshop_sand",
+              "label": "Moulding Sand Bin"
+            },
+            {
+              "item": "jugcraft:patternshop_flask",
+              "label": "Packed Beam Casting Box"
+            },
+            {
+              "item": "jugcraft:patternshop_gear",
+              "label": "Red Gear Pattern Board"
+            },
+            {
+              "item": "jugcraft:patternshop_slag",
+              "label": "Foundry Slag Tub"
+            },
+            {
+              "item": "jugcraft:patternshop_ladle",
+              "label": "Two-hand Pouring Ladle"
+            },
+            {
+              "item": "jugcraft:patternshop_cart",
+              "label": "Ladle Transfer Cart"
+            },
+            {
+              "item": "jugcraft:patternshop_pallet",
+              "label": "Bundled Billet Display"
+            },
+            {
+              "item": "jugcraft:patternshop_cooling",
+              "label": "Red-hot Cooling Stand"
+            }
+          ]
+        },
+        {
+          "title": "Hang the hoist",
+          "icon": "jugcraft:patternshop_trolley",
+          "text": [
+            "Face the same way while placing a row of runway pieces. Hang the trolley below one rail. Extend it with drop chain and finish with a hook or suspended ladle. Leave two clear blocks over walking routes. Roller tables also join side by side. The crane and rollers are displays."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:patternshop_rail",
+              "label": "Joining Crane Runway"
+            },
+            {
+              "item": "jugcraft:patternshop_trolley",
+              "label": "Overhead Hoist Trolley"
+            },
+            {
+              "item": "jugcraft:patternshop_chain",
+              "label": "Hoist Drop Chain"
+            },
+            {
+              "item": "jugcraft:patternshop_hook",
+              "label": "Striped Hoist Hook"
+            },
+            {
+              "item": "jugcraft:patternshop_sling",
+              "label": "Suspended Ladle"
+            },
+            {
+              "item": "jugcraft:patternshop_roller",
+              "label": "Joining Roller Table"
+            },
+            {
+              "item": "jugcraft:patternshop_lamp",
+              "label": "Caged Inspection Light"
+            }
+          ]
+        },
+        {
+          "title": "Open the shift office",
+          "icon": "jugcraft:patternshop_clock",
+          "text": [
+            "Put the tickets, gloves and bay number near the entrance. Use an empty hand to ring the shift bell. Sit at the drawing desk on a stool. Use the Starter workshop chapter for the actual steel jobs."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:patternshop_clock",
+              "label": "Shift Ticket Board"
+            },
+            {
+              "item": "jugcraft:patternshop_coat",
+              "label": "Apron and Foundry Gloves"
+            },
+            {
+              "item": "jugcraft:patternshop_bay",
+              "label": "Enamel Bay Number 04"
+            },
+            {
+              "item": "jugcraft:patternshop_plan",
+              "label": "Press Drawing Board"
+            },
+            {
+              "item": "jugcraft:patternshop_desk",
+              "label": "Drawing Office Desk"
+            },
+            {
+              "item": "jugcraft:patternshop_stool",
+              "label": "Patternmaker\u2019s Stool"
+            },
+            {
+              "item": "jugcraft:patternshop_bell",
+              "label": "Brass Shift Bell"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Sunline Works",
+      "icon": "jugcraft:sunline_wings",
+      "pages": [
+        {
+          "title": "Build a daylight hall",
+          "icon": "jugcraft:sunline_skin",
+          "text": [
+            "Craft four skins from one aluminum plate and smooth stone. Dye four together for matching finishes. Cut each into stairs and slabs. Use a magnesium alloy plate and bars for roof trusses.",
+            "Start with piers six blocks apart. Face the front to run a truss left to right. Turn around to reverse a knee brace. Use tie beams across the other axis."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:sunline_skin",
+              "label": "Satin Aluminum Skin"
+            },
+            {
+              "item": "jugcraft:sunline_milk",
+              "label": "Porcelain White Aluminum"
+            },
+            {
+              "item": "jugcraft:sunline_lagoon",
+              "label": "Lagoon Aluminum"
+            },
+            {
+              "item": "jugcraft:sunline_graphite",
+              "label": "Graphite Ribbed Aluminum"
+            },
+            {
+              "item": "jugcraft:sunline_pier",
+              "label": "Fluted Aluminum Pier"
+            },
+            {
+              "item": "jugcraft:sunline_truss",
+              "label": "Aluminum Roof Truss"
+            },
+            {
+              "item": "jugcraft:sunline_tie",
+              "label": "Aluminum Tie Beam"
+            },
+            {
+              "item": "jugcraft:sunline_brace",
+              "label": "Aluminum Knee Brace"
+            }
+          ]
+        },
+        {
+          "title": "Let in light",
+          "icon": "jugcraft:sunline_view",
+          "text": [
+            "Stack picture windows into a large clear opening. Matching edges disappear even if you work from opposite sides. Switch to reeded glass for a divider. Roof lights join in both directions and sit flush with the roof above.",
+            "Try an empty hand or a redstone signal on the sliding transom. Its glass pulls up under the header. Pair glass doors like ordinary doors. The return grille is fixed."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:sunline_view",
+              "label": "Sunline Picture Window"
+            },
+            {
+              "item": "jugcraft:sunline_bend",
+              "label": "Corner Picture Window"
+            },
+            {
+              "item": "jugcraft:sunline_reed",
+              "label": "Sunline Reeded Window"
+            },
+            {
+              "item": "jugcraft:sunline_roof",
+              "label": "Sunline Skylight"
+            },
+            {
+              "item": "jugcraft:sunline_wire",
+              "label": "Sunline Wired Skylight"
+            },
+            {
+              "item": "jugcraft:sunline_vent",
+              "label": "Sliding Transom"
+            },
+            {
+              "item": "jugcraft:sunline_door",
+              "label": "Sunline Glass Door"
+            },
+            {
+              "item": "jugcraft:sunline_louver",
+              "label": "Aluminum Return Grille"
+            },
+            {
+              "item": "jugcraft:sunline_sill",
+              "label": "Aluminum Drip Sill"
+            }
+          ]
+        },
+        {
+          "title": "Round the street corner",
+          "icon": "jugcraft:sunline_tip",
+          "text": [
+            "Stand outside facing the front. Run the speed stripe to the left corner. Place a rounded stripe facing you there. For a right corner, place from the right side. Corner picture windows turn the same way. Repeat with canopy ends over the entrance.",
+            "Shade upper windows with fins or louvers. Use strip lights inside, sconces beside the door and a stack of amber lenses at the highest point."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:sunline_stripe",
+              "label": "Speed Stripe"
+            },
+            {
+              "item": "jugcraft:sunline_arc",
+              "label": "Rounded Speed Stripe"
+            },
+            {
+              "item": "jugcraft:sunline_porch",
+              "label": "Lit Entrance Canopy"
+            },
+            {
+              "item": "jugcraft:sunline_tip",
+              "label": "Rounded Canopy End"
+            },
+            {
+              "item": "jugcraft:sunline_shade",
+              "label": "Louvered Sunshade"
+            },
+            {
+              "item": "jugcraft:sunline_fin",
+              "label": "Vertical Sun Fin"
+            },
+            {
+              "item": "jugcraft:sunline_lamp",
+              "label": "Sunline Wall Sconce"
+            },
+            {
+              "item": "jugcraft:sunline_strip",
+              "label": "Recessed Light Strip"
+            },
+            {
+              "item": "jugcraft:sunline_tube",
+              "label": "Vertical Marquee Light"
+            },
+            {
+              "item": "jugcraft:sunline_tower",
+              "label": "Amber Tower Lens"
+            },
+            {
+              "item": "jugcraft:sunline_wings",
+              "label": "Winged Sunrise Emblem"
+            }
+          ]
+        },
+        {
+          "title": "Number the bays",
+          "icon": "jugcraft:sunline_number",
+          "text": [
+            "Use an empty hand to advance the lit number from 01 through 12. Crouch to go backwards. A comparator reads the displayed number, even after you leave. Power a lane signal to change its stop bar to a bright arrow.",
+            "Use the clock to read the actual shift time. Its painted hands stay fixed. Sit on a waiting chair and store shipments in file drawers. The timetable and counter are decorations."
+          ],
+          "steps": [
+            {
+              "item": "jugcraft:sunline_number",
+              "label": "Illuminated Bay Selector"
+            },
+            {
+              "item": "jugcraft:sunline_lane",
+              "label": "Lane Signal"
+            },
+            {
+              "item": "jugcraft:sunline_clock",
+              "label": "Sunline Shift Clock"
+            },
+            {
+              "item": "jugcraft:sunline_counter",
+              "label": "Dispatch Counter"
+            },
+            {
+              "item": "jugcraft:sunline_chair",
+              "label": "Oxblood Waiting Chair"
+            },
+            {
+              "item": "jugcraft:sunline_cabinet",
+              "label": "Dispatch File Drawers"
+            },
+            {
+              "item": "jugcraft:sunline_board",
+              "label": "Dispatch Timetable"
+            },
+            {
+              "item": "jugcraft:sunline_planter",
+              "label": "Enameled Flower Box"
+            }
           ]
         }
       ]

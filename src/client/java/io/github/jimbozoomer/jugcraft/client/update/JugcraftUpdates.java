@@ -27,20 +27,43 @@ public final class JugcraftUpdates {
     private static Path root;
     private static UpdateManifest installed,next;
     private static byte[] baseline,nextBytes;
-    private static boolean checked,offered;
-    private static volatile boolean showOffer;
+    private static boolean checked;
+    private static final MenuOffer MENU = new MenuOffer();
+
+    /** One automatic offer per session. The title button can reopen the same download at any time. */
+    public static final class MenuOffer {
+        private boolean opened;
+        private volatile boolean pending;
+
+        public void announce() { pending=true; }
+
+        public void addButton(Minecraft client, TitleScreen title) {
+            Screens.getWidgets(title).add(Button.builder(Component.literal("JUGCRAFT Updates"),b->open(client,title))
+                    .bounds(6,6,126,20).build());
+        }
+
+        public void showIfReady(Minecraft client) {
+            if (pending && !opened && client.level==null && client.gui.screen() instanceof TitleScreen title)
+                open(client,title);
+        }
+
+        private void open(Minecraft client,TitleScreen title) {
+            opened=true;
+            pending=false;
+            client.gui.setScreen(new UpdateScreen(title));
+        }
+    }
     private JugcraftUpdates() {}
     public static void register() {
         var loader=FabricLoader.getInstance(); root=loader.getGameDir().toAbsolutePath().normalize();
         if(loader.isDevelopmentEnvironment()||!Files.isRegularFile(root.resolve(UpdateApplier.BASELINE))) return;
         ScreenEvents.AFTER_INIT.register((client,screen,w,h)->{
-            if(screen instanceof TitleScreen) Screens.getWidgets(screen).add(Button.builder(Component.literal("JUGCRAFT Updates"),b->{offered=true;showOffer=false;client.gui.setScreen(new UpdateScreen(screen));})
-                .bounds(6,6,126,20).build());
+            if(screen instanceof TitleScreen title) MENU.addButton(client,title);
         });
         ClientTickEvents.END_CLIENT_TICK.register(client->{
             if(client.level!=null||!(client.gui.screen() instanceof TitleScreen)) return;
             if(!checked) {checked=true;check();}
-            if(showOffer&&!offered) {offered=true;showOffer=false;client.gui.setScreen(new UpdateScreen(client.gui.screen()));}
+            MENU.showIfReady(client);
         });
     }
     private static void fail(Exception e) {
@@ -71,7 +94,7 @@ public final class JugcraftUpdates {
                 if(UpdateManifest.compare(latest,current)<=0) {message=latest.equals(current)?"You're up to date.":"This instance is newer than the public channel.";state=State.CURRENT;return;}
                 String previous="";Path result=root.resolve(UpdateApplier.WORK).resolve("result.txt");UpdateApplier.safe(result);
                 if(Files.isRegularFile(result)&&Files.size(result)<8192){String text=Files.readString(result);if(text.startsWith("Update failed:"))previous=text+" Retry the download. ";}
-                message=previous+"A new version is ready. Download it when you're ready."; state=State.AVAILABLE;showOffer=true;
+                message=previous+"Download now. You choose when to close Minecraft and install the update."; state=State.AVAILABLE;MENU.announce();
             } catch(Exception e) {fail(e);}
         });
     }
@@ -94,7 +117,7 @@ public final class JugcraftUpdates {
     }
     public static synchronized void download() {
         if(state!=State.AVAILABLE)return;
-        state=State.DOWNLOADING;progress=0;
+        message="Checking the installed files...";progress=0;state=State.DOWNLOADING;
         WORKER.submit(()->{
             try {
                 Path work=root.resolve(UpdateApplier.WORK);UpdateApplier.safe(work);Files.createDirectories(work);
@@ -126,13 +149,13 @@ public final class JugcraftUpdates {
                 }
                 plan.setProperty("count",Integer.toString(count));UpdateApplier.atomic(work.resolve("next.json"),nextBytes);
                 UpdateApplier.write(work.resolve("downloaded.properties"),plan);
-                message="Download verified. Apply & quit, wait a moment, then press Play in Modrinth.";state=State.READY;
+                message="Apply & quit closes Minecraft to install the verified files. Your worlds and settings stay in place.";state=State.READY;
             }catch(Exception e){fail(e);}
         });
     }
     public static synchronized void applyAndQuit() {
         if(state!=State.READY||Minecraft.getInstance().level!=null)return;
-        state=State.APPLYING;message="Preparing to quit safely. Your settings and worlds will stay in place.";
+        message="Minecraft will close automatically. Leave Modrinth open while the update finishes.";state=State.APPLYING;
         WORKER.submit(()->{
             Path work=root.resolve(UpdateApplier.WORK);Process helper=null;
             try {
@@ -143,7 +166,9 @@ public final class JugcraftUpdates {
                     UpdateApplier.require(helper.isAlive()&&System.nanoTime()<deadline,"Updater could not start; Minecraft has stayed open");Thread.sleep(100);
                 }
                 UpdateApplier.require(Files.readString(work.resolve("ready.txt")).equals(Long.toString(helper.pid())),"Updater handshake failed");
-                Minecraft.getInstance().execute(()->Minecraft.getInstance().stop());
+                // Keep the final relaunch reminder on screen, even when the helper starts immediately.
+                Minecraft client=Minecraft.getInstance();
+                CompletableFuture.delayedExecutor(2,TimeUnit.SECONDS).execute(()->client.execute(client::stop));
             }catch(Exception e){if(helper!=null)helper.destroy();try{Files.deleteIfExists(work.resolve("plan.properties"));}catch(IOException ignored){}fail(e);}
         });
     }

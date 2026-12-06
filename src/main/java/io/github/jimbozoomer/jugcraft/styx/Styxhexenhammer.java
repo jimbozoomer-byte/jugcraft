@@ -86,7 +86,12 @@ public final class Styxhexenhammer extends PathfinderMob {
 	@Override protected InteractionResult mobInteract(Player player, InteractionHand hand) {
 		if (player instanceof ServerPlayer server && hand==InteractionHand.MAIN_HAND && distanceToSqr(player)<=36 && tickCount>=nextTalk) {
 			nextTalk=tickCount+20; getLookControl().setLookAt(player);
-			if(!giveCuttings(server)) says(server).forEach(server::sendSystemMessage);
+			if (server.isShiftKeyDown() && server.getMainHandItem().isEmpty()) {
+				GardenLesson.open(server);
+			} else {
+				if(!giveCuttings(server)) says(server).forEach(server::sendSystemMessage);
+				server.sendSystemMessage(Component.translatable("vesper.jugcraft.tip"));
+			}
 		}
 		return InteractionResult.SUCCESS;
 	}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:iron_chain",
+    "minecraft:copper_ingot",
+    "minecraft:gold_nugget",
+    "minecraft:iron_nugget"
+  ],
+  "result": {
+    "id": "jugcraft:oriel_balance",
+    "count": 1
+  }
+}

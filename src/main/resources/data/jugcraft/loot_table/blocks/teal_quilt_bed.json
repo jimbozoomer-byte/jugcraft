@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jugcraft:teal_quilt_bed",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "jugcraft:teal_quilt_bed",
+            "state": {
+              "part": "head"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "random_sequence": "jugcraft:blocks/teal_quilt_bed"
+}

@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "facing=north,up=false": {
+      "model": "jugcraft:block/patternshop_elbow",
+      "y": 0
+    },
+    "facing=east,up=false": {
+      "model": "jugcraft:block/patternshop_elbow",
+      "y": 90
+    },
+    "facing=south,up=false": {
+      "model": "jugcraft:block/patternshop_elbow",
+      "y": 180
+    },
+    "facing=west,up=false": {
+      "model": "jugcraft:block/patternshop_elbow",
+      "y": 270
+    },
+    "facing=north,up=true": {
+      "model": "jugcraft:block/patternshop_elbow",
+      "x": 180,
+      "y": 180
+    },
+    "facing=east,up=true": {
+      "model": "jugcraft:block/patternshop_elbow",
+      "x": 180,
+      "y": 270
+    },
+    "facing=south,up=true": {
+      "model": "jugcraft:block/patternshop_elbow",
+      "x": 180,
+      "y": 0
+    },
+    "facing=west,up=true": {
+      "model": "jugcraft:block/patternshop_elbow",
+      "x": 180,
+      "y": 90
+    }
+  }
+}

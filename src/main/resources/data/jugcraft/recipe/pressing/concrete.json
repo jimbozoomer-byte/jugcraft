@@ -1,0 +1,15 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:pressing",
+  "ingredient": "jugcraft:concrete",
+  "result": {
+    "id": "jugcraft:millworks_paving",
+    "count": 2
+  },
+  "time": 100
+}

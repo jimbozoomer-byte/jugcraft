@@ -95,7 +95,7 @@ Close-ups of [the chocolate chip plate](../images/christmas-cottage/chocolate-ch
 
 [Illustrated catalog of all 20 pieces](../images/coquette-christmas/collection.png) · [Furnished cottage](../images/coquette-christmas/coquette-cottage.jpg) · [Tree ornaments](../images/coquette-christmas/coquette-ornaments.jpg) · [Lace skirt under a spruce trunk](../images/coquette-christmas/coquette-tree-skirt.jpg) · [Mantel](../images/coquette-christmas/coquette-mantel.jpg) · [Tea service](../images/coquette-christmas/coquette-tea-details.jpg)
 
-The 20 decorations are craftable year-round with Agriculture enabled. The recipe book unlocks each recipe when you collect its first ingredient. All recipes are shapeless and make one decoration. Creative players can find them under Functional Blocks.
+The original 20 decorations are craftable year-round with Agriculture enabled. The recipe book unlocks each recipe when you collect its first ingredient. All recipes are shapeless and make one decoration. Creative players can find them under Functional Blocks.
 
 Attach the bow, pearl swag, ballet stocking or wreath to the side of a wall or spruce bough. Hang the rosebud baubles, locket, mistletoe and chimes underneath a branch or beam. The other pieces sit on a full-height surface, including a top slab. The fairy can stand on the top leaf of a tree. Breaking the support drops its decoration.
 
@@ -130,6 +130,54 @@ The local playtest passed 35 dedicated-server tests, including six for these dec
 
 OpenAI Codex (GPT-6) authored this set. The mistletoe, wall stocking, pink ornament and wreath from the owner's `art/owner-library/originals/Edited-2026-10-29/holiday/assets/mcwholidays/textures/block/` informed the silhouettes in `tools/coquette_tree_art.py`. The parlor pieces in `tools/coquette_mantel_art.py` reuse the cottage brass, iron and enamel, and the existing Christmas candy geometry on the tiered tray. The design follows the [placed-food rules](../FOOD_MODELS.md). Recipes, blockstates and the skirt inserts are in `tools/coquette_decor.py`. The main model and texture generators rebuild the collection.
 
+## Pink Christmas trees and decorations
+
+![Three-block and six-block pink trees beside a standard door](../images/coquette-christmas/pink-trees.png)
+
+Start with a spruce sapling. Craft the Pink Christmas Tree for a living room, or use it in the Grand Pink Christmas Tree recipe for a hall. Aim at the floor under the trunk. An empty hand switches the whole tree on or off from any branch. Breaking any part in Survival packs the tree into one item. The presents, ornaments and toppers are part of the model.
+
+* **Pink Christmas Tree** needs one clear column three blocks high. Leave a little space around the bottom branches for the ribbon and baubles. It has a pink planter and a large velvet bow.
+* **Grand Pink Christmas Tree** stands six blocks tall. Clear a 3 × 3 square for the bottom three layers, a plus sign for the fourth and just the center for the last two. The corners can tuck under sloped ceilings. It has a gold star, a pearl-edged skirt and wrapped gifts.
+
+[Room tree](../images/coquette-christmas/pink-parlor.png) · [Grand tree](../images/coquette-christmas/pink-grand.png) · [After dark](../images/coquette-christmas/pink-evening.png)
+
+![Rocking horse, teddy, ballerina, carousel and wall decorations](../images/coquette-christmas/pink-toys.png)
+
+Use an empty hand to play the opening of *Deck the Halls* on the carousel, ring the twin bells, or switch the cottage, lantern and chandelier lights. Line up ribbon garlands side by side on a wall for continuous scallops. The cake and macarons are reusable display pieces. The mirror has painted glass.
+
+[Hanging pieces and lights](../images/coquette-christmas/pink-lights.png) · [Dessert display](../images/coquette-christmas/pink-sweets.png)
+
+With Agriculture enabled, these shapeless recipes each make one item. The first ingredient unlocks the recipe. Creative players can browse Functional Blocks.
+
+| Piece | Mount | Ingredients |
+| --- | --- | --- |
+| Pink Christmas Tree | Floor | spruce sapling, pink dye, pink wool, gold nugget, glowstone dust, string |
+| Grand Pink Christmas Tree | Floor | Pink Christmas Tree, 2 × spruce sapling, pink wool, gold ingot, glowstone dust, white carpet, paper |
+| Rose Ribbon Rocking Horse | Surface | cherry planks, stick, leather, pink dye, gold nugget |
+| Porcelain Christmas Fawn | Surface | clay ball, sweet berries, pink dye, gold nugget |
+| Velvet Bow Teddy Bear | Surface | brown wool, pink wool, string, honeycomb |
+| Sugarplum Ballerina | Surface | clay ball, pink wool, gold nugget, feather |
+| Sugarplum Musical Carousel | Surface | note block, cherry planks, gold ingot, pink wool, stick |
+| Pink Poinsettia in Porcelain | Surface | flower pot, peony, gold nugget, string |
+| Pastel Macaron Tree Display | Surface | clay ball, sugar, pink dye, lime dye, purple dye |
+| Strawberry Christmas Cake Display | Surface | clay ball, sugar, sweet berries, pink dye, gold nugget |
+| Satin Parcel Sleigh | Surface | cherry slab, gold nugget, paper, pink wool, string |
+| Blushing Heart Wreath | Wall | spruce leaves, pink dye, sweet berries, gold nugget, string |
+| Scalloped Pink Ribbon Garland | Wall | pink wool, string, white dye, gold nugget |
+| Gilded Bow Mirror | Wall | glass pane, gold ingot, pink wool |
+| Sweetheart Mittens | Wall | 2 × pink wool, white dye, string |
+| Ribbon-Laced Ice Skates | Wall | leather, iron ingot, pink dye, string |
+| Satin Bow Hanging Star | Under a branch or beam | gold ingot, string, pink dye |
+| Twin Brass Sleigh Bells | Under a branch or beam | 2 × brass ingot, string, pink dye |
+| Pink Ribbon Crystal Icicles | Under a branch or beam | glass pane, amethyst shard, string, pink dye |
+| Snowy Cottage Nightlight | Surface | brick, snowball, pink dye, glowstone dust |
+| Pink Peppermint Lantern | Surface | lantern, sugar, pink dye, gold nugget |
+| Pearl Drop Chandelier | Under a branch or beam | cavern pearl, gold ingot, pink dye, candle, glowstone dust |
+
+Nine dedicated-server tests passed for the combined collection. The client checked the 416 new block states for missing geometry or textures and resolved both inventory and first-person models for all 22 additions. The photos above come from that Minecraft session.
+
+OpenAI Codex (GPT-6) authored the models, textures and gameplay for this extension. The artwork follows the original coquette palette. Edit `tools/blush_art.py` for the small models and swatches, `tools/blush_firs.py` for the trees and `tools/blush_decor.py` for recipes and lighting layers. Keep the tree cell order in sync with `BlushFir.Layout` to preserve saved trees. Run `CoquetteDecorGameTests` for placement, drops, interactions and recipes. Run `BlushChristmasReview` to check the baked models and reproduce the shop views.
+
 ## Christmas patrol guards
 
 Craft a Gingerbread Man Guard or Toy Soldier Guard at a crafting table. Use the figure on the top of a walkable surface to set its permanent post. Leave room for the guard to stand. A name given to the figure on an anvil carries over to the guard. The recipes work year-round with Agriculture enabled. Both figures are also in the Functional Blocks creative tab.
@@ -155,3 +203,25 @@ The three kits use the pinned Minecraft 26.3 and Fabric runtime. The models, tex
 The connected rug, panel and window models read adjacent blocks when Minecraft builds the chunk mesh. Existing placements pick up the artwork when rendered.
 
 The reindeer uses the owner's brown and red-nosed deer textures from `art/owner-library/originals/Edited-2026-10-18/jimbos_heavily modified naturalist animals/textures/entity/deer/`. Run `python tools/reindeer_art.py` to rebuild the four coat textures and native antler, ruff and leg geometry.
+
+## Giant Nutcracker Soldier
+
+Use a **Gatehouse Nutcracker** on an Iron Golem with an empty head slot. The golem wears the decoration as a full painted uniform. It keeps its name, health, village behavior and player-built status. Crouch and use shears to take the decoration back. You can still place it as the original stationary gatehouse ornament.
+
+| | | |
+|---|---|---|
+| | Black wool | |
+| Gold nugget | Red wool | Gold nugget |
+| Spruce planks | Stick | Spruce planks |
+
+![The giant soldier beside a regular Iron Golem](../images/nutcracker_pair.png)
+![A uniformed golem offering a flower](../images/nutcracker_flower.png)
+![The open jaw during a swing](../images/nutcracker_salute.png)
+
+The plume reaches about four blocks high. Leave room for the hat when building a gate. Movement and collision use the ordinary Iron Golem dimensions. Its jaw and rear wooden lever move with the arm swing. As the golem takes damage the paint chips and splits in three stages. Repair with iron ingots as usual.
+
+The head slot stores the actual decoration, including custom names. The uniform is set to drop on death under normal mob loot rules. Removing it restores the previous equipment drop chance. Players need building permission to dress or shear a golem.
+
+OpenAI Codex (GPT-6) adapted the existing gatehouse soldier's colors, whiskers, uniform and working jaw. Rebuild the mesh and four paint stages with `python tools/nutcracker_golem.py`. The client adds a fitted shell on the vanilla joints. Only a dressed Iron Golem uses it.
+
+The local Minecraft 26.3 dedicated test covered Survival fitting through the interaction callback, occupied slots, item counts, save and load, repairs, an attack and removal. Client photos covered the ordinary and dressed golems together, the lever, flower, chipped paint, raised arms, walking toward a zombie and removal.

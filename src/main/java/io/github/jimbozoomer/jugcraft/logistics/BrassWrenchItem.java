@@ -1,5 +1,9 @@
 package io.github.jimbozoomer.jugcraft.logistics;
 
+import io.github.jimbozoomer.jugcraft.concordance.Authority;
+import io.github.jimbozoomer.jugcraft.jimtafacts.industry.IndustrialHeat;
+import io.github.jimbozoomer.jugcraft.machine.MachineBlockEntity;
+import net.minecraft.server.level.ServerLevel;
 import io.github.jimbozoomer.jugcraft.energy.CableBlock;
 import io.github.jimbozoomer.jugcraft.fluid.ElectricPumpBlock;
 import io.github.jimbozoomer.jugcraft.fluid.FluidPipeBlock;
@@ -43,6 +47,10 @@ public class BrassWrenchItem extends Item {
 		BlockPos pos = context.getClickedPos();
 		BlockState state = level.getBlockState(pos);
 		Player player = context.getPlayer();
+		// Heat devices only turn. A sneak dismantle could discard stored fluids.
+		if (level.getBlockEntity(pos) instanceof IndustrialHeat.Node heat) {
+			return heat.turnWithWrench(player);
+		}
 		if (!isWrenchable(state.getBlock())) {
 			return InteractionResult.PASS;
 		}
@@ -66,6 +74,11 @@ public class BrassWrenchItem extends Item {
 			return InteractionResult.PASS;
 		}
 		if (!level.isClientSide()) {
+			if (level instanceof ServerLevel server && state.getBlock() instanceof MachineBlock
+					&& (player == null || player.isSpectator() || !Authority.mayChange(server, player, pos)
+					|| level.getBlockEntity(pos) instanceof MachineBlockEntity m && m.companionLocked())) {
+				return InteractionResult.FAIL;
+			}
 			level.setBlockAndUpdate(pos, turned);
 		}
 		return InteractionResult.SUCCESS;

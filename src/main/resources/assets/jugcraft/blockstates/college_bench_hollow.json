@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/home/college_bench_hollow"
+    },
+    "facing=east": {
+      "model": "jugcraft:block/home/college_bench_hollow",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/home/college_bench_hollow",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/home/college_bench_hollow",
+      "y": 270
+    }
+  }
+}

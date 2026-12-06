@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:writable_book",
+    "minecraft:snowball",
+    "minecraft:feather",
+    "minecraft:lapis_lazuli"
+  ],
+  "result": {
+    "id": "jugcraft:college_wind_folio",
+    "count": 1
+  }
+}

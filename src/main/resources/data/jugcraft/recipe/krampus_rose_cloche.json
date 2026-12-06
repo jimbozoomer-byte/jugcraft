@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MVM"
+  ],
+  "key": {
+    "M": "jugcraft:krampus_black_mark",
+    "V": "jugcraft:krampus_rose_cloche"
+  },
+  "result": {
+    "id": "jugcraft:krampus_rose_cloche",
+    "count": 2
+  }
+}

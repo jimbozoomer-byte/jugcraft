@@ -66,7 +66,7 @@ class OwnerJoinedFurniture extends HouseholdBlock {
         return state;
     }
     @Override public BlockState getStateForPlacement(BlockPlaceContext context) {
-        Direction direction = name.endsWith("_counter") || kind.equals("sink") ? context.getHorizontalDirection() : context.getHorizontalDirection().getClockWise();
+        Direction direction = name.endsWith("_counter") || name.endsWith("_kitchen_cabinet") || name.endsWith("_kitchen_sink") || kind.equals("sink") ? context.getHorizontalDirection() : context.getHorizontalDirection().getClockWise();
         if (axisOnly) direction = direction.getAxis() == Direction.Axis.X ? Direction.EAST : Direction.NORTH;
         BlockState state = set(defaultBlockState(), "facing", direction.getName());
         double offset = direction.getAxis() == Direction.Axis.Z ? context.getClickLocation().z - context.getClickedPos().getZ()

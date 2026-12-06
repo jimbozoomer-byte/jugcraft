@@ -26,7 +26,7 @@ public final class AstralClaims extends SavedData {
 	private static final Codec<AstralLedger.Claim> CLAIM = RecordCodecBuilder.create(i -> i.group(
 			Codec.LONG.fieldOf("occurrence").forGetter(AstralLedger.Claim::occurrence),
 			Codec.LONG.fieldOf("game_time").forGetter(AstralLedger.Claim::gameTime)).apply(i, AstralLedger.Claim::new));
-	private static final Codec<AstralLedger> LEDGER = Codec.unboundedMap(Codec.STRING, CLAIM).xmap(AstralLedger::new, AstralLedger::claims);
+	static final Codec<AstralLedger> LEDGER = Codec.unboundedMap(Codec.STRING, CLAIM).xmap(AstralLedger::new, AstralLedger::claims);
 	/** Versioned, and read player by player: a player's claims that cannot be read are kept as written (step 30). */
 	public static final Codec<AstralClaims> CODEC = Saved.versioned("astral_claims", RecordCodecBuilder.create(i -> i.group(
 			Saved.keeping("astral_claims", UUIDUtil.STRING_CODEC, LEDGER).fieldOf("ledgers")

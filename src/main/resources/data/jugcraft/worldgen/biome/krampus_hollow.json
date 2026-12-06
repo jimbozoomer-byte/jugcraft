@@ -1,0 +1,71 @@
+{
+  "has_precipitation": true,
+  "temperature": -0.75,
+  "downfall": 0.95,
+  "carvers": [
+    "minecraft:cave"
+  ],
+  "effects": {
+    "water_color": "#414268"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "minecraft:ore_coal_upper",
+      "minecraft:ore_iron_middle",
+      "minecraft:ore_gold",
+      "minecraft:ore_redstone",
+      "minecraft:ore_diamond",
+      "minecraft:ore_lapis"
+    ],
+    [],
+    [],
+    [
+      "jugcraft:lost_carols",
+      "jugcraft:krampus_hollow"
+    ],
+    [
+      "minecraft:freeze_top_layer"
+    ]
+  ],
+  "attributes": {
+    "minecraft:visual/sky_color": "#29143f",
+    "minecraft:gameplay/natural_mob_spawns": {
+      "modifier": "overlay",
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "monster": [
+            {
+              "type": "jugcraft:cinder_elf",
+              "count": 3,
+              "weight": 8
+            },
+            {
+              "type": "jugcraft:bell_thief",
+              "count": 1,
+              "weight": 4
+            }
+          ],
+          "creature": [
+            {
+              "type": "minecraft:rabbit",
+              "count": 2,
+              "weight": 6
+            },
+            {
+              "type": "minecraft:fox",
+              "count": 1,
+              "weight": 2
+            }
+          ]
+        }
+      }
+    }
+  }
+}

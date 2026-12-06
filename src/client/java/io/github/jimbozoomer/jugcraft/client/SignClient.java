@@ -8,6 +8,9 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
+import io.github.jimbozoomer.jugcraft.concordance.sky.FallingStars;
+import io.github.jimbozoomer.jugcraft.concordance.sky.Sky;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundSource;
@@ -58,6 +61,15 @@ public final class SignClient {
 	static void draw(ClientLevel level, Sign sign, Vec3 at, @Nullable Vec3 from, int count, boolean calm) {
 		RandomSource random = level.getRandom();
 		double speed = calm ? 0.4 : 1.0;
+		if (sign == Sign.METEOR && count > 0) {
+			var dust = new DustParticleOptions(FallingStars.shower(Sky.time(level)).tint & 0xffffff, 1.38f);
+			for (int i = 0; i < count; i++) {
+				Vec3 point = from == null ? at : at.lerp(from, (double) i / count);
+				level.addParticle(i % 5 == 0 ? ParticleTypes.END_ROD : dust, point.x, point.y, point.z,
+						(random.nextDouble() - .5) * .012 * speed, 0, (random.nextDouble() - .5) * .012 * speed);
+			}
+			return;
+		}
 		for (int i = 0; i < count; i++) {
 			double ox = random.nextDouble() - 0.5;
 			double oy = random.nextDouble() - 0.5;

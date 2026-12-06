@@ -1,0 +1,926 @@
+[
+  {
+    "id": "starfall_basin",
+    "kind": "basin",
+    "box": [
+      0.73,
+      0,
+      0.73,
+      15.27,
+      10.7,
+      15.27
+    ]
+  },
+  {
+    "id": "starfall_iron",
+    "kind": "metal",
+    "box": [
+      2.175,
+      0,
+      3.0,
+      13.825,
+      5.05,
+      13.0
+    ]
+  },
+  {
+    "id": "starfall_glass",
+    "kind": "metal",
+    "box": [
+      3.436,
+      0,
+      3.59,
+      12.41,
+      8.429,
+      12.41
+    ]
+  },
+  {
+    "id": "starfall_dial",
+    "kind": "dial",
+    "box": [
+      1.5,
+      0,
+      4.78,
+      14.5,
+      15.82,
+      11.0
+    ]
+  },
+  {
+    "id": "starfall_orrery",
+    "kind": "orrery",
+    "box": [
+      0.695,
+      0,
+      1.84,
+      15.305,
+      15.99,
+      14.03
+    ]
+  },
+  {
+    "id": "starfall_cabinet",
+    "kind": "cabinet",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      16,
+      16
+    ]
+  },
+  {
+    "id": "starfall_plinth",
+    "kind": "wood",
+    "box": [
+      0.5,
+      0,
+      0.5,
+      15.5,
+      16,
+      15.5
+    ]
+  },
+  {
+    "id": "starfall_table",
+    "kind": "wood",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      16,
+      16
+    ]
+  },
+  {
+    "id": "starfall_stool",
+    "kind": "seat",
+    "box": [
+      2.6,
+      0,
+      2.6,
+      13.4,
+      8.0,
+      13.4
+    ]
+  },
+  {
+    "id": "starfall_loupe",
+    "kind": "metal",
+    "box": [
+      2.0,
+      0,
+      3.5,
+      14.0,
+      10.24,
+      12.5
+    ]
+  },
+  {
+    "id": "starfall_logbook",
+    "kind": "wood",
+    "box": [
+      0.745,
+      0,
+      1.935,
+      15.656,
+      1.945,
+      13.1
+    ]
+  },
+  {
+    "id": "starfall_scope",
+    "kind": "metal",
+    "box": [
+      1.746,
+      0,
+      6.255,
+      14.331,
+      14.828,
+      11.271
+    ]
+  },
+  {
+    "id": "starfall_moon_lamp",
+    "kind": "light",
+    "box": [
+      1.75,
+      0,
+      3.03,
+      14.25,
+      15.46,
+      12.97
+    ]
+  },
+  {
+    "id": "starfall_chandelier",
+    "kind": "light",
+    "box": [
+      1.195,
+      0.72,
+      1.195,
+      14.805,
+      16,
+      14.805
+    ]
+  },
+  {
+    "id": "starfall_sample_crown",
+    "kind": "sample",
+    "box": [
+      0.906,
+      0,
+      1.84,
+      15.094,
+      11.8,
+      14.03
+    ]
+  },
+  {
+    "id": "starfall_print_crown",
+    "kind": "print",
+    "box": [
+      0.115,
+      2.4,
+      13.72,
+      15.885,
+      13.6,
+      15.67
+    ]
+  },
+  {
+    "id": "starfall_mosaic_crown",
+    "kind": "stone",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      16,
+      16
+    ]
+  },
+  {
+    "id": "starfall_sample_petal",
+    "kind": "sample",
+    "box": [
+      1.97,
+      0,
+      1.84,
+      14.03,
+      12.488,
+      14.03
+    ]
+  },
+  {
+    "id": "starfall_print_petal",
+    "kind": "print",
+    "box": [
+      0.115,
+      2.4,
+      13.72,
+      15.885,
+      13.6,
+      15.67
+    ]
+  },
+  {
+    "id": "starfall_mosaic_petal",
+    "kind": "stone",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      16,
+      16
+    ]
+  },
+  {
+    "id": "starfall_sample_sail",
+    "kind": "sample",
+    "box": [
+      1.97,
+      0,
+      1.84,
+      14.03,
+      13.729,
+      14.03
+    ]
+  },
+  {
+    "id": "starfall_print_sail",
+    "kind": "print",
+    "box": [
+      0.115,
+      2.4,
+      13.72,
+      15.885,
+      13.6,
+      15.67
+    ]
+  },
+  {
+    "id": "starfall_mosaic_sail",
+    "kind": "stone",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      16,
+      16
+    ]
+  },
+  {
+    "id": "starfall_sample_pine",
+    "kind": "sample",
+    "box": [
+      1.97,
+      0,
+      1.84,
+      14.03,
+      13.447,
+      14.03
+    ]
+  },
+  {
+    "id": "starfall_print_pine",
+    "kind": "print",
+    "box": [
+      0.115,
+      2.4,
+      13.72,
+      15.885,
+      13.6,
+      15.67
+    ]
+  },
+  {
+    "id": "starfall_mosaic_pine",
+    "kind": "stone",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      16,
+      16
+    ]
+  },
+  {
+    "id": "starfall_sample_eclipse",
+    "kind": "sample",
+    "box": [
+      1.97,
+      0,
+      1.84,
+      14.03,
+      13.56,
+      14.03
+    ]
+  },
+  {
+    "id": "starfall_print_eclipse",
+    "kind": "print",
+    "box": [
+      0.115,
+      2.4,
+      13.72,
+      15.885,
+      13.6,
+      15.67
+    ]
+  },
+  {
+    "id": "starfall_mosaic_eclipse",
+    "kind": "stone",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      16,
+      16
+    ]
+  },
+  {
+    "id": "starfall_sample_ember",
+    "kind": "sample",
+    "box": [
+      0.429,
+      0,
+      1.84,
+      14.03,
+      11.238,
+      14.03
+    ]
+  },
+  {
+    "id": "starfall_print_ember",
+    "kind": "print",
+    "box": [
+      0.115,
+      2.4,
+      13.72,
+      15.885,
+      13.6,
+      15.67
+    ]
+  },
+  {
+    "id": "starfall_mosaic_ember",
+    "kind": "stone",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      16,
+      16
+    ]
+  },
+  {
+    "id": "starfall_sample_drift",
+    "kind": "sample",
+    "box": [
+      1.192,
+      0,
+      1.84,
+      14.808,
+      11.456,
+      14.03
+    ]
+  },
+  {
+    "id": "starfall_print_drift",
+    "kind": "print",
+    "box": [
+      0.115,
+      2.4,
+      13.72,
+      15.885,
+      13.6,
+      15.67
+    ]
+  },
+  {
+    "id": "starfall_mosaic_drift",
+    "kind": "stone",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      16,
+      16
+    ]
+  },
+  {
+    "id": "starfall_sample_twin",
+    "kind": "sample",
+    "box": [
+      1.97,
+      0,
+      1.84,
+      14.03,
+      12.919,
+      14.03
+    ]
+  },
+  {
+    "id": "starfall_print_twin",
+    "kind": "print",
+    "box": [
+      0.115,
+      2.4,
+      13.72,
+      15.885,
+      13.6,
+      15.67
+    ]
+  },
+  {
+    "id": "starfall_mosaic_twin",
+    "kind": "stone",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      16,
+      16
+    ]
+  },
+  {
+    "id": "starfall_glass_glacier",
+    "kind": "glass",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      16,
+      16
+    ]
+  },
+  {
+    "id": "starfall_glass_glacier_pane",
+    "kind": "pane",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      16,
+      16
+    ]
+  },
+  {
+    "id": "starfall_lamp_glacier",
+    "kind": "light",
+    "box": [
+      4.0,
+      0,
+      4.0,
+      12.0,
+      12.65,
+      12.0
+    ]
+  },
+  {
+    "id": "starfall_drop_glacier",
+    "kind": "light",
+    "box": [
+      4.59,
+      2.74,
+      4.59,
+      11.41,
+      16,
+      11.41
+    ]
+  },
+  {
+    "id": "starfall_glass_rose",
+    "kind": "glass",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      16,
+      16
+    ]
+  },
+  {
+    "id": "starfall_glass_rose_pane",
+    "kind": "pane",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      16,
+      16
+    ]
+  },
+  {
+    "id": "starfall_lamp_rose",
+    "kind": "light",
+    "box": [
+      4.0,
+      0,
+      4.0,
+      12.0,
+      12.65,
+      12.0
+    ]
+  },
+  {
+    "id": "starfall_drop_rose",
+    "kind": "light",
+    "box": [
+      4.59,
+      2.74,
+      4.59,
+      11.41,
+      16,
+      11.41
+    ]
+  },
+  {
+    "id": "starfall_glass_violet",
+    "kind": "glass",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      16,
+      16
+    ]
+  },
+  {
+    "id": "starfall_glass_violet_pane",
+    "kind": "pane",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      16,
+      16
+    ]
+  },
+  {
+    "id": "starfall_lamp_violet",
+    "kind": "light",
+    "box": [
+      4.0,
+      0,
+      4.0,
+      12.0,
+      12.65,
+      12.0
+    ]
+  },
+  {
+    "id": "starfall_drop_violet",
+    "kind": "light",
+    "box": [
+      4.59,
+      2.74,
+      4.59,
+      11.41,
+      16,
+      11.41
+    ]
+  },
+  {
+    "id": "starfall_glass_honey",
+    "kind": "glass",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      16,
+      16
+    ]
+  },
+  {
+    "id": "starfall_glass_honey_pane",
+    "kind": "pane",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      16,
+      16
+    ]
+  },
+  {
+    "id": "starfall_lamp_honey",
+    "kind": "light",
+    "box": [
+      4.0,
+      0,
+      4.0,
+      12.0,
+      12.65,
+      12.0
+    ]
+  },
+  {
+    "id": "starfall_drop_honey",
+    "kind": "light",
+    "box": [
+      4.59,
+      2.74,
+      4.59,
+      11.41,
+      16,
+      11.41
+    ]
+  },
+  {
+    "id": "starfall_glass_aurora",
+    "kind": "glass",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      16,
+      16
+    ]
+  },
+  {
+    "id": "starfall_glass_aurora_pane",
+    "kind": "pane",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      16,
+      16
+    ]
+  },
+  {
+    "id": "starfall_lamp_aurora",
+    "kind": "light",
+    "box": [
+      4.0,
+      0,
+      4.0,
+      12.0,
+      12.65,
+      12.0
+    ]
+  },
+  {
+    "id": "starfall_drop_aurora",
+    "kind": "light",
+    "box": [
+      4.59,
+      2.74,
+      4.59,
+      11.41,
+      16,
+      11.41
+    ]
+  },
+  {
+    "id": "starfall_glass_pearl",
+    "kind": "glass",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      16,
+      16
+    ]
+  },
+  {
+    "id": "starfall_glass_pearl_pane",
+    "kind": "pane",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      16,
+      16
+    ]
+  },
+  {
+    "id": "starfall_lamp_pearl",
+    "kind": "light",
+    "box": [
+      4.0,
+      0,
+      4.0,
+      12.0,
+      12.65,
+      12.0
+    ]
+  },
+  {
+    "id": "starfall_drop_pearl",
+    "kind": "light",
+    "box": [
+      4.59,
+      2.74,
+      4.59,
+      11.41,
+      16,
+      11.41
+    ]
+  },
+  {
+    "id": "starfall_basalt",
+    "kind": "stone",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      16,
+      16
+    ]
+  },
+  {
+    "id": "starfall_basalt_slab",
+    "kind": "slab",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      16,
+      16
+    ]
+  },
+  {
+    "id": "starfall_basalt_stairs",
+    "kind": "stairs",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      16,
+      16
+    ]
+  },
+  {
+    "id": "starfall_ashlar",
+    "kind": "stone",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      16,
+      16
+    ]
+  },
+  {
+    "id": "starfall_ashlar_slab",
+    "kind": "slab",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      16,
+      16
+    ]
+  },
+  {
+    "id": "starfall_ashlar_stairs",
+    "kind": "stairs",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      16,
+      16
+    ]
+  },
+  {
+    "id": "starfall_ivory",
+    "kind": "stone",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      16,
+      16
+    ]
+  },
+  {
+    "id": "starfall_ivory_slab",
+    "kind": "slab",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      16,
+      16
+    ]
+  },
+  {
+    "id": "starfall_ivory_stairs",
+    "kind": "stairs",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      16,
+      16
+    ]
+  },
+  {
+    "id": "starfall_peacock",
+    "kind": "stone",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      16,
+      16
+    ]
+  },
+  {
+    "id": "starfall_peacock_slab",
+    "kind": "slab",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      16,
+      16
+    ]
+  },
+  {
+    "id": "starfall_peacock_stairs",
+    "kind": "stairs",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      16,
+      16
+    ]
+  },
+  {
+    "id": "starfall_column_foot",
+    "kind": "metal",
+    "box": [
+      1.0,
+      0,
+      1.0,
+      15.0,
+      16,
+      15.0
+    ]
+  },
+  {
+    "id": "starfall_column_shaft",
+    "kind": "metal",
+    "box": [
+      3.88,
+      0,
+      3.88,
+      12.12,
+      16,
+      12.12
+    ]
+  },
+  {
+    "id": "starfall_column_head",
+    "kind": "metal",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      16,
+      16
+    ]
+  }
+]

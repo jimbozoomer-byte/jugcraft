@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jugcraft:ivory_filigree_door",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "jugcraft:ivory_filigree_door",
+            "state": {
+              "half": "lower"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "random_sequence": "jugcraft:blocks/ivory_filigree_door"
+}

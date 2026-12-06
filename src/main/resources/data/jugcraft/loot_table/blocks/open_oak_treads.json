@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jugcraft:open_oak_treads"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "jugcraft:blocks/open_oak_treads"
+}

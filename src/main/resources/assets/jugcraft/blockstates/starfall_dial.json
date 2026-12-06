@@ -1,0 +1,260 @@
+{
+  "variants": {
+    "facing=north,phase=0,lit=false": {
+      "model": "jugcraft:block/home/starfall_dial",
+      "y": 0
+    },
+    "facing=east,phase=0,lit=false": {
+      "model": "jugcraft:block/home/starfall_dial",
+      "y": 90
+    },
+    "facing=south,phase=0,lit=false": {
+      "model": "jugcraft:block/home/starfall_dial",
+      "y": 180
+    },
+    "facing=west,phase=0,lit=false": {
+      "model": "jugcraft:block/home/starfall_dial",
+      "y": 270
+    },
+    "facing=north,phase=0,lit=true": {
+      "model": "jugcraft:block/home/starfall_dial_0_lit",
+      "y": 0
+    },
+    "facing=east,phase=0,lit=true": {
+      "model": "jugcraft:block/home/starfall_dial_0_lit",
+      "y": 90
+    },
+    "facing=south,phase=0,lit=true": {
+      "model": "jugcraft:block/home/starfall_dial_0_lit",
+      "y": 180
+    },
+    "facing=west,phase=0,lit=true": {
+      "model": "jugcraft:block/home/starfall_dial_0_lit",
+      "y": 270
+    },
+    "facing=north,phase=1,lit=false": {
+      "model": "jugcraft:block/home/starfall_dial_1",
+      "y": 0
+    },
+    "facing=east,phase=1,lit=false": {
+      "model": "jugcraft:block/home/starfall_dial_1",
+      "y": 90
+    },
+    "facing=south,phase=1,lit=false": {
+      "model": "jugcraft:block/home/starfall_dial_1",
+      "y": 180
+    },
+    "facing=west,phase=1,lit=false": {
+      "model": "jugcraft:block/home/starfall_dial_1",
+      "y": 270
+    },
+    "facing=north,phase=1,lit=true": {
+      "model": "jugcraft:block/home/starfall_dial_1_lit",
+      "y": 0
+    },
+    "facing=east,phase=1,lit=true": {
+      "model": "jugcraft:block/home/starfall_dial_1_lit",
+      "y": 90
+    },
+    "facing=south,phase=1,lit=true": {
+      "model": "jugcraft:block/home/starfall_dial_1_lit",
+      "y": 180
+    },
+    "facing=west,phase=1,lit=true": {
+      "model": "jugcraft:block/home/starfall_dial_1_lit",
+      "y": 270
+    },
+    "facing=north,phase=2,lit=false": {
+      "model": "jugcraft:block/home/starfall_dial_2",
+      "y": 0
+    },
+    "facing=east,phase=2,lit=false": {
+      "model": "jugcraft:block/home/starfall_dial_2",
+      "y": 90
+    },
+    "facing=south,phase=2,lit=false": {
+      "model": "jugcraft:block/home/starfall_dial_2",
+      "y": 180
+    },
+    "facing=west,phase=2,lit=false": {
+      "model": "jugcraft:block/home/starfall_dial_2",
+      "y": 270
+    },
+    "facing=north,phase=2,lit=true": {
+      "model": "jugcraft:block/home/starfall_dial_2_lit",
+      "y": 0
+    },
+    "facing=east,phase=2,lit=true": {
+      "model": "jugcraft:block/home/starfall_dial_2_lit",
+      "y": 90
+    },
+    "facing=south,phase=2,lit=true": {
+      "model": "jugcraft:block/home/starfall_dial_2_lit",
+      "y": 180
+    },
+    "facing=west,phase=2,lit=true": {
+      "model": "jugcraft:block/home/starfall_dial_2_lit",
+      "y": 270
+    },
+    "facing=north,phase=3,lit=false": {
+      "model": "jugcraft:block/home/starfall_dial_3",
+      "y": 0
+    },
+    "facing=east,phase=3,lit=false": {
+      "model": "jugcraft:block/home/starfall_dial_3",
+      "y": 90
+    },
+    "facing=south,phase=3,lit=false": {
+      "model": "jugcraft:block/home/starfall_dial_3",
+      "y": 180
+    },
+    "facing=west,phase=3,lit=false": {
+      "model": "jugcraft:block/home/starfall_dial_3",
+      "y": 270
+    },
+    "facing=north,phase=3,lit=true": {
+      "model": "jugcraft:block/home/starfall_dial_3_lit",
+      "y": 0
+    },
+    "facing=east,phase=3,lit=true": {
+      "model": "jugcraft:block/home/starfall_dial_3_lit",
+      "y": 90
+    },
+    "facing=south,phase=3,lit=true": {
+      "model": "jugcraft:block/home/starfall_dial_3_lit",
+      "y": 180
+    },
+    "facing=west,phase=3,lit=true": {
+      "model": "jugcraft:block/home/starfall_dial_3_lit",
+      "y": 270
+    },
+    "facing=north,phase=4,lit=false": {
+      "model": "jugcraft:block/home/starfall_dial_4",
+      "y": 0
+    },
+    "facing=east,phase=4,lit=false": {
+      "model": "jugcraft:block/home/starfall_dial_4",
+      "y": 90
+    },
+    "facing=south,phase=4,lit=false": {
+      "model": "jugcraft:block/home/starfall_dial_4",
+      "y": 180
+    },
+    "facing=west,phase=4,lit=false": {
+      "model": "jugcraft:block/home/starfall_dial_4",
+      "y": 270
+    },
+    "facing=north,phase=4,lit=true": {
+      "model": "jugcraft:block/home/starfall_dial_4_lit",
+      "y": 0
+    },
+    "facing=east,phase=4,lit=true": {
+      "model": "jugcraft:block/home/starfall_dial_4_lit",
+      "y": 90
+    },
+    "facing=south,phase=4,lit=true": {
+      "model": "jugcraft:block/home/starfall_dial_4_lit",
+      "y": 180
+    },
+    "facing=west,phase=4,lit=true": {
+      "model": "jugcraft:block/home/starfall_dial_4_lit",
+      "y": 270
+    },
+    "facing=north,phase=5,lit=false": {
+      "model": "jugcraft:block/home/starfall_dial_5",
+      "y": 0
+    },
+    "facing=east,phase=5,lit=false": {
+      "model": "jugcraft:block/home/starfall_dial_5",
+      "y": 90
+    },
+    "facing=south,phase=5,lit=false": {
+      "model": "jugcraft:block/home/starfall_dial_5",
+      "y": 180
+    },
+    "facing=west,phase=5,lit=false": {
+      "model": "jugcraft:block/home/starfall_dial_5",
+      "y": 270
+    },
+    "facing=north,phase=5,lit=true": {
+      "model": "jugcraft:block/home/starfall_dial_5_lit",
+      "y": 0
+    },
+    "facing=east,phase=5,lit=true": {
+      "model": "jugcraft:block/home/starfall_dial_5_lit",
+      "y": 90
+    },
+    "facing=south,phase=5,lit=true": {
+      "model": "jugcraft:block/home/starfall_dial_5_lit",
+      "y": 180
+    },
+    "facing=west,phase=5,lit=true": {
+      "model": "jugcraft:block/home/starfall_dial_5_lit",
+      "y": 270
+    },
+    "facing=north,phase=6,lit=false": {
+      "model": "jugcraft:block/home/starfall_dial_6",
+      "y": 0
+    },
+    "facing=east,phase=6,lit=false": {
+      "model": "jugcraft:block/home/starfall_dial_6",
+      "y": 90
+    },
+    "facing=south,phase=6,lit=false": {
+      "model": "jugcraft:block/home/starfall_dial_6",
+      "y": 180
+    },
+    "facing=west,phase=6,lit=false": {
+      "model": "jugcraft:block/home/starfall_dial_6",
+      "y": 270
+    },
+    "facing=north,phase=6,lit=true": {
+      "model": "jugcraft:block/home/starfall_dial_6_lit",
+      "y": 0
+    },
+    "facing=east,phase=6,lit=true": {
+      "model": "jugcraft:block/home/starfall_dial_6_lit",
+      "y": 90
+    },
+    "facing=south,phase=6,lit=true": {
+      "model": "jugcraft:block/home/starfall_dial_6_lit",
+      "y": 180
+    },
+    "facing=west,phase=6,lit=true": {
+      "model": "jugcraft:block/home/starfall_dial_6_lit",
+      "y": 270
+    },
+    "facing=north,phase=7,lit=false": {
+      "model": "jugcraft:block/home/starfall_dial_7",
+      "y": 0
+    },
+    "facing=east,phase=7,lit=false": {
+      "model": "jugcraft:block/home/starfall_dial_7",
+      "y": 90
+    },
+    "facing=south,phase=7,lit=false": {
+      "model": "jugcraft:block/home/starfall_dial_7",
+      "y": 180
+    },
+    "facing=west,phase=7,lit=false": {
+      "model": "jugcraft:block/home/starfall_dial_7",
+      "y": 270
+    },
+    "facing=north,phase=7,lit=true": {
+      "model": "jugcraft:block/home/starfall_dial_7_lit",
+      "y": 0
+    },
+    "facing=east,phase=7,lit=true": {
+      "model": "jugcraft:block/home/starfall_dial_7_lit",
+      "y": 90
+    },
+    "facing=south,phase=7,lit=true": {
+      "model": "jugcraft:block/home/starfall_dial_7_lit",
+      "y": 180
+    },
+    "facing=west,phase=7,lit=true": {
+      "model": "jugcraft:block/home/starfall_dial_7_lit",
+      "y": 270
+    }
+  }
+}

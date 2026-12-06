@@ -1,0 +1,78 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "citadel_stag": "jugcraft:block/home/citadel_stag",
+    "citadel_stag_arms": "jugcraft:block/home/citadel_stag_arms",
+    "particle": "jugcraft:block/home/citadel_stag"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        0.45,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#citadel_stag",
+          "uv": [
+            0,
+            15.55,
+            16,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#citadel_stag",
+          "uv": [
+            0,
+            15.55,
+            16,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#citadel_stag",
+          "uv": [
+            0,
+            15.55,
+            16,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#citadel_stag",
+          "uv": [
+            0,
+            15.55,
+            16,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#citadel_stag_arms",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#citadel_stag",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

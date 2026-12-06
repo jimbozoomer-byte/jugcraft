@@ -1,10 +1,12 @@
 {
   "client": [
+    "JournalTitleMixin",
     "BotanicalArmorLayerMixin",
     "OwnerEnchantmentLightMixin",
     "BotanicalSoundMixin",
     "OwnerEnchantingScreenMixin",
     "CraftingScreenAccess",
+    "CreativeCatalogMixin",
     "JimtaRealmSkyMixin",
     "BloodMoonSkyMixin",
     "JimtaRealmSkyStateMixin",
@@ -17,6 +19,9 @@
     "SnowRiderJointMixin",
     "ArmsItemInHandLayerMixin",
     "ArmsRenderStateMixin",
+    "NutcrackerRenderStateMixin",
+    "GoatFleeceMixin",
+    "PigFleeceMixin",
     "ClientLevelSeasonMixin",
     "DiagonalParticlesMixin",
     "ChannelAccessor",

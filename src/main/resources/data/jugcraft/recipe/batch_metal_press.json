@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GPG",
+    "S S",
+    "BIB"
+  ],
+  "key": {
+    "G": "jugcraft:steel_gear",
+    "P": "minecraft:piston",
+    "S": "#c:plates/steel",
+    "B": "jugcraft:steel_block",
+    "I": "jugcraft:iron_shaft"
+  },
+  "result": {
+    "id": "jugcraft:batch_metal_press",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ]
+}

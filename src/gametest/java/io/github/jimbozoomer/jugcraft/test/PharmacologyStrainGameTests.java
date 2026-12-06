@@ -18,6 +18,18 @@ public class PharmacologyStrainGameTests {
 	private static ServerPlayer player(GameTestHelper h) { var p=TestPlayers.survivor(h);p.setNoGravity(true);p.setOnGround(true);return p; }
 	private static void seconds(ServerPlayer p,int count) { for(int i=0;i<count;i++)Pharmacology.tickSecond(p); }
 	private static float exhaustion(ServerPlayer p) { var out=TagValueOutput.createWithoutContext(ProblemReporter.DISCARDING);p.getFoodData().addAdditionalSaveData(out);return out.buildResult().getFloatOr("foodExhaustionLevel",-1); }
+	@GameTest public void stableWaitRoundsUpAndTracksTheTwoClocks(GameTestHelper h) {
+		h.assertTrue(DrugStrain.secondsToStable(1000,true)==0 && DrugStrain.secondsToStable(1001,false)==1,"Boundary and fractional second");
+		h.assertTrue(DrugStrain.secondsToStable(1120,false)==60 && DrugStrain.secondsToStable(1120,true)==120,"One to two online minutes");
+		h.assertTrue(DrugStrain.secondsToStable(Integer.MAX_VALUE,true)==Integer.MAX_VALUE-1000,"Long waits never wrap");
+		var p=player(h);
+		p.setAttached(Pharmacology.STATE,new DrugState(List.of(),List.of(),1005));
+		seconds(p,DrugStrain.secondsToStable(1005,false)-1);
+		h.assertTrue(Pharmacology.state(p).strainTenths()>1000,"Still above Stable");
+		seconds(p,1);
+		h.assertTrue(Pharmacology.state(p).strainTenths()<=1000,"Stable on the predicted tick");
+		h.succeed();
+	}
 	@GameTest public void strainDecaysDuringOnsetAndCanClearBeforeBenefits(GameTestHelper h) {
 		var p=player(h);Pharmacology.drink(p,Pharmacology.CAFFEINE);seconds(p,10);
 		h.assertTrue(Pharmacology.state(p).strainTenths()==90 && p.hasEffect(MobEffects.HASTE),"Ten online seconds remove one point during onset");

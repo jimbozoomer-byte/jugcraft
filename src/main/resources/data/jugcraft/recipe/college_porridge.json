@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:stick",
+    "minecraft:bowl",
+    "minecraft:wheat",
+    "minecraft:sweet_berries",
+    "minecraft:spruce_slab"
+  ],
+  "result": {
+    "id": "jugcraft:college_porridge",
+    "count": 1
+  }
+}

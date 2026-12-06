@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:leather",
+    "minecraft:orange_wool",
+    "minecraft:string",
+    "minecraft:dark_oak_slab"
+  ],
+  "result": {
+    "id": "jugcraft:college_kiln_gloves",
+    "count": 1
+  }
+}

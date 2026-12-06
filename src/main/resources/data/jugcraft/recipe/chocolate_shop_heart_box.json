@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jugcraft:chocolate_shop_milk",
+    "minecraft:cocoa_beans",
+    "minecraft:red_dye",
+    "minecraft:paper",
+    "minecraft:gold_nugget"
+  ],
+  "category": "building",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "result": {
+    "id": "jugcraft:chocolate_shop_heart_box",
+    "count": 1
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:glass_pane",
+    "minecraft:iron_ingot",
+    "minecraft:redstone",
+    "minecraft:paper",
+    "minecraft:light_gray_carpet",
+    "minecraft:blue_dye"
+  ],
+  "result": {
+    "id": "jugcraft:desktop_keyboard_station",
+    "count": 1
+  }
+}

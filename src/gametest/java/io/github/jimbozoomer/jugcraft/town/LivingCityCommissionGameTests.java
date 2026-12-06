@@ -146,6 +146,40 @@ public class LivingCityCommissionGameTests {
         h.assertTrue(!level.getBlockState(root).is(block),"Panel break removes the master");
         h.succeed();
     }
+    @GameTest public void studiesPayOnceAndWaitForBagSpace(GameTestHelper h) {
+        var player=h.makeMockServerPlayerInLevel();
+        var data=Jugs.data(h.getLevel().getServer());
+        var bag=player.getInventory();
+        for (int i=0;i<TownCommissions.ORDERS.size();i++) {
+            var order=TownCommissions.ORDERS.get(i);
+            bag.setItem(0,new ItemStack(order.itemType(),order.count()));
+            h.assertTrue(TownCommissions.deliver(player,i),"Completed "+order.id());
+            for (int slot=0;slot<36;slot++) bag.setItem(slot,new ItemStack(Items.STONE,64));
+            long before=data.balance(player.getUUID());
+            h.assertTrue(!TownCommissions.collect(player,i) && before==data.balance(player.getUUID()),"No room, no spent claim");
+            bag.setItem(0,ItemStack.EMPTY);
+            h.assertTrue(TownCommissions.collect(player,i) && !TownCommissions.collect(player,i),"Only one collection");
+            h.assertTrue(data.balance(player.getUUID())==before+order.reward(),"Original payout retained");
+            h.assertTrue(!order.book().isEmpty() && bag.getItem(0).is(order.book().getItem()) && bag.getItem(0).getCount()==1,
+                "One placeable book matching "+order.id());
+        }
+        h.succeed();
+    }
+
+    @GameTest public void deliveryNewsIsBoundedAnonymousAndOptional(GameTestHelper h) {
+        var data=new Jugs.Data();
+        var order=TownCommissions.ORDERS.getFirst();
+        for (int i=1;i<=9;i++) MarketDirectory.record(data,i,order,i);
+        h.assertTrue(data.marketNews.size()==6 && data.marketNews.getFirst().count()==9,"Six newest receipts");
+        var encoded=Jugs.Data.CODEC.encodeStart(JsonOps.INSTANCE,data).getOrThrow();
+        var restored=Jugs.Data.CODEC.parse(JsonOps.INSTANCE,encoded).getOrThrow();
+        h.assertTrue(MarketDirectory.headlines(restored,9).getFirst().contains("9 Wheat"),"Newest public delivery survives reload");
+        h.assertTrue(MarketDirectory.headlines(restored,10+3*TownCommissions.PERIOD).isEmpty(),"Old stories expire");
+        encoded.getAsJsonObject().remove("market_news");
+        h.assertTrue(Jugs.Data.CODEC.parse(JsonOps.INSTANCE,encoded).getOrThrow().marketNews.isEmpty(),"Existing save opens without news");
+        h.succeed();
+    }
+
     @GameTest public void deliveryPaysOnceAndSurvivesReload(GameTestHelper h){
         var player=h.makeMockServerPlayerInLevel(); var id=player.getUUID(); var data=Jugs.data(h.getLevel().getServer());
         player.getInventory().setItem(0,new ItemStack(Items.WHEAT,12));

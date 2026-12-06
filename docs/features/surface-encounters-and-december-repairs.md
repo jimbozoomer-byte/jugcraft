@@ -4,7 +4,7 @@ OpenAI Codex (GPT-6), December 1, 2026. Minecraft 26.3, Fabric.
 
 ## Roaming mobs on the Overworld surface
 
-Ordinary hostile mobs deal less damage to every player on the Overworld surface. Within 192 horizontal blocks of world spawn, incoming mob damage is halved. From 192 to 384 blocks the multiplier increases smoothly from 0.50 to 0.75. Beyond 384 blocks, the same attacks deal 25% less damage than before. The reduction applies after armor and resistance. A hit that would otherwise take four hearts takes two in town, two and a half at 288 blocks, and three in the wilderness.
+Ordinary hostile mobs deal less damage to every player on the Overworld surface. Within 192 horizontal blocks of world spawn, incoming mob damage is reduced by 65%. From 192 to 384 blocks the multiplier increases smoothly from 0.35 to 0.55. Beyond 384 blocks, the same attacks deal 45% less damage. The reduction applies after armor and resistance. A hit that would otherwise take four hearts takes about 1.4 in town, 1.8 at 288 blocks and 2.2 in the wilderness.
 
 This covers mob melee, mob-fired arrows, attributed spells and creeper blast damage, including attacks from mobs already in the world. A street archer can hit a player sheltering under a nearby awning at the reduced rate. PvP, environmental damage, owned pets, active raids, deliberate bosses and underground fights keep their usual damage.
 
@@ -12,9 +12,11 @@ The server uses the same world spawn as the town planner. Moving world spawn mov
 
 | Distance of proposed spawn from world spawn | Eligible automatic surface encounters | Minimum distance from players | Local hostile limit |
 | --- | --- | ---: | ---: |
-| Up to 192 blocks | Zombies, zombie villagers, husks and spiders | 48 blocks | 2 |
-| Over 192 through 384 blocks | Also includes skeletons, creepers, Frostbitten and other common enemies | 32 blocks | 4 |
-| Beyond 384 blocks | The biome and seasonal roster, including the Glacial Hunter | Usual spawn rules | 6 |
+| Up to 192 blocks | Zombies, zombie villagers, husks and spiders | 48 blocks | 1 |
+| Over 192 through 384 blocks | Also includes skeletons, creepers, Frostbitten and other common enemies | 32 blocks | 2 |
+| Beyond 384 blocks | The biome and seasonal roster, including the Glacial Hunter | Usual spawn rules | 4 |
+
+As of December 4, nearby players share one 5% wild werewolf roll every 30 seconds on eligible nights. A nearby wolf suppresses another spawn, with at most four wild spawns tracked per level.
 
 Crowd limits apply to new spawn attempts. The server counts living surface hostiles within 64 blocks along each horizontal axis and 20 blocks vertically around the proposed spawn. Full-moon werewolves, storm spiders, roaming pillagers and insomnia phantoms follow the same limits. Caves, other dimensions and deliberately triggered encounters retain their own spawn rules.
 

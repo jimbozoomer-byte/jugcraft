@@ -20,6 +20,11 @@ public final class DrugStrain {
 	public static Band band(int tenths) {
 		return tenths <= 1000 ? Band.STABLE : tenths <= 1250 ? Band.STRAINED : tenths <= 1500 ? Band.OVERLOADED : tenths <= 2000 ? Band.SEVERE : Band.CRITICAL;
 	}
+	/** Tenths per online second. Recovery alone uses the faster clock. */
+	public static int decay(boolean dosing) { return dosing?1:2; }
+	public static int secondsToStable(int tenths,boolean dosing) {
+		return Math.ceilDiv(Math.max(1000,tenths)-1000,decay(dosing));
+	}
 	public static int familyBit(String family) {
 		return switch(family) { case "intoxicant" -> 1; case "opioid" -> 2; case "dissociative" -> 4; default -> 0; };
 	}

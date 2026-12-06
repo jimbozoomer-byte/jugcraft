@@ -1,0 +1,22 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 7012419,
+    "separation": 5,
+    "spacing": 11
+  },
+  "structures": [
+    {
+      "structure": "jugcraft:misfit_post",
+      "weight": 4
+    },
+    {
+      "structure": "jugcraft:ribbon_mill",
+      "weight": 3
+    },
+    {
+      "structure": "jugcraft:silent_belfry",
+      "weight": 2
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "ingredients": [
+    "minecraft:oak_hanging_sign",
+    "minecraft:gray_dye",
+    "minecraft:rail"
+  ],
+  "result": {
+    "id": "jugcraft:railway_sign_local",
+    "count": 1
+  }
+}

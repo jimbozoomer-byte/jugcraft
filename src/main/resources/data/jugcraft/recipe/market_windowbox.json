@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:flower_pot",
+    "minecraft:spruce_slab",
+    "minecraft:bone_meal",
+    "minecraft:iron_nugget"
+  ],
+  "result": {
+    "id": "jugcraft:market_windowbox",
+    "count": 1
+  }
+}

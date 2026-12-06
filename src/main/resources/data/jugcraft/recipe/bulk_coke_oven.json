@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BIB",
+    "FOF",
+    "BIB"
+  ],
+  "key": {
+    "B": "minecraft:bricks",
+    "I": "#c:plates/iron",
+    "F": "minecraft:blast_furnace",
+    "O": "jugcraft:coke_oven"
+  },
+  "result": {
+    "id": "jugcraft:bulk_coke_oven",
+    "count": 1
+  }
+}

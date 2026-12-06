@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:amethyst_shard",
+    "minecraft:glass_bottle",
+    "minecraft:lilac",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "jugcraft:college_bath_salts",
+    "count": 1
+  }
+}

@@ -1,0 +1,3131 @@
+[
+  {
+    "category": "Mining",
+    "title": "Bauxite",
+    "note": "Start near Y 75, the middle of the placement range. Look in jungle, savanna or badlands biomes. Bring a pickaxe or better.",
+    "items": [
+      "jugcraft:bauxite"
+    ],
+    "icon": "jugcraft:bauxite",
+    "band": [
+      50,
+      100
+    ]
+  },
+  {
+    "category": "Mining",
+    "title": "Chromite",
+    "note": "Start near Y 16, the middle of the placement range. Check the surface biome first. Look in Windswept Hills, Windswept Gravelly Hills, Windswept Forest, Stony Peaks, Stony Shore, Shield, Highland. Bring an iron pickaxe or better. Use Silk Touch for the intact block. Leave it off to gather the material.",
+    "items": [
+      "jugcraft:chromite",
+      "jugcraft:chromite_ore",
+      "jugcraft:deepslate_chromite_ore"
+    ],
+    "icon": "jugcraft:chromite_ore",
+    "band": [
+      -32,
+      64
+    ]
+  },
+  {
+    "category": "Mining",
+    "title": "Cobaltite",
+    "note": "Start near Y -8, the middle of the placement range. Check the surface biome first. Look in Windswept Hills, Windswept Gravelly Hills, Windswept Forest, Stony Peaks, Shield, Highland. Bring an iron pickaxe or better. Use Silk Touch for the intact block. Leave it off to gather the material.",
+    "items": [
+      "jugcraft:cobaltite",
+      "jugcraft:cobaltite_ore",
+      "jugcraft:deepslate_cobaltite_ore"
+    ],
+    "icon": "jugcraft:cobaltite_ore",
+    "band": [
+      -48,
+      32
+    ]
+  },
+  {
+    "category": "Mining",
+    "title": "Fluorite",
+    "note": "Start near Y 8, the middle of the placement range. Check the surface biome first. Look in Snowy Plains, Snowy Taiga, Ice Spikes, Grove, Snowy Slopes, Frozen Peaks, Jagged Peaks, Snowy Coniferous Forest, Snowy Forest, Muskeg, Frostlight Garden, Snowpetal Grove. Bring an iron pickaxe or better. Use Silk Touch for the intact block. Leave it off to gather the material.",
+    "items": [
+      "jugcraft:deepslate_fluorite_ore",
+      "jugcraft:fluorite",
+      "jugcraft:fluorite_ore"
+    ],
+    "icon": "jugcraft:fluorite_ore",
+    "band": [
+      -32,
+      48
+    ]
+  },
+  {
+    "category": "Mining",
+    "title": "Garnet Sand",
+    "note": "Search near the surface, under up to 2 blocks of cover. Check the surface biome first. Look in Gravel Beach, Highland, Shield, Stony Shore, Windswept Gravelly Hills. Bring a shovel or better.",
+    "items": [
+      "jugcraft:garnet_sand"
+    ],
+    "icon": "jugcraft:garnet_sand",
+    "band": null
+  },
+  {
+    "category": "Mining",
+    "title": "Lead",
+    "note": "Start near Y 8, the middle of the placement range. Search underground in the Overworld. Bring a stone pickaxe or better. Use Silk Touch for the intact block. Leave it off to gather the material.",
+    "items": [
+      "jugcraft:deepslate_lead_ore",
+      "jugcraft:lead_ore",
+      "jugcraft:raw_lead"
+    ],
+    "icon": "jugcraft:lead_ore",
+    "band": [
+      -48,
+      64
+    ]
+  },
+  {
+    "category": "Mining",
+    "title": "Lepidolite",
+    "note": "Start near Y -8, the middle of the placement range. Search underground in the Overworld. Bring an iron pickaxe or better. Use Silk Touch for the intact block. Leave it off to gather the material.",
+    "items": [
+      "jugcraft:deepslate_lepidolite_ore",
+      "jugcraft:lepidolite",
+      "jugcraft:lepidolite_ore"
+    ],
+    "icon": "jugcraft:lepidolite_ore",
+    "band": [
+      -48,
+      32
+    ]
+  },
+  {
+    "category": "Mining",
+    "title": "Monazite",
+    "note": "Start near Y -24, the middle of the placement range. Search underground in the Overworld. Bring an iron pickaxe or better. Use Silk Touch for the intact block. Leave it off to gather the material.",
+    "items": [
+      "jugcraft:deepslate_monazite_ore",
+      "jugcraft:monazite",
+      "jugcraft:monazite_ore"
+    ],
+    "icon": "jugcraft:monazite_ore",
+    "band": [
+      -64,
+      16
+    ]
+  },
+  {
+    "category": "Mining",
+    "title": "Nickel",
+    "note": "Start near Y -24, the middle of the placement range. Search underground in the Overworld. Bring an iron pickaxe or better. Use Silk Touch for the intact block. Leave it off to gather the material.",
+    "items": [
+      "jugcraft:deepslate_nickel_ore",
+      "jugcraft:nickel_ore",
+      "jugcraft:raw_nickel"
+    ],
+    "icon": "jugcraft:nickel_ore",
+    "band": [
+      -64,
+      16
+    ]
+  },
+  {
+    "category": "Mining",
+    "title": "Oil Sand",
+    "note": "Start near Y 70, the middle of the placement range. Look in deserts and badlands. Bring a shovel or better. Use Silk Touch for the intact block. Leave it off to gather the material.",
+    "items": [
+      "jugcraft:bitumen",
+      "jugcraft:oil_sand"
+    ],
+    "icon": "jugcraft:oil_sand",
+    "band": [
+      50,
+      90
+    ]
+  },
+  {
+    "category": "Mining",
+    "title": "Phosphate",
+    "note": "Start near Y 16, the middle of the placement range. Search underground in the Overworld. Bring a stone pickaxe or better. Use Silk Touch for the intact block. Leave it off to gather the material.",
+    "items": [
+      "jugcraft:deepslate_phosphate_ore",
+      "jugcraft:phosphate",
+      "jugcraft:phosphate_ore"
+    ],
+    "icon": "jugcraft:phosphate_ore",
+    "band": [
+      -16,
+      48
+    ]
+  },
+  {
+    "category": "Mining",
+    "title": "Quartz",
+    "note": "Start near Y 40, the middle of the placement range. Check the surface biome first. Look in Highland, Shield, Basin, Windswept Hills, Windswept Gravelly Hills, Windswept Forest, Stony Peaks, Stony Shore. Bring a stone pickaxe or better. Use Silk Touch for the intact block. Leave it off to gather the material.",
+    "items": [
+      "jugcraft:deepslate_quartz_ore",
+      "jugcraft:quartz_ore",
+      "minecraft:quartz"
+    ],
+    "icon": "jugcraft:quartz_ore",
+    "band": [
+      -16,
+      96
+    ]
+  },
+  {
+    "category": "Mining",
+    "title": "Quartz · second zone",
+    "note": "Start near Y 40, the middle of the placement range. Check the surface biome first. Look in Forest, Birch Forest, Taiga, Old Growth Pine Taiga, Old Growth Spruce Taiga, Woodland, Coniferous Forest, Maple Woods, Aspen Glade. Bring a stone pickaxe or better. Use Silk Touch for the intact block. Leave it off to gather the material.",
+    "items": [
+      "jugcraft:deepslate_quartz_ore",
+      "jugcraft:quartz_ore",
+      "minecraft:quartz"
+    ],
+    "icon": "jugcraft:quartz_ore",
+    "band": [
+      -16,
+      96
+    ]
+  },
+  {
+    "category": "Mining",
+    "title": "Rare Earth Sand",
+    "note": "Search near the surface, under up to 4 blocks of cover. Check the surface biome first. Look in Basin, Lake District, Lush River, River. Bring a shovel or better.",
+    "items": [
+      "jugcraft:rare_earth_sand"
+    ],
+    "icon": "jugcraft:rare_earth_sand",
+    "band": null
+  },
+  {
+    "category": "Mining",
+    "title": "Salt",
+    "note": "Start near Y 32, the middle of the placement range. Search underground in the Overworld. Bring a stone pickaxe or better. Use Silk Touch for the intact block. Leave it off to gather the material.",
+    "items": [
+      "jugcraft:deepslate_salt_ore",
+      "jugcraft:salt",
+      "jugcraft:salt_ore"
+    ],
+    "icon": "jugcraft:salt_ore",
+    "band": [
+      0,
+      64
+    ]
+  },
+  {
+    "category": "Mining",
+    "title": "Silver",
+    "note": "Start near Y -16, the middle of the placement range. Search underground in the Overworld. Bring an iron pickaxe or better. Use Silk Touch for the intact block. Leave it off to gather the material.",
+    "items": [
+      "jugcraft:deepslate_silver_ore",
+      "jugcraft:raw_silver",
+      "jugcraft:silver_ore"
+    ],
+    "icon": "jugcraft:silver_ore",
+    "band": [
+      -64,
+      32
+    ]
+  },
+  {
+    "category": "Mining",
+    "title": "Spodumene",
+    "note": "Start near Y 24, the middle of the placement range. Check the surface biome first. Look in Shield, Highland, Basin, Windswept Hills, Windswept Gravelly Hills, Windswept Forest, Stony Peaks. Bring an iron pickaxe or better. Use Silk Touch for the intact block. Leave it off to gather the material.",
+    "items": [
+      "jugcraft:deepslate_spodumene_ore",
+      "jugcraft:spodumene",
+      "jugcraft:spodumene_ore"
+    ],
+    "icon": "jugcraft:spodumene_ore",
+    "band": [
+      -16,
+      64
+    ]
+  },
+  {
+    "category": "Mining",
+    "title": "Thallite",
+    "note": "Start near Y 8, the middle of the placement range. Search underground in the Overworld. Bring a stone pickaxe or better. Use Silk Touch for the intact block. Leave it off to gather the material.",
+    "items": [
+      "jugcraft:deepslate_thallite_ore",
+      "jugcraft:raw_thallite",
+      "jugcraft:thallite_ore"
+    ],
+    "icon": "jugcraft:thallite_ore",
+    "band": [
+      -32,
+      48
+    ]
+  },
+  {
+    "category": "Mining",
+    "title": "Thallite · rich seams",
+    "note": "Start near Y 8, the middle of the placement range. Look for additional pockets in Lush Caves and Glowcap Grotto. Bring a stone pickaxe or better. Use Silk Touch for the intact block. Leave it off to gather the material.",
+    "items": [
+      "jugcraft:deepslate_thallite_ore",
+      "jugcraft:raw_thallite",
+      "jugcraft:thallite_ore"
+    ],
+    "icon": "jugcraft:thallite_ore",
+    "band": [
+      -32,
+      48
+    ]
+  },
+  {
+    "category": "Mining",
+    "title": "Tin",
+    "note": "Start near Y 32, the middle of the placement range. Search underground in the Overworld. Bring a stone pickaxe or better. Use Silk Touch for the intact block. Leave it off to gather the material.",
+    "items": [
+      "jugcraft:deepslate_tin_ore",
+      "jugcraft:raw_tin",
+      "jugcraft:tin_ore"
+    ],
+    "icon": "jugcraft:tin_ore",
+    "band": [
+      -32,
+      96
+    ]
+  },
+  {
+    "category": "Mining",
+    "title": "Tincal",
+    "note": "Start near Y 77, the middle of the placement range. Check desert and badlands sand. Bring a pickaxe or better. Use Silk Touch for the intact block. Leave it off to gather the material.",
+    "items": [
+      "jugcraft:borax",
+      "jugcraft:tincal"
+    ],
+    "icon": "jugcraft:tincal",
+    "band": [
+      55,
+      100
+    ]
+  },
+  {
+    "category": "Mining",
+    "title": "Titanium",
+    "note": "Start near Y -36, the middle of the placement range. Search underground in the Overworld. Bring an iron pickaxe or better. Use Silk Touch for the intact block. Leave it off to gather the material.",
+    "items": [
+      "jugcraft:deepslate_titanium_ore",
+      "jugcraft:raw_titanium",
+      "jugcraft:titanium_ore"
+    ],
+    "icon": "jugcraft:titanium_ore",
+    "band": [
+      -64,
+      -8
+    ]
+  },
+  {
+    "category": "Mining",
+    "title": "Titanium Sand",
+    "note": "Search near the surface, under up to 2 blocks of cover. Check the surface biome first. Look in Dune Beach, Overgrown Beach, Beach. Bring a shovel or better.",
+    "items": [
+      "jugcraft:titanium_sand"
+    ],
+    "icon": "jugcraft:titanium_sand",
+    "band": null
+  },
+  {
+    "category": "Mining",
+    "title": "Tungsten",
+    "note": "Start near Y -32, the middle of the placement range. Search underground in the Overworld. Bring an iron pickaxe or better. Use Silk Touch for the intact block. Leave it off to gather the material.",
+    "items": [
+      "jugcraft:deepslate_tungsten_ore",
+      "jugcraft:raw_tungsten",
+      "jugcraft:tungsten_ore"
+    ],
+    "icon": "jugcraft:tungsten_ore",
+    "band": [
+      -64,
+      0
+    ]
+  },
+  {
+    "category": "Mining",
+    "title": "Uranium",
+    "note": "Start near Y -40, the middle of the placement range. Search underground in the Overworld. Bring an iron pickaxe or better. Use Silk Touch for the intact block. Leave it off to gather the material.",
+    "items": [
+      "jugcraft:deepslate_uranium_ore",
+      "jugcraft:raw_uranium",
+      "jugcraft:uranium_ore"
+    ],
+    "icon": "jugcraft:uranium_ore",
+    "band": [
+      -64,
+      -16
+    ]
+  },
+  {
+    "category": "Mining",
+    "title": "Vanadium Iron",
+    "note": "Start near Y -8, the middle of the placement range. Check the surface biome first. Look in Highland, Basin, Windswept Hills, Windswept Gravelly Hills, Windswept Forest, Stony Peaks. Bring an iron pickaxe or better. Use Silk Touch for the intact block. Leave it off to gather the material.",
+    "items": [
+      "jugcraft:deepslate_vanadium_iron_ore",
+      "jugcraft:vanadium_iron",
+      "jugcraft:vanadium_iron_ore"
+    ],
+    "icon": "jugcraft:vanadium_iron_ore",
+    "band": [
+      -48,
+      32
+    ]
+  },
+  {
+    "category": "Mining",
+    "title": "Vanadium Iron · rich seams",
+    "note": "Start near Y -8, the middle of the placement range. Check the surface biome first. Look in Shield, Volcano. Bring an iron pickaxe or better. Use Silk Touch for the intact block. Leave it off to gather the material.",
+    "items": [
+      "jugcraft:deepslate_vanadium_iron_ore",
+      "jugcraft:vanadium_iron",
+      "jugcraft:vanadium_iron_ore"
+    ],
+    "icon": "jugcraft:vanadium_iron_ore",
+    "band": [
+      -48,
+      32
+    ]
+  },
+  {
+    "category": "Mining",
+    "title": "Zinc",
+    "note": "Start near Y 32, the middle of the placement range. Search underground in the Overworld. Bring a stone pickaxe or better. Use Silk Touch for the intact block. Leave it off to gather the material.",
+    "items": [
+      "jugcraft:deepslate_zinc_ore",
+      "jugcraft:raw_zinc",
+      "jugcraft:zinc_ore"
+    ],
+    "icon": "jugcraft:zinc_ore",
+    "band": [
+      -16,
+      80
+    ]
+  },
+  {
+    "category": "Mining",
+    "title": "Zircon Sand",
+    "note": "Search near the surface, under up to 3 blocks of cover. Check the surface biome first. Look in Outback, Lush Desert, Dry River, Desert, Badlands. Bring a shovel or better.",
+    "items": [
+      "jugcraft:zircon_sand"
+    ],
+    "icon": "jugcraft:zircon_sand",
+    "band": null
+  },
+  {
+    "category": "Sky",
+    "title": "Any shower",
+    "note": "Use a Starfall Basin under open Overworld sky at night. Choose Watch the fall, follow the streak and stay within nine blocks for five seconds. One catch per player each night. Collect both materials with the specimen. Echo Comets double the materials.",
+    "items": [
+      "jugcraft:starfall_glass",
+      "jugcraft:starfall_iron"
+    ],
+    "icon": "jugcraft:starfall_basin",
+    "band": null
+  },
+  {
+    "category": "Sky",
+    "title": "Full moon",
+    "note": "Read the basin forecast for this moon. Use a Starfall Basin under open Overworld sky at night. Choose Watch the fall, follow the streak and stay within nine blocks for five seconds. One catch per player each night.",
+    "items": [
+      "jugcraft:starfall_sample_crown"
+    ],
+    "icon": "jugcraft:starfall_basin",
+    "band": null
+  },
+  {
+    "category": "Sky",
+    "title": "Waning gibbous",
+    "note": "Read the basin forecast for this moon. Use a Starfall Basin under open Overworld sky at night. Choose Watch the fall, follow the streak and stay within nine blocks for five seconds. One catch per player each night.",
+    "items": [
+      "jugcraft:starfall_sample_petal"
+    ],
+    "icon": "jugcraft:starfall_basin",
+    "band": null
+  },
+  {
+    "category": "Sky",
+    "title": "Last quarter",
+    "note": "Read the basin forecast for this moon. Use a Starfall Basin under open Overworld sky at night. Choose Watch the fall, follow the streak and stay within nine blocks for five seconds. One catch per player each night.",
+    "items": [
+      "jugcraft:starfall_sample_sail"
+    ],
+    "icon": "jugcraft:starfall_basin",
+    "band": null
+  },
+  {
+    "category": "Sky",
+    "title": "Waning crescent",
+    "note": "Read the basin forecast for this moon. Use a Starfall Basin under open Overworld sky at night. Choose Watch the fall, follow the streak and stay within nine blocks for five seconds. One catch per player each night.",
+    "items": [
+      "jugcraft:starfall_sample_pine"
+    ],
+    "icon": "jugcraft:starfall_basin",
+    "band": null
+  },
+  {
+    "category": "Sky",
+    "title": "New moon",
+    "note": "Read the basin forecast for this moon. Use a Starfall Basin under open Overworld sky at night. Choose Watch the fall, follow the streak and stay within nine blocks for five seconds. One catch per player each night.",
+    "items": [
+      "jugcraft:starfall_sample_eclipse"
+    ],
+    "icon": "jugcraft:starfall_basin",
+    "band": null
+  },
+  {
+    "category": "Sky",
+    "title": "Waxing crescent",
+    "note": "Read the basin forecast for this moon. Use a Starfall Basin under open Overworld sky at night. Choose Watch the fall, follow the streak and stay within nine blocks for five seconds. One catch per player each night.",
+    "items": [
+      "jugcraft:starfall_sample_ember"
+    ],
+    "icon": "jugcraft:starfall_basin",
+    "band": null
+  },
+  {
+    "category": "Sky",
+    "title": "First quarter",
+    "note": "Read the basin forecast for this moon. Use a Starfall Basin under open Overworld sky at night. Choose Watch the fall, follow the streak and stay within nine blocks for five seconds. One catch per player each night.",
+    "items": [
+      "jugcraft:starfall_sample_drift"
+    ],
+    "icon": "jugcraft:starfall_basin",
+    "band": null
+  },
+  {
+    "category": "Sky",
+    "title": "Waxing gibbous",
+    "note": "Read the basin forecast for this moon. Use a Starfall Basin under open Overworld sky at night. Choose Watch the fall, follow the streak and stay within nine blocks for five seconds. One catch per player each night.",
+    "items": [
+      "jugcraft:starfall_sample_twin"
+    ],
+    "icon": "jugcraft:starfall_basin",
+    "band": null
+  },
+  {
+    "category": "Sky",
+    "title": "Eight nights",
+    "note": "Personally catch all eight different showers at a Starfall Basin. Trading specimens helps with the crafting route but only personal catches mark the album.",
+    "items": [
+      "jugcraft:starfall_orrery"
+    ],
+    "icon": "jugcraft:starfall_basin",
+    "band": null
+  },
+  {
+    "category": "Fair",
+    "title": "County fair",
+    "note": "Bring an adult with a family line within five blocks of a Judging Desk. Enter it with a grade of at least 6 in Yield. Replace earned awards with a gold ingot at any desk.",
+    "items": [
+      "jugcraft:fair_yield_rosette"
+    ],
+    "icon": "jugcraft:fair_desk",
+    "band": null
+  },
+  {
+    "category": "Fair",
+    "title": "County fair",
+    "note": "Bring an adult with a family line within five blocks of a Judging Desk. Enter it with a grade of at least 6 in Vigour. Replace earned awards with a gold ingot at any desk.",
+    "items": [
+      "jugcraft:fair_vigour_rosette"
+    ],
+    "icon": "jugcraft:fair_desk",
+    "band": null
+  },
+  {
+    "category": "Fair",
+    "title": "County fair",
+    "note": "Bring an adult with a family line within five blocks of a Judging Desk. Enter it with a grade of at least 6 in Fertility. Replace earned awards with a gold ingot at any desk.",
+    "items": [
+      "jugcraft:fair_fertility_rosette"
+    ],
+    "icon": "jugcraft:fair_desk",
+    "band": null
+  },
+  {
+    "category": "Fair",
+    "title": "County fair",
+    "note": "Bring an adult with a family line within five blocks of a Judging Desk. Enter it with a grade of at least 6 in Hardiness. Replace earned awards with a gold ingot at any desk.",
+    "items": [
+      "jugcraft:fair_hardiness_rosette"
+    ],
+    "icon": "jugcraft:fair_desk",
+    "band": null
+  },
+  {
+    "category": "Fair",
+    "title": "County fair",
+    "note": "Bring an adult with a family line within five blocks of a Judging Desk. Enter it with a grade of at least 8 in every class on the same animal. Replace earned awards with a gold ingot at any desk.",
+    "items": [
+      "jugcraft:fair_champion"
+    ],
+    "icon": "jugcraft:fair_desk",
+    "band": null
+  },
+  {
+    "category": "Fair",
+    "title": "Brush a show animal",
+    "note": "Use the Astrawand to check an adult reindeer, moose or deer for the showing gift. Crouch and brush once per game day. Yield affects how many bundles you get.",
+    "items": [
+      "jugcraft:fair_winter_velvet"
+    ],
+    "icon": "minecraft:brush",
+    "band": null
+  },
+  {
+    "category": "Fair",
+    "title": "Brush a show animal",
+    "note": "Use the Astrawand to check an adult highland yak, bison, boar, hedgehog, ferret or otter for the showing gift. Crouch and brush once per game day. Yield affects how many bundles you get.",
+    "items": [
+      "jugcraft:fair_hearth_fleece"
+    ],
+    "icon": "minecraft:brush",
+    "band": null
+  },
+  {
+    "category": "Fair",
+    "title": "Brush a show animal",
+    "note": "Use the Astrawand to check an adult duck, ostrich or turkey for the showing gift. Crouch and brush once per game day. Yield affects how many bundles you get.",
+    "items": [
+      "jugcraft:fair_sunny_down"
+    ],
+    "icon": "minecraft:brush",
+    "band": null
+  },
+  {
+    "category": "Fair",
+    "title": "Brush a show animal",
+    "note": "Use the Astrawand to check an adult wildlife tortoise or snail for the showing gift. Crouch and brush once per game day. Yield affects how many bundles you get.",
+    "items": [
+      "jugcraft:fair_pearl_flake"
+    ],
+    "icon": "minecraft:brush",
+    "band": null
+  },
+  {
+    "category": "Gather",
+    "title": "Timber",
+    "note": "Chop a tree and turn its logs into planks. Stack two planks vertically for four sticks. Dead bushes can also drop sticks.",
+    "items": [
+      "minecraft:acacia_log",
+      "minecraft:acacia_planks",
+      "minecraft:birch_log",
+      "minecraft:birch_planks",
+      "minecraft:dark_oak_log",
+      "minecraft:dark_oak_planks",
+      "minecraft:jungle_log",
+      "minecraft:jungle_planks",
+      "minecraft:oak_log",
+      "minecraft:oak_planks",
+      "minecraft:spruce_log",
+      "minecraft:spruce_planks",
+      "minecraft:stick"
+    ],
+    "icon": "minecraft:stick",
+    "band": null
+  },
+  {
+    "category": "Gather",
+    "title": "First stone",
+    "note": "Mine ordinary stone with a pickaxe for cobblestone. Smelt it back into stone, or collect stone directly with Silk Touch.",
+    "items": [
+      "minecraft:cobblestone",
+      "minecraft:stone"
+    ],
+    "icon": "minecraft:cobblestone",
+    "band": null
+  },
+  {
+    "category": "Gather",
+    "title": "Clay beds",
+    "note": "Look underwater in rivers, shallow lakes or lush caves. Break clay without Silk Touch for clay balls. Fire individual balls for bricks.",
+    "items": [
+      "minecraft:brick",
+      "minecraft:clay",
+      "minecraft:clay_ball"
+    ],
+    "icon": "minecraft:clay",
+    "band": null
+  },
+  {
+    "category": "Gather",
+    "title": "Glass",
+    "note": "Collect sand on beaches or in deserts. Smelt it for glass. Use Silk Touch to recover placed glass.",
+    "items": [
+      "minecraft:glass",
+      "minecraft:sand"
+    ],
+    "icon": "minecraft:sand",
+    "band": null
+  },
+  {
+    "category": "Gather",
+    "title": "Loose gravel",
+    "note": "Dig gravel near rivers or underground. Without Silk Touch, some gravel drops flint.",
+    "items": [
+      "minecraft:flint",
+      "minecraft:gravel"
+    ],
+    "icon": "minecraft:gravel",
+    "band": null
+  },
+  {
+    "category": "Gather",
+    "title": "First fuel",
+    "note": "Look for dark flecks on exposed hillsides. A wooden pickaxe works for coal. Set some aside for the coke oven.",
+    "items": [
+      "minecraft:coal",
+      "minecraft:coal_ore"
+    ],
+    "icon": "minecraft:coal",
+    "band": null
+  },
+  {
+    "category": "Gather",
+    "title": "Charcoal",
+    "note": "Smelt a log in an ordinary furnace. Reserve charcoal as an ingredient for silicon. Put separate fuel in the fuel slot.",
+    "items": [
+      "minecraft:charcoal"
+    ],
+    "icon": "minecraft:charcoal",
+    "band": null
+  },
+  {
+    "category": "Gather",
+    "title": "Sand",
+    "note": "Look on beaches, river banks or in deserts. Bring ordinary sand for the fireclay and die blanks.",
+    "items": [
+      "minecraft:sand"
+    ],
+    "icon": "minecraft:sand",
+    "band": null
+  },
+  {
+    "category": "Gather",
+    "title": "Cobblestone",
+    "note": "Mine ordinary stone with a pickaxe without Silk Touch. Smelt cobblestone for stone, then fire stone again for smooth stone.",
+    "items": [
+      "minecraft:cobblestone",
+      "minecraft:smooth_stone",
+      "minecraft:stone"
+    ],
+    "icon": "minecraft:cobblestone",
+    "band": null
+  },
+  {
+    "category": "Gather",
+    "title": "Iron",
+    "note": "Mine tan-flecked ore with a stone pickaxe or better. Smelt raw iron for ingots. Check mountain faces as well as caves.",
+    "items": [
+      "minecraft:deepslate_iron_ore",
+      "minecraft:iron_ingot",
+      "minecraft:iron_ore",
+      "minecraft:raw_iron"
+    ],
+    "icon": "minecraft:raw_iron",
+    "band": null
+  },
+  {
+    "category": "Gather",
+    "title": "Copper",
+    "note": "Explore dripstone caves for copper. Mine with a stone pickaxe or better and smelt the raw pieces.",
+    "items": [
+      "minecraft:copper_ingot",
+      "minecraft:copper_ore",
+      "minecraft:deepslate_copper_ore",
+      "minecraft:raw_copper"
+    ],
+    "icon": "minecraft:raw_copper",
+    "band": null
+  },
+  {
+    "category": "Gather",
+    "title": "Gold",
+    "note": "Badlands have extra gold. Use an iron pickaxe or better on Overworld ore and smelt the raw gold.",
+    "items": [
+      "minecraft:deepslate_gold_ore",
+      "minecraft:gold_ingot",
+      "minecraft:gold_ore",
+      "minecraft:raw_gold"
+    ],
+    "icon": "minecraft:raw_gold",
+    "band": null
+  },
+  {
+    "category": "Gather",
+    "title": "Deep stone",
+    "note": "Search deep below the surface for pale blue flecks. Bring an iron pickaxe or better.",
+    "items": [
+      "minecraft:deepslate_diamond_ore",
+      "minecraft:diamond",
+      "minecraft:diamond_ore"
+    ],
+    "icon": "minecraft:diamond",
+    "band": null
+  },
+  {
+    "category": "Gather",
+    "title": "Redstone",
+    "note": "Look for red flecks in deep caves. Use an iron pickaxe or better without Silk Touch for dust.",
+    "items": [
+      "minecraft:deepslate_redstone_ore",
+      "minecraft:redstone",
+      "minecraft:redstone_ore"
+    ],
+    "icon": "minecraft:redstone",
+    "band": null
+  },
+  {
+    "category": "Gather",
+    "title": "Amethyst geodes",
+    "note": "Search for hollow pockets lined with purple crystals. Harvest full clusters with an iron pickaxe or better. Leave budding blocks in place for regrowth.",
+    "items": [
+      "minecraft:amethyst_block",
+      "minecraft:amethyst_cluster",
+      "minecraft:amethyst_shard"
+    ],
+    "icon": "minecraft:amethyst_shard",
+    "band": null
+  },
+  {
+    "category": "Gather",
+    "title": "Nether quartz",
+    "note": "Look for white veins in netherrack. Mine with a pickaxe without Silk Touch for quartz.",
+    "items": [
+      "minecraft:nether_quartz_ore",
+      "minecraft:quartz"
+    ],
+    "icon": "minecraft:quartz",
+    "band": null
+  },
+  {
+    "category": "Gather",
+    "title": "Ancient debris",
+    "note": "Search underground in the Nether with a diamond pickaxe or better. Smelt the debris for scrap.",
+    "items": [
+      "minecraft:ancient_debris",
+      "minecraft:netherite_scrap"
+    ],
+    "icon": "minecraft:ancient_debris",
+    "band": null
+  },
+  {
+    "category": "Gather",
+    "title": "River cane",
+    "note": "Look along water edges for sugar cane. Leave the bottom stalk planted and harvest the tops. Three cane in a row make paper.",
+    "items": [
+      "minecraft:paper",
+      "minecraft:sugar_cane"
+    ],
+    "icon": "minecraft:sugar_cane",
+    "band": null
+  },
+  {
+    "category": "Gather",
+    "title": "Leather",
+    "note": "Cows can drop leather. Four rabbit hides also make one leather.",
+    "items": [
+      "minecraft:leather",
+      "minecraft:rabbit_hide"
+    ],
+    "icon": "minecraft:leather",
+    "band": null
+  },
+  {
+    "category": "Gather",
+    "title": "String",
+    "note": "Spiders can drop string. Breaking cobwebs with a suitable tool is another source.",
+    "items": [
+      "minecraft:string"
+    ],
+    "icon": "minecraft:string",
+    "band": null
+  },
+  {
+    "category": "Gather",
+    "title": "Honeycomb",
+    "note": "Use shears on a full bee nest or hive with a lit campfire below it. Keep the smoke path clear.",
+    "items": [
+      "minecraft:honeycomb"
+    ],
+    "icon": "minecraft:honeycomb",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Shape a blank",
+    "note": "At a Workshop Bench page to the unfired jobs. Use a workshop hammer, four clay balls, one sand and two brick items per blank. Start with the lining and one mould.",
+    "items": [
+      "jugcraft:green_beam_mould",
+      "jugcraft:green_fireclay_lining",
+      "jugcraft:green_gear_mould",
+      "jugcraft:green_shaft_mould"
+    ],
+    "icon": "jugcraft:workshop_bench",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Fire the fittings",
+    "note": "Select the matching job in a Small Ceramic Kiln. Fire the unfired blank with ordinary fuel. The basin keeps the lining and mould for the next pour.",
+    "items": [
+      "jugcraft:fired_fireclay_lining",
+      "jugcraft:steel_beam_mould",
+      "jugcraft:steel_gear_mould",
+      "jugcraft:steel_shaft_mould"
+    ],
+    "icon": "jugcraft:small_ceramic_kiln",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Set up the casting floor",
+    "note": "Craft with two steel plates, four brick blocks, a ceramic crucible and a furnace. Place against a low side of the Bulk Steel Foundry. Face bellows into the basin.",
+    "items": [
+      "jugcraft:casting_basin"
+    ],
+    "icon": "jugcraft:bulk_steel_foundry",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Cast steel parts",
+    "note": "Select the job, fit its mould and the fired lining. Add steel ingots and fuel. Pump with the menu open or drive the bellows from behind. The foundry can make steel independently.",
+    "items": [
+      "jugcraft:steel_gear",
+      "jugcraft:steel_i_beam",
+      "jugcraft:steel_shaft_blank"
+    ],
+    "icon": "jugcraft:casting_basin",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Build a batch press",
+    "note": "Craft with two gears, two plates and two blocks of steel, a piston and an iron shaft. Place at the front left of a clear three wide, two deep, three high space.",
+    "items": [
+      "jugcraft:batch_metal_press"
+    ],
+    "icon": "jugcraft:steel_gear",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Shape a die",
+    "note": "Choose the matching unfired die at a Workshop Bench. Use a hammer, two steel plates, four clay balls and one sand. Fire the blank in a Small Ceramic Kiln for 20 seconds.",
+    "items": [
+      "jugcraft:beam_die",
+      "jugcraft:green_beam_die",
+      "jugcraft:green_plate_die",
+      "jugcraft:green_rod_die",
+      "jugcraft:plate_die",
+      "jugcraft:rod_die"
+    ],
+    "icon": "jugcraft:small_ceramic_kiln",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Run a batch press",
+    "note": "A crank can drive the lower left socket through a shaft. Supply 16 KE per tick. Use the plate die for four at a time, the rod die for steel shaft blanks or the beam die for I-beams.",
+    "items": [
+      "jugcraft:aluminum_magnesium_plate",
+      "jugcraft:aluminum_plate",
+      "jugcraft:brass_plate",
+      "jugcraft:bronze_plate",
+      "jugcraft:copper_plate",
+      "jugcraft:invar_plate",
+      "jugcraft:iron_plate",
+      "jugcraft:lead_plate",
+      "jugcraft:nickel_plate",
+      "jugcraft:stainless_steel_plate",
+      "jugcraft:steel_i_beam",
+      "jugcraft:steel_plate",
+      "jugcraft:steel_shaft_blank",
+      "jugcraft:thallite_plate",
+      "jugcraft:tin_plate",
+      "jugcraft:titanium_plate",
+      "jugcraft:tungsten_plate",
+      "jugcraft:zinc_plate"
+    ],
+    "icon": "jugcraft:batch_metal_press",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Hammer your first plates",
+    "note": "Choose the plate at a Workshop Bench. Fit a workshop hammer and one matching ingot. Press Start Work and keep the window open. Use the arrows to see the rest of the jobs.",
+    "items": [
+      "jugcraft:brass_plate",
+      "jugcraft:bronze_plate",
+      "jugcraft:copper_plate",
+      "jugcraft:iron_plate",
+      "jugcraft:lead_plate",
+      "jugcraft:steel_plate",
+      "jugcraft:tin_plate",
+      "jugcraft:zinc_plate"
+    ],
+    "icon": "jugcraft:workshop_bench",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Fire the first pottery",
+    "note": "Surround a furnace on four sides with brick blocks for a small kiln. Shape seven clay balls into a pot or four in a T for a lining. Fire each blank with fuel.",
+    "items": [
+      "jugcraft:basic_ceramic_lining",
+      "jugcraft:ceramic_crucible",
+      "jugcraft:small_ceramic_kiln",
+      "jugcraft:unfired_ceramic_crucible",
+      "jugcraft:unfired_ceramic_lining"
+    ],
+    "icon": "jugcraft:small_ceramic_kiln",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Kiln insulation",
+    "note": "One clay ball crafts two unfired insulators. Fire both in a Small Ceramic Kiln. Craft both with six copper wires and one tin ingot for eight cables.",
+    "items": [
+      "jugcraft:ceramic_insulator",
+      "jugcraft:copper_cable",
+      "jugcraft:unfired_insulator"
+    ],
+    "icon": "jugcraft:ceramic_insulator",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Cut copper wire",
+    "note": "Craft two iron ingots above two sticks, leaving the middle column empty. Fit these cutters at the bench and work one copper ingot into three wires.",
+    "items": [
+      "jugcraft:copper_wire",
+      "jugcraft:wire_cutters"
+    ],
+    "icon": "jugcraft:wire_cutters",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Fit the hot crucible",
+    "note": "Fit a basic lining and pot. Combine a second lining with two brick blocks for the insert. Add bellows. Pump while heating one Nether quartz with one charcoal to make silicon.",
+    "items": [
+      "jugcraft:crucible_heat_insert",
+      "jugcraft:silicon",
+      "jugcraft:small_crucible_furnace"
+    ],
+    "icon": "jugcraft:small_crucible_furnace",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Air at the nozzle",
+    "note": "Craft four planks, two leather and an iron shaft together. Place beside a crucible or casting basin with the nozzle pointing in. Start pumping in the station menu or drive from behind.",
+    "items": [
+      "jugcraft:crucible_bellows"
+    ],
+    "icon": "jugcraft:crucible_bellows",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Tin and lead solder",
+    "note": "Heat one tin ingot and one lead ingot together in a fitted Small Crucible Furnace. One batch gives two solder bars. This job needs no bellows.",
+    "items": [
+      "jugcraft:solder_ingot"
+    ],
+    "icon": "jugcraft:solder_ingot",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Solder at the bench",
+    "note": "Craft a copper ingot, stick and clay ball into the soldering tool. Fit it at the bench. Work one silicon, three wires and one solder with heat for four basic circuits.",
+    "items": [
+      "jugcraft:basic_circuit",
+      "jugcraft:soldering_tool"
+    ],
+    "icon": "jugcraft:basic_circuit",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Hand drive",
+    "note": "Craft two iron ingots vertically for four shafts. A plank to the left of a shaft makes a crank. Point the shaft along the drive and turn the crank on its free end.",
+    "items": [
+      "jugcraft:hand_crank",
+      "jugcraft:iron_shaft"
+    ],
+    "icon": "jugcraft:hand_crank",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Steel before power",
+    "note": "Bake coal in the coke oven. Feed one coke and one iron ingot to the steel foundry. Nine steel ingots make a block. First builds has a complete shopping list.",
+    "items": [
+      "jugcraft:coke",
+      "jugcraft:coke_oven",
+      "jugcraft:steel_block",
+      "jugcraft:steel_foundry",
+      "jugcraft:steel_ingot"
+    ],
+    "icon": "jugcraft:steel_foundry",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Upgrade the foundry",
+    "note": "Save three steel blocks before picking up the ordinary foundry. Reuse it with two blast furnaces, two brick blocks, a hopper and the steel blocks. Leave five wide, six deep and six high.",
+    "items": [
+      "jugcraft:bulk_steel_foundry"
+    ],
+    "icon": "jugcraft:bulk_steel_foundry",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Honey Firebrick and trim",
+    "note": "Craft 4 with Bricks, Clay Ball, Sandstone. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_firebrick",
+      "jugcraft:patternshop_firebrick_slab",
+      "jugcraft:patternshop_firebrick_stairs",
+      "jugcraft:patternshop_firebrick_wall"
+    ],
+    "icon": "jugcraft:patternshop_firebrick",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Blue Engineering Brick and trim",
+    "note": "Craft 4 with Bricks, Deepslate, Blue Dye. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_engineer",
+      "jugcraft:patternshop_engineer_slab",
+      "jugcraft:patternshop_engineer_stairs",
+      "jugcraft:patternshop_engineer_wall"
+    ],
+    "icon": "jugcraft:patternshop_engineer",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Pattern Tool Shelf",
+    "note": "Craft 1 with Steel Plate, Spruce Planks, Item Frame. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_rack"
+    ],
+    "icon": "jugcraft:patternshop_rack",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Joining Roller Table",
+    "note": "Craft 2 with Steel Plate, Iron Bars, Piston. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_roller"
+    ],
+    "icon": "jugcraft:patternshop_roller",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Patternmaker’s Bench",
+    "note": "Craft 1 with Steel Plate, Crafting Table, Clay Ball. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_bench"
+    ],
+    "icon": "jugcraft:patternshop_bench",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Moulding Sand Bin",
+    "note": "Craft 1 with Barrel, Sand, Wooden Shovel. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_sand"
+    ],
+    "icon": "jugcraft:patternshop_sand",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Foundry Slag Tub",
+    "note": "Craft 1 with Cauldron, Blackstone, Magma Block. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_slag"
+    ],
+    "icon": "jugcraft:patternshop_slag",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Packed Beam Casting Box",
+    "note": "Craft 2 with Spruce Planks, Sand, Iron Nugget, Brick. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_flask"
+    ],
+    "icon": "jugcraft:patternshop_flask",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Red Gear Pattern Board",
+    "note": "Craft 1 with Spruce Slab, Red Dye, Iron Nugget. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_gear"
+    ],
+    "icon": "jugcraft:patternshop_gear",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Enamel Bay Number 04",
+    "note": "Craft 1 with Steel Plate, Black Dye, Yellow Dye. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_bay"
+    ],
+    "icon": "jugcraft:patternshop_bay",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Shift Ticket Board",
+    "note": "Craft 1 with Spruce Slab, Clock, Paper. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_clock"
+    ],
+    "icon": "jugcraft:patternshop_clock",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Press Drawing Board",
+    "note": "Craft 1 with Spruce Slab, Blue Dye, Paper. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_plan"
+    ],
+    "icon": "jugcraft:patternshop_plan",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Apron and Foundry Gloves",
+    "note": "Craft 1 with Leather, Spruce Slab, Iron Nugget. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_coat"
+    ],
+    "icon": "jugcraft:patternshop_coat",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Two-hand Pouring Ladle",
+    "note": "Craft 1 with Steel Plate, Brick, Stick. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_ladle"
+    ],
+    "icon": "jugcraft:patternshop_ladle",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Ladle Transfer Cart",
+    "note": "Craft 1 with Two-hand Pouring Ladle, Minecart. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_cart"
+    ],
+    "icon": "jugcraft:patternshop_cart",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Suspended Ladle",
+    "note": "Craft 1 with Two-hand Pouring Ladle, Iron Chain. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_sling"
+    ],
+    "icon": "jugcraft:patternshop_sling",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Bundled Billet Display",
+    "note": "Craft 1 with Steel Ingot, Spruce Slab, String. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_pallet"
+    ],
+    "icon": "jugcraft:patternshop_pallet",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Red-hot Cooling Stand",
+    "note": "Craft 1 with Iron Bars, Brick, Magma Block. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_cooling"
+    ],
+    "icon": "jugcraft:patternshop_cooling",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Joining Crane Runway",
+    "note": "Craft 4 with Steel Plate, Iron Bars, Yellow Dye. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_rail"
+    ],
+    "icon": "jugcraft:patternshop_rail",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Overhead Hoist Trolley",
+    "note": "Craft 1 with Steel Gear, Iron Chain, Yellow Dye. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_trolley"
+    ],
+    "icon": "jugcraft:patternshop_trolley",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Hoist Drop Chain",
+    "note": "Craft 2 with Iron Chain, Gray Dye. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_chain"
+    ],
+    "icon": "jugcraft:patternshop_chain",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Striped Hoist Hook",
+    "note": "Craft 1 with Iron Ingot, Iron Chain, Yellow Dye. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_hook"
+    ],
+    "icon": "jugcraft:patternshop_hook",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Foundry Extraction Hood",
+    "note": "Craft 1 with Steel Plate, Iron Bars, Green Dye. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_hood"
+    ],
+    "icon": "jugcraft:patternshop_hood",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Vertical Flue",
+    "note": "Craft 4 with Iron Ingot, Bricks, Gray Dye. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_duct"
+    ],
+    "icon": "jugcraft:patternshop_duct",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Flue Elbow",
+    "note": "Craft 1 with Vertical Flue, Iron Nugget. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_elbow"
+    ],
+    "icon": "jugcraft:patternshop_elbow",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Rain Cap",
+    "note": "Craft 1 with Vertical Flue, Green Dye. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_cap"
+    ],
+    "icon": "jugcraft:patternshop_cap",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Horizontal Flue",
+    "note": "Craft 1 with Vertical Flue. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_cross"
+    ],
+    "icon": "jugcraft:patternshop_cross",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Caged Vent Cover",
+    "note": "Craft 1 with Vertical Flue, Iron Bars. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_fan"
+    ],
+    "icon": "jugcraft:patternshop_fan",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Foundry Floor Boundary",
+    "note": "Craft 12 with Yellow Dye, Black Dye, Paper, Iron Nugget. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_line"
+    ],
+    "icon": "jugcraft:patternshop_line",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Caged Inspection Light",
+    "note": "Craft 2 with Lantern, Iron Bars, Green Dye. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_lamp"
+    ],
+    "icon": "jugcraft:patternshop_lamp",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Drawing Office Desk",
+    "note": "Craft 1 with Spruce Planks, Paper, Blue Dye, Feather. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_desk"
+    ],
+    "icon": "jugcraft:patternshop_desk",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Patternmaker’s Stool",
+    "note": "Craft 2 with Spruce Slab, Iron Bars, Green Dye. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_stool"
+    ],
+    "icon": "jugcraft:patternshop_stool",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Brass Shift Bell",
+    "note": "Craft 1 with Bell, Spruce Slab, Iron Nugget. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_bell"
+    ],
+    "icon": "jugcraft:patternshop_bell",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Vented Tool Cupboard",
+    "note": "Craft 1 with Barrel, Iron Ingot, Green Dye. See Pattern Shop in the handbook for placement.",
+    "items": [
+      "jugcraft:patternshop_locker"
+    ],
+    "icon": "jugcraft:patternshop_locker",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Satin Aluminum Skin and trim",
+    "note": "Craft 4 with Aluminum Plate, Smooth Stone. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_skin",
+      "jugcraft:sunline_skin_slab",
+      "jugcraft:sunline_skin_stairs"
+    ],
+    "icon": "jugcraft:sunline_skin",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Porcelain White Aluminum and trim",
+    "note": "Craft 4 with 4 Satin Aluminum Skin, White Dye. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_milk",
+      "jugcraft:sunline_milk_slab",
+      "jugcraft:sunline_milk_stairs"
+    ],
+    "icon": "jugcraft:sunline_milk",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Lagoon Aluminum and trim",
+    "note": "Craft 4 with 4 Satin Aluminum Skin, Cyan Dye. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_lagoon",
+      "jugcraft:sunline_lagoon_slab",
+      "jugcraft:sunline_lagoon_stairs"
+    ],
+    "icon": "jugcraft:sunline_lagoon",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Graphite Ribbed Aluminum and trim",
+    "note": "Craft 4 with 4 Satin Aluminum Skin, Black Dye. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_graphite",
+      "jugcraft:sunline_graphite_slab",
+      "jugcraft:sunline_graphite_stairs"
+    ],
+    "icon": "jugcraft:sunline_graphite",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Vertical Marquee Light",
+    "note": "Craft 1 with Recessed Light Strip, Glass. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_tube"
+    ],
+    "icon": "jugcraft:sunline_tube",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Enameled Flower Box",
+    "note": "Craft 2 with Lagoon Aluminum, Azalea, Poppy. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_planter"
+    ],
+    "icon": "jugcraft:sunline_planter",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Lane Signal",
+    "note": "Craft 1 with Graphite Ribbed Aluminum, Redstone Torch, Green Dye. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_lane"
+    ],
+    "icon": "jugcraft:sunline_lane",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Corner Picture Window",
+    "note": "Craft 2 with Sunline Picture Window, Satin Aluminum Skin. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_bend"
+    ],
+    "icon": "jugcraft:sunline_bend",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Sunline Picture Window",
+    "note": "Craft 4 with Satin Aluminum Skin, 2 Glass Pane. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_view"
+    ],
+    "icon": "jugcraft:sunline_view",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Sunline Reeded Window",
+    "note": "Craft 4 with Satin Aluminum Skin, 2 Glass Pane, Iron Bars. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_reed"
+    ],
+    "icon": "jugcraft:sunline_reed",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Sunline Skylight",
+    "note": "Craft 4 with Satin Aluminum Skin, 2 Glass. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_roof"
+    ],
+    "icon": "jugcraft:sunline_roof",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Sunline Wired Skylight",
+    "note": "Craft 4 with Satin Aluminum Skin, 2 Glass, Iron Bars. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_wire"
+    ],
+    "icon": "jugcraft:sunline_wire",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Sliding Transom",
+    "note": "Craft 1 with Sunline Picture Window, Redstone, Iron Nugget. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_vent"
+    ],
+    "icon": "jugcraft:sunline_vent",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Sunline Glass Door",
+    "note": "Craft 1 with Lagoon Aluminum, Sunline Picture Window, Iron Nugget. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_door"
+    ],
+    "icon": "jugcraft:sunline_door",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Speed Stripe",
+    "note": "Craft 4 with Porcelain White Aluminum, Lagoon Aluminum, Gold Nugget. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_stripe"
+    ],
+    "icon": "jugcraft:sunline_stripe",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Rounded Speed Stripe",
+    "note": "Craft 1 with Speed Stripe, Clay Ball. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_arc"
+    ],
+    "icon": "jugcraft:sunline_arc",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Lit Entrance Canopy",
+    "note": "Craft 4 with Lagoon Aluminum, Satin Aluminum Skin, Glowstone Dust. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_porch"
+    ],
+    "icon": "jugcraft:sunline_porch",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Rounded Canopy End",
+    "note": "Craft 1 with Lit Entrance Canopy, Clay Ball. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_tip"
+    ],
+    "icon": "jugcraft:sunline_tip",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Fluted Aluminum Pier",
+    "note": "Craft 4 with Graphite Ribbed Aluminum, Satin Aluminum Skin. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_pier"
+    ],
+    "icon": "jugcraft:sunline_pier",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Aluminum Roof Truss",
+    "note": "Craft 4 with Aluminum Magnesium Plate, Iron Bars. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_truss"
+    ],
+    "icon": "jugcraft:sunline_truss",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Aluminum Knee Brace",
+    "note": "Craft 2 with Aluminum Roof Truss, Lagoon Aluminum. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_brace"
+    ],
+    "icon": "jugcraft:sunline_brace",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Aluminum Tie Beam",
+    "note": "Craft 4 with Aluminum Plate, Iron Bars, Iron Nugget. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_tie"
+    ],
+    "icon": "jugcraft:sunline_tie",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Aluminum Return Grille",
+    "note": "Craft 4 with Graphite Ribbed Aluminum, Iron Bars. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_louver"
+    ],
+    "icon": "jugcraft:sunline_louver",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Vertical Sun Fin",
+    "note": "Craft 4 with Lagoon Aluminum, Satin Aluminum Skin, Iron Nugget. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_fin"
+    ],
+    "icon": "jugcraft:sunline_fin",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Louvered Sunshade",
+    "note": "Craft 2 with Vertical Sun Fin, Iron Bars. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_shade"
+    ],
+    "icon": "jugcraft:sunline_shade",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Aluminum Drip Sill",
+    "note": "Craft 4 with Satin Aluminum Skin, Smooth Stone Slab. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_sill"
+    ],
+    "icon": "jugcraft:sunline_sill",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Recessed Light Strip",
+    "note": "Craft 4 with Graphite Ribbed Aluminum, Glowstone Dust. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_strip"
+    ],
+    "icon": "jugcraft:sunline_strip",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Sunline Wall Sconce",
+    "note": "Craft 3 with Lagoon Aluminum, Glowstone Dust, Glass. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_lamp"
+    ],
+    "icon": "jugcraft:sunline_lamp",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Amber Tower Lens",
+    "note": "Craft 2 with Satin Aluminum Skin, Orange Stained Glass, Glowstone Dust. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_tower"
+    ],
+    "icon": "jugcraft:sunline_tower",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Winged Sunrise Emblem",
+    "note": "Craft 1 with Porcelain White Aluminum, Gold Ingot, Glowstone Dust. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_wings"
+    ],
+    "icon": "jugcraft:sunline_wings",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Illuminated Bay Selector",
+    "note": "Craft 1 with Graphite Ribbed Aluminum, Comparator, Glowstone Dust. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_number"
+    ],
+    "icon": "jugcraft:sunline_number",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Sunline Shift Clock",
+    "note": "Craft 1 with Lagoon Aluminum, Clock, Glowstone Dust. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_clock"
+    ],
+    "icon": "jugcraft:sunline_clock",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Oxblood Waiting Chair",
+    "note": "Craft 2 with Satin Aluminum Skin, Red Wool. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_chair"
+    ],
+    "icon": "jugcraft:sunline_chair",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Dispatch File Drawers",
+    "note": "Craft 1 with Lagoon Aluminum, Barrel, Paper. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_cabinet"
+    ],
+    "icon": "jugcraft:sunline_cabinet",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Dispatch Counter",
+    "note": "Craft 2 with Lagoon Aluminum, Porcelain White Aluminum Slab. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_counter"
+    ],
+    "icon": "jugcraft:sunline_counter",
+    "band": null
+  },
+  {
+    "category": "Workshop",
+    "title": "Dispatch Timetable",
+    "note": "Craft 1 with Lagoon Aluminum, Paper, Black Dye. See Sunline Works in the handbook for placement.",
+    "items": [
+      "jugcraft:sunline_board"
+    ],
+    "icon": "jugcraft:sunline_board",
+    "band": null
+  },
+  {
+    "category": "Foraging",
+    "title": "Wild Corn",
+    "note": "Look in Overworld plains or savanna biomes. Break the wild plant without shears for Corn Kernels. Plant on farmland and let the crop mature. Ornamental kernels are a separate possible find.",
+    "items": [
+      "jugcraft:corn",
+      "jugcraft:corn_kernels",
+      "jugcraft:corn_stalks",
+      "jugcraft:ornamental_corn_kernels",
+      "jugcraft:wild_corn"
+    ],
+    "icon": "jugcraft:corn_kernels",
+    "band": null
+  },
+  {
+    "category": "Foraging",
+    "title": "Wild Sunflower",
+    "note": "Look in Overworld plains biomes. Break the wild plant without shears for Sunflower Seeds. Plant on farmland and let the crop mature.",
+    "items": [
+      "jugcraft:sunflower_seeds",
+      "jugcraft:wild_sunflower"
+    ],
+    "icon": "jugcraft:sunflower_seeds",
+    "band": null
+  },
+  {
+    "category": "Foraging",
+    "title": "Wild Beans",
+    "note": "Look in Overworld forest or jungle biomes. Break the wild plant without shears for Beans. Plant on farmland and let the crop mature.",
+    "items": [
+      "jugcraft:beans",
+      "jugcraft:wild_beans"
+    ],
+    "icon": "jugcraft:beans",
+    "band": null
+  },
+  {
+    "category": "Foraging",
+    "title": "Wild Sweet Potato",
+    "note": "Look in Overworld savanna or jungle biomes. Break the wild plant without shears for Sweet Potato. Plant on farmland and let the crop mature.",
+    "items": [
+      "jugcraft:sweet_potato",
+      "jugcraft:wild_sweet_potato"
+    ],
+    "icon": "jugcraft:sweet_potato",
+    "band": null
+  },
+  {
+    "category": "Foraging",
+    "title": "Wild Flax",
+    "note": "Look in Overworld plains or floral biomes. Break the wild plant without shears for Flax Seeds. Plant on farmland and let the crop mature.",
+    "items": [
+      "jugcraft:flax",
+      "jugcraft:flax_seeds",
+      "jugcraft:wild_flax"
+    ],
+    "icon": "jugcraft:flax_seeds",
+    "band": null
+  },
+  {
+    "category": "Foraging",
+    "title": "Wild Tomato",
+    "note": "Look in Overworld jungle or savanna biomes. Break the wild plant without shears for Tomato Seeds. Plant on a trellis and stack more trellis above for climbing room.",
+    "items": [
+      "jugcraft:rotten_tomato",
+      "jugcraft:tomato",
+      "jugcraft:tomato_seeds",
+      "jugcraft:wild_tomato"
+    ],
+    "icon": "jugcraft:tomato_seeds",
+    "band": null
+  },
+  {
+    "category": "Foraging",
+    "title": "Wild Pepper",
+    "note": "Look in Overworld savanna or badlands biomes. Break the wild plant without shears for Pepper Seeds. Plant on farmland and let the crop mature.",
+    "items": [
+      "jugcraft:pepper",
+      "jugcraft:pepper_seeds",
+      "jugcraft:wild_pepper"
+    ],
+    "icon": "jugcraft:pepper_seeds",
+    "band": null
+  },
+  {
+    "category": "Foraging",
+    "title": "Wild Onion",
+    "note": "Look in Overworld plains or hill biomes. Break the wild plant without shears for Onion. Plant on farmland and let the crop mature.",
+    "items": [
+      "jugcraft:onion",
+      "jugcraft:wild_onion"
+    ],
+    "icon": "jugcraft:onion",
+    "band": null
+  },
+  {
+    "category": "Foraging",
+    "title": "Wild Garlic",
+    "note": "Look in Overworld forest or taiga biomes. Break the wild plant without shears for Garlic. Plant on farmland and let the crop mature.",
+    "items": [
+      "jugcraft:garlic",
+      "jugcraft:wild_garlic"
+    ],
+    "icon": "jugcraft:garlic",
+    "band": null
+  },
+  {
+    "category": "Foraging",
+    "title": "Wild Cabbage",
+    "note": "Look in Overworld windswept or hill biomes. Break the wild plant without shears for Cabbage Seeds. Plant on farmland and let the crop mature.",
+    "items": [
+      "jugcraft:cabbage",
+      "jugcraft:cabbage_seeds",
+      "jugcraft:wild_cabbage"
+    ],
+    "icon": "jugcraft:cabbage_seeds",
+    "band": null
+  },
+  {
+    "category": "Foraging",
+    "title": "Wild Oats",
+    "note": "Look in Overworld plains or taiga biomes. Break the wild plant without shears for Oat Seeds. Plant on farmland and let the crop mature.",
+    "items": [
+      "jugcraft:oat_seeds",
+      "jugcraft:oats",
+      "jugcraft:wild_oats"
+    ],
+    "icon": "jugcraft:oat_seeds",
+    "band": null
+  },
+  {
+    "category": "Foraging",
+    "title": "Wild Barley",
+    "note": "Look in Overworld savanna or hill biomes. Break the wild plant without shears for Barley Seeds. Plant on farmland and let the crop mature.",
+    "items": [
+      "jugcraft:barley",
+      "jugcraft:barley_seeds",
+      "jugcraft:wild_barley"
+    ],
+    "icon": "jugcraft:barley_seeds",
+    "band": null
+  },
+  {
+    "category": "Foraging",
+    "title": "Wild Turnip",
+    "note": "Look in Overworld taiga or birch forest biomes. Break the wild plant without shears for Turnip. Plant on farmland and let the crop mature.",
+    "items": [
+      "jugcraft:turnip",
+      "jugcraft:wild_turnip"
+    ],
+    "icon": "jugcraft:turnip",
+    "band": null
+  },
+  {
+    "category": "Foraging",
+    "title": "Wild Rice",
+    "note": "Look in Overworld swamp or river biomes. Break the wild plant without shears for Rice. Search the shallows. Plant in one still water block over bog soil with air above. Harvest the panicles.",
+    "items": [
+      "jugcraft:rice",
+      "jugcraft:rice_panicle",
+      "jugcraft:wild_rice"
+    ],
+    "icon": "jugcraft:rice",
+    "band": null
+  },
+  {
+    "category": "Orchard",
+    "title": "Apple Tree",
+    "note": "Look in Overworld plains or floral biomes. Skip the Steppe. Use ripe leaves to pick fruit. Leave the canopy in place for another harvest. Craft the fruit into Apple Seeds to start a tree at home.",
+    "items": [
+      "jugcraft:apple_leaves",
+      "jugcraft:apple_seeds",
+      "minecraft:apple"
+    ],
+    "icon": "minecraft:apple",
+    "band": null
+  },
+  {
+    "category": "Orchard",
+    "title": "Pear Tree",
+    "note": "Look in Overworld forest or birch forest biomes. Use ripe leaves to pick fruit. Leave the canopy in place for another harvest. Craft the fruit into Pear Seeds to start a tree at home. Also check the Orchard.",
+    "items": [
+      "jugcraft:pear",
+      "jugcraft:pear_leaves",
+      "jugcraft:pear_seeds"
+    ],
+    "icon": "jugcraft:pear",
+    "band": null
+  },
+  {
+    "category": "Orchard",
+    "title": "Peach Tree",
+    "note": "Look in Overworld plains or savanna biomes. Skip the Steppe. Use ripe leaves to pick fruit. Leave the canopy in place for another harvest. Craft the fruit into Peach Pit to start a tree at home. Also check the Orchard.",
+    "items": [
+      "jugcraft:peach",
+      "jugcraft:peach_leaves",
+      "jugcraft:peach_pit"
+    ],
+    "icon": "jugcraft:peach",
+    "band": null
+  },
+  {
+    "category": "Orchard",
+    "title": "Lemon Tree",
+    "note": "Look in Overworld savanna biomes. Use ripe leaves to pick fruit. Leave the canopy in place for another harvest. Craft the fruit into Lemon Seeds to start a tree at home. Also check Mediterranean Forest and the Subtropics.",
+    "items": [
+      "jugcraft:lemon",
+      "jugcraft:lemon_leaves",
+      "jugcraft:lemon_seeds"
+    ],
+    "icon": "jugcraft:lemon",
+    "band": null
+  },
+  {
+    "category": "Orchard",
+    "title": "Orange Tree",
+    "note": "Look in Overworld savanna or jungle biomes. Use ripe leaves to pick fruit. Leave the canopy in place for another harvest. Craft the fruit into Orange Seeds to start a tree at home. Also check Mediterranean Forest and the Subtropics.",
+    "items": [
+      "jugcraft:orange",
+      "jugcraft:orange_leaves",
+      "jugcraft:orange_seeds"
+    ],
+    "icon": "jugcraft:orange",
+    "band": null
+  },
+  {
+    "category": "Orchard",
+    "title": "Plum Tree",
+    "note": "Look in Overworld forest or taiga biomes. Use ripe leaves to pick fruit. Leave the canopy in place for another harvest. Craft the fruit into Plum Pit to start a tree at home.",
+    "items": [
+      "jugcraft:plum",
+      "jugcraft:plum_leaves",
+      "jugcraft:plum_pit"
+    ],
+    "icon": "jugcraft:plum",
+    "band": null
+  },
+  {
+    "category": "Orchard",
+    "title": "Banana Tree",
+    "note": "Look in Overworld jungle biomes. Use ripe leaves to pick fruit. Leave the canopy in place for another harvest. Craft the fruit into Banana Pup to start a tree at home.",
+    "items": [
+      "jugcraft:banana",
+      "jugcraft:banana_leaves",
+      "jugcraft:banana_pup"
+    ],
+    "icon": "jugcraft:banana",
+    "band": null
+  },
+  {
+    "category": "Foraging",
+    "title": "Wild Strawberries",
+    "note": "Look in Overworld forest or floral biomes. Break the wild plant without shears for Strawberry Seeds. Plant on farmland and let the crop mature.",
+    "items": [
+      "jugcraft:strawberry",
+      "jugcraft:strawberry_seeds",
+      "jugcraft:wild_strawberries"
+    ],
+    "icon": "jugcraft:strawberry_seeds",
+    "band": null
+  },
+  {
+    "category": "Foraging",
+    "title": "Wild Blueberries",
+    "note": "Look in Overworld taiga or hill biomes. Break the wild plant without shears for Blueberry Seeds. Plant on farmland and let the crop mature.",
+    "items": [
+      "jugcraft:blueberries",
+      "jugcraft:blueberry_seeds",
+      "jugcraft:wild_blueberries"
+    ],
+    "icon": "jugcraft:blueberry_seeds",
+    "band": null
+  },
+  {
+    "category": "Foraging",
+    "title": "Wild Coffee",
+    "note": "Look in Overworld jungle biomes. Break the wild plant without shears for Coffee Seeds. Plant on farmland and let the crop mature. Roast the harvested coffee cherries for beans.",
+    "items": [
+      "jugcraft:coffee_beans",
+      "jugcraft:coffee_cherries",
+      "jugcraft:coffee_seeds",
+      "jugcraft:wild_coffee"
+    ],
+    "icon": "jugcraft:coffee_seeds",
+    "band": null
+  },
+  {
+    "category": "Foraging",
+    "title": "Wild Carrots",
+    "note": "Look in Overworld plains or floral biomes. Break the wild plant without shears for Carrot. Plant on farmland and let the crop mature.",
+    "items": [
+      "jugcraft:wild_carrots",
+      "minecraft:carrot"
+    ],
+    "icon": "minecraft:carrot",
+    "band": null
+  },
+  {
+    "category": "Foraging",
+    "title": "Wild Potatoes",
+    "note": "Look in Overworld taiga or hill biomes. Break the wild plant without shears for Potato. Plant on farmland and let the crop mature.",
+    "items": [
+      "jugcraft:wild_potatoes",
+      "minecraft:potato"
+    ],
+    "icon": "minecraft:potato",
+    "band": null
+  },
+  {
+    "category": "Foraging",
+    "title": "Wild Beetroots",
+    "note": "Look in Overworld plains or swamp biomes. Break the wild plant without shears for Beetroot Seeds. Plant on farmland and let the crop mature.",
+    "items": [
+      "jugcraft:wild_beetroots",
+      "minecraft:beetroot",
+      "minecraft:beetroot_seeds"
+    ],
+    "icon": "minecraft:beetroot_seeds",
+    "band": null
+  },
+  {
+    "category": "Foraging",
+    "title": "Wild Lettuce",
+    "note": "Look in Overworld plains or floral biomes. Break the wild plant without shears for Lettuce Seeds. Plant on farmland and let the crop mature.",
+    "items": [
+      "jugcraft:lettuce",
+      "jugcraft:lettuce_seeds",
+      "jugcraft:wild_lettuce"
+    ],
+    "icon": "jugcraft:lettuce_seeds",
+    "band": null
+  },
+  {
+    "category": "Foraging",
+    "title": "Wild Spinach",
+    "note": "Look in Overworld forest or plains biomes. Break the wild plant without shears for Spinach Seeds. Plant on farmland and let the crop mature.",
+    "items": [
+      "jugcraft:spinach",
+      "jugcraft:spinach_seeds",
+      "jugcraft:wild_spinach"
+    ],
+    "icon": "jugcraft:spinach_seeds",
+    "band": null
+  },
+  {
+    "category": "Foraging",
+    "title": "Wild Radishes",
+    "note": "Look in Overworld plains or hill biomes. Break the wild plant without shears for Radish. Plant on farmland and let the crop mature.",
+    "items": [
+      "jugcraft:radish",
+      "jugcraft:wild_radishes"
+    ],
+    "icon": "jugcraft:radish",
+    "band": null
+  },
+  {
+    "category": "Foraging",
+    "title": "Wild Peas",
+    "note": "Look in Overworld hill or forest biomes. Break the wild plant without shears for Peas. Plant on farmland and let the crop mature.",
+    "items": [
+      "jugcraft:peas",
+      "jugcraft:wild_peas"
+    ],
+    "icon": "jugcraft:peas",
+    "band": null
+  },
+  {
+    "category": "Foraging",
+    "title": "Wild Cucumbers",
+    "note": "Look in Overworld jungle or savanna biomes. Break the wild plant without shears for Cucumber Seeds. Plant on a trellis and stack more trellis above for climbing room.",
+    "items": [
+      "jugcraft:cucumber",
+      "jugcraft:cucumber_seeds",
+      "jugcraft:wild_cucumbers"
+    ],
+    "icon": "jugcraft:cucumber_seeds",
+    "band": null
+  },
+  {
+    "category": "Foraging",
+    "title": "Wild Eggplant",
+    "note": "Look in Overworld savanna or jungle biomes. Break the wild plant without shears for Eggplant Seeds. Plant on farmland and let the crop mature.",
+    "items": [
+      "jugcraft:eggplant",
+      "jugcraft:eggplant_seeds",
+      "jugcraft:wild_eggplant"
+    ],
+    "icon": "jugcraft:eggplant_seeds",
+    "band": null
+  },
+  {
+    "category": "Foraging",
+    "title": "Wild Zucchini",
+    "note": "Look in Overworld plains or savanna biomes. Break the wild plant without shears for Zucchini Seeds. Plant on farmland and let the crop mature.",
+    "items": [
+      "jugcraft:wild_zucchini",
+      "jugcraft:zucchini",
+      "jugcraft:zucchini_seeds"
+    ],
+    "icon": "jugcraft:zucchini_seeds",
+    "band": null
+  },
+  {
+    "category": "Foraging",
+    "title": "Wild Basil",
+    "note": "Look in Overworld jungle or savanna biomes. Break the wild plant without shears for Basil. Plant on farmland and let the crop mature.",
+    "items": [
+      "jugcraft:basil",
+      "jugcraft:wild_basil"
+    ],
+    "icon": "jugcraft:basil",
+    "band": null
+  },
+  {
+    "category": "Foraging",
+    "title": "Wild Mint",
+    "note": "Look in Overworld river or swamp biomes. Break the wild plant without shears for Mint. Plant on farmland and let the crop mature.",
+    "items": [
+      "jugcraft:mint",
+      "jugcraft:wild_mint"
+    ],
+    "icon": "jugcraft:mint",
+    "band": null
+  },
+  {
+    "category": "Foraging",
+    "title": "Wild Rosemary",
+    "note": "Look in Overworld hill or savanna biomes. Break the wild plant without shears for Rosemary. Plant on farmland and let the crop mature.",
+    "items": [
+      "jugcraft:rosemary",
+      "jugcraft:wild_rosemary"
+    ],
+    "icon": "jugcraft:rosemary",
+    "band": null
+  },
+  {
+    "category": "Foraging",
+    "title": "Wild Thyme",
+    "note": "Look in Overworld hill or plains biomes. Break the wild plant without shears for Thyme. Plant on farmland and let the crop mature.",
+    "items": [
+      "jugcraft:thyme",
+      "jugcraft:wild_thyme"
+    ],
+    "icon": "jugcraft:thyme",
+    "band": null
+  },
+  {
+    "category": "Foraging",
+    "title": "Wild Parsley",
+    "note": "Look in Overworld plains or forest biomes. Break the wild plant without shears for Parsley. Plant on farmland and let the crop mature.",
+    "items": [
+      "jugcraft:parsley",
+      "jugcraft:wild_parsley"
+    ],
+    "icon": "jugcraft:parsley",
+    "band": null
+  },
+  {
+    "category": "Foraging",
+    "title": "Wild Sage",
+    "note": "Look in Overworld savanna or plains biomes. Break the wild plant without shears for Sage. Plant on farmland and let the crop mature.",
+    "items": [
+      "jugcraft:sage",
+      "jugcraft:wild_sage"
+    ],
+    "icon": "jugcraft:sage",
+    "band": null
+  },
+  {
+    "category": "Foraging",
+    "title": "Wild Dill",
+    "note": "Look in Overworld plains or floral biomes. Break the wild plant without shears for Dill. Plant on farmland and let the crop mature.",
+    "items": [
+      "jugcraft:dill",
+      "jugcraft:wild_dill"
+    ],
+    "icon": "jugcraft:dill",
+    "band": null
+  },
+  {
+    "category": "Foraging",
+    "title": "Wild Chives",
+    "note": "Look in Overworld forest or taiga biomes. Break the wild plant without shears for Chives. Plant on farmland and let the crop mature.",
+    "items": [
+      "jugcraft:chives",
+      "jugcraft:wild_chives"
+    ],
+    "icon": "jugcraft:chives",
+    "band": null
+  },
+  {
+    "category": "Foraging",
+    "title": "Wild Black Pepper",
+    "note": "Look in Overworld jungle biomes. Break the wild plant without shears for Peppercorns. Plant on a trellis and stack more trellis above for climbing room.",
+    "items": [
+      "jugcraft:peppercorns",
+      "jugcraft:wild_peppercorns"
+    ],
+    "icon": "jugcraft:peppercorns",
+    "band": null
+  },
+  {
+    "category": "Foraging",
+    "title": "Wild Vanilla",
+    "note": "Look in Overworld jungle biomes. Break the wild plant without shears for Vanilla Pods. Plant on a trellis and stack more trellis above for climbing room.",
+    "items": [
+      "jugcraft:vanilla_pods",
+      "jugcraft:wild_vanilla"
+    ],
+    "icon": "jugcraft:vanilla_pods",
+    "band": null
+  },
+  {
+    "category": "Foraging",
+    "title": "Wild Ginger",
+    "note": "Look in Overworld jungle or swamp biomes. Break the wild plant without shears for Ginger. Plant on farmland and let the crop mature.",
+    "items": [
+      "jugcraft:ginger",
+      "jugcraft:wild_ginger"
+    ],
+    "icon": "jugcraft:ginger",
+    "band": null
+  },
+  {
+    "category": "Foraging",
+    "title": "Wild Mustard",
+    "note": "Look in Overworld plains or floral biomes. Break the wild plant without shears for Mustard Seeds. Plant on farmland and let the crop mature.",
+    "items": [
+      "jugcraft:mustard_seeds",
+      "jugcraft:wild_mustard"
+    ],
+    "icon": "jugcraft:mustard_seeds",
+    "band": null
+  },
+  {
+    "category": "Foraging",
+    "title": "Wild Saffron Crocus",
+    "note": "Look in Overworld savanna or hill biomes. Break the wild plant without shears for Crocus Bulb. Plant on farmland and let the crop mature.",
+    "items": [
+      "jugcraft:crocus_bulb",
+      "jugcraft:saffron",
+      "jugcraft:wild_saffron"
+    ],
+    "icon": "jugcraft:crocus_bulb",
+    "band": null
+  },
+  {
+    "category": "Orchard",
+    "title": "Cinnamon Tree",
+    "note": "Look in Overworld jungle biomes. Use an axe on a cinnamon log to strip the bark. Keep a sapling from the leaves to grow another tree.",
+    "items": [
+      "jugcraft:cinnamon",
+      "jugcraft:cinnamon_leaves",
+      "jugcraft:cinnamon_log",
+      "jugcraft:cinnamon_sapling",
+      "jugcraft:stripped_cinnamon_log"
+    ],
+    "icon": "jugcraft:cinnamon",
+    "band": null
+  },
+  {
+    "category": "Treasure",
+    "title": "Misfit Post",
+    "note": "Krampus Hollow. Look for the envelope above the post office. Check the chest. Its contents can vary.",
+    "items": [
+      "jugcraft:krampus_black_mark",
+      "jugcraft:krampus_ledger",
+      "jugcraft:krampus_letterbox",
+      "jugcraft:krampus_raven",
+      "jugcraft:krampus_stolen_ribbon",
+      "jugcraft:krampus_winter_ledger",
+      "minecraft:diamond",
+      "minecraft:emerald",
+      "minecraft:golden_apple",
+      "minecraft:golden_carrot",
+      "minecraft:name_tag",
+      "minecraft:pumpkin_pie",
+      "minecraft:torch"
+    ],
+    "icon": "minecraft:chest",
+    "band": null
+  },
+  {
+    "category": "Treasure",
+    "title": "Ribbon Mill",
+    "note": "Krampus Hollow. Follow the waterwheel to the mill. Check the chest. Its contents can vary.",
+    "items": [
+      "jugcraft:krampus_bent_fir",
+      "jugcraft:krampus_black_mark",
+      "jugcraft:krampus_imp",
+      "jugcraft:krampus_plum_parcel",
+      "jugcraft:krampus_spindle",
+      "jugcraft:krampus_stolen_ribbon",
+      "minecraft:diamond",
+      "minecraft:experience_bottle",
+      "minecraft:gold_block",
+      "minecraft:golden_carrot",
+      "minecraft:pumpkin_pie",
+      "minecraft:torch"
+    ],
+    "icon": "minecraft:chest",
+    "band": null
+  },
+  {
+    "category": "Treasure",
+    "title": "Silent Belfry",
+    "note": "Krampus Hollow. Look between the twin spires. Check the chest. Its contents can vary.",
+    "items": [
+      "jugcraft:krampus_black_mark",
+      "jugcraft:krampus_candelabrum",
+      "jugcraft:krampus_stolen_ribbon",
+      "jugcraft:krampus_toll_bell",
+      "jugcraft:krampus_tower",
+      "jugcraft:krampus_winter_seal",
+      "minecraft:ancient_debris",
+      "minecraft:diamond",
+      "minecraft:enchanted_golden_apple",
+      "minecraft:golden_carrot",
+      "minecraft:pumpkin_pie",
+      "minecraft:torch",
+      "minecraft:totem_of_undying"
+    ],
+    "icon": "minecraft:chest",
+    "band": null
+  },
+  {
+    "category": "Treasure",
+    "title": "Sugarplum Theatre",
+    "note": "Krampus Hollow. Look for pink fanlights and a stage. Check the chest. Its contents can vary.",
+    "items": [
+      "jugcraft:krampus_black_mark",
+      "jugcraft:krampus_harp",
+      "jugcraft:krampus_opera_cake",
+      "jugcraft:krampus_rose_cloche",
+      "jugcraft:krampus_slippers",
+      "jugcraft:krampus_stolen_ribbon",
+      "jugcraft:krampus_toy_stage",
+      "jugcraft:krampus_vanity",
+      "minecraft:diamond",
+      "minecraft:emerald_block",
+      "minecraft:experience_bottle",
+      "minecraft:gold_block",
+      "minecraft:golden_apple",
+      "minecraft:golden_carrot",
+      "minecraft:pumpkin_pie",
+      "minecraft:torch"
+    ],
+    "icon": "minecraft:chest",
+    "band": null
+  },
+  {
+    "category": "Treasure",
+    "title": "Clockwork Fort",
+    "note": "Krampus Hollow. Find the parade clock. Check the chest. Its contents can vary.",
+    "items": [
+      "jugcraft:krampus_black_mark",
+      "jugcraft:krampus_drum",
+      "jugcraft:krampus_parade_clock",
+      "jugcraft:krampus_rocker",
+      "jugcraft:krampus_stolen_ribbon",
+      "jugcraft:krampus_toy_fort",
+      "jugcraft:krampus_toy_train",
+      "jugcraft:krampus_turnkey",
+      "minecraft:diamond",
+      "minecraft:emerald_block",
+      "minecraft:experience_bottle",
+      "minecraft:gold_block",
+      "minecraft:golden_apple",
+      "minecraft:golden_carrot",
+      "minecraft:pumpkin_pie",
+      "minecraft:torch"
+    ],
+    "icon": "minecraft:chest",
+    "band": null
+  },
+  {
+    "category": "Treasure",
+    "title": "Hollow Waxworks",
+    "note": "Krampus Hollow. Look for candle towers and choir benches. Check the chest. Its contents can vary.",
+    "items": [
+      "jugcraft:krampus_black_mark",
+      "jugcraft:krampus_dipper",
+      "jugcraft:krampus_lantern",
+      "jugcraft:krampus_organ",
+      "jugcraft:krampus_skull",
+      "jugcraft:krampus_stolen_ribbon",
+      "jugcraft:krampus_toy_abbey",
+      "jugcraft:krampus_vigil",
+      "minecraft:diamond",
+      "minecraft:emerald_block",
+      "minecraft:experience_bottle",
+      "minecraft:gold_block",
+      "minecraft:golden_apple",
+      "minecraft:golden_carrot",
+      "minecraft:pumpkin_pie",
+      "minecraft:torch"
+    ],
+    "icon": "minecraft:chest",
+    "band": null
+  },
+  {
+    "category": "Treasure",
+    "title": "Crooked Depot",
+    "note": "Krampus Hollow. Find the striped sorting hall. Check the chest. Its contents can vary.",
+    "items": [
+      "jugcraft:krampus_black_mark",
+      "jugcraft:krampus_chimney",
+      "jugcraft:krampus_deer",
+      "jugcraft:krampus_sorter",
+      "jugcraft:krampus_stampdesk",
+      "jugcraft:krampus_stolen_ribbon",
+      "jugcraft:krampus_toy_depot",
+      "jugcraft:krampus_trap",
+      "minecraft:diamond",
+      "minecraft:emerald_block",
+      "minecraft:experience_bottle",
+      "minecraft:gold_block",
+      "minecraft:golden_apple",
+      "minecraft:golden_carrot",
+      "minecraft:pumpkin_pie",
+      "minecraft:torch"
+    ],
+    "icon": "minecraft:chest",
+    "band": null
+  },
+  {
+    "category": "Treasure",
+    "title": "Blackpine Hall",
+    "note": "Krampus Hollow. Search the hall with the horned arch. Check the chest. Its contents can vary.",
+    "items": [
+      "jugcraft:krampus_black_mark",
+      "jugcraft:krampus_candelabrum",
+      "jugcraft:krampus_lantern",
+      "jugcraft:krampus_parade_clock",
+      "jugcraft:krampus_rose_cloche",
+      "jugcraft:krampus_stolen_ribbon",
+      "jugcraft:krampus_toll_bell",
+      "jugcraft:krampus_tower",
+      "jugcraft:krampus_vigil",
+      "jugcraft:krampus_winter_seal",
+      "minecraft:ancient_debris",
+      "minecraft:diamond",
+      "minecraft:enchanted_golden_apple",
+      "minecraft:totem_of_undying"
+    ],
+    "icon": "minecraft:chest",
+    "band": null
+  },
+  {
+    "category": "Treasure",
+    "title": "Hollow Strongbox",
+    "note": "Krampus Hollow. Search upstairs at the theatre, fort, waxworks or depot. Blackpine Hall has two. Check the chest. Its contents can vary.",
+    "items": [
+      "jugcraft:krampus_black_mark",
+      "minecraft:ancient_debris",
+      "minecraft:diamond_block",
+      "minecraft:echo_shard",
+      "minecraft:emerald_block",
+      "minecraft:enchanted_golden_apple",
+      "minecraft:gold_block",
+      "minecraft:heart_of_the_sea",
+      "minecraft:totem_of_undying"
+    ],
+    "icon": "minecraft:chest",
+    "band": null
+  },
+  {
+    "category": "Treasure",
+    "title": "Gingerbread Town",
+    "note": "Search the structure chests in Candy Cavity. This is a possible find.",
+    "items": [
+      "jugcraft:cavern_candy_cane",
+      "jugcraft:cavern_caramel_apple",
+      "jugcraft:cavern_cave_tablet",
+      "jugcraft:cavern_chocolate_ice_cream_scoop",
+      "jugcraft:cavern_gingerbread_crumbs",
+      "jugcraft:cavern_peppermint_powder",
+      "jugcraft:cavern_sprinkles",
+      "jugcraft:cavern_sweetberry_ice_cream_scoop",
+      "jugcraft:cavern_vanilla_ice_cream_scoop",
+      "minecraft:bread",
+      "minecraft:cookie"
+    ],
+    "icon": "minecraft:chest",
+    "band": null
+  },
+  {
+    "category": "Treasure",
+    "title": "Licowitch Tower",
+    "note": "Search the structure chests in Candy Cavity. This is a possible find.",
+    "items": [
+      "jugcraft:cavern_candy_cane",
+      "jugcraft:cavern_caramel_apple",
+      "jugcraft:cavern_cave_tablet",
+      "jugcraft:cavern_chocolate_ice_cream_scoop",
+      "jugcraft:cavern_disc_fragment_tasty",
+      "jugcraft:cavern_frostmint_spear",
+      "jugcraft:cavern_gumball_pile",
+      "jugcraft:cavern_hot_chocolate_bottle",
+      "jugcraft:cavern_peppermint_powder",
+      "jugcraft:cavern_purple_soda_bottle",
+      "jugcraft:cavern_purple_soda_bottle_rocket",
+      "jugcraft:cavern_radiant_essence",
+      "jugcraft:cavern_sundrop",
+      "jugcraft:cavern_sweetberry_ice_cream_scoop",
+      "jugcraft:cavern_vanilla_ice_cream_scoop",
+      "minecraft:book",
+      "minecraft:cookie",
+      "minecraft:name_tag"
+    ],
+    "icon": "minecraft:chest",
+    "band": null
+  },
+  {
+    "category": "Treasure",
+    "title": "Abyssal Ruins",
+    "note": "Search the structure chests in Abyssal Chasm. This is a possible find.",
+    "items": [
+      "jugcraft:cavern_cave_tablet",
+      "jugcraft:cavern_diving_boots",
+      "jugcraft:cavern_diving_chestplate",
+      "jugcraft:cavern_diving_helmet",
+      "jugcraft:cavern_diving_leggings",
+      "jugcraft:cavern_game_controller",
+      "jugcraft:cavern_guardian_pottery_sherd",
+      "jugcraft:cavern_hero_pottery_sherd",
+      "jugcraft:cavern_lanternfish",
+      "jugcraft:cavern_marine_snow",
+      "jugcraft:cavern_muck",
+      "jugcraft:cavern_pearl",
+      "jugcraft:cavern_scrap_metal",
+      "jugcraft:cavern_tripodfish",
+      "minecraft:book",
+      "minecraft:copper_ingot",
+      "minecraft:gunpowder"
+    ],
+    "icon": "minecraft:chest",
+    "band": null
+  },
+  {
+    "category": "Treasure",
+    "title": "Magnetic Ruins",
+    "note": "Search the structure chests in Magnetic Caves. This is a possible find.",
+    "items": [
+      "jugcraft:cavern_azure_neodymium_ingot",
+      "jugcraft:cavern_cave_tablet",
+      "jugcraft:cavern_metal_swarf",
+      "jugcraft:cavern_notor_gizmo",
+      "jugcraft:cavern_polarity_armor_trim_smithing_template",
+      "jugcraft:cavern_raw_azure_neodymium",
+      "jugcraft:cavern_raw_scarlet_neodymium",
+      "jugcraft:cavern_scarlet_neodymium_ingot",
+      "jugcraft:cavern_scrap_metal",
+      "jugcraft:cavern_seeking_arrow",
+      "jugcraft:cavern_telecore",
+      "minecraft:arrow",
+      "minecraft:book",
+      "minecraft:iron_boots",
+      "minecraft:iron_ingot",
+      "minecraft:name_tag",
+      "minecraft:raw_iron",
+      "minecraft:tnt"
+    ],
+    "icon": "minecraft:chest",
+    "band": null
+  },
+  {
+    "category": "Treasure",
+    "title": "Toxic Ruins",
+    "note": "Search the structure chests in Toxic Caves. This is a possible find.",
+    "items": [
+      "jugcraft:cavern_cave_tablet",
+      "jugcraft:cavern_cinder_block",
+      "jugcraft:cavern_cinder_brick",
+      "jugcraft:cavern_green_soylent",
+      "jugcraft:cavern_hazmat_boots",
+      "jugcraft:cavern_hazmat_chestplate",
+      "jugcraft:cavern_hazmat_leggings",
+      "jugcraft:cavern_hazmat_mask",
+      "jugcraft:cavern_radon_bottle",
+      "jugcraft:cavern_slam",
+      "jugcraft:cavern_spelunkie",
+      "jugcraft:cavern_uranium_rod",
+      "jugcraft:cavern_waste_drum",
+      "minecraft:bone",
+      "minecraft:music_disc_11",
+      "minecraft:poisonous_potato",
+      "minecraft:rotten_flesh"
+    ],
+    "icon": "minecraft:chest",
+    "band": null
+  },
+  {
+    "category": "Treasure",
+    "title": "Caveman House",
+    "note": "Search the structure chests in Primordial Caves. This is a possible find.",
+    "items": [
+      "jugcraft:beast_ancient_dart",
+      "jugcraft:cavern_amber",
+      "jugcraft:cavern_cave_painting_friendship",
+      "jugcraft:cavern_cave_painting_hunt",
+      "jugcraft:cavern_cave_painting_mystery_1",
+      "jugcraft:cavern_cave_painting_mystery_2",
+      "jugcraft:cavern_cave_painting_mystery_3",
+      "jugcraft:cavern_cave_painting_mystery_4",
+      "jugcraft:cavern_cave_painting_mystery_5",
+      "jugcraft:cavern_cave_painting_mystery_6",
+      "jugcraft:cavern_cave_painting_mystery_7",
+      "jugcraft:cavern_cave_painting_mystery_8",
+      "jugcraft:cavern_cave_painting_mystery_9",
+      "jugcraft:cavern_cave_tablet",
+      "jugcraft:cavern_dinosaur_nugget",
+      "jugcraft:cavern_dinosaur_pottery_sherd",
+      "jugcraft:cavern_fiddlehead",
+      "jugcraft:cavern_footprint_pottery_sherd",
+      "jugcraft:cavern_limestone_spear",
+      "jugcraft:cavern_pine_nuts",
+      "jugcraft:cavern_primitive_club",
+      "jugcraft:cavern_primordial_helmet",
+      "jugcraft:cavern_primordial_pants",
+      "jugcraft:cavern_primordial_tunic",
+      "jugcraft:cavern_tough_hide",
+      "jugcraft:cavern_tree_star",
+      "minecraft:bone",
+      "minecraft:bowl",
+      "minecraft:charcoal",
+      "minecraft:flint"
+    ],
+    "icon": "minecraft:chest",
+    "band": null
+  },
+  {
+    "category": "Treasure",
+    "title": "Underground Cabin",
+    "note": "Search the structure chests in the underground cave network. This is a possible find.",
+    "items": [
+      "jugcraft:cavern_underground_cabin_explorer_map",
+      "minecraft:book",
+      "minecraft:coal",
+      "minecraft:cobblestone",
+      "minecraft:copper_ingot",
+      "minecraft:diamond",
+      "minecraft:glow_berries",
+      "minecraft:iron_helmet",
+      "minecraft:iron_ingot",
+      "minecraft:iron_pickaxe",
+      "minecraft:paper",
+      "minecraft:raw_iron",
+      "minecraft:stone_pickaxe",
+      "minecraft:torch"
+    ],
+    "icon": "minecraft:chest",
+    "band": null
+  },
+  {
+    "category": "Treasure",
+    "title": "Keep",
+    "note": "Search the structure chests in an Overworld keep. This is a possible find.",
+    "items": [
+      "jugcraft:landscape_ring_of_experience",
+      "jugcraft:landscape_ring_of_glory",
+      "jugcraft:landscape_ring_of_health",
+      "minecraft:arrow",
+      "minecraft:beetroot",
+      "minecraft:beetroot_seeds",
+      "minecraft:bone",
+      "minecraft:book",
+      "minecraft:bread",
+      "minecraft:emerald",
+      "minecraft:experience_bottle",
+      "minecraft:gold_ingot",
+      "minecraft:golden_apple",
+      "minecraft:gunpowder",
+      "minecraft:iron_ingot",
+      "minecraft:rotten_flesh"
+    ],
+    "icon": "minecraft:chest",
+    "band": null
+  },
+  {
+    "category": "Treasure",
+    "title": "Camp",
+    "note": "Search the structure chests in an Overworld camp. This is a possible find.",
+    "items": [
+      "minecraft:arrow",
+      "minecraft:beetroot",
+      "minecraft:beetroot_seeds",
+      "minecraft:bone",
+      "minecraft:bread",
+      "minecraft:experience_bottle",
+      "minecraft:gold_nugget",
+      "minecraft:iron_ingot",
+      "minecraft:iron_nugget",
+      "minecraft:name_tag",
+      "minecraft:rotten_flesh"
+    ],
+    "icon": "minecraft:chest",
+    "band": null
+  },
+  {
+    "category": "Fishing",
+    "title": "Regional rod catch",
+    "note": "Cast in cold oceans and cold beaches. The float decides the biome. Open Angler’s log for named waters and your personal catch record.",
+    "items": [
+      "jugcraft:aquatic_atlantic_cod",
+      "jugcraft:aquatic_blackfish",
+      "jugcraft:aquatic_pacific_halibut",
+      "jugcraft:aquatic_pollock"
+    ],
+    "icon": "jugcraft:aquatic_atlantic_cod",
+    "band": null
+  },
+  {
+    "category": "Fishing",
+    "title": "Regional rod catch",
+    "note": "Cast in oceans and beaches outside hot biomes. The float decides the biome. Open Angler’s log for named waters and your personal catch record.",
+    "items": [
+      "jugcraft:aquatic_atlantic_halibut",
+      "jugcraft:aquatic_atlantic_herring"
+    ],
+    "icon": "jugcraft:aquatic_atlantic_halibut",
+    "band": null
+  },
+  {
+    "category": "Fishing",
+    "title": "Regional rod catch",
+    "note": "Cast in cold beaches and cold aquatic biomes. The float decides the biome. Open Angler’s log for named waters and your personal catch record.",
+    "items": [
+      "jugcraft:aquatic_pink_salmon"
+    ],
+    "icon": "jugcraft:aquatic_pink_salmon",
+    "band": null
+  },
+  {
+    "category": "Fishing",
+    "title": "Regional rod catch",
+    "note": "Cast in cold coasts or rivers outside hot biomes. The float decides the biome. Open Angler’s log for named waters and your personal catch record.",
+    "items": [
+      "jugcraft:aquatic_rainbow_trout"
+    ],
+    "icon": "jugcraft:aquatic_rainbow_trout",
+    "band": null
+  },
+  {
+    "category": "Fishing",
+    "title": "Regional rod catch",
+    "note": "Cast in dry biomes outside the cold regions. The float decides the biome. Open Angler’s log for named waters and your personal catch record.",
+    "items": [
+      "jugcraft:aquatic_bayad",
+      "jugcraft:aquatic_boulti",
+      "jugcraft:aquatic_capitaine",
+      "jugcraft:aquatic_synodontis"
+    ],
+    "icon": "jugcraft:aquatic_bayad",
+    "band": null
+  },
+  {
+    "category": "Fishing",
+    "title": "Regional rod catch",
+    "note": "Cast in waters outside the following biome groups — ocean, beach, hot, desert, snowy, jungle. The float decides the biome. Open Angler’s log for named waters and your personal catch record.",
+    "items": [
+      "jugcraft:aquatic_smallmouth_bass"
+    ],
+    "icon": "jugcraft:aquatic_smallmouth_bass",
+    "band": null
+  },
+  {
+    "category": "Fishing",
+    "title": "Regional rod catch",
+    "note": "Cast in waters outside the following biome groups — ocean, beach, cold, desert, snowy, jungle. The float decides the biome. Open Angler’s log for named waters and your personal catch record.",
+    "items": [
+      "jugcraft:aquatic_largemouth_bass"
+    ],
+    "icon": "jugcraft:aquatic_largemouth_bass",
+    "band": null
+  },
+  {
+    "category": "Fishing",
+    "title": "Regional rod catch",
+    "note": "Cast in waters outside the following biome groups — ocean, beach, desert, jungle. The float decides the biome. Open Angler’s log for named waters and your personal catch record.",
+    "items": [
+      "jugcraft:aquatic_bluegill",
+      "jugcraft:aquatic_carp",
+      "jugcraft:aquatic_minnow"
+    ],
+    "icon": "jugcraft:aquatic_bluegill",
+    "band": null
+  },
+  {
+    "category": "Fishing",
+    "title": "Regional rod catch",
+    "note": "Cast in waters outside the following biome groups — ocean, beach, hot, desert, jungle. The float decides the biome. Open Angler’s log for named waters and your personal catch record.",
+    "items": [
+      "jugcraft:aquatic_brown_trout",
+      "jugcraft:aquatic_muskellunge",
+      "jugcraft:aquatic_perch"
+    ],
+    "icon": "jugcraft:aquatic_brown_trout",
+    "band": null
+  },
+  {
+    "category": "Fishing",
+    "title": "Regional rod catch",
+    "note": "Cast in waters outside the following biome groups — ocean, beach, desert, snowy, jungle. The float decides the biome. Open Angler’s log for named waters and your personal catch record.",
+    "items": [
+      "jugcraft:aquatic_catfish",
+      "jugcraft:aquatic_gar"
+    ],
+    "icon": "jugcraft:aquatic_catfish",
+    "band": null
+  },
+  {
+    "category": "Fishing",
+    "title": "Regional rod catch",
+    "note": "Cast in jungle waters. The float decides the biome. Open Angler’s log for named waters and your personal catch record.",
+    "items": [
+      "jugcraft:aquatic_arapaima",
+      "jugcraft:aquatic_arrau_turtle",
+      "jugcraft:aquatic_piranha",
+      "jugcraft:aquatic_tambaqui"
+    ],
+    "icon": "jugcraft:aquatic_arapaima",
+    "band": null
+  },
+  {
+    "category": "Fishing",
+    "title": "Regional rod catch",
+    "note": "Cast in mushroom biomes. The float decides the biome. Open Angler’s log for named waters and your personal catch record.",
+    "items": [
+      "jugcraft:aquatic_brown_shrooma",
+      "jugcraft:aquatic_red_shrooma"
+    ],
+    "icon": "jugcraft:aquatic_brown_shrooma",
+    "band": null
+  },
+  {
+    "category": "Fishing",
+    "title": "Regional rod catch",
+    "note": "Cast in oceans and beaches. The float decides the biome. Open Angler’s log for named waters and your personal catch record.",
+    "items": [
+      "jugcraft:aquatic_jellyfish",
+      "jugcraft:aquatic_red_grouper",
+      "jugcraft:aquatic_tuna"
+    ],
+    "icon": "jugcraft:aquatic_jellyfish",
+    "band": null
+  },
+  {
+    "category": "Fishing",
+    "title": "Regional rod catch",
+    "note": "Cast in swamps. The float decides the biome. Open Angler’s log for named waters and your personal catch record.",
+    "items": [
+      "jugcraft:aquatic_box_turtle",
+      "jugcraft:aquatic_leech"
+    ],
+    "icon": "jugcraft:aquatic_leech",
+    "band": null
+  },
+  {
+    "category": "Fishing",
+    "title": "Regional rod catch",
+    "note": "Cast in Twilight biomes if present. The float decides the biome. Open Angler’s log for named waters and your personal catch record.",
+    "items": [
+      "jugcraft:aquatic_starshell_turtle"
+    ],
+    "icon": "jugcraft:aquatic_starshell_turtle",
+    "band": null
+  },
+  {
+    "category": "Fishing",
+    "title": "Common rod catch",
+    "note": "Fish in any suitable water. Angler’s log keeps new rod records separately for each player.",
+    "items": [
+      "minecraft:cod",
+      "minecraft:pufferfish",
+      "minecraft:salmon",
+      "minecraft:tropical_fish"
+    ],
+    "icon": "minecraft:fishing_rod",
+    "band": null
+  },
+  {
+    "category": "Fishing",
+    "title": "Odd catches",
+    "note": "Possible finds when reeling in a line. Keep sealed boxes to open in hand.",
+    "items": [
+      "jugcraft:aquatic_algae",
+      "jugcraft:aquatic_box",
+      "jugcraft:aquatic_driftwood",
+      "jugcraft:aquatic_fish_bones",
+      "jugcraft:aquatic_goldfish",
+      "jugcraft:aquatic_lockbox",
+      "jugcraft:aquatic_message_in_a_bottle",
+      "jugcraft:aquatic_tin_can",
+      "jugcraft:aquatic_treasure_chest",
+      "minecraft:kelp",
+      "minecraft:seagrass"
+    ],
+    "icon": "jugcraft:aquatic_box",
+    "band": null
+  },
+  {
+    "category": "Fishing",
+    "title": "Open water",
+    "note": "Leave clear open water around the float for a chance at special treasure, including Neptune’s Bounty.",
+    "items": [
+      "jugcraft:aquatic_neptunes_bounty",
+      "jugcraft:aquatic_neptunium_nugget"
+    ],
+    "icon": "jugcraft:aquatic_neptunes_bounty",
+    "band": null
+  },
+  {
+    "category": "Fishing",
+    "title": "Box",
+    "note": "One possible source is the Box. Reel one in and use it in hand. Contents vary.",
+    "items": [
+      "minecraft:acacia_log",
+      "minecraft:acacia_planks",
+      "minecraft:acacia_sapling",
+      "minecraft:andesite",
+      "minecraft:apple",
+      "minecraft:birch_log",
+      "minecraft:birch_planks",
+      "minecraft:birch_sapling",
+      "minecraft:bone",
+      "minecraft:bowl",
+      "minecraft:bucket",
+      "minecraft:carrot",
+      "minecraft:charcoal",
+      "minecraft:clay_ball",
+      "minecraft:coal",
+      "minecraft:cobblestone",
+      "minecraft:dark_oak_log",
+      "minecraft:dark_oak_planks",
+      "minecraft:dark_oak_sapling",
+      "minecraft:diorite",
+      "minecraft:dirt",
+      "minecraft:feather",
+      "minecraft:flint",
+      "minecraft:glass_bottle",
+      "minecraft:granite",
+      "minecraft:gravel",
+      "minecraft:jungle_log",
+      "minecraft:jungle_planks",
+      "minecraft:jungle_sapling",
+      "minecraft:leather",
+      "minecraft:leather_boots",
+      "minecraft:leather_chestplate",
+      "minecraft:leather_helmet",
+      "minecraft:leather_leggings",
+      "minecraft:oak_log",
+      "minecraft:oak_planks",
+      "minecraft:oak_sapling",
+      "minecraft:potato",
+      "minecraft:rotten_flesh",
+      "minecraft:slime_ball",
+      "minecraft:spruce_log",
+      "minecraft:spruce_planks",
+      "minecraft:spruce_sapling",
+      "minecraft:stick",
+      "minecraft:stone",
+      "minecraft:string",
+      "minecraft:sugar_cane",
+      "minecraft:tall_grass",
+      "minecraft:vine",
+      "minecraft:wheat_seeds"
+    ],
+    "icon": "jugcraft:aquatic_box",
+    "band": null
+  },
+  {
+    "category": "Fishing",
+    "title": "Lockbox",
+    "note": "One possible source is the Lockbox. Reel one in and use it in hand. Contents vary.",
+    "items": [
+      "minecraft:book",
+      "minecraft:clock",
+      "minecraft:compass",
+      "minecraft:dandelion",
+      "minecraft:glowstone_dust",
+      "minecraft:gold_ingot",
+      "minecraft:golden_apple",
+      "minecraft:gunpowder",
+      "minecraft:iron_ingot",
+      "minecraft:paper",
+      "minecraft:quartz",
+      "minecraft:redstone"
+    ],
+    "icon": "jugcraft:aquatic_lockbox",
+    "band": null
+  },
+  {
+    "category": "Fishing",
+    "title": "Angler Treasure Chest",
+    "note": "One possible source is the Angler Treasure Chest. Reel one in and use it in hand. Contents vary.",
+    "items": [
+      "minecraft:diamond",
+      "minecraft:emerald",
+      "minecraft:gold_ingot",
+      "minecraft:iron_ingot"
+    ],
+    "icon": "jugcraft:aquatic_treasure_chest",
+    "band": null
+  },
+  {
+    "category": "Fishing",
+    "title": "Neptune’s Bounty",
+    "note": "Possible treasure inside Neptune’s Bounty. Fish in open water for a chance to land one.",
+    "items": [
+      "jugcraft:aquatic_algae",
+      "jugcraft:aquatic_driftwood",
+      "jugcraft:aquatic_message_in_a_bottle",
+      "jugcraft:aquatic_neptunium_axe",
+      "jugcraft:aquatic_neptunium_boots",
+      "jugcraft:aquatic_neptunium_bow",
+      "jugcraft:aquatic_neptunium_chestplate",
+      "jugcraft:aquatic_neptunium_fillet_knife",
+      "jugcraft:aquatic_neptunium_fishing_rod",
+      "jugcraft:aquatic_neptunium_helmet",
+      "jugcraft:aquatic_neptunium_hoe",
+      "jugcraft:aquatic_neptunium_ingot",
+      "jugcraft:aquatic_neptunium_leggings",
+      "jugcraft:aquatic_neptunium_pickaxe",
+      "jugcraft:aquatic_neptunium_shovel",
+      "jugcraft:aquatic_neptunium_sword",
+      "minecraft:kelp",
+      "minecraft:seagrass"
+    ],
+    "icon": "jugcraft:aquatic_neptunes_bounty",
+    "band": null
+  }
+]

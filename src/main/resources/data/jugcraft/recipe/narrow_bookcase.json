@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:bookshelf",
+    "minecraft:dark_oak_slab",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "jugcraft:narrow_bookcase",
+    "count": 1
+  }
+}

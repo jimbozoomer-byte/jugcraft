@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "top": "jugcraft:block/home/millworks_siding",
+    "bottom": "jugcraft:block/home/millworks_siding",
+    "side": "jugcraft:block/home/millworks_siding"
+  }
+}

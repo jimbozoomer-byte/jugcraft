@@ -1,0 +1,77 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "linen": "jugcraft:block/home/linen",
+    "particle": "jugcraft:block/home/cream"
+  },
+  "elements": [
+    {
+      "from": [
+        4.2146,
+        8.12,
+        10.4442
+      ],
+      "to": [
+        6.2376,
+        10.143,
+        12.4672
+      ],
+      "faces": {
+        "north": {
+          "texture": "#linen",
+          "uv": [
+            1.7624,
+            5.857,
+            3.7854,
+            7.88
+          ]
+        },
+        "south": {
+          "texture": "#linen",
+          "uv": [
+            12.2146,
+            5.857,
+            14.2376,
+            7.88
+          ]
+        },
+        "west": {
+          "texture": "#linen",
+          "uv": [
+            2.4442,
+            5.857,
+            4.4672,
+            7.88
+          ]
+        },
+        "east": {
+          "texture": "#linen",
+          "uv": [
+            11.5328,
+            5.857,
+            13.5558,
+            7.88
+          ]
+        },
+        "up": {
+          "texture": "#linen",
+          "uv": [
+            12.2146,
+            2.4442,
+            14.2376,
+            4.4672
+          ]
+        },
+        "down": {
+          "texture": "#linen",
+          "uv": [
+            12.2146,
+            11.5328,
+            14.2376,
+            13.5558
+          ]
+        }
+      }
+    }
+  ]
+}

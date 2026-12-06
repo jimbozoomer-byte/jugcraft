@@ -3,10 +3,14 @@ package io.github.jimbozoomer.jugcraft.town;
 import io.github.jimbozoomer.jugcraft.agriculture.FirGifts;
 import io.github.jimbozoomer.jugcraft.agriculture.HarbourGiftFir;
 import io.github.jimbozoomer.jugcraft.agriculture.HalloweenSeason;
+import io.github.jimbozoomer.jugcraft.agriculture.MultiDecorationBlock;
+import io.github.jimbozoomer.jugcraft.finance.LandRegistry;
+import io.github.jimbozoomer.jugcraft.server.OperatorRegions;
 import java.time.LocalDate;
 import java.time.MonthDay;
 import io.github.jimbozoomer.jugcraft.season.JugcraftSeasons;
 import io.github.jimbozoomer.jugcraft.season.SeasonCalendar;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -23,6 +27,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -264,6 +269,128 @@ public final class TownDecor {
 
     record DecorCell(BlockPos pos, BlockState expected, BlockState wanted) {}
 
+    record FirRepair(boolean success, int replaced, String message) {
+        static FirRepair refused(String message) { return new FirRepair(false, 0, message); }
+    }
+
+    /**
+     * One explicit adoption of the square fir. Automatic decorating keeps its ordinary protections.
+     * Only the new tree and surviving parts of the previous display belong to this operation.
+     */
+    static FirRepair repairFir(ServerLevel level, boolean apply) {
+        if (!cityTreeInSeason()) return FirRepair.refused("The square Christmas fir is out of season.");
+        var town = TownState.get(level);
+        var origin = town.origin();
+        if (origin == null) return FirRepair.refused("This world has no spawn town.");
+        var data = TownData.get();
+        var site = data.sites.stream().filter(s -> s.kind().equals("centerpiece")).findFirst().orElse(null);
+        String target = "december_v2";
+        if (site == null || !data.centerpiece.containsKey(target))
+            return FirRepair.refused("The town blueprint has no Christmas fir.");
+        var missing = firstUnavailable(level, origin, site);
+        if (missing != null)
+            return FirRepair.refused("Load and finish building the square chunk at " + missing.toShortString() + " first.");
+
+        var planned = cells(data, site, origin, town.siteTheme(site.index()), target);
+        var skirt = HarbourGiftFir.CITY_SKIRT;
+        var root = planned.stream().filter(c -> c.wanted().is(skirt) && skirt.part(c.wanted()) == 0)
+            .map(DecorCell::pos).findFirst().orElse(null);
+        if (root == null) return FirRepair.refused("The Christmas fir blueprint has no gift base.");
+        var gifts = level.getBlockEntity(root) instanceof FirGifts existing ? existing : null;
+        var footprint = new ArrayList<DecorCell>();
+        var edits = new ArrayList<DecorCell>();
+        var blockers = new ArrayList<String>();
+        var overrides = new ArrayList<String>();
+        var protectedCells = new ArrayList<BlockPos>();
+        for (var cell : planned) {
+            var pos = cell.pos();
+            var actual = level.getBlockState(pos);
+            var wanted = cell.wanted();
+            // Leave player additions in gaps, even if they replaced a former ornament.
+            if (wanted.isAir() && (actual.isAir() || !matchesAuthored(actual, cell.expected()))) continue;
+            if (wanted.is(skirt) && skirt.part(wanted) > 0 && gifts != null)
+                wanted = wanted.setValue(HarbourGiftFir.PARCELS, gifts.count(skirt.part(wanted) - 1));
+            var change = new DecorCell(pos, actual, wanted);
+            footprint.add(change);
+            String problem = firBlocker(level, change, cell.expected(), root);
+            if (problem != null) {
+                blockers.add(pos.toShortString() + " (" + problem + ")");
+                continue;
+            }
+            if (TownUpgrades.preservedDecor(level, pos)) protectedCells.add(pos);
+            if (matchesAuthored(actual, wanted)) continue;
+            edits.add(change);
+            if (!matchesAuthored(actual, cell.expected()))
+                overrides.add(pos.toShortString() + " " + actual);
+        }
+        if (!blockers.isEmpty())
+            return FirRepair.refused("Christmas fir blocked at " + blockers.size() + " positions. " + examples(blockers));
+        String counts = edits.size() + " block changes, " + overrides.size() + " differences from the old display, "
+            + protectedCells.size() + " saved decoration protections to clear.";
+        if (!apply) return new FirRepair(true, edits.size(), "Christmas fir preview at " + root.toShortString()
+            + ". " + counts + (overrides.isEmpty() ? "" : " " + examples(overrides) + ".")
+            + (protectedCells.isEmpty() ? "" : " Saved protections at "
+                + examples(protectedCells.stream().map(BlockPos::toShortString).toList()) + ".")
+            + " Use /jugcraft town fir apply to overwrite these edits.");
+
+        // Skip matching cells, especially the gift inventory. Removing the master would drop every parcel.
+        writeDisplay(level, edits);
+        for (var cell : footprint) {
+            if (!matchesAuthored(level.getBlockState(cell.pos()), cell.wanted()))
+                return FirRepair.refused("Christmas fir incomplete at " + cell.pos().toShortString() + ". Retry the repair.");
+        }
+        if (!(level.getBlockEntity(root) instanceof FirGifts installed) || (gifts != null && installed != gifts))
+            return FirRepair.refused("Check the gift base at " + root.toShortString() + " before retrying.");
+
+        // Only acknowledge ownership after verifying the whole display. The ordinary January pass can
+        // then take it down once the last gift is collected. Never erase neighbouring owner overrides.
+        if (!protectedCells.isEmpty()) {
+            var progress = TownUpgrades.progress(level);
+            for (var pos : protectedCells) progress.preservedDecor.remove(pos.asLong());
+            progress.setDirty();
+        }
+        if (!target.equals(town.siteTheme(site.index()))) town.setSiteTheme(site.index(), target);
+        CLAIMS.remove(site.index());
+        retryCenterpieceAt = 0;
+        return new FirRepair(true, edits.size(), "Verified the Christmas fir at " + root.toShortString()
+            + ". Changed " + edits.size() + " blocks and cleared " + protectedCells.size() + " saved decoration protections.");
+    }
+
+    private static String examples(List<String> entries) {
+        int shown = Math.min(12, entries.size());
+        return String.join(", ", entries.subList(0, shown))
+            + (shown < entries.size() ? " and " + (entries.size() - shown) + " more" : "");
+    }
+
+    private static @Nullable String firBlocker(ServerLevel level, DecorCell change, BlockState previous, BlockPos root) {
+        var pos = change.pos();
+        var actual = change.expected();
+        var wanted = change.wanted();
+        if (level.isOutsideBuildHeight(pos) || !level.getWorldBorder().isWithinBounds(pos)) return "outside world bounds";
+        if (LandRegistry.isClaimed(level, pos) || OperatorRegions.protects(level, pos) || ApartmentRentals.protects(level, pos))
+            return "claimed or reserved land";
+        if (TownUpgrades.fixtureNearby(level, pos)) return "casino fixture nearby";
+        var skirt = HarbourGiftFir.CITY_SKIRT;
+        if (actual.is(skirt)) {
+            // A changed parcel count or lamp is normal. A displaced part could destroy a different gift base.
+            if (!wanted.is(skirt) || !matchesAuthored(actual.setValue(HarbourGiftFir.PARCELS,
+                    wanted.getValue(HarbourGiftFir.PARCELS)), wanted)) return "different gift display";
+            if (pos.equals(root) && (!matchesAuthored(actual, wanted) || !(level.getBlockEntity(pos) instanceof FirGifts)))
+                return "inspect the existing gift base and its inventory";
+        } else if (level.getBlockEntity(pos) != null || actual.hasBlockEntity()) {
+            return "move the block entity first, " + actual;
+        } else if (actual.getBlock() instanceof MultiDecorationBlock
+                && !matchesAuthored(actual, previous) && !matchesAuthored(actual, wanted)) {
+            return "move the overlapping decoration first";
+        }
+        if (!matchesAuthored(actual, wanted) && !wanted.getCollisionShape(level, pos).isEmpty()) {
+            var box = new AABB(pos);
+            if (level.players().stream().anyMatch(player -> !player.isSpectator() && player.getBoundingBox().intersects(box)))
+                return "player in the way";
+        }
+        return null;
+    }
+
     private static List<DecorCell> cells(TownData data, TownData.Site site, BlockPos origin, String previous, String theme) {
         var cells = new java.util.ArrayList<DecorCell>();
         for (int[] b : site.blocks()) {
@@ -442,6 +569,10 @@ public final class TownDecor {
 	}
 
 	private static boolean loaded(ServerLevel level, BlockPos origin, TownData.Site site) {
+        return firstUnavailable(level, origin, site) == null;
+    }
+
+    private static @Nullable BlockPos firstUnavailable(ServerLevel level, BlockPos origin, TownData.Site site) {
         boolean square = site.kind().equals("centerpiece");
         TownState state = TownState.get(level);
         long last = Long.MIN_VALUE;
@@ -453,10 +584,10 @@ public final class TownDecor {
             last = key;
             // Loaded terrain can still be queued for town construction, which clears the air above each street.
             if (level.getChunkSource().getChunkNow(cx, cz) == null || (square && !state.built(key))) {
-				return false;
+                return origin.offset(b[0], b[1], b[2]);
 			}
 		}
-		return true;
+        return null;
 	}
 
 	private static void announce(ServerLevel level, String theme) {

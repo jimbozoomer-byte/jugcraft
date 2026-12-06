@@ -52,10 +52,35 @@ import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 public final class JugcraftClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
+		MachineRotors.register();
 		ApartmentTourScreen.register();
 		SnowVehicleRenderer.register();
 		HillSledRenderer.register();
+		IceSkiffRenderer.register();
+		WinterCourtRenderer.register();
+		ClientPlayNetworking.registerGlobalReceiver(io.github.jimbozoomer.jugcraft.krampus.CourtWarning.TYPE,
+			(payload,context) -> payload.draw(context.client().level));
 		LanternHillBoardScreen.register();
+		RaceBoardScreen.register();
+        MarketDirectoryScreen.register();
+        MerchantBoardScreen.register();
+        BlackpineAtlasScreen.register();
+        WinterFairScreen.register();
+        TideAlmanacScreen.register();
+        StationBoardScreen.register();
+        StarfallScreen.register();
+        BuildListScreen.register();
+        FirstBuildsScreen.register();
+        FactoryScreen.register();
+        MagicRecipeScreen.register();
+        RitualOutlines.register();
+        AnglerScreen.register();
+        LineMeterScreen.register();
+        net.minecraft.client.gui.screens.MenuScreens.register(io.github.jimbozoomer.jugcraft.agriculture.StockRelay.MENU,StockRelayScreen::new);
+        LineOutlines.register();
+        MarketStudyScreen.register();
+		RaceEditorScreen.register();
+		RacePreviewRenderer.register();
 		if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("iris")) {
 			io.github.jimbozoomer.jugcraft.client.compat.GeckoIrisCompat.register();
 		}
@@ -102,6 +127,7 @@ public final class JugcraftClient implements ClientModInitializer {
 		MenuScreens.register(io.github.jimbozoomer.jugcraft.vehiclebay.VehicleBays.MENU, VehicleBayScreen::new);
 		BlockEntityRenderers.register(io.github.jimbozoomer.jugcraft.vehiclebay.VehicleBays.ENTITY, VehicleBayRenderer::new);
 		BlockEntityRendererRegistry.register(io.github.jimbozoomer.jugcraft.machine.form.IndustrialForms.ENTITY, FormMachineRenderer::new);
+		BlockEntityRendererRegistry.register(io.github.jimbozoomer.jugcraft.workshop.JugcraftWorkshop.PRESS_ENTITY, FormMachineRenderer::new);
 		MenuScreens.register(JugcraftAgriculture.COOKING_POT_MENU, CookingPotScreen::new);
         MenuScreens.register(JugcraftTools.CHARGING_STATION_MENU, ChargingStationScreen::new);
 		MenuScreens.register(io.github.jimbozoomer.jugcraft.rocketry.JugcraftRocketry.ROCKET_PAD_MENU, RocketPadScreen::new);
@@ -180,6 +206,7 @@ public final class JugcraftClient implements ClientModInitializer {
 		EntityRendererRegistry.register(io.github.jimbozoomer.jugcraft.train.JugcraftTrains.CARGO_WAGON, context -> new TrainRenderer<>(context,
 				"train_cargo_wagon", io.github.jimbozoomer.jugcraft.train.CargoWagon.LENGTH, 16.0F, -16.0F));
 		TrainClient.register();
+		RailBenderScreen.register();
 		EntityRendererRegistry.register(io.github.jimbozoomer.jugcraft.artillery.JugcraftArtillery.SIEGE_MORTAR, ArtilleryRenderers.Mortar::new);
 		EntityRendererRegistry.register(io.github.jimbozoomer.jugcraft.artillery.JugcraftArtillery.HOWITZER, ArtilleryRenderers.Howitzer::new);
 		EntityRendererRegistry.register(io.github.jimbozoomer.jugcraft.artillery.JugcraftArtillery.FLAK_GUN, ArtilleryRenderers.Flak::new);
@@ -260,6 +287,8 @@ public final class JugcraftClient implements ClientModInitializer {
         TownDispatchScreen.register();
         BlockEntityRenderers.register(io.github.jimbozoomer.jugcraft.boardgames.BoardGames.ENTITY,BoardTableRenderer::new);
 		FacePaintLayer.register();
+		NutcrackerLayer.register();
+		GiftFleeceLayer.register();
 		RetroTraderLayer.register();
 		RetroTraderClient.register();
 		BeardshyRenderer.register();
@@ -281,6 +310,13 @@ public final class JugcraftClient implements ClientModInitializer {
 			}
 		});
 		ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
+			if (stack.getItem() instanceof net.minecraft.world.item.BlockItem placed
+					&& placed.getBlock() instanceof io.github.jimbozoomer.jugcraft.machine.BulkHearth hearth) {
+				String key = hearth.getDescriptionId();
+				for (String suffix : new String[]{".site", ".rate"}) {
+					lines.add(net.minecraft.network.chat.Component.translatable(key + suffix).withStyle(net.minecraft.ChatFormatting.GOLD));
+				}
+			}
 			int side = io.github.jimbozoomer.jugcraft.placement.StructureReach.longestSide(stack, true);
 			if (side > 0) {
 				lines.add(net.minecraft.network.chat.Component.translatable("tooltip.jugcraft.structure_reach", 2 * side)
@@ -375,7 +411,10 @@ public final class JugcraftClient implements ClientModInitializer {
 		ChristmasRailwayRenderer.register();
 		StallNameplateRenderer.register();
 		EntityRendererRegistry.register(Reindeer.TYPE, ReindeerRenderer::new);
+		EntityRendererRegistry.register(io.github.jimbozoomer.jugcraft.agriculture.SantaFlight.TYPE, SantaFlightRenderer::new);
 		ChristmasGuardRenderer.register();
+		ClockworkElfRenderer.register();
+		ReverieClient.register();
 		ConnectedRugModel.register();
 		GingerbreadJoins.register();
 		BlockEntityRendererRegistry.register(JugcraftAgriculture.ROCKING_CHAIR_ENTITY, RockingChairRenderer::new);

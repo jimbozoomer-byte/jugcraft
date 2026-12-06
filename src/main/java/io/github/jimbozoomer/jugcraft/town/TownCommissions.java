@@ -16,6 +16,7 @@ public final class TownCommissions {
     // One running-server hour; modest civic income at the owner's 1 gold ingot = 1 Jug peg.
     public static final long PERIOD = 72_000L;
     public record Order(String id, String patron, String description, String item, int count, int reward) {
+        public ItemStack book() { return io.github.jimbozoomer.jugcraft.agriculture.MarketStudies.book(id); }
         public Item itemType() { return BuiltInRegistries.ITEM.getValue(Identifier.parse(item)); }
     }
     public static final List<Order> ORDERS = List.of(
@@ -62,9 +63,22 @@ public final class TownCommissions {
         }
         player.getInventory().setChanged();
         data.civic.put(key(player.getUUID(), order), new Delivery(now, old.count()+amount, false, credit));
-        data.setDirty();
+        MarketDirectory.record(data,player.level().getServer().overworld().getGameTime(),order,amount);
         return true;
     }
+    static boolean collect(ServerPlayer player,int index) {
+        if (index<0 || index>=ORDERS.size() || player.isSpectator()) return false;
+        ItemStack book=ORDERS.get(index).book();
+        var bag=player.getInventory();
+        if (bag.getFreeSlot()<0 && bag.getSlotWithRemainingSpace(book)<0) {
+            player.sendSystemMessage(net.minecraft.network.chat.Component.literal("Make space for "+book.getHoverName().getString()+" and collect again."));
+            return false;
+        }
+        if (!claim(Jugs.data(player.level().getServer()),player.getUUID(),index,cycle(player))) return false;
+        bag.placeItemBackInInventory(book,net.minecraft.util.Prediction.SERVER_ONLY);
+        return true;
+    }
+
     /** Payout and its receipt live in the SAME SavedData file as Jugs: no separate reward ledger save race. */
     public static boolean claim(Jugs.Data data, UUID player, int index, long cycle) {
         if (index<0 || index>=ORDERS.size()) return false;

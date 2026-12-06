@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/home/dome_wheel"
+    },
+    "facing=east": {
+      "model": "jugcraft:block/home/dome_wheel",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/home/dome_wheel",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/home/dome_wheel",
+      "y": 270
+    }
+  }
+}

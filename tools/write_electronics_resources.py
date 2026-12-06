@@ -26,12 +26,12 @@ def main():
     # Match the canonical full texture writer's fluid seeds and animation metadata.
     for index,(name,info) in enumerate(petro.FLUIDS.items()):
         if name not in electronics.FLUIDS: continue
-        for suffix,frames,delay in [('still',petro_textures.still(info['colors'],800+index),3),
-                                    ('flow',petro_textures.flowing(info['colors'],850+index),2)]:
+        for suffix,frames,delay in [('still',petro_textures.still(info['colors'],800+index,name=name),3),
+                                    ('flow',petro_textures.flowing(info['colors'],850+index,name=name),2)]:
             strip=Image.new('RGBA',(16,16*len(frames)))
             for at,frame in enumerate(frames): strip.paste(frame,(0,16*at))
             save(strip,'block',name+'_'+suffix)
             data.write(data.ASSETS/'textures/block'/f'{name}_{suffix}.png.mcmeta',dict(animation=dict(frametime=delay)))
-        save(petro_textures.bucket(info['colors'],900+index),'item',name+'_bucket')
+        save(petro_textures.bucket(info['colors'],900+index,name=name),'item',name+'_bucket')
 
 if __name__=='__main__': main()

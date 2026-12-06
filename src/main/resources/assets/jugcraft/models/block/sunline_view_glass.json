@@ -1,0 +1,419 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "sunline_2": "jugcraft:block/home/sunline_2",
+    "sunline_3": "jugcraft:block/home/sunline_3",
+    "sunline_4": "jugcraft:block/home/sunline_4",
+    "particle": "jugcraft:block/home/sunline_2"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        10,
+        7.86
+      ],
+      "to": [
+        5,
+        10.62,
+        8.14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sunline_2",
+          "uv": [
+            11,
+            5.38,
+            13,
+            6.0
+          ]
+        },
+        "south": {
+          "texture": "#sunline_2",
+          "uv": [
+            3,
+            5.38,
+            5,
+            6.0
+          ]
+        },
+        "west": {
+          "texture": "#sunline_2",
+          "uv": [
+            7.86,
+            5.38,
+            8.14,
+            6.0
+          ]
+        },
+        "east": {
+          "texture": "#sunline_2",
+          "uv": [
+            7.86,
+            5.38,
+            8.14,
+            6.0
+          ]
+        },
+        "up": {
+          "texture": "#sunline_2",
+          "uv": [
+            3,
+            7.86,
+            5,
+            8.14
+          ]
+        },
+        "down": {
+          "texture": "#sunline_2",
+          "uv": [
+            3,
+            7.86,
+            5,
+            8.14
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4.7,
+        10.62,
+        7.86
+      ],
+      "to": [
+        6.3,
+        11.24,
+        8.14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sunline_3",
+          "uv": [
+            9.7,
+            4.76,
+            11.3,
+            5.38
+          ]
+        },
+        "south": {
+          "texture": "#sunline_3",
+          "uv": [
+            4.7,
+            4.76,
+            6.3,
+            5.38
+          ]
+        },
+        "west": {
+          "texture": "#sunline_3",
+          "uv": [
+            7.86,
+            4.76,
+            8.14,
+            5.38
+          ]
+        },
+        "east": {
+          "texture": "#sunline_3",
+          "uv": [
+            7.86,
+            4.76,
+            8.14,
+            5.38
+          ]
+        },
+        "up": {
+          "texture": "#sunline_3",
+          "uv": [
+            4.7,
+            7.86,
+            6.3,
+            8.14
+          ]
+        },
+        "down": {
+          "texture": "#sunline_3",
+          "uv": [
+            4.7,
+            7.86,
+            6.3,
+            8.14
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        11.24,
+        7.86
+      ],
+      "to": [
+        6.8,
+        11.86,
+        8.14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sunline_4",
+          "uv": [
+            9.2,
+            4.14,
+            10.0,
+            4.76
+          ]
+        },
+        "south": {
+          "texture": "#sunline_4",
+          "uv": [
+            6,
+            4.14,
+            6.8,
+            4.76
+          ]
+        },
+        "west": {
+          "texture": "#sunline_4",
+          "uv": [
+            7.86,
+            4.14,
+            8.14,
+            4.76
+          ]
+        },
+        "east": {
+          "texture": "#sunline_4",
+          "uv": [
+            7.86,
+            4.14,
+            8.14,
+            4.76
+          ]
+        },
+        "up": {
+          "texture": "#sunline_4",
+          "uv": [
+            6,
+            7.86,
+            6.8,
+            8.14
+          ]
+        },
+        "down": {
+          "texture": "#sunline_4",
+          "uv": [
+            6,
+            7.86,
+            6.8,
+            8.14
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        8.75,
+        7.86
+      ],
+      "to": [
+        5,
+        9.37,
+        8.14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sunline_3",
+          "uv": [
+            11,
+            6.63,
+            12,
+            7.25
+          ]
+        },
+        "south": {
+          "texture": "#sunline_3",
+          "uv": [
+            4,
+            6.63,
+            5,
+            7.25
+          ]
+        },
+        "west": {
+          "texture": "#sunline_3",
+          "uv": [
+            7.86,
+            6.63,
+            8.14,
+            7.25
+          ]
+        },
+        "east": {
+          "texture": "#sunline_3",
+          "uv": [
+            7.86,
+            6.63,
+            8.14,
+            7.25
+          ]
+        },
+        "up": {
+          "texture": "#sunline_3",
+          "uv": [
+            4,
+            7.86,
+            5,
+            8.14
+          ]
+        },
+        "down": {
+          "texture": "#sunline_3",
+          "uv": [
+            4,
+            7.86,
+            5,
+            8.14
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        11,
+        4,
+        7.86
+      ],
+      "to": [
+        12.5,
+        4.62,
+        8.14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sunline_2",
+          "uv": [
+            3.5,
+            11.38,
+            5.0,
+            12.0
+          ]
+        },
+        "south": {
+          "texture": "#sunline_2",
+          "uv": [
+            11,
+            11.38,
+            12.5,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#sunline_2",
+          "uv": [
+            7.86,
+            11.38,
+            8.14,
+            12.0
+          ]
+        },
+        "east": {
+          "texture": "#sunline_2",
+          "uv": [
+            7.86,
+            11.38,
+            8.14,
+            12.0
+          ]
+        },
+        "up": {
+          "texture": "#sunline_2",
+          "uv": [
+            11,
+            7.86,
+            12.5,
+            8.14
+          ]
+        },
+        "down": {
+          "texture": "#sunline_2",
+          "uv": [
+            11,
+            7.86,
+            12.5,
+            8.14
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        12.4,
+        4.62,
+        7.86
+      ],
+      "to": [
+        13.1,
+        5.24,
+        8.14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sunline_3",
+          "uv": [
+            2.9,
+            10.76,
+            3.6,
+            11.38
+          ]
+        },
+        "south": {
+          "texture": "#sunline_3",
+          "uv": [
+            12.4,
+            10.76,
+            13.1,
+            11.38
+          ]
+        },
+        "west": {
+          "texture": "#sunline_3",
+          "uv": [
+            7.86,
+            10.76,
+            8.14,
+            11.38
+          ]
+        },
+        "east": {
+          "texture": "#sunline_3",
+          "uv": [
+            7.86,
+            10.76,
+            8.14,
+            11.38
+          ]
+        },
+        "up": {
+          "texture": "#sunline_3",
+          "uv": [
+            12.4,
+            7.86,
+            13.1,
+            8.14
+          ]
+        },
+        "down": {
+          "texture": "#sunline_3",
+          "uv": [
+            12.4,
+            7.86,
+            13.1,
+            8.14
+          ]
+        }
+      }
+    }
+  ]
+}

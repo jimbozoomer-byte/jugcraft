@@ -1,0 +1,68 @@
+{
+  "variants": {
+    "facing=north,clockwise=false,counterclockwise=false": {
+      "model": "jugcraft:block/millworks_rail",
+      "y": 0
+    },
+    "facing=east,clockwise=false,counterclockwise=false": {
+      "model": "jugcraft:block/millworks_rail",
+      "y": 90
+    },
+    "facing=south,clockwise=false,counterclockwise=false": {
+      "model": "jugcraft:block/millworks_rail",
+      "y": 180
+    },
+    "facing=west,clockwise=false,counterclockwise=false": {
+      "model": "jugcraft:block/millworks_rail",
+      "y": 270
+    },
+    "facing=north,clockwise=false,counterclockwise=true": {
+      "model": "jugcraft:block/millworks_rail_01",
+      "y": 0
+    },
+    "facing=east,clockwise=false,counterclockwise=true": {
+      "model": "jugcraft:block/millworks_rail_01",
+      "y": 90
+    },
+    "facing=south,clockwise=false,counterclockwise=true": {
+      "model": "jugcraft:block/millworks_rail_01",
+      "y": 180
+    },
+    "facing=west,clockwise=false,counterclockwise=true": {
+      "model": "jugcraft:block/millworks_rail_01",
+      "y": 270
+    },
+    "facing=north,clockwise=true,counterclockwise=false": {
+      "model": "jugcraft:block/millworks_rail_10",
+      "y": 0
+    },
+    "facing=east,clockwise=true,counterclockwise=false": {
+      "model": "jugcraft:block/millworks_rail_10",
+      "y": 90
+    },
+    "facing=south,clockwise=true,counterclockwise=false": {
+      "model": "jugcraft:block/millworks_rail_10",
+      "y": 180
+    },
+    "facing=west,clockwise=true,counterclockwise=false": {
+      "model": "jugcraft:block/millworks_rail_10",
+      "y": 270
+    },
+    "facing=north,clockwise=true,counterclockwise=true": {
+      "model": "jugcraft:block/millworks_rail_11",
+      "y": 0
+    },
+    "facing=east,clockwise=true,counterclockwise=true": {
+      "model": "jugcraft:block/millworks_rail_11",
+      "y": 90
+    },
+    "facing=south,clockwise=true,counterclockwise=true": {
+      "model": "jugcraft:block/millworks_rail_11",
+      "y": 180
+    },
+    "facing=west,clockwise=true,counterclockwise=true": {
+      "model": "jugcraft:block/millworks_rail_11",
+      "y": 270
+    }
+  }
+}

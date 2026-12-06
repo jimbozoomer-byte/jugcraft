@@ -73,7 +73,15 @@ public class HouseholdBlock extends Block {
         for(var s:stateDefinition.getPossibleStates()){
             VoxelShape shape=Shapes.empty();JsonArray boxes=null;
             if(indexed&&indexedProperties!=null){
-                var keys=new ArrayList<String>();for(var key:indexedProperties)keys.add(key+"="+value(s,key));
+                var keys=new ArrayList<String>();
+                for (var key : indexedProperties) {
+                    String part = value(s,key);
+                    // Match the corrected end meshes even for couches saved before the repair.
+                    if (this instanceof CraftedBlock && name.endsWith("_couch") && key.equals("shape")) {
+                        part = switch (part) { case "left" -> "right"; case "right" -> "left"; default -> part; };
+                    }
+                    keys.add(key+"="+part);
+                }
                 boxes=exact.get(String.join(",",keys));
             }else for(var entry:supplied.entrySet())if(matches(s,entry.getKey())){boxes=entry.getValue().getAsJsonArray();break;}
             if(boxes!=null)shape=compiled.get(boxes);
@@ -166,7 +174,14 @@ public class HouseholdBlock extends Block {
     }
     @Override public @Nullable BlockState getStateForPlacement(BlockPlaceContext c){
         BlockState s=set(defaultBlockState(),"facing",c.getHorizontalDirection().getOpposite().getSerializedName());
-        if(s.hasProperty(BlockStateProperties.FACING))s=s.setValue(BlockStateProperties.FACING,c.getClickedFace().getOpposite());
+        // The oven keeps all six legacy states readable, but places like a furnace from any face.
+        if(s.hasProperty(BlockStateProperties.FACING) && !name.equals("confection_oven"))
+            s=s.setValue(BlockStateProperties.FACING,c.getClickedFace().getOpposite());
+        // Household kitchen meshes put handles on the SOUTH face of the north state.
+        if (!(this instanceof CraftedBlock) && (name.contains("_kitchen_") || name.endsWith("_storage_cabinet") || name.endsWith("_drawer")
+                || name.endsWith("_fridge") || name.endsWith("_freezer") || name.endsWith("_microwave")
+                || name.endsWith("_stove") || name.endsWith("_range_hood")))
+            s=set(s,"facing",c.getHorizontalDirection().getName());
         if(stateDefinition.getProperty("face")!=null)s=set(s,"face",c.getClickedFace()==Direction.UP?"floor":c.getClickedFace()==Direction.DOWN?"ceiling":"wall");
         s=set(s,"hinge",c.getClickLocation().x-c.getClickedPos().getX()>.5?"right":"left");
         if(paired()&&value(s,"type").equals("bottom")){

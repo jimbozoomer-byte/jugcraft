@@ -1,0 +1,214 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bronze": "jugcraft:block/home/bronze",
+    "mc_stone_bricks": "minecraft:block/stone_bricks",
+    "particle": "jugcraft:block/home/slate"
+  },
+  "elements": [
+    {
+      "from": [
+        0.0,
+        0,
+        0.0
+      ],
+      "to": [
+        16.0,
+        16,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mc_stone_bricks",
+          "uv": [
+            0.0,
+            0,
+            16.0,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#mc_stone_bricks",
+          "uv": [
+            0.0,
+            0,
+            16.0,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#mc_stone_bricks",
+          "uv": [
+            0.0,
+            0,
+            16.0,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#mc_stone_bricks",
+          "uv": [
+            0.0,
+            0,
+            16.0,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#mc_stone_bricks",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#mc_stone_bricks",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.5,
+        6,
+        -0.16
+      ],
+      "to": [
+        8.5,
+        8,
+        0.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bronze",
+          "uv": [
+            7.5,
+            8,
+            8.5,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#bronze",
+          "uv": [
+            7.5,
+            8,
+            8.5,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#bronze",
+          "uv": [
+            15.84,
+            8,
+            16.0,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#bronze",
+          "uv": [
+            0.0,
+            8,
+            0.16,
+            10
+          ]
+        },
+        "up": {
+          "texture": "#bronze",
+          "uv": [
+            7.5,
+            15.84,
+            8.5,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#bronze",
+          "uv": [
+            7.5,
+            0.0,
+            8.5,
+            0.16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.0,
+        7,
+        -0.16
+      ],
+      "to": [
+        9.0,
+        8,
+        0.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bronze",
+          "uv": [
+            7.0,
+            8,
+            9.0,
+            9
+          ]
+        },
+        "south": {
+          "texture": "#bronze",
+          "uv": [
+            7.0,
+            8,
+            9.0,
+            9
+          ]
+        },
+        "west": {
+          "texture": "#bronze",
+          "uv": [
+            15.84,
+            8,
+            16.0,
+            9
+          ]
+        },
+        "east": {
+          "texture": "#bronze",
+          "uv": [
+            0.0,
+            8,
+            0.16,
+            9
+          ]
+        },
+        "up": {
+          "texture": "#bronze",
+          "uv": [
+            7.0,
+            15.84,
+            9.0,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#bronze",
+          "uv": [
+            7.0,
+            0.0,
+            9.0,
+            0.16
+          ]
+        }
+      }
+    }
+  ]
+}

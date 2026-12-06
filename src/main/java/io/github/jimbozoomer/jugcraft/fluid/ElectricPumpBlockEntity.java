@@ -2,7 +2,6 @@ package io.github.jimbozoomer.jugcraft.fluid;
 
 import io.github.jimbozoomer.jugcraft.energy.SimpleEnergyStorage;
 import java.util.EnumSet;
-import java.util.Set;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
@@ -15,6 +14,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Block;
+import static net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -51,7 +52,25 @@ public class ElectricPumpBlockEntity extends BlockEntity {
 	/** Ticks between lava source pulls: lava sources are consumed, one bucket each. */
 	public static final int LAVA_COOLDOWN = 20;
 
-	private static final Set<Direction> OUTPUTS = EnumSet.complementOf(EnumSet.of(Direction.DOWN));
+	private PumpControl control=PumpControl.DEFAULT;
+    private EnumSet<Direction> outputs=control.outlets();
+
+    public PumpControl control() { return control; }
+    public long bufferedDrops() { return buffer.amount; }
+    public void configure(PumpControl next) {
+        if (control.equals(next)) return;
+        control=next;
+        outputs=next.outlets();
+        lastIntake=lastDelivery=0;
+        setChanged();
+    }
+    public boolean running(ServerLevel level) {
+        return switch(control.mode()) {
+            case ALWAYS -> true;
+            case STOP -> false;
+            default -> control.mode().runs(level.hasNeighborSignal(worldPosition));
+        };
+    }
 
 	private final Tier tier;
 	private final long pumpRate;
@@ -61,7 +80,6 @@ public class ElectricPumpBlockEntity extends BlockEntity {
 	private final Storage<FluidVariant> exposed;
 	private int lavaCooldown;
     public java.util.UUID owner;
-    private BlockPos factoryIntake;
     private long nextScan;
     private int tubeDepth,scannedDepth;
     private float oldTubeLength;
@@ -75,6 +93,13 @@ public class ElectricPumpBlockEntity extends BlockEntity {
         oldTubeLength=tubeLength(0);tubeDepth=depth;tubeChangedAt=level==null?0:level.getGameTime();setChanged();
         if(level!=null&&!level.isClientSide())level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
     }
+    // Last real stroke. Reading the instrument must never scan the intake again.
+    private long lastIntake,lastDelivery;
+    public long intakeMb(){return lastIntake/FluidNetworks.DROPLETS_PER_MB;}
+    public long deliveryMb(){return lastDelivery/FluidNetworks.DROPLETS_PER_MB;}
+    public int intakeDepth(){return scannedDepth;}
+    public int sourceDelay(){return lavaCooldown;}
+    public FluidVariant bufferedFluid(){return buffer.variant;}
     public boolean factoryPump(){return getBlockState().is(JugcraftFluids.JIMTA_PUMP);}
     /** Source pump reach adapted to shared fluids: a loaded 32-block tube and a bounded connected pool scan. */
     private BlockPos findFactoryIntake(ServerLevel level){
@@ -132,22 +157,40 @@ public class ElectricPumpBlockEntity extends BlockEntity {
 		return buffer.amount / FluidNetworks.DROPLETS_PER_MB;
 	}
 
-	void serverTick(ServerLevel level, BlockPos pos) {
+    // The impeller coasts between strokes. Only the two transitions dirty the chunk mesh.
+    private int coast;
+    void serverTick(ServerLevel level,BlockPos pos) {
+        if(coast>0) coast--;
+        stroke(level,pos);
+        var state=getBlockState();
+        if(state.getValue(LIT)!=(coast>0) && level.getBlockEntity(pos)==this)
+            level.setBlock(pos,state.setValue(LIT,coast>0),Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE);
+    }
+
+    private void stroke(ServerLevel level, BlockPos pos) {
 		if (lavaCooldown > 0) {
 			lavaCooldown--;
 		}
-        BlockPos intake=pos.below();
+        if (!running(level)) {
+            lastIntake=lastDelivery=0;
+            return;
+        }
+        BlockPos intake=control.drain()?null:pos.below();
         if(factoryPump()){
             // Re-scan the full path every pulse; a wall/claim added above a cached pool cannot be bypassed.
             if(level.getGameTime()<nextScan)return;
-            nextScan=level.getGameTime()+5;factoryIntake=findFactoryIntake(level);intake=factoryIntake;setTubeDepth(scannedDepth);
+            nextScan=level.getGameTime()+5;
+            if (control.drain()) scannedDepth=0;
+            else intake=findFactoryIntake(level);
+            setTubeDepth(scannedDepth);
         }
+        lastIntake=lastDelivery=0;
         if (energy.getAmount() < tier.energyPerTick()) return;
-		long moved = intake==null?0:pull(level, intake);
-		if (buffer.amount > 0) {
-			moved += FluidNetworks.pushToNeighbors(level, pos, buffer, pumpRate, OUTPUTS);
-		}
+        lastIntake=intake==null?0:pull(level,intake);
+        if (buffer.amount>0) lastDelivery=FluidNetworks.pushToNeighbors(level,pos,buffer,pumpRate,outputs);
+        long moved=lastIntake+lastDelivery;
 		if (moved > 0) {
+            coast=12;
 			energy.setAmount(energy.getAmount() - tier.energyPerTick());
 			setChanged();
 		}
@@ -198,6 +241,8 @@ public class ElectricPumpBlockEntity extends BlockEntity {
 	@Override
 	protected void loadAdditional(ValueInput input) {
 		super.loadAdditional(input);
+        control=PumpControl.load(input);
+        outputs=control.outlets();
 		energy.setAmount(input.getLong("energy").orElse(0L));
 		buffer.readValue(input);
 		lavaCooldown = input.getInt("lava_cooldown").orElse(0);
@@ -208,6 +253,7 @@ public class ElectricPumpBlockEntity extends BlockEntity {
 	@Override
 	protected void saveAdditional(ValueOutput output) {
 		super.saveAdditional(output);
+        control.save(output);
 		output.putLong("energy", energy.getAmount());
 		buffer.writeValue(output);
 		output.putInt("lava_cooldown", lavaCooldown);

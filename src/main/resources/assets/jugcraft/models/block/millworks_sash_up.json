@@ -1,0 +1,77 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "millworks_night": "jugcraft:block/home/millworks_night",
+    "particle": "jugcraft:block/home/millworks_night"
+  },
+  "elements": [
+    {
+      "from": [
+        0.0,
+        14.75,
+        6.5
+      ],
+      "to": [
+        16.0,
+        16.0,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#millworks_night",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            1.25
+          ]
+        },
+        "south": {
+          "texture": "#millworks_night",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            1.25
+          ]
+        },
+        "west": {
+          "texture": "#millworks_night",
+          "uv": [
+            6.5,
+            0.0,
+            9.5,
+            1.25
+          ]
+        },
+        "east": {
+          "texture": "#millworks_night",
+          "uv": [
+            6.5,
+            0.0,
+            9.5,
+            1.25
+          ]
+        },
+        "up": {
+          "texture": "#millworks_night",
+          "uv": [
+            0.0,
+            6.5,
+            16.0,
+            9.5
+          ]
+        },
+        "down": {
+          "texture": "#millworks_night",
+          "uv": [
+            0.0,
+            6.5,
+            16.0,
+            9.5
+          ]
+        }
+      }
+    }
+  ]
+}

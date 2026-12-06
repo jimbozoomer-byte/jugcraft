@@ -157,7 +157,7 @@ def _recovered_components():
     put(19, 1, 24, "blast_furnace", facing="south", lit=False)
     put(25, 1, 24, "anvil", facing="south")
     put(22, 1, 23, "chiseled_stone_bricks")
-    sign(22, 1, 24, "Abandoned Forge", "Bring your fuel", "Experimental work", "No summons here")
+    sign(22, 1, 24, "Glass Hearth", "Bottle + colour", "Read the book", "by the bellows")
     # Secret lab door opens by hand; it is not a locked quest gate.
     fill(63, 1, 27, 63, 4, 31, "stone_bricks")
     fill(63, 1, 29, 63, 3, 29, "air")

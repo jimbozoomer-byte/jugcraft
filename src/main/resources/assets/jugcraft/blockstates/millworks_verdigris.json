@@ -1,0 +1,200 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "jugcraft:block/millworks_verdigris_grid",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "jugcraft:block/millworks_verdigris_grid",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "jugcraft:block/millworks_verdigris_grid",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "jugcraft:block/millworks_verdigris_grid",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "up": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/millworks_verdigris_up",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "up": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/millworks_verdigris_up",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "up": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/millworks_verdigris_up",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "up": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/millworks_verdigris_up",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "down": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/millworks_verdigris_down",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "down": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/millworks_verdigris_down",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "down": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/millworks_verdigris_down",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "down": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/millworks_verdigris_down",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "clockwise": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/millworks_verdigris_clockwise",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "clockwise": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/millworks_verdigris_clockwise",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "clockwise": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/millworks_verdigris_clockwise",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "clockwise": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/millworks_verdigris_clockwise",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "counterclockwise": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/millworks_verdigris_counterclockwise",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "counterclockwise": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/millworks_verdigris_counterclockwise",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "counterclockwise": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/millworks_verdigris_counterclockwise",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "counterclockwise": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/millworks_verdigris_counterclockwise",
+        "y": 270
+      }
+    }
+  ]
+}

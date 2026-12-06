@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:spyglass",
+    "minecraft:copper_ingot",
+    "minecraft:stick",
+    "minecraft:stick",
+    "minecraft:spruce_slab"
+  ],
+  "result": {
+    "id": "jugcraft:college_transit",
+    "count": 1
+  }
+}

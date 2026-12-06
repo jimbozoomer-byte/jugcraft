@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "ingredients": [
+    "minecraft:leather",
+    "minecraft:chest",
+    "minecraft:brown_dye",
+    "minecraft:rail"
+  ],
+  "result": {
+    "id": "jugcraft:railway_suitcase",
+    "count": 1
+  }
+}

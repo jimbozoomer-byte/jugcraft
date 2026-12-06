@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/home/birch_desk_extension"
+    },
+    "facing=east": {
+      "model": "jugcraft:block/home/birch_desk_extension",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/home/birch_desk_extension",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/home/birch_desk_extension",
+      "y": 270
+    }
+  }
+}

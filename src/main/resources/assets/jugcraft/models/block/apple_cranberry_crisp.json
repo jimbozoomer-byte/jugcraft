@@ -939,6 +939,24 @@
             2.75
           ]
         },
+        "east": {
+          "texture": "#food_side",
+          "uv": [
+            8.5,
+            2,
+            10.75,
+            2.75
+          ]
+        },
+        "west": {
+          "texture": "#food_side",
+          "uv": [
+            8.5,
+            2,
+            10.75,
+            2.75
+          ]
+        },
         "up": {
           "texture": "#food",
           "uv": [

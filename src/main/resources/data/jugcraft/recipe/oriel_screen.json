@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:dark_oak_trapdoor",
+    "minecraft:blue_wool",
+    "minecraft:glow_ink_sac"
+  ],
+  "result": {
+    "id": "jugcraft:oriel_screen",
+    "count": 1
+  }
+}

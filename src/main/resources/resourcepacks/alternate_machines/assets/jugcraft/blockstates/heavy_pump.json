@@ -1,6 +1,9 @@
 {
   "variants": {
-    "": {
+    "lit=false": {
+      "model": "jugcraft:block/heavy_pump"
+    },
+    "lit=true": {
       "model": "jugcraft:block/heavy_pump"
     }
   }

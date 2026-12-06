@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jugcraft:woven_diamond_hanging"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "jugcraft:blocks/woven_diamond_hanging"
+}

@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/coquette_bluebell_ballerina",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "jugcraft:block/coquette_bluebell_ballerina",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/coquette_bluebell_ballerina",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/coquette_bluebell_ballerina",
+      "y": 270
+    }
+  }
+}

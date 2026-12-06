@@ -1,5 +1,7 @@
 package io.github.jimbozoomer.jugcraft.fluid;
 
+import io.github.jimbozoomer.jugcraft.machine.LineDispatch;
+
 import io.github.jimbozoomer.jugcraft.finance.ClaimTransfers;
 import io.github.jimbozoomer.jugcraft.finance.LandRegistry;
 import java.util.ArrayDeque;
@@ -54,6 +56,7 @@ public final class FluidNetworks {
 	public static long pushToNeighbors(Level level,BlockPos pos,Storage<FluidVariant> source,long maxAmount,Iterable<Direction> sides,Set<BlockPos> excluded) {
 		long moved = 0;
 		for (Direction side : sides) {
+			long before=moved;
 			long budget = maxAmount - moved;
 			if (budget <= 0) {
 				break;
@@ -73,6 +76,7 @@ public final class FluidNetworks {
 					moved += StorageUtil.move(source, target, variant -> true, budget, null);
 				}
 			}
+			LineDispatch.sent(level,pos,side,LineDispatch.LIQUID,moved-before);
 		}
 		return moved;
 	}

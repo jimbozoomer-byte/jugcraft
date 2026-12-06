@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "jugcraft:block/jimtafacts/factory/pump"
+    "model": "jugcraft:block/pump/jimta_factory_pump"
   }
 }

@@ -1,6 +1,14 @@
 # Testing and release evidence
 
+## Windows background game tests
+
+Keep automated Minecraft windows off the owner's desktop. From an isolated test instance run `python <checkout>/scripts/windows_game_test.py game.log <jdk>/bin/java.exe @java.args` with the normal Fabric test arguments and absolute tool paths. This needs Python with pywin32. The launcher creates a separate desktop for that process, waits, records its exit code and never switches the interactive desktop. Keep the test instance windowed and capture frames with the game test screenshot API. The launcher rejects `--fullscreen` and enabled fullscreen options before starting Java. Run `python scripts/tests/test_windows_game_test.py` to verify the guard and private desktop on Windows. Leave the player's launcher, saves and options alone. If setup fails, investigate using logs and headless checks before trying another isolated run.
+
 ## Current foundation
+
+For the two steel stations, building templates, guide and rod records, see the [Daylight play route](plans/daylight-play-review.md). Run `python tools/test_building_examples.py` before refreshing either optional example pack.
+
+Fabric may load a GameTest entrypoint before common block registration. Resolve registered block fields inside a test or helper called at test time. Caching `JugcraftLogistics.BRASS_ITEM_PIPE` in a static final test field once captured null, causing three order-dependent item routing failures in the full manifest.
 
 For delayed server test stages, register callbacks before they execute. Minecraft 26.3's `GameTestInfo` invokes callbacks while iterating its live Fastutil map; nested `runAfterDelay`, `runAtTickTime` or `onEachTick` registration can invalidate that iterator and crash the test server. Queue later stages at the equivalent absolute offsets during fixture setup, retaining references to entities created by an earlier stage as needed. Preserve all input ticks, checks and timeouts. The November 14 combined run exposed this in horse, Pegasus, gun and pirate fixtures; the fix is test-only and does not replace the game's scheduler.
 
@@ -22,7 +30,7 @@ Twenty-four client jobs share the chosen classes out by their rough running time
 Client artifacts retain all original PNGs, native Gradle/game output, periodic thread dumps, game logs and crash reports. Console previews sample at most 24 screenshots to keep the job log readable. `python -m unittest discover -s scripts/tests -p test_client_previews.py -v` checks the bounded preview selection; it does not reduce the rendered assertions or artifact coverage.
 
 Locally:
-- Mock-player fixture lifetime: filter `jugcraft-test:test_players_game_tests_*` for `runGameTest` (set `JAVA_TOOL_OPTIONS=-Dfabric-api.gametest.filter=jugcraft-test:test_players_game_tests_*`). These tests use real mock-player joins and isolated pass/fail notifications to check cleanup, active-test isolation, idempotent registration, and leave/rejoin identity. A test-only `GameTestHelper` hook registers raw vanilla mock-player calls with `TestPlayers`; the five custom alchemy/stalker/menagerie fixture factories register explicitly. Only embedded mock connections are eligible; real clients are excluded. The server test heap remains 4 GB. Implemented with OpenAI Codex (GPT-6); focused runtime results must be recorded separately.
+- Mock-player fixture lifetime: filter `jugcraft-test:test_players_game_tests_*` for `runGameTest` (set `JAVA_TOOL_OPTIONS=-Dfabric-api.gametest.filter=jugcraft-test:test_players_game_tests_*`). These tests use real mock-player joins and isolated pass/fail notifications to check cleanup, active-test isolation, idempotent registration, and leave/rejoin identity. A test-only `GameTestHelper` hook registers raw vanilla mock-player calls with `TestPlayers`; the five custom alchemy/stalker/menagerie fixture factories register explicitly. Only embedded mock connections are eligible; real clients are excluded. Both test JVMs now default to a 6 GiB heap. See [full-suite measurements](features/server-load-benchmark.md#full-suite-memory). Implemented with OpenAI Codex (GPT-6); focused runtime results must be recorded separately.
 - Companion-only: `./gradlew runClientGameTest -PclientTests=PeepoCompanionClientTests`. See [coverage and results](features/companion-tests.md), including the one-client dedicated-server check and explicit limits.
 - Hearth-only (including companion spawn/render prerequisites): `./gradlew runClientGameTest -PclientTests=PeepoHearthClientTests`. This selects only the Hearth Oven regression class; it does not execute the full companion suite. See [Hearth Oven validation](features/companion-hearth.md#validation).
 - `./gradlew runClientGameTest` runs every class.

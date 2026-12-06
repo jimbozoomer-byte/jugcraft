@@ -109,7 +109,9 @@ public final class NouveauGear {
         // The visual composer remains the one editor. Holding a supplied spell instrument opens its vocabulary.
         ConcordanceProgress.grant(p,"jugcraft:nouveau_arcana",ResearchState.MASTERED);
         if(p.isShiftKeyDown()||!stack.has(JugcraftConcordance.INSCRIPTION)){
-            Composer.receive(p,new ComposerRequestPayload(0,ComposerRequestPayload.OPEN,0,""));return InteractionResult.SUCCESS;
+            if (stack != p.getMainHandItem()) return InteractionResult.PASS;
+            OpenComposer.show(p);
+            return InteractionResult.SUCCESS;
         }
         var instrument=ComposedSpells.instrument(p);if(instrument==null)return InteractionResult.FAIL;
         var result=ComposedSpells.compile(p,instrument,stack.get(JugcraftConcordance.INSCRIPTION).text());if(result.plan()==null)return InteractionResult.FAIL;

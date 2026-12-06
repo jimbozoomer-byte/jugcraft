@@ -1,0 +1,772 @@
+{
+  "variants": {
+    "facing=north,quarter=0": {
+      "model": "jugcraft:block/home/railway_clock_0",
+      "y": 0
+    },
+    "facing=east,quarter=0": {
+      "model": "jugcraft:block/home/railway_clock_0",
+      "y": 90
+    },
+    "facing=south,quarter=0": {
+      "model": "jugcraft:block/home/railway_clock_0",
+      "y": 180
+    },
+    "facing=west,quarter=0": {
+      "model": "jugcraft:block/home/railway_clock_0",
+      "y": 270
+    },
+    "facing=north,quarter=1": {
+      "model": "jugcraft:block/home/railway_clock_1",
+      "y": 0
+    },
+    "facing=east,quarter=1": {
+      "model": "jugcraft:block/home/railway_clock_1",
+      "y": 90
+    },
+    "facing=south,quarter=1": {
+      "model": "jugcraft:block/home/railway_clock_1",
+      "y": 180
+    },
+    "facing=west,quarter=1": {
+      "model": "jugcraft:block/home/railway_clock_1",
+      "y": 270
+    },
+    "facing=north,quarter=2": {
+      "model": "jugcraft:block/home/railway_clock_2",
+      "y": 0
+    },
+    "facing=east,quarter=2": {
+      "model": "jugcraft:block/home/railway_clock_2",
+      "y": 90
+    },
+    "facing=south,quarter=2": {
+      "model": "jugcraft:block/home/railway_clock_2",
+      "y": 180
+    },
+    "facing=west,quarter=2": {
+      "model": "jugcraft:block/home/railway_clock_2",
+      "y": 270
+    },
+    "facing=north,quarter=3": {
+      "model": "jugcraft:block/home/railway_clock_3",
+      "y": 0
+    },
+    "facing=east,quarter=3": {
+      "model": "jugcraft:block/home/railway_clock_3",
+      "y": 90
+    },
+    "facing=south,quarter=3": {
+      "model": "jugcraft:block/home/railway_clock_3",
+      "y": 180
+    },
+    "facing=west,quarter=3": {
+      "model": "jugcraft:block/home/railway_clock_3",
+      "y": 270
+    },
+    "facing=north,quarter=4": {
+      "model": "jugcraft:block/home/railway_clock_4",
+      "y": 0
+    },
+    "facing=east,quarter=4": {
+      "model": "jugcraft:block/home/railway_clock_4",
+      "y": 90
+    },
+    "facing=south,quarter=4": {
+      "model": "jugcraft:block/home/railway_clock_4",
+      "y": 180
+    },
+    "facing=west,quarter=4": {
+      "model": "jugcraft:block/home/railway_clock_4",
+      "y": 270
+    },
+    "facing=north,quarter=5": {
+      "model": "jugcraft:block/home/railway_clock_5",
+      "y": 0
+    },
+    "facing=east,quarter=5": {
+      "model": "jugcraft:block/home/railway_clock_5",
+      "y": 90
+    },
+    "facing=south,quarter=5": {
+      "model": "jugcraft:block/home/railway_clock_5",
+      "y": 180
+    },
+    "facing=west,quarter=5": {
+      "model": "jugcraft:block/home/railway_clock_5",
+      "y": 270
+    },
+    "facing=north,quarter=6": {
+      "model": "jugcraft:block/home/railway_clock_6",
+      "y": 0
+    },
+    "facing=east,quarter=6": {
+      "model": "jugcraft:block/home/railway_clock_6",
+      "y": 90
+    },
+    "facing=south,quarter=6": {
+      "model": "jugcraft:block/home/railway_clock_6",
+      "y": 180
+    },
+    "facing=west,quarter=6": {
+      "model": "jugcraft:block/home/railway_clock_6",
+      "y": 270
+    },
+    "facing=north,quarter=7": {
+      "model": "jugcraft:block/home/railway_clock_7",
+      "y": 0
+    },
+    "facing=east,quarter=7": {
+      "model": "jugcraft:block/home/railway_clock_7",
+      "y": 90
+    },
+    "facing=south,quarter=7": {
+      "model": "jugcraft:block/home/railway_clock_7",
+      "y": 180
+    },
+    "facing=west,quarter=7": {
+      "model": "jugcraft:block/home/railway_clock_7",
+      "y": 270
+    },
+    "facing=north,quarter=8": {
+      "model": "jugcraft:block/home/railway_clock_8",
+      "y": 0
+    },
+    "facing=east,quarter=8": {
+      "model": "jugcraft:block/home/railway_clock_8",
+      "y": 90
+    },
+    "facing=south,quarter=8": {
+      "model": "jugcraft:block/home/railway_clock_8",
+      "y": 180
+    },
+    "facing=west,quarter=8": {
+      "model": "jugcraft:block/home/railway_clock_8",
+      "y": 270
+    },
+    "facing=north,quarter=9": {
+      "model": "jugcraft:block/home/railway_clock_9",
+      "y": 0
+    },
+    "facing=east,quarter=9": {
+      "model": "jugcraft:block/home/railway_clock_9",
+      "y": 90
+    },
+    "facing=south,quarter=9": {
+      "model": "jugcraft:block/home/railway_clock_9",
+      "y": 180
+    },
+    "facing=west,quarter=9": {
+      "model": "jugcraft:block/home/railway_clock_9",
+      "y": 270
+    },
+    "facing=north,quarter=10": {
+      "model": "jugcraft:block/home/railway_clock_10",
+      "y": 0
+    },
+    "facing=east,quarter=10": {
+      "model": "jugcraft:block/home/railway_clock_10",
+      "y": 90
+    },
+    "facing=south,quarter=10": {
+      "model": "jugcraft:block/home/railway_clock_10",
+      "y": 180
+    },
+    "facing=west,quarter=10": {
+      "model": "jugcraft:block/home/railway_clock_10",
+      "y": 270
+    },
+    "facing=north,quarter=11": {
+      "model": "jugcraft:block/home/railway_clock_11",
+      "y": 0
+    },
+    "facing=east,quarter=11": {
+      "model": "jugcraft:block/home/railway_clock_11",
+      "y": 90
+    },
+    "facing=south,quarter=11": {
+      "model": "jugcraft:block/home/railway_clock_11",
+      "y": 180
+    },
+    "facing=west,quarter=11": {
+      "model": "jugcraft:block/home/railway_clock_11",
+      "y": 270
+    },
+    "facing=north,quarter=12": {
+      "model": "jugcraft:block/home/railway_clock_12",
+      "y": 0
+    },
+    "facing=east,quarter=12": {
+      "model": "jugcraft:block/home/railway_clock_12",
+      "y": 90
+    },
+    "facing=south,quarter=12": {
+      "model": "jugcraft:block/home/railway_clock_12",
+      "y": 180
+    },
+    "facing=west,quarter=12": {
+      "model": "jugcraft:block/home/railway_clock_12",
+      "y": 270
+    },
+    "facing=north,quarter=13": {
+      "model": "jugcraft:block/home/railway_clock_13",
+      "y": 0
+    },
+    "facing=east,quarter=13": {
+      "model": "jugcraft:block/home/railway_clock_13",
+      "y": 90
+    },
+    "facing=south,quarter=13": {
+      "model": "jugcraft:block/home/railway_clock_13",
+      "y": 180
+    },
+    "facing=west,quarter=13": {
+      "model": "jugcraft:block/home/railway_clock_13",
+      "y": 270
+    },
+    "facing=north,quarter=14": {
+      "model": "jugcraft:block/home/railway_clock_14",
+      "y": 0
+    },
+    "facing=east,quarter=14": {
+      "model": "jugcraft:block/home/railway_clock_14",
+      "y": 90
+    },
+    "facing=south,quarter=14": {
+      "model": "jugcraft:block/home/railway_clock_14",
+      "y": 180
+    },
+    "facing=west,quarter=14": {
+      "model": "jugcraft:block/home/railway_clock_14",
+      "y": 270
+    },
+    "facing=north,quarter=15": {
+      "model": "jugcraft:block/home/railway_clock_15",
+      "y": 0
+    },
+    "facing=east,quarter=15": {
+      "model": "jugcraft:block/home/railway_clock_15",
+      "y": 90
+    },
+    "facing=south,quarter=15": {
+      "model": "jugcraft:block/home/railway_clock_15",
+      "y": 180
+    },
+    "facing=west,quarter=15": {
+      "model": "jugcraft:block/home/railway_clock_15",
+      "y": 270
+    },
+    "facing=north,quarter=16": {
+      "model": "jugcraft:block/home/railway_clock_16",
+      "y": 0
+    },
+    "facing=east,quarter=16": {
+      "model": "jugcraft:block/home/railway_clock_16",
+      "y": 90
+    },
+    "facing=south,quarter=16": {
+      "model": "jugcraft:block/home/railway_clock_16",
+      "y": 180
+    },
+    "facing=west,quarter=16": {
+      "model": "jugcraft:block/home/railway_clock_16",
+      "y": 270
+    },
+    "facing=north,quarter=17": {
+      "model": "jugcraft:block/home/railway_clock_17",
+      "y": 0
+    },
+    "facing=east,quarter=17": {
+      "model": "jugcraft:block/home/railway_clock_17",
+      "y": 90
+    },
+    "facing=south,quarter=17": {
+      "model": "jugcraft:block/home/railway_clock_17",
+      "y": 180
+    },
+    "facing=west,quarter=17": {
+      "model": "jugcraft:block/home/railway_clock_17",
+      "y": 270
+    },
+    "facing=north,quarter=18": {
+      "model": "jugcraft:block/home/railway_clock_18",
+      "y": 0
+    },
+    "facing=east,quarter=18": {
+      "model": "jugcraft:block/home/railway_clock_18",
+      "y": 90
+    },
+    "facing=south,quarter=18": {
+      "model": "jugcraft:block/home/railway_clock_18",
+      "y": 180
+    },
+    "facing=west,quarter=18": {
+      "model": "jugcraft:block/home/railway_clock_18",
+      "y": 270
+    },
+    "facing=north,quarter=19": {
+      "model": "jugcraft:block/home/railway_clock_19",
+      "y": 0
+    },
+    "facing=east,quarter=19": {
+      "model": "jugcraft:block/home/railway_clock_19",
+      "y": 90
+    },
+    "facing=south,quarter=19": {
+      "model": "jugcraft:block/home/railway_clock_19",
+      "y": 180
+    },
+    "facing=west,quarter=19": {
+      "model": "jugcraft:block/home/railway_clock_19",
+      "y": 270
+    },
+    "facing=north,quarter=20": {
+      "model": "jugcraft:block/home/railway_clock_20",
+      "y": 0
+    },
+    "facing=east,quarter=20": {
+      "model": "jugcraft:block/home/railway_clock_20",
+      "y": 90
+    },
+    "facing=south,quarter=20": {
+      "model": "jugcraft:block/home/railway_clock_20",
+      "y": 180
+    },
+    "facing=west,quarter=20": {
+      "model": "jugcraft:block/home/railway_clock_20",
+      "y": 270
+    },
+    "facing=north,quarter=21": {
+      "model": "jugcraft:block/home/railway_clock_21",
+      "y": 0
+    },
+    "facing=east,quarter=21": {
+      "model": "jugcraft:block/home/railway_clock_21",
+      "y": 90
+    },
+    "facing=south,quarter=21": {
+      "model": "jugcraft:block/home/railway_clock_21",
+      "y": 180
+    },
+    "facing=west,quarter=21": {
+      "model": "jugcraft:block/home/railway_clock_21",
+      "y": 270
+    },
+    "facing=north,quarter=22": {
+      "model": "jugcraft:block/home/railway_clock_22",
+      "y": 0
+    },
+    "facing=east,quarter=22": {
+      "model": "jugcraft:block/home/railway_clock_22",
+      "y": 90
+    },
+    "facing=south,quarter=22": {
+      "model": "jugcraft:block/home/railway_clock_22",
+      "y": 180
+    },
+    "facing=west,quarter=22": {
+      "model": "jugcraft:block/home/railway_clock_22",
+      "y": 270
+    },
+    "facing=north,quarter=23": {
+      "model": "jugcraft:block/home/railway_clock_23",
+      "y": 0
+    },
+    "facing=east,quarter=23": {
+      "model": "jugcraft:block/home/railway_clock_23",
+      "y": 90
+    },
+    "facing=south,quarter=23": {
+      "model": "jugcraft:block/home/railway_clock_23",
+      "y": 180
+    },
+    "facing=west,quarter=23": {
+      "model": "jugcraft:block/home/railway_clock_23",
+      "y": 270
+    },
+    "facing=north,quarter=24": {
+      "model": "jugcraft:block/home/railway_clock",
+      "y": 0
+    },
+    "facing=east,quarter=24": {
+      "model": "jugcraft:block/home/railway_clock",
+      "y": 90
+    },
+    "facing=south,quarter=24": {
+      "model": "jugcraft:block/home/railway_clock",
+      "y": 180
+    },
+    "facing=west,quarter=24": {
+      "model": "jugcraft:block/home/railway_clock",
+      "y": 270
+    },
+    "facing=north,quarter=25": {
+      "model": "jugcraft:block/home/railway_clock_25",
+      "y": 0
+    },
+    "facing=east,quarter=25": {
+      "model": "jugcraft:block/home/railway_clock_25",
+      "y": 90
+    },
+    "facing=south,quarter=25": {
+      "model": "jugcraft:block/home/railway_clock_25",
+      "y": 180
+    },
+    "facing=west,quarter=25": {
+      "model": "jugcraft:block/home/railway_clock_25",
+      "y": 270
+    },
+    "facing=north,quarter=26": {
+      "model": "jugcraft:block/home/railway_clock_26",
+      "y": 0
+    },
+    "facing=east,quarter=26": {
+      "model": "jugcraft:block/home/railway_clock_26",
+      "y": 90
+    },
+    "facing=south,quarter=26": {
+      "model": "jugcraft:block/home/railway_clock_26",
+      "y": 180
+    },
+    "facing=west,quarter=26": {
+      "model": "jugcraft:block/home/railway_clock_26",
+      "y": 270
+    },
+    "facing=north,quarter=27": {
+      "model": "jugcraft:block/home/railway_clock_27",
+      "y": 0
+    },
+    "facing=east,quarter=27": {
+      "model": "jugcraft:block/home/railway_clock_27",
+      "y": 90
+    },
+    "facing=south,quarter=27": {
+      "model": "jugcraft:block/home/railway_clock_27",
+      "y": 180
+    },
+    "facing=west,quarter=27": {
+      "model": "jugcraft:block/home/railway_clock_27",
+      "y": 270
+    },
+    "facing=north,quarter=28": {
+      "model": "jugcraft:block/home/railway_clock_28",
+      "y": 0
+    },
+    "facing=east,quarter=28": {
+      "model": "jugcraft:block/home/railway_clock_28",
+      "y": 90
+    },
+    "facing=south,quarter=28": {
+      "model": "jugcraft:block/home/railway_clock_28",
+      "y": 180
+    },
+    "facing=west,quarter=28": {
+      "model": "jugcraft:block/home/railway_clock_28",
+      "y": 270
+    },
+    "facing=north,quarter=29": {
+      "model": "jugcraft:block/home/railway_clock_29",
+      "y": 0
+    },
+    "facing=east,quarter=29": {
+      "model": "jugcraft:block/home/railway_clock_29",
+      "y": 90
+    },
+    "facing=south,quarter=29": {
+      "model": "jugcraft:block/home/railway_clock_29",
+      "y": 180
+    },
+    "facing=west,quarter=29": {
+      "model": "jugcraft:block/home/railway_clock_29",
+      "y": 270
+    },
+    "facing=north,quarter=30": {
+      "model": "jugcraft:block/home/railway_clock_30",
+      "y": 0
+    },
+    "facing=east,quarter=30": {
+      "model": "jugcraft:block/home/railway_clock_30",
+      "y": 90
+    },
+    "facing=south,quarter=30": {
+      "model": "jugcraft:block/home/railway_clock_30",
+      "y": 180
+    },
+    "facing=west,quarter=30": {
+      "model": "jugcraft:block/home/railway_clock_30",
+      "y": 270
+    },
+    "facing=north,quarter=31": {
+      "model": "jugcraft:block/home/railway_clock_31",
+      "y": 0
+    },
+    "facing=east,quarter=31": {
+      "model": "jugcraft:block/home/railway_clock_31",
+      "y": 90
+    },
+    "facing=south,quarter=31": {
+      "model": "jugcraft:block/home/railway_clock_31",
+      "y": 180
+    },
+    "facing=west,quarter=31": {
+      "model": "jugcraft:block/home/railway_clock_31",
+      "y": 270
+    },
+    "facing=north,quarter=32": {
+      "model": "jugcraft:block/home/railway_clock_32",
+      "y": 0
+    },
+    "facing=east,quarter=32": {
+      "model": "jugcraft:block/home/railway_clock_32",
+      "y": 90
+    },
+    "facing=south,quarter=32": {
+      "model": "jugcraft:block/home/railway_clock_32",
+      "y": 180
+    },
+    "facing=west,quarter=32": {
+      "model": "jugcraft:block/home/railway_clock_32",
+      "y": 270
+    },
+    "facing=north,quarter=33": {
+      "model": "jugcraft:block/home/railway_clock_33",
+      "y": 0
+    },
+    "facing=east,quarter=33": {
+      "model": "jugcraft:block/home/railway_clock_33",
+      "y": 90
+    },
+    "facing=south,quarter=33": {
+      "model": "jugcraft:block/home/railway_clock_33",
+      "y": 180
+    },
+    "facing=west,quarter=33": {
+      "model": "jugcraft:block/home/railway_clock_33",
+      "y": 270
+    },
+    "facing=north,quarter=34": {
+      "model": "jugcraft:block/home/railway_clock_34",
+      "y": 0
+    },
+    "facing=east,quarter=34": {
+      "model": "jugcraft:block/home/railway_clock_34",
+      "y": 90
+    },
+    "facing=south,quarter=34": {
+      "model": "jugcraft:block/home/railway_clock_34",
+      "y": 180
+    },
+    "facing=west,quarter=34": {
+      "model": "jugcraft:block/home/railway_clock_34",
+      "y": 270
+    },
+    "facing=north,quarter=35": {
+      "model": "jugcraft:block/home/railway_clock_35",
+      "y": 0
+    },
+    "facing=east,quarter=35": {
+      "model": "jugcraft:block/home/railway_clock_35",
+      "y": 90
+    },
+    "facing=south,quarter=35": {
+      "model": "jugcraft:block/home/railway_clock_35",
+      "y": 180
+    },
+    "facing=west,quarter=35": {
+      "model": "jugcraft:block/home/railway_clock_35",
+      "y": 270
+    },
+    "facing=north,quarter=36": {
+      "model": "jugcraft:block/home/railway_clock_36",
+      "y": 0
+    },
+    "facing=east,quarter=36": {
+      "model": "jugcraft:block/home/railway_clock_36",
+      "y": 90
+    },
+    "facing=south,quarter=36": {
+      "model": "jugcraft:block/home/railway_clock_36",
+      "y": 180
+    },
+    "facing=west,quarter=36": {
+      "model": "jugcraft:block/home/railway_clock_36",
+      "y": 270
+    },
+    "facing=north,quarter=37": {
+      "model": "jugcraft:block/home/railway_clock_37",
+      "y": 0
+    },
+    "facing=east,quarter=37": {
+      "model": "jugcraft:block/home/railway_clock_37",
+      "y": 90
+    },
+    "facing=south,quarter=37": {
+      "model": "jugcraft:block/home/railway_clock_37",
+      "y": 180
+    },
+    "facing=west,quarter=37": {
+      "model": "jugcraft:block/home/railway_clock_37",
+      "y": 270
+    },
+    "facing=north,quarter=38": {
+      "model": "jugcraft:block/home/railway_clock_38",
+      "y": 0
+    },
+    "facing=east,quarter=38": {
+      "model": "jugcraft:block/home/railway_clock_38",
+      "y": 90
+    },
+    "facing=south,quarter=38": {
+      "model": "jugcraft:block/home/railway_clock_38",
+      "y": 180
+    },
+    "facing=west,quarter=38": {
+      "model": "jugcraft:block/home/railway_clock_38",
+      "y": 270
+    },
+    "facing=north,quarter=39": {
+      "model": "jugcraft:block/home/railway_clock_39",
+      "y": 0
+    },
+    "facing=east,quarter=39": {
+      "model": "jugcraft:block/home/railway_clock_39",
+      "y": 90
+    },
+    "facing=south,quarter=39": {
+      "model": "jugcraft:block/home/railway_clock_39",
+      "y": 180
+    },
+    "facing=west,quarter=39": {
+      "model": "jugcraft:block/home/railway_clock_39",
+      "y": 270
+    },
+    "facing=north,quarter=40": {
+      "model": "jugcraft:block/home/railway_clock_40",
+      "y": 0
+    },
+    "facing=east,quarter=40": {
+      "model": "jugcraft:block/home/railway_clock_40",
+      "y": 90
+    },
+    "facing=south,quarter=40": {
+      "model": "jugcraft:block/home/railway_clock_40",
+      "y": 180
+    },
+    "facing=west,quarter=40": {
+      "model": "jugcraft:block/home/railway_clock_40",
+      "y": 270
+    },
+    "facing=north,quarter=41": {
+      "model": "jugcraft:block/home/railway_clock_41",
+      "y": 0
+    },
+    "facing=east,quarter=41": {
+      "model": "jugcraft:block/home/railway_clock_41",
+      "y": 90
+    },
+    "facing=south,quarter=41": {
+      "model": "jugcraft:block/home/railway_clock_41",
+      "y": 180
+    },
+    "facing=west,quarter=41": {
+      "model": "jugcraft:block/home/railway_clock_41",
+      "y": 270
+    },
+    "facing=north,quarter=42": {
+      "model": "jugcraft:block/home/railway_clock_42",
+      "y": 0
+    },
+    "facing=east,quarter=42": {
+      "model": "jugcraft:block/home/railway_clock_42",
+      "y": 90
+    },
+    "facing=south,quarter=42": {
+      "model": "jugcraft:block/home/railway_clock_42",
+      "y": 180
+    },
+    "facing=west,quarter=42": {
+      "model": "jugcraft:block/home/railway_clock_42",
+      "y": 270
+    },
+    "facing=north,quarter=43": {
+      "model": "jugcraft:block/home/railway_clock_43",
+      "y": 0
+    },
+    "facing=east,quarter=43": {
+      "model": "jugcraft:block/home/railway_clock_43",
+      "y": 90
+    },
+    "facing=south,quarter=43": {
+      "model": "jugcraft:block/home/railway_clock_43",
+      "y": 180
+    },
+    "facing=west,quarter=43": {
+      "model": "jugcraft:block/home/railway_clock_43",
+      "y": 270
+    },
+    "facing=north,quarter=44": {
+      "model": "jugcraft:block/home/railway_clock_44",
+      "y": 0
+    },
+    "facing=east,quarter=44": {
+      "model": "jugcraft:block/home/railway_clock_44",
+      "y": 90
+    },
+    "facing=south,quarter=44": {
+      "model": "jugcraft:block/home/railway_clock_44",
+      "y": 180
+    },
+    "facing=west,quarter=44": {
+      "model": "jugcraft:block/home/railway_clock_44",
+      "y": 270
+    },
+    "facing=north,quarter=45": {
+      "model": "jugcraft:block/home/railway_clock_45",
+      "y": 0
+    },
+    "facing=east,quarter=45": {
+      "model": "jugcraft:block/home/railway_clock_45",
+      "y": 90
+    },
+    "facing=south,quarter=45": {
+      "model": "jugcraft:block/home/railway_clock_45",
+      "y": 180
+    },
+    "facing=west,quarter=45": {
+      "model": "jugcraft:block/home/railway_clock_45",
+      "y": 270
+    },
+    "facing=north,quarter=46": {
+      "model": "jugcraft:block/home/railway_clock_46",
+      "y": 0
+    },
+    "facing=east,quarter=46": {
+      "model": "jugcraft:block/home/railway_clock_46",
+      "y": 90
+    },
+    "facing=south,quarter=46": {
+      "model": "jugcraft:block/home/railway_clock_46",
+      "y": 180
+    },
+    "facing=west,quarter=46": {
+      "model": "jugcraft:block/home/railway_clock_46",
+      "y": 270
+    },
+    "facing=north,quarter=47": {
+      "model": "jugcraft:block/home/railway_clock_47",
+      "y": 0
+    },
+    "facing=east,quarter=47": {
+      "model": "jugcraft:block/home/railway_clock_47",
+      "y": 90
+    },
+    "facing=south,quarter=47": {
+      "model": "jugcraft:block/home/railway_clock_47",
+      "y": 180
+    },
+    "facing=west,quarter=47": {
+      "model": "jugcraft:block/home/railway_clock_47",
+      "y": 270
+    }
+  }
+}

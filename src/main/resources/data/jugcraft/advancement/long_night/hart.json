@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "jugcraft:krampus_aurora_bridle"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.jugcraft.long_night.hart.title"
+    },
+    "description": {
+      "translate": "advancements.jugcraft.long_night.hart.description"
+    }
+  },
+  "criteria": {
+    "bridle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:krampus_aurora_bridle"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "jugcraft:long_night/houses",
+  "rewards": {
+    "experience": 100
+  }
+}

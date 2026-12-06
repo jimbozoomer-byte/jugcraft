@@ -564,6 +564,9 @@ def check_block_models(machines):
         seen.add(key)
         count += 1
         name = str(path.relative_to(ROOT / "src" / "main" / "resources"))
+        for i, el in enumerate(elements):
+            if not el.get("faces"):
+                errors.append(f"{name}: element {i} has no faces. Omit fully internal cuboids.")
         backwards = [i for i, el in enumerate(elements) if any(el["from"][k] > el["to"][k] + 1e-6 for k in range(3))]
         import jimtafacts_catalog
         import newest_original_art
@@ -877,6 +880,37 @@ def _uncovered(rect, covers):
     return free
 
 
+def _inside_sealed_box(cell, boxes):
+    """A sliced solid can leave an empty core. Prove the entire outer skin,
+    including edges and corners, before treating any part of that cell as buried.
+    Only axis-aligned opaque boxes with actual outward faces count."""
+    lo = [16 * v for v in cell]
+    hi = [v + 16 for v in lo]
+    planes = {}
+    for face, normal in _NORMAL.items():
+        axis, sign = _AXIS[face], sum(normal)
+        other = [k for k in range(3) if k != axis]
+        edge = hi[axis] if sign > 0 else lo[axis]
+        candidates = []
+        for _, _, f, t, present, own in boxes:
+            if face not in present or (f if sign > 0 else t)[axis] != edge:
+                continue
+            if all(f[k] <= lo[k] and t[k] >= hi[k] for k in other) and _opaque(own):
+                candidates.append((t if sign > 0 else f)[axis])
+        if not candidates:
+            return False
+        planes[axis, sign] = (min if sign > 0 else max)(candidates)
+    for face, normal in _NORMAL.items():
+        axis, sign = _AXIS[face], sum(normal)
+        a, b = (k for k in range(3) if k != axis)
+        rect = (planes[a, -1], planes[a, 1], planes[b, -1], planes[b, 1])
+        covers = [(f[a], t[a], f[b], t[b]) for _, _, f, t, present, own in boxes
+                  if face in present and (t if sign > 0 else f)[axis] == planes[axis, sign] and _opaque(own)]
+        if _uncovered(rect, covers) != 0:
+            return False
+    return True
+
+
 def _cross_errors(name, faces, boxes, cells, shells_for=None, open_allowed=False):
     """X1 and X2 for one assembly. cells: the block cells (px offsets / 16) the assembly fills, for seams; open_allowed
     skips X2 (a family O1_ALLOW already lists as built from open boxes)."""
@@ -898,6 +932,7 @@ def _cross_errors(name, faces, boxes, cells, shells_for=None, open_allowed=False
                       f"{f', gap {gap:.3f}' if gap else ''}: separate them across the models (model_writer.split_model)")
     holes = []
     if cells is not None and not open_allowed:
+        sealed = {}
         for member, index, f, t, present, own in boxes:
             if not present or len(present) == 6 or any(t[k] - f[k] <= 1e-6 for k in range(3)) or not _opaque(own):
                 continue
@@ -918,6 +953,13 @@ def _cross_errors(name, faces, boxes, cells, shells_for=None, open_allowed=False
                           if (m2, i2) != (member, index) and F[axis] < probe < T[axis]]
                 free = _uncovered((f[others[0]], t[others[0]], f[others[1]], t[others[1]]), covers)
                 if free > 1e-3:
+                    # Only discount the portion inside the proven enclosed cell.
+                    if all(f[k] >= 16 * cell[k] and t[k] <= 16 * (cell[k]+1) for k in others):
+                        key = tuple(cell)
+                        if key not in sealed:
+                            sealed[key] = _inside_sealed_box(key, boxes)
+                        if sealed[key]:
+                            continue
                     holes.append((member, index, face, free))
     if holes:
         member, index, face, free = max(holes, key=lambda h: h[3])

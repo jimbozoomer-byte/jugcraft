@@ -1,0 +1,214 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "cream": "jugcraft:block/home/cream",
+    "market_paper": "jugcraft:block/home/market_paper",
+    "particle": "jugcraft:block/home/walnut"
+  },
+  "elements": [
+    {
+      "from": [
+        0.0,
+        12,
+        8.0
+      ],
+      "to": [
+        16.0,
+        14,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cream",
+          "uv": [
+            0.0,
+            2,
+            16.0,
+            4
+          ]
+        },
+        "south": {
+          "texture": "#cream",
+          "uv": [
+            0.0,
+            2,
+            16.0,
+            4
+          ]
+        },
+        "west": {
+          "texture": "#cream",
+          "uv": [
+            8.0,
+            2,
+            16.0,
+            4
+          ]
+        },
+        "east": {
+          "texture": "#cream",
+          "uv": [
+            0.0,
+            2,
+            8.0,
+            4
+          ]
+        },
+        "up": {
+          "texture": "#cream",
+          "uv": [
+            0.0,
+            8.0,
+            16.0,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#cream",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            8.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0.0,
+        10,
+        10.0
+      ],
+      "to": [
+        16.0,
+        12,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cream",
+          "uv": [
+            0.0,
+            4,
+            16.0,
+            6
+          ]
+        },
+        "south": {
+          "texture": "#cream",
+          "uv": [
+            0.0,
+            4,
+            16.0,
+            6
+          ]
+        },
+        "west": {
+          "texture": "#cream",
+          "uv": [
+            10.0,
+            4,
+            16.0,
+            6
+          ]
+        },
+        "east": {
+          "texture": "#cream",
+          "uv": [
+            0.0,
+            4,
+            6.0,
+            6
+          ]
+        },
+        "up": {
+          "texture": "#cream",
+          "uv": [
+            0.0,
+            10.0,
+            16.0,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#cream",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            6.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0.0,
+        9,
+        12.0
+      ],
+      "to": [
+        16.0,
+        10,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#market_paper",
+          "uv": [
+            0.0,
+            6,
+            16.0,
+            7
+          ]
+        },
+        "south": {
+          "texture": "#market_paper",
+          "uv": [
+            0.0,
+            6,
+            16.0,
+            7
+          ]
+        },
+        "west": {
+          "texture": "#market_paper",
+          "uv": [
+            12.0,
+            6,
+            16.0,
+            7
+          ]
+        },
+        "east": {
+          "texture": "#market_paper",
+          "uv": [
+            0.0,
+            6,
+            4.0,
+            7
+          ]
+        },
+        "up": {
+          "texture": "#market_paper",
+          "uv": [
+            0.0,
+            12.0,
+            16.0,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#market_paper",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            4.0
+          ]
+        }
+      }
+    }
+  ]
+}

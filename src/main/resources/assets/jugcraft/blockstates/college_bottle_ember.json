@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/home/college_bottle_ember"
+    },
+    "facing=east": {
+      "model": "jugcraft:block/home/college_bottle_ember",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/home/college_bottle_ember",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/home/college_bottle_ember",
+      "y": 270
+    }
+  }
+}

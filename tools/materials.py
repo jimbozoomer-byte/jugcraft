@@ -290,7 +290,8 @@ def feature_of(entry_id):
         return thanksgiving_weapons.feature_of(entry_id)
     import town_assets
     import civic_registry
-    if entry_id in civic_registry.WINTER_BLOCKS or entry_id in civic_registry.WINTER_ITEMS:
+    if (entry_id in civic_registry.REVERIE_BLOCKS or entry_id in civic_registry.MERIDIAN_ITEMS or entry_id in civic_registry.HOME_BLOCKS or entry_id in civic_registry.WINTER_BLOCKS
+            or entry_id in civic_registry.WINTER_ITEMS):
         return "agriculture"
     if entry_id in civic_registry.SPRING_BLOCKS or entry_id in civic_registry.SPRING_KITS:
         return "town"
@@ -374,7 +375,8 @@ def feature_of(entry_id):
     if entry_id in part_items():
         return "machines"
     from machines import machine_blocks, machine_items, FEATURE
-    if entry_id in machine_blocks() or entry_id in machine_items():
+    import bulk_furnaces
+    if entry_id in bulk_furnaces.SIZES or entry_id in machine_blocks() or entry_id in machine_items():
         return FEATURE
     import petro
     if entry_id in petro.petro_items() or entry_id in petro.petro_blocks():
@@ -386,6 +388,26 @@ def feature_of(entry_id):
     if entry_id in tank_display.BLOCKS:
         return FEATURE
     import agriculture
+    if entry_id.startswith(("citadel_","millworks_","patternshop_","sunline_")):
+        import builders_yard
+        if entry_id in builders_yard.names():
+            return "machines" if entry_id.startswith(("millworks_","patternshop_","sunline_")) else "agriculture"
+    if entry_id.startswith("starfall_"):
+        import starfall
+        if entry_id in starfall.names():
+            return "concordance"
+    if entry_id.startswith("railway_"):
+        import railway_station
+        if entry_id in railway_station.names():
+            return "machines"
+    if entry_id.startswith("tidal_"):
+        import tideworks
+        if entry_id in tideworks.names():
+            return "machines"
+    if entry_id.startswith("fair_"):
+        import winter_fair
+        if entry_id in winter_fair.names():
+            return "agriculture"
     if agriculture.owns(entry_id):
         return agriculture.switch_of(entry_id)
     import plastic
@@ -487,6 +509,10 @@ def feature_of(entry_id):
         return concordance.FEATURE
     import industrial_forms
     if entry_id in industrial_forms.blocks():
+        return "machines"
+    import steel_casting
+    import batch_press
+    if entry_id in steel_casting.NAMES or entry_id in batch_press.NAMES:
         return "machines"
     if entry_id == "cursed_mirror":
         return "agriculture"

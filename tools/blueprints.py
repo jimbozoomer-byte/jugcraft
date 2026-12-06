@@ -8,13 +8,15 @@ front facing south (+z) and the stake in front of it; placing turns them so the 
 Run directly (or through generate_material_data.py) to write the built-in files and a preview of each.
 """
 import json
+from functools import partial
+import merchant_plans
 from pathlib import Path
 
 MOD = "jugcraft"
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "src" / "main" / "resources" / "data" / MOD / "blueprint"
 
-BUILT_IN = ["drone_tower_foundation", "arc_furnace", "small_church"]
+BUILT_IN = ["drone_tower_foundation", "arc_furnace", "small_church", *merchant_plans.NAMES]
 
 STAKE = {"survey_stake": {"display": "Survey Stake"}, "blueprint_table": {"display": "Blueprint Table"},
          "creative_energy_cell": {"display": "Creative Energy Cell"},
@@ -28,6 +30,7 @@ CRAFTING = {
 ITEMS = {"blueprint": "Blueprint"}
 
 LANG = {
+    **{"blueprint.jugcraft."+k:v[0] for k,v in merchant_plans.NAMES.items()},
     "message.jugcraft.blueprint.stage.base": "Blueprint: the foundation (shift+scroll to see what it grows into)",
     "message.jugcraft.blueprint.stage": "Blueprint preview: %s (shift+scroll)",
     "item.jugcraft.blueprint.named": "Blueprint: %s",
@@ -171,6 +174,15 @@ def arc_furnace():
 
 
 BUILDERS = {"drone_tower_foundation": drone_tower_foundation, "arc_furnace": arc_furnace, "small_church": small_church}
+
+
+def merchant(key):
+    title,description=merchant_plans.NAMES[key]
+    return blueprint(title,description+" One chunk. Use /workshops stake for alignment.",
+                     merchant_plans.layout(key),(7,0,15))
+
+
+BUILDERS.update({k:partial(merchant,k) for k in merchant_plans.NAMES})
 
 
 def write_all():

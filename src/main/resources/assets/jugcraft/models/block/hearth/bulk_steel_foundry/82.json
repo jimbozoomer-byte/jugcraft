@@ -1,0 +1,1 @@
+{"parent":"minecraft:block/block","textures":{"particle":"jugcraft:block/hearth/iron","iron":"jugcraft:block/hearth/iron"},"elements":[{"from":[2,0,15],"to":[14,2,16],"faces":{"west":{"texture":"#iron","uv":[15,14,16,16]},"east":{"texture":"#iron","uv":[0,14,1,16]},"up":{"texture":"#iron","uv":[2,15,14,16]},"north":{"texture":"#iron","uv":[2,14,14,16]}}}]}

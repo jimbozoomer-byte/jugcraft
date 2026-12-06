@@ -18,7 +18,7 @@ public final class BellowsBlockEntity extends BlockEntity implements KineticCons
     public @Nullable WorkshopBlockEntity furnace() {
         if (level==null) return null;
         BlockPos p=worldPosition.relative(getBlockState().getValue(BellowsBlock.FACING));
-        return level.hasChunkAt(p) && level.getBlockEntity(p) instanceof WorkshopBlockEntity f && f.station()==2 ? f : null;
+        return level.hasChunkAt(p) && level.getBlockEntity(p) instanceof WorkshopBlockEntity f && (f.station()==2 || f.station()==CastingBasin.STATION) ? f : null;
     }
     public boolean hasAir() { return level!=null && energy==COST && received>=level.getGameTime()-1; }
     @Override public long acceptKinetic(Direction side, long amount) {

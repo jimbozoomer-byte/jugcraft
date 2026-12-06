@@ -1588,6 +1588,14 @@ def main():
     # The remodelled placed meals' food and dishware (tools/menu_meal_textures.py, drawn from tools/menu_meal_models.py).
     import menu_meal_textures
     menu_meal_textures.draw_all(save)
+    import tabletop_drinks
+    tabletop_drinks.draw_all(save)
+    import cafe_drinks
+    cafe_drinks.draw_all(save)
+    import pantry_table_drinks
+    pantry_table_drinks.draw_all(save)
+    import orchard_table_drinks
+    orchard_table_drinks.draw_all(save)
 
     import transport_crates
     transport_crates.main()
@@ -1634,8 +1642,14 @@ def main():
     christmas_candy_bowl.draw_all(save)
     import coquette_decor
     coquette_decor.textures(TEX.parent)
+    import home_interiors
+    home_interiors.textures(TEX.parent)
     import christmas_guard_art
     christmas_guard_art.textures(TEX.parent)
+    import meridian_data
+    meridian_data.textures(TEX.parent)
+    import reverie_workshop
+    reverie_workshop.textures(TEX.parent)
 
 
 def fluorite_assets(assets):

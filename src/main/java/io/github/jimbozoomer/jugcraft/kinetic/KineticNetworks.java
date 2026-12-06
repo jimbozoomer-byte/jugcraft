@@ -1,5 +1,7 @@
 package io.github.jimbozoomer.jugcraft.kinetic;
 
+import io.github.jimbozoomer.jugcraft.machine.LineDispatch;
+
 import io.github.jimbozoomer.jugcraft.machine.MachineBlock;
 import io.github.jimbozoomer.jugcraft.machine.MachineBlockEntity;
 import java.util.ArrayDeque;
@@ -108,6 +110,7 @@ public final class KineticNetworks {
 				given += consumers.get(i).acceptKinetic(sides.get(i), Math.min(share, amount - given));
 			}
 		}
+		LineDispatch.sent(level,pos,side,LineDispatch.ROTATION,given);
 		return given;
 	}
 

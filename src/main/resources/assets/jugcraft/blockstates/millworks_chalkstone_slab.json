@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=double": {
+      "model": "jugcraft:block/millworks_chalkstone"
+    },
+    "type=bottom": {
+      "model": "jugcraft:block/millworks_chalkstone_slab"
+    },
+    "type=top": {
+      "model": "jugcraft:block/millworks_chalkstone_slab_top"
+    }
+  }
+}

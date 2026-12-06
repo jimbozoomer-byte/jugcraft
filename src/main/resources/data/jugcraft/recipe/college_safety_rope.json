@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:lead",
+    "minecraft:string",
+    "minecraft:tripwire_hook"
+  ],
+  "result": {
+    "id": "jugcraft:college_safety_rope",
+    "count": 1
+  }
+}

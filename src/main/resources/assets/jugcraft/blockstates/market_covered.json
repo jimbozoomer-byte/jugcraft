@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/home/market_covered"
+    },
+    "facing=east": {
+      "model": "jugcraft:block/home/market_covered",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/home/market_covered",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/home/market_covered",
+      "y": 270
+    }
+  }
+}

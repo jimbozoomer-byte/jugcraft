@@ -165,6 +165,11 @@ public class FormMachineMenu extends AbstractContainerMenu {
 		addDataSlots(this.data);
 	}
 
+	public net.minecraft.core.Direction front() {
+		var d = net.minecraft.core.Direction.from3DDataValue(data(FormMachineBlockEntity.DATA_FRONT));
+		return d.getAxis().isHorizontal() ? d : net.minecraft.core.Direction.NORTH;
+	}
+
 	public MachineForm form() {
 		return form;
 	}

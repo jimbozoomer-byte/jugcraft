@@ -12,10 +12,23 @@ through their launcher as usual.
 The installed mod checks the owner-promoted GitHub channel asynchronously when
 Minecraft reaches its title screen. A newer release opens the update menu once
 per session. The **JUGCRAFT Updates** button reopens it. Choose **Download update**,
-then **Apply update & quit**. A bundled Java helper waits for that Minecraft
-process to exit, installs the verified files, and the player presses Play again.
-Do not click Play immediately while the helper is working; a startup guard stops
-a rushed launch and attempts recovery if installation was interrupted.
+then **Apply & quit**. Leave the launcher open while the bundled helper waits
+for Minecraft to exit and installs the verified files.
+
+**After Minecraft closes, wait about 30 seconds before pressing Play in Modrinth.**
+A startup guard catches early launches and can recover an interrupted install.
+
+![Automatic offer with installed and target versions](../images/update_offer.png)
+![Verified download at compact GUI size](../images/update_ready.png)
+
+The amber clock stays beside the action during the offer, download, verification
+result and closing message. Once the helper confirms it is ready, the closing
+screen stays up for two seconds before exit. The 30 seconds start **after** exit.
+
+The December 3 client checks opened the automatic offer and the manual menu
+at 640×360 and 320×240 logical pixels. They exercised the six display states
+with fixture versions and simulated progress. No public pack was installed.
+Screen artwork and changes by OpenAI Codex (GPT-6).
 
 The actual Fabric game directory determines the instance. Custom Modrinth storage
 locations work without guessing a path or storing a separate binding. Updates

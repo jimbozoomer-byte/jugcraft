@@ -787,6 +787,11 @@ def slice_model(name, elements, footprint, moved=None, sources=None):
                         original = to[axis] if side else frm[axis]
                         if edge != original:
                             skip.append(face)
+                    # A completely interior cell has no surface. Keep its part model,
+                    # but omit the cuboid and its source together. Minecraft rejects
+                    # an element with zero faces, even when it would be hidden.
+                    if len(skip) == len(FACE_AXES):
+                        continue
                     # The element's own faces in this piece take their pushed planes.
                     a = [new_frm[axis] if a[axis] == frm[axis] else a[axis] for axis in range(3)]
                     b = [new_to[axis] if b[axis] == to[axis] else b[axis] for axis in range(3)]
@@ -972,7 +977,12 @@ def write_classic(root, machines, parts, fluid_blocks):
             out.model(block, tank_model(block == "vacuum_insulated_tank"))
             out.item(block, rid(f"block/{block}"))
             continue
-        out.single_variant(block, rid(f"block/{block}"))
+        if block in ("electric_pump", "heavy_pump"):
+            # Both running states retain the original flat housing in Classic.
+            out.blockstate(block, {"variants": {f"lit={key}": {"model": rid(f"block/{block}")}
+                                                for key in ("false", "true")}})
+        else:
+            out.single_variant(block, rid(f"block/{block}"))
         out.model(block, {
             "parent": "minecraft:block/cube_bottom_top",
             "textures": {"top": rid(f"block/{block}_top"), "side": rid(f"block/{block}_side"),
@@ -1033,7 +1043,8 @@ def write_steampunk(root, machines, parts, fluid_blocks):
                 out.large_states(machine, len(FOOTPRINTS[machine]), lit)
             # Parts a renderer draws (giant_models.ITEM_EXTRAS: the sawmill's blade) stand in the item icon too.
             from steampunk_models import ITEM_EXTRAS
-            item_elements = elements + ITEM_EXTRAS.get(machine, [])
+            from giant_models import DETAILED_EXTRAS
+            item_elements = elements + ITEM_EXTRAS.get(machine, []) + DETAILED_EXTRAS.get(machine, [])
             out.item_model(machine, {"parent": "minecraft:block/block", "textures": textures_for(item_elements, machine),
                                      "elements": scaled_elements(item_elements)})
             out.item(machine, rid(f"item/{machine}"))
@@ -1056,6 +1067,10 @@ def write_steampunk(root, machines, parts, fluid_blocks):
             out.single_variant(block, rid(f"block/{block}"))
             out.model(block, tank_model(block == "vacuum_insulated_tank"))
             out.item(block, rid(f"block/{block}"))
+            continue
+        if block in ("electric_pump","heavy_pump"):
+            from utility_housings import detailed
+            detailed(Path(root),[block])
             continue
         from machine_connections import exterior_ports
         sockets = legacy_ports(block, [(0, 0, 0)]) or [(p, f, "fluid") for p, f, _ in exterior_ports()]

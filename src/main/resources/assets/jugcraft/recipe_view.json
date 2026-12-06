@@ -675,6 +675,202 @@
           ],
           "extra": [],
           "ticks": 100
+        },
+        {
+          "in": [
+            [
+              "jugcraft:jimta_certus_quartz_crystal",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:jimta_certus_quartz_dust",
+            1
+          ],
+          "extra": [],
+          "ticks": 100
+        },
+        {
+          "in": [
+            [
+              "minecraft:ender_pearl",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:jimta_ender_dust",
+            1
+          ],
+          "extra": [],
+          "ticks": 100
+        },
+        {
+          "in": [
+            [
+              "jugcraft:jimta_fluix_crystal",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:jimta_fluix_dust",
+            1
+          ],
+          "extra": [],
+          "ticks": 100
+        },
+        {
+          "in": [
+            [
+              "jugcraft:jimta_sky_stone_block",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:jimta_sky_dust",
+            1
+          ],
+          "extra": [],
+          "ticks": 100
+        },
+        {
+          "in": [
+            [
+              "minecraft:coal",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:jimta_coal_dust",
+            1
+          ],
+          "extra": [],
+          "ticks": 160
+        },
+        {
+          "in": [
+            [
+              "minecraft:spider_eye",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:jimta_grin_powder",
+            2
+          ],
+          "extra": [],
+          "ticks": 100
+        },
+        {
+          "in": [
+            [
+              "minecraft:poisonous_potato",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:jimta_grin_powder",
+            1
+          ],
+          "extra": [],
+          "ticks": 100
+        },
+        {
+          "in": [
+            [
+              "jugcraft:bronze_ingot",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:jimta_bronze_dust",
+            1
+          ],
+          "extra": [],
+          "ticks": 200
+        },
+        {
+          "in": [
+            [
+              "minecraft:diamond",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:jimta_diamond_dust",
+            1
+          ],
+          "extra": [],
+          "ticks": 200
+        },
+        {
+          "in": [
+            [
+              "minecraft:lapis_lazuli",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:jimta_lapis_dust",
+            1
+          ],
+          "extra": [],
+          "ticks": 200
+        },
+        {
+          "in": [
+            [
+              "minecraft:obsidian",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:jimta_obsidian_dust",
+            1
+          ],
+          "extra": [],
+          "ticks": 200
+        },
+        {
+          "in": [
+            [
+              "minecraft:quartz",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:jimta_silica_dust",
+            1
+          ],
+          "extra": [],
+          "ticks": 200
+        },
+        {
+          "in": [
+            [
+              "jugcraft:jimta_coffee_beans",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:jimta_coffee_powder",
+            2
+          ],
+          "extra": [],
+          "ticks": 100
+        },
+        {
+          "in": [
+            [
+              "jugcraft:jimta_plant_ball",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:jimta_biochaff",
+            2
+          ],
+          "extra": [],
+          "ticks": 100
         }
       ]
     },
@@ -925,6 +1121,20 @@
           ],
           "extra": [],
           "ticks": 480
+        },
+        {
+          "in": [
+            [
+              "jugcraft:millworks_kiln",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:millworks_clinker",
+            1
+          ],
+          "extra": [],
+          "ticks": 100
         }
       ]
     },
@@ -1503,6 +1713,314 @@
           ],
           "extra": [],
           "ticks": 120
+        },
+        {
+          "in": [
+            [
+              "jugcraft:jimta_carbon_mesh",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:jimta_carbon_plate",
+            1
+          ],
+          "extra": [],
+          "ticks": 200
+        },
+        {
+          "in": [
+            [
+              "minecraft:gold_ingot",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:jimta_gold_plate",
+            1
+          ],
+          "extra": [],
+          "ticks": 200
+        },
+        {
+          "in": [
+            [
+              "minecraft:obsidian",
+              4
+            ]
+          ],
+          "out": [
+            "jugcraft:jimta_obsidian_plate",
+            1
+          ],
+          "extra": [],
+          "ticks": 200
+        },
+        {
+          "in": [
+            [
+              "minecraft:lapis_lazuli",
+              4
+            ]
+          ],
+          "out": [
+            "jugcraft:jimta_lapis_plate",
+            1
+          ],
+          "extra": [],
+          "ticks": 200
+        },
+        {
+          "in": [
+            [
+              "jugcraft:bronze_plate",
+              9
+            ]
+          ],
+          "out": [
+            "jugcraft:jimta_dense_bronze_plate",
+            1
+          ],
+          "extra": [],
+          "ticks": 400
+        },
+        {
+          "in": [
+            [
+              "jugcraft:copper_plate",
+              9
+            ]
+          ],
+          "out": [
+            "jugcraft:jimta_dense_copper_plate",
+            1
+          ],
+          "extra": [],
+          "ticks": 400
+        },
+        {
+          "in": [
+            [
+              "jugcraft:jimta_gold_plate",
+              9
+            ]
+          ],
+          "out": [
+            "jugcraft:jimta_dense_gold_plate",
+            1
+          ],
+          "extra": [],
+          "ticks": 400
+        },
+        {
+          "in": [
+            [
+              "jugcraft:iron_plate",
+              9
+            ]
+          ],
+          "out": [
+            "jugcraft:jimta_dense_iron_plate",
+            1
+          ],
+          "extra": [],
+          "ticks": 400
+        },
+        {
+          "in": [
+            [
+              "jugcraft:jimta_lapis_plate",
+              9
+            ]
+          ],
+          "out": [
+            "jugcraft:jimta_dense_lapis_plate",
+            1
+          ],
+          "extra": [],
+          "ticks": 400
+        },
+        {
+          "in": [
+            [
+              "jugcraft:jimta_obsidian_plate",
+              9
+            ]
+          ],
+          "out": [
+            "jugcraft:jimta_dense_obsidian_plate",
+            1
+          ],
+          "extra": [],
+          "ticks": 400
+        },
+        {
+          "in": [
+            [
+              "jugcraft:tin_plate",
+              9
+            ]
+          ],
+          "out": [
+            "jugcraft:jimta_dense_tin_plate",
+            1
+          ],
+          "extra": [],
+          "ticks": 400
+        },
+        {
+          "in": [
+            [
+              "jugcraft:jimta_bronze_casing",
+              2
+            ]
+          ],
+          "out": [
+            "jugcraft:bronze_plate",
+            1
+          ],
+          "extra": [],
+          "ticks": 120
+        },
+        {
+          "in": [
+            [
+              "jugcraft:jimta_copper_casing",
+              2
+            ]
+          ],
+          "out": [
+            "jugcraft:copper_plate",
+            1
+          ],
+          "extra": [],
+          "ticks": 120
+        },
+        {
+          "in": [
+            [
+              "jugcraft:jimta_gold_casing",
+              2
+            ]
+          ],
+          "out": [
+            "jugcraft:jimta_gold_plate",
+            1
+          ],
+          "extra": [],
+          "ticks": 120
+        },
+        {
+          "in": [
+            [
+              "jugcraft:jimta_iron_casing",
+              2
+            ]
+          ],
+          "out": [
+            "jugcraft:iron_plate",
+            1
+          ],
+          "extra": [],
+          "ticks": 120
+        },
+        {
+          "in": [
+            [
+              "jugcraft:jimta_lead_casing",
+              2
+            ]
+          ],
+          "out": [
+            "jugcraft:lead_plate",
+            1
+          ],
+          "extra": [],
+          "ticks": 120
+        },
+        {
+          "in": [
+            [
+              "jugcraft:jimta_steel_casing",
+              2
+            ]
+          ],
+          "out": [
+            "jugcraft:steel_plate",
+            1
+          ],
+          "extra": [],
+          "ticks": 120
+        },
+        {
+          "in": [
+            [
+              "jugcraft:jimta_tin_casing",
+              2
+            ]
+          ],
+          "out": [
+            "jugcraft:tin_plate",
+            1
+          ],
+          "extra": [],
+          "ticks": 120
+        },
+        {
+          "in": [
+            [
+              "jugcraft:steel_plate",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:millworks_siding",
+            4
+          ],
+          "extra": [],
+          "ticks": 120
+        },
+        {
+          "in": [
+            [
+              "jugcraft:millworks_plate",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:millworks_tread",
+            1
+          ],
+          "extra": [],
+          "ticks": 60
+        },
+        {
+          "in": [
+            [
+              "jugcraft:concrete",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:millworks_paving",
+            2
+          ],
+          "extra": [],
+          "ticks": 100
+        },
+        {
+          "in": [
+            [
+              "jugcraft:millworks_board_cast",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:millworks_fluted",
+            1
+          ],
+          "extra": [],
+          "ticks": 60
         }
       ]
     },
@@ -1562,6 +2080,34 @@
           "out": [
             "jugcraft:optical_fibre",
             4
+          ],
+          "extra": [],
+          "ticks": 100
+        },
+        {
+          "in": [
+            [
+              "jugcraft:copper_plate",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:copper_wire",
+            3
+          ],
+          "extra": [],
+          "ticks": 100
+        },
+        {
+          "in": [
+            [
+              "jugcraft:aluminum_plate",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:aluminum_wire",
+            3
           ],
           "extra": [],
           "ticks": 100
@@ -2869,6 +3415,594 @@
           ],
           "extra": [],
           "ticks": 160
+        },
+        {
+          "in": [
+            [
+              "jugcraft:titanium_ore",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:raw_titanium",
+            2
+          ],
+          "extra": [],
+          "ticks": 160
+        },
+        {
+          "in": [
+            [
+              "jugcraft:deepslate_titanium_ore",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:raw_titanium",
+            2
+          ],
+          "extra": [],
+          "ticks": 160
+        },
+        {
+          "in": [
+            [
+              "jugcraft:salt_ore",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:salt",
+            5
+          ],
+          "extra": [],
+          "ticks": 160
+        },
+        {
+          "in": [
+            [
+              "jugcraft:deepslate_salt_ore",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:salt",
+            5
+          ],
+          "extra": [],
+          "ticks": 160
+        },
+        {
+          "in": [
+            [
+              "jugcraft:phosphate_ore",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:phosphate",
+            4
+          ],
+          "extra": [],
+          "ticks": 160
+        },
+        {
+          "in": [
+            [
+              "jugcraft:deepslate_phosphate_ore",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:phosphate",
+            4
+          ],
+          "extra": [],
+          "ticks": 160
+        },
+        {
+          "in": [
+            [
+              "jugcraft:lepidolite_ore",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:lepidolite",
+            3
+          ],
+          "extra": [],
+          "ticks": 160
+        },
+        {
+          "in": [
+            [
+              "jugcraft:deepslate_lepidolite_ore",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:lepidolite",
+            3
+          ],
+          "extra": [],
+          "ticks": 160
+        },
+        {
+          "in": [
+            [
+              "jugcraft:monazite_ore",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:monazite",
+            2
+          ],
+          "extra": [],
+          "ticks": 160
+        },
+        {
+          "in": [
+            [
+              "jugcraft:deepslate_monazite_ore",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:monazite",
+            2
+          ],
+          "extra": [],
+          "ticks": 160
+        },
+        {
+          "in": [
+            [
+              "jugcraft:fluorite_ore",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:fluorite",
+            2
+          ],
+          "extra": [],
+          "ticks": 160
+        },
+        {
+          "in": [
+            [
+              "jugcraft:deepslate_fluorite_ore",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:fluorite",
+            2
+          ],
+          "extra": [],
+          "ticks": 160
+        },
+        {
+          "in": [
+            [
+              "jugcraft:spodumene_ore",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:spodumene",
+            2
+          ],
+          "extra": [],
+          "ticks": 160
+        },
+        {
+          "in": [
+            [
+              "jugcraft:deepslate_spodumene_ore",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:spodumene",
+            2
+          ],
+          "extra": [],
+          "ticks": 160
+        },
+        {
+          "in": [
+            [
+              "jugcraft:vanadium_iron",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:vanadium_iron_concentrate",
+            1
+          ],
+          "extra": [],
+          "ticks": 200
+        },
+        {
+          "in": [
+            [
+              "jugcraft:vanadium_iron_ore",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:vanadium_iron_concentrate",
+            1
+          ],
+          "extra": [],
+          "ticks": 200
+        },
+        {
+          "in": [
+            [
+              "jugcraft:deepslate_vanadium_iron_ore",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:vanadium_iron_concentrate",
+            1
+          ],
+          "extra": [],
+          "ticks": 200
+        },
+        {
+          "in": [
+            [
+              "jugcraft:chromite_ore",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:chromite",
+            2
+          ],
+          "extra": [],
+          "ticks": 160
+        },
+        {
+          "in": [
+            [
+              "jugcraft:deepslate_chromite_ore",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:chromite",
+            2
+          ],
+          "extra": [],
+          "ticks": 160
+        },
+        {
+          "in": [
+            [
+              "jugcraft:cobaltite_ore",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:cobaltite",
+            2
+          ],
+          "extra": [],
+          "ticks": 160
+        },
+        {
+          "in": [
+            [
+              "jugcraft:deepslate_cobaltite_ore",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:cobaltite",
+            2
+          ],
+          "extra": [],
+          "ticks": 160
+        },
+        {
+          "in": [
+            [
+              "jugcraft:quartz_ore",
+              1
+            ]
+          ],
+          "out": [
+            "minecraft:quartz",
+            2
+          ],
+          "extra": [],
+          "ticks": 160
+        },
+        {
+          "in": [
+            [
+              "jugcraft:deepslate_quartz_ore",
+              1
+            ]
+          ],
+          "out": [
+            "minecraft:quartz",
+            2
+          ],
+          "extra": [],
+          "ticks": 160
+        },
+        {
+          "in": [
+            [
+              "minecraft:sulfur",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:sulfur_dust",
+            6
+          ],
+          "extra": [],
+          "ticks": 100
+        },
+        {
+          "in": [
+            [
+              "jugcraft:oil_sand",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:bitumen",
+            3
+          ],
+          "extra": [],
+          "ticks": 120
+        },
+        {
+          "in": [
+            [
+              "minecraft:cobblestone",
+              1
+            ]
+          ],
+          "out": [
+            "minecraft:gravel",
+            1
+          ],
+          "extra": [],
+          "ticks": 100
+        },
+        {
+          "in": [
+            [
+              "minecraft:gravel",
+              1
+            ]
+          ],
+          "out": [
+            "minecraft:sand",
+            1
+          ],
+          "extra": [],
+          "ticks": 100
+        },
+        {
+          "in": [
+            [
+              "jugcraft:cydonian_shard",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:rare_earth_oxide",
+            1
+          ],
+          "extra": [],
+          "ticks": 100
+        },
+        {
+          "in": [
+            [
+              "jugcraft:jimta_certus_quartz_crystal",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:jimta_certus_quartz_dust",
+            1
+          ],
+          "extra": [],
+          "ticks": 100
+        },
+        {
+          "in": [
+            [
+              "minecraft:ender_pearl",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:jimta_ender_dust",
+            1
+          ],
+          "extra": [],
+          "ticks": 100
+        },
+        {
+          "in": [
+            [
+              "jugcraft:jimta_fluix_crystal",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:jimta_fluix_dust",
+            1
+          ],
+          "extra": [],
+          "ticks": 100
+        },
+        {
+          "in": [
+            [
+              "jugcraft:jimta_sky_stone_block",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:jimta_sky_dust",
+            1
+          ],
+          "extra": [],
+          "ticks": 100
+        },
+        {
+          "in": [
+            [
+              "minecraft:coal",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:jimta_coal_dust",
+            1
+          ],
+          "extra": [],
+          "ticks": 160
+        },
+        {
+          "in": [
+            [
+              "minecraft:spider_eye",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:jimta_grin_powder",
+            2
+          ],
+          "extra": [],
+          "ticks": 100
+        },
+        {
+          "in": [
+            [
+              "minecraft:poisonous_potato",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:jimta_grin_powder",
+            1
+          ],
+          "extra": [],
+          "ticks": 100
+        },
+        {
+          "in": [
+            [
+              "jugcraft:bronze_ingot",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:jimta_bronze_dust",
+            1
+          ],
+          "extra": [],
+          "ticks": 200
+        },
+        {
+          "in": [
+            [
+              "minecraft:diamond",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:jimta_diamond_dust",
+            1
+          ],
+          "extra": [],
+          "ticks": 200
+        },
+        {
+          "in": [
+            [
+              "minecraft:lapis_lazuli",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:jimta_lapis_dust",
+            1
+          ],
+          "extra": [],
+          "ticks": 200
+        },
+        {
+          "in": [
+            [
+              "minecraft:obsidian",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:jimta_obsidian_dust",
+            1
+          ],
+          "extra": [],
+          "ticks": 200
+        },
+        {
+          "in": [
+            [
+              "minecraft:quartz",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:jimta_silica_dust",
+            1
+          ],
+          "extra": [],
+          "ticks": 200
+        },
+        {
+          "in": [
+            [
+              "jugcraft:jimta_coffee_beans",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:jimta_coffee_powder",
+            2
+          ],
+          "extra": [],
+          "ticks": 100
+        },
+        {
+          "in": [
+            [
+              "jugcraft:jimta_plant_ball",
+              1
+            ]
+          ],
+          "out": [
+            "jugcraft:jimta_biochaff",
+            2
+          ],
+          "extra": [],
+          "ticks": 100
         }
       ]
     },
@@ -21639,6 +22773,26 @@
         {
           "items": [
             [
+              "jugcraft:steel_ingot",
+              1
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:steel_plate",
+              1
+            ]
+          ],
+          "ticks": 100,
+          "tool": "jugcraft:workshop_hammer",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
               "minecraft:copper_ingot",
               1
             ]
@@ -21807,6 +22961,202 @@
           "tool": "jugcraft:garnet_sanding_block",
           "retained_inputs": [],
           "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "minecraft:clay_ball",
+              4
+            ],
+            [
+              "minecraft:sand",
+              1
+            ],
+            [
+              "minecraft:brick",
+              2
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:green_fireclay_lining",
+              1
+            ]
+          ],
+          "ticks": 100,
+          "tool": "jugcraft:workshop_hammer",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "minecraft:clay_ball",
+              4
+            ],
+            [
+              "minecraft:sand",
+              1
+            ],
+            [
+              "minecraft:brick",
+              2
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:green_gear_mould",
+              1
+            ]
+          ],
+          "ticks": 100,
+          "tool": "jugcraft:workshop_hammer",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "minecraft:clay_ball",
+              4
+            ],
+            [
+              "minecraft:sand",
+              1
+            ],
+            [
+              "minecraft:brick",
+              2
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:green_shaft_mould",
+              1
+            ]
+          ],
+          "ticks": 100,
+          "tool": "jugcraft:workshop_hammer",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "minecraft:clay_ball",
+              4
+            ],
+            [
+              "minecraft:sand",
+              1
+            ],
+            [
+              "minecraft:brick",
+              2
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:green_beam_mould",
+              1
+            ]
+          ],
+          "ticks": 100,
+          "tool": "jugcraft:workshop_hammer",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "#c:plates/steel",
+              2
+            ],
+            [
+              "minecraft:clay_ball",
+              4
+            ],
+            [
+              "minecraft:sand",
+              1
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:green_plate_die",
+              1
+            ]
+          ],
+          "ticks": 120,
+          "tool": "jugcraft:workshop_hammer",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "#c:plates/steel",
+              2
+            ],
+            [
+              "minecraft:clay_ball",
+              4
+            ],
+            [
+              "minecraft:sand",
+              1
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:green_rod_die",
+              1
+            ]
+          ],
+          "ticks": 120,
+          "tool": "jugcraft:workshop_hammer",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "#c:plates/steel",
+              2
+            ],
+            [
+              "minecraft:clay_ball",
+              4
+            ],
+            [
+              "minecraft:sand",
+              1
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:green_beam_die",
+              1
+            ]
+          ],
+          "ticks": 120,
+          "tool": "jugcraft:workshop_hammer",
+          "retained_inputs": [],
+          "energy_per_tick": 0
         }
       ]
     },
@@ -21870,6 +23220,146 @@
             ]
           ],
           "ticks": 200,
+          "tool": "",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "jugcraft:green_fireclay_lining",
+              1
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:fired_fireclay_lining",
+              1
+            ]
+          ],
+          "ticks": 400,
+          "tool": "",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "jugcraft:green_gear_mould",
+              1
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:steel_gear_mould",
+              1
+            ]
+          ],
+          "ticks": 300,
+          "tool": "",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "jugcraft:green_shaft_mould",
+              1
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:steel_shaft_mould",
+              1
+            ]
+          ],
+          "ticks": 300,
+          "tool": "",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "jugcraft:green_beam_mould",
+              1
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:steel_beam_mould",
+              1
+            ]
+          ],
+          "ticks": 300,
+          "tool": "",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "jugcraft:green_plate_die",
+              1
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:plate_die",
+              1
+            ]
+          ],
+          "ticks": 400,
+          "tool": "",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "jugcraft:green_rod_die",
+              1
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:rod_die",
+              1
+            ]
+          ],
+          "ticks": 400,
+          "tool": "",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "jugcraft:green_beam_die",
+              1
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:beam_die",
+              1
+            ]
+          ],
+          "ticks": 400,
           "tool": "",
           "retained_inputs": [],
           "energy_per_tick": 0
@@ -22028,6 +23518,486 @@
             4,
             5
           ],
+          "energy_per_tick": 0
+        }
+      ]
+    },
+    {
+      "block": "jugcraft:casting_basin",
+      "type": "starter_casting_basin",
+      "recipes": [
+        {
+          "items": [
+            [
+              "#c:ingots/steel",
+              4
+            ],
+            [
+              "jugcraft:fired_fireclay_lining",
+              1
+            ],
+            [
+              "jugcraft:crucible_bellows",
+              1
+            ],
+            [
+              "jugcraft:bulk_steel_foundry",
+              1
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:steel_gear",
+              1
+            ]
+          ],
+          "ticks": 160,
+          "tool": "jugcraft:steel_gear_mould",
+          "retained_inputs": [
+            1,
+            2,
+            3
+          ],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "#c:ingots/steel",
+              2
+            ],
+            [
+              "jugcraft:fired_fireclay_lining",
+              1
+            ],
+            [
+              "jugcraft:crucible_bellows",
+              1
+            ],
+            [
+              "jugcraft:bulk_steel_foundry",
+              1
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:steel_shaft_blank",
+              2
+            ]
+          ],
+          "ticks": 100,
+          "tool": "jugcraft:steel_shaft_mould",
+          "retained_inputs": [
+            1,
+            2,
+            3
+          ],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "#c:ingots/steel",
+              7
+            ],
+            [
+              "jugcraft:fired_fireclay_lining",
+              1
+            ],
+            [
+              "jugcraft:crucible_bellows",
+              1
+            ],
+            [
+              "jugcraft:bulk_steel_foundry",
+              1
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:steel_i_beam",
+              6
+            ]
+          ],
+          "ticks": 280,
+          "tool": "jugcraft:steel_beam_mould",
+          "retained_inputs": [
+            1,
+            2,
+            3
+          ],
+          "energy_per_tick": 0
+        }
+      ]
+    },
+    {
+      "block": "jugcraft:batch_metal_press",
+      "type": "starter_batch_metal_press",
+      "recipes": [
+        {
+          "items": [
+            [
+              "minecraft:iron_ingot",
+              4
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:iron_plate",
+              4
+            ]
+          ],
+          "ticks": 100,
+          "tool": "jugcraft:plate_die",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "minecraft:copper_ingot",
+              4
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:copper_plate",
+              4
+            ]
+          ],
+          "ticks": 100,
+          "tool": "jugcraft:plate_die",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "jugcraft:tin_ingot",
+              4
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:tin_plate",
+              4
+            ]
+          ],
+          "ticks": 100,
+          "tool": "jugcraft:plate_die",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "jugcraft:zinc_ingot",
+              4
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:zinc_plate",
+              4
+            ]
+          ],
+          "ticks": 100,
+          "tool": "jugcraft:plate_die",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "jugcraft:lead_ingot",
+              4
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:lead_plate",
+              4
+            ]
+          ],
+          "ticks": 100,
+          "tool": "jugcraft:plate_die",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "jugcraft:nickel_ingot",
+              4
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:nickel_plate",
+              4
+            ]
+          ],
+          "ticks": 100,
+          "tool": "jugcraft:plate_die",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "jugcraft:brass_ingot",
+              4
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:brass_plate",
+              4
+            ]
+          ],
+          "ticks": 100,
+          "tool": "jugcraft:plate_die",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "jugcraft:bronze_ingot",
+              4
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:bronze_plate",
+              4
+            ]
+          ],
+          "ticks": 100,
+          "tool": "jugcraft:plate_die",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "jugcraft:steel_ingot",
+              4
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:steel_plate",
+              4
+            ]
+          ],
+          "ticks": 100,
+          "tool": "jugcraft:plate_die",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "jugcraft:aluminum_ingot",
+              4
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:aluminum_plate",
+              4
+            ]
+          ],
+          "ticks": 100,
+          "tool": "jugcraft:plate_die",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "jugcraft:aluminum_magnesium_ingot",
+              4
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:aluminum_magnesium_plate",
+              4
+            ]
+          ],
+          "ticks": 100,
+          "tool": "jugcraft:plate_die",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "jugcraft:invar_ingot",
+              4
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:invar_plate",
+              4
+            ]
+          ],
+          "ticks": 100,
+          "tool": "jugcraft:plate_die",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "jugcraft:stainless_steel_ingot",
+              4
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:stainless_steel_plate",
+              4
+            ]
+          ],
+          "ticks": 100,
+          "tool": "jugcraft:plate_die",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "jugcraft:titanium_ingot",
+              4
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:titanium_plate",
+              4
+            ]
+          ],
+          "ticks": 100,
+          "tool": "jugcraft:plate_die",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "jugcraft:tungsten_ingot",
+              4
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:tungsten_plate",
+              4
+            ]
+          ],
+          "ticks": 100,
+          "tool": "jugcraft:plate_die",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "jugcraft:thallite_ingot",
+              4
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:thallite_plate",
+              4
+            ]
+          ],
+          "ticks": 100,
+          "tool": "jugcraft:plate_die",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "#c:ingots/steel",
+              4
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:steel_shaft_blank",
+              4
+            ]
+          ],
+          "ticks": 120,
+          "tool": "jugcraft:rod_die",
+          "retained_inputs": [],
+          "energy_per_tick": 0
+        },
+        {
+          "items": [
+            [
+              "#c:ingots/steel",
+              7
+            ]
+          ],
+          "fluids": [],
+          "fluid_results": [],
+          "results": [
+            [
+              "jugcraft:steel_i_beam",
+              6
+            ]
+          ],
+          "ticks": 180,
+          "tool": "jugcraft:beam_die",
+          "retained_inputs": [],
           "energy_per_tick": 0
         }
       ]
@@ -45056,6 +47026,346 @@
     {
       "item": "jugcraft:kings_ember",
       "key": "kings_ember"
+    },
+    {
+      "item": "jugcraft:krampus_airship_globe",
+      "key": "krampus_airship_globe"
+    },
+    {
+      "item": "jugcraft:krampus_aurora_bridle",
+      "key": "krampus_aurora_bridle"
+    },
+    {
+      "item": "jugcraft:krampus_balloon_model",
+      "key": "krampus_balloon_model"
+    },
+    {
+      "item": "jugcraft:krampus_bent_fir",
+      "key": "krampus_bent_fir"
+    },
+    {
+      "item": "jugcraft:krampus_black_mark",
+      "key": "krampus_black_mark"
+    },
+    {
+      "item": "jugcraft:krampus_bottomless_hamper",
+      "key": "krampus_bottomless_hamper"
+    },
+    {
+      "item": "jugcraft:krampus_brass_key",
+      "key": "krampus_brass_key"
+    },
+    {
+      "item": "jugcraft:krampus_candelabrum",
+      "key": "krampus_candelabrum"
+    },
+    {
+      "item": "jugcraft:krampus_chimney",
+      "key": "krampus_chimney"
+    },
+    {
+      "item": "jugcraft:krampus_choir_colors",
+      "key": "krampus_choir_colors"
+    },
+    {
+      "item": "jugcraft:krampus_claus_figure",
+      "key": "krampus_claus_figure"
+    },
+    {
+      "item": "jugcraft:krampus_clockwork_mask",
+      "key": "krampus_clockwork_mask"
+    },
+    {
+      "item": "jugcraft:krampus_coal_mask",
+      "key": "krampus_coal_mask"
+    },
+    {
+      "item": "jugcraft:krampus_coal_sack",
+      "key": "krampus_coal_sack"
+    },
+    {
+      "item": "jugcraft:krampus_crossing_bell",
+      "key": "krampus_crossing_bell"
+    },
+    {
+      "item": "jugcraft:krampus_deer",
+      "key": "krampus_deer"
+    },
+    {
+      "item": "jugcraft:krampus_deer_bust",
+      "key": "krampus_deer_bust"
+    },
+    {
+      "item": "jugcraft:krampus_dipper",
+      "key": "krampus_dipper"
+    },
+    {
+      "item": "jugcraft:krampus_diva_figure",
+      "key": "krampus_diva_figure"
+    },
+    {
+      "item": "jugcraft:krampus_drum",
+      "key": "krampus_drum"
+    },
+    {
+      "item": "jugcraft:krampus_fair_globe",
+      "key": "krampus_fair_globe"
+    },
+    {
+      "item": "jugcraft:krampus_false_stamp",
+      "key": "krampus_false_stamp"
+    },
+    {
+      "item": "jugcraft:krampus_frost_lodge",
+      "key": "krampus_frost_lodge"
+    },
+    {
+      "item": "jugcraft:krampus_gilt_bellstone",
+      "key": "krampus_gilt_bellstone"
+    },
+    {
+      "item": "jugcraft:krampus_glass_rose",
+      "key": "krampus_glass_rose"
+    },
+    {
+      "item": "jugcraft:krampus_glass_slippers",
+      "key": "krampus_glass_slippers"
+    },
+    {
+      "item": "jugcraft:krampus_harp",
+      "key": "krampus_harp"
+    },
+    {
+      "item": "jugcraft:krampus_ice_garden",
+      "key": "krampus_ice_garden"
+    },
+    {
+      "item": "jugcraft:krampus_imp",
+      "key": "krampus_imp"
+    },
+    {
+      "item": "jugcraft:krampus_kindly_wick",
+      "key": "krampus_kindly_wick"
+    },
+    {
+      "item": "jugcraft:krampus_king",
+      "key": "krampus_king"
+    },
+    {
+      "item": "jugcraft:krampus_lantern",
+      "key": "krampus_lantern"
+    },
+    {
+      "item": "jugcraft:krampus_ledger",
+      "key": "krampus_ledger"
+    },
+    {
+      "item": "jugcraft:krampus_letterbox",
+      "key": "krampus_letterbox"
+    },
+    {
+      "item": "jugcraft:krampus_letters",
+      "key": "krampus_letters"
+    },
+    {
+      "item": "jugcraft:krampus_living_wick",
+      "key": "krampus_living_wick"
+    },
+    {
+      "item": "jugcraft:krampus_long_night_crown",
+      "key": "krampus_long_night_crown"
+    },
+    {
+      "item": "jugcraft:krampus_midnight_star",
+      "key": "krampus_midnight_star"
+    },
+    {
+      "item": "jugcraft:krampus_miser_figure",
+      "key": "krampus_miser_figure"
+    },
+    {
+      "item": "jugcraft:krampus_opera_cake",
+      "key": "krampus_opera_cake"
+    },
+    {
+      "item": "jugcraft:krampus_organ",
+      "key": "krampus_organ"
+    },
+    {
+      "item": "jugcraft:krampus_parade_clock",
+      "key": "krampus_parade_clock"
+    },
+    {
+      "item": "jugcraft:krampus_parcel_sack",
+      "key": "krampus_parcel_sack"
+    },
+    {
+      "item": "jugcraft:krampus_pavilion",
+      "key": "krampus_pavilion"
+    },
+    {
+      "item": "jugcraft:krampus_pony",
+      "key": "krampus_pony"
+    },
+    {
+      "item": "jugcraft:krampus_postal_rook",
+      "key": "krampus_postal_rook"
+    },
+    {
+      "item": "jugcraft:krampus_raven",
+      "key": "krampus_raven"
+    },
+    {
+      "item": "jugcraft:krampus_regent_figure",
+      "key": "krampus_regent_figure"
+    },
+    {
+      "item": "jugcraft:krampus_regent_watch",
+      "key": "krampus_regent_watch"
+    },
+    {
+      "item": "jugcraft:krampus_rimeheart",
+      "key": "krampus_rimeheart"
+    },
+    {
+      "item": "jugcraft:krampus_rocker",
+      "key": "krampus_rocker"
+    },
+    {
+      "item": "jugcraft:krampus_rose_cloche",
+      "key": "krampus_rose_cloche"
+    },
+    {
+      "item": "jugcraft:krampus_rose_mask",
+      "key": "krampus_rose_mask"
+    },
+    {
+      "item": "jugcraft:krampus_royal_seal",
+      "key": "krampus_royal_seal"
+    },
+    {
+      "item": "jugcraft:krampus_runners_colors",
+      "key": "krampus_runners_colors"
+    },
+    {
+      "item": "jugcraft:krampus_skates",
+      "key": "krampus_skates"
+    },
+    {
+      "item": "jugcraft:krampus_skull",
+      "key": "krampus_skull"
+    },
+    {
+      "item": "jugcraft:krampus_sleigh",
+      "key": "krampus_sleigh"
+    },
+    {
+      "item": "jugcraft:krampus_sleigh_globe",
+      "key": "krampus_sleigh_globe"
+    },
+    {
+      "item": "jugcraft:krampus_slippers",
+      "key": "krampus_slippers"
+    },
+    {
+      "item": "jugcraft:krampus_sorter",
+      "key": "krampus_sorter"
+    },
+    {
+      "item": "jugcraft:krampus_spindle",
+      "key": "krampus_spindle"
+    },
+    {
+      "item": "jugcraft:krampus_stampdesk",
+      "key": "krampus_stampdesk"
+    },
+    {
+      "item": "jugcraft:krampus_stars_colors",
+      "key": "krampus_stars_colors"
+    },
+    {
+      "item": "jugcraft:krampus_stocking_boot",
+      "key": "krampus_stocking_boot"
+    },
+    {
+      "item": "jugcraft:krampus_stolen_ribbon",
+      "key": "krampus_stolen_ribbon"
+    },
+    {
+      "item": "jugcraft:krampus_throne",
+      "key": "krampus_throne"
+    },
+    {
+      "item": "jugcraft:krampus_tickets",
+      "key": "krampus_tickets"
+    },
+    {
+      "item": "jugcraft:krampus_tins_colors",
+      "key": "krampus_tins_colors"
+    },
+    {
+      "item": "jugcraft:krampus_toll_bell",
+      "key": "krampus_toll_bell"
+    },
+    {
+      "item": "jugcraft:krampus_tower",
+      "key": "krampus_tower"
+    },
+    {
+      "item": "jugcraft:krampus_toy_abbey",
+      "key": "krampus_toy_abbey"
+    },
+    {
+      "item": "jugcraft:krampus_toy_depot",
+      "key": "krampus_toy_depot"
+    },
+    {
+      "item": "jugcraft:krampus_toy_fort",
+      "key": "krampus_toy_fort"
+    },
+    {
+      "item": "jugcraft:krampus_toy_stage",
+      "key": "krampus_toy_stage"
+    },
+    {
+      "item": "jugcraft:krampus_toy_train",
+      "key": "krampus_toy_train"
+    },
+    {
+      "item": "jugcraft:krampus_trap",
+      "key": "krampus_trap"
+    },
+    {
+      "item": "jugcraft:krampus_turnkey",
+      "key": "krampus_turnkey"
+    },
+    {
+      "item": "jugcraft:krampus_vanity",
+      "key": "krampus_vanity"
+    },
+    {
+      "item": "jugcraft:krampus_vigil",
+      "key": "krampus_vigil"
+    },
+    {
+      "item": "jugcraft:krampus_village_globe",
+      "key": "krampus_village_globe"
+    },
+    {
+      "item": "jugcraft:krampus_wax_mask",
+      "key": "krampus_wax_mask"
+    },
+    {
+      "item": "jugcraft:krampus_wayfinder",
+      "key": "krampus_wayfinder"
+    },
+    {
+      "item": "jugcraft:krampus_winter_seal",
+      "key": "krampus_winter_seal"
+    },
+    {
+      "item": "jugcraft:krampus_wreath",
+      "key": "krampus_wreath"
     },
     {
       "item": "jugcraft:lichs_crown",

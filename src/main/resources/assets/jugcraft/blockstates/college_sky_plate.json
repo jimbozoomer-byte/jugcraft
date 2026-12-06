@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,sign=0": {
+      "model": "jugcraft:block/home/college_sky_plate"
+    },
+    "facing=north,sign=1": {
+      "model": "jugcraft:block/home/college_sky_plate_1"
+    },
+    "facing=north,sign=2": {
+      "model": "jugcraft:block/home/college_sky_plate_2"
+    },
+    "facing=north,sign=3": {
+      "model": "jugcraft:block/home/college_sky_plate_3"
+    },
+    "facing=east,sign=0": {
+      "model": "jugcraft:block/home/college_sky_plate",
+      "y": 90
+    },
+    "facing=east,sign=1": {
+      "model": "jugcraft:block/home/college_sky_plate_1",
+      "y": 90
+    },
+    "facing=east,sign=2": {
+      "model": "jugcraft:block/home/college_sky_plate_2",
+      "y": 90
+    },
+    "facing=east,sign=3": {
+      "model": "jugcraft:block/home/college_sky_plate_3",
+      "y": 90
+    },
+    "facing=south,sign=0": {
+      "model": "jugcraft:block/home/college_sky_plate",
+      "y": 180
+    },
+    "facing=south,sign=1": {
+      "model": "jugcraft:block/home/college_sky_plate_1",
+      "y": 180
+    },
+    "facing=south,sign=2": {
+      "model": "jugcraft:block/home/college_sky_plate_2",
+      "y": 180
+    },
+    "facing=south,sign=3": {
+      "model": "jugcraft:block/home/college_sky_plate_3",
+      "y": 180
+    },
+    "facing=west,sign=0": {
+      "model": "jugcraft:block/home/college_sky_plate",
+      "y": 270
+    },
+    "facing=west,sign=1": {
+      "model": "jugcraft:block/home/college_sky_plate_1",
+      "y": 270
+    },
+    "facing=west,sign=2": {
+      "model": "jugcraft:block/home/college_sky_plate_2",
+      "y": 270
+    },
+    "facing=west,sign=3": {
+      "model": "jugcraft:block/home/college_sky_plate_3",
+      "y": 270
+    }
+  }
+}

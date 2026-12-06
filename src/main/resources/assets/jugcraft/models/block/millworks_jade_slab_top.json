@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "top": "jugcraft:block/home/millworks_jade",
+    "bottom": "jugcraft:block/home/millworks_jade",
+    "side": "jugcraft:block/home/millworks_jade"
+  }
+}

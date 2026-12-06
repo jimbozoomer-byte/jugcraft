@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "top": "jugcraft:block/home/patternshop_firebrick",
+    "bottom": "jugcraft:block/home/patternshop_firebrick",
+    "side": "jugcraft:block/home/patternshop_firebrick"
+  }
+}

@@ -77,7 +77,59 @@ public class MenagerieAnimal extends Animal implements GeoEntity {
     public float recoveredSquish(){return recoveredSquish;}
     public float recoveredPropeller(float partial){return net.minecraft.util.Mth.lerp(partial,previousPropeller,propeller);}
     public float recoveredSitProgress(float partial){return net.minecraft.util.Mth.lerp(partial,previousRecoveredSit,recoveredSit);}
-    @Override public void tick(){super.tick();previousRecoveredSit=recoveredSit;recoveredSit=net.minecraft.util.Mth.clamp(recoveredSit+(sitting()?.2F:-.2F),0,1);RecoveredCreaturePart.update(this,recoveredParts);
+    // Vanilla notifies nearby living entities at the start and end of each record.
+    // Only listening clients keep transient positions. No server AI or area scans.
+    private java.util.Set<net.minecraft.core.BlockPos> records;
+    private float dance, previousDance;
+
+    @Override public void setRecordPlayingNearby(net.minecraft.core.BlockPos pos, boolean playing) {
+        super.setRecordPlayingNearby(pos,playing);
+        if (!level().isClientSide() || !switch(species().id()) {
+            case "beast_cockroach","beast_maned_wolf","beast_rain_frog","cavern_gingerbread_man",
+                    "cavern_gummy_bear","cavern_grottoceratops","cavern_relicheirus","cavern_subterranodon",
+                    "cavern_tremorsaurus","cavern_vallumraptor" -> true;
+            default -> false;
+        }) return;
+        if (playing) {
+            if (records==null) records=new java.util.HashSet<>();
+            records.add(pos.immutable());
+        } else if (records!=null) records.remove(pos);
+    }
+
+    private void tickMusic() {
+        previousDance=dance;
+        if (records==null && dance==0) return;
+        if (records!=null) {
+            if (tickCount%10==0) records.removeIf(pos -> !pos.closerToCenterThan(position(),4)
+                    || !level().hasChunkAt(pos) || !level().getBlockState(pos).getOptionalValue(net.minecraft.world.level.block.JukeboxBlock.HAS_RECORD).orElse(false));
+            if (records.isEmpty()) records=null;
+        }
+        boolean listen=records!=null && !isSleeping() && !sitting() && !isVehicle() && !isPassenger()
+                && !isInWater() && hurtTime==0
+                // An idle remote mob can go many ticks without a movement packet carrying onGround.
+                && (onGround() || !level().noCollision(this,getBoundingBox().deflate(.002).move(0,-.04,0)));
+        dance=net.minecraft.util.Mth.clamp(dance+(listen?.1F:-.16F),0,1);
+    }
+
+    public float musicBlend(float partial) {
+        return net.minecraft.util.Mth.lerp(partial,previousDance,dance);
+    }
+
+    private HabitatMotion habitat;
+    public @Nullable HabitatMotion habitat(){return habitat;}
+    private WildlifeGestures gestures;
+    public @Nullable WildlifeGestures gestures(){return gestures;}
+    @Override public void tick(){super.tick();if(level().isClientSide()){
+        tickMusic();
+        if(HabitatMotion.tracks(species.id())){
+            if(habitat==null)habitat=new HabitatMotion();
+            habitat.tick(this);
+        }
+        if(WildlifeGestures.tracks(species.id())){
+            if(gestures==null)gestures=new WildlifeGestures();
+            gestures.tick(this);
+        }
+    }previousRecoveredSit=recoveredSit;recoveredSit=net.minecraft.util.Mth.clamp(recoveredSit+(sitting()?.2F:-.2F),0,1);RecoveredCreaturePart.update(this,recoveredParts);
         recoveredBirdMotion();recoveredSquish=Math.max(0,recoveredSquish-.15F);if(onGround()&&!previousGround)recoveredSquish=.5F;previousGround=onGround();
         if(species.id().equals("cavern_notor")){previousPropeller=propeller;if(!onGround())propeller+=(float)Math.max(getDeltaMovement().horizontalDistance()*10,3)*20;else propeller=net.minecraft.util.Mth.approachDegrees(propeller,0,15);}
     }
@@ -169,7 +221,14 @@ public class MenagerieAnimal extends Animal implements GeoEntity {
             var block=Menagerie.BLOCKS.get(species.id().equals("grove_lizard")?"grove_lizard_egg_block":"wildlife_"+egg);var at=blockPosition();
             if(block!=null&&level.getBlockState(at).isAir()&&level.getBlockState(at.below()).isSolidRender()){
                 if(owner()!=null){var p=Authority.present(level,owner());if(p==null||!Authority.mayChange(level,p,at))return;}
-                level.setBlockAndUpdate(at,block.defaultBlockState());setAge(6000);mate.setAge(6000);resetLove();mate.resetLove();return;
+                if(mate instanceof MenagerieAnimal partner && partner.owner()!=null){
+                    var p=Authority.present(level,partner.owner());
+                    if(p==null||!Authority.mayChange(level,p,at))return;
+                }
+                if(!level.setBlockAndUpdate(at,block.defaultBlockState()))return;
+                setAge(6000);mate.setAge(6000);resetLove();mate.resetLove();
+                if(mate instanceof MenagerieAnimal partner) FamilyClutch.lay(level,at,this,partner);
+                return;
             }
         }
         super.spawnChildFromBreeding(level,mate);
@@ -187,6 +246,8 @@ public class MenagerieAnimal extends Animal implements GeoEntity {
     @Override public InteractionResult mobInteract(Player player,InteractionHand hand){
         ItemStack held=player.getItemInHand(hand);
         if(player instanceof ServerPlayer p&&!Authority.mayChange(p.level(),p,blockPosition()))return InteractionResult.FAIL;
+        var taste=WildlifeGestures.offer(this,player,hand);
+        if(taste.consumesAction())return taste;
         if(MenagerieItems.capture(this,player,hand))return InteractionResult.SUCCESS;
         var grove=GroveCreatures.interact(this,player,hand);if(grove.consumesAction())return grove;
         var companion=CompanionCreatures.interact(this,player,hand);if(companion.consumesAction())return companion;
@@ -204,7 +265,7 @@ public class MenagerieAnimal extends Animal implements GeoEntity {
                 if(player instanceof ServerPlayer p){var previous=getItemBySlot(EquipmentSlot.BODY);setItemSlotAndDropWhenKilled(EquipmentSlot.BODY,held.copyWithCount(1));held.consume(1,p);if(!previous.isEmpty()&&!p.getInventory().add(previous))spawnAtLocation(p.level(),previous);getAttribute(Attributes.ARMOR).setBaseValue(switch(armor()){case "diamond"->11;case "golden"->7;case "iron"->5;default->3;});}return InteractionResult.SUCCESS;
             }
             if(carriesCargo()&&chested()&&player.isShiftKeyDown()&&held.is(Items.STICK)){
-                if(player instanceof ServerPlayer p)p.openMenu(new SimpleMenuProvider((id,inv,who)->new net.minecraft.world.inventory.ChestMenu(net.minecraft.world.inventory.MenuType.GENERIC_9x3,id,inv,cargo,3){
+                if(player instanceof ServerPlayer p)p.openMenu(new SimpleMenuProvider((id,inv,who)->new io.github.jimbozoomer.jugcraft.pets.PetCargoMenu(id,inv,cargo,3,MenagerieAnimal.this){
                     @Override public boolean stillValid(Player who){return isAlive()&&ownedBy(who)&&who.distanceToSqr(MenagerieAnimal.this)<64&&who instanceof ServerPlayer server&&Authority.mayChange(server.level(),server,blockPosition());}
                 },Component.literal(species.name()+" · Saddlebags")));return InteractionResult.SUCCESS;
             }

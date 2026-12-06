@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "P  ",
+    " D ",
+    " S "
+  ],
+  "key": {
+    "P": "minecraft:paper",
+    "D": "minecraft:yellow_dye",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "jugcraft:reverie_heron_puppet"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

@@ -28,7 +28,7 @@ import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableIn
 import org.jspecify.annotations.Nullable;
 
 /** Ordinary furnace fuel plus the shared durable work lane. Packets supply presence, never progress. */
-public final class WorkshopBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer, ExtendedMenuProvider<WorkshopCatalog> {
+public class WorkshopBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer, ExtendedMenuProvider<WorkshopCatalog> {
     public static final int TOOL = 3, FUEL = 4, OUTPUT = 5, LINING = 6, CRUCIBLE = 7, INSERT = 8, SLOTS = 9, DATA_COUNT = 9;
     public final local.peepo.WorkshopCompanion companion = new local.peepo.WorkshopCompanion(this);
     private NonNullList<ItemStack> items = NonNullList.withSize(SLOTS, ItemStack.EMPTY);
@@ -39,7 +39,10 @@ public final class WorkshopBlockEntity extends BaseContainerBlockEntity implemen
     private int fuel;
     private @Nullable ServerPlayer worker;
     private long heartbeat = Long.MIN_VALUE;
-    public WorkshopBlockEntity(BlockPos pos, BlockState state) { super(JugcraftWorkshop.ENTITY, pos, state); }
+    public WorkshopBlockEntity(BlockPos pos, BlockState state) { this(JugcraftWorkshop.ENTITY,pos,state); }
+    protected WorkshopBlockEntity(net.minecraft.world.level.block.entity.BlockEntityType<?> type, BlockPos pos, BlockState state) {
+        super(type,pos,state);
+    }
     public int station() { return ((WorkshopBlock) getBlockState().getBlock()).station; }
     public boolean busy() { return lane != null; }
     public int progress() { return lane == null ? 0 : lane.progress(); }
@@ -58,7 +61,7 @@ public final class WorkshopBlockEntity extends BaseContainerBlockEntity implemen
         if (level == null || isRemoved() || !player.isAlive() || !super.stillValid(player)) return false;
         var block = (WorkshopBlock) getBlockState().getBlock();
         if (!block.complete(level, worldPosition, getBlockState()) || !block.mayUse(level, worldPosition, getBlockState(), player)) return false;
-        if (station()==2 && needsAir() && bellows()!=null) {
+        if (needsAir() && bellows()!=null) {
             BlockPos p=bellows().getBlockPos();
             return io.github.jimbozoomer.jugcraft.placement.StructurePermissions.mayChange(level,p,player)
                 && (!(level instanceof ServerLevel s) || io.github.jimbozoomer.jugcraft.concordance.Authority.mayChange(s,player,p));
@@ -67,7 +70,7 @@ public final class WorkshopBlockEntity extends BaseContainerBlockEntity implemen
     }
     @Override public boolean stillValid(Player player) { return mayOperate(player); }
     public boolean pulse(ServerPlayer player) {
-        if ((station() != 0 && station() != 2) || !mayOperate(player) || !(player.containerMenu instanceof WorkshopMenu menu) || menu.machine() != this) return false;
+        if ((station() != 0 && station() != 2 && station() != CastingBasin.STATION) || !mayOperate(player) || !(player.containerMenu instanceof WorkshopMenu menu) || menu.machine() != this) return false;
         long now = level.getGameTime();
         if (worker != null && worker != player && working(now)) return false;
         worker = player; heartbeat = now; return true;
@@ -90,7 +93,9 @@ public final class WorkshopBlockEntity extends BaseContainerBlockEntity implemen
     public boolean wantsShaftAir() { return needsAir() && !working(level.getGameTime()) && readiness()==0; }
     public int airflow() { return !needsAir() || bellows()==null ? 0 : working(level.getGameTime()) ? 1 : bellows().hasAir() ? 2 : 0; }
     private int displayedAirflow() { int ready=airflow(); var b=bellows(); return ready!=0 || !needsAir() || b==null ? ready : b.currentStroke(); }
-    private int displayedStatus() { int ready=status(); return ready==11 && displayedAirflow()!=0 || ready==6 && companion.job.operating() ? 0 : ready; }
+    protected int driveReading() { return displayedAirflow(); }
+    protected void paidStep(ServerLevel server,boolean finished) {}
+    protected int displayedStatus() { int ready=status(); return ready==11 && displayedAirflow()!=0 || ready==6 && companion.job.operating() ? 0 : ready; }
     private MachineInput inputs() { return new MachineInput(List.of(items.get(0), items.get(1), items.get(2))); }
     private boolean fits(int slot, ItemStack stack) {
         ItemStack current = items.get(slot);
@@ -130,18 +135,25 @@ public final class WorkshopBlockEntity extends BaseContainerBlockEntity implemen
     private int readiness() {
         if (!JugcraftConfig.isFeatureEnabled("machines")) return 7;
         if (!((WorkshopBlock) getBlockState().getBlock()).complete(level, worldPosition, getBlockState())) return 8;
+        if (station()==CastingBasin.STATION) {
+            if (!CastingBasin.attached(level,worldPosition,getBlockState(),false)) return 12;
+            if (!items.get(LINING).is(JugcraftWorkshop.ITEMS.get("fired_fireclay_lining"))) return 13;
+        }
         if (!installed()) return 3;
         var choice = selection();
         if (lane == null && (choice == null || choice.recipe().take(inputs()) == null)) return 1;
         ItemStack tool = lane == null ? choice.recipe().toolStack() : requiredTool;
-        if (!tool.isEmpty() && !ItemStack.isSameItemSameComponents(tool, items.get(TOOL))) return 2;
+        if (!tool.isEmpty() && !ItemStack.isSameItemSameComponents(tool, items.get(TOOL))) return station()==CastingBasin.STATION ? 14 : 2;
         ItemStack result = lane == null ? choice.recipe().result().create() : lane.itemResults().getFirst().stack();
         if (!fits(OUTPUT, result)) return 5;
         if ((lane == null ? choice.recipe().heated() : heated) && !hasHeat()) return 4;
         if(needsAir()) {
-            if(!JugcraftConfig.isFeatureEnabled("silicon"))return 7;
-            if(!items.get(INSERT).is(JugcraftWorkshop.ITEMS.get("crucible_heat_insert")))return 9;
+            if(station()==2) {
+                if(!JugcraftConfig.isFeatureEnabled("silicon"))return 7;
+                if(!items.get(INSERT).is(JugcraftWorkshop.ITEMS.get("crucible_heat_insert")))return 9;
+            }
             if(bellows()==null)return 10;
+            if(station()==CastingBasin.STATION && !CastingBasin.attached(level,worldPosition,getBlockState(),true))return 15;
         }
         return 0;
     }
@@ -179,6 +191,7 @@ public final class WorkshopBlockEntity extends BaseContainerBlockEntity implemen
             if (!heated || spendHeat()) {
                 if(highHeat) bellows().worked(working(server.getGameTime()));
                 lane.advance(1);
+                paidStep(server,lane.progress()>=lane.duration());
                 if (lane.progress() >= lane.duration()) {
                     var result = lane.itemResults().getFirst().stack();
                     if (items.get(OUTPUT).isEmpty()) items.set(OUTPUT, result.copy()); else items.get(OUTPUT).grow(result.getCount());
@@ -187,8 +200,11 @@ public final class WorkshopBlockEntity extends BaseContainerBlockEntity implemen
                 setChanged();
             }
         }
-        if (getBlockState().getValue(WorkshopBlock.LIT) != active)
-            server.setBlock(worldPosition, getBlockState().setValue(WorkshopBlock.LIT, active), Block.UPDATE_ALL);
+        var visual=getBlockState().setValue(WorkshopBlock.LIT, active);
+        if(station()==CastingBasin.STATION) visual=visual
+            .setValue(CastingBasin.MOULD,CastingBasin.mould(items.get(TOOL)))
+            .setValue(WorkshopBlock.UPGRADED,items.get(LINING).is(JugcraftWorkshop.ITEMS.get("fired_fireclay_lining")));
+        if (visual != getBlockState()) server.setBlock(worldPosition,visual,Block.UPDATE_ALL);
     }
     public boolean cancel() {
         if (lane == null || lane.inputs().stream().anyMatch(p -> !fits(p.slot(), p.stack()))) return false;
@@ -217,11 +233,11 @@ public final class WorkshopBlockEntity extends BaseContainerBlockEntity implemen
     @Override public boolean canPlaceItem(int slot, ItemStack stack) {
         if (locked(slot)) return false;
         return switch (slot) {
-            case TOOL -> station() == 0 && (stack.is(JugcraftWorkshop.ITEMS.get("workshop_hammer"))
+            case TOOL -> station() == CastingBasin.STATION ? CastingBasin.mould(stack)>0 : station() == 0 && (stack.is(JugcraftWorkshop.ITEMS.get("workshop_hammer"))
                 || stack.is(JugcraftWorkshop.ITEMS.get("wire_cutters")) || stack.is(JugcraftWorkshop.ITEMS.get("soldering_tool"))
                 || stack.is(PetroItems.GARNET_SANDING_BLOCK));
             case FUEL -> stack.has(DataComponents.COOKING_FUEL);
-            case LINING -> station() == 2 && stack.is(JugcraftWorkshop.ITEMS.get("basic_ceramic_lining"));
+            case LINING -> station() == CastingBasin.STATION ? stack.is(JugcraftWorkshop.ITEMS.get("fired_fireclay_lining")) : station() == 2 && stack.is(JugcraftWorkshop.ITEMS.get("basic_ceramic_lining"));
             case CRUCIBLE -> station() == 2 && stack.is(JugcraftWorkshop.ITEMS.get("ceramic_crucible"));
             case INSERT -> station() == 2 && stack.is(JugcraftWorkshop.ITEMS.get("crucible_heat_insert"));
             case OUTPUT -> false;
@@ -241,7 +257,7 @@ public final class WorkshopBlockEntity extends BaseContainerBlockEntity implemen
         public int get(int i) { return switch (i) {
             case 0 -> progress(); case 1 -> lane == null ? selection() == null ? 1 : selection().recipe().time() : lane.duration();
             case 2 -> fuel & 65535; case 3 -> fuel >>> 16; case 4 -> displayedStatus();
-            case 5 -> Math.max(0, catalog().index(selected)); case 6 -> busy() ? 1 : 0; case 8 -> displayedAirflow(); default -> station();
+            case 5 -> Math.max(0, catalog().index(selected)); case 6 -> busy() ? 1 : 0; case 8 -> driveReading(); default -> station();
         }; }
         public void set(int i, int value) { }
         public int getCount() { return DATA_COUNT; }

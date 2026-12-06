@@ -71,6 +71,52 @@ public final class SideConfig {
 	/** Button id that cycles the redstone mode. */
 	public static final int REDSTONE_BUTTON = 7;
 
+	/** Deliberate edits to item faces only. Redstone and all fluid and energy settings survive. */
+	public enum Layout {
+		RIGHT(40, Face.LEFT, Face.RIGHT),
+		LEFT(41, Face.RIGHT, Face.LEFT),
+		DOWN(42, Face.TOP, Face.BOTTOM),
+		ORIGINAL(43, null, null);
+
+		public final int button;
+		public final Face input, output;
+
+		Layout(int button, Face input, Face output) {
+			this.button = button;
+			this.input = input;
+			this.output = output;
+		}
+
+		public static Layout fromButton(int id) {
+			for (Layout layout : values()) if (layout.button == id) return layout;
+			return null;
+		}
+
+		/** A fresh copy for both the client preview and the authoritative menu operation. */
+		public SideConfig preview(SideConfig current, boolean outputOnly) {
+			SideConfig result = outputOnly ? allOutputs() : new SideConfig();
+			result.redstone = current.redstone;
+			if (this != ORIGINAL) {
+				java.util.Arrays.fill(result.modes, Mode.NONE);
+				if (!outputOnly) result.modes[input.ordinal()] = Mode.INPUT;
+				result.modes[output.ordinal()] = Mode.OUTPUT;
+				result.eject = true;
+			}
+			return result;
+		}
+	}
+
+	public static Direction direction(Face face, Direction front) {
+		return switch (face) {
+			case FRONT -> front;
+			case BACK -> front.getOpposite();
+			case LEFT -> front.getClockWise();
+			case RIGHT -> front.getCounterClockWise();
+			case TOP -> Direction.UP;
+			case BOTTOM -> Direction.DOWN;
+		};
+	}
+
 	private final Mode[] modes = new Mode[Face.values().length];
 	private boolean eject;
 	private Redstone redstone = Redstone.IGNORED;

@@ -111,7 +111,8 @@ public final class ComposedSpells {
 	/** The instrument definition for what the player holds in their main hand, or null if it cannot hold spells. */
 	public static @Nullable Instrument instrument(Player player) {
 		ItemStack held = player.getMainHandItem();
-		if (!held.is(JugcraftConcordance.INSTRUMENTS)) {
+		// Nouveau books compose with the same grammar but do not unlock the separate wand progression.
+		if (!held.is(JugcraftConcordance.INSTRUMENTS) && !held.is(JugcraftConcordance.NOUVEAU_INSTRUMENTS)) {
 			return null;
 		}
 		return ConcordanceData.rules().catalog().instrumentFor(BuiltInRegistries.ITEM.getKey(held.getItem()).toString());
