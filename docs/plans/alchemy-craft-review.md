@@ -2,6 +2,14 @@
 
 OpenAI Codex (GPT-6), December workshop pass. The game still uses the checked-in catalogue. Keep the trial table outside the resource tree until the balance review is complete.
 
+## December 5 integration
+
+The figures below describe the earlier workshop snapshot. The integrated catalogue now records 1,734 more IDs at the exact one-grain fallback the game already applied, including the four companion costumes. This leaves existing exchange rates and source labels unchanged. The Ice Course Survey Wand is a model applied to a vanilla rod and has no separate item price.
+
+The larger trial recalculation preserved all 17,133 previous amounts. Of the additions, 1,528 would get recipe values and 206 would stay at one. The ordinary craft audit covered 1,693 recipes and found 107 directions with a gross gain at current values and zero at trial values. The trial is still separate. These numbers do not establish exploitability or cover custom machine chains. In particular the pulverizer shares the existing crusher conversion of one cobblestone to one gravel. Both machines now have an explicit rate check.
+
+To repeat the original comparison after the fallback entries were recorded, extract the table from commit `1ccbffcb7e` and pass its path as `--baseline` to the comparison tool. Use the matching older mod archive as the installed side of the craft audit. Comparing against today's table instead shows proposed changes to existing fallback records.
+
 ## What changed in the calculation
 
 An original Starfall print and a sheet of paper make two copies. The original returns to the player, leaving exactly one new print per sheet. Repeated averaging left eight print values a tiny fraction above paper. The generator now cancels mandatory originals before dividing by the extra copies. It needs an existing original value, keeps alternatives in the usual minimum calculation and leaves locked seeds alone. It also skips the ice survey wand model. RaceSurvey gives a marked blaze rod that uses that model.

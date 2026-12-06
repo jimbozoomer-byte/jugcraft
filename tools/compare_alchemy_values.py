@@ -33,10 +33,11 @@ def compare(old, new):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("candidate", type=Path)
+    parser.add_argument("--baseline", type=Path, default=TABLE, help="Compare against a saved catalogue instead of the current one.")
     parser.add_argument("--check-sands", action="store_true", help="Require all 17 sand records and sources to match.")
     parser.add_argument("--json", action="store_true", help="Print full difference lists as JSON.")
     args = parser.parse_args()
-    before, after = (json.loads(f.read_text(encoding="utf8")) for f in (TABLE, args.candidate))
+    before, after = (json.loads(f.read_text(encoding="utf8")) for f in (args.baseline, args.candidate))
     for field in ("schema", "fallback"):
         if before[field] != after[field]:
             parser.error(f"{field} changed")
