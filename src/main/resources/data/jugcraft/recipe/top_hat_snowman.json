@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"building","fabric:load_conditions":[{"condition":"jugcraft:feature_enabled","feature":"agriculture"}],"pattern":[" B ","CRC"," S "],"key":{"S":"minecraft:snow_block","B":"minecraft:black_carpet","C":"minecraft:coal","R":"minecraft:red_wool"},"result":{"id":"jugcraft:top_hat_snowman","count":1}}

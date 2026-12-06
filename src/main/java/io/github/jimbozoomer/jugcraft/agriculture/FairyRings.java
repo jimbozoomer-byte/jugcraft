@@ -135,6 +135,7 @@ public final class FairyRings {
 	 * {@value #CROWD_RADIUS} blocks of it.
 	 */
 	public static int sprout(ServerLevel level, BlockPos pos, BlockState mushroom, RandomSource random) {
+		if (!level.hasChunkAt(pos) || !WildMushroomBlock.shaded(level, pos)) return 0;
 		int[] at = RING[random.nextInt(RING.length)];
 		BlockPos centre = pos.offset(-at[0], 0, -at[1]);
 		if (ring(level, centre) || crowded(level, pos)) {
@@ -148,8 +149,8 @@ public final class FairyRings {
 				if (level.getBlockState(spot).getBlock() instanceof WildMushroomBlock) {
 					break;
 				}
-				if (level.isEmptyBlock(spot) && mushroom.canSurvive(level, spot)) {
-					level.setBlock(spot, mushroom, Block.UPDATE_ALL);
+				if (level.isEmptyBlock(spot) && mushroom.canSurvive(level, spot) && WildMushroomBlock.shaded(level, spot)
+						&& level.setBlock(spot, mushroom, Block.UPDATE_ALL)) {
 					planted++;
 					break;
 				}

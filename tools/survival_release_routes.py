@@ -21,13 +21,15 @@ def extend(root, edge, evidence, items):
     # to a second player and the original book is kept by the parcel ledger until collection.
     route('town/WinterGiftPost', ['jugcraft:winter_wrapping_counter','minecraft:written_book'],
           ['addressed_winter_gift'], 'wrap_for_another_player')
+    route('town/FrontierNeighbors', ['minecraft:copper_ingot'], ['goblin_pressure_gauge'], 'freight_mechanic_exchange')
+    route('town/FrontierNeighbors', ['jugcraft:goblin_pressure_gauge'], ['sealed_airfreight_crate'], 'freight_pilot_exchange')
     shop_file = data / 'town/shops.json'
     for shop_id, shop in read(shop_file)['shops'].items():
-        if not shop_id.startswith('deepstead_'):
+        if not shop_id.startswith('deepstead_') and shop_id not in {'western_tailor', 'square_haberdasher'}:
             continue
         for offer in shop['sells']:
             evidence[offer['item']].append(dict(kind='town_merchant',source=shop_file.relative_to(root).as_posix(),
-                note=f"{shop['name']} sells {offer['count']} for {offer['price']} Jugs in the installed western district."))
+                note=f"{shop['name']} sells {offer['count']} for {offer['price']} Jugs at the installed town shop."))
     def ref(v):
         if isinstance(v, list): return [ref(x) for x in v]
         if isinstance(v, dict):

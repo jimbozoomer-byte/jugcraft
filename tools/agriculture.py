@@ -1996,7 +1996,7 @@ def candy_items():
 FORAGING = {"basket": "foraging_basket", "basket_display": "Foraging Basket", "forage_tag": "jugcraft:forage",
             "soil_tag": "jugcraft:mushroom_soil", "soil": ["minecraft:grass_block", "minecraft:dirt", "minecraft:coarse_dirt", "minecraft:rooted_dirt",
                                                             "minecraft:podzol", "minecraft:mycelium", "minecraft:moss_block"],
-            "spread_chance": 25, "spread_cap": 5, "spread_light": 13, "ring_chance": 40,
+            "spread_chance": 100, "spread_cap": 5, "spread_light": 13, "ring_chance": 400,
             "ring_mushrooms": 8, "inner": 2.5, "outer": 3.6, "check_ticks": 20, "luck_ticks": 6000,
             "patch": {"rarity": 16, "tries": 12, "spread_xz": 4, "spread_y": 1},
             "mushrooms": {"chanterelle": {"display": "Chanterelle", "biomes": ["IS_FOREST", "IS_BIRCH_FOREST"], "light": 0},
@@ -2014,7 +2014,7 @@ def foraging_blocks():
 
 
 def foraging_items():
-    return foraging_blocks() + [FORAGING["basket"]]
+    return foraging_blocks() + [FORAGING["basket"], "mushroom_rake"]
 
 # ---------------------------------------------------------------- Fall additions 13: the Bat House
 # The Bat House (BatHouseBlock + entity) holds up to `capacity` roosting bats. At dusk (the Overworld clock, looked at every
@@ -2797,6 +2797,8 @@ SHAPED = [
     # Fall additions 12: a wicker basket of sugar cane with a stick handle.
     {"id": "foraging_basket", "pattern": [" S ", "C C", "CCC"], "key": {"S": "minecraft:stick", "C": "minecraft:sugar_cane"},
      "result": "foraging_basket", "count": 1, "category": "equipment"},
+    {"id": "mushroom_rake", "pattern": ["FFF", " S ", " S "], "key": {"F": "minecraft:flint", "S": "minecraft:stick"},
+     "result": "mushroom_rake", "count": 1, "category": "equipment"},
     # Fall additions 11: a copper sugar pot with a glass thermometer on its rim; a tin tray of iron nuggets.
     {"id": "candy_kettle", "pattern": ["CGC", "C C", "CCC"], "key": {"C": "minecraft:copper_ingot", "G": "minecraft:glass_pane"},
      "result": "candy_kettle", "count": 1, "category": "misc"},

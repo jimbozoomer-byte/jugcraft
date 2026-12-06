@@ -146,7 +146,7 @@ public final class RadiationField {
 			long key = SectionPos.asLong(cx, sy, cz);
 			LevelChunkSection section = sections == null ? null : sections[level.getSectionIndexFromSectionY(sy)];
 			SectionSum sum = section == null || section.hasOnlyAir() || !section.maybeHas(s -> RadioactiveMaterials.block(s) > 0)
-					? null : summarise(level, chunk, section, cx, sy, cz, key);
+					? null : summarise(level, section, cx, sy, cz, key);
 			if (sum == null) {
 				f.sections.remove(key);
 			} else {
@@ -190,10 +190,11 @@ public final class RadiationField {
 
 	private static final int[][] DIRS = {{1, 0, 0}, {-1, 0, 0}, {0, 1, 0}, {0, -1, 0}, {0, 0, 1}, {0, 0, -1}};
 
-	private static SectionSum summarise(ServerLevel level, LevelChunk chunk, LevelChunkSection section, int cx, int sy, int cz, long key) {
+	private static SectionSum summarise(ServerLevel level, LevelChunkSection section, int cx, int sy, int cz, long key) {
 		double total = 0, mx = 0, my = 0, mz = 0;
 		double[] toward = new double[6];
 		int x0 = cx << 4, y0 = sy << 4, z0 = cz << 4;
+		Shielding.States neighbors = states(level);
 		for (int y = 0; y < 16; y++) {
 			for (int z = 0; z < 16; z++) {
 				for (int x = 0; x < 16; x++) {
@@ -210,7 +211,10 @@ public final class RadiationField {
 					for (int d = 0; d < 6; d++) {
 						double e = 1;
 						for (int k = 1; k <= 6 && e > 1e-6; k++) {
-							BlockState next = loaded(level, x0 + x + DIRS[d][0] * k, y0 + y + DIRS[d][1] * k, z0 + z + DIRS[d][2] * k);
+							int nx = x + DIRS[d][0] * k, ny = y + DIRS[d][1] * k, nz = z + DIRS[d][2] * k;
+							// Most rays stay in this section. Cross-boundary rays may enter an unloaded chunk.
+							BlockState next = nx >= 0 && nx < 16 && ny >= 0 && ny < 16 && nz >= 0 && nz < 16
+									? section.getBlockState(nx, ny, nz) : neighbors.at(x0 + nx, y0 + ny, z0 + nz);
 							if (RadioactiveMaterials.block(next) <= 0) {
 								break;
 							}

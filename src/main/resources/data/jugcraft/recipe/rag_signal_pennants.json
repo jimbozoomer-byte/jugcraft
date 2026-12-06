@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"building","fabric:load_conditions":[{"condition":"jugcraft:feature_enabled","feature":"town"}],"pattern":["SSS","W W"],"key":{"S":"minecraft:string","W":"#minecraft:wool"},"result":{"id":"jugcraft:rag_signal_pennants","count":4}}

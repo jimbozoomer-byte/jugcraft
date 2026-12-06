@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"building","fabric:load_conditions":[{"condition":"jugcraft:feature_enabled","feature":"town"}],"pattern":["PWP","PWP","S S"],"key":{"W":"#minecraft:wool","P":"minecraft:stick","S":"minecraft:spruce_slab"},"result":{"id":"jugcraft:sailcloth_privacy_screen","count":1}}

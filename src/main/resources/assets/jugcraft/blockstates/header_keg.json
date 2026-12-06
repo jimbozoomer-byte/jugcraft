@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"jugcraft:block/header_keg"},"facing=east":{"model":"jugcraft:block/header_keg","y":90},"facing=south":{"model":"jugcraft:block/header_keg","y":180},"facing=west":{"model":"jugcraft:block/header_keg","y":270}}}

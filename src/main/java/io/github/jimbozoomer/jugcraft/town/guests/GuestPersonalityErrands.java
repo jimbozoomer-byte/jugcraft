@@ -253,6 +253,13 @@ public final class GuestPersonalityErrands {
 				errand(Items.PUMPKIN_PIE, 1,
 						say("message.jugcraft.guest.personality.nicole_demara.errand.1.ask", "Absurd delivery: someone ordered exactly one pumpkin pie to the top of the clock tower. Bring me one?"),
 						say("message.jugcraft.guest.personality.nicole_demara.errand.1.thanks", "Delivered! The pigeon at the top was very pleased with it."))));
+		AUTHORED.put("sumire", List.of(
+				errand(Items.HONEYCOMB, 2,
+						say("message.jugcraft.guest.personality.sumire.errand.0.ask", "The shrine candles are down to their wicks. Bring me 2 honeycombs for fresh wax?"),
+						say("message.jugcraft.guest.personality.sumire.errand.0.thanks", "There. A little honey scent by every doorway.")),
+				errand(Items.SWEET_BERRIES, 6,
+						say("message.jugcraft.guest.personality.sumire.errand.1.ask", "Will you pick 6 sweet berries? I promised the night watch a pot of spiced tea."),
+						say("message.jugcraft.guest.personality.sumire.errand.1.thanks", "Keep the first cup. You walked farther for it than anyone."))));
 		validate();
 	}
 

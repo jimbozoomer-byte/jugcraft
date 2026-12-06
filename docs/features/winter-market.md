@@ -22,7 +22,39 @@ Oskar sells three gingerbread cookies for 8 Jugs, two apple cider doughnuts for 
 
 An operator can place the market once on a surveyed empty site with `/place template jugcraft:holiday/west_gate_winter_market ~ ~ ~`. The origin is the northwest deck corner at paving height with water to the north. Allow nine blocks vertically. Placement writes the authored blocks and spawns the three keepers. The live quay needs a site survey before installation.
 
+### North mole market site
+
+On the furnished November harbour copy, the candidate deck runs from **(1036, 64, 423)** to **(1058, 64, 444)**, north of the lighthouse walkway. From the quay at **(1056, 65, 448)**, walk north onto the timber landing, turn west, then head north between the peppermint lamps. Follow the market aisle north to the water. Inga's wrapping booth and Marta's toy stall are on the west side. Oskar's bakery is on the east.
+
+An operator can use `/jugcraft town wintermarketsite` to survey the current world. Visit the waterfront so the lighthouse, three piers and quay are loaded. The survey checks the full deck and approach, underwater timber bearings, recorded claims, preserved decorations, fixtures and occupants. It also checks for existing winter counters in the working harbour, from X 1024 through 1087, Z 416 through 559 and Y 48 through 95. A counter elsewhere in town is outside that search. A refusal gives the position or the unavailable chunk. The command only inspects the site. The copy-world preview builds the landing and supports before placing the template. The ordinary template command places only the market deck and stalls.
+
+The gangway meets the open quay east of the lighthouse parapet. On the copied harbour the timber plan uses 259 blocks. Its eleven piles end on sand and gravel between Y 47 and Y 55. The northern crossbeam sits one block back from a shallow sandbar. The north beach path and all three boat piers stay open.
+
+Keep the harbour fir accessible when the season ends. At this site the survey reports how many parcels the fir still holds. The manually placed harbour market stays in place across the calendar change, so a returning player can collect later. Keep the wrapping counter available for addressed deliveries. The automatic January changeover belongs to the separate city-square fir.
+
+In Survival, the player walked from the quay to all three counters, opened each menu and returned with auto-jump disabled. The survey detected a barrel placed in the aisle and a winter counter elsewhere on the quay. After reopening the save, all seven cookies were collected from the parcel left under the fir.
+
+To repeat the preview, set `JUGCRAFT_NORTH_MOLE_SAVE` to a closed, furnished November harbour with the coastal walks and run the registered `NorthMoleMarketWalkthrough` client test. OpenAI Codex (GPT-6) used the existing market template and built its timber approach for this site. [North mole and market in Minecraft](../images/yuletide-market/north-mole-market.png)
+
+### November 28 live harbour survey
+
+The Modrinth Overworld save contains a working market beside the lighthouse. Its wrapping counter stands at **1036, 65, 430**, the bakery at **1046, 65, 436**, the toy counter at **1036, 65, 440**, and the public fir at **1045, 65, 426**. Keep this market and its approach open.
+
+The read-only survey covered all 36 harbour chunks (X 64–67, Z 26–34). The proposed deck overlaps 662 occupied cells, including the public fir, both vanilla and cider barrels, and a smoker. A villager was saved in the proposed work area. The saved land registry and operator records contained zero overlapping claims or cuboids there. Ownership of individual placed blocks cannot be inferred from a region file. The fir inventory and addressed post queue were both empty in this snapshot. Contents can change while the server is running, so recheck parcels before any future work.
+
 ## Christmas build list
+
+### November 22 winter windows
+
+Craft Frosted Glass with glass and a snowball. Add an oak trapdoor to the same recipe for a Frosted Oak Window with a four-light wooden frame. For Frosted Abbey Glass, combine a piece of Jugcraft Abbey Glass with a snowball. Its rose and amber lights keep their original lead pattern.
+
+Six matching blocks in two rows make sixteen thin panes. The panes connect to neighbouring panes and wall blocks and can be placed in water. Recover the glass or the panes with Silk Touch. All three designs use permanent decorative frost.
+
+The Minecraft 26.3 survival tests crafted all six items, placed panes in water, joined them to ordinary panes and walls, detached a neighbour and checked breakage with and without Silk Touch. The gallery shows the clear, oak and Abbey designs from left to right. [Winter collection in Minecraft](../images/winter-collection-nov22.jpg)
+
+OpenAI Codex (GPT-6) painted the corner crystals and oak frame in `tools/frosted_windows.py`. The abbey design uses Jugcraft's existing `textures/block/abbey_glass.png` under the frost. Textures use the vanilla translucent glass and pane models. Regenerate the artwork, recipes, unlocks and models with `python tools/frosted_windows.py`.
+
+### Christmas decoration batches
 
 Each row is a separate art batch. Review a dressed corner at player height before moving on. Items in this table are proposed work beyond the first collection.
 
@@ -35,6 +67,62 @@ Each row is a separate art batch. Review a dressed corner at player height befor
 | **5. Dining room and hearth** | Carved spruce settle with a quilt, red table runner with drooping ends, tiled stove surround, mantel with stocking pegs, three-tier candle pyramid, mulled-drink tray, carved toy chest, sleigh bed with a patchwork quilt | Mix furniture a player can sit on or use with pieces small enough to put on existing tables. Give runners an end section so a long table reads as one piece. |
 | **6. Big street pieces** | Passenger sleigh with a folded lap blanket, reindeer harness stand, carved carousel stag, clockwork nutcracker at the gate, walk-through gingerbread arch, postbox shaped like a snowbound cottage | Group by use. Keep a clear boarding side for the sleigh and an actual passage under the arch. Check outlines against buildings in silhouette. |
 | **7. Snowbound harbour** | Snow-capped bollard sleeve, snow ridge for a gable, frozen gutter elbow, plough blade leaning on a shed, boot tracks at a shop threshold, net basket with a dusting of snow | Preserve places to fish, moor boats and see across the quay. The shallow drift, taller pile and solid icicle fringe already cover the first three snow silhouettes. |
+
+## November 28 street and counter collection
+
+The owner's six [street, tree and tabletop references](../TODO.md#november-22--christmas-decorations-and-frosted-windows) became fourteen placeable decorations. Each has a year-round crafting-table recipe and an inventory entry under Functional Blocks. Collect the first ingredient below to learn its recipe.
+
+| Piece | Recipe unlock | In the world |
+| --- | --- | --- |
+| Garland Boulevard Lamp | Lantern | A five-block post with an evergreen spiral and a red bow below the lantern. Use any section empty-handed to switch it. Leave the two upper cells under the crook clear for placement. |
+| Candy-Cane Postbox | Red wool | A decorative red enamel box on a striped post. The wrapping counter still handles addressed parcels. |
+| Lit Evergreen Garland | Spruce leaves | Hang on the solid side of a counter or wall. Adjacent sections facing the same way join, so bows frame the ends of a run. One craft makes three swags. |
+| Starlight Parcel Fir | Spruce leaves | A street tree with a gold star, glass ornaments and ribboned parcels. Plant the trunk at the center of a three-by-three space with five blocks of headroom. Pick up and replant a previously placed two-block fir to use the larger design. |
+| Gingerbread Bench | Spruce planks | Place with two clear ground cells. Use an empty hand to sit next to the iced gingerbread figure. Dismount normally. |
+| Top-Hat Snowman | Snow block | A two-block snow sculpture with a banded top hat, carrot nose and red scarf. |
+| Candy-Cane Hedgerow and Lantern Hedge Post | Spruce leaves and lantern respectively | Line up hedges behind the bench, then cap each end with a low lantern. Each hedge recipe yields two sections. |
+| Ribboned Table Fir | Spruce sapling | A little potted evergreen with a gold topper and ornaments, sized for a single table cell. |
+| Copper Chamberstick | White candle | A handled copper taper holder. Light the wick with flint and steel or a fire charge. Snuff it with an empty hand. |
+| Iced Gingerbread Plate | Jugcraft gingerbread cookie | Two iced biscuit figures on green-edged dishware. Oskar and the existing gingerbread recipe supply the cookies. |
+| Red-Bow Evergreen Wreath | Spruce leaves | A dimensional evergreen ring with berry clusters and a folded red bow. Hang it on a solid panel. |
+| Woven Yuletide Runner | Red carpet | Three thin red-and-gold runner lengths per craft. Align successive pieces to continue the woven border. |
+| Ribboned Parcel Stack | Paper | Three individually wrapped display boxes for a shelf or the floor beneath a tree. |
+
+OpenAI Codex (GPT-6) authored the models using the owner's November 22 reference images. Run `tools/festive_street.py`, `tools/festive_square.py`, `tools/yuletide_table.py` and `tools/christmas_furnishing_data.py` with Python to rebuild them. The street atlas samples Jugcraft's Deepstead hammered brass. The tabletop pieces reuse the toy railway enamel palette, vanilla copper and an original woven runner texture.
+
+Seven dedicated Minecraft 26.3 tests exercised crafting and recovering all fourteen pieces in survival, seating a player beside the figure, switching the boulevard lamp, lighting and snuffing the taper, joining garlands and breaking either half of the snowman. The fir test also replanted an older tree, checked obstructions in the canopy and at ground level, placed the tree in four orientations and recovered one item when the trunk lost its footing. A local graphical client placed the collection from inventory and captured the outdoor scene and counter. The four generators reproduced all 155 checked resources byte-for-byte.
+
+**Scale in the street scene.** The Starlight Parcel Fir measures 4.85 blocks from its skirt to its star and 2.91 blocks across its outer ornaments. The Ribboned Table Fir fits on a single counter block. For future outdoor pieces, place the prop beside a standing player, the two-block-wide bench and the five-block boulevard lamp before judging its size. Keep the camera back far enough to see the ground and the top of the prop in the same frame.
+
+[Winter square](../images/yuletide-market/winter-square.png) · [Street fir beside a player-sized mannequin](../images/yuletide-market/parcel-fir-scale.png) · [Gingerbread bench](../images/yuletide-market/gingerbread-bench.png) · [Tabletop display](../images/yuletide-market/christmas-counter.png) · [Boulevard lamp at night](../images/yuletide-market/garland-lamp.png)
+
+## Snowbound harbour crafts
+
+These five pieces can be crafted throughout the year. All appear in Functional Blocks.
+
+| Piece | Recipe unlock | Placement and use |
+| --- | --- | --- |
+| Cranberry Bead Chain | Sweet berries | Hang a row on a solid wall. Spruce tips, red berries and pale wooden beads follow the drooping cord. Brass hooks and red tails finish each exposed end. Each craft makes three. |
+| Harbour Window Star | Gold nugget | Hang the eight-point mariner’s star beside a window or on its frame. Amber and blue panes give off light level 8. |
+| Hearth Candle Pyramid | White candle | Set the carved wooden pyramid on a table or mantel. Flint and steel or a fire charge lights its four tapers. An empty hand snuffs them. |
+| Gatehouse Nutcracker | Spruce planks | Leave two blocks of headroom on a solid floor. Use either half empty-handed to open the painted soldier’s jaw. It clicks shut after twelve game ticks. |
+| Snow-Capped Bollard | Snowball | Stand the short rope-wrapped timber posts along a quay. Each craft makes two. |
+
+OpenAI Codex (GPT-6) authored the geometry with Jugcraft’s toy-railway enamel atlas. Run `python tools/snowbound_harbour.py` and `python tools/christmas_furnishing_data.py` to rebuild the assets.
+
+The existing Holidayworks strings use three shapes and seven colourways. Each of the 21 block IDs has four wall orientations and two twinkle states. In the Minecraft review, all 21 placed from inventory and changed state with an empty hand. The nine strings in the market template now follow the rear stall walls. The template uses the same clockwise facing value that the item saves on placement. The read-only north mole survey checks the current world before installation. An occupied cell, including a previously placed string of bulbs, prevents placement in that footprint.
+
+Dedicated Minecraft 26.3 tests crafted all five pieces and checked the nutcracker's timed jaw and single survival drop from either half. The client test placed each decoration, lit and snuffed the candle pyramid, and removed the center of a bead chain to check the new ends. [Harbour crafts in Minecraft](../images/yuletide-market/snowbound-quay.png) · [All Holidayworks bulbs in both states](../images/yuletide-market/holidayworks-bulbs.png)
+
+## Christmas toy railway and candy house
+
+The owner's [toy train display](../images/christmas-decor-2026-11-22/01-toy-train.png) is available as two placeable decorations. Craft the Christmas Toy Railway with two gold nuggets, a copper ingot, two rails, a minecart and three red wool. A rail unlocks the recipe. Set it on six clear floor or tabletop cells in a three-by-two rectangle. One item places the patterned mat, sleepers and twin pale rails in the direction you are facing.
+
+The green-and-gold locomotive pulls its tender, a cream coach, a miniature tree wagon, a coal wagon and two red coaches around the oval. One lap takes sixteen seconds. Use the display with an empty hand to pause or resume at the same point. Breaking any part in survival returns the complete railway.
+
+The separate Snow-Roofed Candy House fits on a shelf. Its gingerbread walls have gumdrop windows, peppermint corner posts, a small chimney and a white icing roof. Craft it from a cookie, two sugar, a snowball and a spruce slab. A cookie unlocks the recipe.
+
+OpenAI Codex built the geometry against the owner's original screenshot. Run `python tools/christmas_toy_railway.py` to regenerate the models and textures. The enamel atlas samples Jugcraft's hammered brass for the metal fittings. Minecraft bakes the six different car models through Fabric's model-loading API. A single clockwork block entity saves the clock and paused position for the whole display.
 
 ## The tree in the main square
 

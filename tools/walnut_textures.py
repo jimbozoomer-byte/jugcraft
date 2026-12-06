@@ -3,13 +3,13 @@ from crop_textures import Canvas, rgb
 
 
 def textures():
-    from wood_style import paint_leaves, cypress_bare, BARK, pal
+    from wood_style import paint_leaves, winter_leaves, BARK, pal
     green = pal("2b3c1a", "3c5424", "4f6e2f", "61863c", "77a449", "8fb668")
     gold = pal("504412", "705f19", "937c21", "b2972c", "cfb240", "d6c271")
     bark = BARK["walnut"][0]
-    bare = cypress_bare(13241, bark)
     looks = {"": paint_leaves(green, "leaves", 13241, gap_threshold=.05),
-             "_gold": paint_leaves(gold, "leaves", 13241, gap_threshold=.05), "_bare": bare}
+             "_gold": paint_leaves(gold, "leaves", 13241, gap_threshold=.05)}
+    looks["_bare"] = winter_leaves("walnut_leaves", looks[""], green)
     out = {}
     for suffix, image in looks.items():
         for stage in ("", "_unripe", "_ripe"):

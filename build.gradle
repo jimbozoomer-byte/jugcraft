@@ -12,6 +12,10 @@ base {
 }
 
 repositories {
+	// Loom adds MavenRepo alongside its Fabric and Mojang repositories before this block runs.
+	if (System.getenv('GITHUB_ACTIONS') == 'true') {
+		named('MavenRepo') { url = providers.gradleProperty('ci_maven_central_mirror').get() }
+	}
 	maven {
 		name = "Modrinth"
 		url = "https://api.modrinth.com/maven"
@@ -196,6 +200,14 @@ fabricApi {
 // the next build. Development runClient/runServer worlds are outside this path.
 tasks.named("deleteGameTestRunDir", Delete) {
 	delete(layout.buildDirectory.dir("run/gameTest"))
+}
+
+// Windows HotSpot 25 can fault in a worker's JIT stack probe during client resource loading.
+if (JavaVersion.current() == JavaVersion.VERSION_25 && System.getProperty("os.name").startsWith("Windows") &&
+		(System.getProperty("java.vm.name") =~ /HotSpot|OpenJDK/)) {
+	tasks.matching { it.name in ["runClient", "runClientGameTest"] }.configureEach {
+		jvmArgs "-XX:+UnlockDiagnosticVMOptions", "-XX:+AlwaysPreTouchStacks"
+	}
 }
 
 // Match the Complete pack in development and disposable test worlds. Never replace

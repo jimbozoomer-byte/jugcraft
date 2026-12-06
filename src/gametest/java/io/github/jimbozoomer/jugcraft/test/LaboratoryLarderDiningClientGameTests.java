@@ -11,6 +11,7 @@ import io.github.jimbozoomer.jugcraft.agriculture.JugcraftAgriculture;
 import io.github.jimbozoomer.jugcraft.agriculture.LabTableBlock;
 import io.github.jimbozoomer.jugcraft.agriculture.LightningHarnessBlockEntity;
 import io.github.jimbozoomer.jugcraft.agriculture.MultiDecorationBlock;
+import io.github.jimbozoomer.jugcraft.agriculture.TallWitchlightPostBlock;
 import io.github.jimbozoomer.jugcraft.agriculture.SilkSpoolStackBlock;
 import io.github.jimbozoomer.jugcraft.agriculture.SilkSpoolStackBlockEntity;
 import io.github.jimbozoomer.jugcraft.agriculture.TallDecorationBlock;
@@ -285,7 +286,7 @@ public class LaboratoryLarderDiningClientGameTests implements FabricClientGameTe
 			}
 		}
 		powerFromBelow(level, origin, 15, -4);
-		tall(level, origin, 15, 0, -4, witchlight(JugcraftAgriculture.WITCHLIGHT_POST, Witchlights.Colour.PURPLE).setValue(TallDecorationBlock.FACING, Direction.WEST));
+		multi(level, origin, 15, 0, -4, TallWitchlightPostBlock.ID, Direction.NORTH);
 		for (int dy = 0; dy < 3; dy++) {
 			put(level, origin, 8, dy, -8, Blocks.DARK_OAK_FENCE.defaultBlockState());
 			put(level, origin, 8, dy, -4, Blocks.DARK_OAK_FENCE.defaultBlockState());

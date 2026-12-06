@@ -40,7 +40,7 @@ Primary specialty and supported player role: building, with useful pieces for re
    - **At midnight**, for ten seconds, a pale face looks out through the glass of its trunk.
 
 ### 14. The Witchlight Lantern Path
-1. **Witchlight Lamp-Post** (iron ingots, a gold nugget and purple stained glass; two blocks tall): a fluted cast-iron post on a stone foot, with a crook arm and scroll holding a lantern out in front.
+1. **Witchlight Lamp-Post** (iron ingots, a gold nugget and purple stained glass; five blocks tall on new placements; [older posts can be raised in place](street-lamps.md)): a fluted cast-iron post on a stone foot, with a crook arm and scroll holding a lantern out in front.
 2. **Witchlight Path Stake** (a gold nugget, purple stained glass and a stick; two at a time): the lantern on a twisted iron stake with two curls, knee-high.
 3. **Hanging Witchlight** (an iron chain, a gold nugget and purple stained glass): the lantern on a chain, for a ceiling, a beam or a fence.
 

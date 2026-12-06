@@ -6,19 +6,12 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Locale;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
-import net.fabricmc.fabric.api.client.gametest.v1.world.TestWorldSave;
-import net.minecraft.world.level.storage.LevelResource;
 import java.util.zip.GZIPInputStream;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
-import net.minecraft.client.gui.screens.worldselection.WorldCreationUiState;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.presets.WorldPresets;
 
 /** Architecture review only in a new, disposable world. Does not exercise a live installer. */
 public final class WesternTerracedCityClientGameTests implements FabricClientGameTest {
@@ -134,30 +127,6 @@ public final class WesternTerracedCityClientGameTests implements FabricClientGam
         } finally { context.runOnClient(c->c.options.renderDistance().set(distance)); }
     }
     static TestSingleplayerContext reviewWorld(ClientGameTestContext context,String reference) {
-        var builder=context.worldBuilder().adjustSettings(c->{
-            c.setGameMode(WorldCreationUiState.SelectedGameMode.CREATIVE);
-            c.setWorldType(new WorldCreationUiState.WorldTypeEntry(c.getSettings().worldgenLoadContext()
-                .lookupOrThrow(Registries.WORLD_PRESET).getOrThrow(WorldPresets.FLAT)));
-        });
-        if(reference==null)return builder.create();
-        final TestWorldSave save;
-        final Path target;
-        // Always create a new test-owned world. Never open the supplied directory as a save.
-        try(var blank=builder.create()) {
-            save=blank.getWorldSave();
-            target=blank.getServer().computeOnServer(s->s.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize());
-            blank.getServer().runOnServer(s->TownState.get(s).place(new BlockPos(2000,100,2000)));
-        }
-        try {
-            Path source=Path.of(reference).toRealPath();
-            Path regions=target.resolve("dimensions/minecraft/overworld/region");
-            if(!Files.isDirectory(regions))throw new AssertionError("Unexpected disposable world dimension layout");
-            for(String name:new String[]{"r.2.0.mca","r.2.1.mca"}) {
-                Path destination=regions.resolve(name);
-                if(Files.exists(destination))throw new AssertionError("Reference must only populate absent test regions");
-                Files.copy(source.resolve(name),destination);
-            }
-        } catch(java.io.IOException e) {throw new AssertionError(e);}
-        return save.open();
+        return HarbourWalkthroughWorlds.reviewWorld(context,reference);
     }
 }

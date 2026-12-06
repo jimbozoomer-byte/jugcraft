@@ -57,7 +57,7 @@ public abstract class MultiDecorationBlock extends Block {
 
 	protected MultiDecorationBlock(Properties properties) {
 		super(properties);
-		registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(LIT, true).setValue(partProperty(), MASTER));
+		registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(lightProperty(), true).setValue(partProperty(), MASTER));
 	}
 
 	/**
@@ -65,6 +65,10 @@ public abstract class MultiDecorationBlock extends Block {
 	 * block a third, blocks away from that player; part 0 at {0, 0}.
 	 */
 	public abstract int[][] cells();
+
+	protected BooleanProperty lightProperty() {
+		return LIT;
+	}
 
 	/** The part property, 0 to the number of cells less one. */
 	public abstract IntegerProperty partProperty();
@@ -266,7 +270,7 @@ public abstract class MultiDecorationBlock extends Block {
 	}
 
 	/** Whether the block at {@code pos} is part {@code part} of a prop of this kind facing {@code facing}. */
-	private boolean isPart(Level level, BlockPos pos, int part, Direction facing) {
+	protected final boolean isPart(Level level, BlockPos pos, int part, Direction facing) {
 		BlockState state = level.getBlockState(pos);
 		return state.is(this) && part(state) == part && state.getValue(FACING) == facing;
 	}
@@ -324,11 +328,11 @@ public abstract class MultiDecorationBlock extends Block {
 					return InteractionResult.FAIL;
 				}
 			}
-			boolean lit = !level.getBlockState(master).getValue(LIT);
+			boolean lit = !level.getBlockState(master).getValue(lightProperty());
 			for (int part = 0; part < cells().length; part++) {
 				BlockPos partPos = partPos(master, facing, part);
 				if (isPart(level, partPos, part, facing)) {
-					level.setBlock(partPos, level.getBlockState(partPos).setValue(LIT, lit), Block.UPDATE_ALL);
+					level.setBlock(partPos, level.getBlockState(partPos).setValue(lightProperty(), lit), Block.UPDATE_ALL);
 				}
 			}
 			level.playSound(null, pos, lit ? SoundEvents.FLINTANDSTEEL_USE : SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.6F, 1.0F);
@@ -349,6 +353,6 @@ public abstract class MultiDecorationBlock extends Block {
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		builder.add(FACING, LIT, partProperty());
+		builder.add(FACING, lightProperty(), partProperty());
 	}
 }

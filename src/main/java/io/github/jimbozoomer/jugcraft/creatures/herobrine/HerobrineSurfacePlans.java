@@ -1,5 +1,6 @@
 package io.github.jimbozoomer.jugcraft.creatures.herobrine;
 
+import io.github.jimbozoomer.jugcraft.season.JugcraftSeasons;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -61,6 +62,11 @@ public final class HerobrineSurfacePlans {
 	 */
 	public static HerobrineMarkPlans.@Nullable Plan plan(ServerLevel level, BlockPos feet, String variant, @Nullable BlockPos toward,
 			boolean spacing) {
+		return plan(level, feet, variant, toward, spacing, HerobrineMarkPlans.Type.SURFACE_RUIN, null);
+	}
+
+	static HerobrineMarkPlans.@Nullable Plan plan(ServerLevel level, BlockPos feet, String variant, @Nullable BlockPos toward,
+			boolean spacing, HerobrineMarkPlans.Type type, @Nullable List<String> clue) {
 		HerobrineSkyIslands.Shape shape = design(variant, feet, toward);
 		if (shape == null) {
 			return null;
@@ -103,7 +109,12 @@ public final class HerobrineSurfacePlans {
 		for (Map.Entry<BlockPos, BlockState> entry : blocks.entrySet()) {
 			steps.add(new HerobrineMarkPlans.Step(entry.getKey(), level.getBlockState(entry.getKey()).getBlock(), entry.getValue()));
 		}
-		return new HerobrineMarkPlans.Plan(HerobrineMarkPlans.Type.SURFACE_RUIN, feet, steps, shape.signs(), List.of());
+		Map<BlockPos, List<String>> signs = shape.signs();
+		if (clue != null) {
+			if (signs.isEmpty()) return null;
+			signs.replaceAll((pos, original) -> clue);
+		}
+		return new HerobrineMarkPlans.Plan(type, feet, steps, signs, List.of());
 	}
 
 	/**
@@ -116,7 +127,7 @@ public final class HerobrineSurfacePlans {
 		Player watched = level.getNearestPlayer(near.getX(), near.getY(), near.getZ(), WATCHED_RANGE,
 				entity -> entity.isAlive() && !entity.isSpectator());
 		BlockPos toward = watched == null ? null : watched.blockPosition();
-		List<String> kinds = new ArrayList<>(VARIANTS);
+		List<String> kinds = new ArrayList<>(JugcraftSeasons.grinchActive() ? GrinchLandmarks.VARIANTS : VARIANTS);
 		Collections.shuffle(kinds, new java.util.Random(random.nextLong()));
 		for (int attempt = 0; attempt < SITE_TRIES; attempt++) {
 			int x = near.getX() + (attempt == 0 ? 0 : random.nextInt(2 * SITE_RADIUS + 1) - SITE_RADIUS);
@@ -163,6 +174,16 @@ public final class HerobrineSurfacePlans {
 	/** The world columns a ruin stands on, which must be level ground. */
 	private static List<BlockPos> footprint(HerobrineSkyIslands.Shape shape, String variant) {
 		List<BlockPos> columns = new ArrayList<>();
+		if (GrinchLandmarks.VARIANTS.contains(variant)) {
+			BlockPos min = shape.min();
+			BlockPos max = shape.max();
+			for (int x = min.getX(); x <= max.getX(); x++) {
+				for (int z = min.getZ(); z <= max.getZ(); z++) {
+					columns.add(new BlockPos(x, min.getY(), z));
+				}
+			}
+			return columns;
+		}
 		if (variant.equals(RITUAL_CIRCLE)) {
 			for (int[] stone : STONES) {
 				columns.add(shape.at(stone[0], 0, stone[1]));
@@ -199,6 +220,9 @@ public final class HerobrineSurfacePlans {
 			case WATCHING_HUT -> watchingHut(shape);
 			case UNFINISHED_HOUSE -> unfinishedHouse(shape);
 			case RITUAL_CIRCLE -> ritualCircle(shape);
+			case GrinchLandmarks.TREE -> GrinchLandmarks.tree(shape);
+			case GrinchLandmarks.CHIMNEY -> GrinchLandmarks.chimney(shape);
+			case GrinchLandmarks.TRACKS -> GrinchLandmarks.tracks(shape);
 			default -> {
 				return null;
 			}

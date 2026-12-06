@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"jugcraft:block/freight_stencil_plate_fish"},"facing=east":{"model":"jugcraft:block/freight_stencil_plate_fish","y":90},"facing=south":{"model":"jugcraft:block/freight_stencil_plate_fish","y":180},"facing=west":{"model":"jugcraft:block/freight_stencil_plate_fish","y":270}}}

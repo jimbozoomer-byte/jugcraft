@@ -49,6 +49,11 @@
     "jugcraft:twigworks_brown_silt_shingle_stairs",
     "jugcraft:twigworks_green_silt_shingle_stairs",
     "jugcraft:twigworks_red_silt_shingle_stairs",
-    "jugcraft:twigworks_black_silt_shingle_stairs"
+    "jugcraft:twigworks_black_silt_shingle_stairs",
+    "jugcraft:chocolate_roof_stairs",
+    {
+      "id": "jugcraft:cottage_cranberry_stairs",
+      "required": false
+    }
   ]
 }

@@ -49,6 +49,10 @@ public class Seat extends Entity {
 
 	/** Sits {@code player} on the seat at {@code pos}, unless someone already sits there. Server side only. */
 	public static boolean sit(ServerLevel level, BlockPos pos, BlockState state, Player player) {
+        return !player.isSecondaryUseActive() && sitLiving(level,pos,state,player);
+    }
+
+    public static boolean sitLiving(ServerLevel level, BlockPos pos, BlockState state, LivingEntity sitter) {
 		// Always at the seat's canonical cell, whichever of its blocks was used, so one sitter, player or companion, a seat.
 		if (state.getBlock() instanceof Sittable seatBlock) {
 			BlockPos cell = seatBlock.seatCell(level, pos, state);
@@ -58,7 +62,7 @@ public class Seat extends Entity {
 			}
 		}
 		if (local.peepo.CompanionSeats.isReserved(level,pos)) return false;
-		if (!(state.getBlock() instanceof Sittable sittable) || player.isPassenger() || player.isSecondaryUseActive()) {
+		if (!(state.getBlock() instanceof Sittable sittable) || sitter.isPassenger()) {
 			return false;
 		}
 		if (!level.getEntitiesOfClass(Seat.class, new AABB(pos), Seat::isVehicle).isEmpty()) {
@@ -69,8 +73,8 @@ public class Seat extends Entity {
 			return false;
 		}
 		seat.setPos(pos.getX() + 0.5, pos.getY() + sittable.seatHeight(state), pos.getZ() + 0.5);
-		seat.setYRot(player.getYRot());
-		if (!level.addFreshEntity(seat) || !player.startRiding(seat)) {
+		seat.setYRot(sitter.getYRot());
+		if (!level.addFreshEntity(seat) || !sitter.startRiding(seat)) {
 			seat.discard();
 			return false;
 		}

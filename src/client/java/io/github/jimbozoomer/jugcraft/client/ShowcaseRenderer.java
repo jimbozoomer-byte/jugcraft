@@ -3,6 +3,13 @@ package io.github.jimbozoomer.jugcraft.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import io.github.jimbozoomer.jugcraft.agriculture.BellJarBlock;
+import io.github.jimbozoomer.jugcraft.agriculture.CookiePlateBlock;
+import java.util.HashMap;
+import java.util.Map;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import io.github.jimbozoomer.jugcraft.agriculture.BroomRackBlock;
 import io.github.jimbozoomer.jugcraft.agriculture.CuriosityCabinetBlock;
 import io.github.jimbozoomer.jugcraft.agriculture.FoodDisplay;
@@ -43,6 +50,7 @@ public class ShowcaseRenderer implements BlockEntityRenderer<ShowcaseBlockEntity
 	private static final float[][] HINGES = {{1.5F, 2.8F}, {14.5F, 2.8F}};
 	private static final float DOOR_SWING = 105.0F;
 	private final ItemModelResolver itemModels;
+	private final Map<Identifier, ItemStack> platedCookies = new HashMap<>();
 
 	public static final class State extends BlockEntityRenderState {
 		final ItemStackRenderState[] things = new ItemStackRenderState[CuriosityCabinetBlock.PLACES];
@@ -52,6 +60,7 @@ public class ShowcaseRenderer implements BlockEntityRenderer<ShowcaseBlockEntity
 		Direction facing = Direction.NORTH;
 		float time;
 		float open;
+		boolean withMilk;
 
 		State() {
 			for (int i = 0; i < things.length; i++) {
@@ -79,10 +88,23 @@ public class ShowcaseRenderer implements BlockEntityRenderer<ShowcaseBlockEntity
 				: block.hasProperty(BroomRackBlock.FACING) ? block.getValue(BroomRackBlock.FACING) : Direction.NORTH;
 		long now = showcase.getLevel() == null ? 0 : showcase.getLevel().getGameTime();
 		state.time = (now % 24000) + partialTick;
+		state.withMilk = block.getBlock() instanceof CookiePlateBlock && block.getValue(CookiePlateBlock.WITH_MILK);
 		state.places = Math.min(showcase.places(), state.things.length);
 		for (int i = 0; i < state.places; i++) {
-			itemModels.updateForTopItem(state.things[i], showcase.get(i), ItemDisplayContext.FIXED, showcase.getLevel(), null,
-					(int) showcase.getBlockPos().asLong() + i);
+			ItemStack shown = showcase.get(i);
+			ItemDisplayContext context = ItemDisplayContext.FIXED;
+			if (state.block instanceof CookiePlateBlock && !shown.isEmpty()) {
+				var model = CookiePlateBlock.cookieModel(shown);
+				if (model != null) {
+					shown = platedCookies.computeIfAbsent(model, id -> {
+						ItemStack visual = new ItemStack(Items.COOKIE);
+						visual.set(DataComponents.ITEM_MODEL, id);
+						return visual;
+					});
+					context = ItemDisplayContext.NONE;
+				}
+			}
+			itemModels.updateForTopItem(state.things[i], shown, context, showcase.getLevel(), null, (int) showcase.getBlockPos().asLong() + i);
 			state.standing[i] = showcase.get(i).getItem() instanceof BlockItem;
 		}
 		float since = now - showcase.opened() + partialTick;
@@ -115,6 +137,15 @@ public class ShowcaseRenderer implements BlockEntityRenderer<ShowcaseBlockEntity
 				pose.rotateDegrees(Axis.YP, 180.0F);
 				pose.scale(RACK_SCALE, RACK_SCALE, RACK_SCALE);
 				pose.translate(0.0F, 0.5F, 0.0F);
+				state.things[i].submit(pose, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+				pose.popPose();
+			}
+		} else if (state.block instanceof CookiePlateBlock) {
+			for (int i = 0; i < state.places; i++) {
+				if (state.things[i].isEmpty()) continue;
+				pose.pushPose();
+				pose.translate(CookiePlateBlock.x(i, state.withMilk) / 16, 0.5F + 1.5F / 16, CookiePlateBlock.z(i, state.withMilk) / 16);
+				pose.rotateDegrees(Axis.YP, 90.0F * i);
 				state.things[i].submit(pose, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
 				pose.popPose();
 			}

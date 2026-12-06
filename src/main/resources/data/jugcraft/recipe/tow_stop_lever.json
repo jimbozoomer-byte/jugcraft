@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"misc","pattern":[" D "," L ","III"],"key":{"D":"minecraft:red_dye","L":"minecraft:lever","I":"minecraft:iron_nugget"},"result":{"id":"jugcraft:tow_stop_lever","count":1}}

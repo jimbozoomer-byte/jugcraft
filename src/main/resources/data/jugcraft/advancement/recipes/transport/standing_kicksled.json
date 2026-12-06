@@ -1,0 +1,1 @@
+{"parent":"minecraft:recipes/root","criteria":{"has_slabs":{"trigger":"minecraft:inventory_changed","conditions":{"items":[{"items":"minecraft:spruce_slab"}]}},"has_recipe":{"trigger":"minecraft:recipe_unlocked","conditions":{"recipes":["jugcraft:standing_kicksled"]}}},"requirements":[["has_slabs","has_recipe"]],"rewards":{"recipes":["jugcraft:standing_kicksled"]}}

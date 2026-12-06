@@ -10,6 +10,7 @@ public final class MenagerieGuide {
     private MenagerieGuide(){}
     public static void write(ServerPlayer player,EncyclopediaRequestPayload request,PageWriter out){
         out.heading(Component.literal("Wildlife, companions and mounts"));
+        out.fact(Component.literal("Find Highland Yaks in mountains. Feed wheat until hearts appear, fit a saddle, then use an empty hand to ride. Steer with the movement keys, jump to clear a ledge, and sneak to dismount."));
         out.fact(Component.literal("Feed adults to breed. Small companions and mounts can bond with you when fed. Empty-hand crouch interaction toggles stay/follow; saddle an adult mount and interact to ride. Use a net for small critters and water buckets for aquatic animals. Whistles call your nearby companions without loading distant chunks."));
         out.fact(Component.literal("Flying and swimming mounts follow your movement and look direction. Jump climbs; crouch dismounts. Captured animals keep their variant, age, health, name and owner. Other players cannot capture your companions."));
         out.heading(Component.literal("Pocket pets"));

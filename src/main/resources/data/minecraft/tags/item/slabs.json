@@ -70,6 +70,11 @@
     "jugcraft:twigworks_brown_silt_shingle_slab",
     "jugcraft:twigworks_green_silt_shingle_slab",
     "jugcraft:twigworks_red_silt_shingle_slab",
-    "jugcraft:twigworks_black_silt_shingle_slab"
+    "jugcraft:twigworks_black_silt_shingle_slab",
+    "jugcraft:chocolate_roof_slab",
+    {
+      "id": "jugcraft:cottage_cranberry_slab",
+      "required": false
+    }
   ]
 }

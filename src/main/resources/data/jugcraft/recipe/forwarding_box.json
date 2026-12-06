@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"building","fabric:load_conditions":[{"condition":"jugcraft:feature_enabled","feature":"town"}],"pattern":["PHP","IPI","PRP"],"key":{"P":"#minecraft:planks","H":"minecraft:paper","I":"minecraft:iron_nugget","R":"minecraft:red_dye"},"result":{"id":"jugcraft:forwarding_box","count":1}}

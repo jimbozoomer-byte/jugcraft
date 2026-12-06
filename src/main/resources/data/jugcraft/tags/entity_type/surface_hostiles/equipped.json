@@ -1,0 +1,18 @@
+{
+  "values": [
+    "#jugcraft:surface_hostiles/starting",
+    "minecraft:skeleton",
+    "minecraft:stray",
+    "minecraft:creeper",
+    "minecraft:slime",
+    "minecraft:drowned",
+    "minecraft:enderman",
+    "minecraft:bogged",
+    "minecraft:parched",
+    "jugcraft:rotten_frostbitten",
+    "jugcraft:rotten_swampy",
+    "jugcraft:rotten_mummy",
+    "jugcraft:fable_frogman",
+    "jugcraft:fable_scarecrow"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "pattern": [
+    "PP",
+    "DD"
+  ],
+  "key": {
+    "P": "minecraft:birch_planks",
+    "D": "minecraft:pink_dye"
+  },
+  "result": {
+    "id": "jugcraft:cottage_blush_beadboard",
+    "count": 4
+  }
+}

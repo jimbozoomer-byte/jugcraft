@@ -4,6 +4,13 @@ pluginManagement {
 			name = 'Fabric'
 			url = 'https://maven.fabricmc.net/'
 		}
+		// The Plugin Portal redirects public transitive dependencies to Central, which rate-limits CI runners.
+		if (System.getenv('GITHUB_ACTIONS') == 'true') {
+			maven {
+				name = 'GoogleCloudMavenCentral'
+				url = providers.gradleProperty('ci_maven_central_mirror').get()
+			}
+		}
 		gradlePluginPortal()
 	}
 }

@@ -150,10 +150,14 @@ public final class Jugcraft implements ModInitializer {
 		io.github.jimbozoomer.jugcraft.server.TownDispatch.register();
 		JugcraftAgriculture.register();
 		io.github.jimbozoomer.jugcraft.furniture.HotSpringFurnishings.register();
-		io.github.jimbozoomer.jugcraft.agriculture.PeppermintLamps.register();
+		io.github.jimbozoomer.jugcraft.agriculture.StreetLampBlock.register();
+		io.github.jimbozoomer.jugcraft.agriculture.ChristmasRailway.register();
+		io.github.jimbozoomer.jugcraft.agriculture.ChristmasFurnishings.register();
         io.github.jimbozoomer.jugcraft.agriculture.HarbourGiftFir.register();
         io.github.jimbozoomer.jugcraft.town.WinterMarket.register();
+		io.github.jimbozoomer.jugcraft.town.WinterWardrobe.register();
 		io.github.jimbozoomer.jugcraft.agriculture.WinterTrimmings.register();
+		io.github.jimbozoomer.jugcraft.snowmobile.SnowVehicles.register();
 		// Star-bred lines: farm animals carry a line, take a sign from the sky, and the Astrawand reads them.
 		io.github.jimbozoomer.jugcraft.lineage.Lineage.register();
 		io.github.jimbozoomer.jugcraft.jimtafacts.industry.IndustrialCrops.register();

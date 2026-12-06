@@ -22,7 +22,7 @@ from pathlib import Path
 
 import thanksgiving_woodland as tw
 import thanksgiving_woodland_data as twd
-from generated_resource_compare import matches
+from generated_resource_compare import matches, tag_ids
 
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "src" / "main" / "resources"
@@ -204,7 +204,7 @@ def hooks():
     for block, text in tw.INFO.items():
         if "not a historical reconstruction" not in text:
             errors.append(f"tools/thanksgiving_woodland.py INFO {block}: say it is inspired game decor, not a historical reconstruction")
-    tags = {tool: set((_load(DATA / "minecraft" / "tags" / "block" / "mineable" / f"{tool}.json") or {}).get("values", [])) for tool in tw.TOOLS}
+    tags = {tool: tag_ids((_load(DATA / "minecraft" / "tags" / "block" / "mineable" / f"{tool}.json") or {}).get("values", [])) for tool in tw.TOOLS}
     for block, spec in tw.PROPS.items():
         for tool in tw.TOOLS:
             if (f"{MOD}:{block}" in tags[tool]) != (tool == spec["tool"]):

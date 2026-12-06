@@ -1,5 +1,4 @@
 package io.github.jimbozoomer.jugcraft.client;
-import com.google.gson.JsonParser;
 import com.mojang.math.Axis;
 import eu.pb4.trinkets.api.client.TrinketRendererRegistry;
 import io.github.jimbozoomer.jugcraft.Jugcraft;
@@ -62,7 +61,10 @@ final class BotanicalWearables {
     }
     private static ItemStackRenderState icon(ItemStack original,String name,LivingEntity wearer){var copy=original.copy();copy.set(DataComponents.ITEM_MODEL,Jugcraft.id("jugtania_worn_"+name));var state=new ItemStackRenderState();resolver.updateForLiving(state,copy,ItemDisplayContext.NONE,wearer);return state;}
     private static ModelPart cloak(){
-        if(cloak==null)try(var reader=Minecraft.getInstance().getResourceManager().getResourceOrThrow(Jugcraft.id("newest_jugtania_models/CloakModel.json")).openAsReader()){cloak=RecoveredWildlifeModel.bake(JsonParser.parseReader(reader).getAsJsonObject());}catch(java.io.IOException e){throw new IllegalStateException("Missing supplied cloak model",e);}return cloak;
+        if (cloak == null) {
+            cloak = BotanicalGeometry.bake(Minecraft.getInstance().getResourceManager(), "cloak_model");
+        }
+        return cloak;
     }
     private static ModelPart belt(){if(belt==null){var mesh=new MeshDefinition();mesh.getRoot().addOrReplaceChild("body",CubeListBuilder.create().texOffs(16,16).addBox(-4,0,-2,8,12,4),PartPose.ZERO);belt=LayerDefinition.create(mesh,64,32).bakeRoot();}return belt;}
 }

@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"jugcraft:block/rag_signal_pennants"},"facing=east":{"model":"jugcraft:block/rag_signal_pennants","y":90},"facing=south":{"model":"jugcraft:block/rag_signal_pennants","y":180},"facing=west":{"model":"jugcraft:block/rag_signal_pennants","y":270}}}

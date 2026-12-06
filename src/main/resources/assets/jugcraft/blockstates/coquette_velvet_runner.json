@@ -1,0 +1,117 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_velvet_runner_middle"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "front": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_velvet_runner_north_end"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "back": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_velvet_runner_south_end"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_velvet_runner_middle",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "front": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_velvet_runner_north_end",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "back": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_velvet_runner_south_end",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_velvet_runner_middle",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "front": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_velvet_runner_north_end",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "back": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_velvet_runner_south_end",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_velvet_runner_middle",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "front": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_velvet_runner_north_end",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "back": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/coquette_velvet_runner_south_end",
+        "y": 270
+      }
+    }
+  ]
+}

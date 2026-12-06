@@ -44,7 +44,7 @@ public final class ApartmentRentals {
     private static ApartmentBook.Room fromPlan(BlockPos origin, WesternDistrictPlan.Room definition) {
         var b=definition.bounds();
         var lo=origin.offset(b[0],b[1],b[2]); var hi=origin.offset(b[3],b[4],b[5]);
-        return new ApartmentBook.Room(definition.id(),lo,hi,ApartmentBook.Room.cityWeeklyRent(lo,hi),true);
+        return new ApartmentBook.Room(definition.id(),lo,hi,ApartmentBook.Room.cityWeeklyRent(definition.id(),lo,hi),true);
     }
     /** Preflight the entire batch before registering any. Retries preserve every existing lease. */
     private static List<ApartmentBook.Room> pendingRooms(ServerLevel level, BlockPos origin, List<WesternDistrictPlan.Room> definitions) {
@@ -66,7 +66,10 @@ public final class ApartmentRentals {
         if (pending==null) return false;
         var wallet=data(level);
         pending.forEach(wallet.apartments::add);
-        if (!pending.isEmpty()) wallet.setDirty();
+        if (!pending.isEmpty()) {
+            wallet.apartments.pricePenthouses();
+            wallet.setDirty();
+        }
         return true;
     }
     public static boolean canRemoveRooms(ServerLevel level, BlockPos origin, List<WesternDistrictPlan.Room> definitions) {

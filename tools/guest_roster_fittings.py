@@ -38,6 +38,7 @@ SPECS.update({
     "rin_ishtar": ([47,16],"25202b 493841 735461","efcbbc","588cb2",-11,.65,"gem_mage",.98,1.00,1.015),
     "miyabi": ([13,48],"171d30 364054 656f86","edcbb9","a95055",-12,.32,"section_chief",1.,1.07,1.045),
     "nicole_demara": ([42,16],"975c7a dd92af fad2d9","eec5b5","74a479",0,1.35,"broker",1.,1.06,1.035),
+    "sumire": ([13,48],"33203e 735086 b99abd","e7bea8","e0a13d",4,1.12,"shrine_silk",1.,1.025,1.065),
 })
 PILOT_UNITS={"rei_ayanami":"00","asuka_langley":"02"}
 RACERS=("tokai_teio","agnes_tachyon","gold_ship","oguri_cap","special_week")
@@ -61,9 +62,10 @@ DYES.update({
     "rin_ishtar":("a43541","762d3a","393440","e2d9c9","a5d9dc"),
     "miyabi":("304052","d8e1e1","283140","6caaa8","bd614c"),
     "nicole_demara":("deddd4","383341","423846","96bc80","d89eb6"),
+    "sumire":("a63645","f5debf","402b46","d8a852","e8b956"),
 })
 JAW=(.94,.91,.97,.93,.95,.97,.96,.98,.92,.91,.96,.95,.95,.94,.98,.93,.95,
-     .94,.95,.92,.96,.93,.93,.96)
+     .94,.95,.92,.96,.93,.93,.96,.94)
 # Art-directed game fittings. Named entries keep a new guest from silently inheriting a mannequin.
 FITTINGS={
     "emiru":"small_medium", "lauren_chen":"small_small", "brittany_venti":"large_medium",
@@ -74,7 +76,7 @@ FITTINGS={
     **dict.fromkeys(PILOT_UNITS,"medium_medium"),
     "frieren":"small_small","rem":"medium_medium","megumin":"small_athletic",
     "zero_two":"medium_athletic","rin_ishtar":"small_medium","miyabi":"medium_athletic",
-    "nicole_demara":"large_medium"}
+    "nicole_demara":"large_medium","sumire":"large_full_thick"}
 LOOKS={g:(FITTINGS[g],sp[0],sp[1].split(),sp[2],sp[3],sp[4],sp[5]) for g,sp in SPECS.items()}
 JAW=dict(zip(SPECS,JAW))
 def smooth(x):
@@ -92,7 +94,7 @@ def hair_fit(points,g,num):
            "oguri_cap":(.90,1.20,.06),"special_week":(.90,.86,.03),"rei_ayanami":(.86,.71,.015),
            "asuka_langley":(.95,1.78,.04),"frieren":(.87,.68,.05),"rem":(.87,.49,.03),
            "megumin":(.88,.70,.02),"zero_two":(.87,1.55,.06),"rin_ishtar":(.85,.80,.04),
-           "miyabi":(.84,1.32,.05),"nicole_demara":(.90,.67,.03)}
+           "miyabi":(.84,1.32,.05),"nicole_demara":(.90,.67,.03),"sumire":(.88,1.58,.06)}
     w,length,swing=shape[g]
     p[:,0]*=w
     p[:,1]+=(length-1)*np.maximum(p[:,1]+.02,0)
@@ -167,6 +169,9 @@ def swatches(atlas,g,box):
             texture=11*np.cos((xx/w+.035*np.sin(yy/h*3))*math.tau*4)+3*np.cos(xx*1.5)
         if k in ("metal","gold","button","jewel"): texture=22*np.exp(-((yy/h-.28)/.16)**2)-3
         tex.paste(Image.fromarray(np.uint8(np.clip(shade+texture[:,:,None],0,255))),(x,y))
+    if g == "sumire":
+        x, y, w, h = rectangle("lens")
+        tex.paste(signature.fox.fur_swatch(w, h), (x, y))
     atlas.paste(tex,box[:2])
 
 def prepare_limbs(model,g):

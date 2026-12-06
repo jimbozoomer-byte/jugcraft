@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:gold_nugget",
+    "minecraft:pink_stained_glass",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "jugcraft:coquette_heart_locket",
+    "count": 1
+  }
+}

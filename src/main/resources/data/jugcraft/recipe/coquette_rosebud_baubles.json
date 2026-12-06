@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:pink_stained_glass",
+    "minecraft:rose_bush",
+    "minecraft:gold_nugget"
+  ],
+  "result": {
+    "id": "jugcraft:coquette_rosebud_baubles",
+    "count": 1
+  }
+}

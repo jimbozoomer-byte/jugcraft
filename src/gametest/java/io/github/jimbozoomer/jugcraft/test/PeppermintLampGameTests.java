@@ -1,7 +1,7 @@
 package io.github.jimbozoomer.jugcraft.test;
 
 import io.github.jimbozoomer.jugcraft.Jugcraft;
-import io.github.jimbozoomer.jugcraft.agriculture.PeppermintLamps;
+import io.github.jimbozoomer.jugcraft.agriculture.StreetLampBlock;
 import java.util.List;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
@@ -26,7 +26,7 @@ public final class PeppermintLampGameTests {
         var foot = h.absolutePos(new BlockPos(3, 2, 3));
         var player = player(h, foot);
         level.setBlockAndUpdate(foot.below(), Blocks.STONE.defaultBlockState());
-        for (String id : List.of(PeppermintLamps.LANE, PeppermintLamps.BOULEVARD)) {
+        for (String id : List.of(StreetLampBlock.LANE, StreetLampBlock.BOULEVARD, StreetLampBlock.VICTORIAN_GAS, StreetLampBlock.VICTORIAN_OPAL)) {
             var lamp = block(id);
             for (Direction facing : Direction.Plane.HORIZONTAL) {
                 player.setYRot(facing.getOpposite().toYRot());
@@ -37,7 +37,7 @@ public final class PeppermintLampGameTests {
                 for (int part = 0; part < lamp.cells().length; part++) {
                     var at = lamp.partPos(foot, facing, part);
                     var state = level.getBlockState(at);
-                    h.assertTrue(state.is(lamp) && lamp.part(state) == part && state.getValue(PeppermintLamps.FACING) == facing,
+                    h.assertTrue(state.is(lamp) && lamp.part(state) == part && state.getValue(StreetLampBlock.FACING) == facing,
                             id+" has the correct part at "+at+" when facing "+facing);
                     h.assertTrue(!state.getShape(level, at).isEmpty(), "Every reserved cell contains selectable geometry");
                     h.assertTrue(state.getLightEmission() == (part == glassPart ? 15 : 0), "Only the glass casts light");
@@ -45,7 +45,7 @@ public final class PeppermintLampGameTests {
                 h.assertTrue(level.getBlockState(foot.relative(facing.getCounterClockWise())).isAir(), "Clear ground beneath crook");
                 var hit = new BlockHitResult(Vec3.atCenterOf(glass), Direction.UP, glass, false);
                 player.gameMode.useItemOn(player, level, ItemStack.EMPTY, InteractionHand.MAIN_HAND, hit);
-                h.assertTrue(!level.getBlockState(foot).getValue(PeppermintLamps.LIT)
+                h.assertTrue(!level.getBlockState(foot).getValue(StreetLampBlock.LIT)
                         && level.getBlockState(glass).getLightEmission() == 0, "Clicking the lantern snuffs the whole post");
                 level.destroyBlock(glass, true);
                 for (int i=0; i<lamp.cells().length; i++)
@@ -64,7 +64,7 @@ public final class PeppermintLampGameTests {
         var player = player(h, foot);
         player.setYRot(0);
         var facing = Direction.NORTH;
-        for (String name : List.of(PeppermintLamps.LANE, PeppermintLamps.BOULEVARD)) {
+        for (String name : List.of(StreetLampBlock.LANE, StreetLampBlock.BOULEVARD, StreetLampBlock.VICTORIAN_GAS, StreetLampBlock.VICTORIAN_OPAL)) {
             var lamp = block(name);
             var end = lamp.partPos(foot, facing, lamp.cells().length - 1);
             level.setBlockAndUpdate(foot.below(), Blocks.STONE.defaultBlockState());
@@ -83,8 +83,8 @@ public final class PeppermintLampGameTests {
         h.succeed();
     }
 
-    private static PeppermintLamps block(String name) {
-        return (PeppermintLamps) BuiltInRegistries.BLOCK.getValue(Jugcraft.id(name));
+    private static StreetLampBlock block(String name) {
+        return (StreetLampBlock) BuiltInRegistries.BLOCK.getValue(Jugcraft.id(name));
     }
 
     private static ServerPlayer player(GameTestHelper h, BlockPos foot) {

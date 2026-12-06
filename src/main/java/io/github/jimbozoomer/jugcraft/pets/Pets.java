@@ -37,13 +37,21 @@ public final class Pets {
     public static void register() {
         PayloadTypeRegistry.serverboundPlay().register(Action.TYPE, Action.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(View.TYPE, View.CODEC);
-        ServerPlayNetworking.registerGlobalReceiver(Action.TYPE, (action, context) -> {
-            var p = context.player();
-            if (!io.github.jimbozoomer.jugcraft.concordance.RateGate.allow(p, "pet_inventory", 5)) return;
-            if(action.operation.equals("page")){try{view(p,"",Math.max(0,Integer.parseInt(action.id)));}catch(NumberFormatException ignored){}return;}
-            String message = action(p, action.id, action.operation);
-            var ids=PetRoster.get(p.level().getServer()).entries.values().stream().filter(e->p.getUUID().toString().equals(e.getStringOr("owner",""))).map(e->e.getStringOr("id","")).toList();
-            view(p, message, Math.max(0,ids.indexOf(action.id))/200*200);
+        PayloadTypeRegistry.serverboundPlay().register(Query.TYPE, Query.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(JournalSupport.TYPE, JournalSupport.CODEC);
+        PetJournal.register();
+        ServerPlayNetworking.registerGlobalReceiver(Action.TYPE, (request, context) -> {
+            var p=context.player();
+            if (!io.github.jimbozoomer.jugcraft.concordance.RateGate.allow(p,"pet_inventory",5)) return;
+            if (request.operation.equals("open")) { view(p,""); return; }
+            if (request.operation.equals("page")) {
+                try { view(p,"",Math.max(0,Integer.parseInt(request.id))); }
+                catch (NumberFormatException ignored) {}
+                return;
+            }
+            var query=new Query(0,"","ALL","ALL",0,request.id,List.of(),request.id,request.operation);
+            String result=action(p,request.id,request.operation);
+            send(p,PetJournal.snapshot(p,query,result,pageSize(p)));
         });
         CommandRegistrationCallback.EVENT.register((dispatcher, access, selection) -> dispatcher.register(
             Commands.literal("pets").executes(c -> { view(c.getSource().getPlayerOrException(), ""); return 1; })));
@@ -51,9 +59,19 @@ public final class Pets {
             var e = PetRoster.get(level.getServer()).entries.get(mob.getUUID());
             if(e!=null && e.getIntOr("generation",0)==0 && e.getStringOr("state","ACTIVE").equals("ACTIVE") && owner(mob)!=null && owner(mob).toString().equals(e.getStringOr("owner","")))mob.addTag(e.getStringOr("incarnation",""));
             if (e != null && (!e.getStringOr("state", "ACTIVE").equals("ACTIVE") || !mob.entityTags().contains(e.getStringOr("incarnation", "")))) { mob.discard(); return; }
+            if(e!=null) reconcileActiveOwner(mob,e,PetRoster.get(level.getServer()));
             LIVE.add(mob);
         } });
-        ServerEntityEvents.ENTITY_UNLOAD.register((entity, level) -> { if (entity instanceof Mob mob) { LIVE.remove(mob); PetBehaviors.detach(mob); } });
+        ServerEntityEvents.ENTITY_UNLOAD.register((entity,level)->{
+            if(entity instanceof Mob mob) {
+                if(LIVE.remove(mob)) {
+                    var roster=PetRoster.get(level.getServer());
+                    var entry=roster.entries.get(mob.getUUID());
+                    if(entry!=null) reconcileActiveOwner(mob,entry,roster);
+                }
+                PetBehaviors.detach(mob);
+            }
+        });
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> { for(var mob:LIVE)PetBehaviors.detach(mob); LIVE.clear(); PetBehaviors.reset(); });
         ServerLivingEntityEvents.ALLOW_DAMAGE.register((victim,source,amount)->{
             if(!(source.getEntity() instanceof Mob pet)||owner(pet)==null)return true;
@@ -103,7 +121,10 @@ public final class Pets {
         var entry = roster.entries.get(mob.getUUID());
         if (entry != null) {
             if (!entry.getStringOr("owner", "").equals(owner.toString())) {
-                entry.putString("owner", owner.toString()); roster.setDirty();
+                entry.remove("favorite"); entry.putString("owner", owner.toString()); roster.setDirty();
+            }
+            if (mob instanceof AbstractHorse && !entry.getBooleanOr("journal_mount",false)) {
+                entry.putBoolean("journal_mount",true); roster.setDirty();
             }
             String name = mob.getName().getString();
             if (!name.equals(entry.getStringOr("name", ""))) { entry.putString("name", name); roster.setDirty(); }
@@ -112,6 +133,7 @@ public final class Pets {
         entry = new CompoundTag(); entry.putString("id", mob.getUUID().toString()); entry.putString("owner", owner.toString());
         entry.putString("name", mob.getName().getString()); entry.putString("state", "ACTIVE"); entry.putString("mode", PetBehaviors.sitting(mob) ? "STAY" : "FOLLOW"); entry.putBoolean("own_orders",mob instanceof local.peepo.PeepoEntity);
         entry.putString("type", net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).toString());
+        if (mob instanceof AbstractHorse) entry.putBoolean("journal_mount",true);
         String incarnation = "jugcraft_pet_" + UUID.randomUUID(); mob.addTag(incarnation); entry.putString("incarnation", incarnation);
         roster.entries.put(mob.getUUID(), entry); roster.setDirty(); return entry;
     }
@@ -137,7 +159,12 @@ public final class Pets {
         UUID uuid; try { uuid = UUID.fromString(id); } catch (IllegalArgumentException e) { return "Unknown pet."; }
         var roster = PetRoster.get(p.level().getServer()); var entry = roster.entries.get(uuid);
         if (entry == null || !p.getUUID().toString().equals(entry.getStringOr("owner", ""))) return "This is not your pet.";
-        for(var world:p.level().getServer().getAllLevels())if(world.getEntity(uuid) instanceof Mob pet && !p.getUUID().equals(owner(pet))) {enroll(pet);return "Pet ownership has changed.";}
+        for(var world:p.level().getServer().getAllLevels())
+            if(world.getEntity(uuid) instanceof Mob pet && !p.getUUID().equals(owner(pet))) {
+                reconcileOwner(pet,entry,roster); return "Pet ownership has changed.";
+            }
+        if (operation.equals("unpin") || operation.equals("pin1") || operation.equals("pin2") || operation.equals("pin3"))
+            return PetJournal.pin(roster,entry,operation);
         if (MODES.contains(operation)) {
             if(entry.getBooleanOr("own_orders",false))return "This companion keeps its own Orders menu; pet levels still apply.";
             entry.putString("mode", operation); roster.setDirty();
@@ -191,6 +218,17 @@ public final class Pets {
         }
         return aquatic ? (lava ? "Find nearby lava for this lava-dwelling pet." : "Find nearby open water for this pet.") : "Find a clear, solid area for this pet.";
     }
+    private static void reconcileActiveOwner(Mob mob,CompoundTag entry,PetRoster roster) {
+        if(!entry.getStringOr("state","ACTIVE").equals("ACTIVE")) return;
+        UUID actual=owner(mob);
+        if(!entry.getStringOr("owner","").equals(actual==null?"":actual.toString()))
+            reconcileOwner(mob,entry,roster);
+    }
+    static void reconcileOwner(Mob pet,CompoundTag entry,PetRoster roster) {
+        if(owner(pet)!=null) { enroll(pet); return; }
+        // A released animal can return to the roster if it bonds with someone later.
+        entry.putString("owner",""); entry.remove("favorite"); roster.setDirty();
+    }
     public static void retired(Mob pet) {
         var roster=PetRoster.get(pet.level().getServer());
         if(roster.entries.remove(pet.getUUID())!=null)roster.setDirty();
@@ -199,30 +237,52 @@ public final class Pets {
         var roster=PetRoster.get(after.level().getServer()); var old=roster.entries.get(before.getUUID());
         if(old==null || owner(after)==null || !owner(after).toString().equals(old.getStringOr("owner","")))return;
         var next=enroll(after); next.putInt("xp",old.getIntOr("xp",0)); next.putString("mode",old.getStringOr("mode","FOLLOW"));
-        roster.entries.remove(before.getUUID()); roster.setDirty();
+        int slot=old.getIntOr("favorite",0);
+        if (slot>=1 && slot<=3) next.putInt("favorite",slot);
+        if(!before.getUUID().equals(after.getUUID())) roster.entries.remove(before.getUUID());
+        roster.setDirty();
     }
-    public static void view(ServerPlayer p, String message) { view(p,message,0); }
-    public static void view(ServerPlayer p, String message, int offset) {
-        var owned=PetRoster.get(p.level().getServer()).entries.values().stream().filter(e->p.getUUID().toString().equals(e.getStringOr("owner",""))).toList();
-        int first=Math.min(offset,Math.max(0,owned.size()-1))/200*200;
-        var rows = new ArrayList<Row>();
-        for(var e:owned.stream().skip(first).limit(200).toList()){
-            var visual=e.getCompoundOrEmpty("entity");
-            UUID id=UUID.fromString(e.getStringOr("id",""));
-            float health=e.getFloatOr("health",visual.getFloatOr("Health",-1)), maxHealth=e.getFloatOr("max_health",-1);
-            for(var world:p.level().getServer().getAllLevels())if(world.getEntity(id) instanceof Mob mob){
-                var out=TagValueOutput.createWithContext(ProblemReporter.DISCARDING,p.registryAccess());mob.saveWithoutId(out);visual=out.buildResult();
-                health=mob.getHealth();maxHealth=mob.getMaxHealth();break;
-            }
-            long left=e.getLongOr("ready",0)-p.level().getServer().overworld().getGameTime();
-            int recovery=e.getStringOr("state","").equals("KNOCKED_OUT")&&left>0?(int)((left+19)/20):0;
-            var preview=local.peepo.MobTransportCrate.preview(visual);
-            String encoded=CompoundTag.CODEC.encodeStart(com.mojang.serialization.JsonOps.INSTANCE,preview).result().map(Object::toString).orElse("{}");
-            String name=e.getStringOr("name","Pet");
-            rows.add(new Row(e.getStringOr("id",""),name.substring(0,Math.min(80,name.length())),e.getStringOr("type",""),e.getStringOr("state","ACTIVE"),e.getStringOr("mode","FOLLOW"),PetRoster.level(e),e.getIntOr("xp",0),encoded,
-                    health,maxHealth,recovery,e.getBooleanOr("own_orders",false)));
+    private static int pageSize(ServerPlayer p) {
+        return ServerPlayNetworking.canSend(p,JournalSupport.TYPE)?PAGE_SIZE:200;
+    }
+    public static void view(ServerPlayer p,String message) { send(p,viewSnapshot(p,message,0,true)); }
+    public static void view(ServerPlayer p,String message,int offset) { send(p,viewSnapshot(p,message,offset,false)); }
+
+    /** Existing open/page commands choose the layout negotiated by this player's play connection. */
+    public static Snapshot viewSnapshot(ServerPlayer p,String message,int offset,boolean opening) {
+        int size=pageSize(p);
+        String category=opening && size==PAGE_SIZE?"AUTO":"ALL";
+        return PetJournal.snapshot(p,new Query(0,"",category,"ALL",offset,"",List.of(),"",""),message,size);
+    }
+    public static Snapshot runQuery(ServerPlayer p,Query query) {
+        String message=query.operation.isEmpty()?"":action(p,query.actionId,query.operation);
+        return PetJournal.snapshot(p,query,message);
+    }
+    static void send(ServerPlayer p,Snapshot snapshot) {
+        String json=JSON.toJson(snapshot);
+        if(json.length()>100000) {
+            // Old clients request 200 portraits per page. Preserve page boundaries and actions if cosmetic data is large.
+            var rows=snapshot.pets.stream().map(Row::withoutPortrait).toList();
+            json=JSON.toJson(new Snapshot(rows,snapshot.message,snapshot.offset,snapshot.total,snapshot.requestId,
+                    snapshot.ownedTotal,snapshot.favorites,snapshot.category));
         }
-        ServerPlayNetworking.send(p,new View(JSON.toJson(new Snapshot(rows,message,first,owned.size()))));
+        ServerPlayNetworking.send(p,new View(json));
+    }
+    static Row row(ServerPlayer p,CompoundTag e,boolean mount) {
+        var visual=e.getCompoundOrEmpty("entity");
+        UUID id=UUID.fromString(e.getStringOr("id",""));
+        float health=e.getFloatOr("health",visual.getFloatOr("Health",-1)), maxHealth=e.getFloatOr("max_health",-1);
+        for(var world:p.level().getServer().getAllLevels())if(world.getEntity(id) instanceof Mob mob){
+            var out=TagValueOutput.createWithContext(ProblemReporter.DISCARDING,p.registryAccess());mob.saveWithoutId(out);visual=out.buildResult();
+            health=mob.getHealth();maxHealth=mob.getMaxHealth();break;
+        }
+        long left=e.getLongOr("ready",0)-p.level().getServer().overworld().getGameTime();
+        int recovery=e.getStringOr("state","").equals("KNOCKED_OUT")&&left>0?(int)((left+19)/20):0;
+        var preview=local.peepo.MobTransportCrate.preview(visual);
+        String encoded=CompoundTag.CODEC.encodeStart(com.mojang.serialization.JsonOps.INSTANCE,preview).result().map(Object::toString).orElse("{}");
+        if (encoded.length()>1024) encoded="{}";
+        return new Row(e.getStringOr("id",""),PetJournal.name(e),e.getStringOr("type",""),e.getStringOr("state","ACTIVE"),e.getStringOr("mode","FOLLOW"),PetRoster.level(e),e.getIntOr("xp",0),encoded,
+                health,maxHealth,recovery,e.getBooleanOr("own_orders",false),mount);
     }
     /**
      * One companion as the stable screen shows it: health is the live pet's, or how it was when stored (-1 unknown);
@@ -230,10 +290,70 @@ public final class Pets {
      * keeps its own Orders menu (its mode is not set here).
      */
     public record Row(String id, String name, String type, String state, String mode, int level, int xp, String preview,
-                      float health, float maxHealth, int recovery, boolean ownOrders) {}
+                      float health, float maxHealth, int recovery, boolean ownOrders, boolean mount) {
+        private Row withoutPortrait() {
+            var compact=new Row(id,name,type,state,mode,level,xp,"{}",health,maxHealth,recovery,ownOrders,mount);
+            if(JSON.toJson(compact).length()<=450) return compact;
+            return new Row(id,name.substring(0,Math.min(16,name.length())),type.length()<=100?type:"",
+                    state,mode,level,xp,"{}",health,maxHealth,recovery,ownOrders,mount);
+        }
+        public Row(String id,String name,String type,String state,String mode,int level,int xp,String preview,
+                   float health,float maxHealth,int recovery,boolean ownOrders) {
+            this(id,name,type,state,mode,level,xp,preview,health,maxHealth,recovery,ownOrders,PetJournal.mountType(type));
+        }
+    }
     /** Bond points per level and the most there are (PetRoster.level: 1 + xp / 120, at most 20). */
     public static final int XP_PER_LEVEL = 120, MAX_XP = 2280;
-    public record Snapshot(List<Row> pets, String message, int offset, int total) {}
+    public static final int PAGE_SIZE=24;
+    public record Favorite(int slot,String id,String name,String type,int level,boolean mount) {}
+    public record Snapshot(List<Row> pets,String message,int offset,int total,int requestId,int ownedTotal,List<Favorite> favorites,String category) {
+        public Snapshot(List<Row> pets,String message,int offset,int total) {
+            this(pets,message,offset,total,0,total,List.of(),"ALL");
+        }
+        public Snapshot {
+            pets=pets==null?List.of():List.copyOf(pets);
+            favorites=favorites==null?List.of():List.copyOf(favorites);
+            if(category==null) { category="ALL"; ownedTotal=total; }
+        }
+    }
+    public record Query(int requestId,String search,String category,String state,int offset,String locateId,List<String> speciesIds,
+                        String actionId,String operation) implements CustomPacketPayload {
+        public static final Type<Query> TYPE=new Type<>(Jugcraft.id("pet_query"));
+        public static final StreamCodec<RegistryFriendlyByteBuf,Query> CODEC=StreamCodec.ofMember(Query::write,Query::read);
+        public Query { speciesIds=List.copyOf(speciesIds); }
+        private void write(RegistryFriendlyByteBuf b) {
+            b.writeVarInt(requestId); b.writeUtf(search,80); b.writeUtf(category,8); b.writeUtf(state,12);
+            b.writeVarInt(offset); b.writeUtf(locateId,40);
+            // Entity registries are synchronized at login. VarInts keep even broad translated searches small.
+            var registry=net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE;
+            var ids=speciesIds.stream().map(net.minecraft.resources.Identifier::tryParse).filter(Objects::nonNull)
+                    .map(registry::getOptional).flatMap(Optional::stream).map(registry::getId).distinct().limit(4096).toList();
+            b.writeVarInt(ids.size());
+            for(int id:ids) b.writeVarInt(id);
+            b.writeUtf(actionId,40); b.writeUtf(operation,20);
+        }
+        private static Query read(RegistryFriendlyByteBuf b) {
+            int requestId=b.readVarInt(); String search=b.readUtf(80),category=b.readUtf(8),state=b.readUtf(12);
+            int offset=b.readVarInt(); String locate=b.readUtf(40);
+            int count=b.readVarInt();
+            if(count<0 || count>4096) throw new io.netty.handler.codec.DecoderException("Invalid species filter length");
+            var registry=net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE;
+            var types=new ArrayList<String>(count);
+            for(int i=0;i<count;i++) {
+                int id=b.readVarInt();
+                if(id<0 || id>=registry.size()) throw new io.netty.handler.codec.DecoderException("Unknown entity type");
+                types.add(registry.getKey(registry.byId(id)).toString());
+            }
+            return new Query(requestId,search,category,state,offset,locate,types,b.readUtf(40),b.readUtf(20));
+        }
+        public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+    /** Registration advertises support for the filtered journal. Version-one clients receive their original 200-row pages. */
+    public record JournalSupport() implements CustomPacketPayload {
+        public static final Type<JournalSupport> TYPE=new Type<>(Jugcraft.id("pet_journal_support"));
+        public static final StreamCodec<RegistryFriendlyByteBuf,JournalSupport> CODEC=StreamCodec.unit(new JournalSupport());
+        public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
     public record Action(String id, String operation) implements CustomPacketPayload {
         public static final Type<Action> TYPE = new Type<>(Jugcraft.id("pet_action"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Action> CODEC = StreamCodec.ofMember((v,b)->{b.writeUtf(v.id,40);b.writeUtf(v.operation,20);},b->new Action(b.readUtf(40),b.readUtf(20)));

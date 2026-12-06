@@ -36,7 +36,11 @@ final class OwnerHolidayDecor extends HouseholdBlock {
     }
     @Override public BlockState getStateForPlacement(BlockPlaceContext context) {
         Direction direction = context.getHorizontalDirection().getClockWise();
-        if (reference.equals("SlimCane")) direction = context.getHorizontalDirection().getOpposite();
+        // The supplied WEST model has its cable on the south edge (outward NORTH).
+        // An oblique wall click must hang it on the face that was actually hit.
+        if (reference.equals("StringLights") && context.getClickedFace().getAxis().isHorizontal())
+            direction = context.getClickedFace().getCounterClockWise();
+        else if (reference.equals("SlimCane")) direction = context.getHorizontalDirection().getOpposite();
         else if (reference.equals("Garland")) direction = context.getHorizontalDirection();
         BlockState state = set(defaultBlockState(), "facing", direction.getName());
         if (getStateDefinition().getProperty("face") != null) {

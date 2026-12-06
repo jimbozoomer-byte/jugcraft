@@ -21,7 +21,7 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 /**
  * Leaves of a deciduous tree (the larch, maple and aspen) that follow the seasons. They follow the server's season
  * day ({@link JugcraftSeasons#today()}) on their tree's {@link Schedule}: green, then their autumn colour
- * ({@link Foliage#GOLD}; the maple's models show reds, oranges and golds), then bare twigs until spring. Each block
+ * ({@link Foliage#GOLD}; the maple's models show reds, oranges and golds), then full winter foliage until spring. Each block
  * turns up to {@link #JITTER} days early or late, fixed by its position, so a crown turns gradually and neighbouring
  * trees differ. Leaves start in today's look: generated trees through {@link SeasonalLeavesDecorator}, leaves placed by
  * a player or grown from a sapling through {@link #onPlace}. After that they catch up on their random ticks; one that
@@ -36,7 +36,7 @@ public class SeasonalLeavesBlock extends TintedParticleLeavesBlock implements Se
 	/** At most this many touching leaves catch up with one that changed on its random tick. */
 	public static final int SPREAD = 128;
 
-	/** The leaves' look in each season. */
+	/** BARE is the existing serialized name for the full winter canopy. */
 	public enum Foliage implements StringRepresentable {
 		GREEN, GOLD, BARE;
 

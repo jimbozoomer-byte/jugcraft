@@ -3,6 +3,7 @@ package io.github.jimbozoomer.jugcraft.client;
 import com.google.gson.JsonObject;
 import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.jimbozoomer.jugcraft.Jugcraft;
+import io.github.jimbozoomer.jugcraft.town.FrontierNeighbors;
 import io.github.jimbozoomer.jugcraft.menagerie.Menagerie;
 import io.github.jimbozoomer.jugcraft.menagerie.MenagerieAnimal;
 import java.util.HashMap;
@@ -18,6 +19,8 @@ import net.minecraft.resources.Identifier;
 /** Uses owner-authored native layers; the remaining supplied Gecko animals retain their own renderer. */
 public final class RecoveredWildlifeRenderer extends MobRenderer<MenagerieAnimal, RecoveredWildlifeRenderer.State, RecoveredWildlifeModel> {
     private final String adult, baby;
+    private final String freightModel;
+    private final Identifier freightTexture;
     private final JsonObject variants;
     private final float[] sourceScale;
     private final net.minecraft.client.renderer.item.ItemModelResolver itemResolver;
@@ -60,17 +63,20 @@ public final class RecoveredWildlifeRenderer extends MobRenderer<MenagerieAnimal
             var pair = entry.getValue().getAsJsonObject();
             var type = Menagerie.TYPES.get(entry.getKey());
             if (type == null) throw new IllegalStateException("Missing wildlife registration " + entry.getKey());
-            EntityRendererRegistry.register(type, context -> new RecoveredWildlifeRenderer(context,
+            EntityRendererRegistry.register(type, context -> new RecoveredWildlifeRenderer(context, FrontierNeighbors.freightRole(entry.getKey()),
                     pair.get("adult").getAsString(), pair.get("baby").getAsString(),
                     pair.getAsJsonObject("variants"), pair.has("render")?pair.getAsJsonObject("render"):new JsonObject(),
                     Math.min(1.5F, (float)Menagerie.SPECIES.get(entry.getKey()).width() / 2)));
         });
     }
 
-    private RecoveredWildlifeRenderer(EntityRendererProvider.Context context, String adult, String baby, JsonObject variants, JsonObject render, float shadow) {
+    private RecoveredWildlifeRenderer(EntityRendererProvider.Context context, String freightRole, String adult, String baby, JsonObject variants, JsonObject render, float shadow) {
         super(context, new RecoveredWildlifeModel(adult), shadow);
         this.adult = adult; this.baby = baby;
         this.variants = variants;
+        freightModel = freightRole.isEmpty() ? null : "recovered/freight_" + freightRole;
+        freightTexture = freightRole.isEmpty() ? null : texture("entity/frontier/" + freightRole);
+        if (freightModel != null) models.put(freightModel, new RecoveredWildlifeModel(freightModel));
         itemResolver=context.getItemModelResolver();
         sourceScale=new float[]{1,1,1};
         if(render.has("scale"))for(int i=0;i<3;i++)sourceScale[i]=render.getAsJsonArray("scale").get(i).getAsFloat();
@@ -129,7 +135,7 @@ public final class RecoveredWildlifeRenderer extends MobRenderer<MenagerieAnimal
         });
         addLayer(new RenderLayer<State,RecoveredWildlifeModel>(this){
             @Override public void submit(PoseStack poses,SubmitNodeCollector collector,int light,State state,float yaw,float pitch){
-                if(state.isInvisible)return;
+                if (state.isInvisible || (state.leftHand.isEmpty() && state.rightHand.isEmpty())) return;
                 getParentModel().setupAnim(state);
                 for(boolean left:new boolean[]{false,true}){
                     var item=left?state.leftHand:state.rightHand;if(item.isEmpty())continue;
@@ -180,6 +186,10 @@ public final class RecoveredWildlifeRenderer extends MobRenderer<MenagerieAnimal
         state.model = pair.get("model").getAsString();
         state.texture = texture(state.skin);
         state.skinLayers=pair.has("layers")?pair.getAsJsonArray("layers"):new com.google.gson.JsonArray();
+        if (freightModel != null && FrontierNeighbors.hasFreightUniform(entity)) {
+            state.model = freightModel;
+            state.texture = freightTexture;
+        }
         String dye = pair.get("dye").getAsString();
         state.dye = dye.isEmpty() ? null : texture(dye);
         state.sitting = entity.sitting(); state.saddled = entity.saddled(); state.chested = entity.chested();

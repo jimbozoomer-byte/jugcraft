@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:string",
+    "jugcraft:cavern_pearl",
+    "minecraft:pink_wool"
+  ],
+  "result": {
+    "id": "jugcraft:coquette_pearl_swag",
+    "count": 1
+  }
+}

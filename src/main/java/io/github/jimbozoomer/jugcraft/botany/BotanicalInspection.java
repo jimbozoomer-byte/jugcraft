@@ -2,6 +2,7 @@ package io.github.jimbozoomer.jugcraft.botany;
 import io.github.jimbozoomer.jugcraft.Jugcraft;
 import io.github.jimbozoomer.jugcraft.concordance.Authority;
 import java.util.*;
+import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.*;
 import net.fabricmc.fabric.api.networking.v1.*;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
@@ -23,11 +24,44 @@ import net.minecraft.world.level.block.entity.*;
 /** Private Spectator hints: loaded inventories, permission checks and bounded inspection budgets. */
 public final class BotanicalInspection {
     private static final Map<ServerPlayer,Scan> SCANS=new WeakHashMap<>();
-    private static final class Scan {int cursor;Identifier dimension;Item main,off;BlockPos origin;final Set<BlockPos> blocks=new LinkedHashSet<>();}
+    private static final class Scan {
+        int cursor;
+        Identifier dimension;
+        Item main,off;
+        BlockPos origin;
+        final Set<BlockPos> blocks=new LinkedHashSet<>();
+        Marks lastSent;
+
+        CustomPacketPayload update(Identifier dimension, Set<BlockPos> visible, boolean canRepeat) {
+            if (canRepeat && lastSent != null && lastSent.dimension().equals(dimension)
+                    && sameOrder(lastSent.blocks(), visible)) {
+                // Empty overlays have nothing to keep alive. Visible marks keep their five-tick refresh cadence.
+                return visible.isEmpty() ? null : Repeat.INSTANCE;
+            }
+            var full = new Marks(dimension, List.copyOf(visible));
+            lastSent = canRepeat ? full : null;
+            return full;
+        }
+
+        private static boolean sameOrder(List<BlockPos> previous, Set<BlockPos> visible) {
+            if (previous.size() != visible.size()) return false;
+            int index = 0;
+            for (var at : visible) {
+                if (!at.equals(previous.get(index++))) return false;
+            }
+            return true;
+        }
+    }
     static void register(){
         PayloadTypeRegistry.clientboundPlay().register(Marks.TYPE,Marks.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(Repeat.TYPE,Repeat.CODEC);
         ServerLifecycleEvents.SERVER_STOPPED.register(s->SCANS.clear());
         ServerPlayConnectionEvents.DISCONNECT.register((h,s)->SCANS.remove(h.getPlayer()));
+        ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, player, alive) -> {
+            // Entity equality uses the numeric ID, which may survive replacement on the same connection.
+            var retained = SCANS.get(oldPlayer);
+            if (retained != null) retained.lastSent = null;
+        });
         ServerTickEvents.END_SERVER_TICK.register(s->{for(var p:s.getPlayerList().getPlayers())if(p.tickCount%5==0)tick(p);});
     }
     private static boolean matches(ServerPlayer p,ItemStack stack){return !stack.isEmpty()&&(stack.is(p.getMainHandItem().getItem())||stack.is(p.getOffhandItem().getItem()));}
@@ -57,12 +91,21 @@ public final class BotanicalInspection {
             else if(entity instanceof AbstractMinecartContainer cart&&cart.getContainerLootTable()==null){for(int i=0;i<Math.min(128,cart.getContainerSize());i++)if(matches(p,cart.getItem(i))){match=true;break;}}
             if(match)visible.add(entity.blockPosition());
         }
-        send(p,List.copyOf(visible));
+        var update = scan.update(dimension, visible, ServerPlayNetworking.canSend(p, Repeat.TYPE));
+        if (update != null) ServerPlayNetworking.send(p, update);
     }
     private static void send(ServerPlayer p,List<BlockPos> blocks){ServerPlayNetworking.send(p,new Marks(p.level().dimension().identifier(),blocks));}
     public record Marks(Identifier dimension,List<BlockPos> blocks) implements CustomPacketPayload {
         public static final Type<Marks> TYPE=new Type<>(Jugcraft.id("botanical_spectator_marks"));
         public static final StreamCodec<RegistryFriendlyByteBuf,Marks> CODEC=StreamCodec.composite(Identifier.STREAM_CODEC,Marks::dimension,BlockPos.STREAM_CODEC.apply(ByteBufCodecs.list(128)),Marks::blocks,Marks::new);
         @Override public Type<? extends CustomPacketPayload> type(){return TYPE;}
+    }
+
+    /** Replays the last full finder update on this ordered play connection. */
+    public record Repeat() implements CustomPacketPayload {
+        public static final Type<Repeat> TYPE = new Type<>(Jugcraft.id("finder_repeat"));
+        static final Repeat INSTANCE = new Repeat();
+        static final StreamCodec<RegistryFriendlyByteBuf, Repeat> CODEC = StreamCodec.unit(INSTANCE);
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 }

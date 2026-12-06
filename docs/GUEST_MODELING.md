@@ -21,3 +21,5 @@ python -B -m unittest discover -s scripts/tests -p "test_guest*.py"
 6. Follow the checkout's release instructions. The live restart needs owner confirmation and a full 30-second player warning.
 
 The client loads `src/main/resources/assets/jugcraft/town_models/guests/<id>.json` and `textures/entity/town_guests/guest_<id>.png` under the same assets directory. The 64² fallback and seasonal variants live in `textures/entity/townsfolk/`. For the registration history and older fallback work, see the [guest appearance audit](audits/jze-guest-appearances.md).
+
+Sumire uses the kit's large_full_thick fit and hair donors 13 and 48. Her split skirt follows separate leg pivots, and each of the nine tails has a textured ivory tip. Use tools/guest_fox_goddess.py as the worked example and review/sumire/README.md in the local kit for the Blender source, Blockbench model and four Minecraft views.

@@ -1,0 +1,1 @@
+{"type":"minecraft:block","pools":[{"rolls":1,"condition":{"type":"minecraft:survives_explosion"},"entries":[{"type":"minecraft:item","name":"jugcraft:cranberry_bead_chain"}]}],"random_sequence":"jugcraft:blocks/cranberry_bead_chain"}

@@ -72,6 +72,7 @@ public class Townsfolk extends PathfinderMob {
 	private int listeningUntil;
 	private TownRoutine.@Nullable Places places;
 	private @Nullable BlockPos placesOrigin;
+    private boolean gatheringMoved;
 	private int placesTick = -1;
 	/** Where they rest tonight, having given up on reaching their bed (cleared at dawn). */
 	private @Nullable BlockPos nightRest;
@@ -283,8 +284,15 @@ public class Townsfolk extends PathfinderMob {
 		if (origin == null || relative == null) {
 			return places = null;
 		}
-		if (places == null || !origin.equals(placesOrigin)) {
+        boolean moved = "fountain".equals(relative.gathering()) && DeepsteadSquareLift.fountainMoved(level);
+		if (places == null || !origin.equals(placesOrigin) || moved != gatheringMoved) {
+            if (moved && relative.evening()!=null && relative.eveningLook()!=null) {
+                var seat=relative.evening();
+                relative=new TownRoutine.Places(relative.job(),relative.gathering(),relative.work(),relative.workLook(),
+                    new BlockPos(seat.getX(),seat.getY(),Math.min(112,seat.getZ()+4)), relative.eveningLook().south(4));
+            }
 			places = relative.offset(origin);
+            gatheringMoved=moved;
 			placesOrigin = origin;
 		}
 		return places;
@@ -347,7 +355,7 @@ public class Townsfolk extends PathfinderMob {
 
 	/** How far from their place a role wanders. */
 	public int range() {
-        if(civicPost!=0) return isGuard()?2:role.equals("apartment_manager")?0:1;
+        if(civicPost!=0) return isGuard()?2:(role.equals("apartment_manager") || role.equals("park_mime"))?0:1;
 		if (guest != null && level() instanceof ServerLevel server
 				&& io.github.jimbozoomer.jugcraft.town.guests.GuestActivity.anchor(server, this) != null) {
 			return io.github.jimbozoomer.jugcraft.town.guests.GuestActivity.RANGE;
@@ -449,6 +457,18 @@ public class Townsfolk extends PathfinderMob {
         }
         listener = player;
 		listeningUntil = tickCount + 80;
+        if (civicPost == 24 && role.equals("shopkeeper") && player.isShiftKeyDown()) {
+            WesternTrade.browse(server,this);
+            return InteractionResult.SUCCESS;
+        }
+        if (role.equals("western_business") && civicPost >= 25 && civicPost <= 29) {
+            WesternTrade.browse(server,this);
+            return InteractionResult.SUCCESS;
+        }
+        if (role.equals("park_mime") && civicPost != 0) {
+            server.sendOverlayMessage(Component.translatable("message.jugcraft.park_mime.greeting"));
+            return InteractionResult.SUCCESS;
+        }
         if(role.equals("apartment_manager") && civicPost!=0) {
             ApartmentCommands.desk(server,1);
             return InteractionResult.SUCCESS;

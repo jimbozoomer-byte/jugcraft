@@ -2,6 +2,7 @@ package io.github.jimbozoomer.jugcraft.agriculture;
 
 import io.github.jimbozoomer.jugcraft.Jugcraft;
 import io.github.jimbozoomer.jugcraft.config.JugcraftConfig;
+import io.github.jimbozoomer.jugcraft.world.SurfaceHostiles;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -76,7 +77,7 @@ public final class Werewolves {
 				if (total >= LEVEL_CAP) {
 					return;
 				}
-				if (!player.isSpectator() && level.getRandom().nextFloat() < SPAWN_CHANCE) {
+				if (player.isAlive() && !player.isSpectator() && !player.isCreative() && level.getRandom().nextFloat() < SPAWN_CHANCE) {
 					total += trySpawn(level, player.blockPosition(), level.getRandom());
 				}
 			}
@@ -90,7 +91,8 @@ public final class Werewolves {
 
 	/** Whether werewolves may come out now: a full-moon night, mobs spawning, and not peaceful. */
 	public static boolean canHaunt(ServerLevel level) {
-		return fullMoon(level) && level.getGameRules().get(GameRules.SPAWN_MOBS) && level.getDifficulty() != Difficulty.PEACEFUL;
+		return fullMoon(level) && level.getGameRules().get(GameRules.SPAWN_MOBS)
+				&& level.getGameRules().get(GameRules.SPAWN_MONSTERS) && level.getDifficulty() != Difficulty.PEACEFUL;
 	}
 
 	/** Tries to bring a werewolf out of the woods around {@code near}; returns how many came (0 or 1). */
@@ -102,7 +104,8 @@ public final class Werewolves {
 		int distance = MIN_DISTANCE + random.nextInt(MAX_DISTANCE - MIN_DISTANCE + 1);
 		BlockPos spot = ground(level, near.getX() + (int) Math.round(Math.cos(angle) * distance),
 				near.getZ() + (int) Math.round(Math.sin(angle) * distance));
-		if (spot == null || wardNear(level, spot)) {
+		if (spot == null || near.distSqr(spot) > SurfaceHostiles.PLAYER_RADIUS * SurfaceHostiles.PLAYER_RADIUS
+				|| !SurfaceHostiles.allows(level, spot, JugcraftAgriculture.WEREWOLF) || wardNear(level, spot)) {
 			return 0;
 		}
 		Werewolf werewolf = JugcraftAgriculture.WEREWOLF.create(level, EntitySpawnReason.NATURAL);

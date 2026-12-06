@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"building","fabric:load_conditions":[{"condition":"jugcraft:feature_enabled","feature":"agriculture"}],"pattern":[" S","SC"," S"],"key":{"S":"minecraft:sugar","C":"jugcraft:gingerbread_cookie"},"result":{"id":"jugcraft:piped_icing_corner","count":4}}

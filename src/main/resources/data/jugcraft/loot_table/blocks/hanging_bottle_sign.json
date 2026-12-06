@@ -1,0 +1,1 @@
+{"type":"minecraft:block","pools":[{"rolls":1,"condition":{"type":"minecraft:survives_explosion"},"entries":[{"type":"minecraft:item","name":"jugcraft:hanging_bottle_sign"}]}],"random_sequence":"jugcraft:blocks/hanging_bottle_sign"}

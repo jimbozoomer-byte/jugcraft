@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "pattern": [
+    "RGR",
+    "CCC"
+  ],
+  "key": {
+    "C": "minecraft:calcite",
+    "R": "minecraft:pink_dye",
+    "G": "minecraft:gold_nugget"
+  },
+  "result": {
+    "id": "jugcraft:cottage_ribbon_frieze",
+    "count": 6
+  }
+}

@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"building","fabric:load_conditions":[{"condition":"jugcraft:feature_enabled","feature":"town"}],"pattern":[" I ","PCP","TIT"],"key":{"I":"minecraft:iron_ingot","P":"jugcraft:riveted_iron_plating","C":"jugcraft:goblin_salvage_crawler","T":"minecraft:iron_chain"},"result":{"id":"jugcraft:goblin_heavy_recovery_crawler","count":1}}

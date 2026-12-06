@@ -219,6 +219,11 @@
     "jugcraft:forbidden_fungyss_slab",
     "jugcraft:forbidden_aurum_slab",
     "jugcraft:forbidden_edelwood_slab",
-    "jugcraft:wilds_painted_acacia_slab"
+    "jugcraft:wilds_painted_acacia_slab",
+    "jugcraft:chocolate_roof_slab",
+    {
+      "id": "jugcraft:cottage_cranberry_slab",
+      "required": false
+    }
   ]
 }

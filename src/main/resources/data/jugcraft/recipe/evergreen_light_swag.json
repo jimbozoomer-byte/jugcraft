@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"building","fabric:load_conditions":[{"condition":"jugcraft:feature_enabled","feature":"agriculture"}],"pattern":["T T","LGL"," B "],"key":{"L":"minecraft:spruce_leaves","T":"minecraft:string","G":"minecraft:glowstone_dust","B":"minecraft:sweet_berries"},"result":{"id":"jugcraft:evergreen_light_swag","count":3}}

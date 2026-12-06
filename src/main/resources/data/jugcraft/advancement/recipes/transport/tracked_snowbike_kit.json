@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_engine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:furnace_minecart"
+          }
+        ]
+      }
+    },
+    "has_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipes": [
+          "jugcraft:tracked_snowbike_kit"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_engine",
+      "has_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "jugcraft:tracked_snowbike_kit"
+    ]
+  }
+}

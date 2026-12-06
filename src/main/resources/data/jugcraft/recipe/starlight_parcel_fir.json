@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"building","fabric:load_conditions":[{"condition":"jugcraft:feature_enabled","feature":"agriculture"}],"pattern":[" S ","LGL","PRP"],"key":{"L":"minecraft:spruce_leaves","S":"minecraft:gold_ingot","G":"minecraft:glowstone_dust","P":"minecraft:paper","R":"minecraft:red_wool"},"result":{"id":"jugcraft:starlight_parcel_fir","count":1}}

@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"building","fabric:load_conditions":[{"condition":"jugcraft:feature_enabled","feature":"agriculture"}],"pattern":["T ","NC","C "],"key":{"T":"minecraft:white_candle","N":"minecraft:gold_nugget","C":"minecraft:copper_ingot"},"result":{"id":"jugcraft:copper_chamberstick","count":1}}

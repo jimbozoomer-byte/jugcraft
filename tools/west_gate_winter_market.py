@@ -94,8 +94,11 @@ def market():
             p(2,1,3,"barrel",facing="up")
             p(2,2,3,"jugcraft:turkey_pull_toy",facing=facing)
         p(3,3,0,"jugcraft:holidayworks_wreath_wall_deco_1",facing=facing)
+        # StringLights saves the clockwise direction of the person looking at the wall.
+        # Its unrotated model is north-facing, but the corresponding saved value is west.
+        string_facing = "north" if outward < 0 else "south"
         for u in (1,3,5):
-            p(u,3,3,"jugcraft:holidayworks_yellow_string_lights",facing=facing,twinkle="false")
+            p(u,3,3,"jugcraft:holidayworks_yellow_string_lights",facing=string_facing,twinkle="false")
     stall(6,4,-1,"green","winter_wrapping_counter")
     stall(16,10,1,"red","winter_bakery_counter")
     stall(6,14,-1,"blue","winter_toy_counter")

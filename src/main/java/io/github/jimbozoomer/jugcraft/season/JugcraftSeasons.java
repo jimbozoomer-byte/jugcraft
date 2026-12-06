@@ -34,10 +34,13 @@ public final class JugcraftSeasons {
 	public static final TagKey<Biome> HAS_WINTER_SNOW = TagKey.create(Registries.BIOME, Jugcraft.id("has_winter_snow"));
 	/** Ticks between date checks: one minute. */
 	public static final int CHECK_TICKS = 1200;
+	private static final SeasonCalendar.Window GRINCH_VISIT =
+			new SeasonCalendar.Window(MonthDay.of(12, 1), MonthDay.of(1, 15));
 
 	private static volatile SeasonCalendar.Settings settings = SeasonCalendar.Settings.DEFAULT;
 	private static int lastDay = -1;
 	private static boolean lastSnowing;
+	private static boolean lastGlobalWinter;
     private static boolean lastHarvestCostumes;
 	private static List<SeasonCalendar.Event> lastEvents = List.of();
 	private static int ticks;
@@ -110,6 +113,11 @@ public final class JugcraftSeasons {
 		return settings.eventsOn(date()).contains(event);
 	}
 
+	/** The Grinch follows the server's calendar and date preview, across the turn of each year. */
+	public static boolean grinchActive() {
+		return GRINCH_VISIT.contains(settings.effectiveDate(date()));
+	}
+
     /** One-day Thanksgiving raid truce, evaluated on the authoritative configured server calendar. */
     public static boolean harvestCostumes(){
         return io.github.jimbozoomer.jugcraft.agriculture.HarvestFestival.costumesOn(settings.effectiveDate(date()));
@@ -140,7 +148,7 @@ public final class JugcraftSeasons {
 	}
 
 	private static SeasonPayload payload() {
-		return new SeasonPayload(today(), SeasonState.serverSnowing(),harvestCostumes());
+		return new SeasonPayload(today(), SeasonState.serverSnowing(), harvestCostumes(), SeasonState.serverGlobalWinter());
 	}
 
 	/** Recomputes the day, snow and events; tells players what changed and announces events that began. */
@@ -148,10 +156,11 @@ public final class JugcraftSeasons {
 		LocalDate date = date();
 		int day = settings.dayOn(date);
 		boolean snowing = settings.snowOn(date);
-		SeasonState.setServerSnowing(snowing);
+		boolean globalWinter = settings.globalWinterOn(date);
+		SeasonState.setServerWeather(snowing, globalWinter);
 		List<SeasonCalendar.Event> events = settings.eventsOn(date);
-		if (day != lastDay || snowing != lastSnowing || harvestCostumes()!=lastHarvestCostumes) {
-			SeasonPayload payload = new SeasonPayload(day, snowing,harvestCostumes());
+		if (day != lastDay || snowing != lastSnowing || globalWinter != lastGlobalWinter || harvestCostumes()!=lastHarvestCostumes) {
+			SeasonPayload payload = new SeasonPayload(day, snowing, harvestCostumes(), globalWinter);
 			for (ServerPlayer player : PlayerLookup.all(server)) {
 				if (ServerPlayNetworking.canSend(player, SeasonPayload.TYPE)) {
 					ServerPlayNetworking.send(player, payload);
@@ -164,6 +173,7 @@ public final class JugcraftSeasons {
 		}
 		lastDay = day;
 		lastSnowing = snowing;
+		lastGlobalWinter = globalWinter;
         lastHarvestCostumes=harvestCostumes();
 		lastEvents = events;
 	}

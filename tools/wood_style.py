@@ -16,7 +16,7 @@ second set's western red cedar. Each is drawn here, by code from fixed seeds, in
   in a different place on each board;
 - leaves: vanilla's fine speckle of one- and two-pixel leaves in four tones, with see-through gaps (dark under
   them, so fast graphics show dense foliage); needles darker with short slanting strokes; blossom over a little green;
-  bare: twigs only.
+  winter: the same full canopy in a winter palette.
 
 No Mojang or other texture is read, traced or recoloured: vanilla is followed for its manner only, as the owner's
 paintings follow it. Saplings and everything else keep their own textures. Called last from
@@ -179,9 +179,11 @@ LEAF_OPTIONS = {"yew_needles": {"gap_threshold": 0.15}, "bald_cypress_needles": 
 # bark, which is the spice, so it takes the spice's colour, not one of the owner's paintings; its bark is the smooth
 # grey-brown a cinnamon tree's is.
 LOGS = {"cinnamon": ("b8743a", (pal("3a302a", "4e433b", "62564c", "776a5e", "8c7e70"), "plated"))}
-# Bare deciduous leaves (twigs in the bark's colour), and the chestnut's fruit.
-BARE = {"larch_needles_bare": "larch", "maple_leaves_bare": "maple", "aspen_leaves_bare": "aspen",
-        "willow_leaves_bare": "willow", "bald_cypress_needles_bare": "bald_cypress"}
+# Winter shades use the summer silhouettes. The saved state and resource IDs still use "bare".
+WINTER_COLOURS = {"larch_needles": "687c40", "maple_leaves": "ad4034", "aspen_leaves": "548937",
+                  "willow_leaves": "658649", "bald_cypress_needles": "658268",
+                  "rowan_leaves": "ae6c31", "elder_leaves": "577b5b", "hawthorn_leaves": "597e4c",
+                  "persimmon_leaves": "a14b34", "walnut_leaves": "6f8242"}
 LEAF_GREEN = pal("1f3b16", "2b501d", "3a6826", "4c8231", "659c40", "86b85a")
 BUR = pal("5a7a20", "7c9c2c", "a2bc3e", "d0d86a")
 BUR_DRY = pal("6a4e22", "8c6a30", "b08a44", "d2b064")
@@ -484,31 +486,15 @@ def paint_leaves(p, kind, seed, *, gap_threshold=None, edge_green=None, under_ga
     return c.img
 
 
-def bare(name, seed):
-    """Bare twigs in the bark's colour, crossing and branching, the rest open."""
-    if name == "bald_cypress_needles_bare":
-        return cypress_bare(seed)
-    p = BARK[BARE[name]][0]
-    rng = random.Random(seed)
-    c = Canvas()
-    for y in range(16):
-        for x in range(16):
-            c.img.putpixel((x, y), p[0] + (0,))
-    for _ in range(4):
-        x, y = rng.uniform(0, 16), rng.uniform(0, 16)
-        angle = rng.uniform(0, 2 * math.pi)
-        for i in range(14):
-            c.px(x % 16, y % 16, p[1 if i % 3 else 2])
-            if i % 5 == 4:
-                bx, by, ba = x, y, angle + rng.choice((-0.9, 0.9))
-                for j in range(4):
-                    c.px(bx % 16, by % 16, p[2])
-                    bx += math.cos(ba)
-                    by += math.sin(ba)
-            x += math.cos(angle)
-            y += math.sin(angle)
-            angle += rng.uniform(-0.3, 0.3)
-    return c.img
+def winter_leaves(name, summer, palette):
+    """Use the same leaf and needle pixels in every season, including the colour under cutout gaps."""
+    shades = dict(zip(palette, ramp(rgb(WINTER_COLOURS[name]))))
+    winter = summer.copy()
+    for y in range(summer.height):
+        for x in range(summer.width):
+            pixel = summer.getpixel((x, y))
+            winter.putpixel((x, y), (*shades[pixel[:3]], pixel[3]))
+    return winter
 
 
 def cypress_bare(seed, palette=None):
@@ -587,8 +573,9 @@ def wood_textures():
         # The new cypress keeps exactly the same needle arrangement through its colour change.
         seed = 800 + list(LEAVES).index("bald_cypress_needles") if name.startswith("bald_cypress_needles") else 800 + index
         out[("block", name)] = leaves(name, seed)
-    for index, name in enumerate(BARE):
-        out[("block", name)] = bare(name, 840 + index)
+    for name, (palette, _) in LEAVES.items():
+        if name in WINTER_COLOURS:
+            out["block", name + "_bare"] = winter_leaves(name, out["block", name], palette)
     from tree_roster_textures import textures as roster_textures
     out.update(roster_textures(out))
     from seasonal_fruit_textures import textures as seasonal_fruit_textures

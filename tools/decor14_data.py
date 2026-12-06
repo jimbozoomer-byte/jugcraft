@@ -135,7 +135,10 @@ def texels(lo, hi):
 def layout(name):
     """The outfit's pieces with every box given its place on the texture (u, v and its texel sizes w, h, d), packed
     in rows 128 texels wide, and the texture's size (128 wide, as tall as it needs, a power of two)."""
-    pieces = GEOMETRY[name]()
+    return layout_pieces(GEOMETRY[name]())
+
+
+def layout_pieces(pieces):
     x = y = row = 0
     for p in pieces:
         for bx in p["boxes"]:
@@ -163,6 +166,8 @@ def costume_json():
         if OUTFITS[name].get("glow"):
             entry["glow"] = rid(f"textures/entity/costume/{name}_glow.png")
         out[name] = entry
+    import winter_costumes
+    out.update({key: winter_costumes.outfit(key)[0] for key in list(winter_costumes.COSTUMES) + sorted(winter_costumes.DETAILS)})
     return out
 
 
@@ -195,6 +200,11 @@ def assets(root, write, lang):
         # Keep the item's equipment asset ID, but omit its file: the missing-asset fallback has no layers.
         # Minecraft rejects an empty layer map. CostumeLayer draws the outfit, as WornModelLayer draws 3D armor.
         (root / "equipment" / f"{name}.json").unlink(missing_ok=True)
+    import winter_wardrobe, winter_costumes
+    winter_wardrobe.assets(root)
+    winter_costumes.assets(root)
+    for key,(display,_,_) in winter_wardrobe.STOCK.items():
+        lang[f"item.{MOD}.{key}"] = display
     write(root / "costumes.json", costume_json())
 
     chest = COSTUME_TRUNK["block"]
@@ -219,6 +229,10 @@ def loot(out, write):
 def tags(tags):
     tags.add("block", "minecraft:mineable/axe", rid(COSTUME_TRUNK["block"]))
     for name in OUTFITS:
+        tags.add("item", COSTUME_TAG, rid(name))
+        tags.add("item", COSTUME_HAT_TAG, rid(name))
+    from winter_wardrobe import COSTUMES
+    for name in COSTUMES:
         tags.add("item", COSTUME_TAG, rid(name))
         tags.add("item", COSTUME_HAT_TAG, rid(name))
     # Costume disguises: which costumes fool which monsters (Disguises.java).

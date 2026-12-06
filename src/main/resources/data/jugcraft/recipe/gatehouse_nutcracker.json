@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"building","fabric:load_conditions":[{"condition":"jugcraft:feature_enabled","feature":"agriculture"}],"pattern":[" B ","GRG","WSW"],"key":{"W":"minecraft:spruce_planks","B":"minecraft:black_wool","G":"minecraft:gold_nugget","R":"minecraft:red_wool","S":"minecraft:stick"},"result":{"id":"jugcraft:gatehouse_nutcracker","count":1}}

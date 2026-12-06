@@ -158,6 +158,27 @@ public class TownsfolkModel extends HumanoidModel<TownsfolkRenderer.State> {
 				leftArm.y += SLIM_SHIFT;
 			}
 		}
+		if (state.skin.equals("park_mime") && state.walkAnimationSpeed < 0.15F) {
+			// Feel for the glass, haul an invisible rope, then bow to the audience.
+			float beat = (state.ageInTicks + state.phase * 20.0F) % 240.0F;
+			float sway = Mth.sin(beat * 0.12F);
+			if (beat < 90) {
+				pose(rightArm, 1, -1.55F + sway * .22F, -.4F + sway * .18F, -.12F);
+				pose(leftArm, 1, -1.4F - sway * .2F, .4F + sway * .18F, .12F);
+				head.yRot = sway * .25F;
+			} else if (beat < 188) {
+				body.zRot = sway * .12F;
+				pose(rightArm, 1, -1.03F + sway * .61F, -.32F, -.05F);
+				pose(leftArm, 1, -1.03F - sway * .61F, .32F, .05F);
+			} else {
+				float bow = Mth.sin((beat - 188) * (float) Math.PI / 52);
+				body.xRot = bow * .58F;
+				head.xRot = bow * .48F;
+				pose(rightArm, 1, -bow * .45F, -.4F, -bow * .45F);
+				pose(leftArm, 1, bow * .25F, .3F, bow * .18F);
+			}
+			return;
+		}
 		if (state.activity == TownRoutine.Activity.NONE) {
 			return;
 		}

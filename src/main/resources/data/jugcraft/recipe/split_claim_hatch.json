@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"building","fabric:load_conditions":[{"condition":"jugcraft:feature_enabled","feature":"town"}],"pattern":["PPP","TIT"],"key":{"P":"#minecraft:planks","T":"minecraft:spruce_trapdoor","I":"minecraft:iron_nugget"},"result":{"id":"jugcraft:split_claim_hatch","count":1}}

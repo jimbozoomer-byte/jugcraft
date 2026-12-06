@@ -1,0 +1,1 @@
+{"type":"minecraft:block","pools":[{"rolls":1,"condition":{"type":"minecraft:survives_explosion"},"entries":[{"type":"minecraft:item","name":"jugcraft:iced_gingerbread_plate"}]}],"random_sequence":"jugcraft:blocks/iced_gingerbread_plate"}

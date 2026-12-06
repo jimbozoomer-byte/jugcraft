@@ -1,0 +1,15 @@
+{
+  "name": "jugcraft:goblin_freight_yard",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "jugcraft:frontier/goblin_scrapwater_port_v3",
+        "projection": "rigid",
+        "processors": "minecraft:empty"
+      }
+    }
+  ]
+}

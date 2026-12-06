@@ -43,6 +43,7 @@ public final class WinterTrimmings {
     private WinterTrimmings() {}
 
     public static void register() {
+        FrostedWindows.register();
         register("wind_carved_snowdrift", Blocks.SNOW_BLOCK, p -> new Snowbank(p, DRIFT));
         register("shovelled_snow_pile", Blocks.SNOW_BLOCK, p -> new Snowbank(p, PILE));
         register("eave_icicle_fringe", Blocks.PACKED_ICE,
