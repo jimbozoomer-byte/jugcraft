@@ -63,13 +63,13 @@ ITEMS = {
 # Dishes, in the menu's form (tools/menu.py DISHES): food [hunger, saturation modifier], kind and the model each sets down
 # as (tools/menu_data.py templates).
 DISHES = {
-    "cooked_rice": {"display": "Cooked Rice", "food": [6, 0.5], "kind": "stew", "model": ["bowl", {"heap": 2}]},
-    "fried_rice": {"display": "Fried Rice", "food": [10, 0.7], "kind": "stew", "model": ["bowl", {"heap": 2}]},
+    "cooked_rice": {"display": "Cooked Rice", "food": [6, 0.5], "kind": "stew", "model": ["bowl"]},
+    "fried_rice": {"display": "Fried Rice", "food": [10, 0.7], "kind": "stew", "model": ["bowl"]},
     "mushroom_rice": {"display": "Mushroom Rice", "food": [9, 0.6], "kind": "stew", "model": ["plate"]},
-    "salmon_roll": {"display": "Salmon Roll", "food": [5, 0.6], "kind": "meal", "model": ["flat"]},
-    "cod_roll": {"display": "Cod Roll", "food": [4, 0.6], "kind": "meal", "model": ["flat"]},
-    "kelp_roll": {"display": "Kelp Roll", "food": [12, 0.6], "kind": "meal", "model": ["flat"]},
-    "kelp_roll_slice": {"display": "Kelp Roll Slice", "food": [3, 0.6], "kind": "meal", "model": ["flat"]},
+    "salmon_roll": {"display": "Salmon Roll", "food": [5, 0.6], "kind": "meal", "model": ["plate"]},
+    "cod_roll": {"display": "Cod Roll", "food": [4, 0.6], "kind": "meal", "model": ["plate"]},
+    "kelp_roll": {"display": "Kelp Roll", "food": [12, 0.6], "kind": "meal", "model": ["plate"]},
+    "kelp_roll_slice": {"display": "Kelp Roll Slice", "food": [3, 0.6], "kind": "meal", "model": ["plate"]},
 }
 for _name, _info in DISHES.items():
     _entry = {"display": _info["display"], "food": list(_info["food"]), "tags": ["c:foods"]}

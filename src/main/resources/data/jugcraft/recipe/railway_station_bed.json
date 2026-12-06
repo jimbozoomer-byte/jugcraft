@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "ingredients": [
+    "minecraft:rail",
+    "minecraft:stone_bricks",
+    "minecraft:redstone",
+    "minecraft:clock"
+  ],
+  "result": {
+    "id": "jugcraft:railway_station_bed",
+    "count": 1
+  }
+}

@@ -1,0 +1,420 @@
+{
+  "variants": {
+    "piece=0,facing=north": {
+      "model": "jugcraft:block/sweeping_rail_0",
+      "y": 0
+    },
+    "piece=0,facing=east": {
+      "model": "jugcraft:block/sweeping_rail_0",
+      "y": 90
+    },
+    "piece=0,facing=south": {
+      "model": "jugcraft:block/sweeping_rail_0",
+      "y": 180
+    },
+    "piece=0,facing=west": {
+      "model": "jugcraft:block/sweeping_rail_0",
+      "y": 270
+    },
+    "piece=1,facing=north": {
+      "model": "jugcraft:block/sweeping_rail_1",
+      "y": 0
+    },
+    "piece=1,facing=east": {
+      "model": "jugcraft:block/sweeping_rail_1",
+      "y": 90
+    },
+    "piece=1,facing=south": {
+      "model": "jugcraft:block/sweeping_rail_1",
+      "y": 180
+    },
+    "piece=1,facing=west": {
+      "model": "jugcraft:block/sweeping_rail_1",
+      "y": 270
+    },
+    "piece=2,facing=north": {
+      "model": "jugcraft:block/sweeping_rail_2",
+      "y": 0
+    },
+    "piece=2,facing=east": {
+      "model": "jugcraft:block/sweeping_rail_2",
+      "y": 90
+    },
+    "piece=2,facing=south": {
+      "model": "jugcraft:block/sweeping_rail_2",
+      "y": 180
+    },
+    "piece=2,facing=west": {
+      "model": "jugcraft:block/sweeping_rail_2",
+      "y": 270
+    },
+    "piece=3,facing=north": {
+      "model": "jugcraft:block/sweeping_rail_3",
+      "y": 0
+    },
+    "piece=3,facing=east": {
+      "model": "jugcraft:block/sweeping_rail_3",
+      "y": 90
+    },
+    "piece=3,facing=south": {
+      "model": "jugcraft:block/sweeping_rail_3",
+      "y": 180
+    },
+    "piece=3,facing=west": {
+      "model": "jugcraft:block/sweeping_rail_3",
+      "y": 270
+    },
+    "piece=4,facing=north": {
+      "model": "jugcraft:block/sweeping_rail_4",
+      "y": 0
+    },
+    "piece=4,facing=east": {
+      "model": "jugcraft:block/sweeping_rail_4",
+      "y": 90
+    },
+    "piece=4,facing=south": {
+      "model": "jugcraft:block/sweeping_rail_4",
+      "y": 180
+    },
+    "piece=4,facing=west": {
+      "model": "jugcraft:block/sweeping_rail_4",
+      "y": 270
+    },
+    "piece=5,facing=north": {
+      "model": "jugcraft:block/sweeping_rail_5",
+      "y": 0
+    },
+    "piece=5,facing=east": {
+      "model": "jugcraft:block/sweeping_rail_5",
+      "y": 90
+    },
+    "piece=5,facing=south": {
+      "model": "jugcraft:block/sweeping_rail_5",
+      "y": 180
+    },
+    "piece=5,facing=west": {
+      "model": "jugcraft:block/sweeping_rail_5",
+      "y": 270
+    },
+    "piece=6,facing=north": {
+      "model": "jugcraft:block/sweeping_rail_6",
+      "y": 0
+    },
+    "piece=6,facing=east": {
+      "model": "jugcraft:block/sweeping_rail_6",
+      "y": 90
+    },
+    "piece=6,facing=south": {
+      "model": "jugcraft:block/sweeping_rail_6",
+      "y": 180
+    },
+    "piece=6,facing=west": {
+      "model": "jugcraft:block/sweeping_rail_6",
+      "y": 270
+    },
+    "piece=7,facing=north": {
+      "model": "jugcraft:block/sweeping_rail_7",
+      "y": 0
+    },
+    "piece=7,facing=east": {
+      "model": "jugcraft:block/sweeping_rail_7",
+      "y": 90
+    },
+    "piece=7,facing=south": {
+      "model": "jugcraft:block/sweeping_rail_7",
+      "y": 180
+    },
+    "piece=7,facing=west": {
+      "model": "jugcraft:block/sweeping_rail_7",
+      "y": 270
+    },
+    "piece=8,facing=north": {
+      "model": "jugcraft:block/sweeping_rail_8",
+      "y": 0
+    },
+    "piece=8,facing=east": {
+      "model": "jugcraft:block/sweeping_rail_8",
+      "y": 90
+    },
+    "piece=8,facing=south": {
+      "model": "jugcraft:block/sweeping_rail_8",
+      "y": 180
+    },
+    "piece=8,facing=west": {
+      "model": "jugcraft:block/sweeping_rail_8",
+      "y": 270
+    },
+    "piece=9,facing=north": {
+      "model": "jugcraft:block/sweeping_rail_9",
+      "y": 0
+    },
+    "piece=9,facing=east": {
+      "model": "jugcraft:block/sweeping_rail_9",
+      "y": 90
+    },
+    "piece=9,facing=south": {
+      "model": "jugcraft:block/sweeping_rail_9",
+      "y": 180
+    },
+    "piece=9,facing=west": {
+      "model": "jugcraft:block/sweeping_rail_9",
+      "y": 270
+    },
+    "piece=10,facing=north": {
+      "model": "jugcraft:block/sweeping_rail_10",
+      "y": 0
+    },
+    "piece=10,facing=east": {
+      "model": "jugcraft:block/sweeping_rail_10",
+      "y": 90
+    },
+    "piece=10,facing=south": {
+      "model": "jugcraft:block/sweeping_rail_10",
+      "y": 180
+    },
+    "piece=10,facing=west": {
+      "model": "jugcraft:block/sweeping_rail_10",
+      "y": 270
+    },
+    "piece=11,facing=north": {
+      "model": "jugcraft:block/sweeping_rail_11",
+      "y": 0
+    },
+    "piece=11,facing=east": {
+      "model": "jugcraft:block/sweeping_rail_11",
+      "y": 90
+    },
+    "piece=11,facing=south": {
+      "model": "jugcraft:block/sweeping_rail_11",
+      "y": 180
+    },
+    "piece=11,facing=west": {
+      "model": "jugcraft:block/sweeping_rail_11",
+      "y": 270
+    },
+    "piece=12,facing=north": {
+      "model": "jugcraft:block/sweeping_rail_12",
+      "y": 0
+    },
+    "piece=12,facing=east": {
+      "model": "jugcraft:block/sweeping_rail_12",
+      "y": 90
+    },
+    "piece=12,facing=south": {
+      "model": "jugcraft:block/sweeping_rail_12",
+      "y": 180
+    },
+    "piece=12,facing=west": {
+      "model": "jugcraft:block/sweeping_rail_12",
+      "y": 270
+    },
+    "piece=13,facing=north": {
+      "model": "jugcraft:block/sweeping_rail_13",
+      "y": 0
+    },
+    "piece=13,facing=east": {
+      "model": "jugcraft:block/sweeping_rail_13",
+      "y": 90
+    },
+    "piece=13,facing=south": {
+      "model": "jugcraft:block/sweeping_rail_13",
+      "y": 180
+    },
+    "piece=13,facing=west": {
+      "model": "jugcraft:block/sweeping_rail_13",
+      "y": 270
+    },
+    "piece=14,facing=north": {
+      "model": "jugcraft:block/sweeping_rail_14",
+      "y": 0
+    },
+    "piece=14,facing=east": {
+      "model": "jugcraft:block/sweeping_rail_14",
+      "y": 90
+    },
+    "piece=14,facing=south": {
+      "model": "jugcraft:block/sweeping_rail_14",
+      "y": 180
+    },
+    "piece=14,facing=west": {
+      "model": "jugcraft:block/sweeping_rail_14",
+      "y": 270
+    },
+    "piece=15,facing=north": {
+      "model": "jugcraft:block/sweeping_rail_15",
+      "y": 0
+    },
+    "piece=15,facing=east": {
+      "model": "jugcraft:block/sweeping_rail_15",
+      "y": 90
+    },
+    "piece=15,facing=south": {
+      "model": "jugcraft:block/sweeping_rail_15",
+      "y": 180
+    },
+    "piece=15,facing=west": {
+      "model": "jugcraft:block/sweeping_rail_15",
+      "y": 270
+    },
+    "piece=16,facing=north": {
+      "model": "jugcraft:block/sweeping_rail_16",
+      "y": 0
+    },
+    "piece=16,facing=east": {
+      "model": "jugcraft:block/sweeping_rail_16",
+      "y": 90
+    },
+    "piece=16,facing=south": {
+      "model": "jugcraft:block/sweeping_rail_16",
+      "y": 180
+    },
+    "piece=16,facing=west": {
+      "model": "jugcraft:block/sweeping_rail_16",
+      "y": 270
+    },
+    "piece=17,facing=north": {
+      "model": "jugcraft:block/sweeping_rail_17",
+      "y": 0
+    },
+    "piece=17,facing=east": {
+      "model": "jugcraft:block/sweeping_rail_17",
+      "y": 90
+    },
+    "piece=17,facing=south": {
+      "model": "jugcraft:block/sweeping_rail_17",
+      "y": 180
+    },
+    "piece=17,facing=west": {
+      "model": "jugcraft:block/sweeping_rail_17",
+      "y": 270
+    },
+    "piece=18,facing=north": {
+      "model": "jugcraft:block/sweeping_rail_18",
+      "y": 0
+    },
+    "piece=18,facing=east": {
+      "model": "jugcraft:block/sweeping_rail_18",
+      "y": 90
+    },
+    "piece=18,facing=south": {
+      "model": "jugcraft:block/sweeping_rail_18",
+      "y": 180
+    },
+    "piece=18,facing=west": {
+      "model": "jugcraft:block/sweeping_rail_18",
+      "y": 270
+    },
+    "piece=19,facing=north": {
+      "model": "jugcraft:block/sweeping_rail_19",
+      "y": 0
+    },
+    "piece=19,facing=east": {
+      "model": "jugcraft:block/sweeping_rail_19",
+      "y": 90
+    },
+    "piece=19,facing=south": {
+      "model": "jugcraft:block/sweeping_rail_19",
+      "y": 180
+    },
+    "piece=19,facing=west": {
+      "model": "jugcraft:block/sweeping_rail_19",
+      "y": 270
+    },
+    "piece=20,facing=north": {
+      "model": "jugcraft:block/sweeping_rail_20",
+      "y": 0
+    },
+    "piece=20,facing=east": {
+      "model": "jugcraft:block/sweeping_rail_20",
+      "y": 90
+    },
+    "piece=20,facing=south": {
+      "model": "jugcraft:block/sweeping_rail_20",
+      "y": 180
+    },
+    "piece=20,facing=west": {
+      "model": "jugcraft:block/sweeping_rail_20",
+      "y": 270
+    },
+    "piece=21,facing=north": {
+      "model": "jugcraft:block/sweeping_rail_21",
+      "y": 0
+    },
+    "piece=21,facing=east": {
+      "model": "jugcraft:block/sweeping_rail_21",
+      "y": 90
+    },
+    "piece=21,facing=south": {
+      "model": "jugcraft:block/sweeping_rail_21",
+      "y": 180
+    },
+    "piece=21,facing=west": {
+      "model": "jugcraft:block/sweeping_rail_21",
+      "y": 270
+    },
+    "piece=22,facing=north": {
+      "model": "jugcraft:block/sweeping_rail_22",
+      "y": 0
+    },
+    "piece=22,facing=east": {
+      "model": "jugcraft:block/sweeping_rail_22",
+      "y": 90
+    },
+    "piece=22,facing=south": {
+      "model": "jugcraft:block/sweeping_rail_22",
+      "y": 180
+    },
+    "piece=22,facing=west": {
+      "model": "jugcraft:block/sweeping_rail_22",
+      "y": 270
+    },
+    "piece=23,facing=north": {
+      "model": "jugcraft:block/sweeping_rail_23",
+      "y": 0
+    },
+    "piece=23,facing=east": {
+      "model": "jugcraft:block/sweeping_rail_23",
+      "y": 90
+    },
+    "piece=23,facing=south": {
+      "model": "jugcraft:block/sweeping_rail_23",
+      "y": 180
+    },
+    "piece=23,facing=west": {
+      "model": "jugcraft:block/sweeping_rail_23",
+      "y": 270
+    },
+    "piece=24,facing=north": {
+      "model": "jugcraft:block/sweeping_rail_24",
+      "y": 0
+    },
+    "piece=24,facing=east": {
+      "model": "jugcraft:block/sweeping_rail_24",
+      "y": 90
+    },
+    "piece=24,facing=south": {
+      "model": "jugcraft:block/sweeping_rail_24",
+      "y": 180
+    },
+    "piece=24,facing=west": {
+      "model": "jugcraft:block/sweeping_rail_24",
+      "y": 270
+    },
+    "piece=25,facing=north": {
+      "model": "jugcraft:block/sweeping_rail_25",
+      "y": 0
+    },
+    "piece=25,facing=east": {
+      "model": "jugcraft:block/sweeping_rail_25",
+      "y": 90
+    },
+    "piece=25,facing=south": {
+      "model": "jugcraft:block/sweeping_rail_25",
+      "y": 180
+    },
+    "piece=25,facing=west": {
+      "model": "jugcraft:block/sweeping_rail_25",
+      "y": 270
+    }
+  }
+}

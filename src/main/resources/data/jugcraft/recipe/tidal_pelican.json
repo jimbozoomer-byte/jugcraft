@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "ingredients": [
+    "minecraft:birch_log",
+    "minecraft:feather",
+    "minecraft:cod",
+    "minecraft:orange_dye"
+  ],
+  "result": {
+    "id": "jugcraft:tidal_pelican",
+    "count": 1
+  }
+}

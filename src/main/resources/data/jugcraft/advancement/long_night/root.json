@@ -1,0 +1,25 @@
+{
+  "display": {
+    "icon": {
+      "id": "jugcraft:krampus_crossing_bell"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": false,
+    "title": {
+      "translate": "advancements.jugcraft.long_night.root.title"
+    },
+    "description": {
+      "translate": "advancements.jugcraft.long_night.root.description"
+    },
+    "background": "minecraft:gui/advancements/backgrounds/end"
+  },
+  "criteria": {
+    "enter": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "jugcraft:krampus_hollow"
+      }
+    }
+  }
+}

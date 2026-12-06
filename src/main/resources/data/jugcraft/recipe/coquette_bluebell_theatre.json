@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:cherry_planks",
+    "minecraft:light_blue_wool",
+    "minecraft:paper",
+    "minecraft:gold_nugget",
+    "minecraft:pink_dye"
+  ],
+  "category": "building",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "result": {
+    "id": "jugcraft:coquette_bluebell_theatre",
+    "count": 1
+  }
+}

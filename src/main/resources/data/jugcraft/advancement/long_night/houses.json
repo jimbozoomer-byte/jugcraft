@@ -1,0 +1,62 @@
+{
+  "display": {
+    "icon": {
+      "id": "jugcraft:krampus_royal_seal"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.jugcraft.long_night.houses.title"
+    },
+    "description": {
+      "translate": "advancements.jugcraft.long_night.houses.description"
+    }
+  },
+  "criteria": {
+    "theatre": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:krampus_glass_rose"
+          }
+        ]
+      }
+    },
+    "fort": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:krampus_brass_key"
+          }
+        ]
+      }
+    },
+    "waxworks": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:krampus_living_wick"
+          }
+        ]
+      }
+    },
+    "depot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:krampus_false_stamp"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "jugcraft:long_night/seal",
+  "rewards": {
+    "experience": 120
+  }
+}

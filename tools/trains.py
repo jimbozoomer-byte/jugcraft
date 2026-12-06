@@ -51,7 +51,7 @@ SEAT_Y = 1.05
 STACK = (0, 2.6, 0.625)
 
 ITEMS = {"locomotive": "Diesel Locomotive", "passenger_car": "Passenger Coach", "cargo_wagon": "Cargo Wagon",
-         "coupler": "Coupler"}
+         "coupler": "Coupler", "rail_bender": "Rail Bender"}
 ENTITIES = {"locomotive": "Diesel Locomotive", "passenger_car": "Passenger Coach", "cargo_wagon": "Cargo Wagon"}
 TOOLTIPS = {
     "locomotive": "Use on a rail to set it on the line. Ride in the cab: forwards and back work the throttle, jump "
@@ -265,5 +265,6 @@ def write_all(write, assets, data, lang, condition):
 
 
 def draw_all(save):
+    import sweeping_rail
     for item in ITEMS:
-        save(item_icons.draw(item), "item", item)
+        save(sweeping_rail.tool() if item == "rail_bender" else item_icons.draw(item), "item", item)

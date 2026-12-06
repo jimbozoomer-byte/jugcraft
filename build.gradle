@@ -303,7 +303,7 @@ tasks.matching { it.name == "runClientGameTest" }.configureEach {
 	}
 }
 // Local full-suite budget and diagnostics (docs/features/server-load-benchmark.md, "Full-suite memory"); CI sets none.
-// -PjugcraftGameTestHeap=6G replaces the server test JVM's 4G; -PjugcraftHeapDump=<dir> writes a heap dump there if the
+// -PjugcraftGameTestHeap overrides the server test JVM 6G default. -PjugcraftHeapDump=<dir> writes a heap dump there if the
 // heap is exhausted (before -XX:+ExitOnOutOfMemoryError stops it); -PjugcraftGcLog=<file> logs every collection (a
 // relative path lands in build/run/gameTest, which the next run clears; no drive letter, -Xlog splits on colons).
 def gameTestHeap = providers.gradleProperty("jugcraftGameTestHeap").getOrElse("")

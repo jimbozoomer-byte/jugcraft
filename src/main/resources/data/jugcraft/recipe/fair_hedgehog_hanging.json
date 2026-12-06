@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "jugcraft:fair_hearth_fleece",
+    "minecraft:stick",
+    "minecraft:string",
+    "minecraft:gold_nugget"
+  ],
+  "result": {
+    "id": "jugcraft:fair_hedgehog_hanging",
+    "count": 1
+  }
+}

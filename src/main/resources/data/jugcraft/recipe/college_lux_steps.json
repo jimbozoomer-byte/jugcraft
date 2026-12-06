@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:torch",
+    "minecraft:lantern",
+    "minecraft:glowstone_dust",
+    "minecraft:dark_oak_slab"
+  ],
+  "result": {
+    "id": "jugcraft:college_lux_steps",
+    "count": 1
+  }
+}

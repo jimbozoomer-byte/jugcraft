@@ -80,6 +80,7 @@ public final class Composer {
 
 	public static void register() {
 		PayloadTypeRegistry.serverboundPlay().register(ComposerRequestPayload.TYPE, ComposerRequestPayload.CODEC);
+		PayloadTypeRegistry.clientboundPlay().register(OpenComposer.TYPE, OpenComposer.CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(ComposerStatePayload.TYPE, ComposerStatePayload.CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(ComposerResultPayload.TYPE, ComposerResultPayload.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(ComposerRequestPayload.TYPE, (payload, context) -> receive(context.player(), payload));

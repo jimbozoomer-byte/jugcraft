@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:blue_dye",
+    "minecraft:gold_nugget",
+    "minecraft:feather",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "jugcraft:college_star_chart",
+    "count": 1
+  }
+}

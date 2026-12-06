@@ -27,9 +27,13 @@ public class FacingDecorationBlock extends Block {
 
 	/** {@code box}: its shape {x0, y0, z0, x1, y1, z1} in pixels, facing north. */
 	public FacingDecorationBlock(Properties properties, double[] box) {
+		this(properties, new double[][] {box});
+	}
+
+	protected FacingDecorationBlock(Properties properties, double[][] boxes) {
 		super(properties);
 		for (Direction facing : Direction.Plane.HORIZONTAL) {
-			shapes.put(facing, LongDecorationBlock.shape(new double[][] {box}, facing));
+			shapes.put(facing, LongDecorationBlock.shape(boxes, facing));
 		}
 		registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
 	}

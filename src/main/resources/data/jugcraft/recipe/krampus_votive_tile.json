@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "VV",
+    "VR"
+  ],
+  "key": {
+    "V": "minecraft:dark_prismarine",
+    "R": "jugcraft:krampus_stolen_ribbon"
+  },
+  "result": {
+    "id": "jugcraft:krampus_votive_tile",
+    "count": 6
+  }
+}

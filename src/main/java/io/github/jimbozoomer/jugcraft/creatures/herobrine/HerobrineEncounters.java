@@ -179,6 +179,30 @@ public final class HerobrineEncounters {
 				attempt(player, request);
 			}
 		}
+		// Scheduled scenes have priority. Roll before tracing, so no mirror or chunk scans
+		// are needed. A qualifying look has a 1 in 90 chance per second of active play.
+		for (var candidate : candidates) {
+			var viewer = candidate.player();
+			if (candidate.calm() && introduced(viewer.getUUID()) && !BY_PLAYER.containsKey(viewer.getUUID())
+					&& !viewer.level().isBrightOutside() && viewer.getRandom().nextInt(90) == 0
+					&& lookingIntoMirror(viewer)
+					&& io.github.jimbozoomer.jugcraft.concordance.RateGate.allow(viewer, "mirror_visit", 24000)) {
+				reflection(viewer);
+			}
+		}
+	}
+
+	/** A first hit on the front pane, within four blocks. Backing, edges and walls do not count. */
+	public static boolean lookingIntoMirror(ServerPlayer player) {
+		if (!(player.pick(4, 1, false) instanceof net.minecraft.world.phys.BlockHitResult hit)
+				|| hit.getType() != HitResult.Type.BLOCK) return false;
+		BlockState state = player.level().getBlockState(hit.getBlockPos());
+		if (!state.is(io.github.jimbozoomer.jugcraft.curse.CursedMirror.BLOCK)) return false;
+		Direction front = state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING);
+		if (hit.getDirection() != front) return false;
+		Vec3 local = hit.getLocation().subtract(Vec3.atLowerCornerOf(hit.getBlockPos()));
+		double across = front.getAxis() == Direction.Axis.Z ? local.x : local.z;
+		return across >= .125 && across <= .875 && local.y >= .125 && local.y <= .875;
 	}
 
 	/**

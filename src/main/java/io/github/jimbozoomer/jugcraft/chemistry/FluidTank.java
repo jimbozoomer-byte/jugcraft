@@ -33,6 +33,11 @@ public class FluidTank extends SingleFluidStorage {
 		return input && accepts.test(variant);
 	}
 
+	/** Predicate only. Inspectors may compare products without starting a transfer. */
+	public boolean permits(FluidVariant variant) {
+		return !variant.isBlank() && canInsert(variant);
+	}
+
 	@Override
 	protected boolean canExtract(FluidVariant variant) {
 		return !input;

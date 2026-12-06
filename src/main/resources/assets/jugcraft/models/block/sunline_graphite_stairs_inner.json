@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "top": "jugcraft:block/home/sunline_graphite",
+    "bottom": "jugcraft:block/home/sunline_graphite",
+    "side": "jugcraft:block/home/sunline_graphite"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "concordance"
+    }
+  ],
+  "ingredients": [
+    "jugcraft:starfall_print_sail",
+    "minecraft:paper"
+  ],
+  "result": {
+    "id": "jugcraft:starfall_print_sail",
+    "count": 2
+  }
+}

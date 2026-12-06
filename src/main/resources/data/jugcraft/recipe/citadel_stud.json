@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:oak_log",
+    "minecraft:calcite",
+    "minecraft:clay_ball"
+  ],
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "result": {
+    "id": "jugcraft:citadel_stud",
+    "count": 4
+  }
+}

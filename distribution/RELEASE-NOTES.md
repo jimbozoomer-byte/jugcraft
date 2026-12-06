@@ -1,14 +1,20 @@
-# JUGCRAFT Christmas Update
+# JUGCRAFT • The Long Night and Daylight Works
 
 <!-- player-notes -->
-- Craft a Gingerbread Man or Toy Soldier and place it where you want a guard. Each patrols 15 blocks around its post, has 80 hearts, and heals three hearts per second even while fighting.
-- Build a Christmas cottage with 15 new building pieces and furnish it with 20 decorations, including ribbons, lace, ornaments and mantel pieces.
-- Leave Santa a glass of milk, arrange your own assortment of cookies on a plate, or fill a candy bowl with peppermint and other sweets.
-- Try three different sleds on the western terraces. Follow the lanterns downhill and catch the goblin tow back to the top.
-- Ride the tracked snowbike and twin-ski snowmobile, visit the reindeer livery, or build a snow fort and a gingerbread storefront.
-- From December 1 through January 15, look out for the Grinch and the crooked Christmas surprises he leaves behind.
-- Open the redesigned Companion Journal to search for a pet or mount, preview it, and pin three favorites.
-- Roaming Overworld surface mobs hit less hard. Glacier hunter and frostbitten zombie limbs, holiday block mining, scribe’s table item removal and the empty destruction catalyst have also been fixed.
+- Press B and open Contents. The Field Guide helps you find materials, plan your first machines and follow 91 optional personal goals. Collect book stamps and cosmetic titles as you go.
+- Visit Krampus Hollow year round. Use /krampus guide inside to pick a trail, challenge the keepers and bring home winter decorations. Listen for the Lost Carols.
+- Explore Frostward College, take practical lessons, search the archives and try the glass forge. Follow Dream Studies to the clockwork market at Meridian and the Thirteenth Hour below.
+- Look up magic recipes in the Field Guide. Check your supplies and trace missing pieces of supported ritual layouts in the world.
+- Open the Angler's Log for 38 catches and fishing waters. Personal records start with fish landed after this update.
+- Build with 80 Citadel pieces, 120 Millworks pieces, 40 Pattern Shop pieces and 44 Sunline Works pieces. Try connected factory windows, opening transoms and working tool shelves.
+- Cast steel with reusable moulds and press batches on shaft power. Follow First builds for parts and setup, then trace power, cargo and fluid lines to find bottlenecks.
+- Lay broad rail bends, set up station stops and schedule freight. Course organizers can time existing ice tracks with the Ice Course Survey Wand, including bridges and crossings. Each course keeps its own records.
+- Visit the Winter County Fair, explore Star Husbandry and watch for meteor showers. Try the public observatory and the tide instruments at Harbor Tideworks.
+- Furnish player shops, browse public offers and look up nearby market residents. Try the bakery, florist and supper counter furnishings at home.
+- Set out modeled drinks, cookies and meals. Decorate the kitchen, living room and attic with new furniture, lighting and electronics.
+- Light up two sizes of pink Christmas tree, decorate with matching pieces, watch for Santa overhead and meet giant Nutcracker golems.
+- Straight ice brick walls now recognize pickaxes. Companion menus also stay open when a different companion leaves.
+- When installing a future update, let the game close and wait about 30 seconds before reopening it so the updater can finish.
 <!-- /player-notes -->
 
 Release prepared with OpenAI Codex (GPT-6).

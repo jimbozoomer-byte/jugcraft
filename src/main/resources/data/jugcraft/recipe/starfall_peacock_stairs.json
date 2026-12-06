@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "concordance"
+    }
+  ],
+  "ingredients": [
+    "jugcraft:starfall_peacock",
+    "jugcraft:starfall_peacock",
+    "jugcraft:starfall_peacock",
+    "jugcraft:starfall_peacock",
+    "jugcraft:starfall_peacock",
+    "jugcraft:starfall_peacock"
+  ],
+  "result": {
+    "id": "jugcraft:starfall_peacock_stairs",
+    "count": 6
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:green_dye",
+    "minecraft:copper_ingot",
+    "minecraft:iron_bars",
+    "minecraft:stone"
+  ],
+  "result": {
+    "id": "jugcraft:vesper_grille",
+    "count": 4
+  }
+}

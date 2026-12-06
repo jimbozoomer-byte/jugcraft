@@ -40,6 +40,7 @@ public final class SnowVehicles {
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
                 .register(out->{out.accept(BIKE_KIT);out.accept(SLED_KIT);});
         HillSleds.register();
+        IceSkiff.register();
         LanternHillBoard.register();
         GoblinRopeTow.register();
         LanternHillRaces.register();

@@ -1,0 +1,22 @@
+{
+  "parent": "jugcraft:concordance_star_husbandry_understood",
+  "display": {
+    "icon": {
+      "id": "jugcraft:astrawand"
+    },
+    "title": {
+      "translate": "advancements.jugcraft.concordance_star_husbandry_mastered.title"
+    },
+    "description": {
+      "translate": "advancements.jugcraft.concordance_star_husbandry_mastered.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

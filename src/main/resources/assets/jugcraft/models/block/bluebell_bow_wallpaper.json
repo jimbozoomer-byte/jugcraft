@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "jugcraft:block/bluebell_bow_wallpaper",
+    "top": "jugcraft:block/bluebell_bow_wallpaper",
+    "side": "jugcraft:block/bluebell_bow_wallpaper"
+  }
+}

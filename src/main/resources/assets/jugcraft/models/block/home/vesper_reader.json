@@ -1,0 +1,215 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "gilt": "jugcraft:block/home/gilt",
+    "vesper_reader": "jugcraft:block/home/vesper_reader",
+    "vg_fir": "jugcraft:block/home/vg_fir",
+    "particle": "jugcraft:block/home/vg_fir"
+  },
+  "elements": [
+    {
+      "from": [
+        2.5,
+        0,
+        5.0
+      ],
+      "to": [
+        13.5,
+        1,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#vg_fir",
+          "uv": [
+            2.5,
+            15,
+            13.5,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#vg_fir",
+          "uv": [
+            2.5,
+            15,
+            13.5,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#vg_fir",
+          "uv": [
+            5.0,
+            15,
+            11.0,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#vg_fir",
+          "uv": [
+            5.0,
+            15,
+            11.0,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#vg_fir",
+          "uv": [
+            2.5,
+            5.0,
+            13.5,
+            11.0
+          ]
+        },
+        "down": {
+          "texture": "#vg_fir",
+          "uv": [
+            2.5,
+            5.0,
+            13.5,
+            11.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.0,
+        1,
+        7.0
+      ],
+      "to": [
+        9.0,
+        4,
+        9.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gilt",
+          "uv": [
+            7.0,
+            12,
+            9.0,
+            15
+          ]
+        },
+        "south": {
+          "texture": "#gilt",
+          "uv": [
+            7.0,
+            12,
+            9.0,
+            15
+          ]
+        },
+        "west": {
+          "texture": "#gilt",
+          "uv": [
+            7.0,
+            12,
+            9.0,
+            15
+          ]
+        },
+        "east": {
+          "texture": "#gilt",
+          "uv": [
+            7.0,
+            12,
+            9.0,
+            15
+          ]
+        },
+        "up": {
+          "texture": "#gilt",
+          "uv": [
+            7.0,
+            7.0,
+            9.0,
+            9.0
+          ]
+        },
+        "down": {
+          "texture": "#gilt",
+          "uv": [
+            7.0,
+            7.0,
+            9.0,
+            9.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2.5,
+        4,
+        6.5
+      ],
+      "to": [
+        13.5,
+        15,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#vesper_reader",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#vg_fir",
+          "uv": [
+            2.5,
+            1,
+            13.5,
+            12
+          ]
+        },
+        "west": {
+          "texture": "#vg_fir",
+          "uv": [
+            6.5,
+            1,
+            9.5,
+            12
+          ]
+        },
+        "east": {
+          "texture": "#vg_fir",
+          "uv": [
+            6.5,
+            1,
+            9.5,
+            12
+          ]
+        },
+        "up": {
+          "texture": "#vg_fir",
+          "uv": [
+            2.5,
+            6.5,
+            13.5,
+            9.5
+          ]
+        },
+        "down": {
+          "texture": "#vg_fir",
+          "uv": [
+            2.5,
+            6.5,
+            13.5,
+            9.5
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "III",
+    "DRD",
+    "III"
+  ],
+  "key": {
+    "I": "minecraft:packed_ice",
+    "D": "minecraft:cyan_dye",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "jugcraft:ice_race_split",
+    "count": 6
+  }
+}

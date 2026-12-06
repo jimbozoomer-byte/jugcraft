@@ -19,6 +19,8 @@ owner's Skillet (block/skillet_*, imported by tools/owner_art.py) and is not dra
 Called from tools/generate_textures.py; `python3 tools/menu_meal_textures.py` writes these textures alone.
 All are 16 x 16 and opaque.
 """
+import menu_kitchen
+import table_produce
 import math
 import os
 
@@ -140,6 +142,118 @@ def waves(tones, period=8):
         return tones[((x + 2 * shift) % period) * len(tones) // period]
     return tile
 
+
+# Cornbread. The gold split crust, yellow crumb and darker heels follow
+# Blocks/farming and food textures/cornbread.png. The cut face has little
+# pockets of deeper gold just below the crown.
+MEALS["cornbread"] = {
+    "palette": {"g": "d49c00", "H": "f8e265", "Y": "ffca38", "y": "febb00",
+                "o": "ec9718", "c": "d47900", "b": "a25c00", "d": "824a00"},
+    "materials": {
+        "crust": {"base": "c", "shade": "b",
+                  "side": ["ccocccoc" * 2, "bbccbccb" * 2, "ddbbdbbb" * 2]},
+        "crumb": {"base": "Y", "lit": "H", "shade": "y",
+                  "side": ["YHyYgYYy" * 2, "yygYyygY" * 2, "gyyggygy" * 2]},
+        "baked": {"base": "o", "lit": "Y", "shade": "c", "side": ["occcoocc" * 2]},
+    },
+    "details": [
+        "", "", "", "", "      o   c", "     y  Yo", "      oH  y",
+        "     yoYc", "       y", "", "     Y",
+    ],
+}
+
+# tortilla.png and tortilla_chip.png share the same corn and griddle
+# colors in the owner's Blocks/farming and food textures collection.
+MASA = {"g": "e7c017", "H": "ffe868", "y": "f1cc4b", "o": "f19a19",
+        "t": "c7820f", "b": "a36c1d", "d": "855717"}
+
+MEALS["tortilla"] = {
+    "palette": MASA,
+    "materials": {
+        "masa": {"base": "g", "lit": "y", "shade": "o", "side": ["ttotttbt" * 2]},
+        "lip": {"side": ["tbtotttb" * 2, "b" * 16], "swatch": ["HHyyg", "ygtto"]},
+        "puff": {"base": "y", "lit": "H", "shade": "o", "side": ["o" * 16]},
+        "toast": {"base": "b", "side": ["t" * 16]},
+    },
+    # Crescent of toasted spots around the two larger griddle blisters.
+    "details": [
+        "", "", "", "", "", "       y o", "        ot", "     tH    o",
+        "    o  t", "     y   Ht", "       to", "        y",
+    ],
+}
+
+MEALS["tortilla_chip"] = {
+    "palette": MASA,
+    "materials": {
+        "fried": {"base": "o", "lit": "y", "shade": "t", "side": ["bbtbtbdb" * 2]},
+        "curl": {"side": ["btbttbtb" * 2, "b" * 16],
+                 "swatch": ["Hyyggt", "ygtoot", "gooytb"]},
+        "bubble": {"base": "H", "side": ["g" * 16]},
+    },
+    "details": [
+        "", "", "", "", "", "", "         og", "     H    t",
+        "     g   y", "    y t  o", "     o", "     tg",
+    ],
+}
+
+# Apple Cider Donut. The cake, toasted crust and pale sugar follow the
+# original DONUT and donut_item drawing in tools/cider_textures.py.
+MEALS["apple_cider_donut"] = {
+    "palette": {"D": "b87a3e", "L": "8a5426", "B": "693918", "G": "d99b54",
+                "H": "e9b970", "S": "e3ce9e", "W": "f4e8d0"},
+    "materials": {
+        "crust": {"base": "L", "shade": "B", "side": ["BBBBLLLLLLLLBBBB"]},
+        "cake": {"base": "D", "lit": "G", "shade": "L",
+                 "side": ["DDDDGGDDGGGGDDDD", "LLLLDDDDDDDLLLLL"]},
+        "cinnamon": {"base": "G", "lit": "H", "shade": "D", "side": ["DDDDDGSDGGSDDDDD"]},
+        "sugar": {"base": "W", "side": ["S" * 16]},
+    },
+    # Short arcs of pale sugar follow the crown, thinning toward the front.
+    "details": [
+        "", "", "", "",
+        "        S",
+        "         W",
+        "    S",
+        "           S",
+        "     W",
+        "",
+        "       S",
+    ],
+}
+
+# The owner's corn_popsicle.png has two bright ridges, deep golden ice in the
+# groove and a split green husk around the stick. The tip catches the light.
+MEALS["corn_popsicle"] = {
+    "palette": {"y": "ffc10e", "Y": "f8e265", "H": "fff1a2", "a": "ec9718", "b": "bd7319",
+                "g": "6a8e31", "G": "9cc932", "v": "83ac32", "d": "4c7721", "D": "20490a",
+                "t": "876627", "T": "392706"},
+    "materials": {
+        "stick": {"base": "t", "side": ["T" * 16]},
+        "ice": {"base": "a", "lit": "y", "shade": "b",
+                "side": ["aaaaaayyayyyYYyy", "bbbbbaaaayyyyaaa", "b" * 16]},
+        "ridge": {"base": "y", "lit": "Y", "shade": "a", "side": ["aaaaaayyyyYYaaaa"]},
+        "husk": {"base": "g", "lit": "v", "shade": "d", "side": ["dgdg" * 4, "D" * 16]},
+        "leaf": {"base": "v", "lit": "G", "shade": "g", "side": ["d" * 16]},
+    },
+    "details": [""] * 6 + ["      yYyYHH", "       aa  Y", "      yyayYH", "        a  y"],
+}
+
+# melon_popsicle.png uses an olive rind, pale pink pith and scarlet flesh.
+# The tiny dark seeds interrupt the long reflection across the frozen face.
+MEALS["melon_popsicle"] = {
+    "palette": {"r": "ca3728", "R": "e24334", "s": "af160b", "S": "7a180e", "k": "59180f",
+                "g": "848920", "G": "a39b20", "d": "59661a", "D": "444f0e",
+                "p": "d6b69b", "P": "c69278", "b": "8e583e", "t": "896727", "T": "3a2706"},
+    "materials": {
+        "stick": {"base": "t", "side": ["T" * 16]},
+        "rind": {"base": "g", "lit": "G", "shade": "d", "side": ["g" * 16, "d" * 16, "D" * 16]},
+        "pith": {"base": "p", "shade": "P", "side": ["p" * 16, "P" * 16, "b" * 16]},
+        "melon": {"base": "r", "lit": "R", "shade": "s",
+                  "side": ["rrrrrrrrRrrRRrrr", "sssssssssrssrsss", "S" * 16]},
+        "seed": {"base": "k", "side": ["S" * 16]},
+    },
+    "details": [""] * 7 + ["         RR", "     G  R"],
+}
 
 # Bacon and Eggs: cooked_bacon.png and fried_egg.png.
 MEALS["bacon_and_eggs"] = {
@@ -328,6 +442,143 @@ MEALS["tomato_sauce"] = {
     "details": [],
 }
 
+# Dumplings use the cream and toasted edges of dumplings.png, with cabbage_leaf.png greens.
+# The folds catch the light at the pinch. Short pale veins cross the exposed leaves at either end.
+MEALS["dumplings"] = {
+    "palette": {"w": "debb86", "p": "ebdac3", "L": "fff9f2", "d": "a3845d", "s": "956f26",
+                "g": "4d8c3b", "G": "3c713e", "v": "7ab244", "V": "aadb74"},
+    "materials": {
+        "leaf": {"base": "g", "lit": "v", "shade": "G", "side": ["GgGg" * 4]},
+        "wrapper": {"base": "p", "lit": "p", "shade": "w", "side": ["pwwp" * 4, "wwdw" * 4, "dsdd" * 4]},
+        "fold": {"base": "w", "lit": "p", "shade": "w", "side": ["wppw" * 4]},
+        "pinch": {"base": "L", "side": ["p" * 16]},
+    },
+    "details": [
+        "", "", "",
+        "     V",
+        "    v   V",
+        "     p w",
+        "    p w p",
+        "     vV",
+        "        V",
+        "       v   V",
+        "        w p",
+        "       p w p",
+        "        Vv",
+    ],
+}
+
+# corn_dog.png shows a bright yellow stripe on a darker fried shell.
+MEALS["corn_dog"] = {
+    "palette": {"c": "e1aa2b", "g": "ffca38", "b": "bd7319", "d": "894f23", "D": "603d22",
+                "y": "e7c017", "L": "f8e265", "s": "bd8d07", "t": "896727", "T": "493615"},
+    "materials": {
+        "stick": {"base": "t", "side": ["T" * 16]},
+        "crust": {"base": "c", "lit": "g", "shade": "b",
+                  "side": ["ccbccccb" * 2, "bbbcbbcb" * 2, "dddb" * 4, "D" * 16]},
+        "mustard": {"base": "y", "lit": "L", "shade": "y", "side": ["syyy" * 4]},
+    },
+    "details": [""] * 7 + ["     LL L", "       L  L"],
+}
+
+# classic_corn_dog.png adds red tomato ribbons and a green sprig to the same fried shell.
+MEALS["classic_corn_dog"] = {
+    "palette": {**MEALS["corn_dog"]["palette"], "c": "ec9718", "b": "c46321",
+                "r": "be331f", "R": "cd4c3a", "a": "921e32",
+                "v": "097109", "V": "2d902a", "u": "004f00"},
+    "materials": {
+        **MEALS["corn_dog"]["materials"],
+        "ketchup": {"base": "r", "lit": "R", "shade": "a", "side": ["rrRa" * 4, "a" * 16]},
+        "leaf": {"base": "v", "lit": "V", "shade": "u", "side": ["vvVv" * 4, "u" * 16]},
+    },
+    "details": [""] * 6 + ["         Vv", "     Rr LR L", "      rLyray"],
+}
+
+# The red striped paper and buttery puffs follow popcorn.png. The caramel_popcorn.png
+# drawing supplies the amber syrup, toasted creases and glossy yellow highlights.
+def popcorn_paint(palette):
+    return {
+        "palette": palette,
+        "materials": {
+            "paper": {"base": "w", "side": ["rw" * 8] * 3 + ["ds" * 8, "s" * 16]},
+            "rim": {"base": "w", "lit": "h", "shade": "s", "side": ["w" * 16]},
+            "bed": {"tile": rows_tile(["bkkb" * 4, "kbgb" * 4] * 8), "side": ["b" * 16]},
+            "kernel": {"base": "k", "lit": "g", "shade": "b", "side": ["gkkg" * 4, "kbkb" * 4]},
+            "puff": {"base": "g", "lit": "p", "shade": "k", "side": ["pgkg" * 4]},
+        },
+        "details": [""] * 5 + ["      pp", "     g  p", "          p", "       pg", "     p   p", "      p"],
+    }
+
+
+MEALS["popcorn"] = popcorn_paint({
+    "w": "e9e3dc", "h": "f0eade", "s": "c3c1bc", "r": "ef2f49", "d": "c02c50",
+    "b": "bd7319", "k": "e49d22", "g": "f9cb67", "p": "ffe4ab",
+})
+MEALS["caramel_popcorn"] = popcorn_paint({
+    "w": "e9dfc8", "h": "f0eade", "s": "c3ae90", "r": "c57810", "d": "7e3c10",
+    "b": "7e3c10", "k": "c15208", "g": "f49c19", "p": "ffe778",
+})
+
+# barbecue_stick.png has a pale onion, two different roasts and red pepper between them.
+# The cut chicken uses cooked_chicken_cuts.png. Dark diagonal bars follow the grill across both pieces.
+MEALS["barbecue_stick"] = {
+    "palette": {"t": "896727", "T": "493615", "o": "b7ab9b", "O": "e9c396", "a": "968674", "A": "645a4e",
+                "c": "de9d7b", "C": "e6bea4", "b": "ac5d31", "B": "8b4420", "r": "cf4d3b", "R": "ff8073",
+                "p": "c0341f", "P": "941e33", "m": "713f2d", "M": "985c43", "d": "522f1f", "k": "2a160d"},
+    "materials": {
+        "stick": {"base": "t", "side": ["T" * 16]},
+        "onion": {"base": "o", "lit": "O", "shade": "a", "side": ["ooOa" * 4, "aaoo" * 4, "A" * 16]},
+        "chicken": {"base": "c", "lit": "C", "shade": "b", "side": ["ccbc" * 4, "bbBb" * 4, "B" * 16]},
+        "pepper": {"base": "r", "lit": "R", "shade": "p", "side": ["rrRp" * 4, "pppr" * 4, "P" * 16]},
+        "seared": {"base": "m", "lit": "M", "shade": "d", "side": ["Mmmd" * 4, "mmdd" * 4, "ddkd" * 4]},
+    },
+    "details": [""] * 6 + [
+        "     B  R k",
+        "      d    k",
+        "     C dR k k",
+        "      d   Mk",
+    ],
+}
+
+# The two shucked ears share a shape. boiled_corn.png has lemon-yellow rows with wet highlights.
+MEALS["boiled_corn"] = {
+    "palette": {"y": "e8ce51", "L": "fff9d5", "l": "ffef97", "g": "f8e265", "o": "e7c017",
+                "a": "dd9319", "b": "c46321", "s": "9f4000"},
+    "materials": {
+        "stem": {"base": "g", "lit": "l", "shade": "a", "side": ["ab" * 8]},
+        "ear": {"tile": lambda x, z: "gy"[(x + z) % 2], "lit": "g", "shade": "o",
+                "side": ["gyogygoy" * 2, "oayoyaoa" * 2, "baba" * 4]},
+        "kernel": {"base": "l", "side": ["oayo" * 4, "s" * 16]},
+    },
+    "details": [""] * 6 + ["     y l  y", "      L   l", "     l L", "      a   a"],
+}
+
+# The orange and chestnut of grilled_corn.png. Two broken diagonal grill marks run over the crown.
+MEALS["roasted_corn"] = {
+    "palette": {"o": "f49c19", "L": "ffcd3c", "g": "e8ce51", "a": "c57810",
+                "r": "c15208", "b": "9f4000", "d": "7c3404", "s": "7c4c04"},
+    "materials": {
+        "stem": {"base": "g", "shade": "a", "side": ["sa" * 8]},
+        "ear": {"tile": lambda x, z: "oa"[(x + z) % 2], "lit": "o", "shade": "r",
+                "side": ["oraorbor" * 2, "rbdarbdo" * 2, "dbbd" * 4]},
+        "kernel": {"base": "L", "side": ["raro" * 4, "d" * 16]},
+    },
+    "details": [""] * 6 + ["     b   r", "      d   b", "       b   d", "        d"],
+}
+
+# creamed_corn.png has two yellows, cream ribbons and a small white glint on the highest fold.
+MEALS["creamed_corn"] = {
+    "palette": {"c": "ffe4ab", "p": "ebd660", "w": "ffef97", "L": "fefef5",
+                "k": "ffc10e", "g": "ffd80c", "a": "ec9718", "b": "d08613"},
+    "materials": {
+        "cream": {"tile": spiral("cwppc", width=.85), "lit": "w", "shade": "p",
+                  "side": ["cppw" * 4, "ppcp" * 4]},
+        "swirl": {"base": "w", "side": ["c" * 16]},
+        "kernel": {"base": "k", "side": ["aaba" * 4]},
+    },
+    "details": [""] * 5 + ["      g", "       L", "       g", "          a", "      a"],
+}
+
 # Cornbread Stuffing: cornbread.png's golds and toasted browns, the herbs, cranberries and onion of the dish's icon.
 MEALS["cornbread_stuffing"] = {
     "palette": {"_": "ad6918", "a": "824a00", "b": "a25c00", "c": "ad6918", "d": "d47900", "e": "ec9718", "f": "febb00",
@@ -377,6 +628,10 @@ MEALS["cornbread_stuffing"] = {
 
 
 # ---------------------------------------------------------------- drawing
+
+MEALS.update(menu_kitchen.PAINT)
+MEALS.update(table_produce.PAINT)
+
 
 def rgba(hex_colour):
     return tuple(int(hex_colour[i:i + 2], 16) for i in (0, 2, 4)) + (255,)

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "jugcraft:window_bench",
+    "minecraft:yellow_wool"
+  ],
+  "result": {
+    "id": "jugcraft:ochre_window_seat",
+    "count": 1
+  }
+}

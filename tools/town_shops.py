@@ -27,6 +27,22 @@ import winter_wardrobe as tailoring
 TABLET_OUTPUTS = Path(__file__).resolve().parents[1] / "src/main/resources/data/jugcraft/tags/item/tablet_outputs.json"
 
 SHOPS = {
+    "bakery_counter": {
+        "name": "The Bakery",
+        "sells": [["minecraft:bread", 4, 3], ["jugcraft:dinner_roll", 2, 3], ["minecraft:cookie", 4, 3],
+                  ["jugcraft:apple_cider_donut", 1, 4], ["jugcraft:apple_pie_slice", 1, 5],
+                  ["jugcraft:cranberry_pie_slice", 1, 5], ["jugcraft:coffee_cake_slice", 1, 5],
+                  ["minecraft:pumpkin_pie", 1, 6]],
+        "buys": [],
+    },
+    "tavern_supper": {
+        "name": "Tavern Supper",
+        "sells": [["jugcraft:tomato_soup", 1, 6], ["jugcraft:mushroom_barley_soup", 1, 7],
+                  ["jugcraft:harvest_stew", 1, 8], ["jugcraft:dinner_roll", 2, 3],
+                  ["jugcraft:mint_tea", 1, 4], ["jugcraft:sweet_cider", 1, 5],
+                  ["jugcraft:apple_cider_donut", 1, 4]],
+        "buys": [],
+    },
     **{key: {"name": name, "sells": tailoring.offers(key), "buys": []} for key,name in tailoring.SHOPS.items()},
     **{shop: {"name": guild.SHOPS[shop], "sells": [["jugcraft:"+key, count, price] for key,count,price,_,_ in stock], "buys": []}
        for shop,stock in guild.STOCK.items()},
@@ -131,6 +147,7 @@ SHOPS = {
 # keeper goes out for the evening (town/TownRoutine.java). The taverns never shut: at any hour their innkeepers sell the
 # General Store's ESSENTIALS, at the store's own prices, so nobody is ever left without light, food or a bed.
 HOURS = {shop: [1000, 12000] for shop in SHOPS}
+HOURS["tavern_supper"] = [0, 24000]
 # The guild counter below daylight serves all three mine shifts.
 HOURS["deepstead_lampwright"] = [0, 24000]
 HOURS["deepstead_outfitter"] = [0, 24000]
@@ -210,9 +227,9 @@ def loop_errors(shops=None, formable=None):
                 if count < 1 or count > 64 or price < 1:
                     errors.append(f"{shop} {side} {item}: count {count}, price {price}")
         open_at, close_at = HOURS[shop]
-        if shop in ("deepstead_lampwright", "deepstead_outfitter", *guild.SHOPS):
+        if shop in ("tavern_supper", "deepstead_lampwright", "deepstead_outfitter", *guild.SHOPS):
             if [open_at, close_at] != [0, 24000]:
-                errors.append("Deepstead's shift counter must cover the whole day")
+                errors.append(f"{shop} must cover the whole day")
         elif not 0 <= open_at < close_at <= 18000:
             errors.append(f"{shop}: hours {open_at}-{close_at} must fall between dawn and midnight")
     always = {item for item, _, _, themes in offers(ESSENTIALS_FROM, "sells", shops) if themes is None}

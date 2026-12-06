@@ -328,8 +328,8 @@
           "dye": ""
         },
         "baby": {
-          "model": "bird",
-          "skin": "menagerie/wildlife/entity/bird/american_robin",
+          "model": "birdbaby",
+          "skin": "entity/nursery/american_robin",
           "dye": ""
         }
       },
@@ -340,8 +340,8 @@
           "dye": ""
         },
         "baby": {
-          "model": "bird",
-          "skin": "menagerie/wildlife/entity/bird/blue_jay",
+          "model": "birdbaby",
+          "skin": "entity/nursery/blue_jay",
           "dye": ""
         }
       },
@@ -352,8 +352,8 @@
           "dye": ""
         },
         "baby": {
-          "model": "bird",
-          "skin": "menagerie/wildlife/entity/bird/carolina_chickadee",
+          "model": "birdbaby",
+          "skin": "entity/nursery/carolina_chickadee",
           "dye": ""
         }
       },
@@ -364,8 +364,8 @@
           "dye": ""
         },
         "baby": {
-          "model": "bird",
-          "skin": "menagerie/wildlife/entity/bird/northern_cardinal",
+          "model": "birdbaby",
+          "skin": "entity/nursery/northern_cardinal",
           "dye": ""
         }
       },
@@ -376,8 +376,8 @@
           "dye": ""
         },
         "baby": {
-          "model": "bird",
-          "skin": "menagerie/wildlife/entity/bird/red_winged_blackbird",
+          "model": "birdbaby",
+          "skin": "entity/nursery/red_winged_blackbird",
           "dye": ""
         }
       },
@@ -388,8 +388,8 @@
           "dye": ""
         },
         "baby": {
-          "model": "bird",
-          "skin": "menagerie/wildlife/entity/bird/stellers_jay",
+          "model": "birdbaby",
+          "skin": "entity/nursery/stellers_jay",
           "dye": ""
         }
       },
@@ -400,8 +400,8 @@
           "dye": ""
         },
         "baby": {
-          "model": "bird",
-          "skin": "menagerie/wildlife/entity/bird/tufted_titmouse",
+          "model": "birdbaby",
+          "skin": "entity/nursery/tufted_titmouse",
           "dye": ""
         }
       },
@@ -412,8 +412,8 @@
           "dye": ""
         },
         "baby": {
-          "model": "bird",
-          "skin": "menagerie/wildlife/entity/bird/white_throated_sparrow",
+          "model": "birdbaby",
+          "skin": "entity/nursery/white_throated_sparrow",
           "dye": ""
         }
       },
@@ -424,9 +424,9 @@
           "dye": "menagerie/wildlife/entity/bird/dye/black"
         },
         "baby": {
-          "model": "bird",
-          "skin": "menagerie/wildlife/entity/bird/american_robin",
-          "dye": "menagerie/wildlife/entity/bird/dye/black"
+          "model": "birdbaby",
+          "skin": "entity/nursery/american_robin",
+          "dye": "entity/nursery/bird_black"
         }
       },
       "dye_blue": {
@@ -436,9 +436,9 @@
           "dye": "menagerie/wildlife/entity/bird/dye/blue"
         },
         "baby": {
-          "model": "bird",
-          "skin": "menagerie/wildlife/entity/bird/american_robin",
-          "dye": "menagerie/wildlife/entity/bird/dye/blue"
+          "model": "birdbaby",
+          "skin": "entity/nursery/american_robin",
+          "dye": "entity/nursery/bird_blue"
         }
       },
       "dye_brown": {
@@ -448,9 +448,9 @@
           "dye": "menagerie/wildlife/entity/bird/dye/brown"
         },
         "baby": {
-          "model": "bird",
-          "skin": "menagerie/wildlife/entity/bird/american_robin",
-          "dye": "menagerie/wildlife/entity/bird/dye/brown"
+          "model": "birdbaby",
+          "skin": "entity/nursery/american_robin",
+          "dye": "entity/nursery/bird_brown"
         }
       },
       "dye_cyan": {
@@ -460,9 +460,9 @@
           "dye": "menagerie/wildlife/entity/bird/dye/cyan"
         },
         "baby": {
-          "model": "bird",
-          "skin": "menagerie/wildlife/entity/bird/american_robin",
-          "dye": "menagerie/wildlife/entity/bird/dye/cyan"
+          "model": "birdbaby",
+          "skin": "entity/nursery/american_robin",
+          "dye": "entity/nursery/bird_cyan"
         }
       },
       "dye_gray": {
@@ -472,9 +472,9 @@
           "dye": "menagerie/wildlife/entity/bird/dye/gray"
         },
         "baby": {
-          "model": "bird",
-          "skin": "menagerie/wildlife/entity/bird/american_robin",
-          "dye": "menagerie/wildlife/entity/bird/dye/gray"
+          "model": "birdbaby",
+          "skin": "entity/nursery/american_robin",
+          "dye": "entity/nursery/bird_gray"
         }
       },
       "dye_green": {
@@ -484,9 +484,9 @@
           "dye": "menagerie/wildlife/entity/bird/dye/green"
         },
         "baby": {
-          "model": "bird",
-          "skin": "menagerie/wildlife/entity/bird/american_robin",
-          "dye": "menagerie/wildlife/entity/bird/dye/green"
+          "model": "birdbaby",
+          "skin": "entity/nursery/american_robin",
+          "dye": "entity/nursery/bird_green"
         }
       },
       "dye_light_blue": {
@@ -496,9 +496,9 @@
           "dye": "menagerie/wildlife/entity/bird/dye/light_blue"
         },
         "baby": {
-          "model": "bird",
-          "skin": "menagerie/wildlife/entity/bird/american_robin",
-          "dye": "menagerie/wildlife/entity/bird/dye/light_blue"
+          "model": "birdbaby",
+          "skin": "entity/nursery/american_robin",
+          "dye": "entity/nursery/bird_light_blue"
         }
       },
       "dye_light_gray": {
@@ -508,9 +508,9 @@
           "dye": "menagerie/wildlife/entity/bird/dye/light_gray"
         },
         "baby": {
-          "model": "bird",
-          "skin": "menagerie/wildlife/entity/bird/american_robin",
-          "dye": "menagerie/wildlife/entity/bird/dye/light_gray"
+          "model": "birdbaby",
+          "skin": "entity/nursery/american_robin",
+          "dye": "entity/nursery/bird_light_gray"
         }
       },
       "dye_lime": {
@@ -520,9 +520,9 @@
           "dye": "menagerie/wildlife/entity/bird/dye/lime"
         },
         "baby": {
-          "model": "bird",
-          "skin": "menagerie/wildlife/entity/bird/american_robin",
-          "dye": "menagerie/wildlife/entity/bird/dye/lime"
+          "model": "birdbaby",
+          "skin": "entity/nursery/american_robin",
+          "dye": "entity/nursery/bird_lime"
         }
       },
       "dye_magenta": {
@@ -532,9 +532,9 @@
           "dye": "menagerie/wildlife/entity/bird/dye/magenta"
         },
         "baby": {
-          "model": "bird",
-          "skin": "menagerie/wildlife/entity/bird/american_robin",
-          "dye": "menagerie/wildlife/entity/bird/dye/magenta"
+          "model": "birdbaby",
+          "skin": "entity/nursery/american_robin",
+          "dye": "entity/nursery/bird_magenta"
         }
       },
       "dye_orange": {
@@ -544,9 +544,9 @@
           "dye": "menagerie/wildlife/entity/bird/dye/orange"
         },
         "baby": {
-          "model": "bird",
-          "skin": "menagerie/wildlife/entity/bird/american_robin",
-          "dye": "menagerie/wildlife/entity/bird/dye/orange"
+          "model": "birdbaby",
+          "skin": "entity/nursery/american_robin",
+          "dye": "entity/nursery/bird_orange"
         }
       },
       "dye_pink": {
@@ -556,9 +556,9 @@
           "dye": "menagerie/wildlife/entity/bird/dye/pink"
         },
         "baby": {
-          "model": "bird",
-          "skin": "menagerie/wildlife/entity/bird/american_robin",
-          "dye": "menagerie/wildlife/entity/bird/dye/pink"
+          "model": "birdbaby",
+          "skin": "entity/nursery/american_robin",
+          "dye": "entity/nursery/bird_pink"
         }
       },
       "dye_purple": {
@@ -568,9 +568,9 @@
           "dye": "menagerie/wildlife/entity/bird/dye/purple"
         },
         "baby": {
-          "model": "bird",
-          "skin": "menagerie/wildlife/entity/bird/american_robin",
-          "dye": "menagerie/wildlife/entity/bird/dye/purple"
+          "model": "birdbaby",
+          "skin": "entity/nursery/american_robin",
+          "dye": "entity/nursery/bird_purple"
         }
       },
       "dye_red": {
@@ -580,9 +580,9 @@
           "dye": "menagerie/wildlife/entity/bird/dye/red"
         },
         "baby": {
-          "model": "bird",
-          "skin": "menagerie/wildlife/entity/bird/american_robin",
-          "dye": "menagerie/wildlife/entity/bird/dye/red"
+          "model": "birdbaby",
+          "skin": "entity/nursery/american_robin",
+          "dye": "entity/nursery/bird_red"
         }
       },
       "dye_white": {
@@ -592,9 +592,9 @@
           "dye": "menagerie/wildlife/entity/bird/dye/white"
         },
         "baby": {
-          "model": "bird",
-          "skin": "menagerie/wildlife/entity/bird/american_robin",
-          "dye": "menagerie/wildlife/entity/bird/dye/white"
+          "model": "birdbaby",
+          "skin": "entity/nursery/american_robin",
+          "dye": "entity/nursery/bird_white"
         }
       },
       "dye_yellow": {
@@ -604,9 +604,9 @@
           "dye": "menagerie/wildlife/entity/bird/dye/yellow"
         },
         "baby": {
-          "model": "bird",
-          "skin": "menagerie/wildlife/entity/bird/american_robin",
-          "dye": "menagerie/wildlife/entity/bird/dye/yellow"
+          "model": "birdbaby",
+          "skin": "entity/nursery/american_robin",
+          "dye": "entity/nursery/bird_yellow"
         }
       }
     }
@@ -636,7 +636,7 @@
         "baby": {
           "model": "blackbearbaby",
           "skin": "menagerie/wildlife/entity/black_bear/black_bear_baby",
-          "dye": ""
+          "dye": "entity/nursery/black_bear_black"
         }
       },
       "dye_blue": {
@@ -648,7 +648,7 @@
         "baby": {
           "model": "blackbearbaby",
           "skin": "menagerie/wildlife/entity/black_bear/black_bear_baby",
-          "dye": ""
+          "dye": "entity/nursery/black_bear_blue"
         }
       },
       "dye_brown": {
@@ -660,7 +660,7 @@
         "baby": {
           "model": "blackbearbaby",
           "skin": "menagerie/wildlife/entity/black_bear/black_bear_baby",
-          "dye": ""
+          "dye": "entity/nursery/black_bear_brown"
         }
       },
       "dye_cyan": {
@@ -672,7 +672,7 @@
         "baby": {
           "model": "blackbearbaby",
           "skin": "menagerie/wildlife/entity/black_bear/black_bear_baby",
-          "dye": ""
+          "dye": "entity/nursery/black_bear_cyan"
         }
       },
       "dye_gray": {
@@ -684,7 +684,7 @@
         "baby": {
           "model": "blackbearbaby",
           "skin": "menagerie/wildlife/entity/black_bear/black_bear_baby",
-          "dye": ""
+          "dye": "entity/nursery/black_bear_gray"
         }
       },
       "dye_green": {
@@ -696,7 +696,7 @@
         "baby": {
           "model": "blackbearbaby",
           "skin": "menagerie/wildlife/entity/black_bear/black_bear_baby",
-          "dye": ""
+          "dye": "entity/nursery/black_bear_green"
         }
       },
       "dye_light_blue": {
@@ -708,7 +708,7 @@
         "baby": {
           "model": "blackbearbaby",
           "skin": "menagerie/wildlife/entity/black_bear/black_bear_baby",
-          "dye": ""
+          "dye": "entity/nursery/black_bear_light_blue"
         }
       },
       "dye_light_gray": {
@@ -720,7 +720,7 @@
         "baby": {
           "model": "blackbearbaby",
           "skin": "menagerie/wildlife/entity/black_bear/black_bear_baby",
-          "dye": ""
+          "dye": "entity/nursery/black_bear_light_gray"
         }
       },
       "dye_lime": {
@@ -732,7 +732,7 @@
         "baby": {
           "model": "blackbearbaby",
           "skin": "menagerie/wildlife/entity/black_bear/black_bear_baby",
-          "dye": ""
+          "dye": "entity/nursery/black_bear_lime"
         }
       },
       "dye_magenta": {
@@ -744,7 +744,7 @@
         "baby": {
           "model": "blackbearbaby",
           "skin": "menagerie/wildlife/entity/black_bear/black_bear_baby",
-          "dye": ""
+          "dye": "entity/nursery/black_bear_magenta"
         }
       },
       "dye_orange": {
@@ -756,7 +756,7 @@
         "baby": {
           "model": "blackbearbaby",
           "skin": "menagerie/wildlife/entity/black_bear/black_bear_baby",
-          "dye": ""
+          "dye": "entity/nursery/black_bear_orange"
         }
       },
       "dye_pink": {
@@ -768,7 +768,7 @@
         "baby": {
           "model": "blackbearbaby",
           "skin": "menagerie/wildlife/entity/black_bear/black_bear_baby",
-          "dye": ""
+          "dye": "entity/nursery/black_bear_pink"
         }
       },
       "dye_purple": {
@@ -780,7 +780,7 @@
         "baby": {
           "model": "blackbearbaby",
           "skin": "menagerie/wildlife/entity/black_bear/black_bear_baby",
-          "dye": ""
+          "dye": "entity/nursery/black_bear_purple"
         }
       },
       "dye_red": {
@@ -792,7 +792,7 @@
         "baby": {
           "model": "blackbearbaby",
           "skin": "menagerie/wildlife/entity/black_bear/black_bear_baby",
-          "dye": ""
+          "dye": "entity/nursery/black_bear_red"
         }
       },
       "dye_white": {
@@ -804,7 +804,7 @@
         "baby": {
           "model": "blackbearbaby",
           "skin": "menagerie/wildlife/entity/black_bear/black_bear_baby",
-          "dye": ""
+          "dye": "entity/nursery/black_bear_white"
         }
       },
       "dye_yellow": {
@@ -816,7 +816,7 @@
         "baby": {
           "model": "blackbearbaby",
           "skin": "menagerie/wildlife/entity/black_bear/black_bear_baby",
-          "dye": ""
+          "dye": "entity/nursery/black_bear_yellow"
         }
       }
     }
@@ -1044,7 +1044,7 @@
         "baby": {
           "model": "capybarababy",
           "skin": "menagerie/wildlife/entity/capybara/capybara_baby",
-          "dye": ""
+          "dye": "entity/nursery/capybara_cyan"
         }
       },
       "dye_gray": {
@@ -1128,7 +1128,7 @@
         "baby": {
           "model": "capybarababy",
           "skin": "menagerie/wildlife/entity/capybara/capybara_baby",
-          "dye": ""
+          "dye": "entity/nursery/capybara_light_gray"
         }
       },
       "dye_lime": {
@@ -1188,7 +1188,7 @@
         "baby": {
           "model": "capybarababy",
           "skin": "menagerie/wildlife/entity/capybara/capybara_baby",
-          "dye": ""
+          "dye": "entity/nursery/capybara_orange"
         }
       },
       "dye_pink": {
@@ -1200,7 +1200,7 @@
         "baby": {
           "model": "capybarababy",
           "skin": "menagerie/wildlife/entity/capybara/capybara_baby",
-          "dye": ""
+          "dye": "entity/nursery/capybara_pink"
         }
       },
       "dye_purple": {
@@ -1212,7 +1212,7 @@
         "baby": {
           "model": "capybarababy",
           "skin": "menagerie/wildlife/entity/capybara/capybara_baby",
-          "dye": ""
+          "dye": "entity/nursery/capybara_purple"
         }
       },
       "dye_red": {
@@ -1272,7 +1272,7 @@
         "baby": {
           "model": "capybarababy",
           "skin": "menagerie/wildlife/entity/capybara/capybara_baby",
-          "dye": ""
+          "dye": "entity/nursery/capybara_yellow"
         }
       }
     }

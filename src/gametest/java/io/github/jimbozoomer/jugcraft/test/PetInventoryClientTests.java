@@ -26,6 +26,24 @@ public final class PetInventoryClientTests implements FabricClientGameTest {
     public void runTest(ClientGameTestContext c){
         try(var world=c.worldBuilder().adjustSettings(s->s.setGameMode(WorldCreationUiState.SelectedGameMode.CREATIVE)).create()){
             world.getConnection().waitForChunksRender(); var server=world.getServer();
+            server.runOnServer(s->{
+                var p=s.getPlayerList().getPlayers().getFirst();
+                var level=p.level();
+                var a=net.minecraft.world.entity.EntityTypes.HORSE.create(level,net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+                var b=net.minecraft.world.entity.EntityTypes.HORSE.create(level,net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+                a.snapTo(p.getX(),p.getY(),p.getZ(),0,0);
+                b.snapTo(p.getX(),p.getY(),p.getZ(),0,0);
+                level.addFreshEntity(a);
+                level.addFreshEntity(b);
+                var cargo=new net.minecraft.world.SimpleContainer(27);
+                p.openMenu(new net.minecraft.world.SimpleMenuProvider((n,inv,who)->new PetCargoMenu(n,inv,cargo,3,b),
+                    net.minecraft.network.chat.Component.literal("Other mount")));
+                var open=p.containerMenu;
+                if(open==p.inventoryMenu || !Pets.store(a,new net.minecraft.nbt.CompoundTag(),false) || p.containerMenu!=open)
+                    throw new AssertionError("Recalling the first mount interrupted another inventory");
+                if(!Pets.store(b,new net.minecraft.nbt.CompoundTag(),false) || p.containerMenu!=p.inventoryMenu)
+                    throw new AssertionError("Stored mount left a live menu behind");
+            });
             UUID[] id=new UUID[4];
             // The empty stable first.
             server.runOnServer(s->{var p=s.getPlayerList().getPlayers().getFirst();Pets.view(p,"");});

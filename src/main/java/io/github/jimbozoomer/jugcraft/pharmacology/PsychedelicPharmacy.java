@@ -63,6 +63,7 @@ public final class PsychedelicPharmacy {
 			ITEMS.put(seed, JugcraftRegistry.item(seed, p -> new BlockItem(block, p)));
 		}
 		DreamStudies.register();
+		DreamWorkshop.register();
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(e -> ITEMS.forEach((id, item) -> { if (Pharmacology.isProfile(id)) e.accept(item); }));
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(e -> ITEMS.forEach((id, item) -> { if (!Pharmacology.isProfile(id)) e.accept(item); }));
 	}

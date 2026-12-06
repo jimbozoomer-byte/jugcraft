@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "jugcraft:inkvein_helleborine",
+    "minecraft:paper",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "jugcraft:vesper_press_inkvein_helleborine",
+    "count": 1
+  }
+}

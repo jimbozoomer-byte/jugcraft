@@ -1,0 +1,25 @@
+{
+  "type": "jugcraft:starter_working",
+  "station": 4,
+  "heated": false,
+  "time": 120,
+  "ingredients": [
+    {
+      "ingredient": "#c:ingots/steel",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "jugcraft:steel_shaft_blank",
+    "count": 4
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "tool": {
+    "id": "jugcraft:rod_die"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " R ",
+    "GBG",
+    " P "
+  ],
+  "key": {
+    "R": "minecraft:red_wool",
+    "G": "minecraft:gold_ingot",
+    "B": "minecraft:bell",
+    "P": "minecraft:packed_ice"
+  },
+  "result": {
+    "id": "jugcraft:krampus_crossing_bell",
+    "count": 1
+  }
+}

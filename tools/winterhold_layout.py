@@ -143,6 +143,18 @@ def apply_layout(legacy, layout):
     craft_flagship_rooms(cells, put)
     from academy_hall_masterwork import craft_hall_masterwork
     craft_hall_masterwork(cells, put)
+    from academy_residences import furnish as furnish_residences
+    furnish_residences(cells,put)
+    from academy_collections import furnish as furnish_collections
+    furnish_collections(cells,put)
+    from academy_services import furnish as furnish_services
+    furnish_services(cells,put)
+    from home_faculty import furnish as furnish_faculty
+    furnish_faculty(cells,put)
+    from academy_secrets import furnish as furnish_secrets
+    furnish_secrets(cells,put)
+    from academy_balcony import furnish as furnish_balcony
+    furnish_balcony(cells,put)
     final_palette = sorted(set(cells.values()))
     indices = {block: i for i, block in enumerate(final_palette)}
     blocks = []

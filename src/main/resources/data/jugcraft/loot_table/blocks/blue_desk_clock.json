@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jugcraft:blue_desk_clock"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "jugcraft:blocks/blue_desk_clock"
+}

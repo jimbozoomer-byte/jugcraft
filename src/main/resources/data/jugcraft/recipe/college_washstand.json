@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:spruce_planks",
+    "minecraft:quartz",
+    "minecraft:bowl",
+    "minecraft:light_blue_dye"
+  ],
+  "result": {
+    "id": "jugcraft:college_washstand",
+    "count": 1
+  }
+}

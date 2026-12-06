@@ -23,6 +23,8 @@ import net.minecraft.world.phys.Vec3;
  * like a chest, wherever the train stands. Its goods spill out if it is broken or comes off the line.
  */
 public class CargoWagon extends TrainCar {
+    private boolean freight;
+    public boolean freightEnabled() { return freight; }
 	public static final double LENGTH = 3.5;
 	public static final float WIDTH = 1.4F;
 	public static final float HEIGHT = 2.35F;
@@ -66,9 +68,17 @@ public class CargoWagon extends TrainCar {
 
 	@Override
 	public InteractionResult use(Player player, InteractionHand hand) {
+		if (player.isShiftKeyDown() && FreightTransfer.isPort(player.getItemInHand(hand))) {
+			if (player instanceof net.minecraft.server.level.ServerPlayer p && p.isAlive() && !p.isSpectator()
+					&& io.github.jimbozoomer.jugcraft.concordance.Authority.mayChange(p.level(),p,blockPosition())) {
+				freight=!freight;
+				player.sendSystemMessage(Component.literal(freight ? "Automatic freight enabled for this wagon." : "Automatic freight disabled."));
+			}
+			return InteractionResult.SUCCESS;
+		}
 		if (!level().isClientSide()) {
 			player.openMenu(new SimpleMenuProvider((id, inventory, p) -> ChestMenu.threeRows(id, inventory, cargo),
-					Component.translatable("entity.jugcraft.cargo_wagon")));
+					Component.translatable("entity.jugcraft.cargo_wagon").append(freight ? "   /   Automatic" : "")));
 		}
 		return InteractionResult.SUCCESS;
 	}
@@ -81,6 +91,7 @@ public class CargoWagon extends TrainCar {
 	@Override
 	protected void readAdditionalSaveData(ValueInput input) {
 		super.readAdditionalSaveData(input);
+		freight=input.getBooleanOr("AutomaticFreight",false);
 		NonNullList<ItemStack> items = NonNullList.withSize(SLOTS, ItemStack.EMPTY);
 		ContainerHelper.loadAllItems(input, items);
 		for (int i = 0; i < SLOTS; i++) {
@@ -91,6 +102,7 @@ public class CargoWagon extends TrainCar {
 	@Override
 	protected void addAdditionalSaveData(ValueOutput output) {
 		super.addAdditionalSaveData(output);
+		output.putBoolean("AutomaticFreight",freight);
 		NonNullList<ItemStack> items = NonNullList.withSize(SLOTS, ItemStack.EMPTY);
 		for (int i = 0; i < SLOTS; i++) {
 			items.set(i, cargo.getItem(i));

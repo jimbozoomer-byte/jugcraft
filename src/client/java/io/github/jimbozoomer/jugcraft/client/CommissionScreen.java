@@ -77,8 +77,11 @@ public final class CommissionScreen extends AbstractContainerScreen<CommissionMe
         g.text(font,"Delivered: "+progress+" / "+order.count(),142,94,TradeLook.CREAM,false);
         g.fill(142,107,282,113,0xFF171E21);
         g.fill(142,107,142+140*Math.min(progress,order.count())/order.count(),113,TradeLook.GAIN);
-        g.text(font,"Reward: "+order.reward()+(order.reward()==1?" Jug":" Jugs"),142,120,TradeLook.GOLD,false);
-        g.text(font,"Party delivered: "+menu.party(selected),142,134,TradeLook.TAN,false);
+        var book=order.book();
+        g.item(book,142,115);
+        g.text(font,ScreenKit.fit(font,book.getHoverName().getString(),120),162,119,TradeLook.GOLD,false);
+        String pay=order.reward()+(order.reward()==1?" Jug":" Jugs");
+        g.text(font,ScreenKit.fit(font,"+ "+pay+"    Party delivered "+menu.party(selected),140),142,135,TradeLook.TAN,false);
         String status=menu.paid(selected)?"Completed for this cycle":(progress==order.count()?"Ready to collect":"In your bag: "+menu.carried(selected));
         g.text(font,ScreenKit.fit(font,status,114),12,180,menu.paid(selected)?TradeLook.GAIN:TradeLook.CREAM,false);
         g.text(font,"Personal quotas. Party totals recognize contributors.",12,204,TradeLook.TAN,false);

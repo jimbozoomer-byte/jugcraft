@@ -1,0 +1,722 @@
+[
+  {
+    "id": "fair_desk",
+    "kind": "desk",
+    "box": [
+      0,
+      0,
+      0.58,
+      16,
+      15.724,
+      15.42
+    ]
+  },
+  {
+    "id": "fair_counter",
+    "kind": "counter",
+    "box": [
+      2.74,
+      0,
+      5.05,
+      13.26,
+      15.63,
+      10.95
+    ]
+  },
+  {
+    "id": "fair_canopy",
+    "kind": "canopy",
+    "box": [
+      0,
+      9.43,
+      0,
+      16,
+      15.9,
+      16
+    ]
+  },
+  {
+    "id": "fair_pole",
+    "kind": "pole",
+    "box": [
+      6.66,
+      0,
+      6.66,
+      9.34,
+      16,
+      9.34
+    ]
+  },
+  {
+    "id": "fair_rope",
+    "kind": "rope",
+    "box": [
+      0,
+      10.41,
+      7.06,
+      16,
+      14.7,
+      8.94
+    ]
+  },
+  {
+    "id": "fair_finial",
+    "kind": "post",
+    "box": [
+      4.36,
+      0,
+      4.36,
+      11.64,
+      15.8,
+      11.64
+    ]
+  },
+  {
+    "id": "fair_bunting",
+    "kind": "garland",
+    "box": [
+      0,
+      8.19,
+      7.645,
+      16,
+      15.85,
+      8.355
+    ]
+  },
+  {
+    "id": "fair_camera",
+    "kind": "prop",
+    "box": [
+      1.948,
+      0,
+      2.215,
+      14.052,
+      15.64,
+      12.962
+    ]
+  },
+  {
+    "id": "fair_scale",
+    "kind": "prop",
+    "box": [
+      1.58,
+      0,
+      1.58,
+      14.42,
+      11.63,
+      14.42
+    ]
+  },
+  {
+    "id": "fair_treats",
+    "kind": "prop",
+    "box": [
+      1.84,
+      0,
+      1.84,
+      14.16,
+      8.45,
+      14.16
+    ]
+  },
+  {
+    "id": "fair_sheep",
+    "kind": "prop",
+    "box": [
+      1.5,
+      0,
+      3.83,
+      14.8,
+      12.84,
+      12.17
+    ]
+  },
+  {
+    "id": "fair_loom",
+    "kind": "prop",
+    "box": [
+      0.6,
+      0,
+      3.279,
+      15.4,
+      15.71,
+      12.5
+    ]
+  },
+  {
+    "id": "fair_thread",
+    "kind": "prop",
+    "box": [
+      1.5,
+      0,
+      3.5,
+      14.5,
+      8.95,
+      12.5
+    ]
+  },
+  {
+    "id": "fair_bell",
+    "kind": "bell",
+    "box": [
+      1.0,
+      0,
+      4.14,
+      15.0,
+      14.22,
+      11.86
+    ]
+  },
+  {
+    "id": "fair_hay",
+    "kind": "chair",
+    "box": [
+      0.5,
+      0,
+      1.925,
+      15.5,
+      11.26,
+      14.075
+    ]
+  },
+  {
+    "id": "fair_light",
+    "kind": "light",
+    "box": [
+      4.5,
+      0,
+      4.5,
+      11.5,
+      15.51,
+      11.5
+    ]
+  },
+  {
+    "id": "fair_podium1",
+    "kind": "step",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      11,
+      16
+    ]
+  },
+  {
+    "id": "fair_podium2",
+    "kind": "step",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      8,
+      16
+    ]
+  },
+  {
+    "id": "fair_podium3",
+    "kind": "step",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      5,
+      16
+    ]
+  },
+  {
+    "id": "fair_yield_rosette",
+    "kind": "wall",
+    "box": [
+      3.0,
+      0,
+      9.22,
+      13.0,
+      15.4,
+      15.0
+    ]
+  },
+  {
+    "id": "fair_vigour_rosette",
+    "kind": "wall",
+    "box": [
+      3.0,
+      0,
+      9.22,
+      13.0,
+      15.4,
+      15.0
+    ]
+  },
+  {
+    "id": "fair_fertility_rosette",
+    "kind": "wall",
+    "box": [
+      3.0,
+      0,
+      9.22,
+      13.0,
+      15.4,
+      15.0
+    ]
+  },
+  {
+    "id": "fair_hardiness_rosette",
+    "kind": "wall",
+    "box": [
+      3.0,
+      0,
+      9.22,
+      13.0,
+      15.4,
+      15.0
+    ]
+  },
+  {
+    "id": "fair_champion",
+    "kind": "prop",
+    "box": [
+      2.17,
+      0,
+      2.17,
+      13.83,
+      15.92,
+      13.83
+    ]
+  },
+  {
+    "id": "fair_winter_velvet",
+    "kind": "prop",
+    "box": [
+      2.5,
+      0,
+      3.74,
+      13.5,
+      3.6,
+      13.06
+    ]
+  },
+  {
+    "id": "fair_hart_toy",
+    "kind": "prop",
+    "box": [
+      2.45,
+      0,
+      2.9,
+      13.55,
+      15.44,
+      11.5
+    ]
+  },
+  {
+    "id": "fair_hart_hanging",
+    "kind": "wall",
+    "box": [
+      0.5,
+      0.56,
+      14.15,
+      15.5,
+      15.32,
+      15.985
+    ]
+  },
+  {
+    "id": "fair_hart_stool",
+    "kind": "chair",
+    "box": [
+      1.39,
+      0,
+      1.39,
+      14.61,
+      8.64,
+      14.61
+    ]
+  },
+  {
+    "id": "fair_hart_lamp",
+    "kind": "light",
+    "box": [
+      3.69,
+      0,
+      3.69,
+      12.31,
+      14.87,
+      12.31
+    ]
+  },
+  {
+    "id": "fair_hart_throws",
+    "kind": "prop",
+    "box": [
+      1.55,
+      0,
+      2.54,
+      14.85,
+      5.85,
+      13.45
+    ]
+  },
+  {
+    "id": "fair_hart_hamper",
+    "kind": "prop",
+    "box": [
+      1.7,
+      0,
+      1.065,
+      14.3,
+      14.36,
+      14.3
+    ]
+  },
+  {
+    "id": "fair_hart_weave",
+    "kind": "cloth",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      16,
+      16
+    ]
+  },
+  {
+    "id": "fair_hart_rug",
+    "kind": "rug",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      1,
+      16
+    ]
+  },
+  {
+    "id": "fair_hearth_fleece",
+    "kind": "prop",
+    "box": [
+      1.72,
+      0,
+      1.72,
+      14.28,
+      10.2,
+      14.28
+    ]
+  },
+  {
+    "id": "fair_hedgehog_toy",
+    "kind": "prop",
+    "box": [
+      1.564,
+      0,
+      1.565,
+      14.436,
+      14.5,
+      14.39
+    ]
+  },
+  {
+    "id": "fair_hedgehog_hanging",
+    "kind": "wall",
+    "box": [
+      0.5,
+      0.56,
+      14.15,
+      15.5,
+      15.32,
+      15.985
+    ]
+  },
+  {
+    "id": "fair_hedgehog_stool",
+    "kind": "chair",
+    "box": [
+      1.39,
+      0,
+      1.39,
+      14.61,
+      8.64,
+      14.61
+    ]
+  },
+  {
+    "id": "fair_hedgehog_lamp",
+    "kind": "light",
+    "box": [
+      3.69,
+      0,
+      3.69,
+      12.31,
+      14.87,
+      12.31
+    ]
+  },
+  {
+    "id": "fair_hedgehog_throws",
+    "kind": "prop",
+    "box": [
+      1.55,
+      0,
+      2.54,
+      14.85,
+      5.85,
+      13.45
+    ]
+  },
+  {
+    "id": "fair_hedgehog_hamper",
+    "kind": "prop",
+    "box": [
+      1.7,
+      0,
+      1.065,
+      14.3,
+      14.36,
+      14.3
+    ]
+  },
+  {
+    "id": "fair_hedgehog_weave",
+    "kind": "cloth",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      16,
+      16
+    ]
+  },
+  {
+    "id": "fair_hedgehog_rug",
+    "kind": "rug",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      1,
+      16
+    ]
+  },
+  {
+    "id": "fair_sunny_down",
+    "kind": "prop",
+    "box": [
+      3.68,
+      0,
+      4.54,
+      11.908,
+      14.4,
+      11.46
+    ]
+  },
+  {
+    "id": "fair_duck_toy",
+    "kind": "prop",
+    "box": [
+      2.87,
+      0,
+      2.45,
+      13.13,
+      14.92,
+      14.124
+    ]
+  },
+  {
+    "id": "fair_duck_hanging",
+    "kind": "wall",
+    "box": [
+      0.5,
+      0.56,
+      14.15,
+      15.5,
+      15.32,
+      15.985
+    ]
+  },
+  {
+    "id": "fair_duck_stool",
+    "kind": "chair",
+    "box": [
+      1.39,
+      0,
+      1.39,
+      14.61,
+      8.64,
+      14.61
+    ]
+  },
+  {
+    "id": "fair_duck_lamp",
+    "kind": "light",
+    "box": [
+      3.69,
+      0,
+      3.69,
+      12.31,
+      14.87,
+      12.31
+    ]
+  },
+  {
+    "id": "fair_duck_throws",
+    "kind": "prop",
+    "box": [
+      1.55,
+      0,
+      2.54,
+      14.85,
+      5.85,
+      13.45
+    ]
+  },
+  {
+    "id": "fair_duck_hamper",
+    "kind": "prop",
+    "box": [
+      1.7,
+      0,
+      1.065,
+      14.3,
+      14.36,
+      14.3
+    ]
+  },
+  {
+    "id": "fair_duck_weave",
+    "kind": "cloth",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      16,
+      16
+    ]
+  },
+  {
+    "id": "fair_duck_rug",
+    "kind": "rug",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      1,
+      16
+    ]
+  },
+  {
+    "id": "fair_pearl_flake",
+    "kind": "prop",
+    "box": [
+      2.43,
+      0,
+      2.43,
+      13.57,
+      4.58,
+      13.57
+    ]
+  },
+  {
+    "id": "fair_snail_toy",
+    "kind": "prop",
+    "box": [
+      2.95,
+      0.05,
+      1.59,
+      13.05,
+      12.81,
+      15.0
+    ]
+  },
+  {
+    "id": "fair_snail_hanging",
+    "kind": "wall",
+    "box": [
+      0.5,
+      0.56,
+      14.15,
+      15.5,
+      15.32,
+      15.985
+    ]
+  },
+  {
+    "id": "fair_snail_stool",
+    "kind": "chair",
+    "box": [
+      1.39,
+      0,
+      1.39,
+      14.61,
+      8.64,
+      14.61
+    ]
+  },
+  {
+    "id": "fair_snail_lamp",
+    "kind": "light",
+    "box": [
+      3.69,
+      0,
+      3.69,
+      12.31,
+      14.87,
+      12.31
+    ]
+  },
+  {
+    "id": "fair_snail_throws",
+    "kind": "prop",
+    "box": [
+      1.55,
+      0,
+      2.54,
+      14.85,
+      5.85,
+      13.45
+    ]
+  },
+  {
+    "id": "fair_snail_hamper",
+    "kind": "prop",
+    "box": [
+      1.7,
+      0,
+      1.065,
+      14.3,
+      14.36,
+      14.3
+    ]
+  },
+  {
+    "id": "fair_snail_weave",
+    "kind": "cloth",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      16,
+      16
+    ]
+  },
+  {
+    "id": "fair_snail_rug",
+    "kind": "rug",
+    "box": [
+      0,
+      0,
+      0,
+      16,
+      1,
+      16
+    ]
+  }
+]

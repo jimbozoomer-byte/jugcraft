@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " I ",
+    "SPS",
+    " P "
+  ],
+  "key": {
+    "I": "minecraft:white_wool",
+    "S": "minecraft:stick",
+    "P": "#minecraft:planks"
+  },
+  "result": {
+    "id": "jugcraft:yard_spools"
+  }
+}

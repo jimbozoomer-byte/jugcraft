@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "ingredients": [
+    "minecraft:bell",
+    "minecraft:redstone_torch",
+    "minecraft:prismarine_shard",
+    "minecraft:copper_ingot"
+  ],
+  "result": {
+    "id": "jugcraft:tidal_bell",
+    "count": 1
+  }
+}

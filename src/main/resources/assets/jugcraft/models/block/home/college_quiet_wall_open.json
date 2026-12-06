@@ -1,0 +1,145 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "mc_stone_bricks": "minecraft:block/stone_bricks",
+    "particle": "jugcraft:block/home/slate"
+  },
+  "elements": [
+    {
+      "from": [
+        0.0,
+        0,
+        0.0
+      ],
+      "to": [
+        1.0,
+        16,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mc_stone_bricks",
+          "uv": [
+            15.0,
+            0,
+            16.0,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#mc_stone_bricks",
+          "uv": [
+            0.0,
+            0,
+            1.0,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#mc_stone_bricks",
+          "uv": [
+            0.0,
+            0,
+            16.0,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#mc_stone_bricks",
+          "uv": [
+            0.0,
+            0,
+            16.0,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#mc_stone_bricks",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#mc_stone_bricks",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        15.0,
+        0,
+        0.0
+      ],
+      "to": [
+        16.0,
+        16,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mc_stone_bricks",
+          "uv": [
+            0.0,
+            0,
+            1.0,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#mc_stone_bricks",
+          "uv": [
+            15.0,
+            0,
+            16.0,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#mc_stone_bricks",
+          "uv": [
+            0.0,
+            0,
+            16.0,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#mc_stone_bricks",
+          "uv": [
+            0.0,
+            0,
+            16.0,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#mc_stone_bricks",
+          "uv": [
+            15.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#mc_stone_bricks",
+          "uv": [
+            15.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        }
+      }
+    }
+  ]
+}

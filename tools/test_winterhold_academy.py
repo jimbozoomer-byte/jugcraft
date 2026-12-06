@@ -82,6 +82,8 @@ class AcademyTests(unittest.TestCase):
         # new academy station, reward block or owned progression object.
         expected.update("jugcraft:" + colour + "_mum" for colour in ("red", "orange", "yellow", "purple"))
         expected.add("jugcraft:autumn_wreath")
+        from home_college import CATALOG
+        expected.update("jugcraft:"+name for name in CATALOG)
         self.assertEqual({s["id"] for s in self.palette if s["id"].startswith("jugcraft:")}, expected)
         for name, (pos, block) in STATIONS.items():
             self.assertEqual(self.block(pos), block, name)
@@ -130,6 +132,19 @@ class AcademyTests(unittest.TestCase):
                     if p not in visited and stand(p) and (dy <= 0 or free(x, y+2, z)):
                         visited.add(p)
                         queue.append(p)
+        for dx,dz in ((0,0),(82,16)):
+            for x,y,z in ((27,25,76),(27,34,76),(26,43,76),(25,34,74),(29,34,74),(33,34,74)):
+                self.assertIn((x+dx,y,z+dz),visited,"Residence landing or bedroom is cut off")
+        for point in ((102,25,30),(122,25,38),(153,25,28),(112,25,44),(43,17,38)):
+            self.assertTrue(point in visited,f"Clue or seal cannot be reached at {point}")
+        from academy_practicals import SITES
+        for school, (x,y,z,facing) in SITES.items():
+            dx,dz = {"east":(1,0),"west":(-1,0),"north":(0,-1),"south":(0,1)}[facing]
+            for offset in range(-2,3):
+                u,w = x+dz*offset,z-dx*offset
+                self.assertIn((u+dx,y,w+dz), visited, school)
+                self.assertEqual(self.block((u,y,w)), "jugcraft:college_bench_"+school)
+            self.assertEqual(self.block((x,y+1,z)), "jugcraft:college_lab_"+school)
         for name, pos in ROOMS.items():
             self.assertTrue(pos in visited, f"Unreachable room: {name} at {pos}")
         for pos in ((105, 35, 34), (112, 35, 27), (119, 35, 34)):
@@ -138,6 +153,167 @@ class AcademyTests(unittest.TestCase):
             x, y, z = pos
             self.assertTrue(any((x+dx, y, z+dz) in visited
                                 for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1))), name)
+
+    def test_practical_instruments_and_watered_bed(self):
+        from home_practical import DESIGNS
+        from academy_practicals import SITES
+        pieces = {"jugcraft:college_"+key for key,*_ in DESIGNS}
+        self.assertEqual(len(pieces),80)
+        self.assertFalse(pieces-{v["id"] for v in self.cells.values()})
+        x,y,z,_ = SITES["strata"]
+        self.assertEqual(self.block((x+1,y+1,z)), "jugcraft:college_arch_left")
+        self.assertEqual(self.block((x-1,y+1,z)), "jugcraft:college_arch_right")
+        x,y,z,_ = SITES["echo"]
+        for offset,part in zip((-2,-1,0,1,2),("note_low","note_mid","lab_echo","note_high","manual_echo")):
+            self.assertEqual(self.block((x,y+1,z+offset)), "jugcraft:college_"+part)
+        x,y,z,_ = SITES["verdance"]
+        self.assertEqual(self.block((x,y+1,z+3)), "minecraft:wheat")
+        self.assertEqual(self.block((x,y,z+3)), "minecraft:farmland")
+        for dx,dz in ((1,0),(-1,0),(0,1),(0,-1),(0,0)):
+            self.assertNotEqual(self.block((x+dx,y,z+4+dz)), "minecraft:air")
+
+    def test_herbarium_has_a_roof_and_both_studies_have_exits(self):
+        for x in range(21,34):
+            for z in range(70,83):
+                self.assertIn(self.block((x+82,52-abs(x-27),z+16)),
+                              ("minecraft:light_blue_stained_glass","minecraft:waxed_weathered_cut_copper"))
+        for dx,dz in ((0,0),(82,16)):
+            for x,z in ((22,70),(32,82)):
+                for y in (43,44,45):
+                    self.assertEqual(self.block((x+dx,y,z+dz)),"minecraft:air")
+
+    def test_glass_hearth_and_survey_shortcut(self):
+        for x,name in enumerate(("foot_bellows","glass_hearth","star_mould"),41):
+            self.assertEqual(self.block((x,18,31)),"jugcraft:college_"+name)
+            self.assertEqual(self.cells[x,18,31]["properties"]["facing"],"south")
+        self.assertEqual(self.block((56,18,31)),"jugcraft:college_survey_map")
+        for x,z,side in ((86,38,"east"),(79,43,"west")):
+            for y in (17,18):
+                self.assertEqual(self.block((x,y,z)),"jugcraft:college_quiet_wall")
+                self.assertEqual(self.cells[x,y,z]["properties"]["facing"],side)
+        path=[(x,38) for x in range(83,90) if x!=86]+[(83,z) for z in range(39,44)]+[(x,43) for x in (78,80,81,82)]
+        for x,z in path:
+            self.assertNotEqual(self.block((x,16,z)),"minecraft:air")
+            self.assertIn(self.block((x,17,z)),("minecraft:air","minecraft:green_carpet","minecraft:cyan_carpet"))
+            self.assertEqual(self.block((x,18,z)),"minecraft:air")
+
+    def test_readable_sky_row_and_bridge_trail(self):
+        for x,sign in enumerate(("sail","hare","fir"),67):
+            self.assertEqual(self.block((x,50,44)),"jugcraft:college_inlay_"+sign)
+            self.assertEqual(self.block((x,52,46)),"jugcraft:college_sky_plate")
+            self.assertEqual(self.block((x,54,47)),"jugcraft:college_glass_"+sign)
+            for y in (51,52):
+                for z in (43,44,45):
+                    self.assertEqual(self.block((x,y,z)),"minecraft:air")
+        self.assertEqual(self.block((74,50,36)),"jugcraft:college_inlay_crown")
+        self.assertEqual(self.block((74,51,36)),"jugcraft:college_garden_sight")
+        for z,mark in zip((152,140,130),("breath","feather","bell")):
+            self.assertEqual(self.block((64,25,z)),"jugcraft:college_wind_"+mark)
+            for x in range(65,72):
+                for y in (25,26):
+                    self.assertEqual(self.block((x,y,z)),"minecraft:air")
+        self.assertEqual(self.block((61,26,31)),"jugcraft:college_wind_folio")
+        self.assertEqual(self.block((68,18,62)),"jugcraft:college_augur_font")
+        self.assertEqual(self.block((68,18,63)),"minecraft:sea_lantern")
+        for x in (64,72):
+            self.assertEqual(self.block((x,20,58)),"jugcraft:college_ice_pipes")
+            for y in (17,18):
+                self.assertEqual(self.block((x+1,y,59)),"minecraft:air")
+
+    def test_college_furniture_and_stair_openings(self):
+        for pos in self.cells:
+            if not self.block(pos).startswith("jugcraft:college_"): continue
+            x,y,z=pos
+            support=y+1 if self.block(pos) in ("jugcraft:college_night_mobile","jugcraft:college_ice_pipes") else y-1
+            self.assertNotEqual(self.block((x,support,z)),"minecraft:air",pos)
+        for dx,dz in ((0,0),(82,16)):
+            for x,y,z,step in ((22,25,71,1),(32,34,80,-1)):
+                for i in range(9):
+                    for j in range(-1,2):
+                        at=(x+dx+j,y+i,z+dz+i*step)
+                        self.assertEqual(self.block(at),"minecraft:spruce_stairs",at)
+                        for h in (1,2):
+                            self.assertEqual(self.block((at[0],at[1]+h,at[2])),"minecraft:air",at)
+                for i in (5,6,7):
+                    for side in (-2,2):
+                        at=(x+dx+side,y+9,z+dz+i*step)
+                        self.assertNotEqual(self.block(at),"minecraft:air",at)
+                for j in range(-1,2):
+                    at=(x+dx+j,y+9,z+dz+4*step)
+                    self.assertNotEqual(self.block(at),"minecraft:air",at)
+
+    def test_public_floor_edges_and_connected_posts(self):
+        from academy_balcony import DIRS, walking, clear
+        def at(x,y,z):
+            return self.block((x,y,z)).removeprefix("minecraft:")
+        routes=walking(at)
+        for name,point in ROOMS.items():
+            # Exact room navigation, including the handful of decorative steps
+            # that need a jump, is checked separately above.
+            if name in ("Hall of Elements","Courtyard","Arcanaeum","Midden Forge"):
+                self.assertIn(point,routes,name)
+        for x,y,z in routes:
+            if z==160:continue  # bridge joins the generated approach here
+            if 84<=x<=97 and 39<=y<=42 and at(x,y-1,z)=="stone_brick_slab":continue  # sloped study roofs
+            if (x,y,z) in ((97,40,20),(97,40,48)):continue  # study roof corner caps
+            if y==37 and x<138 and at(x,36,z)=="stone_bricks":continue  # exterior roof coping
+            for dx,dz in DIRS.values():
+                self.assertFalse(all(clear(at(x+dx,y+i,z+dz)) for i in range(-4,2)),
+                                 f"Open drop from {(x,y,z)} toward {(dx,dz)}")
+        rails={"jugcraft:college_balustrade","jugcraft:college_ivory_rail"}
+        for (x,y,z),s in self.cells.items():
+            if s["id"] not in rails:continue
+            self.assertNotEqual(at(x,y-1,z),"air")
+            for side,(dx,dz) in DIRS.items():
+                if at(x+dx,y,z+dz) in rails:self.assertEqual(s["properties"][side],"true")
+        for x in range(65,72):self.assertEqual(at(x,25,160),"air")
+
+    def test_restricted_stair_and_garden(self):
+        # Opening the two shelves exposes a landing with a right turn.
+        for y in (25,26):
+            self.assertEqual(self.block((112,y,45)),"jugcraft:college_sliding_stack")
+            self.assertEqual(self.block((112,y,46)),"minecraft:air")
+        for i in range(7):
+            x,y=113+i,24-i
+            self.assertEqual(self.block((x,y,46)),"minecraft:stone_brick_stairs")
+            self.assertEqual(self.cells[x,y,46]["properties"]["facing"],"west")
+            for h in (1,2):self.assertEqual(self.block((x,y+h,46)),"minecraft:air")
+        path=[(120,46),(120,45),(120,44),(119,44),(118,44)]
+        path.extend((x,43) for x in range(118,111,-1))
+        path.extend((112,z) for z in range(42,35,-1))
+        for x,z in path:
+            self.assertNotEqual(self.block((x,17,z)),"minecraft:air")
+            self.assertIn(self.block((x,18,z)),("minecraft:air","minecraft:purple_carpet","minecraft:white_carpet","minecraft:yellow_carpet"))
+            self.assertEqual(self.block((x,19,z)),"minecraft:air")
+        self.assertEqual(self.block((112,19,35)),"jugcraft:college_folio_winter")
+        for y,z,x,names in [(27,45,111,("bell","key","wing")),(19,39,41,("seed","wave","sun","leaf","moon"))]:
+            for i,s in enumerate(names):
+                self.assertEqual(self.block((x+i,y,z)),"jugcraft:college_seal_"+s)
+                self.assertEqual(self.cells[x+i,y,z]["properties"]["facing"],"north")
+
+    def test_service_stairs_landings_and_pool(self):
+        for dx,dz in ((0,0),(82,16)):
+            for i in range(7):
+                x,y,z=(30,24-i,78+i) if i<3 else (33,24-i,83-i)
+                for j in range(2):
+                    point=(x+dx+j,y,z+dz)
+                    self.assertEqual(self.block(point),"minecraft:stone_brick_stairs",point)
+                    self.assertEqual(self.cells[point]["properties"]["facing"],"north" if i<3 else "south")
+                    for h in (1,2):
+                        self.assertEqual(self.block((x+dx+j,y+h,z+dz)),"minecraft:air",point)
+            for x in range(30,35):
+                self.assertEqual(self.block((x+dx,21,81+dz)),"minecraft:stone_bricks")
+                for y in (22,23):self.assertEqual(self.block((x+dx,y,81+dz)),"minecraft:air")
+            for x in (33,34):
+                for y in (18,19):self.assertEqual(self.block((x+dx,y,76+dz)),"minecraft:air")
+            self.assertEqual(self.block((32+dx,25,77+dz)),"minecraft:spruce_wall_sign")
+        for x in range(22,29):
+            for z in range(73,78):
+                self.assertEqual(self.block((x+82,17,z+16)),"minecraft:water")
+                self.assertIn(self.block((x+82,16,z+16)),("minecraft:prismarine_bricks","minecraft:sea_lantern"))
+                for a,b in ((1,0),(-1,0),(0,1),(0,-1)):
+                    self.assertIn(self.block((x+82+a,17,z+16+b)),("minecraft:water","minecraft:dark_prismarine"))
+        for z in (75,77):self.assertEqual(self.block((20,18,z)),"minecraft:smoker")
 
     def test_beds_and_signs_have_support(self):
         for (x, y, z), s in self.cells.items():
@@ -148,8 +324,8 @@ class AcademyTests(unittest.TestCase):
                 self.assertNotEqual(other["properties"]["part"], part)
                 self.assertNotEqual(self.block((x, y-1, z)), "minecraft:air")
             if s["id"] == "minecraft:spruce_wall_sign":
-                self.assertEqual(s["properties"]["facing"], "south")
-                self.assertNotEqual(self.block((x, y, z-1)), "minecraft:air")
+                dx,dz={"south":(0,-1),"north":(0,1),"west":(1,0),"east":(-1,0)}[s["properties"]["facing"]]
+                self.assertNotEqual(self.block((x+dx,y,z+dz)), "minecraft:air")
 
     def test_doors_and_autumn_groundcover_have_full_support(self):
         doors = []

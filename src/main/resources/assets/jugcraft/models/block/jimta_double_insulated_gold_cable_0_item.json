@@ -1,8 +1,8 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "particle": "jugcraft:block/jimtafacts/cables/blockGoldCableII",
-    "wire": "jugcraft:block/jimtafacts/cables/blockGoldCableII"
+    "particle": "jugcraft:block/jimtafacts/cables/double_insulated_gold",
+    "wire": "jugcraft:block/jimtafacts/cables/double_insulated_gold"
   },
   "elements": [
     {

@@ -46,10 +46,8 @@ public class FluidTankBlock extends BaseEntityBlock implements FluidConnectable 
 
 	@Override
 	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-		if (!level.isClientSide() && level.getBlockEntity(pos) instanceof FluidTankBlockEntity) {
-			TankGroup group = TankGroup.at(level, pos);
-			player.sendOverlayMessage(describe(group.fluid(), group.amount(), group.capacity()));
-		}
+        if(player instanceof net.minecraft.server.level.ServerPlayer server
+                && !io.github.jimbozoomer.jugcraft.machine.LineMeter.useStation(server,hit)) return InteractionResult.FAIL;
 		return InteractionResult.SUCCESS;
 	}
 

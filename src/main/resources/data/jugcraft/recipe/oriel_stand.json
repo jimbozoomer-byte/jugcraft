@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:dark_oak_fence",
+    "minecraft:gold_nugget",
+    "minecraft:polished_blackstone"
+  ],
+  "result": {
+    "id": "jugcraft:oriel_stand",
+    "count": 1
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jugcraft:bluebell_boards",
+    "minecraft:white_wool",
+    "minecraft:pink_dye",
+    "minecraft:gold_nugget",
+    "minecraft:stick"
+  ],
+  "category": "building",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "result": {
+    "id": "jugcraft:bluebell_drummer",
+    "count": 1
+  }
+}

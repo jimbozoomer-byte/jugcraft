@@ -1,0 +1,693 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "jade": "jugcraft:block/home/jade",
+    "leaf": "jugcraft:block/home/leaf",
+    "market_blush": "jugcraft:block/home/market_blush",
+    "market_lilac": "jugcraft:block/home/market_lilac",
+    "market_moss": "jugcraft:block/home/market_moss",
+    "particle": "jugcraft:block/home/market_moss"
+  },
+  "elements": [
+    {
+      "from": [
+        7.81,
+        0,
+        7.81
+      ],
+      "to": [
+        8.19,
+        8,
+        8.19
+      ],
+      "faces": {
+        "north": {
+          "texture": "#market_moss",
+          "uv": [
+            7.81,
+            8,
+            8.19,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#market_moss",
+          "uv": [
+            7.81,
+            8,
+            8.19,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#market_moss",
+          "uv": [
+            7.81,
+            8,
+            8.19,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#market_moss",
+          "uv": [
+            7.81,
+            8,
+            8.19,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#market_moss",
+          "uv": [
+            7.81,
+            7.81,
+            8.19,
+            8.19
+          ]
+        },
+        "down": {
+          "texture": "#market_moss",
+          "uv": [
+            7.81,
+            7.81,
+            8.19,
+            8.19
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.125,
+        2.56,
+        7.645
+      ],
+      "to": [
+        7.975,
+        3.06,
+        8.355
+      ],
+      "faces": {
+        "north": {
+          "texture": "#leaf",
+          "uv": [
+            8.025,
+            12.94,
+            8.875,
+            13.44
+          ]
+        },
+        "south": {
+          "texture": "#leaf",
+          "uv": [
+            7.125,
+            12.94,
+            7.975,
+            13.44
+          ]
+        },
+        "west": {
+          "texture": "#leaf",
+          "uv": [
+            7.735,
+            12.94,
+            8.265,
+            13.44
+          ]
+        },
+        "east": {
+          "texture": "#leaf",
+          "uv": [
+            7.735,
+            12.94,
+            8.265,
+            13.44
+          ]
+        },
+        "up": {
+          "texture": "#leaf",
+          "uv": [
+            7.125,
+            7.735,
+            7.975,
+            8.265
+          ]
+        },
+        "down": {
+          "texture": "#leaf",
+          "uv": [
+            7.125,
+            7.735,
+            7.975,
+            8.265
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.605,
+        2.97,
+        7.745
+      ],
+      "to": [
+        7.335,
+        3.72,
+        8.255
+      ],
+      "faces": {
+        "north": {
+          "texture": "#jade",
+          "uv": [
+            8.665,
+            12.28,
+            9.395,
+            13.03
+          ]
+        },
+        "south": {
+          "texture": "#jade",
+          "uv": [
+            6.605,
+            12.28,
+            7.335,
+            13.03
+          ]
+        },
+        "west": {
+          "texture": "#jade",
+          "uv": [
+            7.745,
+            12.28,
+            8.255,
+            13.03
+          ]
+        },
+        "east": {
+          "texture": "#jade",
+          "uv": [
+            7.745,
+            12.28,
+            8.255,
+            13.03
+          ]
+        },
+        "up": {
+          "texture": "#jade",
+          "uv": [
+            6.605,
+            7.745,
+            7.335,
+            8.255
+          ]
+        },
+        "down": {
+          "texture": "#jade",
+          "uv": [
+            6.605,
+            7.745,
+            7.335,
+            8.255
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        8.025,
+        3.46,
+        7.71
+      ],
+      "to": [
+        8.875,
+        3.96,
+        8.29
+      ],
+      "faces": {
+        "north": {
+          "texture": "#leaf",
+          "uv": [
+            7.125,
+            12.04,
+            7.975,
+            12.54
+          ]
+        },
+        "south": {
+          "texture": "#leaf",
+          "uv": [
+            8.025,
+            12.04,
+            8.875,
+            12.54
+          ]
+        },
+        "west": {
+          "texture": "#leaf",
+          "uv": [
+            7.735,
+            12.04,
+            8.265,
+            12.54
+          ]
+        },
+        "east": {
+          "texture": "#leaf",
+          "uv": [
+            7.735,
+            12.04,
+            8.265,
+            12.54
+          ]
+        },
+        "up": {
+          "texture": "#leaf",
+          "uv": [
+            8.025,
+            7.735,
+            8.875,
+            8.265
+          ]
+        },
+        "down": {
+          "texture": "#leaf",
+          "uv": [
+            8.025,
+            7.735,
+            8.875,
+            8.265
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        8.665,
+        3.87,
+        7.745
+      ],
+      "to": [
+        9.395,
+        4.62,
+        8.255
+      ],
+      "faces": {
+        "north": {
+          "texture": "#leaf",
+          "uv": [
+            6.605,
+            11.38,
+            7.335,
+            12.13
+          ]
+        },
+        "south": {
+          "texture": "#leaf",
+          "uv": [
+            8.665,
+            11.38,
+            9.395,
+            12.13
+          ]
+        },
+        "west": {
+          "texture": "#leaf",
+          "uv": [
+            7.745,
+            11.38,
+            8.255,
+            12.13
+          ]
+        },
+        "east": {
+          "texture": "#leaf",
+          "uv": [
+            7.745,
+            11.38,
+            8.255,
+            12.13
+          ]
+        },
+        "up": {
+          "texture": "#leaf",
+          "uv": [
+            8.665,
+            7.745,
+            9.395,
+            8.255
+          ]
+        },
+        "down": {
+          "texture": "#leaf",
+          "uv": [
+            8.665,
+            7.745,
+            9.395,
+            8.255
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.65,
+        7.69,
+        7.2
+      ],
+      "to": [
+        9.35,
+        8.87,
+        8.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#market_lilac",
+          "uv": [
+            6.65,
+            7.13,
+            9.35,
+            8.31
+          ]
+        },
+        "south": {
+          "texture": "#market_lilac",
+          "uv": [
+            6.65,
+            7.13,
+            9.35,
+            8.31
+          ]
+        },
+        "west": {
+          "texture": "#market_lilac",
+          "uv": [
+            7.2,
+            7.13,
+            8.8,
+            8.31
+          ]
+        },
+        "east": {
+          "texture": "#market_lilac",
+          "uv": [
+            7.2,
+            7.13,
+            8.8,
+            8.31
+          ]
+        },
+        "up": {
+          "texture": "#market_lilac",
+          "uv": [
+            6.65,
+            7.2,
+            9.35,
+            8.8
+          ]
+        },
+        "down": {
+          "texture": "#market_lilac",
+          "uv": [
+            6.65,
+            7.2,
+            9.35,
+            8.8
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.15,
+        7.62,
+        6.765
+      ],
+      "to": [
+        8.85,
+        9.27,
+        9.235
+      ],
+      "faces": {
+        "north": {
+          "texture": "#market_lilac",
+          "uv": [
+            7.15,
+            6.73,
+            8.85,
+            8.38
+          ]
+        },
+        "south": {
+          "texture": "#market_lilac",
+          "uv": [
+            7.15,
+            6.73,
+            8.85,
+            8.38
+          ]
+        },
+        "west": {
+          "texture": "#market_lilac",
+          "uv": [
+            6.765,
+            6.73,
+            9.235,
+            8.38
+          ]
+        },
+        "east": {
+          "texture": "#market_lilac",
+          "uv": [
+            6.765,
+            6.73,
+            9.235,
+            8.38
+          ]
+        },
+        "up": {
+          "texture": "#market_lilac",
+          "uv": [
+            7.15,
+            6.765,
+            8.85,
+            9.235
+          ]
+        },
+        "down": {
+          "texture": "#market_lilac",
+          "uv": [
+            7.15,
+            6.765,
+            8.85,
+            9.235
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.05,
+        8.73,
+        7.1
+      ],
+      "to": [
+        8.95,
+        9.41,
+        8.9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#market_blush",
+          "uv": [
+            7.125,
+            6.59,
+            8.875,
+            7.27
+          ]
+        },
+        "south": {
+          "texture": "#market_blush",
+          "uv": [
+            7.125,
+            6.59,
+            8.875,
+            7.27
+          ]
+        },
+        "west": {
+          "texture": "#market_blush",
+          "uv": [
+            7.1,
+            6.59,
+            8.9,
+            7.27
+          ]
+        },
+        "east": {
+          "texture": "#market_blush",
+          "uv": [
+            7.1,
+            6.59,
+            8.9,
+            7.27
+          ]
+        },
+        "up": {
+          "texture": "#market_blush",
+          "uv": [
+            7.125,
+            7.1,
+            8.875,
+            8.9
+          ]
+        },
+        "down": {
+          "texture": "#market_blush",
+          "uv": [
+            7.125,
+            7.1,
+            8.875,
+            8.9
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.04,
+        8.14,
+        6.665
+      ],
+      "to": [
+        7.52,
+        8.59,
+        7.285
+      ],
+      "faces": {
+        "north": {
+          "texture": "#market_blush",
+          "uv": [
+            8.48,
+            7.41,
+            8.96,
+            7.86
+          ]
+        },
+        "south": {
+          "texture": "#market_blush",
+          "uv": [
+            7.04,
+            7.41,
+            7.52,
+            7.86
+          ]
+        },
+        "west": {
+          "texture": "#market_blush",
+          "uv": [
+            6.715,
+            7.41,
+            7.285,
+            7.86
+          ]
+        },
+        "east": {
+          "texture": "#market_blush",
+          "uv": [
+            8.715,
+            7.41,
+            9.285,
+            7.86
+          ]
+        },
+        "up": {
+          "texture": "#market_blush",
+          "uv": [
+            7.04,
+            6.715,
+            7.52,
+            7.285
+          ]
+        },
+        "down": {
+          "texture": "#market_blush",
+          "uv": [
+            7.04,
+            8.715,
+            7.52,
+            9.285
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        8.48,
+        8.14,
+        6.665
+      ],
+      "to": [
+        8.96,
+        8.59,
+        7.285
+      ],
+      "faces": {
+        "north": {
+          "texture": "#market_blush",
+          "uv": [
+            7.04,
+            7.41,
+            7.52,
+            7.86
+          ]
+        },
+        "south": {
+          "texture": "#market_blush",
+          "uv": [
+            8.48,
+            7.41,
+            8.96,
+            7.86
+          ]
+        },
+        "west": {
+          "texture": "#market_blush",
+          "uv": [
+            6.715,
+            7.41,
+            7.285,
+            7.86
+          ]
+        },
+        "east": {
+          "texture": "#market_blush",
+          "uv": [
+            8.715,
+            7.41,
+            9.285,
+            7.86
+          ]
+        },
+        "up": {
+          "texture": "#market_blush",
+          "uv": [
+            8.48,
+            6.715,
+            8.96,
+            7.285
+          ]
+        },
+        "down": {
+          "texture": "#market_blush",
+          "uv": [
+            8.48,
+            8.715,
+            8.96,
+            9.285
+          ]
+        }
+      }
+    }
+  ]
+}

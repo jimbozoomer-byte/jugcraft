@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Long Night · Jugcraft</title>
+<style>
+:root{color-scheme:dark;--paper:#fff3da;--dim:#c9bcd1;--gold:#ffca78;--ice:#9ce4d6;--line:#463849;--ink:#16121c;--wine:#382033}
+*{box-sizing:border-box}html{scroll-padding-top:68px}body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.6 system-ui,sans-serif}
+main,header>div,footer{width:min(1216px,92%);margin:auto}header{background:#19131ef7;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+header>div,nav,.row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}header>div,.spread{justify-content:space-between}header>div{min-height:55px}
+nav a{font-size:.88rem;color:var(--dim);padding:12px 0}a{color:var(--ice);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.07;font-weight:400;margin:0 0 .42em;letter-spacing:-.025em}
+h1{font-size:clamp(3.7rem,7vw,7.2rem)}h2{font-size:clamp(2.1rem,4.2vw,4.1rem)}h3{font-size:1.85rem}
+p{margin:.5em 0 1.1em;max-width:68ch;color:var(--dim)}strong{color:var(--paper)}small{color:var(--dim)}
+.eyebrow{font-size:.72rem;letter-spacing:.17em;text-transform:uppercase;font-weight:700;color:var(--gold);margin:0 0 1em}
+.brand{font:700 15px Georgia;letter-spacing:.12em}.brand b{color:var(--gold);margin-right:8px}
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(24px,5vw,76px);border:1px solid #564050;margin-top:26px;background:#241324}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#211326 4%,#211326ed 26%,#21132600 67%),var(--cover) right 44% center/cover no-repeat}
+.hero p{max-width:360px;color:var(--paper);text-shadow:0 1px 4px #160d18}
+button,.btn,input,select{font:inherit;color:inherit;border:1px solid #6c586b;background:#221b29;border-radius:5px;padding:9px 13px;max-width:100%}
+button,.btn{cursor:pointer;display:inline-block}button:hover,.btn:hover{border-color:var(--gold);text-decoration:none}
+:focus-visible{outline:3px solid var(--ice);outline-offset:3px}.primary,button[aria-pressed=true]{background:var(--gold);color:#22141c;border-color:var(--gold);font-weight:650}
+section{padding:44px 0;border-bottom:1px solid var(--line)}.split{display:grid;grid-template-columns:1.36fr 1fr;gap:clamp(18px,3vw,42px);align-items:center}
+img{display:block;max-width:100%}.land{width:100%;aspect-ratio:16/9;object-fit:cover}.route{display:flex;gap:7px;flex-wrap:wrap;margin:20px 0}.route button{font-size:.92rem;padding:7px 11px}
+code{font-size:.95em;color:var(--ice);overflow-wrap:anywhere}figure{margin:0}.caption{font-size:.8rem;color:var(--dim);margin-top:7px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(195px,100%),1fr));gap:14px;margin-top:18px}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);background:#231c29;border-radius:7px;overflow:hidden}
+.card>button{border:none;border-radius:0;padding:0;text-align:left;flex:1;display:flex;flex-direction:column;width:100%;background:transparent}
+.card:hover{border-color:var(--gold)}.card img{width:100%;aspect-ratio:1;object-fit:cover}.card .icon,dialog .icon{image-rendering:pixelated;object-fit:contain;background:radial-gradient(#453245,#211923);padding:22%}
+.card span{padding:12px 13px;font-weight:620;line-height:1.35}.card small{display:block;color:var(--gold);font-weight:400;margin-bottom:4px}
+label{cursor:pointer;display:flex;gap:7px;align-items:center;font-size:.9rem}.card label{border-top:1px solid var(--line);padding:9px 12px;color:var(--dim)}
+input[type=checkbox]{accent-color:var(--ice);width:18px;height:18px;margin:0}.owned{border-color:#699b93}.owned label{color:var(--ice)}
+progress{accent-color:var(--ice);height:13px;width:165px;max-width:100%}.toolbar{gap:10px;margin:18px 0}.toolbar input[type=search]{flex:1 0 min(210px,100%)}
+dialog{width:min(790px,94%);max-height:90dvh;border:1px solid #826980;background:var(--ink);color:var(--paper);padding:clamp(14px,3vw,30px);border-radius:8px}
+dialog::backdrop{background:#0b0710d9}dialog .split{grid-template-columns:.8fr 1fr;align-items:start}dialog img{width:100%}dialog .row{margin-bottom:18px}
+.craft{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:10px 0}
+.craft span{font-size:.77rem;line-height:1.2;overflow-wrap:anywhere;padding:5px;min-height:60px;display:grid;place-items:center;text-align:center;background:var(--wine);border:1px solid #62415a}
+.craft span:empty{background:#211a26;border-color:#312735}.intro{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.intro p{margin-bottom:0}
+footer{padding:28px 0 56px;color:var(--dim);font-size:.85rem}
+@media(max-width:800px){.split,dialog .split,.intro{grid-template-columns:1fr}.hero:before{background:linear-gradient(0deg,#211326 8%,#211326ef 45%,transparent 85%),var(--cover) center top/auto 67% no-repeat}.hero{padding-top:200px}header{position:static}header>div{padding:12px 0;gap:5px}nav{gap:14px}nav a{padding:2px 0}section{padding:32px 0}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card span{overflow-wrap:anywhere;padding:10px;font-size:.88rem}dialog img{max-width:220px;margin:auto}.intro{gap:18px}}
+</style></head>
+<body><header><div><a href="#top" class="brand"><b>✦</b> JUGCRAFT</a><nav aria-label="Expedition"><a href="#trails">Trails</a><a href="#carols">Carols</a><a href="#king">Krampus</a><a href="#gifts">Gear</a><a href="#collection">Collection</a></nav></div></header>
+<main id="top">
+<div class="hero" id="hero"><div class="eyebrow">Winter expedition &nbsp; / &nbsp; Krampus Hollow</div><h1>The Long<br>Night</h1><p>Follow the stolen ribbons through eight winter landmarks. Challenge four keepers and bring home the northern lights.</p><a class="btn primary" href="#trails">Choose a trail ↓</a></div>
+<section class="intro" aria-label="Travel basics">
+<div><div class="eyebrow">01 &nbsp; Cross over</div><p>Stand on solid ground in the Overworld. Dismount and ring the <a href="#gifts" data-open="crossing_bell">Crossing Bell</a> into the air. Bring food, armor and room for loot.</p></div>
+<div><div class="eyebrow">02 &nbsp; Find your way</div><p>Open <code>/krampus guide</code> in chat. Hold a <a href="#gifts" data-open="wayfinder">Blackpine Wayfinder</a> as you choose a trail. Follow its red needle. The Hollow tab in Advancements remembers each keeper prize.</p></div>
+<div><div class="eyebrow">03 &nbsp; Get home</div><p>Ring normally to return. Sneaking while ringing finds a nearby landmark. Lost the bell? Use <code>/krampus home</code>. New buildings appear in fresh terrain.</p></div>
+</section>
+<section id="trails"><div class="eyebrow">The atlas</div><h2>Eight places to search</h2>
+<p>Each keeper answers a Stolen Ribbon offered to the local mask. Use an empty hand on the stone for a hint. Bring a party for the harder fights.</p>
+<div id="stops" class="route"></div><div class="split"><figure><img id="view" class="land" alt=""><div id="views" class="route"></div></figure><div id="place" aria-live="polite"></div></div></section>
+<section class="split"><div><div class="eyebrow">Between the halls</div><h2>Four rival patrols</h2><p>A bell means the captain just rallied the gang. Red Peppermint Runners sprint. Blue Tins resist damage. The gold Ember Choir heals. Purple Plum Stars gain extra hearts. Bell Thieves can join any crew. Defeat the captain for the matching display standard.</p><p>Striped tents shelter a barrel with a compass and supplies. In each keeper hall, look high for a barrel on embossed brass. Each strongbox has two ancient debris, eight marks and two more prizes.</p></div><figure><img id="camp" class="land" alt=""><div id="crews" class="route"></div></figure></section>
+<section id="carols"><div class="eyebrow">Off the marked trails</div><h2>Four lost carols</h2>
+<p>Watch the gaps between halls in fresh terrain. Each scene hides a barrel with a musical globe, four Black Marks, ribbons, valuables and another souvenir. Pick up the other miniatures on display. Play a globe with an empty hand.</p>
+<div class="route" id="finds"></div><div class="split"><figure><img id="find" class="land" alt=""></figure>
+<div><h3 id="findTitle"></h3><p id="hint"></p><div id="findItems" class="route"></div>
+<p>Copy each globe between two Black Marks. Arrange one of each around a Midnight Star. Stay within twelve blocks for the final chord.</p>
+<button class="primary" id="encore">Make the Aurora Concert Globe</button></div></div></section>
+<section id="king"><div class="eyebrow">Blackpine Hall &nbsp; / &nbsp; Silent Belfry</div><h2>Listen for the third bell</h2>
+<div class="split"><img id="boss" class="land" alt="Krampus in his hall"><div><h3>Ordinary seal</h3><p>Use a <a href="#gifts" data-open="winter_seal">Seal of the Long Night</a> on Gilt Bellstone. Krampus starts at 360 health solo. Each extra nearby survival player adds 80 health, up to four extra players.</p><p>The marks stay where they first appear. Move before they turn red. For the hollow ring, run inside the small circle or past the large one. Solid cover breaks his line of sight. Expect reinforcements as his health falls.</p><p>Every victory earns netherite, diamonds, a trophy and a Rimeheart. Make a <a href="#gifts" data-open="midnight_star">Midnight Star</a> for your off hand.</p></div></div>
+<div class="split" style="margin-top:32px"><div><h3>The crowned fight</h3><p>Combine all four tokens with an ordinary seal to make the <a href="#gifts" data-open="royal_seal">Seal of the Four Houses</a>. The king starts at 520 health solo. He calls three waves and his final bells come faster.</p><p>Each victory adds a wearable crown, a miniature throne, two more netherite ingots and <strong>one Aurora Bridle for the group</strong>.</p><p>Use the bridle on open ground. Your saddled Hart can cross powder snow, carry a chest and recover health from golden carrots. Ride empty-handed and manage it in <code>/pets</code>.</p></div><img id="hart" class="land" alt="Aurora Hart with branching mint antlers"></div></section>
+<section id="gifts"><div class="eyebrow">Invitations, trophies and equipment</div><h2>What to bring home</h2><p>Select an item for its use and recipe. Each keeper token goes into either a reusable party gift or a royal seal. You can challenge a keeper again with another ribbon.</p><div id="gear" class="grid"></div></section>
+<section id="collection"><div class="eyebrow">Collector’s cabinet</div><div class="row spread"><h2>Build a collection</h2><div><strong id="count"></strong><br><progress id="bar" aria-label="Collection completion"></progress></div></div><p>Select any piece to see where it comes from and how to make it. Tick the ones you have. This checklist stays in this browser and works offline.</p>
+<div class="row toolbar"><input id="search" type="search" placeholder="Search pieces, places or materials" aria-label="Search the collection"><select id="group" aria-label="Collection"><option value="">All collections</option></select><label><input type="checkbox" id="missing">Still missing</label></div>
+<small id="result" role="status"></small><div id="cards" class="grid"></div></section>
+</main><footer>Jugcraft &nbsp; / &nbsp; The Long Night &nbsp; · &nbsp; December 2026 &nbsp; · &nbsp; Minecraft captures from the local development build. Locations vary by world seed.</footer>
+<dialog id="detail" aria-labelledby="title"><div class="row spread"><small id="kind"></small><button id="close" autofocus>Close ×</button></div><div class="split"><img id="large" alt=""><div><h3 id="title"></h3><p id="tip"></p><div id="recipe"></div></div></div></dialog>
+
+<script>
+const data=/*PAYLOAD*/null, $=id=>document.getElementById(id)
+function el(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
+function button(label,active,action){
+ const b=el('button',label);b.type='button';b.setAttribute('aria-pressed',String(active));b.onclick=action;return b
+}
+function route(i,j=0){
+ const p=data.places[i]
+ $('stops').replaceChildren(...data.places.map((v,k)=>button(v.title,i===k,()=>route(k))))
+ $('view').src=data.art[p.slides[j]]
+ const labels=['Outside','Inside',p.foe||'Krampus']
+ $('view').alt=p.title+' · '+labels[j]
+ $('views').replaceChildren(...p.slides.map((v,k)=>button(labels[k],j===k,()=>route(i,k))))
+ $('place').replaceChildren(el('div','Trail '+String(i+1).padStart(2,'0')+'  /  08','eyebrow'),el('h3',p.title),el('strong',p.sign),el('p',p.action),el('p',p.prize),el('code','/krampus trail '+p.trail))
+ if(p.gift){let b=el('button','See the keeper’s gift');b.onclick=()=>openItem(p.gift);let row=el('div',null,'route');row.append(b);$('place').append(row)}
+}
+function icon(k){return data.art[k].startsWith('data:image/png')}
+function openItem(k){
+ const v=all.get(k)
+ $('title').textContent=v.title;$('kind').textContent=v.group||'Expedition gear';$('tip').textContent=v.tip
+ $('large').src=data.art[k];$('large').className=icon(k)?'icon':''
+ $('recipe').replaceChildren()
+ if(v.recipe){
+  const grid=el('div',null,'craft')
+  v.recipe.cells.forEach(t=>grid.append(el('span',t)))
+  $('recipe').append(el('strong','Crafting table · Makes '+v.recipe.count),grid)
+ }
+ $('detail').showModal()
+}
+const all=new Map([...data.cards,...data.gear].map(v=>[v.key,v]))
+const store='jugcraft.long-night.v1'
+let owned=new Set()
+try{owned=new Set(JSON.parse(localStorage.getItem(store)||'[]').filter(k=>data.cards.some(v=>v.key===k)))}catch{}
+function progress(){
+ $('count').textContent=owned.size+' / '+data.cards.length+' collected'
+ $('bar').max=data.cards.length;$('bar').value=owned.size
+}
+function card(v){
+ const div=el('article',null,'card'), b=el('button'),img=el('img'),txt=el('span',v.title)
+ img.loading='lazy';img.alt='';img.src=data.art[v.key];if(icon(v.key))img.className='icon'
+ if(v.group)txt.prepend(el('small',v.group))
+ b.append(img,txt);b.onclick=()=>openItem(v.key);div.append(b)
+ if(v.group){
+  let label=el('label','Collected'),check=el('input');check.type='checkbox';check.checked=owned.has(v.key)
+  check.setAttribute('aria-label','Collected '+v.title);div.classList.toggle('owned',check.checked)
+  check.onchange=()=>{
+   if(check.checked)owned.add(v.key);else owned.delete(v.key)
+   try{localStorage.setItem(store,JSON.stringify([...owned]))}catch{$('count').title='Browser storage unavailable'}
+   div.classList.toggle('owned',check.checked);progress()
+   if($('missing').checked)filter()
+  }
+  label.prepend(check);div.append(label)
+ }
+ return div
+}
+const folded=t=>t.toLowerCase().replace(/[’']/g,'')
+function filter(){
+ let q=folded($('search').value.trim()),g=$('group').value
+ let chosen=data.cards.filter(v=>(!g||g===v.group)&&(!$('missing').checked||!owned.has(v.key))&&folded([v.title,v.group,v.tip,...(v.recipe?.cells||[])].join(' ')).includes(q))
+ $('result').textContent=chosen.length?chosen.length+' matching '+(chosen.length===1?'piece':'pieces'):'No matching pieces. Try a different collection or clear the search.'
+ $('cards').replaceChildren(...chosen.map(card))
+}
+$('hero').style.setProperty('--cover','url("'+data.art.blackpine_hall+'")')
+const crews=[['camp1','Camp'],['crew_runners','Runners'],['crew_tins','Blue Tins'],['crew_choir','Choir'],['crew_stars','Plum Stars']]
+function patrol(i){
+ $('camp').src=data.art[crews[i][0]]
+ $('camp').alt=i?'The '+crews[i][1]+' patrol and its captain':'A striped patrol camp in the snow'
+ $('crews').replaceChildren(...crews.map((v,k)=>button(v[1],i===k,()=>patrol(k))))
+}
+const clues=['Climb the steps into the sleigh. Look beside the driver’s seat.','Enter through the break in the glass. Search the little chalet.','Board the basket and look under the model balloon.','Look at the foot of the center pole, behind the front pony.']
+function discovery(i){
+ const p=data.carols[i]
+ $('finds').replaceChildren(...data.carols.map((v,j)=>button(v.title,i===j,()=>discovery(j))))
+ $('find').src=data.art[p.photo];$('find').alt=p.title
+ $('findTitle').textContent=p.title;$('hint').textContent=clues[i]
+ $('findItems').replaceChildren(...[p.globe,...p.pieces].map(k=>{let b=el('button',all.get(k).title);b.onclick=()=>openItem(k);return b}))
+}
+$('encore').onclick=()=>openItem('aurora_globe')
+discovery(0)
+patrol(1);$('boss').src=data.art.krampus;$('hart').src=data.art.hart_hall
+$('gear').replaceChildren(...data.gear.map(card))
+for(const g of new Set(data.cards.map(v=>v.group)))$('group').add(new Option(g,g))
+for(const id of ['search','missing','group'])$(id).oninput=filter
+$('close').onclick=()=>$('detail').close()
+document.querySelectorAll('[data-open]').forEach(a=>a.onclick=e=>{e.preventDefault();openItem(a.dataset.open)})
+route(3);progress();filter()
+</script></body></html>

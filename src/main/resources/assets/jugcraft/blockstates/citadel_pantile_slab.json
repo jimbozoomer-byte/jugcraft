@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=double": {
+      "model": "jugcraft:block/citadel_pantile"
+    },
+    "type=bottom": {
+      "model": "jugcraft:block/citadel_pantile_slab"
+    },
+    "type=top": {
+      "model": "jugcraft:block/citadel_pantile_slab_top"
+    }
+  }
+}

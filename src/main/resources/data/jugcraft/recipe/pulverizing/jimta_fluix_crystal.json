@@ -1,0 +1,15 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:pulverizing",
+  "ingredient": "jugcraft:jimta_fluix_crystal",
+  "result": {
+    "id": "jugcraft:jimta_fluix_dust",
+    "count": 1
+  },
+  "time": 100
+}

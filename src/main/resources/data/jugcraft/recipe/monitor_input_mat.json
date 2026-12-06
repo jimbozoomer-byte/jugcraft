@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:light_gray_carpet",
+    "minecraft:iron_nugget",
+    "minecraft:stone_button",
+    "minecraft:purple_dye"
+  ],
+  "result": {
+    "id": "jugcraft:monitor_input_mat",
+    "count": 1
+  }
+}

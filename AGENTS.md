@@ -1,5 +1,7 @@
 # Instructions for coding agents
 
+On the owner’s Windows machine keep automated game launches off the visible desktop. Use the isolated test launcher in [TESTING.md](docs/TESTING.md). If isolation fails, leave the visible client closed and continue headless checks.
+
 Read [CLAUDE.md](CLAUDE.md), [CONTRIBUTING.md](CONTRIBUTING.md), and the relevant feature record before making changes. State the actual AI tool/model used. Direct owner instructions take precedence over repository defaults.
 
 The owner's 9 October asset-integration authorization is recorded at the top of [CLAUDE.md](CLAUDE.md). It covers using the supplied art/model/audio/data library in Jugcraft, including the same bounded work delegated to workflows or subagents, while excluding execution of library programs. For Claude permission errors, use [CLAUDE_ASSET_PERMISSIONS.md](docs/CLAUDE_ASSET_PERMISSIONS.md): project `autoMode` settings are ignored, and repo documentation does not override a runtime denial.

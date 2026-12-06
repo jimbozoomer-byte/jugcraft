@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:white_wool",
+    "minecraft:black_dye",
+    "minecraft:brown_dye",
+    "minecraft:stick",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "jugcraft:woven_diamond_hanging",
+    "count": 1
+  }
+}

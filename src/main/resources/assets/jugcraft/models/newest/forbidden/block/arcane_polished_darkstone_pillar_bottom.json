@@ -6,7 +6,7 @@
     "1": "jugcraft:newest/forbidden/block/arcane_polished_darkstone_pillar_top",
     "2": "jugcraft:newest/forbidden/block/arcane_polished_darkstone_pillar"
   },
-  "parent": "block/cube_all",
+  "parent": "minecraft:block/block",
   "elements": [
     {
       "from": [

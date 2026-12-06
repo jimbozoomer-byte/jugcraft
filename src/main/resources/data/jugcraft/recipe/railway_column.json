@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "ingredients": [
+    "minecraft:iron_ingot",
+    "minecraft:green_dye",
+    "minecraft:stone_slab",
+    "minecraft:rail"
+  ],
+  "result": {
+    "id": "jugcraft:railway_column",
+    "count": 1
+  }
+}

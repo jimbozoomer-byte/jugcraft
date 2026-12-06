@@ -1,0 +1,116 @@
+{
+  "variants": {
+    "facing=north,offering=0": {
+      "model": "jugcraft:block/star_manger",
+      "y": 0
+    },
+    "facing=east,offering=0": {
+      "model": "jugcraft:block/star_manger",
+      "y": 90
+    },
+    "facing=south,offering=0": {
+      "model": "jugcraft:block/star_manger",
+      "y": 180
+    },
+    "facing=west,offering=0": {
+      "model": "jugcraft:block/star_manger",
+      "y": 270
+    },
+    "facing=north,offering=1": {
+      "model": "jugcraft:block/star_manger_golden_carrot",
+      "y": 0
+    },
+    "facing=east,offering=1": {
+      "model": "jugcraft:block/star_manger_golden_carrot",
+      "y": 90
+    },
+    "facing=south,offering=1": {
+      "model": "jugcraft:block/star_manger_golden_carrot",
+      "y": 180
+    },
+    "facing=west,offering=1": {
+      "model": "jugcraft:block/star_manger_golden_carrot",
+      "y": 270
+    },
+    "facing=north,offering=2": {
+      "model": "jugcraft:block/star_manger_beetroot",
+      "y": 0
+    },
+    "facing=east,offering=2": {
+      "model": "jugcraft:block/star_manger_beetroot",
+      "y": 90
+    },
+    "facing=south,offering=2": {
+      "model": "jugcraft:block/star_manger_beetroot",
+      "y": 180
+    },
+    "facing=west,offering=2": {
+      "model": "jugcraft:block/star_manger_beetroot",
+      "y": 270
+    },
+    "facing=north,offering=3": {
+      "model": "jugcraft:block/star_manger_glow_berries",
+      "y": 0
+    },
+    "facing=east,offering=3": {
+      "model": "jugcraft:block/star_manger_glow_berries",
+      "y": 90
+    },
+    "facing=south,offering=3": {
+      "model": "jugcraft:block/star_manger_glow_berries",
+      "y": 180
+    },
+    "facing=west,offering=3": {
+      "model": "jugcraft:block/star_manger_glow_berries",
+      "y": 270
+    },
+    "facing=north,offering=4": {
+      "model": "jugcraft:block/star_manger_amethyst_shard",
+      "y": 0
+    },
+    "facing=east,offering=4": {
+      "model": "jugcraft:block/star_manger_amethyst_shard",
+      "y": 90
+    },
+    "facing=south,offering=4": {
+      "model": "jugcraft:block/star_manger_amethyst_shard",
+      "y": 180
+    },
+    "facing=west,offering=4": {
+      "model": "jugcraft:block/star_manger_amethyst_shard",
+      "y": 270
+    },
+    "facing=north,offering=5": {
+      "model": "jugcraft:block/star_manger_sweet_berries",
+      "y": 0
+    },
+    "facing=east,offering=5": {
+      "model": "jugcraft:block/star_manger_sweet_berries",
+      "y": 90
+    },
+    "facing=south,offering=5": {
+      "model": "jugcraft:block/star_manger_sweet_berries",
+      "y": 180
+    },
+    "facing=west,offering=5": {
+      "model": "jugcraft:block/star_manger_sweet_berries",
+      "y": 270
+    },
+    "facing=north,offering=6": {
+      "model": "jugcraft:block/star_manger_wheat",
+      "y": 0
+    },
+    "facing=east,offering=6": {
+      "model": "jugcraft:block/star_manger_wheat",
+      "y": 90
+    },
+    "facing=south,offering=6": {
+      "model": "jugcraft:block/star_manger_wheat",
+      "y": 180
+    },
+    "facing=west,offering=6": {
+      "model": "jugcraft:block/star_manger_wheat",
+      "y": 270
+    }
+  }
+}

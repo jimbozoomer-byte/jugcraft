@@ -1,0 +1,22 @@
+{
+  "type": "jugcraft:starter_working",
+  "station": 1,
+  "heated": true,
+  "time": 400,
+  "ingredients": [
+    {
+      "ingredient": "jugcraft:green_plate_die",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "jugcraft:plate_die",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ]
+}

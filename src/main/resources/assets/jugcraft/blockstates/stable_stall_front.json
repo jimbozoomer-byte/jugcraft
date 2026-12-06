@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/home/stable_stall_front"
+    },
+    "facing=east": {
+      "model": "jugcraft:block/home/stable_stall_front",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/home/stable_stall_front",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/home/stable_stall_front",
+      "y": 270
+    }
+  }
+}

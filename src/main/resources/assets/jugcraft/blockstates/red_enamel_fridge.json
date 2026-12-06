@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,part=0,open=true": {
+      "model": "jugcraft:block/home/red_enamel_fridge_0_open"
+    },
+    "facing=north,part=0,open=false": {
+      "model": "jugcraft:block/home/red_enamel_fridge_0"
+    },
+    "facing=north,part=1,open=true": {
+      "model": "jugcraft:block/home/red_enamel_fridge_1"
+    },
+    "facing=north,part=1,open=false": {
+      "model": "jugcraft:block/home/red_enamel_fridge_1"
+    },
+    "facing=east,part=0,open=true": {
+      "model": "jugcraft:block/home/red_enamel_fridge_0_open",
+      "y": 90
+    },
+    "facing=east,part=0,open=false": {
+      "model": "jugcraft:block/home/red_enamel_fridge_0",
+      "y": 90
+    },
+    "facing=east,part=1,open=true": {
+      "model": "jugcraft:block/home/red_enamel_fridge_1",
+      "y": 90
+    },
+    "facing=east,part=1,open=false": {
+      "model": "jugcraft:block/home/red_enamel_fridge_1",
+      "y": 90
+    },
+    "facing=south,part=0,open=true": {
+      "model": "jugcraft:block/home/red_enamel_fridge_0_open",
+      "y": 180
+    },
+    "facing=south,part=0,open=false": {
+      "model": "jugcraft:block/home/red_enamel_fridge_0",
+      "y": 180
+    },
+    "facing=south,part=1,open=true": {
+      "model": "jugcraft:block/home/red_enamel_fridge_1",
+      "y": 180
+    },
+    "facing=south,part=1,open=false": {
+      "model": "jugcraft:block/home/red_enamel_fridge_1",
+      "y": 180
+    },
+    "facing=west,part=0,open=true": {
+      "model": "jugcraft:block/home/red_enamel_fridge_0_open",
+      "y": 270
+    },
+    "facing=west,part=0,open=false": {
+      "model": "jugcraft:block/home/red_enamel_fridge_0",
+      "y": 270
+    },
+    "facing=west,part=1,open=true": {
+      "model": "jugcraft:block/home/red_enamel_fridge_1",
+      "y": 270
+    },
+    "facing=west,part=1,open=false": {
+      "model": "jugcraft:block/home/red_enamel_fridge_1",
+      "y": 270
+    }
+  }
+}

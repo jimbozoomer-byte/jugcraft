@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/home/college_tuning_forks"
+    },
+    "facing=east": {
+      "model": "jugcraft:block/home/college_tuning_forks",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/home/college_tuning_forks",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/home/college_tuning_forks",
+      "y": 270
+    }
+  }
+}

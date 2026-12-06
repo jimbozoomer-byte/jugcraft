@@ -1,0 +1,343 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "jugcraft:block/hearth/iron",
+    "jade": "jugcraft:block/hearth/jade",
+    "paint": "jugcraft:block/hearth/paint",
+    "panel": "jugcraft:block/dp_olive",
+    "steel": "jugcraft:block/hearth/steel",
+    "vents": "jugcraft:block/dp_grille"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        13,
+        7,
+        10
+      ],
+      "faces": {
+        "east": {
+          "texture": "#paint",
+          "uv": [
+            6,
+            9,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#paint",
+          "uv": [
+            0,
+            9,
+            13,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        10
+      ],
+      "to": [
+        7,
+        7,
+        11
+      ],
+      "faces": {
+        "east": {
+          "texture": "#panel",
+          "uv": [
+            5,
+            9,
+            6,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#panel",
+          "uv": [
+            0,
+            5,
+            7,
+            6
+          ]
+        },
+        "up": {
+          "texture": "#panel",
+          "uv": [
+            0,
+            10,
+            7,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#panel",
+          "uv": [
+            0,
+            9,
+            7,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        1,
+        11
+      ],
+      "to": [
+        6,
+        6,
+        12
+      ],
+      "faces": {
+        "east": {
+          "texture": "#vents",
+          "uv": [
+            4,
+            10,
+            5,
+            15
+          ]
+        },
+        "down": {
+          "texture": "#vents",
+          "uv": [
+            0,
+            4,
+            6,
+            5
+          ]
+        },
+        "up": {
+          "texture": "#vents",
+          "uv": [
+            0,
+            11,
+            6,
+            12
+          ]
+        },
+        "south": {
+          "texture": "#vents",
+          "uv": [
+            0,
+            10,
+            6,
+            15
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        7,
+        0
+      ],
+      "to": [
+        12,
+        10,
+        9
+      ],
+      "faces": {
+        "east": {
+          "texture": "#jade",
+          "uv": [
+            7,
+            6,
+            16,
+            9
+          ]
+        },
+        "up": {
+          "texture": "#jade",
+          "uv": [
+            0,
+            0,
+            12,
+            9
+          ]
+        },
+        "south": {
+          "texture": "#jade",
+          "uv": [
+            0,
+            6,
+            12,
+            9
+          ]
+        }
+      },
+      "light_emission": 12
+    },
+    {
+      "from": [
+        0,
+        7,
+        9
+      ],
+      "to": [
+        13,
+        8,
+        10
+      ],
+      "faces": {
+        "east": {
+          "texture": "#paint",
+          "uv": [
+            6,
+            8,
+            7,
+            9
+          ]
+        },
+        "up": {
+          "texture": "#paint",
+          "uv": [
+            0,
+            9,
+            13,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#paint",
+          "uv": [
+            0,
+            8,
+            13,
+            9
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        10,
+        0
+      ],
+      "to": [
+        11,
+        11,
+        8
+      ],
+      "faces": {
+        "east": {
+          "texture": "#steel",
+          "uv": [
+            8,
+            5,
+            16,
+            6
+          ]
+        },
+        "up": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            11,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            5,
+            11,
+            6
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        0,
+        10
+      ],
+      "to": [
+        13,
+        1,
+        11
+      ],
+      "faces": {
+        "east": {
+          "texture": "#jade",
+          "uv": [
+            5,
+            15,
+            6,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#jade",
+          "uv": [
+            7,
+            10,
+            13,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#jade",
+          "uv": [
+            7,
+            15,
+            13,
+            16
+          ]
+        }
+      },
+      "light_emission": 12
+    },
+    {
+      "from": [
+        12,
+        7,
+        0
+      ],
+      "to": [
+        13,
+        8,
+        9
+      ],
+      "faces": {
+        "east": {
+          "texture": "#paint",
+          "uv": [
+            7,
+            8,
+            16,
+            9
+          ]
+        },
+        "up": {
+          "texture": "#paint",
+          "uv": [
+            12,
+            0,
+            13,
+            9
+          ]
+        }
+      }
+    }
+  ]
+}

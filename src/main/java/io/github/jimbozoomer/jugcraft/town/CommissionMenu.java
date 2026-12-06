@@ -69,7 +69,7 @@ public final class CommissionMenu extends AbstractContainerMenu {
         if(owner==null || !stillValid(player) || id<0 || id>=8+HalloweenQuests.QUESTS.size())return false;
         long now=owner.level().getGameTime();if(lastAction!=Long.MIN_VALUE && now-lastAction<4)return false;lastAction=now;
         boolean done=id>=8?HalloweenQuests.complete(owner,id-8)
-            :id<4?TownCommissions.deliver(owner,id):TownCommissions.claim(Jugs.data(owner.level().getServer()),owner.getUUID(),id-4,TownCommissions.cycle(owner));
+            :id<4?TownCommissions.deliver(owner,id):TownCommissions.collect(owner,id-4);
         if(!done)owner.sendOverlayMessage(Component.translatable("message.jugcraft.commission.unavailable"));
         else if(id>=4&&id<8)BountyList.questCompleted(owner);
         broadcastChanges();return done;

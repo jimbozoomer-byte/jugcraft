@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "ingredients": [
+    "minecraft:stick",
+    "minecraft:string",
+    "minecraft:white_wool",
+    "minecraft:blue_dye",
+    "minecraft:red_dye"
+  ],
+  "result": {
+    "id": "jugcraft:tidal_flag_pilot",
+    "count": 1
+  }
+}

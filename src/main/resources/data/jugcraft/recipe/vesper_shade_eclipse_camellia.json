@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "jugcraft:eclipse_camellia",
+    "minecraft:glass",
+    "minecraft:glowstone_dust",
+    "minecraft:copper_ingot"
+  ],
+  "result": {
+    "id": "jugcraft:vesper_shade_eclipse_camellia",
+    "count": 1
+  }
+}

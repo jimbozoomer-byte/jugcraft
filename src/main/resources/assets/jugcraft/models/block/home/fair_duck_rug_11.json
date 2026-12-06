@@ -1,0 +1,78 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "fair_duck_rug_11": "jugcraft:block/home/fair_duck_rug_11",
+    "fair_navy": "jugcraft:block/home/fair_navy",
+    "particle": "jugcraft:block/home/walnut"
+  },
+  "elements": [
+    {
+      "from": [
+        0.0,
+        0,
+        0.0
+      ],
+      "to": [
+        16.0,
+        1,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fair_navy",
+          "uv": [
+            0.0,
+            15,
+            16.0,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#fair_navy",
+          "uv": [
+            0.0,
+            15,
+            16.0,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#fair_navy",
+          "uv": [
+            0.0,
+            15,
+            16.0,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#fair_navy",
+          "uv": [
+            0.0,
+            15,
+            16.0,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#fair_duck_rug_11",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#fair_navy",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        }
+      }
+    }
+  ]
+}

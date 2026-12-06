@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jugcraft:bluebell_porcelain",
+    "minecraft:iron_nugget",
+    "minecraft:pink_dye",
+    "minecraft:glowstone_dust",
+    "minecraft:glass_pane"
+  ],
+  "category": "building",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "result": {
+    "id": "jugcraft:bluebell_globe",
+    "count": 1
+  }
+}

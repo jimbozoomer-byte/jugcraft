@@ -3,8 +3,7 @@
 eight planks with 100 mB of nitric acid. Keep WOODS in sync with building/AgedWood.java; tools/check_mod_data.py checks
 it.
 
-The textures are Jugcraft's own pine and maple planks (agriculture's wood sets) with each tone moved, darkest to
-lightest, onto an aged ramp: the grain is unchanged. Pine goes from its olive to a honey amber, maple from its pale tan
+Pine retains Jugcraft's plank grain on an aged ramp. Maple has its own long grain and staggered joins. Pine goes from its olive to a honey amber, maple from its pale tan
 to a deep red-brown, as nitric acid browns the wood. No Mojang texture is read, traced or recoloured.
 """
 from PIL import Image
@@ -13,7 +12,7 @@ MOD = "jugcraft"
 # Each wood's display name and its aged ramp, dark to light: the wood's own tones map onto it by rank.
 WOODS = {
     "pine": ("Aged Pine", ["5a3a16", "6c481c", "7e5822", "8a6228", "986e2e", "a67a34", "b2863c"]),
-    "maple": ("Aged Maple", ["5a2a18", "74381f", "8a4a2e", "9e5e40"]),
+    "maple": ("Aged Maple", ["542b23", "733728", "89432b", "995334", "ab6542"]),
 }
 # The Chemical Reactor's treatment: this many planks and this much nitric acid (mB) give as many aged planks.
 PLANKS_PER_BATCH = 8
@@ -33,7 +32,18 @@ def reactor_recipes():
 
 
 def texture(wood, source):
-    """The aged planks: the wood's own planks with every tone moved, by rank, onto its aged ramp."""
+    """Maple has four courses with alternating end joints. Pine retains the source grain."""
+    if wood == "maple":
+        rows = [
+            "3443333433320343","3222223322210322","2221122221120122","1111111111110111",
+            "3330344433334333","3220322223322222","1220122211222221","1110111111111111",
+            "3433333443033344","2223322222032223","2112222212011222","1111111111011111",
+            "3334403333433333","3222303222222322","1222201221122222","1111101111111111",
+        ]
+        colors=[tuple(bytes.fromhex(c))+(255,) for c in WOODS[wood][1]]
+        img=Image.new("RGBA",(16,16))
+        img.putdata([colors[int(i)] for i in "".join(rows)])
+        return img
     img = source.convert("RGBA")
     tones = sorted({px[:3] for px in img.getdata() if px[3]}, key=lambda c: 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2])
     ramp = [tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) for h in WOODS[wood][1]]

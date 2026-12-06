@@ -2854,5 +2854,47 @@
     "source_model": "jugcraft:item/peppermint_pinwheel",
     "source_texture": "jugcraft:item/peppermint_pinwheel",
     "native_geometry": false
+  },
+  {
+    "id": "jugcraft:jimta_coffee_mug",
+    "family": "mug",
+    "native_geometry": false,
+    "source_model": "jugcraft:item/jimta_coffee_mug",
+    "source_texture": "jugcraft:item/jimtafacts/crops/coffee_mug"
+  },
+  {
+    "id": "jugcraft:jimta_dark_coffee_mug",
+    "family": "mug",
+    "native_geometry": false,
+    "source_model": "jugcraft:item/jimta_dark_coffee_mug",
+    "source_texture": "jugcraft:item/jimtafacts/crops/dark_coffee_mug"
+  },
+  {
+    "id": "jugcraft:jimta_iced_coffee_mug",
+    "family": "mug",
+    "native_geometry": false,
+    "source_model": "jugcraft:item/jimta_iced_coffee_mug",
+    "source_texture": "jugcraft:item/jimtafacts/crops/iced_coffee_mug"
+  },
+  {
+    "id": "jugcraft:jimta_beer_mug",
+    "family": "mug",
+    "native_geometry": false,
+    "source_model": "jugcraft:item/jimta_beer_mug",
+    "source_texture": "jugcraft:item/jimtafacts/crops/beer_mug"
+  },
+  {
+    "id": "jugcraft:jimta_empty_mug",
+    "family": "mug",
+    "native_geometry": false,
+    "source_model": "jugcraft:item/jimta_empty_mug",
+    "source_texture": "jugcraft:item/jimtafacts/crops/empty_mug"
+  },
+  {
+    "id": "jugcraft:jugtania_mana_cookie",
+    "family": "cookie",
+    "source_model": "jugcraft:newest/jugtania/item/mana_cookie",
+    "source_texture": "jugcraft:newest/jugtania/item/mana_cookie",
+    "native_geometry": false
   }
 ]

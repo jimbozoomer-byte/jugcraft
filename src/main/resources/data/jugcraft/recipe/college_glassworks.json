@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "minecraft:copper_ingot",
+    "minecraft:glass_pane",
+    "minecraft:spruce_planks"
+  ],
+  "result": {
+    "id": "jugcraft:college_glassworks",
+    "count": 1
+  }
+}

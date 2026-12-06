@@ -30,10 +30,11 @@ final class BotanicalPortal {
     private boolean frame(ServerLevel level,ServerPlayer actor,boolean x){
         var logs=TagKey.create(Registries.BLOCK,Jugcraft.id("jugtania_livingwood_logs"));var glimmer=TagKey.create(Registries.BLOCK,Jugcraft.id("jugtania_glimmering_livingwood_logs"));
         for(int h=0;h<5;h++)for(int w=-2;w<=2;w++){
-            if(h==0&&w==0||((h==0||h==4)&&Math.abs(w)==2))continue;
+            char cell=io.github.jimbozoomer.jugcraft.guide.magic.MagicLayouts.gate(w,h);
+            if(cell=='*'||cell=='F')continue;
             var pos=block.getBlockPos().offset(x?w:0,h,x?0:w);if(!level.hasChunkAt(pos)||!Authority.mayChange(level,actor,pos))return false;var state=level.getBlockState(pos);
-            boolean rim=h==0||h==4||Math.abs(w)==2;
-            boolean glow=h==4&&w==0||h==2&&Math.abs(w)==2;
+            boolean rim=cell!='.';
+            boolean glow=cell=='G';
             if(rim?!(glow?state.is(glimmer):state.is(logs)):!state.isAir())return false;
         }return true;
     }

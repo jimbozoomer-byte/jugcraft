@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/home/works_crystal"
+    },
+    "facing=east": {
+      "model": "jugcraft:block/home/works_crystal",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/home/works_crystal",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/home/works_crystal",
+      "y": 270
+    }
+  }
+}

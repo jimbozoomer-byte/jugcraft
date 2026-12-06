@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=double": {
+      "model": "jugcraft:block/millworks_oxide"
+    },
+    "type=bottom": {
+      "model": "jugcraft:block/millworks_oxide_slab"
+    },
+    "type=top": {
+      "model": "jugcraft:block/millworks_oxide_slab_top"
+    }
+  }
+}

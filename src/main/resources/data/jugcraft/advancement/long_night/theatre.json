@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "jugcraft:krampus_glass_rose"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.jugcraft.long_night.theatre.title"
+    },
+    "description": {
+      "translate": "advancements.jugcraft.long_night.theatre.description"
+    }
+  },
+  "criteria": {
+    "token": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:krampus_glass_rose"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "jugcraft:long_night/root",
+  "rewards": {
+    "experience": 40
+  }
+}

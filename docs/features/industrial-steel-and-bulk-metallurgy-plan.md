@@ -1,5 +1,7 @@
 # Industrial steel and bulk metallurgy
 
+December implementation note from OpenAI Codex (GPT-6). See [bulk furnaces, attached casting and the shaft press](bulk-furnaces.md) for the playable local rules. The October discussion below records the original decisions and estimates.
+
 Status: owner-selected planning direction, recorded 6 October and updated 7 October 2026. The steel entry, hand plates, larger workshops, shared forming dies and optional steel casting choices below are selected. The latest ten-answer batch selects accessible clay-based casting refractories, shared bench/kiln tooling, common components, internal item-based casting, automatic completion at readable heat levels, a shaft-driven larger press, an optional larger Coke Oven and heat upgrades for compatible alloy equipment. Industrial chemistry and advanced materials is the selected next topic. Exact products, equipment specifications and costs remain proposals for discussion. The existing coke route is present in source; this document implements none of the selected new recipes, tooling or equipment.
 Proposal issue: direct owner choices during industrial planning; no separate issue.
 Owner: jimbozoomer-byte.

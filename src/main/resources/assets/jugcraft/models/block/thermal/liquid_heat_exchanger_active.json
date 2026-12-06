@@ -1,0 +1,7 @@
+{
+  "parent": "jugcraft:block/thermal/liquid_heat_exchanger",
+  "textures": {
+    "panel": "jugcraft:block/thermal/liquid_heat_exchanger_active",
+    "particle": "#panel"
+  }
+}

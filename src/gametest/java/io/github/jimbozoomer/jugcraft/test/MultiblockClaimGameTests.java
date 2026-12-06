@@ -19,6 +19,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -60,13 +61,44 @@ public class MultiblockClaimGameTests {
 		}
 		helper.succeed();
 	}
-	@GameTest(maxTicks = 60)
+	@GameTest(maxTicks = 260)
 	public void aPropAcrossAClaimEdgeIsProtectedWhole(GameTestHelper helper) {
 		ServerLevel level = helper.getLevel();
 		// Far from every other test, as the claim tests do. The archway's first block is just east of the claimed chunk;
 		// placed facing north, its other blocks go west, into the claim.
 		BlockPos far = helper.absolutePos(new BlockPos(12288, 3, 12288));
 		BlockPos master = new BlockPos(Math.floorDiv(far.getX(), 16) * 16 + 16, far.getY(), Math.floorDiv(far.getZ(), 16) * 16 + 8);
+		int cx = Math.floorDiv(master.getX(), 16), cz = Math.floorDiv(master.getZ(), 16);
+		for (int dx = -1; dx <= 1; dx++) level.setChunkForced(cx + dx, cz, true);
+		awaitClaimChunks(helper, master, 240);
+	}
+
+	// Remote chunk generation is asynchronous. A fixed delay can lose the drop before
+	// the entity manager is ready. Wait for both sides of the boundary before placing.
+	private void awaitClaimChunks(GameTestHelper helper, BlockPos master, int remaining) {
+		ServerLevel level = helper.getLevel();
+		if (level.areEntitiesActuallyLoadedAndTicking(ChunkPos.containing(master))
+				&& level.areEntitiesActuallyLoadedAndTicking(ChunkPos.containing(master.west()))) {
+			try {
+				checkClaimEdge(helper, master);
+			} finally {
+				releaseClaimChunks(level, master);
+			}
+		} else if (remaining > 0) {
+			helper.runAfterDelay(1, () -> awaitClaimChunks(helper, master, remaining - 1));
+		} else {
+			releaseClaimChunks(level, master);
+			helper.fail("Claim boundary chunks never started ticking entities");
+		}
+	}
+
+	private static void releaseClaimChunks(ServerLevel level, BlockPos master) {
+		int cx = Math.floorDiv(master.getX(), 16), cz = Math.floorDiv(master.getZ(), 16);
+		for (int dx = -1; dx <= 1; dx++) level.setChunkForced(cx + dx, cz, false);
+	}
+
+	private void checkClaimEdge(GameTestHelper helper, BlockPos master) {
+		ServerLevel level = helper.getLevel();
 		MultiDecorationBlock archway = (MultiDecorationBlock) JugcraftAgriculture.block("haunted_archway");
 		Item item = JugcraftAgriculture.item("haunted_archway");
 		ServerPlayer owner = TestPlayers.survivor(helper);
@@ -83,10 +115,6 @@ public class MultiblockClaimGameTests {
 		for (int part = 0; part < cells.length; part++) {
 			cells[part] = archway.partPos(master, Direction.NORTH, part);
 		}
-		// Remote claim fixtures need entity-ticking chunks before testing item drops.
-		int cx = Math.floorDiv(master.getX(), 16), cz = Math.floorDiv(master.getZ(), 16);
-		for (int dx = -1; dx <= 1; dx++) level.setChunkForced(cx + dx, cz, true);
-		helper.runAtTickTime(10, () -> {
 		try {
 			land.assign(book, key, book.account(owner.getUUID(), "PropClaimOwner"), 0);
 			helper.assertTrue(LandRegistry.keyOf(master) != key && LandRegistry.keyOf(cells[cells.length - 1]) == key,
@@ -141,10 +169,8 @@ public class MultiblockClaimGameTests {
 				}
 			}
 			level.getEntitiesOfClass(ItemEntity.class, new AABB(master).inflate(8.0)).forEach(ItemEntity::discard);
-			for (int dx = -1; dx <= 1; dx++) level.setChunkForced(cx + dx, cz, false);
 		}
 		helper.succeed();
-		});
 	}
 
 	@GameTest(maxTicks = 40)

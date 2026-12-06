@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "top": "jugcraft:block/home/citadel_pantile",
+    "bottom": "jugcraft:block/home/citadel_pantile",
+    "side": "jugcraft:block/home/citadel_pantile"
+  }
+}

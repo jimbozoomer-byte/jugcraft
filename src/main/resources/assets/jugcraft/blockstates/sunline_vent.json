@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "facing=north,open=false": {
+      "model": "jugcraft:block/sunline_vent",
+      "y": 0
+    },
+    "facing=east,open=false": {
+      "model": "jugcraft:block/sunline_vent",
+      "y": 90
+    },
+    "facing=south,open=false": {
+      "model": "jugcraft:block/sunline_vent",
+      "y": 180
+    },
+    "facing=west,open=false": {
+      "model": "jugcraft:block/sunline_vent",
+      "y": 270
+    },
+    "facing=north,open=true": {
+      "model": "jugcraft:block/sunline_vent_raised",
+      "y": 0
+    },
+    "facing=east,open=true": {
+      "model": "jugcraft:block/sunline_vent_raised",
+      "y": 90
+    },
+    "facing=south,open=true": {
+      "model": "jugcraft:block/sunline_vent_raised",
+      "y": 180
+    },
+    "facing=west,open=true": {
+      "model": "jugcraft:block/sunline_vent_raised",
+      "y": 270
+    }
+  }
+}

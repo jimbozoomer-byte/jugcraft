@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/home/works_wire"
+    },
+    "facing=east": {
+      "model": "jugcraft:block/home/works_wire",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/home/works_wire",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/home/works_wire",
+      "y": 270
+    }
+  }
+}

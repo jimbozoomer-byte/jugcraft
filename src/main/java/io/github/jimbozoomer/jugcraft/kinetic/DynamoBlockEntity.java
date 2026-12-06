@@ -2,6 +2,7 @@ package io.github.jimbozoomer.jugcraft.kinetic;
 
 import io.github.jimbozoomer.jugcraft.energy.EnergyNetworks;
 import io.github.jimbozoomer.jugcraft.energy.SimpleEnergyStorage;
+import io.github.jimbozoomer.jugcraft.machine.LineDispatch;
 import java.util.EnumSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -66,7 +67,9 @@ public class DynamoBlockEntity extends BlockEntity implements KineticConsumer {
 		takenThisTick += take;
 		long hundredths = take * stats.efficiencyPercent() + remainder;
 		energy.setAmount(Math.min(energy.getCapacity(), energy.getAmount() + hundredths / 100));
-		remainder = (int) (hundredths % 100);
+		int before=remainder;
+        remainder = (int) (hundredths % 100);
+        LineDispatch.converted(level,worldPosition,take,hundredths/100,before,remainder);
 		setChanged();
 		return take;
 	}

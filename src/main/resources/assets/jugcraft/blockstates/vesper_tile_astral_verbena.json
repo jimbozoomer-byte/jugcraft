@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/home/vesper_tile_astral_verbena"
+    },
+    "facing=east": {
+      "model": "jugcraft:block/home/vesper_tile_astral_verbena",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/home/vesper_tile_astral_verbena",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/home/vesper_tile_astral_verbena",
+      "y": 270
+    }
+  }
+}

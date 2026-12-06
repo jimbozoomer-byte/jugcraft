@@ -1,0 +1,22 @@
+{
+  "type": "jugcraft:starter_working",
+  "station": 1,
+  "heated": true,
+  "time": 400,
+  "ingredients": [
+    {
+      "ingredient": "jugcraft:green_rod_die",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "jugcraft:rod_die",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ]
+}

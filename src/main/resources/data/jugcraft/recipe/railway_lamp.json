@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "ingredients": [
+    "minecraft:lantern",
+    "minecraft:green_dye",
+    "minecraft:iron_nugget",
+    "minecraft:rail"
+  ],
+  "result": {
+    "id": "jugcraft:railway_lamp",
+    "count": 1
+  }
+}

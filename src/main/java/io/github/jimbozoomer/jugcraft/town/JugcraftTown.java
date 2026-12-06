@@ -81,6 +81,7 @@ public final class JugcraftTown {
 		TownDecor.register();
 		TownsfolkCare.register();
 		TownCommand.register();
+        MarketDirectory.register();
 		CustomNpcs.register();
 		io.github.jimbozoomer.jugcraft.town.guests.GuestService.register();
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {

@@ -26,7 +26,7 @@ def generate():
         text = re.sub(r'(?m)^(\s*)(\w+)\.addOrReplaceChild\("([^"\n]+)"',
                       lambda m: m[1] + 'PartDefinition recovered_' + re.sub(r'\W', '_', m[3]) + ' = ' + m[2] + '.addOrReplaceChild("' + m[3] + '"', text)
         data = geometry(text)
-        name = source.stem
+        name = re.sub(r'(?<!^)(?=[A-Z])', '_', source.stem).lower()
         target = OUT / (name + '.json')
         target.parent.mkdir(parents=True, exist_ok=True)
         value = json.dumps(data, indent=2) + '\n'
@@ -38,7 +38,7 @@ def generate():
                         'parts': len(data['parts']), 'cubes': sum(len(p['cubes']) for p in data['parts'])})
     report = ROOT / 'art/owner-library/catalog/edited-2026-10-29/home-model-recovery.json'
     report.write_text(json.dumps({'sourceExecuted': False, 'method': 'Strict static declarative geometry parser',
-                                 'models': records, 'runtimeBinding': 'Native OwnerHomeRenderer uses nine supplied rigs; OminousChairModel and SeatEntityModel retained as unused source geometry. Runtime validation pending.'}, indent=2) + '\n')
+                                 'models': records, 'runtimeBinding': 'Native OwnerHomeRenderer uses nine supplied rigs; OminousChairModel and SeatEntityModel retained as unused source geometry. See docs/features/dec03-model-repairs.md for local runtime checks.'}, indent=2) + '\n')
     print('Recovered supplied Home model geometry:', len(records))
 
 

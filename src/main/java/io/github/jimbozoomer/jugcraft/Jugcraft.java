@@ -143,6 +143,7 @@ public final class Jugcraft implements ModInitializer {
 		io.github.jimbozoomer.jugcraft.weapons.HuntingWeapons.register();
 		io.github.jimbozoomer.jugcraft.guns.JugcraftGuns.register();
 		io.github.jimbozoomer.jugcraft.pharmacology.Pharmacology.register();
+		io.github.jimbozoomer.jugcraft.clockwork.Clockwork.register();
 		io.github.jimbozoomer.jugcraft.weapons.FieldChemistry.register();
 		io.github.jimbozoomer.jugcraft.chemistry.ConstructionChemistry.register();
 		JugcraftGuide.register();
@@ -158,6 +159,7 @@ public final class Jugcraft implements ModInitializer {
 		io.github.jimbozoomer.jugcraft.town.WinterWardrobe.register();
 		io.github.jimbozoomer.jugcraft.agriculture.WinterTrimmings.register();
 		io.github.jimbozoomer.jugcraft.snowmobile.SnowVehicles.register();
+		io.github.jimbozoomer.jugcraft.krampus.Krampus.register();
 		// Star-bred lines: farm animals carry a line, take a sign from the sky, and the Astrawand reads them.
 		io.github.jimbozoomer.jugcraft.lineage.Lineage.register();
 		io.github.jimbozoomer.jugcraft.jimtafacts.industry.IndustrialCrops.register();
@@ -207,6 +209,7 @@ public final class Jugcraft implements ModInitializer {
 		io.github.jimbozoomer.jugcraft.concordance.JugcraftConcordance.register();
 		io.github.jimbozoomer.jugcraft.academy.JugcraftAcademy.register();
 		io.github.jimbozoomer.jugcraft.nouveau.JugNouveau.register();
+        io.github.jimbozoomer.jugcraft.guide.magic.MagicRecipeNetwork.register();
 		io.github.jimbozoomer.jugcraft.menagerie.Menagerie.register();
 		io.github.jimbozoomer.jugcraft.building.OwnerBuildingCollection.register();
 		io.github.jimbozoomer.jugcraft.enchanting.OwnerEnchantments.register();

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:clay_ball",
+    "minecraft:green_dye",
+    "minecraft:lime_dye",
+    "minecraft:red_dye",
+    "minecraft:white_dye"
+  ],
+  "result": {
+    "id": "jugcraft:mint_shelf_doll",
+    "count": 1
+  }
+}

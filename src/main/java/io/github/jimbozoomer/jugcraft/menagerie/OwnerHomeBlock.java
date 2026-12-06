@@ -78,7 +78,10 @@ public class OwnerHomeBlock extends HouseholdBlock implements EntityBlock, Optio
     @Override public BlockState getStateForPlacement(BlockPlaceContext c){
         var level=c.getLevel();var p=c.getClickedPos();int height=function.equals("grandfather_clock")?3:1;
         for(int i=0;i<height;i++)if(!level.getBlockState(p.above(i)).canBeReplaced(c)||p.getY()+i>=level.getMaxY()||c.getPlayer()!=null&&!Menagerie.mayChange(level,c.getPlayer(),p.above(i)))return null;
-        var state=set(defaultBlockState(),"facing",c.getHorizontalDirection().getOpposite().getName());
+        // The imported counter, sink and drawer blockstates already rotate the front by 180 degrees.
+        boolean reversed = name.endsWith("_counter") || name.endsWith("_sink") || name.endsWith("_drawer");
+        Direction look = c.getHorizontalDirection();
+        var state=set(defaultBlockState(),"facing",(reversed ? look : look.getOpposite()).getName());
         state=set(state,"rotation",Integer.toString(Math.floorMod((int)Math.floor((c.getRotation()+180)*16/360+.5),16)));
         state=set(state,"face",c.getClickedFace()==Direction.UP?"floor":c.getClickedFace()==Direction.DOWN?"ceiling":"wall");
         state=set(state,"hanging",Boolean.toString(c.getClickedFace()==Direction.DOWN));

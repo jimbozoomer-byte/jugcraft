@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_glass_pane_post",
+  "textures": {
+    "edge": "jugcraft:block/home/fall_ashlar",
+    "pane": "jugcraft:block/home/fall_glass_rose"
+  }
+}

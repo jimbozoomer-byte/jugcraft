@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:paper",
+    "minecraft:green_dye",
+    "minecraft:blue_dye",
+    "minecraft:red_dye"
+  ],
+  "result": {
+    "id": "jugcraft:tidal_logs",
+    "count": 1
+  }
+}

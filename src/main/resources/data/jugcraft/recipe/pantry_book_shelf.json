@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:bookshelf",
+    "minecraft:spruce_slab",
+    "jugcraft:berry_preserve_jars"
+  ],
+  "result": {
+    "id": "jugcraft:pantry_book_shelf",
+    "count": 1
+  }
+}

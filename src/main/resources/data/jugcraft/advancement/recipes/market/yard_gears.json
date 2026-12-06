@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "found": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:stick"
+          }
+        ]
+      }
+    },
+    "known": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipes": [
+          "jugcraft:yard_gears"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "found",
+      "known"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "jugcraft:yard_gears"
+    ]
+  }
+}

@@ -13,7 +13,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.monster.Enemy;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.entity.EntityTypeTest;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -28,9 +27,9 @@ public final class SurfaceHostiles {
     private static final EntityTypeTest<Entity, Mob> MOBS = EntityTypeTest.forClass(Mob.class);
 
     private enum Zone {
-        TOWN(48, 2, TagKey.create(Registries.ENTITY_TYPE, Jugcraft.id("surface_hostiles/starting"))),
-        OUTSKIRTS(32, 4, TagKey.create(Registries.ENTITY_TYPE, Jugcraft.id("surface_hostiles/equipped"))),
-        WILDERNESS(0, 6, null);
+        TOWN(48, 1, TagKey.create(Registries.ENTITY_TYPE, Jugcraft.id("surface_hostiles/starting"))),
+        OUTSKIRTS(32, 2, TagKey.create(Registries.ENTITY_TYPE, Jugcraft.id("surface_hostiles/equipped"))),
+        WILDERNESS(0, 4, null);
 
         final int minimumDistance;
         final int nearbyLimit;
@@ -47,7 +46,7 @@ public final class SurfaceHostiles {
 
     public static boolean hostile(Mob mob) {
         return mob instanceof Enemy || mob.getType().getCategory() == MobCategory.MONSTER
-                || mob instanceof RottenStorage.HunterWolf wolf && !wolf.isTame() && wolf.getTarget() instanceof Player;
+                || mob instanceof RottenStorage.HunterWolf wolf && wolf.hunting();
     }
 
     /** Call only for automatic hostile spawn candidates, after ordinary placement checks. */

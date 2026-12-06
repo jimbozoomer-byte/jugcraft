@@ -9,6 +9,31 @@ import net.minecraft.client.gui.screens.MenuScreens;
 public final class AircraftClient {
     private AircraftClient(){}
     private static int since;
+    private static Aircraft piloted;
+    private static float previousHeading;
+
+    /** Follow the actual interpolated turn once each tick. A mouse look remains
+     * an offset from the nose, even across north. Leave passengers free to look around. */
+    private static void followHeading(net.minecraft.client.Minecraft mc) {
+        var p=mc.player;
+        if (p==null || !(p.getVehicle() instanceof Aircraft plane) || plane.getFirstPassenger()!=p) {
+            piloted=null;
+            return;
+        }
+        if (mc.isPaused()) return;
+        boolean boarding=plane!=piloted;
+        float heading=plane.getYRot();
+        float turn=net.minecraft.util.Mth.wrapDegrees(heading-(boarding?p.getYRot():previousHeading));
+        previousHeading=heading;
+        piloted=plane;
+        p.setYRot(p.getYRot()+turn);
+        p.setYHeadRot(p.getYRot());
+        // Snap only the boarding frame. Ordinary turns interpolate alongside the model.
+        if (boarding) {
+            p.yRotO=p.getYRot();
+            p.yHeadRotO=p.getYRot();
+        }
+    }
     public static float fov(net.minecraft.client.player.AbstractClientPlayer player,float original){
         var c=net.minecraft.client.Minecraft.getInstance();
         if(c.player==player&&c.gui.screen()==null&&player.getVehicle() instanceof io.github.jimbozoomer.jugcraft.tower.SeatEntity seat
@@ -40,6 +65,7 @@ public final class AircraftClient {
             net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements.HOTBAR,io.github.jimbozoomer.jugcraft.Jugcraft.id("aircraft_help"),AircraftHud::render);
         JugcraftAircraft.MENUS.values().forEach(t->MenuScreens.register(t,AircraftScreen::new));
         AircraftSounds.register();
+        ClientTickEvents.END_CLIENT_TICK.register(AircraftClient::followHeading);
         ClientTickEvents.END_CLIENT_TICK.register(c->{
             if(c.player==null||c.isPaused()||!(c.player.getVehicle() instanceof Aircraft a)||a.getFirstPassenger()!=c.player||++since<2)return;
             since=0;boolean active=c.gui.screen()==null;var o=c.options;

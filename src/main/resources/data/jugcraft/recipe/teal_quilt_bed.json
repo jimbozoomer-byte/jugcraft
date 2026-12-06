@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:cyan_bed",
+    "minecraft:white_carpet",
+    "minecraft:birch_planks"
+  ],
+  "result": {
+    "id": "jugcraft:teal_quilt_bed",
+    "count": 1
+  }
+}

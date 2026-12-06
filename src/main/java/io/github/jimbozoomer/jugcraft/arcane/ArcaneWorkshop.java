@@ -1,4 +1,5 @@
 package io.github.jimbozoomer.jugcraft.arcane;
+import io.github.jimbozoomer.jugcraft.guide.magic.MagicLayouts;
 
 import io.github.jimbozoomer.jugcraft.concordance.Authority;
 import io.github.jimbozoomer.jugcraft.finance.ClaimTransfers;
@@ -20,8 +21,6 @@ import net.minecraft.world.phys.*;
 
 /** Physical source-layout ritual: ingredients are escrowed before timed completion, never duplicated. */
 public final class ArcaneWorkshop extends BlockEntity implements Container,MenuProvider {
-    private static final String[] FLOOR={"***PPP***","*PPPAPPP*","*PAPPPAP*","PPPPCPPPP","PAPCACPAP","PPPPCPPPP","*PAPPPAP*","*PPPAPPP*","***PPP***"};
-    private static final int[][] PEDESTALS={{0,-3},{-2,-2},{2,-2},{-3,0},{3,0},{-2,2},{2,2},{0,3}};
     private static final int[][] CAPACITY={{1000,10,10000,900},{3000,50,15000,1350},{5000,100,30000,2500},{10000,500,50000,5000},{20000,1000,100000,7500}};
     private ItemStack main=ItemStack.EMPTY,pending=ItemStack.EMPTY;
     private final NonNullList<ItemStack> escrow=NonNullList.withSize(9,ItemStack.EMPTY);
@@ -49,13 +48,13 @@ public final class ArcaneWorkshop extends BlockEntity implements Container,MenuP
     private void changed(){setChanged();if(level!=null)level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),3);}
     public static boolean floor(ServerLevel l,BlockPos center,ServerPlayer actor,boolean forming){
         for(int z=-4;z<=4;z++)for(int x=-4;x<=4;x++){
-            char symbol=FLOOR[z+4].charAt(x+4);if(symbol=='*')continue;var at=center.offset(x,-1,z);
+            char symbol=MagicLayouts.floor(x,z);if(symbol=='*')continue;var at=center.offset(x,-1,z);
             if(!l.hasChunkAt(at)||!Authority.mayChange(l,actor,at))return false;
-            String name=symbol=='A'?"gilded_chiseled_polished_darkstone":symbol=='C'?"chiseled_arcane_polished_darkstone":"polished_darkstone";
+            String name=MagicLayouts.stone(symbol);
             if(!l.getBlockState(at).is(ForbiddenArcane.block(name)))return false;
             if(forming&&(x!=0||z!=0)){
                 var above=at.above();if(!l.hasChunkAt(above)||!Authority.mayChange(l,actor,above))return false;
-                boolean spot=false;for(var offset:PEDESTALS)if(offset[0]==x&&offset[1]==z){spot=true;break;}
+                boolean spot=MagicLayouts.stand(x,z);
                 if(!l.isEmptyBlock(above)&&!(spot&&l.getBlockEntity(above) instanceof ArcaneWorkshop w&&!w.forge()))return false;
             }
         }
@@ -87,7 +86,7 @@ public final class ArcaneWorkshop extends BlockEntity implements Container,MenuP
     private boolean start(ServerPlayer p){
         var l=p.level();if(main.isEmpty()||!floor(l,worldPosition,p,false))return false;
         var stands=new ArrayList<ArcaneWorkshop>();var slots=new ArrayList<ItemStack>();
-        for(var offset:PEDESTALS){var at=worldPosition.offset(offset[0],0,offset[1]);if(!l.hasChunkAt(at)||!Authority.mayChange(l,p,at)||!ClaimTransfers.allowed(l,at,worldPosition))return false;
+        for(var offset:MagicLayouts.STANDS){var at=worldPosition.offset(offset);if(!l.hasChunkAt(at)||!Authority.mayChange(l,p,at)||!ClaimTransfers.allowed(l,at,worldPosition))return false;
             ArcaneWorkshop w=l.getBlockEntity(at) instanceof ArcaneWorkshop b&&!b.forge()?b:null;stands.add(w);slots.add(w==null?ItemStack.EMPTY:w.main);}
         for(var recipe:ArcaneRituals.all()){
             var enhancers=inventory.subList(0,Math.min(4,tier()));var costs=ArcaneEnhancers.costs(recipe,enhancers,l);

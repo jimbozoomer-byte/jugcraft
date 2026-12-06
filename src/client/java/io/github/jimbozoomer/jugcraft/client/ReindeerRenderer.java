@@ -17,6 +17,7 @@ public final class ReindeerRenderer extends MobRenderer<Reindeer, ReindeerRender
     static class State extends LivingEntityRenderState {
         boolean russet;
         boolean redNose;
+        boolean flying;
     }
 
     public ReindeerRenderer(EntityRendererProvider.Context context) {

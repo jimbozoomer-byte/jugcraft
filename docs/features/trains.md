@@ -1,5 +1,7 @@
 # Trains
 
+See [Railway stations](railway-stations.md) for the December stop, signal, timetable and freight extension.
+
 Status: implemented (pending CI and review).
 Proposal issue: none. Earlier the owner said: "I don't want to do the train we would need to make a framework for the entire train I do want to later at some point... make a whole train setup and framework". On 26 October 2026 they asked for the suggested items in order ("then do 2-9 in order"); the sixth was "trains framework (then the armoured train)". This is the framework. The armoured train is the next step ([raiders.md](raiders.md), idea 4).
 
@@ -108,7 +110,7 @@ Not applicable: trains are crafted and placed by players only.
 
 - The speeds, fuel use, sizes and recipes await the owner's review.
 - **Next:** the armoured train ([raiders.md](raiders.md), idea 4), built on this framework: an armoured locomotive and a turret car reusing the Landship's cannon.
-- Later, if wanted: signals and stations, a station timetable, a goods loader that fills wagons from chests, longer curved track pieces, and collisions with creatures.
+- Later, if wanted: longer curved track pieces, and collisions with creatures.
 
 ## History
 

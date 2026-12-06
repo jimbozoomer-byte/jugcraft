@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:dark_oak_door",
+    "jugcraft:brass_ingot",
+    "minecraft:dark_oak_slab"
+  ],
+  "result": {
+    "id": "jugcraft:brass_lever_door",
+    "count": 1
+  }
+}

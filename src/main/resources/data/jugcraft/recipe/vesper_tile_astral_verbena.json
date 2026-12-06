@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "jugcraft:astral_verbena",
+    "minecraft:quartz",
+    "minecraft:green_dye"
+  ],
+  "result": {
+    "id": "jugcraft:vesper_tile_astral_verbena",
+    "count": 4
+  }
+}

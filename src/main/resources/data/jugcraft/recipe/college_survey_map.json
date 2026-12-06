@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:compass",
+    "minecraft:red_dye",
+    "minecraft:ink_sac",
+    "minecraft:dark_oak_slab"
+  ],
+  "result": {
+    "id": "jugcraft:college_survey_map",
+    "count": 1
+  }
+}

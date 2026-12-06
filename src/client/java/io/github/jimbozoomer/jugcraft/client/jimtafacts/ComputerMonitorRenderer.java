@@ -53,7 +53,7 @@ public final class ComputerMonitorRenderer implements BlockEntityRenderer<Comput
     @Override public State createRenderState() { return new State(); }
     @Override public void extractRenderState(ComputerNode node, State state, float delta, Vec3 camera,
             ModelFeatureRenderer.CrumblingOverlay crumbling) {
-        BlockEntityRenderState.extractBase(node, state, crumbling); state.lines.clear(); state.body.clear();state.cells="";
+        BlockEntityRenderState.extractBase(node, state, crumbling); state.lines.clear(); state.body.clear();state.cells="";state.width=0;
         for (var upgrade : state.upgrades) upgrade.clear();
         state.facing = node.getBlockState().getValue(ComputerBlock.FACING);
         if (node.turtle()) { turtle(node, state, delta); return; }
@@ -96,12 +96,21 @@ public final class ComputerMonitorRenderer implements BlockEntityRenderer<Comput
     }
     @Override public void submit(State state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
         if (!state.body.isEmpty()) { submitTurtle(state, pose, collector); return; }
-        if (state.lines.isEmpty()&&state.cells.isEmpty()) return;
+        if (state.width==0) return;
         pose.pushPose(); pose.translate(.5, .5, .5);
         pose.mulPose(new org.joml.Matrix4f().rotationY((float) Math.toRadians(-state.facing.toYRot())));
-        pose.translate(-.42, .36, .501);
+        // The original frames have an open centre. Fill the entire aperture, including
+        // the margins around an aspect-preserving canvas and screens with no output.
+        pose.pushPose();
+        pose.translate(-.4375,.4375,.5005);
+        pose.scale((state.width-.125F)/6,-(state.height-.125F)/9,1);
+        collector.submitCustomGeometry(pose,RenderTypes.text(CELL_FONT),(matrix,vertices)->
+                cellQuad(matrix,vertices,0,0,0,0xff1d1d21,250/256F,250/256F,252/256F,252/256F));
+        pose.popPose();
         if(!state.cells.isEmpty()){
-            float scale=Math.min((state.width-.16F)/(ComputerCanvas.WIDTH*6),(state.height-.28F)/(ComputerCanvas.HEIGHT*9));
+            var layout=ComputerCanvas.layout(state.width,state.height);
+            pose.translate(layout.left()-.5,.5-layout.top(),.502);
+            float scale=(float)layout.scale();
             pose.scale(scale,-scale,scale);
             collector.submitCustomGeometry(pose,RenderTypes.text(CELL_FONT),(matrix,vertices)->{
                 // Supplied term_font.png: 16 columns, 8x11 atlas pitch, 6x9 visible glyphs.
@@ -116,6 +125,7 @@ public final class ComputerMonitorRenderer implements BlockEntityRenderer<Comput
                 }
             });pose.popPose();return;
         }
+        pose.translate(-.42, .36, .502);
         pose.scale(.01F, -.01F, .01F);
         for (int i = 0; i < state.lines.size(); i++) collector.submitText(pose, 0, i * 10, state.lines.get(i), false,
                 Font.DisplayMode.POLYGON_OFFSET, LightCoordsUtil.FULL_BRIGHT, state.colour, 0, 0);

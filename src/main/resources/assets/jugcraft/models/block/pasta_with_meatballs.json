@@ -1150,6 +1150,15 @@
             3.2
           ]
         },
+        "south": {
+          "texture": "#food_side",
+          "uv": [
+            7,
+            3,
+            9,
+            3.2
+          ]
+        },
         "east": {
           "texture": "#food_side",
           "uv": [

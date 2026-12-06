@@ -32,6 +32,7 @@ final class PreserveJars {
 		float h = width / 2;
 		collector.submitCustomGeometry(pose, GLASS, (matrix, buffer) -> {
 			for (int i = 0; i < count; i++) {
+				if (jars.get(i).isEmpty()) continue;
 				float[] at = spots[i];
 				int color = jars.get(i).getItem() instanceof PreserveJarItem jar ? 0xFF000000 | jar.color : EMPTY;
 				TintedBoxes.box(buffer, matrix, at[0] - h, at[1], at[2] - h, at[0] + h, at[1] + height, at[2] + h, color, light);
@@ -39,6 +40,7 @@ final class PreserveJars {
 		});
 		collector.submitCustomGeometry(pose, LID, (matrix, buffer) -> {
 			for (int i = 0; i < count; i++) {
+				if (jars.get(i).isEmpty()) continue;
 				float[] at = spots[i];
 				TintedBoxes.box(buffer, matrix, at[0] - h + 0.25F, at[1] + height, at[2] - h + 0.25F, at[0] + h - 0.25F, at[1] + height + 0.6F,
 						at[2] + h - 0.25F, WHITE, light);
@@ -46,6 +48,7 @@ final class PreserveJars {
 		});
 		collector.submitCustomGeometry(pose, CLOTH, (matrix, buffer) -> {
 			for (int i = 0; i < count; i++) {
+				if (jars.get(i).isEmpty()) continue;
 				if (PreserveJarItem.sealed(jars.get(i))) {
 					float[] at = spots[i];
 					TintedBoxes.box(buffer, matrix, at[0] - h - 0.2F, at[1] + height - 0.6F, at[2] - h - 0.2F, at[0] + h + 0.2F, at[1] + height + 0.9F,

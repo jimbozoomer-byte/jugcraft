@@ -1,0 +1,282 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "honey": "jugcraft:block/home/honey",
+    "pale_birch": "jugcraft:block/home/pale_birch",
+    "particle": "jugcraft:block/home/pale_birch"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        14.45,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pale_birch",
+          "uv": [
+            0,
+            0,
+            16,
+            1.55
+          ]
+        },
+        "south": {
+          "texture": "#pale_birch",
+          "uv": [
+            0,
+            0,
+            16,
+            1.55
+          ]
+        },
+        "west": {
+          "texture": "#pale_birch",
+          "uv": [
+            0,
+            0,
+            16,
+            1.55
+          ]
+        },
+        "east": {
+          "texture": "#pale_birch",
+          "uv": [
+            0,
+            0,
+            16,
+            1.55
+          ]
+        },
+        "up": {
+          "texture": "#pale_birch",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#pale_birch",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0.3,
+        12.85,
+        14.68
+      ],
+      "to": [
+        15.7,
+        14.45,
+        15.74
+      ],
+      "faces": {
+        "north": {
+          "texture": "#honey",
+          "uv": [
+            0.3,
+            1.55,
+            15.7,
+            3.15
+          ]
+        },
+        "south": {
+          "texture": "#honey",
+          "uv": [
+            0.3,
+            1.55,
+            15.7,
+            3.15
+          ]
+        },
+        "west": {
+          "texture": "#honey",
+          "uv": [
+            14.68,
+            1.55,
+            15.74,
+            3.15
+          ]
+        },
+        "east": {
+          "texture": "#honey",
+          "uv": [
+            0.26,
+            1.55,
+            1.32,
+            3.15
+          ]
+        },
+        "up": {
+          "texture": "#honey",
+          "uv": [
+            0.3,
+            14.68,
+            15.7,
+            15.74
+          ]
+        },
+        "down": {
+          "texture": "#honey",
+          "uv": [
+            0.3,
+            0.26,
+            15.7,
+            1.32
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0.5,
+        0,
+        1
+      ],
+      "to": [
+        1.85,
+        14.45,
+        2.39
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pale_birch",
+          "uv": [
+            14.15,
+            1.55,
+            15.5,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#pale_birch",
+          "uv": [
+            0.5,
+            1.55,
+            1.85,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#pale_birch",
+          "uv": [
+            1,
+            1.55,
+            2.39,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#pale_birch",
+          "uv": [
+            13.61,
+            1.55,
+            15.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#pale_birch",
+          "uv": [
+            0.5,
+            1,
+            1.85,
+            2.39
+          ]
+        },
+        "down": {
+          "texture": "#pale_birch",
+          "uv": [
+            0.5,
+            13.61,
+            1.85,
+            15.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0.5,
+        0,
+        13.12
+      ],
+      "to": [
+        1.85,
+        14.45,
+        14.51
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pale_birch",
+          "uv": [
+            14.15,
+            1.55,
+            15.5,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#pale_birch",
+          "uv": [
+            0.5,
+            1.55,
+            1.85,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#pale_birch",
+          "uv": [
+            13.12,
+            1.55,
+            14.51,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#pale_birch",
+          "uv": [
+            1.49,
+            1.55,
+            2.88,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#pale_birch",
+          "uv": [
+            0.5,
+            13.12,
+            1.85,
+            14.51
+          ]
+        },
+        "down": {
+          "texture": "#pale_birch",
+          "uv": [
+            0.5,
+            1.49,
+            1.85,
+            2.88
+          ]
+        }
+      }
+    }
+  ]
+}

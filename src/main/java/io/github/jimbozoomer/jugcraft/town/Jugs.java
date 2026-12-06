@@ -57,6 +57,7 @@ public final class Jugs {
 		public static final Codec<Data> CODEC = RecordCodecBuilder.create(i -> i.group(
 				Codec.unboundedMap(UUIDUtil.STRING_CODEC, Codec.LONG).fieldOf("balances").forGetter(d -> d.balances),
                 Codec.unboundedMap(Codec.STRING, TownCommissions.Delivery.CODEC).optionalFieldOf("civic", Map.of()).forGetter(d -> d.civic),
+                MarketDirectory.DeliveryNews.CODEC.listOf().optionalFieldOf("market_news",java.util.List.of()).forGetter(d->d.marketNews),
                 ApartmentBook.CODEC.optionalFieldOf("apartments").forGetter(d -> java.util.Optional.of(d.apartments)),
                 Codec.unboundedMap(UUIDUtil.STRING_CODEC,net.minecraft.core.BlockPos.CODEC.listOf()).optionalFieldOf("reclaim_locations",Map.of()).forGetter(d->d.reclaimLocations),
                 WesternTradeBook.CODEC.optionalFieldOf("western_business").forGetter(d -> java.util.Optional.of(d.business)))
@@ -65,6 +66,7 @@ public final class Jugs {
 
 		private final Map<UUID, Long> balances = new HashMap<>();
         final Map<String, TownCommissions.Delivery> civic = new HashMap<>();
+        final java.util.List<MarketDirectory.DeliveryNews> marketNews = new java.util.ArrayList<>();
         final ApartmentBook apartments;
         final WesternTradeBook business;
         final Map<UUID,java.util.List<net.minecraft.core.BlockPos>> reclaimLocations = new HashMap<>();
@@ -74,8 +76,9 @@ public final class Jugs {
             business = new WesternTradeBook();
 		}
 
-		Data(Map<UUID, Long> saved, Map<String, TownCommissions.Delivery> civic, java.util.Optional<ApartmentBook> apartments,
+		Data(Map<UUID, Long> saved, Map<String, TownCommissions.Delivery> civic, java.util.List<MarketDirectory.DeliveryNews> news, java.util.Optional<ApartmentBook> apartments,
                 Map<UUID,java.util.List<net.minecraft.core.BlockPos>> reclaimLocations, java.util.Optional<WesternTradeBook> business) {
+            this.marketNews.addAll(news.stream().limit(6).toList());
             this.business = business.orElseGet(WesternTradeBook::new);
             this.reclaimLocations.putAll(reclaimLocations);
             this.apartments = apartments.orElseGet(ApartmentBook::new);

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "jugcraft:block/jimta_radioisotope_generator"
+    "model": "jugcraft:block/thermal/radioisotope_generator"
   }
 }

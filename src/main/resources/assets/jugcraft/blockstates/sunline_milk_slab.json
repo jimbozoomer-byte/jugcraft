@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=double": {
+      "model": "jugcraft:block/sunline_milk"
+    },
+    "type=bottom": {
+      "model": "jugcraft:block/sunline_milk_slab"
+    },
+    "type=top": {
+      "model": "jugcraft:block/sunline_milk_slab_top"
+    }
+  }
+}

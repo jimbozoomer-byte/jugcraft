@@ -16,8 +16,7 @@ import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.animal.equine.AbstractHorse;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.ChestMenu;
-import net.minecraft.world.inventory.MenuType;
+import io.github.jimbozoomer.jugcraft.pets.PetCargoMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.storage.ValueInput;
@@ -141,8 +140,7 @@ public final class Saddlebags {
 			give(player, new ItemStack(Items.CHEST));
 			return;
 		}
-		player.openMenu(new SimpleMenuProvider((id, inventory, who) -> capacity >= 27 ? ChestMenu.threeRows(id, inventory, items)
-				: new ChestMenu(MenuType.GENERIC_9x1, id, inventory, items, 1), title));
+		player.openMenu(new SimpleMenuProvider((id, inventory, who) -> new PetCargoMenu(id, inventory, items, capacity >= 27 ? 3 : 1, horse), title));
 		horse.level().playSound(null, horse.getX(), horse.getY(), horse.getZ(), SoundEvents.CHEST_OPEN, SoundSource.NEUTRAL, 0.6F, 1.2F);
 	}
 

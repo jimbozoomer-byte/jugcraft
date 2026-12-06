@@ -1,0 +1,11 @@
+{
+  "type": "jugcraft:krampus_hollow",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "jugcraft:krampus_hollow",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "jugcraft:krampus_hollow"
+    }
+  }
+}

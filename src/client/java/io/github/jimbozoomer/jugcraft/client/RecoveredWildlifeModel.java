@@ -14,6 +14,8 @@ import net.minecraft.util.Mth;
 /** Native model data recovered from the owner's October 19 exports, without UV reinterpretation. */
 public final class RecoveredWildlifeModel extends EntityModel<RecoveredWildlifeRenderer.State> {
     private final String name;
+    final YoungWildlife young;
+    private final boolean suppliedLook;
     private final Map<String, ModelPart> parts;
     private final Map<String,String> parents=new HashMap<>();
     private final Map<String, KeyframeAnimation> actions = new HashMap<>();
@@ -40,9 +42,15 @@ public final class RecoveredWildlifeModel extends EntityModel<RecoveredWildlifeR
                 ? net.minecraft.client.renderer.rendertype.RenderTypes::entityTranslucent
                 : net.minecraft.client.renderer.rendertype.RenderTypes::entityCutout);
         this.name = name;
+        young = YoungWildlife.forModel(name);
         motions = data.has("motions") ? data.getAsJsonArray("motions") : new JsonArray();
         expressions = data.has("expressions") ? data.getAsJsonArray("expressions") : new JsonArray();
         poses = data.has("poses") ? data.getAsJsonArray("poses") : new JsonArray();
+        // The expression tree is immutable. Avoid serializing it for every animal on every frame.
+        suppliedLook = expressions.asList().stream().anyMatch(e -> {
+            String text = e.getAsJsonObject().get("value").toString();
+            return text.contains("\"pitch\"") || text.contains("\"yaw\"");
+        });
         parts = new HashMap<>();
         var lookup = root.createPartLookup();
         for (var element : data.getAsJsonArray("parts")) {
@@ -182,6 +190,45 @@ public final class RecoveredWildlifeModel extends EntityModel<RecoveredWildlifeR
             visible("big_horn", !state.isBaby); visible("small_horn", !state.isBaby); visible("baby_horn", state.isBaby);
         }
         if (name.equals("snake")) visible("tail4", state.skin.contains("rattle"));
+        boolean biting=state.combat>.03f;
+        boolean angry=state.alert || biting;
+        boolean honey=state.actionTime>=0 && state.action.equals("taste_honey");
+        boolean berries=state.actionTime>=0 && state.action.equals("taste_berries");
+        boolean eating=(honey || berries) && !angry;
+        float rest=actions.containsKey("sleep") && !angry && !eating ? state.rest : 0;
+        boolean asleep=rest>.55f;
+        visible("awake",!asleep && !angry);
+        visible("sleep",asleep);
+        visible("asleep",asleep);
+        visible("angry",angry);
+        if (!parts.containsKey("angry")) visible("awake",!asleep);
+        if (name.startsWith("bear") || name.startsWith("blackbear")) visible("bell",false);
+        if (name.equals("bear")) {
+            visible("normalSnout",!angry);
+            visible("angrySnout",angry);
+            visible("normalArm",!eating);
+            visible("saucyArm",eating);
+            visible("honeyArm",honey);
+            visible("berryArm",berries);
+        }
+        if (name.equals("blackbear")) {
+            visible("head_angry",angry);
+            visible("snout_angry",angry);
+            for (String part:List.of("snout","left_arm","right_arm")) {
+                // The variant meshes are children. Hide only the plain cubes.
+                parts.get(part).skipDraw=eating || (angry && part.equals("snout"));
+                visible(part+"_berries",eating && berries);
+                visible(part+"_honey",eating && honey);
+            }
+        }
+        if (name.equals("snake")) {
+            boolean wide=state.skin.contains("rattle");
+            visible("awake",!wide && !asleep);
+            visible("awakeWide",wide && !asleep);
+            visible("asleep",!wide && asleep);
+            visible("asleepWide",wide && asleep);
+        }
+        if (name.equals("catfish")) { visible("normal",!biting); visible("open",biting); }
         if (name.equals("snail") && state.isBaby && parts.containsKey("eyes")) {
             var eyes = parts.get("eyes"); eyes.xScale = eyes.yScale = eyes.zScale = 1.5F;
         }
@@ -189,20 +236,136 @@ public final class RecoveredWildlifeModel extends EntityModel<RecoveredWildlifeR
         if (state.aquatic && !state.isInWater && actions.containsKey("flop")) moving = "flop";
         float movement = Mth.clamp(state.walkAnimationSpeed * 4, 0, 1);
         if (state.flying || moving.equals("flop")) movement = 1;
-        if (state.aquatic && state.isInWater) movement = Math.max(0.2F, movement);
+        if (state.aquatic && state.isInWater) movement = Math.max(Math.max(0.2F, state.fastSwim), movement);
         long time = (long)(state.ageInTicks * 50);
+        if (startle(state.startled)) return;
+        if (habitatPose(state)) return;
+        if (eating && actions.containsKey("eat")) {
+            actions.get("eat").apply((long)(state.actionTime*50),1);
+            return;
+        }
+        if (movement>.75f && moving.equals("walk") && actions.containsKey("run")
+                && (state.running || state.walkAnimationSpeed>.4f)) moving="run";
+        if (rest>0) {
+            String sleep=(state.visualSeed&1)==1 && actions.containsKey("sleep2")?"sleep2":"sleep";
+            actions.get(sleep).apply(time,rest);
+            if (rest>=1) return;
+        }
         if (state.sitting && actions.containsKey("sit")) {
             actions.get("sit").apply(time, 1);
         } else {
             var motion = actions.get(moving);
-            var idle = actions.get("idle");
-            if (idle != null) idle.apply(time, motion == null ? 1 : 1 - movement);
-            if (motion != null) motion.apply(time, movement);
+            var idle = actions.get(name.equals("clam")?"idle_open":"idle");
+            float weight=1-rest;
+            if (idle != null) idle.apply(time, weight*(motion == null ? 1 : 1 - movement));
+            float fast=state.isInWater && actions.containsKey("swim_fast")?state.fastSwim:0;
+            if (motion != null) motion.apply(time, weight*movement*(1-fast));
+            if (fast>0) actions.get("swim_fast").apply(time,weight*movement*fast);
+            if (state.still && !angry && rest==0 && movement<.05f) fidget(time,state.visualSeed);
+            if (name.equals("snake") && angry && state.skin.contains("rattle")) actions.get("rattle").apply(time,1);
+            if (biting && actions.containsKey("attack")) {
+                actions.get("attack").apply((long)(state.strike*500),state.combat);
+            }
         }
         if (look != null && !state.sitting) {
-            look.xRot += Mth.clamp(state.xRot, -35, 35) * Mth.DEG_TO_RAD;
-            look.yRot += Mth.clamp(state.yRot, -60, 60) * Mth.DEG_TO_RAD;
+            look.xRot += (1-rest)*Mth.clamp(state.xRot, -35, 35) * Mth.DEG_TO_RAD;
+            look.yRot += (1-rest)*Mth.clamp(state.yRot, -60, 60) * Mth.DEG_TO_RAD;
         }
+    }
+
+    private boolean habitatPose(RecoveredWildlifeRenderer.State state) {
+        if(state.habitatWeight<=0 || state.isBaby)return false;
+        long t=(long)(50*state.habitatTime);
+        float w=state.habitatWeight;
+        switch(state.habitat) {
+            case BURROW -> {
+                if(!actions.containsKey("dig_down")||!actions.containsKey("dig_up"))return false;
+                // The mound is a sibling mesh. The source shrinks the mole while raising the soil.
+                visible("mound",true);
+                if(t<1600)actions.get("dig_down").apply(Math.min(t,1000),1);
+                else actions.get("dig_up").apply(Math.min(1000,t-1600),1);
+                return true;
+            }
+            case BURY -> {
+                if(!actions.containsKey("bury_head"))return false;
+                actions.get("bury_head").apply(Math.clamp(Math.min(t,2900-t),0L,790L),1);
+                return true;
+            }
+            case FLAP -> {
+                if(actions.containsKey("flap"))actions.get("flap").apply(t,w);
+                return false;
+            }
+            case BASK, DIG, STRANDED, FIN -> {
+                String clip=switch(state.habitat) {
+                    case BASK -> "bask";
+                    case DIG -> "dig";
+                    case STRANDED -> "land";
+                    default -> "swim_idle_event";
+                };
+                if(!actions.containsKey(clip))return false;
+                actions.get(clip).apply(t,w);
+                var base=actions.get(state.isInWater?"swim":"idle");
+                if(w<1 && base!=null)base.apply(t,1-w);
+                return true;
+            }
+            default -> { return false; }
+        }
+    }
+
+    // Offset the short gestures so a herd does not move in unison.
+    private void fidget(long time,long seed) {
+        long t=Math.floorMod(time+seed,11200L);
+        String key=switch(name) {
+            case "bear","bearbaby","blackbear","blackbearbaby" -> "sniff";
+            case "snake" -> "tongue";
+            case "rat" -> "standing";
+            case "deer","deerbaby" -> "eat";
+            case "turkey" -> "picking_on_ground";
+            case "rhino" -> "foot";
+            case "hedgehog" -> "idle_event";
+            default -> "";
+        };
+        long end=switch(key) {
+            case "tongue","idle_event" -> 900;
+            case "standing","eat","picking_on_ground" -> 2600;
+            default -> 1550;
+        };
+        if (t<end && actions.containsKey(key))
+            actions.get(key).apply(t,Math.min(1,Math.min(t,end-t)/180f));
+    }
+
+    // The hedgehog curves scale both meshes through the handoff. For shells
+    // without a held loop, the last frame keeps the animal tucked inside.
+    private boolean startle(float ticks) {
+        if (ticks<0) return false;
+        long t=(long)(ticks*50);
+        switch(name) {
+            case "hedgehog" -> {
+                visible("rolled",true);
+                if (t<3450) actions.get("hide").apply(Math.min(t,500),1);
+                else actions.get("unhide").apply(t-3450,1);
+            }
+            case "crab" -> {
+                if (t<900) actions.get("hide").apply(t,1);
+                else if (t<1600) actions.get("hide_loop").apply(t,1);
+                else if (t<2800) actions.get("hide_peek").apply(t-1600,1);
+                else if (t<3500) actions.get("hide_loop").apply(t,1);
+                else actions.get("unhide").apply(t-3500,1);
+            }
+            case "snail","giantisopod" -> {
+                if (name.equals("giantisopod")) visible("rolled",true);
+                if (t<3200) actions.get("hide_start").apply(t,1);
+                else actions.get("hide_end").apply(t-3200,1);
+            }
+            case "clam" -> {
+                if (t<500) actions.get("close").apply(t,1);
+                else if (t<2750) actions.get("idle_closed").apply(t,1);
+                else actions.get("open").apply(t-2750,1);
+            }
+            case "tortoise" -> actions.get("hide").apply(Math.min(t,4000-t),1);
+            default -> { return false; }
+        }
+        return true;
     }
 
     private void recovered(RecoveredWildlifeRenderer.State state) {
@@ -262,6 +425,7 @@ public final class RecoveredWildlifeModel extends EntityModel<RecoveredWildlifeR
         var clip = actions.get(state.action);
         if (clip != null && state.actionTime >= 0) clip.apply((long)(state.actionTime * 50), 1);
         RecoveredMutantPoses.apply(name,state,parts);
+        if (state.musicBlend>0) WildlifeMusic.pose(name,state,parts);
         if (name.endsWith("modelmurmurhead")) {
             // Keep the source's paired rest rotations together. Applying only Z
             // inverts the hair; the entity-specific lag solver is not bound yet.
@@ -276,10 +440,7 @@ public final class RecoveredWildlifeModel extends EntityModel<RecoveredWildlifeR
                 else hair.zRot += (Mth.cos(state.ageInTicks * .05F + 1) * .05F + .05F) * (bone.equals("leftHair") ? -1 : 1);
             }
         }
-        boolean suppliedLook = expressions.asList().stream().anyMatch(e -> {
-            String text = e.getAsJsonObject().get("value").toString();
-            return text.contains("\"pitch\"") || text.contains("\"yaw\"");
-        });
+        if (state.isBaby && young != null) young.apply(name, parts);
         if (look != null && !state.sitting && !suppliedLook) {
             look.xRot += Mth.clamp(state.xRot, -35, 35) * Mth.DEG_TO_RAD;
             look.yRot += Mth.clamp(state.yRot, -60, 60) * Mth.DEG_TO_RAD;

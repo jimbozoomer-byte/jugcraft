@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jugcraft:chocolate_shop_dark",
+    "minecraft:cocoa_beans",
+    "minecraft:cocoa_beans",
+    "minecraft:gold_ingot",
+    "minecraft:sugar"
+  ],
+  "category": "building",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "result": {
+    "id": "jugcraft:chocolate_shop_fountain",
+    "count": 1
+  }
+}

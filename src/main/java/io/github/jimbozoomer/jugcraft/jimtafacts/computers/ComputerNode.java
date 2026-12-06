@@ -118,12 +118,10 @@ public final class ComputerNode extends BlockEntity implements Container {
         int y=monitorY*16+Math.clamp((int)((1-(hit.getLocation().y-worldPosition.getY()))*16),0,15);
         var origin=displayOrigin();
         if(origin.canvas.active()) {
-            // Match the top-left origin, aspect-preserving scale and margins used by the monitor renderer.
-            double horizontal=monitorX+dx*right.getStepX()+dz*right.getStepZ()+.42;
-            double vertical=monitorY+.86-(hit.getLocation().y-worldPosition.getY());
-            double scale=Math.min((origin.monitorWidth-.16)/(ComputerCanvas.WIDTH*6),(origin.monitorHeight-.28)/(ComputerCanvas.HEIGHT*9));
-            if(horizontal<0||vertical<0||horizontal>=ComputerCanvas.WIDTH*6*scale||vertical>=ComputerCanvas.HEIGHT*9*scale)return false;
-            x=1+(int)(horizontal/(6*scale));y=1+(int)(vertical/(9*scale));
+            var layout=ComputerCanvas.layout(origin.monitorWidth,origin.monitorHeight);
+            x=layout.column(monitorX+dx*right.getStepX()+dz*right.getStepZ()+.5);
+            y=layout.row(monitorY+1-(hit.getLocation().y-worldPosition.getY()));
+            if(x==0||y==0)return false;
         }
         boolean delivered=false;
         for(var pos:network(player)) if(level.getBlockEntity(pos) instanceof ComputerNode target&&target.computer()&&target.permitted(player)&&target.touches.size()<16) {

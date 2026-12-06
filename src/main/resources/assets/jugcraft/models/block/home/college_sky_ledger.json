@@ -1,0 +1,354 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "college_letter": "jugcraft:block/home/college_letter",
+    "college_sky_sail_lit": "jugcraft:block/home/college_sky_sail_lit",
+    "college_velvet": "jugcraft:block/home/college_velvet",
+    "cream": "jugcraft:block/home/cream",
+    "gilt": "jugcraft:block/home/gilt",
+    "linen": "jugcraft:block/home/linen",
+    "particle": "jugcraft:block/home/slate"
+  },
+  "elements": [
+    {
+      "from": [
+        1.0,
+        0,
+        3.0
+      ],
+      "to": [
+        15.0,
+        0.58,
+        13.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#college_velvet",
+          "uv": [
+            1.0,
+            15.42,
+            15.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#college_velvet",
+          "uv": [
+            1.0,
+            15.42,
+            15.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#college_velvet",
+          "uv": [
+            3.0,
+            15.42,
+            13.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#college_velvet",
+          "uv": [
+            3.0,
+            15.42,
+            13.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#college_velvet",
+          "uv": [
+            1.0,
+            3.0,
+            15.0,
+            13.0
+          ]
+        },
+        "down": {
+          "texture": "#college_velvet",
+          "uv": [
+            1.0,
+            3.0,
+            15.0,
+            13.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1.23,
+        0.58,
+        3.175
+      ],
+      "to": [
+        14.77,
+        1.32,
+        12.825
+      ],
+      "faces": {
+        "north": {
+          "texture": "#linen",
+          "uv": [
+            1.23,
+            14.68,
+            14.77,
+            15.42
+          ]
+        },
+        "south": {
+          "texture": "#linen",
+          "uv": [
+            1.23,
+            14.68,
+            14.77,
+            15.42
+          ]
+        },
+        "west": {
+          "texture": "#linen",
+          "uv": [
+            3.175,
+            14.68,
+            12.825,
+            15.42
+          ]
+        },
+        "east": {
+          "texture": "#linen",
+          "uv": [
+            3.175,
+            14.68,
+            12.825,
+            15.42
+          ]
+        },
+        "up": {
+          "texture": "#linen",
+          "uv": [
+            1.23,
+            3.175,
+            14.77,
+            12.825
+          ]
+        },
+        "down": {
+          "texture": "#linen",
+          "uv": [
+            1.23,
+            3.175,
+            14.77,
+            12.825
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1.23,
+        1.32,
+        3.22
+      ],
+      "to": [
+        7.91,
+        1.52,
+        12.78
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cream",
+          "uv": [
+            8.09,
+            14.48,
+            14.77,
+            14.68
+          ]
+        },
+        "south": {
+          "texture": "#cream",
+          "uv": [
+            1.23,
+            14.48,
+            7.91,
+            14.68
+          ]
+        },
+        "west": {
+          "texture": "#cream",
+          "uv": [
+            3.22,
+            14.48,
+            12.78,
+            14.68
+          ]
+        },
+        "east": {
+          "texture": "#cream",
+          "uv": [
+            3.22,
+            14.48,
+            12.78,
+            14.68
+          ]
+        },
+        "up": {
+          "texture": "#college_sky_sail_lit",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#cream",
+          "uv": [
+            1.23,
+            3.22,
+            7.91,
+            12.78
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        8.09,
+        1.32,
+        3.22
+      ],
+      "to": [
+        14.77,
+        1.52,
+        12.78
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cream",
+          "uv": [
+            1.23,
+            14.48,
+            7.91,
+            14.68
+          ]
+        },
+        "south": {
+          "texture": "#cream",
+          "uv": [
+            8.09,
+            14.48,
+            14.77,
+            14.68
+          ]
+        },
+        "west": {
+          "texture": "#cream",
+          "uv": [
+            3.22,
+            14.48,
+            12.78,
+            14.68
+          ]
+        },
+        "east": {
+          "texture": "#cream",
+          "uv": [
+            3.22,
+            14.48,
+            12.78,
+            14.68
+          ]
+        },
+        "up": {
+          "texture": "#college_letter",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#cream",
+          "uv": [
+            8.09,
+            3.22,
+            14.77,
+            12.78
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.875,
+        1.22,
+        2.5
+      ],
+      "to": [
+        8.125,
+        1.62,
+        13.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gilt",
+          "uv": [
+            7.875,
+            14.42,
+            8.125,
+            14.68
+          ]
+        },
+        "south": {
+          "texture": "#gilt",
+          "uv": [
+            7.875,
+            14.42,
+            8.125,
+            14.68
+          ]
+        },
+        "west": {
+          "texture": "#gilt",
+          "uv": [
+            2.5,
+            14.42,
+            13.5,
+            14.68
+          ]
+        },
+        "east": {
+          "texture": "#gilt",
+          "uv": [
+            2.5,
+            14.42,
+            13.5,
+            14.68
+          ]
+        },
+        "up": {
+          "texture": "#gilt",
+          "uv": [
+            7.875,
+            2.5,
+            8.125,
+            13.5
+          ]
+        },
+        "down": {
+          "texture": "#gilt",
+          "uv": [
+            7.875,
+            2.5,
+            8.125,
+            13.5
+          ]
+        }
+      }
+    }
+  ]
+}

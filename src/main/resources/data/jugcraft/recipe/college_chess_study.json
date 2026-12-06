@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:dark_oak_slab",
+    "minecraft:birch_slab",
+    "minecraft:quartz",
+    "minecraft:blackstone",
+    "minecraft:paper"
+  ],
+  "result": {
+    "id": "jugcraft:college_chess_study",
+    "count": 1
+  }
+}

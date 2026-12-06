@@ -103,5 +103,8 @@
         0
       ]
     }
+  },
+  "textures": {
+    "particle": "minecraft:block/white_wool"
   }
 }

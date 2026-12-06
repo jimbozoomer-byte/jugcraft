@@ -18,7 +18,23 @@ public final class Navigator {
 
 	private List<EncyclopediaPayload.Page> pages = List.of();
 	private String current = "";
-	private final Deque<String> history = new ArrayDeque<>();
+	public record Visit(String id, int section, double scroll) {}
+	private final Deque<Visit> history = new ArrayDeque<>(), ahead = new ArrayDeque<>();
+	private int section;
+	private double scroll;
+
+	public void remember(int section, double scroll) {
+		this.section = Math.max(0, section);
+		this.scroll = Math.max(0, scroll);
+	}
+
+	public Visit position() { return new Visit(current, section, scroll); }
+
+	private void push(Deque<Visit> stack) {
+		if (current.isEmpty()) return;
+		stack.push(position());
+		while (stack.size() > HISTORY) stack.removeLast();
+	}
 	private int applied = -1;
 	private boolean received;
 
@@ -39,9 +55,11 @@ public final class Navigator {
 		all.addAll(local);
 		pages = List.copyOf(all);
 		if (first || find(current) == null) {
+			remember(0, 0);
 			current = prefer != null && find(prefer) != null ? prefer : pages.isEmpty() ? "" : pages.getFirst().id();
 		}
-		history.removeIf(id -> find(id) == null);
+		history.removeIf(v -> find(v.id) == null);
+		ahead.removeIf(v -> find(v.id) == null);
 		return true;
 	}
 
@@ -50,7 +68,10 @@ public final class Navigator {
 		List<EncyclopediaPayload.Page> all = new ArrayList<>(server);
 		all.addAll(local);
 		pages = List.copyOf(all);
+		history.removeIf(v -> find(v.id) == null);
+		ahead.removeIf(v -> find(v.id) == null);
 		if (find(current) == null) {
+			remember(0, 0);
 			current = pages.isEmpty() ? "" : pages.getFirst().id();
 		}
 	}
@@ -79,12 +100,9 @@ public final class Navigator {
 		if (find(id) == null || id.equals(current)) {
 			return false;
 		}
-		if (!current.isEmpty()) {
-			history.push(current);
-			while (history.size() > HISTORY) {
-				history.removeLast();
-			}
-		}
+		push(history);
+		ahead.clear();
+		remember(0, 0);
 		current = id;
 		return true;
 	}
@@ -104,19 +122,26 @@ public final class Navigator {
 	}
 
 	/** Goes back to the page read before the last turn (one still sent, and not the one being read); false if there is none. */
-	public boolean back() {
-		while (!history.isEmpty()) {
-			String id = history.pop();
-			if (find(id) != null && !id.equals(current)) {
-				current = id;
+	public boolean back() { return move(history, ahead); }
+	public boolean forward() { return move(ahead, history); }
+
+	private boolean move(Deque<Visit> from, Deque<Visit> to) {
+		while (!from.isEmpty()) {
+			var visit = from.pop();
+			if (find(visit.id) != null && !visit.id.equals(current)) {
+				push(to);
+				current = visit.id;
+				remember(visit.section, visit.scroll);
 				return true;
 			}
 		}
 		return false;
 	}
 
-	public boolean canGoBack() {
-		return history.stream().anyMatch(id -> find(id) != null && !id.equals(current));
+	public boolean canGoBack() { return available(history); }
+	public boolean canGoForward() { return available(ahead); }
+	private boolean available(Deque<Visit> stack) {
+		return stack.stream().anyMatch(v -> find(v.id) != null && !v.id.equals(current));
 	}
 
 	/** Forgets everything (the player left the world). */
@@ -124,6 +149,8 @@ public final class Navigator {
 		pages = List.of();
 		current = "";
 		history.clear();
+		ahead.clear();
+		remember(0, 0);
 		applied = -1;
 		received = false;
 	}

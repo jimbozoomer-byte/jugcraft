@@ -79,6 +79,30 @@ public final class PersonalWorkshops {
         public boolean manager(Player p){return identity(p)&&Authority.mayChange(level,p,worldPosition);}
         private boolean live(Player p){return level!=null&&!isRemoved()&&level.getBlockEntity(worldPosition)==this&&p.level()==level&&p.isAlive()&&!p.isSpectator()&&p.distanceToSqr(worldPosition.getX()+.5,worldPosition.getY()+.5,worldPosition.getZ()+.5)<=64;}
         private boolean shopAllowed(){var actor=level instanceof ServerLevel s?Authority.answering(s,owner):null;return actor!=null&&Authority.mayChange(level,actor,worldPosition);}
+        /** A public quote exposes only the two advertised templates. Never serialize stock,
+         * payments, ownership data, component payloads or clickable custom names to browsers. */
+        public record Quote(String offered,String price,String status) {}
+
+        private static String label(ItemStack stack) {
+            String name=stack.getHoverName().getString(64).replaceAll("[\\p{Cc}\\p{Cf}§]"," ").strip();
+            return stack.getCount()+" × "+name;
+        }
+
+        public @org.jspecify.annotations.Nullable Quote quote(ServerPlayer reader) {
+            boolean charging=kind().equals("energy_vendor");
+            if(safe() || !published || price.isEmpty() || (!charging && offer.isEmpty()) || isRemoved()
+                    || reader.level()!=level || !level.mayInteract(reader,worldPosition) || !shopAllowed()) return null;
+            // The trade itself still rechecks authority, price, payment and capacity in person.
+            var copy=new ArrayList<ItemStack>(18);
+            for(var stack:items) copy.add(stack.copy());
+            String status;
+            if(level.hasNeighborSignal(worldPosition)) status="Paused";
+            else if(!add(copy,9,18,price)) status="Till full";
+            else if(charging ? energy.getAmount()<CHARGES[chargeIndex] : !remove(copy,0,9,offer)) status="Sold out";
+            else status="Open";
+            return new Quote(charging ? CHARGES[chargeIndex]+" energy" : label(offer),label(price),status);
+        }
+
         public boolean canOpen(Player p){if(!live(p))return false;if(manager(p))return true;if(level.isClientSide())return !safe()&&getBlockState().getValue(OPEN);return !safe()&&published&&level.mayInteract(p,worldPosition)&&shopAllowed();}
         public void tick(){if(!safe()||level==null)return;if(level.isClientSide()){previousDoor=door;door=Math.clamp(door+(getBlockState().getValue(OPEN)?.1F:-.1F),0,1);return;}
             if(level.getGameTime()%5!=0)return;var viewers=new ArrayList<ServerPlayer>();((ServerLevel)level).getEntities(net.minecraft.world.level.entity.EntityTypeTest.forClass(ServerPlayer.class),new AABB(worldPosition).inflate(8),p->p.containerMenu instanceof Menu m&&m.node==this&&canOpen(p),viewers,1);

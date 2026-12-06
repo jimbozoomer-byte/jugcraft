@@ -1,0 +1,212 @@
+{
+  "variants": {
+    "facing=north,beat=0": {
+      "model": "jugcraft:block/reverie/wren_music_box",
+      "y": 0
+    },
+    "facing=north,beat=1": {
+      "model": "jugcraft:block/reverie/wren_music_box_call",
+      "y": 0
+    },
+    "facing=north,beat=2": {
+      "model": "jugcraft:block/reverie/wren_music_box_reply",
+      "y": 0
+    },
+    "facing=north,beat=3": {
+      "model": "jugcraft:block/reverie/wren_music_box_call",
+      "y": 0
+    },
+    "facing=north,beat=4": {
+      "model": "jugcraft:block/reverie/wren_music_box_reply",
+      "y": 0
+    },
+    "facing=north,beat=5": {
+      "model": "jugcraft:block/reverie/wren_music_box_call",
+      "y": 0
+    },
+    "facing=north,beat=6": {
+      "model": "jugcraft:block/reverie/wren_music_box_reply",
+      "y": 0
+    },
+    "facing=north,beat=7": {
+      "model": "jugcraft:block/reverie/wren_music_box_call",
+      "y": 0
+    },
+    "facing=north,beat=8": {
+      "model": "jugcraft:block/reverie/wren_music_box_reply",
+      "y": 0
+    },
+    "facing=north,beat=9": {
+      "model": "jugcraft:block/reverie/wren_music_box_call",
+      "y": 0
+    },
+    "facing=north,beat=10": {
+      "model": "jugcraft:block/reverie/wren_music_box_reply",
+      "y": 0
+    },
+    "facing=north,beat=11": {
+      "model": "jugcraft:block/reverie/wren_music_box_call",
+      "y": 0
+    },
+    "facing=north,beat=12": {
+      "model": "jugcraft:block/reverie/wren_music_box_reply",
+      "y": 0
+    },
+    "facing=east,beat=0": {
+      "model": "jugcraft:block/reverie/wren_music_box",
+      "y": 90
+    },
+    "facing=east,beat=1": {
+      "model": "jugcraft:block/reverie/wren_music_box_call",
+      "y": 90
+    },
+    "facing=east,beat=2": {
+      "model": "jugcraft:block/reverie/wren_music_box_reply",
+      "y": 90
+    },
+    "facing=east,beat=3": {
+      "model": "jugcraft:block/reverie/wren_music_box_call",
+      "y": 90
+    },
+    "facing=east,beat=4": {
+      "model": "jugcraft:block/reverie/wren_music_box_reply",
+      "y": 90
+    },
+    "facing=east,beat=5": {
+      "model": "jugcraft:block/reverie/wren_music_box_call",
+      "y": 90
+    },
+    "facing=east,beat=6": {
+      "model": "jugcraft:block/reverie/wren_music_box_reply",
+      "y": 90
+    },
+    "facing=east,beat=7": {
+      "model": "jugcraft:block/reverie/wren_music_box_call",
+      "y": 90
+    },
+    "facing=east,beat=8": {
+      "model": "jugcraft:block/reverie/wren_music_box_reply",
+      "y": 90
+    },
+    "facing=east,beat=9": {
+      "model": "jugcraft:block/reverie/wren_music_box_call",
+      "y": 90
+    },
+    "facing=east,beat=10": {
+      "model": "jugcraft:block/reverie/wren_music_box_reply",
+      "y": 90
+    },
+    "facing=east,beat=11": {
+      "model": "jugcraft:block/reverie/wren_music_box_call",
+      "y": 90
+    },
+    "facing=east,beat=12": {
+      "model": "jugcraft:block/reverie/wren_music_box_reply",
+      "y": 90
+    },
+    "facing=south,beat=0": {
+      "model": "jugcraft:block/reverie/wren_music_box",
+      "y": 180
+    },
+    "facing=south,beat=1": {
+      "model": "jugcraft:block/reverie/wren_music_box_call",
+      "y": 180
+    },
+    "facing=south,beat=2": {
+      "model": "jugcraft:block/reverie/wren_music_box_reply",
+      "y": 180
+    },
+    "facing=south,beat=3": {
+      "model": "jugcraft:block/reverie/wren_music_box_call",
+      "y": 180
+    },
+    "facing=south,beat=4": {
+      "model": "jugcraft:block/reverie/wren_music_box_reply",
+      "y": 180
+    },
+    "facing=south,beat=5": {
+      "model": "jugcraft:block/reverie/wren_music_box_call",
+      "y": 180
+    },
+    "facing=south,beat=6": {
+      "model": "jugcraft:block/reverie/wren_music_box_reply",
+      "y": 180
+    },
+    "facing=south,beat=7": {
+      "model": "jugcraft:block/reverie/wren_music_box_call",
+      "y": 180
+    },
+    "facing=south,beat=8": {
+      "model": "jugcraft:block/reverie/wren_music_box_reply",
+      "y": 180
+    },
+    "facing=south,beat=9": {
+      "model": "jugcraft:block/reverie/wren_music_box_call",
+      "y": 180
+    },
+    "facing=south,beat=10": {
+      "model": "jugcraft:block/reverie/wren_music_box_reply",
+      "y": 180
+    },
+    "facing=south,beat=11": {
+      "model": "jugcraft:block/reverie/wren_music_box_call",
+      "y": 180
+    },
+    "facing=south,beat=12": {
+      "model": "jugcraft:block/reverie/wren_music_box_reply",
+      "y": 180
+    },
+    "facing=west,beat=0": {
+      "model": "jugcraft:block/reverie/wren_music_box",
+      "y": 270
+    },
+    "facing=west,beat=1": {
+      "model": "jugcraft:block/reverie/wren_music_box_call",
+      "y": 270
+    },
+    "facing=west,beat=2": {
+      "model": "jugcraft:block/reverie/wren_music_box_reply",
+      "y": 270
+    },
+    "facing=west,beat=3": {
+      "model": "jugcraft:block/reverie/wren_music_box_call",
+      "y": 270
+    },
+    "facing=west,beat=4": {
+      "model": "jugcraft:block/reverie/wren_music_box_reply",
+      "y": 270
+    },
+    "facing=west,beat=5": {
+      "model": "jugcraft:block/reverie/wren_music_box_call",
+      "y": 270
+    },
+    "facing=west,beat=6": {
+      "model": "jugcraft:block/reverie/wren_music_box_reply",
+      "y": 270
+    },
+    "facing=west,beat=7": {
+      "model": "jugcraft:block/reverie/wren_music_box_call",
+      "y": 270
+    },
+    "facing=west,beat=8": {
+      "model": "jugcraft:block/reverie/wren_music_box_reply",
+      "y": 270
+    },
+    "facing=west,beat=9": {
+      "model": "jugcraft:block/reverie/wren_music_box_call",
+      "y": 270
+    },
+    "facing=west,beat=10": {
+      "model": "jugcraft:block/reverie/wren_music_box_reply",
+      "y": 270
+    },
+    "facing=west,beat=11": {
+      "model": "jugcraft:block/reverie/wren_music_box_call",
+      "y": 270
+    },
+    "facing=west,beat=12": {
+      "model": "jugcraft:block/reverie/wren_music_box_reply",
+      "y": 270
+    }
+  }
+}

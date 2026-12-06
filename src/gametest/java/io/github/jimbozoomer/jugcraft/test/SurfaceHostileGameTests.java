@@ -40,7 +40,9 @@ public final class SurfaceHostileGameTests {
         var roof = level.getBlockState(pos.above(4));
         var crowd = new ArrayList<Mob>();
         try {
-            level.setBlockAndUpdate(pos.below(), Blocks.STONE.defaultBlockState());
+            // The hunter inherits Animal's walk score. Stone depends on the asynchronous
+            // light engine. Grass is always eligible, so only the town rule changes here.
+            level.setBlockAndUpdate(pos.below(), Blocks.GRASS_BLOCK.defaultBlockState());
             var sample = Vec3.atBottomCenterOf(pos);
             var player = TestPlayers.survivor(h);
             player.snapTo(sample.add(72, 0, 0));
@@ -51,6 +53,8 @@ public final class SurfaceHostileGameTests {
             var natural = NaturalSpawner.class.getDeclaredMethod("isValidPositionForMob", ServerLevel.class, Mob.class, double.class);
             natural.setAccessible(true);
 
+            h.assertTrue(hunter.checkSpawnRules(level, EntitySpawnReason.NATURAL) && hunter.checkSpawnObstruction(level),
+                    "The fixture satisfies vanilla spawn rules before the town check");
             moveSpawn(level, pos, 192);
             h.assertTrue(SurfaceHostiles.allows(level, pos, EntityTypes.ZOMBIE), "Ordinary zombie eligible at the rim of town");
             h.assertTrue(!SurfaceHostiles.allows(level, pos, frost), "Frostbitten excluded around world spawn");
@@ -59,15 +63,15 @@ public final class SurfaceHostileGameTests {
             player.snapTo(sample.add(72, 0, 0));
             h.assertTrue(!(boolean) natural.invoke(null, level, hunter, 72.0 * 72.0), "Natural spawn path protects town");
 
-            for (int i = 0; i < 6; i++) {
+            for (int i = 0; i < 4; i++) {
                 var type = i % 2 == 0 ? EntityTypes.ZOMBIE : EntityTypes.SKELETON;
-                // Only the six counted neighbors belong in this fixture. Finalizing a zombie can also spawn a chicken jockey.
+                // Only the four counted neighbors belong in this fixture. Finalizing a zombie can also spawn a chicken jockey.
                 var neighbor = Objects.requireNonNull(type.create(level, EntitySpawnReason.COMMAND));
                 neighbor.snapTo(sample.add(4 + i, 0, 0));
                 crowd.add(neighbor);
                 h.assertTrue(level.addFreshEntity(neighbor), "Added surface neighbor " + i);
-                if (i == 1) {
-                    h.assertTrue(!SurfaceHostiles.allows(level, pos, EntityTypes.SPIDER), "Two surface mobs fill the town limit");
+                if (i == 0) {
+                    h.assertTrue(!SurfaceHostiles.allows(level, pos, EntityTypes.SPIDER), "One surface mob fills the town limit");
                     moveSpawn(level, pos, 193);
                     h.assertTrue(SurfaceHostiles.allows(level, pos, frost) && !SurfaceHostiles.allows(level, pos, heavy),
                             "Just outside town, Frostbitten join the roster and common mobs have room");
@@ -78,13 +82,13 @@ public final class SurfaceHostileGameTests {
                     player.snapTo(sample.add(72, 0, 0));
                     moveSpawn(level, pos, 384);
                 }
-                if (i == 3) {
-                    h.assertTrue(!SurfaceHostiles.allows(level, pos, frost), "Four surface mobs fill the outer edge of the outskirts");
+                if (i == 1) {
+                    h.assertTrue(!SurfaceHostiles.allows(level, pos, frost), "Two surface mobs fill the outer edge of the outskirts");
                     moveSpawn(level, pos, 385);
                     h.assertTrue(SurfaceHostiles.allows(level, pos, heavy), "Newcomer eligible for the wilderness roster");
                 }
             }
-            h.assertTrue(!SurfaceHostiles.allows(level, pos, heavy), "Six surface enemies fill the open-country limit");
+            h.assertTrue(!SurfaceHostiles.allows(level, pos, heavy), "Four surface enemies fill the open-country limit");
             crowd.forEach(Mob::discard);
             crowd.clear();
             h.assertTrue((boolean) natural.invoke(null, level, hunter, 72.0 * 72.0),
@@ -131,22 +135,22 @@ public final class SurfaceHostileGameTests {
             Runnable bite = () -> zombie.doHurtTarget(level, target);
 
             moveSpawn(level, pos, 100);
-            expectHealthLost(h, target, 4, bite, "Eight-point zombie hit near spawn");
-            expectHealthLost(h, target, 4, () -> shoot(level, skeleton, target), "Skeleton arrow near spawn");
+            expectHealthLost(h, target, 2.8F, bite, "Eight-point zombie hit near spawn");
+            expectHealthLost(h, target, 2.8F, () -> shoot(level, skeleton, target), "Skeleton arrow near spawn");
             var creeper = Objects.requireNonNull(EntityTypes.CREEPER.create(level, EntitySpawnReason.NATURAL));
             creeper.snapTo(target.position());
-            expectHealthLost(h, target, 4, () -> target.hurtServer(level, level.damageSources().explosion(creeper, creeper), 8), "Creeper blast");
-            expectHealthLost(h, target, 4, () -> target.hurtServer(level, level.damageSources().indirectMagic(null, skeleton), 8), "Enemy spell");
+            expectHealthLost(h, target, 2.8F, () -> target.hurtServer(level, level.damageSources().explosion(creeper, creeper), 8), "Creeper blast");
+            expectHealthLost(h, target, 2.8F, () -> target.hurtServer(level, level.damageSources().indirectMagic(null, skeleton), 8), "Enemy spell");
 
             advance(target, Identifier.withDefaultNamespace("nether/obtain_blaze_rod"));
-            expectHealthLost(h, target, 4, bite, "Experienced player at the same place");
+            expectHealthLost(h, target, 2.8F, bite, "Experienced player at the same place");
             expectHealthLost(h, target, 8, () -> shoot(level, other, target), "Player-fired arrow");
             expectHealthLost(h, target, 8, () -> target.hurtServer(level, level.damageSources().fall(), 8), "Fall damage");
             var escort = Objects.requireNonNull(RottenStorage.HUNTER_WOLF.create(level, EntitySpawnReason.MOB_SUMMONED));
             escort.snapTo(target.position());
             escort.setTarget(target);
             Runnable wolfHit = () -> target.hurtServer(level, level.damageSources().mobAttack(escort), 8);
-            expectHealthLost(h, target, 4, wolfHit, "Hostile hunter wolf escort");
+            expectHealthLost(h, target, 2.8F, wolfHit, "Hostile hunter wolf escort");
             escort.tame(other);
             escort.setTarget(target);
             expectHealthLost(h, target, 8, wolfHit, "Tamed hunter wolf");
@@ -158,13 +162,13 @@ public final class SurfaceHostileGameTests {
             expectHealthLost(h, target, 8, bite, "Zombie attacking a player underground");
             expectHealthLost(h, target, 8, () -> shoot(level, skeleton, target), "Archer and target both underground");
             skeleton.snapTo(target.position().add(3, 0, 0));
-            expectHealthLost(h, target, 4, () -> shoot(level, skeleton, target), "Street archer hitting a player beneath an awning");
+            expectHealthLost(h, target, 2.8F, () -> shoot(level, skeleton, target), "Street archer hitting a player beneath an awning");
             level.setBlockAndUpdate(roof, savedRoof);
             moveSpawn(level, pos, 288);
-            expectHealthLost(h, target, 5, bite, "Zombie halfway through the transition");
+            expectHealthLost(h, target, 3.6F, bite, "Zombie halfway through the transition");
             moveSpawn(level, pos, 500);
-            expectHealthLost(h, target, 6, bite, "Open-country zombie");
-            expectHealthLost(h, target, 6, () -> shoot(level, skeleton, target), "Open-country skeleton arrow");
+            expectHealthLost(h, target, 4.4F, bite, "Open-country zombie");
+            expectHealthLost(h, target, 4.4F, () -> shoot(level, skeleton, target), "Open-country skeleton arrow");
 
             target.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.IRON_CHESTPLATE));
             target.doTick();
@@ -175,7 +179,7 @@ public final class SurfaceHostileGameTests {
             float armoredHit = healthLost(target, bite);
             h.assertTrue(armoredHit > 0 && armoredHit < 8, "The chestplate reduced the underground hit to " + armoredHit);
             level.setBlockAndUpdate(roof, savedRoof);
-            expectHealthLost(h, target, armoredHit / 2, bite, "Town reduction applied after the chestplate");
+            expectHealthLost(h, target, armoredHit * .35F, bite, "Town reduction applied after the chestplate");
         } finally {
             level.setBlockAndUpdate(roof, savedRoof);
             level.setRespawnData(savedSpawn);

@@ -1,0 +1,214 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "coffee": "jugcraft:block/home/coffee",
+    "walnut": "jugcraft:block/home/walnut",
+    "particle": "jugcraft:block/home/walnut"
+  },
+  "elements": [
+    {
+      "from": [
+        7.43,
+        1.22,
+        7.43
+      ],
+      "to": [
+        8.57,
+        16,
+        8.57
+      ],
+      "faces": {
+        "north": {
+          "texture": "#walnut",
+          "uv": [
+            7.43,
+            0,
+            8.57,
+            14.78
+          ]
+        },
+        "south": {
+          "texture": "#walnut",
+          "uv": [
+            7.43,
+            0,
+            8.57,
+            14.78
+          ]
+        },
+        "west": {
+          "texture": "#walnut",
+          "uv": [
+            7.43,
+            0,
+            8.57,
+            14.78
+          ]
+        },
+        "east": {
+          "texture": "#walnut",
+          "uv": [
+            7.43,
+            0,
+            8.57,
+            14.78
+          ]
+        },
+        "up": {
+          "texture": "#walnut",
+          "uv": [
+            7.43,
+            7.43,
+            8.57,
+            8.57
+          ]
+        },
+        "down": {
+          "texture": "#walnut",
+          "uv": [
+            7.43,
+            7.43,
+            8.57,
+            8.57
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3.4,
+        0,
+        7.39
+      ],
+      "to": [
+        12.6,
+        1.22,
+        8.61
+      ],
+      "faces": {
+        "north": {
+          "texture": "#coffee",
+          "uv": [
+            3.4,
+            14.78,
+            12.6,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#coffee",
+          "uv": [
+            3.4,
+            14.78,
+            12.6,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#coffee",
+          "uv": [
+            7.39,
+            14.78,
+            8.61,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#coffee",
+          "uv": [
+            7.39,
+            14.78,
+            8.61,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#coffee",
+          "uv": [
+            3.4,
+            7.39,
+            12.6,
+            8.61
+          ]
+        },
+        "down": {
+          "texture": "#coffee",
+          "uv": [
+            3.4,
+            7.39,
+            12.6,
+            8.61
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.39,
+        0.03,
+        3.4
+      ],
+      "to": [
+        8.61,
+        1.19,
+        12.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#coffee",
+          "uv": [
+            7.39,
+            14.81,
+            8.61,
+            15.97
+          ]
+        },
+        "south": {
+          "texture": "#coffee",
+          "uv": [
+            7.39,
+            14.81,
+            8.61,
+            15.97
+          ]
+        },
+        "west": {
+          "texture": "#coffee",
+          "uv": [
+            3.4,
+            14.81,
+            12.6,
+            15.97
+          ]
+        },
+        "east": {
+          "texture": "#coffee",
+          "uv": [
+            3.4,
+            14.81,
+            12.6,
+            15.97
+          ]
+        },
+        "up": {
+          "texture": "#coffee",
+          "uv": [
+            7.39,
+            3.4,
+            8.61,
+            12.6
+          ]
+        },
+        "down": {
+          "texture": "#coffee",
+          "uv": [
+            7.39,
+            3.4,
+            8.61,
+            12.6
+          ]
+        }
+      }
+    }
+  ]
+}

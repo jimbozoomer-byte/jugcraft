@@ -1,0 +1,350 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bronze": "jugcraft:block/home/bronze",
+    "citadel_pantile": "jugcraft:block/home/citadel_pantile",
+    "particle": "jugcraft:block/home/citadel_pantile"
+  },
+  "elements": [
+    {
+      "from": [
+        0.0,
+        0,
+        0.0
+      ],
+      "to": [
+        16.0,
+        3,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#citadel_pantile",
+          "uv": [
+            0.0,
+            13,
+            16.0,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#citadel_pantile",
+          "uv": [
+            0.0,
+            13,
+            16.0,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#citadel_pantile",
+          "uv": [
+            0.0,
+            13,
+            16.0,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#citadel_pantile",
+          "uv": [
+            0.0,
+            13,
+            16.0,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#citadel_pantile",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#citadel_pantile",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2.0,
+        3,
+        0.0
+      ],
+      "to": [
+        14.0,
+        6,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#citadel_pantile",
+          "uv": [
+            2.0,
+            10,
+            14.0,
+            13
+          ]
+        },
+        "south": {
+          "texture": "#citadel_pantile",
+          "uv": [
+            2.0,
+            10,
+            14.0,
+            13
+          ]
+        },
+        "west": {
+          "texture": "#citadel_pantile",
+          "uv": [
+            0.0,
+            10,
+            16.0,
+            13
+          ]
+        },
+        "east": {
+          "texture": "#citadel_pantile",
+          "uv": [
+            0.0,
+            10,
+            16.0,
+            13
+          ]
+        },
+        "up": {
+          "texture": "#citadel_pantile",
+          "uv": [
+            2.0,
+            0.0,
+            14.0,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#citadel_pantile",
+          "uv": [
+            2.0,
+            0.0,
+            14.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4.0,
+        6,
+        0.0
+      ],
+      "to": [
+        12.0,
+        9,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#citadel_pantile",
+          "uv": [
+            4.0,
+            7,
+            12.0,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#citadel_pantile",
+          "uv": [
+            4.0,
+            7,
+            12.0,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#citadel_pantile",
+          "uv": [
+            0.0,
+            7,
+            16.0,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#citadel_pantile",
+          "uv": [
+            0.0,
+            7,
+            16.0,
+            10
+          ]
+        },
+        "up": {
+          "texture": "#citadel_pantile",
+          "uv": [
+            4.0,
+            0.0,
+            12.0,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#citadel_pantile",
+          "uv": [
+            4.0,
+            0.0,
+            12.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.0,
+        9,
+        0.0
+      ],
+      "to": [
+        10.0,
+        11,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#citadel_pantile",
+          "uv": [
+            6.0,
+            5,
+            10.0,
+            7
+          ]
+        },
+        "south": {
+          "texture": "#citadel_pantile",
+          "uv": [
+            6.0,
+            5,
+            10.0,
+            7
+          ]
+        },
+        "west": {
+          "texture": "#citadel_pantile",
+          "uv": [
+            0.0,
+            5,
+            16.0,
+            7
+          ]
+        },
+        "east": {
+          "texture": "#citadel_pantile",
+          "uv": [
+            0.0,
+            5,
+            16.0,
+            7
+          ]
+        },
+        "up": {
+          "texture": "#citadel_pantile",
+          "uv": [
+            6.0,
+            0.0,
+            10.0,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#citadel_pantile",
+          "uv": [
+            6.0,
+            0.0,
+            10.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.0,
+        11,
+        0.0
+      ],
+      "to": [
+        9.0,
+        12,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bronze",
+          "uv": [
+            7.0,
+            4,
+            9.0,
+            5
+          ]
+        },
+        "south": {
+          "texture": "#bronze",
+          "uv": [
+            7.0,
+            4,
+            9.0,
+            5
+          ]
+        },
+        "west": {
+          "texture": "#bronze",
+          "uv": [
+            0.0,
+            4,
+            16.0,
+            5
+          ]
+        },
+        "east": {
+          "texture": "#bronze",
+          "uv": [
+            0.0,
+            4,
+            16.0,
+            5
+          ]
+        },
+        "up": {
+          "texture": "#bronze",
+          "uv": [
+            7.0,
+            0.0,
+            9.0,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#bronze",
+          "uv": [
+            7.0,
+            0.0,
+            9.0,
+            16.0
+          ]
+        }
+      }
+    }
+  ]
+}

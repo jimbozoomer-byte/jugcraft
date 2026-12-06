@@ -1,0 +1,354 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "millworks_clock_face": "jugcraft:block/home/millworks_clock_face",
+    "millworks_iron": "jugcraft:block/home/millworks_iron",
+    "millworks_jade": "jugcraft:block/home/millworks_jade",
+    "millworks_legend_clock": "jugcraft:block/home/millworks_legend_clock",
+    "millworks_paper": "jugcraft:block/home/millworks_paper",
+    "millworks_pearl": "jugcraft:block/home/millworks_pearl",
+    "particle": "jugcraft:block/home/millworks_jade"
+  },
+  "elements": [
+    {
+      "from": [
+        2.0,
+        0,
+        10.0
+      ],
+      "to": [
+        14.0,
+        15,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#millworks_jade",
+          "uv": [
+            2.0,
+            1,
+            14.0,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#millworks_jade",
+          "uv": [
+            2.0,
+            1,
+            14.0,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#millworks_jade",
+          "uv": [
+            10.0,
+            1,
+            16.0,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#millworks_jade",
+          "uv": [
+            0.0,
+            1,
+            6.0,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#millworks_jade",
+          "uv": [
+            2.0,
+            10.0,
+            14.0,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#millworks_jade",
+          "uv": [
+            2.0,
+            0.0,
+            14.0,
+            6.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3.0,
+        5,
+        9.325
+      ],
+      "to": [
+        13.0,
+        14,
+        10.075
+      ],
+      "faces": {
+        "north": {
+          "texture": "#millworks_clock_face",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#millworks_pearl",
+          "uv": [
+            3.0,
+            2,
+            13.0,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#millworks_pearl",
+          "uv": [
+            9.325,
+            2,
+            10.075,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#millworks_pearl",
+          "uv": [
+            5.925,
+            2,
+            6.675,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#millworks_pearl",
+          "uv": [
+            3.0,
+            9.325,
+            13.0,
+            10.075
+          ]
+        },
+        "down": {
+          "texture": "#millworks_pearl",
+          "uv": [
+            3.0,
+            5.925,
+            13.0,
+            6.675
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4.0,
+        1.8,
+        9.35
+      ],
+      "to": [
+        12.0,
+        3.8,
+        10.05
+      ],
+      "faces": {
+        "north": {
+          "texture": "#millworks_legend_clock",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#millworks_iron",
+          "uv": [
+            4.0,
+            12.2,
+            12.0,
+            14.2
+          ]
+        },
+        "west": {
+          "texture": "#millworks_iron",
+          "uv": [
+            9.35,
+            12.2,
+            10.05,
+            14.2
+          ]
+        },
+        "east": {
+          "texture": "#millworks_iron",
+          "uv": [
+            5.95,
+            12.2,
+            6.65,
+            14.2
+          ]
+        },
+        "up": {
+          "texture": "#millworks_iron",
+          "uv": [
+            4.0,
+            9.35,
+            12.0,
+            10.05
+          ]
+        },
+        "down": {
+          "texture": "#millworks_iron",
+          "uv": [
+            4.0,
+            5.95,
+            12.0,
+            6.65
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2.5,
+        -0.1,
+        5.5
+      ],
+      "to": [
+        13.5,
+        1,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#millworks_iron",
+          "uv": [
+            2.5,
+            15,
+            13.5,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#millworks_iron",
+          "uv": [
+            2.5,
+            15,
+            13.5,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#millworks_iron",
+          "uv": [
+            5.5,
+            15,
+            10.5,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#millworks_iron",
+          "uv": [
+            5.5,
+            15,
+            10.5,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#millworks_iron",
+          "uv": [
+            2.5,
+            5.5,
+            13.5,
+            10.5
+          ]
+        },
+        "down": {
+          "texture": "#millworks_iron",
+          "uv": [
+            2.5,
+            5.5,
+            13.5,
+            10.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5.5,
+        1,
+        7.8
+      ],
+      "to": [
+        10.5,
+        2,
+        8.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#millworks_paper",
+          "uv": [
+            5.5,
+            14,
+            10.5,
+            15
+          ]
+        },
+        "south": {
+          "texture": "#millworks_paper",
+          "uv": [
+            5.5,
+            14,
+            10.5,
+            15
+          ]
+        },
+        "west": {
+          "texture": "#millworks_paper",
+          "uv": [
+            7.8,
+            14,
+            8.2,
+            15
+          ]
+        },
+        "east": {
+          "texture": "#millworks_paper",
+          "uv": [
+            7.8,
+            14,
+            8.2,
+            15
+          ]
+        },
+        "up": {
+          "texture": "#millworks_paper",
+          "uv": [
+            5.5,
+            7.8,
+            10.5,
+            8.2
+          ]
+        },
+        "down": {
+          "texture": "#millworks_paper",
+          "uv": [
+            5.5,
+            7.8,
+            10.5,
+            8.2
+          ]
+        }
+      }
+    }
+  ]
+}

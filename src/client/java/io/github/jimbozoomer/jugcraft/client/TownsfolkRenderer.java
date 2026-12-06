@@ -1,6 +1,7 @@
 package io.github.jimbozoomer.jugcraft.client;
 
 import io.github.jimbozoomer.jugcraft.Jugcraft;
+import io.github.jimbozoomer.jugcraft.town.MarketNeighbors;
 import io.github.jimbozoomer.jugcraft.town.CustomNpcs;
 import io.github.jimbozoomer.jugcraft.town.TownRoutine;
 import io.github.jimbozoomer.jugcraft.town.Townsfolk;
@@ -38,7 +39,10 @@ public class TownsfolkRenderer extends HumanoidMobRenderer<Townsfolk, TownsfolkR
 		@Nullable Identifier playerSkin;
 		boolean slim;
         boolean seasonalTownResident;
+        MarketNeighborModels.@Nullable Look neighbor;
 	}
+
+    private final MarketNeighborModels neighbors=new MarketNeighborModels();
 
 	public TownsfolkRenderer(EntityRendererProvider.Context context) {
 		super(context, new TownsfolkModel(context.bakeLayer(TownsfolkModel.SKINNABLE_LAYER)), 0.5F);
@@ -47,6 +51,7 @@ public class TownsfolkRenderer extends HumanoidMobRenderer<Townsfolk, TownsfolkR
 	}
 
 	public TownsfolkModel modelFor(State state) {
+        if (state.neighbor!=null) return state.neighbor.model();
 		return state.portrait == null ? standard : state.portrait;
 	}
 
@@ -78,6 +83,8 @@ public class TownsfolkRenderer extends HumanoidMobRenderer<Townsfolk, TownsfolkR
 		super.extractRenderState(townsfolk, state, partialTick);
 		String skin = townsfolk.skin();
         state.seasonalTownResident = !townsfolk.isCustomNpc();
+        var person=MarketNeighbors.of(townsfolk);
+        state.neighbor=person==null?null:neighbors.get(person);
 		state.playerSkin = null;
 		state.slim = false;
 		if (skin.equals(CustomNpcs.PLAYER_SKIN)) {
@@ -112,6 +119,7 @@ public class TownsfolkRenderer extends HumanoidMobRenderer<Townsfolk, TownsfolkR
 		if (state.playerSkin != null) {
 			return state.playerSkin;
 		}
+        if (state.neighbor!=null) return state.neighbor.texture();
 		if (state.portrait != null) return state.portrait.texture;
 		return TEXTURES.computeIfAbsent(state.skin, skin -> Jugcraft.id("textures/entity/townsfolk/" + skin + ".png"));
 	}

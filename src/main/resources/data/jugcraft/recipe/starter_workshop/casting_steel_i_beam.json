@@ -1,0 +1,26 @@
+{
+  "type": "jugcraft:starter_working",
+  "station": 3,
+  "ingredients": [
+    {
+      "ingredient": "#c:ingots/steel",
+      "count": 7
+    }
+  ],
+  "result": {
+    "id": "jugcraft:steel_i_beam",
+    "count": 6
+  },
+  "time": 280,
+  "heated": true,
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "tool": {
+    "id": "jugcraft:steel_beam_mould"
+  },
+  "high_heat": true
+}

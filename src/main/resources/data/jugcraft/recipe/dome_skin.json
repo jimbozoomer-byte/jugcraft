@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:waxed_oxidized_copper",
+    "minecraft:iron_nugget"
+  ],
+  "result": {
+    "id": "jugcraft:dome_skin",
+    "count": 1
+  }
+}

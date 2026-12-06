@@ -1,0 +1,132 @@
+{
+  "variants": {
+    "axis=z,north=false,east=false,south=false,west=false": {
+      "model": "jugcraft:block/home/fair_hedgehog_rug",
+      "y": 0
+    },
+    "axis=z,north=true,east=false,south=false,west=false": {
+      "model": "jugcraft:block/home/fair_hedgehog_rug_1",
+      "y": 0
+    },
+    "axis=z,north=false,east=true,south=false,west=false": {
+      "model": "jugcraft:block/home/fair_hedgehog_rug_2",
+      "y": 0
+    },
+    "axis=z,north=true,east=true,south=false,west=false": {
+      "model": "jugcraft:block/home/fair_hedgehog_rug_3",
+      "y": 0
+    },
+    "axis=z,north=false,east=false,south=true,west=false": {
+      "model": "jugcraft:block/home/fair_hedgehog_rug_4",
+      "y": 0
+    },
+    "axis=z,north=true,east=false,south=true,west=false": {
+      "model": "jugcraft:block/home/fair_hedgehog_rug_5",
+      "y": 0
+    },
+    "axis=z,north=false,east=true,south=true,west=false": {
+      "model": "jugcraft:block/home/fair_hedgehog_rug_6",
+      "y": 0
+    },
+    "axis=z,north=true,east=true,south=true,west=false": {
+      "model": "jugcraft:block/home/fair_hedgehog_rug_7",
+      "y": 0
+    },
+    "axis=z,north=false,east=false,south=false,west=true": {
+      "model": "jugcraft:block/home/fair_hedgehog_rug_8",
+      "y": 0
+    },
+    "axis=z,north=true,east=false,south=false,west=true": {
+      "model": "jugcraft:block/home/fair_hedgehog_rug_9",
+      "y": 0
+    },
+    "axis=z,north=false,east=true,south=false,west=true": {
+      "model": "jugcraft:block/home/fair_hedgehog_rug_10",
+      "y": 0
+    },
+    "axis=z,north=true,east=true,south=false,west=true": {
+      "model": "jugcraft:block/home/fair_hedgehog_rug_11",
+      "y": 0
+    },
+    "axis=z,north=false,east=false,south=true,west=true": {
+      "model": "jugcraft:block/home/fair_hedgehog_rug_12",
+      "y": 0
+    },
+    "axis=z,north=true,east=false,south=true,west=true": {
+      "model": "jugcraft:block/home/fair_hedgehog_rug_13",
+      "y": 0
+    },
+    "axis=z,north=false,east=true,south=true,west=true": {
+      "model": "jugcraft:block/home/fair_hedgehog_rug_14",
+      "y": 0
+    },
+    "axis=z,north=true,east=true,south=true,west=true": {
+      "model": "jugcraft:block/home/fair_hedgehog_rug_15",
+      "y": 0
+    },
+    "axis=x,north=false,east=false,south=false,west=false": {
+      "model": "jugcraft:block/home/fair_hedgehog_rug",
+      "y": 90
+    },
+    "axis=x,north=true,east=false,south=false,west=false": {
+      "model": "jugcraft:block/home/fair_hedgehog_rug_8",
+      "y": 90
+    },
+    "axis=x,north=false,east=true,south=false,west=false": {
+      "model": "jugcraft:block/home/fair_hedgehog_rug_1",
+      "y": 90
+    },
+    "axis=x,north=true,east=true,south=false,west=false": {
+      "model": "jugcraft:block/home/fair_hedgehog_rug_9",
+      "y": 90
+    },
+    "axis=x,north=false,east=false,south=true,west=false": {
+      "model": "jugcraft:block/home/fair_hedgehog_rug_2",
+      "y": 90
+    },
+    "axis=x,north=true,east=false,south=true,west=false": {
+      "model": "jugcraft:block/home/fair_hedgehog_rug_10",
+      "y": 90
+    },
+    "axis=x,north=false,east=true,south=true,west=false": {
+      "model": "jugcraft:block/home/fair_hedgehog_rug_3",
+      "y": 90
+    },
+    "axis=x,north=true,east=true,south=true,west=false": {
+      "model": "jugcraft:block/home/fair_hedgehog_rug_11",
+      "y": 90
+    },
+    "axis=x,north=false,east=false,south=false,west=true": {
+      "model": "jugcraft:block/home/fair_hedgehog_rug_4",
+      "y": 90
+    },
+    "axis=x,north=true,east=false,south=false,west=true": {
+      "model": "jugcraft:block/home/fair_hedgehog_rug_12",
+      "y": 90
+    },
+    "axis=x,north=false,east=true,south=false,west=true": {
+      "model": "jugcraft:block/home/fair_hedgehog_rug_5",
+      "y": 90
+    },
+    "axis=x,north=true,east=true,south=false,west=true": {
+      "model": "jugcraft:block/home/fair_hedgehog_rug_13",
+      "y": 90
+    },
+    "axis=x,north=false,east=false,south=true,west=true": {
+      "model": "jugcraft:block/home/fair_hedgehog_rug_6",
+      "y": 90
+    },
+    "axis=x,north=true,east=false,south=true,west=true": {
+      "model": "jugcraft:block/home/fair_hedgehog_rug_14",
+      "y": 90
+    },
+    "axis=x,north=false,east=true,south=true,west=true": {
+      "model": "jugcraft:block/home/fair_hedgehog_rug_7",
+      "y": 90
+    },
+    "axis=x,north=true,east=true,south=true,west=true": {
+      "model": "jugcraft:block/home/fair_hedgehog_rug_15",
+      "y": 90
+    }
+  }
+}

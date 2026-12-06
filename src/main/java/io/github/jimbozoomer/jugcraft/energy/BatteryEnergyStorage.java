@@ -22,13 +22,23 @@ public final class BatteryEnergyStorage extends SimpleEnergyStorage {
 		this.priority = priority; this.outputPercent = outputPercent; this.available = available;
 	}
 
+    public static long cutoff(long capacity,int reserve) { return capacity*reserve/100; }
+    public static long restart(long capacity,int reserve) {
+        return reserve==0?1:cutoff(capacity,reserve)+capacity*5/100;
+    }
+    /** Between the two marks the last crossing matters, even across a chunk reload. */
+    public void restoreReady(boolean ready) { dischargeReady=ready; }
+
 	/** Tick only, outside transactions: 5% hysteresis prevents reserve-threshold chatter. */
 	public void tickPolicy() {
-		long floor = getCapacity() * reserve.getAsInt() / 100;
+		long floor = cutoff(getCapacity(),reserve.getAsInt());
 		if (reserve.getAsInt() == 0) dischargeReady = true;
 		else if (getAmount() <= floor) dischargeReady = false;
-		else if (getAmount() >= floor + getCapacity() * 5 / 100) dischargeReady = true;
+		else if (getAmount() >= restart(getCapacity(),reserve.getAsInt())) dischargeReady = true;
 	}
+
+	/** Read the same latch that extraction uses, including its five point restart band. */
+	public boolean aboveReserve() { return reserve.getAsInt()==0 || dischargeReady; }
 
 	@Override public int chargePriority() { return priority.getAsInt(); }
 	@Override public boolean supportsInsertion() { return available.getAsBoolean() && (mode.getAsInt() == 0 || mode.getAsInt() == 1); }
@@ -45,7 +55,7 @@ public final class BatteryEnergyStorage extends SimpleEnergyStorage {
 	@Override public long extract(long maximum, TransactionContext tx) {
 		if (!supportsExtraction() || maximum <= 0 || (reserve.getAsInt() > 0 && !dischargeReady)) return 0;
 		budget.prepare(clock.getAsLong(), tx);
-		long floor = getCapacity() * reserve.getAsInt() / 100;
+		long floor = cutoff(getCapacity(),reserve.getAsInt());
 		long limit = rate.getAsLong() * outputPercent.getAsInt() / 100;
 		long moved = super.extract(Math.max(0, Math.min(maximum, Math.min(limit - budget.out, getAmount() - floor))), tx);
 		budget.out += moved;

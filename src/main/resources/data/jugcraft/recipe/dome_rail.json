@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:rail",
+    "minecraft:copper_ingot",
+    "minecraft:black_dye"
+  ],
+  "result": {
+    "id": "jugcraft:dome_rail",
+    "count": 1
+  }
+}

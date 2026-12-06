@@ -26,6 +26,7 @@ import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
 import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
 import net.fabricmc.fabric.api.transfer.v1.storage.base.CombinedStorage;
 import net.fabricmc.fabric.api.transfer.v1.storage.base.FilteringStorage;
+import io.github.jimbozoomer.jugcraft.machine.MachineAnchor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -115,7 +116,9 @@ public class FormMachineBlockEntity extends BlockEntity implements ExtendedMenuP
 	public static final int DATA_DRAIN = DATA_HOLD_VENTED + 1;
 	public static final int DATA_EMISSIONS_LOW = DATA_DRAIN + 1;
 	public static final int DATA_EMISSIONS_HIGH = DATA_EMISSIONS_LOW + 1;
-	public static final int DATA_COUNT = DATA_EMISSIONS_HIGH + 1;
+	public static final int DATA_FRONT = DATA_EMISSIONS_HIGH + 1;
+	public static final int DATA_ANCHOR = DATA_FRONT + 1;
+    public static final int DATA_COUNT = DATA_ANCHOR + MachineAnchor.WORDS;
 
 	/** Menu buttons. */
 	public static final int BUTTON_PAUSE = 0;
@@ -286,8 +289,9 @@ public class FormMachineBlockEntity extends BlockEntity implements ExtendedMenuP
 				case DATA_LOCKS -> locks();
 				case DATA_DRAIN -> drainWater ? 1 : 0;
 				case DATA_EMISSIONS_LOW -> (int) (processEmissions & 0xFFFF);
+				case DATA_FRONT -> getBlockState().getValue(MachineBlock.FACING).get3DDataValue();
 				case DATA_EMISSIONS_HIGH -> (int) ((processEmissions >>> 16) & 0xFFFF);
-				default -> 0;
+                default -> MachineAnchor.word(worldPosition,index-DATA_ANCHOR);
 			};
 		}
 
@@ -526,7 +530,7 @@ public class FormMachineBlockEntity extends BlockEntity implements ExtendedMenuP
 		if (all != recipeSource) {
 			List<FluidRecipes.Entry> runs = new ArrayList<>();
 			for (FluidRecipes.Entry entry : all) {
-				if (form.runs(entry.recipe()) && (entry.recipe().tool().isEmpty() || !form.sockets().isEmpty() || form.upgradeSlots() > 0)) {
+				if (form.offers(entry.recipe())) {
 					runs.add(entry);
 				}
 			}

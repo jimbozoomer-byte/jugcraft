@@ -338,7 +338,7 @@ public final class Pharmacology {
 			}
 		}
 		boolean stillDosing=doses.stream().anyMatch(d -> d.active() && player.hasEffect(PROFILES.get(d.drug()).marker()));
-		int remainingStrain=Math.max(0,state.strainTenths()-(stillDosing?1:2));
+		int remainingStrain=Math.max(0,state.strainTenths()-DrugStrain.decay(stillDosing));
 		if (doses.isEmpty() && history.isEmpty() && remainingStrain==0) {
 			player.removeAttached(STATE);
 		} else {

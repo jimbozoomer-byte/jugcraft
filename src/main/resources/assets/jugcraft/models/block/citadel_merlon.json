@@ -1,0 +1,284 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "citadel_ashlar": "jugcraft:block/home/citadel_ashlar",
+    "citadel_dress": "jugcraft:block/home/citadel_dress",
+    "citadel_edge": "jugcraft:block/home/citadel_edge",
+    "citadel_shadow": "jugcraft:block/home/citadel_shadow",
+    "particle": "jugcraft:block/home/citadel_shadow"
+  },
+  "elements": [
+    {
+      "from": [
+        0.0,
+        0,
+        2.0
+      ],
+      "to": [
+        16.0,
+        3,
+        14.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#citadel_shadow",
+          "uv": [
+            0.0,
+            13,
+            16.0,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#citadel_shadow",
+          "uv": [
+            0.0,
+            13,
+            16.0,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#citadel_shadow",
+          "uv": [
+            2.0,
+            13,
+            14.0,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#citadel_shadow",
+          "uv": [
+            2.0,
+            13,
+            14.0,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#citadel_shadow",
+          "uv": [
+            0.0,
+            2.0,
+            16.0,
+            14.0
+          ]
+        },
+        "down": {
+          "texture": "#citadel_shadow",
+          "uv": [
+            0.0,
+            2.0,
+            16.0,
+            14.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1.0,
+        3,
+        3.0
+      ],
+      "to": [
+        15.0,
+        13,
+        13.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#citadel_ashlar",
+          "uv": [
+            1.0,
+            3,
+            15.0,
+            13
+          ]
+        },
+        "south": {
+          "texture": "#citadel_ashlar",
+          "uv": [
+            1.0,
+            3,
+            15.0,
+            13
+          ]
+        },
+        "west": {
+          "texture": "#citadel_ashlar",
+          "uv": [
+            3.0,
+            3,
+            13.0,
+            13
+          ]
+        },
+        "east": {
+          "texture": "#citadel_ashlar",
+          "uv": [
+            3.0,
+            3,
+            13.0,
+            13
+          ]
+        },
+        "up": {
+          "texture": "#citadel_ashlar",
+          "uv": [
+            1.0,
+            3.0,
+            15.0,
+            13.0
+          ]
+        },
+        "down": {
+          "texture": "#citadel_ashlar",
+          "uv": [
+            1.0,
+            3.0,
+            15.0,
+            13.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0.0,
+        13,
+        2.0
+      ],
+      "to": [
+        16.0,
+        15,
+        14.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#citadel_edge",
+          "uv": [
+            0.0,
+            1,
+            16.0,
+            3
+          ]
+        },
+        "south": {
+          "texture": "#citadel_edge",
+          "uv": [
+            0.0,
+            1,
+            16.0,
+            3
+          ]
+        },
+        "west": {
+          "texture": "#citadel_edge",
+          "uv": [
+            2.0,
+            1,
+            14.0,
+            3
+          ]
+        },
+        "east": {
+          "texture": "#citadel_edge",
+          "uv": [
+            2.0,
+            1,
+            14.0,
+            3
+          ]
+        },
+        "up": {
+          "texture": "#citadel_edge",
+          "uv": [
+            0.0,
+            2.0,
+            16.0,
+            14.0
+          ]
+        },
+        "down": {
+          "texture": "#citadel_edge",
+          "uv": [
+            0.0,
+            2.0,
+            16.0,
+            14.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1.0,
+        15,
+        3.0
+      ],
+      "to": [
+        15.0,
+        16,
+        13.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#citadel_dress",
+          "uv": [
+            1.0,
+            0,
+            15.0,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#citadel_dress",
+          "uv": [
+            1.0,
+            0,
+            15.0,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#citadel_dress",
+          "uv": [
+            3.0,
+            0,
+            13.0,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#citadel_dress",
+          "uv": [
+            3.0,
+            0,
+            13.0,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#citadel_dress",
+          "uv": [
+            1.0,
+            3.0,
+            15.0,
+            13.0
+          ]
+        },
+        "down": {
+          "texture": "#citadel_dress",
+          "uv": [
+            1.0,
+            3.0,
+            15.0,
+            13.0
+          ]
+        }
+      }
+    }
+  ]
+}

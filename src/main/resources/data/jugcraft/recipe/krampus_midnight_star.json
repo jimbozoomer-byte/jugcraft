@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "GDG",
+    "DHD",
+    "GDG"
+  ],
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "D": "minecraft:diamond",
+    "H": "jugcraft:krampus_rimeheart"
+  },
+  "result": {
+    "id": "jugcraft:krampus_midnight_star",
+    "count": 1
+  }
+}

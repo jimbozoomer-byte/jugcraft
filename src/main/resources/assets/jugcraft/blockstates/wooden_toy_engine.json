@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/home/wooden_toy_engine"
+    },
+    "facing=east": {
+      "model": "jugcraft:block/home/wooden_toy_engine",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/home/wooden_toy_engine",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/home/wooden_toy_engine",
+      "y": 270
+    }
+  }
+}

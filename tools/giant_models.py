@@ -216,12 +216,12 @@ def crusher():
     m.append(box((-15, 36, 1), (15, 42, 27), {"*": RUST, "up": SOOT}))
     m.append(box((-15.5, 42, 0.5), (15.5, 43.5, 27.5), {"*": BAND, "up": SOOT}))
     # Flywheels on the shaft either side, and the shaft.
-    for x0 in (-15.5, 12.5):
-        m += wheel("x", 17, 14, 9, x0, x0 + 3, RUST_PIPE, NUT)
-    m += cyl("x", 17, 14, 1.25, -16, 16, NUT)
-    # The motor at the back, belted to the left flywheel.
+    m += cyl("x", 17, 14, 1.25, -14, 14, NUT)
+    # The drive sits behind the right wheel, with a covered belt inboard of the spokes.
     m += stack("x", 8, 28, 4, -10, 6, RIB_PATINA, 5, BLUE)
-    m.append(box((13, 8, 15), (14.5, 17, 28), RUBBER))
+    m += cyl("x", 8, 28, 1.4, 6, 12, NUT)
+    m.append(box((11.55, 7, 13), (12.45, 17.5, 29), RUBBER))
+    m.append(box((-5, 8.2, 3), (5, 9.4, 3.55), HAZARD))
     m.append(gauge("north", (-9, 30, 2.5), 3))
     m.append(lamp("north", (9, 30, 2.5), 2))
     m += pipe_run([(-8, 34, 25), (-8, 34, 30), (-8, 12, 30)], 1, RUST_PIPE)
@@ -244,9 +244,9 @@ def metal_press():
     m.append(box((-15.5, 43, 0.5), (15.5, 44, 23.5), BAND))
     for x in (-6, 6):
         m += flange_cylinder("y", x, 12, 4, 30, 40, PATINA, PATINA, (31, 38))
-        m += cyl("y", x, 12, 1.5, 22, 30, "dp_chrome")
-    m.append(box((-10, 16, 5), (10, 22, 19), {"*": RED, "down": "sp_die"}))
-    m.append(box((-4, 18, 4.25), (4, 20, 5), {"*": RUST_BARE, "north": AMBER}))
+    m.append(box((-9, 9, 1.4), (9, 10.25, 1.55), HAZARD))
+    m.append(box((-8, 10.24, 4), (8, 10.28, 20), "sp_die"))
+    m.append(box((-5, 40.5, 0.6), (5, 42.4, 1), {"*": BAND, "north": AMBER}))
     # The hydraulic pump at the back, with its lines up to the crown.
     m += stack("z", -2, 8, 5, 23, 31, RIB_PATINA, 4, BLUE)
     m += valve("x", 8, 27, 3, 4)
@@ -266,19 +266,16 @@ def wire_drawer():
     m.append(box((-47, 2, 3), (15, 7, 29), {"*": RUST, "up": RUST_BARE}))
     m.append(box((-47.5, 6, 2.5), (15.5, 7, 29.5), BAND))
     # The pay-off reel at the right end.
-    m += wheel("z", -40, 12, 6, 14, 15, RUST_PIPE, NUT)
-    m += cyl("z", -40, 12, 4, 15, 19, COIL)
-    m += wheel("z", -40, 12, 6, 19, 20, RUST_PIPE, NUT)
+    for z in (12, 20.4):
+        m.append(box((-41.25, 7, z), (-38.75, 11.8, z+1.6), BLUE))
+    m += cyl("z", -40, 11.5, .7, 11.75, 22.25, NUT)
     # Die boxes along the bed, with the wire running through them.
     for x in (-30, -18, -6):
         m.append(box((x - 3, 7, 12), (x + 3, 13, 20), {"*": RIB_PATINA, "up": PATINA}))
         m.append(nut("x", 10, 16, 1, x - 3.75))
         m.append(nut("x", 10, 16, 1, x + 3))
-    m.append(box((-36, 9.75, 15.75), (4, 10.25, 16.25), COPPER))
+    m.append(box((-38, 9.75, 15.75), (4, 10.25, 16.25), COPPER))
     # The capstan at the left, with a red rim, on a geared motor.
-    m += cyl("y", 8, 16, 7, 7, 11, COIL, RUST_BARE)
-    m += cyl("y", 8, 16, 7.6, 11, 12, "dr_red")
-    m += cyl("y", 8, 16, 2, 12, 14, BLUE)
     m.append(box((1, 2, 26), (15, 7, 31), {"*": PATINA, "south": PERFORATED}))
     # Control post at the front left.
     m.append(box((10, 2, 1), (14, 14, 5), {"*": RUST, "north": RUST_BARE}))
@@ -328,10 +325,10 @@ def pulverizer():
     amber lamp at the left and copper water lines with hex fittings."""
     m = skids(-32, 16, 0, 32)
     for x in (-27, 5):
-        m.append(box((x, 3, 6), (x + 6, 10, 26), {"*": RUST, "up": RUST_BARE}))
-    m += flange_cylinder("x", 17, 16, 11, -26, 10, DOME, RUST, (-26, -16, -2, 8.75))
-    m += cyl("x", 17, 16, 13, -11, -8, RUST_PIPE, NUT)
-    m += cyl("x", 17, 16, 13.6, -10, -9, BAND)
+        m.append(box((x, 3, 5), (x + 6, 5.45, 27), RUST))
+        for z in (5, 22):
+            m.append(box((x, 5, z), (x+6, 7, z+5), BAND))
+            m += cyl("x", 8, z+2.5, 1.25, x-.35, x+6.35, RUST_PIPE, NUT)
     # The motor and pinion at the back of the drum.
     m += stack("x", 6, 28, 4, -18, -12, RIB_PATINA, 3, BLUE)
     m += cyl("x", 9, 28, 2, -12, -8, NUT)
@@ -340,10 +337,11 @@ def pulverizer():
     m.append(box((-32, 30, 8), (-24, 32, 24), {"*": BAND, "up": SOOT}))
     m.append(box((10, 3, 9), (16, 14, 23), {"*": RUST, "north": RUST_BARE}))
     m.append(lamp("north", (13, 10, 8.75), 2))
-    m.append(gauge("north", (-20, 8, 5.75), 3))
-    m += pipe_run([(-30, 32, 4), (-30, 24, 4), (-6, 24, 4)], 0.75)
-    m += pipe_run([(14, 3, 28), (14, 22, 28), (2, 22, 28)], 1, RUST_PIPE)
-    m += valve("z", 13, 6, 2, 8.25)
+    m.append(box((-31, 3, 3), (-27, 20, 9), RUST))
+    m.append(gauge("north", (-29, 14, 2.75), 3))
+    m += pipe_run([(-29, 19, 6), (-29, 24, 6), (-29, 24, 12)], .8)
+    m += pipe_run([(14, 3, 27), (14, 17, 27), (14, 17, 16), (10, 17, 16)], 1, RUST_PIPE)
+    m += valve("z", -29, 8, 2, 2.25)
     return m
 
 
@@ -850,3 +848,31 @@ ITEM_EXTRAS = {
                 + cyl("x", SAW_CENTER[0], SAW_CENTER[1], PULLEY_R, PULLEY_X[0], PULLEY_X[1], RUBBER)
                 + cyl("x", SAW_DRIVE[0], SAW_DRIVE[1], PULLEY_R, PULLEY_X[0], PULLEY_X[1], RUBBER)),
 }
+
+
+# The classic pack has different static housings. Its common saw and sieve are unchanged.
+import factory_drives
+
+ROTORS.update(factory_drives.drives(box))
+
+
+def _inventory_drives():
+    m = []
+    for x0 in (-15.5, 12.5):
+        m += wheel("x", 17, 14, 9, x0, x0 + 3, RUST_PIPE, NUT)
+    crusher = m
+    m = wheel("z", -40, 11.5, 4.4, 14, 15, RUST_PIPE, NUT)
+    m += cyl("z", -40, 11.5, 3.55, 15, 19, COIL)
+    m += wheel("z", -40, 11.5, 4.4, 19, 20, RUST_PIPE, NUT)
+    m += cyl("y", 8, 16, 7, 7, 11, COIL, RUST_BARE)
+    m += cyl("y", 8, 16, 7.6, 11, 12, "dr_red")
+    m += cyl("y", 8, 16, 2, 12, 14, BLUE)
+    drawer = m
+    m = []
+    m += flange_cylinder("x", 17, 16, 11, -26, 10, DOME, RUST, (-26, -16, -2, 8.75))
+    m += cyl("x", 17, 16, 13, -11, -8, RUST_PIPE, NUT)
+    m += cyl("x", 17, 16, 13.6, -10, -9, BAND)
+    return dict(crusher=crusher, wire_drawer=drawer, pulverizer=m, metal_press=factory_drives.ram(box)[1])
+
+
+DETAILED_EXTRAS = _inventory_drives()

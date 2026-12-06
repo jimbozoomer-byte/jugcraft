@@ -1,0 +1,132 @@
+{
+  "variants": {
+    "facing=north,page=0": {
+      "model": "jugcraft:block/blackpine_atlas_post",
+      "y": 0
+    },
+    "facing=east,page=0": {
+      "model": "jugcraft:block/blackpine_atlas_post",
+      "y": 90
+    },
+    "facing=south,page=0": {
+      "model": "jugcraft:block/blackpine_atlas_post",
+      "y": 180
+    },
+    "facing=west,page=0": {
+      "model": "jugcraft:block/blackpine_atlas_post",
+      "y": 270
+    },
+    "facing=north,page=1": {
+      "model": "jugcraft:block/blackpine_atlas_mill",
+      "y": 0
+    },
+    "facing=east,page=1": {
+      "model": "jugcraft:block/blackpine_atlas_mill",
+      "y": 90
+    },
+    "facing=south,page=1": {
+      "model": "jugcraft:block/blackpine_atlas_mill",
+      "y": 180
+    },
+    "facing=west,page=1": {
+      "model": "jugcraft:block/blackpine_atlas_mill",
+      "y": 270
+    },
+    "facing=north,page=2": {
+      "model": "jugcraft:block/blackpine_atlas_belfry",
+      "y": 0
+    },
+    "facing=east,page=2": {
+      "model": "jugcraft:block/blackpine_atlas_belfry",
+      "y": 90
+    },
+    "facing=south,page=2": {
+      "model": "jugcraft:block/blackpine_atlas_belfry",
+      "y": 180
+    },
+    "facing=west,page=2": {
+      "model": "jugcraft:block/blackpine_atlas_belfry",
+      "y": 270
+    },
+    "facing=north,page=3": {
+      "model": "jugcraft:block/blackpine_atlas_theatre",
+      "y": 0
+    },
+    "facing=east,page=3": {
+      "model": "jugcraft:block/blackpine_atlas_theatre",
+      "y": 90
+    },
+    "facing=south,page=3": {
+      "model": "jugcraft:block/blackpine_atlas_theatre",
+      "y": 180
+    },
+    "facing=west,page=3": {
+      "model": "jugcraft:block/blackpine_atlas_theatre",
+      "y": 270
+    },
+    "facing=north,page=4": {
+      "model": "jugcraft:block/blackpine_atlas_fort",
+      "y": 0
+    },
+    "facing=east,page=4": {
+      "model": "jugcraft:block/blackpine_atlas_fort",
+      "y": 90
+    },
+    "facing=south,page=4": {
+      "model": "jugcraft:block/blackpine_atlas_fort",
+      "y": 180
+    },
+    "facing=west,page=4": {
+      "model": "jugcraft:block/blackpine_atlas_fort",
+      "y": 270
+    },
+    "facing=north,page=5": {
+      "model": "jugcraft:block/blackpine_atlas_waxworks",
+      "y": 0
+    },
+    "facing=east,page=5": {
+      "model": "jugcraft:block/blackpine_atlas_waxworks",
+      "y": 90
+    },
+    "facing=south,page=5": {
+      "model": "jugcraft:block/blackpine_atlas_waxworks",
+      "y": 180
+    },
+    "facing=west,page=5": {
+      "model": "jugcraft:block/blackpine_atlas_waxworks",
+      "y": 270
+    },
+    "facing=north,page=6": {
+      "model": "jugcraft:block/blackpine_atlas_depot",
+      "y": 0
+    },
+    "facing=east,page=6": {
+      "model": "jugcraft:block/blackpine_atlas_depot",
+      "y": 90
+    },
+    "facing=south,page=6": {
+      "model": "jugcraft:block/blackpine_atlas_depot",
+      "y": 180
+    },
+    "facing=west,page=6": {
+      "model": "jugcraft:block/blackpine_atlas_depot",
+      "y": 270
+    },
+    "facing=north,page=7": {
+      "model": "jugcraft:block/blackpine_atlas_hall",
+      "y": 0
+    },
+    "facing=east,page=7": {
+      "model": "jugcraft:block/blackpine_atlas_hall",
+      "y": 90
+    },
+    "facing=south,page=7": {
+      "model": "jugcraft:block/blackpine_atlas_hall",
+      "y": 180
+    },
+    "facing=west,page=7": {
+      "model": "jugcraft:block/blackpine_atlas_hall",
+      "y": 270
+    }
+  }
+}

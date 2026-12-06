@@ -3,7 +3,7 @@ package io.github.jimbozoomer.jugcraft.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.jimbozoomer.jugcraft.machine.Footprint;
 import io.github.jimbozoomer.jugcraft.machine.MachineBlock;
-import io.github.jimbozoomer.jugcraft.machine.form.FormMachineBlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import java.util.List;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
@@ -23,7 +23,7 @@ import org.jspecify.annotations.Nullable;
  * Draws the turning parts of industrial machine forms ({@link MachineRotors}): the Gas Burning Generator's coupling and
  * intake fan. Their block models leave these parts out; they spin up when the machine starts and run down when it stops.
  */
-public class FormMachineRenderer implements BlockEntityRenderer<FormMachineBlockEntity, FormMachineRenderer.State> {
+public class FormMachineRenderer<T extends BlockEntity> implements BlockEntityRenderer<T, FormMachineRenderer.State> {
 	public static final class State extends BlockEntityRenderState {
 		List<MachineRotors.Spin> spins = List.of();
 	}
@@ -37,7 +37,7 @@ public class FormMachineRenderer implements BlockEntityRenderer<FormMachineBlock
 	}
 
 	@Override
-	public void extractRenderState(FormMachineBlockEntity machine, State state, float partialTick, Vec3 camera,
+	public void extractRenderState(T machine, State state, float partialTick, Vec3 camera,
 			ModelFeatureRenderer.@Nullable CrumblingOverlay crumbling) {
 		BlockEntityRenderState.extractBase(machine, state, crumbling);
 		state.spins = MachineRotors.extract(machine, partialTick);

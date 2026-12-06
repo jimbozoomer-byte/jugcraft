@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:birch_door",
+    "minecraft:glass_pane",
+    "minecraft:white_dye",
+    "minecraft:gold_nugget"
+  ],
+  "result": {
+    "id": "jugcraft:ivory_filigree_door",
+    "count": 1
+  }
+}

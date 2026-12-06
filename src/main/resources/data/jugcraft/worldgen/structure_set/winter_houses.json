@@ -1,0 +1,34 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 7012453,
+    "separation": 5,
+    "spacing": 10,
+    "exclusion_zone": {
+      "other_set": "jugcraft:krampus_hollow",
+      "chunk_count": 4
+    }
+  },
+  "structures": [
+    {
+      "structure": "jugcraft:sugarplum_theatre",
+      "weight": 2
+    },
+    {
+      "structure": "jugcraft:clockwork_fort",
+      "weight": 2
+    },
+    {
+      "structure": "jugcraft:hollow_waxworks",
+      "weight": 2
+    },
+    {
+      "structure": "jugcraft:crooked_depot",
+      "weight": 2
+    },
+    {
+      "structure": "jugcraft:blackpine_hall",
+      "weight": 1
+    }
+  ]
+}

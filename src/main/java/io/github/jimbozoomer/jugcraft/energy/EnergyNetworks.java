@@ -1,5 +1,7 @@
 package io.github.jimbozoomer.jugcraft.energy;
 
+import io.github.jimbozoomer.jugcraft.machine.LineDispatch;
+
 import io.github.jimbozoomer.jugcraft.finance.ClaimTransfers;
 import io.github.jimbozoomer.jugcraft.finance.LandRegistry;
 import java.util.ArrayDeque;
@@ -42,6 +44,7 @@ public final class EnergyNetworks {
 	public static long pushToNeighbors(Level level, BlockPos pos, EnergyStorage source, long maxAmount, Iterable<Direction> sides) {
 		long moved = 0;
 		for (Direction side : sides) {
+			long before=moved;
 			long budget = Math.min(maxAmount - moved, source.getAmount());
 			if (budget <= 0) {
 				break;
@@ -58,6 +61,7 @@ public final class EnergyNetworks {
 					moved += move(source, target, budget);
 				}
 			}
+			LineDispatch.sent(level,pos,side,LineDispatch.CHARGE,moved-before);
 		}
 		return moved;
 	}

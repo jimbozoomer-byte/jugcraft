@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "ingredients": [
+    "minecraft:red_stained_glass",
+    "minecraft:lantern",
+    "minecraft:copper_ingot",
+    "minecraft:black_dye"
+  ],
+  "result": {
+    "id": "jugcraft:tidal_port",
+    "count": 1
+  }
+}

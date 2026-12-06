@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "jugcraft:block/jimta_fluid_heat_generator"
+    "model": "jugcraft:block/thermal/fluid_heat_generator"
   }
 }

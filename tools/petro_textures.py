@@ -10,14 +10,17 @@ from PIL import Image
 
 import block_style as bs
 import material_style as ms
+import process_art
 from petro import FLUIDS, GASES
 
 FRAMES = 16
 
 
-def still(colors, seed):
+def still(colors, seed, name=None):
     """A slow, heavy surface, as vanilla still water and lava: mostly the middle tone, with lighter swells drifting
     across, a thin sheen on their crests and a few darker troughs."""
+    if name in process_art.LIQUID or name in process_art.GAS:
+        return [process_art.surface(name, frame) for frame in range(FRAMES)]
     dark, mid, light, sheen = colors
     rng = random.Random(seed)
     # Wave vectors in whole cycles per tile, so the texture tiles; each wave moves a whole cycle per loop.
@@ -39,9 +42,11 @@ def still(colors, seed):
     return frames
 
 
-def flowing(colors, seed):
+def flowing(colors, seed, name=None):
     """The same fluid running downhill, as vanilla flowing water: soft streaks a few pixels wide and long, mostly the
     middle tone, sliding down the texture one pixel a frame (the pattern tiles, so the loop is seamless)."""
+    if name in process_art.LIQUID:
+        return [process_art.surface(name, frame, flow=True) for frame in range(FRAMES)]
     dark, mid, light, sheen = colors
     long, short = bs.Field(16, 16, seed, 3.0, 8.0), bs.Field(16, 16, seed + 1, 2.0, 4.0)
     frames = []
@@ -82,9 +87,11 @@ BUCKET = [
 ]
 
 
-def bucket(colors, seed=0):
+def bucket(colors, seed=0, name=None):
     """A bucket of the fluid: its dark, mid and light tones on the surface (shadowed under the back of the rim, a
     highlight at the front left). Every bucket shares the pail; `seed` is kept for the callers."""
+    if name in process_art.LIQUID:
+        return process_art.bucket(name)
     fluid = {"D": colors[0], "L": colors[1], "l": colors[2]}
     img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
     for y, row in enumerate(BUCKET):
@@ -243,34 +250,7 @@ def boron_doped_silicon():
 
 
 def control_rod_assembly():
-    """A control rod assembly: four dark boron rods hanging apart from a steel spider and hub, outlined in their darkest tones."""
-    steel = {"o": (52, 56, 62), "d": (110, 116, 124), "m": (160, 166, 174), "l": (210, 214, 220)}
-    rod = {"O": (28, 30, 34), "D": (58, 60, 66), "M": (86, 90, 98), "L": (120, 124, 132)}
-    rows = [
-        "......oooo......",
-        "......olmo......",
-        "..oooooldoooooo.",
-        ".ollllllmmmmmddo",
-        "..oOoooOoOoooOo.",
-        "..OL..OL.OL..OL.",
-        "..OL..OL.OL..OL.",
-        "..OL..OL.OL..OL.",
-        "..OM..OM.OM..OM.",
-        "..OM..OM.OM..OM.",
-        "..OM..OM.OM..OM.",
-        "..OD..OD.OD..OD.",
-        "..OD..OD.OD..OD.",
-        "..OO..OO.OO..OO.",
-        "................",
-        "................",
-    ]
-    tones = {**steel, **rod}
-    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
-    for y, row in enumerate(rows):
-        for x, ch in enumerate(row):
-            if ch in tones:
-                img.putpixel((x, y), tones[ch] + (255,))
-    return img
+    return process_art.assembly()
 
 
 def ammonium_nitrate():
@@ -805,12 +785,12 @@ def draw_all(save, save_animation):
     save(soap(), "item", "soap")
     save(asphalt_binder(), "item", "asphalt_binder")
     for index, (fluid, info) in enumerate(FLUIDS.items()):
-        save_animation(still(info["colors"], 800 + index), f"{fluid}_still", frametime=3)
-        save_animation(flowing(info["colors"], 850 + index), f"{fluid}_flow", frametime=2)
-        save(bucket(info["colors"], 900 + index), "item", f"{fluid}_bucket")
+        save_animation(still(info["colors"], 800 + index, name=fluid), f"{fluid}_still", frametime=3)
+        save_animation(flowing(info["colors"], 850 + index, name=fluid), f"{fluid}_flow", frametime=2)
+        save(bucket(info["colors"], 900 + index, name=fluid), "item", f"{fluid}_bucket")
     # Gases: a still swirl only, for recipe viewers (they have no block, so nothing flows in the world).
     for index, (gas, info) in enumerate(GASES.items()):
-        save_animation(still(info["colors"], 880 + index), f"{gas}_still", frametime=4)
+        save_animation(still(info["colors"], 880 + index, name=gas), f"{gas}_still", frametime=4)
 
 
 def citric_acid():
@@ -823,33 +803,7 @@ def citric_acid():
 
 
 def glucose_syrup():
-    """Glucose syrup: a stoppered glass bottle of thick clear pale-gold syrup, outlined in each part's own dark."""
-    tones = {"c": (92, 62, 36), "k": (150, 106, 64), "g": (86, 108, 116), "w": (196, 222, 228),
-             "o": (150, 104, 20), "s": (214, 164, 48), "y": (240, 204, 92), "h": (255, 240, 180)}
-    rows = [
-        "................",
-        "......cccc......",
-        "......ckkc......",
-        "......cccc......",
-        ".......gg.......",
-        "......gwwg......",
-        ".....gwyyyg.....",
-        "....goyhyyyog...",
-        "...goyhyyyyyog..",
-        "...goyhyyyysog..",
-        "...goyyyyyysog..",
-        "...gosyyyyssog..",
-        "...goossssssog..",
-        "....gooooooog...",
-        ".....ggggggg....",
-        "................",
-    ]
-    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
-    for y, row in enumerate(rows):
-        for x, ch in enumerate(row):
-            if ch in tones:
-                img.putpixel((x, y), tones[ch] + (255,))
-    return img
+    return process_art.syrup()
 
 
 def _rows(tones, rows):
@@ -913,29 +867,7 @@ def cola_syrup():
 
 
 def cola():
-    """Cola: a tall glass bottle of fizzy dark cola with a red label and a crimped cap, bubbles rising in it, outlined in
-    each part's own dark (docs/features/cola-and-mmh.md)."""
-    tones = {"c": (90, 24, 24), "k": (170, 52, 44), "g": (86, 108, 116), "w": (196, 222, 228),
-             "o": (34, 16, 10), "s": (60, 28, 14), "y": (92, 46, 20), "b": (184, 150, 120),
-             "r": (120, 22, 22), "R": (204, 52, 44), "W": (240, 232, 226)}
-    return _rows(tones, [
-        "................",
-        "......cccc......",
-        "......ckkc......",
-        ".......gg.......",
-        ".......gg.......",
-        "......gwwg......",
-        "......gwbg......",
-        ".....gwyysg.....",
-        ".....gybysg.....",
-        ".....grRRrg.....",
-        ".....gRWWRg.....",
-        ".....grRRrg.....",
-        ".....gysbsg.....",
-        ".....gyssog.....",
-        ".....goooog.....",
-        "......gggg......",
-    ])
+    return process_art.cola()
 
 
 def pvac_glue():

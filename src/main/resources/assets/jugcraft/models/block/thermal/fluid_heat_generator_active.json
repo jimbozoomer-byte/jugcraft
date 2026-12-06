@@ -1,0 +1,7 @@
+{
+  "parent": "jugcraft:block/thermal/fluid_heat_generator",
+  "textures": {
+    "panel": "jugcraft:block/thermal/fluid_heat_generator_active",
+    "particle": "#panel"
+  }
+}

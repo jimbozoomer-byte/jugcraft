@@ -18,7 +18,10 @@ def apply(writer=None):
     preserved = json.loads((ROOT/'tools/data/authored-language-preserved.json').read_text(encoding='utf-8'))
     for key, value in preserved.items(): data.setdefault(key, value)
     # Standalone art generators also own the labels on their authored harbor and winter pieces.
-    from christmas_furnishing_data import DESIGNS as furnishings
+    from christmas_furnishing_data import DESIGNS as furnishings, UNIFORM_TOOLTIPS
+    from night_letters import add_profession
+    add_profession(write, data)
+    data.update(UNIFORM_TOOLTIPS)
     from gingerbread_storefront import DESIGNS as storefront
     from goblin_rope_tow import NAMES as tow
     from lantern_hill_timing import NAMES as course

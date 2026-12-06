@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:bookshelf",
+    "minecraft:iron_nugget",
+    "minecraft:dark_oak_slab",
+    "minecraft:dark_oak_fence"
+  ],
+  "result": {
+    "id": "jugcraft:college_book_trolley",
+    "count": 1
+  }
+}

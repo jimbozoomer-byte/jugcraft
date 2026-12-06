@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:glowstone",
+    "minecraft:glass_pane",
+    "minecraft:lapis_lazuli"
+  ],
+  "result": {
+    "id": "jugcraft:oriel_lightbox",
+    "count": 1
+  }
+}

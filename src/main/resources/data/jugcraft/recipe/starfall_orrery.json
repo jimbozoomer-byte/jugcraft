@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "concordance"
+    }
+  ],
+  "ingredients": [
+    "minecraft:clock",
+    "jugcraft:starfall_sample_crown",
+    "jugcraft:starfall_sample_petal",
+    "jugcraft:starfall_sample_sail",
+    "jugcraft:starfall_sample_pine",
+    "jugcraft:starfall_sample_eclipse",
+    "jugcraft:starfall_sample_ember",
+    "jugcraft:starfall_sample_drift",
+    "jugcraft:starfall_sample_twin"
+  ],
+  "result": {
+    "id": "jugcraft:starfall_orrery",
+    "count": 1
+  }
+}

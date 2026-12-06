@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:lever",
+    "minecraft:copper_ingot",
+    "minecraft:polished_blackstone"
+  ],
+  "result": {
+    "id": "jugcraft:dome_switches",
+    "count": 1
+  }
+}

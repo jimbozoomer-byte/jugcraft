@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " A ",
+    "DSD",
+    " B "
+  ],
+  "key": {
+    "A": "minecraft:golden_apple",
+    "D": "minecraft:diamond",
+    "S": "jugcraft:krampus_false_stamp",
+    "B": "minecraft:barrel"
+  },
+  "result": {
+    "id": "jugcraft:krampus_bottomless_hamper",
+    "count": 1
+  }
+}

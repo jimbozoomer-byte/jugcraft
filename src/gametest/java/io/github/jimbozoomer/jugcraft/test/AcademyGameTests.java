@@ -11,6 +11,18 @@ import io.github.jimbozoomer.jugcraft.concordance.rules.ResearchState;
 import io.github.jimbozoomer.jugcraft.concordance.starbound.ConclaveLecternBlockEntity;
 import io.github.jimbozoomer.jugcraft.concordance.starbound.Starbound;
 import java.io.IOException;
+import io.github.jimbozoomer.jugcraft.academy.AcademyFaculty;
+import io.github.jimbozoomer.jugcraft.academy.AcademySecrets;
+import io.github.jimbozoomer.jugcraft.academy.AcademyPracticals;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import io.github.jimbozoomer.jugcraft.academy.JugcraftAcademy;
+import io.github.jimbozoomer.jugcraft.town.Townsfolk;
+import io.github.jimbozoomer.jugcraft.town.TownRoutine;
+import net.minecraft.world.InteractionHand;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -49,8 +61,61 @@ public class AcademyGameTests {
 			helper.assertTrue(teachers.getFirst().home().equals(home) && teachers.getFirst().skin().equals("academy_radiance"), "Instructor has persistent home and skin");
 			var saved = ward.saveWithoutMetadata(helper.getLevel().registryAccess());
 			helper.assertTrue(saved.getBooleanOr("instructor_spawned", false), "Spawn marker is saved");
+			helper.assertTrue(saved.getIntOr("faculty_spawned",0)==AcademyFaculty.MASK,"All six occupied desks persist");
 			ward.loadWithComponents(net.minecraft.world.level.storage.TagValueInput.create(net.minecraft.util.ProblemReporter.DISCARDING, helper.getLevel().registryAccess(), saved));
 			ward.tick(helper.getLevel());
+			for (var f:AcademyFaculty.ALL) {
+				var stops=f.route(ward.getBlockPos(),ward.getBlockState());
+				var staff=helper.getLevel().getEntitiesOfClass(Townsfolk.class,
+						new net.minecraft.world.phys.AABB(stops.getFirst()).inflate(12),t -> t.role().equals(f.role));
+				helper.assertTrue(staff.size()==1 && staff.getFirst().skin().equals(f.role),"One dressed "+f.name);
+				var teacher=staff.getFirst();
+				var serialized=net.minecraft.world.level.storage.TagValueOutput.createWithContext(
+						net.minecraft.util.ProblemReporter.DISCARDING,helper.getLevel().registryAccess());
+				teacher.saveWithoutId(serialized);
+				var restored=new Townsfolk(io.github.jimbozoomer.jugcraft.town.JugcraftTown.TOWNSFOLK,helper.getLevel());
+				restored.load(net.minecraft.world.level.storage.TagValueInput.create(net.minecraft.util.ProblemReporter.DISCARDING,
+						helper.getLevel().registryAccess(),serialized.buildResult()));
+				int i=0;
+				for (var period:TownRoutine.Period.values()) {
+					var stop=stops.get(i++);
+					helper.assertTrue(restored.facultyStop(period).equals(stop),"Route survives save for "+f.name);
+					helper.assertTrue(teacher.facultyStop(period).equals(stop) && AcademyFaculty.safe(helper.getLevel(),stop),
+							"Safe scheduled stop for "+f.name+" "+period);
+					if (!teacher.blockPosition().equals(stop)) {
+						var path=teacher.getNavigation().createPath(stop,0);
+						helper.assertTrue(path!=null && path.canReach(),"Reachable "+period+" for "+f.name);
+					}
+				}
+				player.setPos(teacher.getX(),teacher.getY(),teacher.getZ()+1);
+				player.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
+				player.setItemInHand(InteractionHand.OFF_HAND,ItemStack.EMPTY);
+				io.github.jimbozoomer.jugcraft.concordance.RateGate.forget(player.getUUID());
+				teacher.talkTo(player,InteractionHand.MAIN_HAND);
+				helper.assertTrue((player.getAttachedOrElse(JugcraftAcademy.LESSONS,0)&f.bit)==0,"Empty hand gives a clue");
+				player.setItemInHand(InteractionHand.OFF_HAND,new ItemStack(f.sample,1));
+				for (int repeat=0;repeat<2;repeat++) {
+					io.github.jimbozoomer.jugcraft.concordance.RateGate.forget(player.getUUID());
+					teacher.talkTo(player,InteractionHand.MAIN_HAND);
+				}
+				helper.assertTrue(player.getOffhandItem().is(f.sample) && player.getOffhandItem().getCount()==1,"Sample preserved");
+			}
+			var tutor=AcademyFaculty.TEMPEST;
+			var stop=tutor.route(ward.getBlockPos(),ward.getBlockState()).getFirst();
+			var staff=helper.getLevel().getEntitiesOfClass(Townsfolk.class,new net.minecraft.world.phys.AABB(stop).inflate(14),
+					t -> t.role().equals(tutor.role)).getFirst();
+			player.setPos(staff.position());
+			player.setShiftKeyDown(true);
+			io.github.jimbozoomer.jugcraft.concordance.RateGate.forget(player.getUUID());
+			tutor.consult(player,staff);
+			player.setShiftKeyDown(false);
+			var desk=helper.absolutePos(new BlockPos(105,34,98));
+			player.setPos(Vec3.atCenterOf(desk.north()));
+			touch(helper,player,desk);
+			helper.assertTrue((AcademySecrets.discoveries(player)&48)==48 && AcademySecrets.discoveries(other)==0,"Orren's clue changes the abandoned desk for this player");
+			helper.assertTrue(player.getAttachedOrElse(JugcraftAcademy.LESSONS,0)==AcademyFaculty.MASK,"All lessons recorded");
+			helper.assertTrue(other.getAttachedOrElse(JugcraftAcademy.LESSONS,0)==0,"Lesson credit is personal");
+			helper.assertTrue(ConcordanceProgress.knowledge(player).equals(before),"Lessons cannot grant research");
 			helper.assertTrue(helper.getLevel().getEntitiesOfClass(io.github.jimbozoomer.jugcraft.town.Townsfolk.class,
 					new net.minecraft.world.phys.AABB(home).inflate(8), t -> t.role().equals("academy_radiance")).size() == 1, "Reload does not duplicate the guide");
 		});
@@ -65,6 +130,15 @@ public class AcademyGameTests {
 				var offset = io.github.jimbozoomer.jugcraft.academy.AcademyWardBlock.offset(BlockPos.ZERO, transformed, -9, -2, -54);
 				var expected = net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.transform(new BlockPos(-9,-2,-54), mirror, rotation, BlockPos.ZERO);
 				helper.assertTrue(offset.equals(expected), "Teacher follows every rotation and mirror");
+				for (var f:AcademyFaculty.ALL) {
+					var base=new java.util.ArrayList<>(f.route(BlockPos.ZERO,original));
+					base.add(f.desk(BlockPos.ZERO,original));
+					var rotated=new java.util.ArrayList<>(f.route(BlockPos.ZERO,transformed));
+					rotated.add(f.desk(BlockPos.ZERO,transformed));
+					for (int i=0;i<base.size();i++)
+						helper.assertTrue(rotated.get(i).equals(net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.transform(
+								base.get(i),mirror,rotation,BlockPos.ZERO)),"Transformed desk and route for "+f.name);
+				}
 				int facing = switch (transformed.getValue(io.github.jimbozoomer.jugcraft.academy.AcademyWardBlock.FACING)) {
 					case EAST -> 1; case SOUTH -> 2; case WEST -> 3; default -> 0;
 				};
@@ -73,6 +147,288 @@ public class AcademyGameTests {
 			}
 		}
 		helper.succeed();
+	}
+
+	private static void touch(GameTestHelper h,ServerPlayer reader,BlockPos pos) {
+		io.github.jimbozoomer.jugcraft.concordance.RateGate.forget(reader.getUUID());
+		h.getLevel().getBlockState(pos).useWithoutItem(h.getLevel(),reader,
+				new BlockHitResult(Vec3.atCenterOf(pos),Direction.NORTH,pos,false));
+	}
+
+	private static net.minecraft.world.level.block.state.BlockState piece(String key) {
+		return BuiltInRegistries.BLOCK.getValue(Jugcraft.id("college_"+key)).defaultBlockState()
+				.setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.NORTH);
+	}
+
+	@GameTest(maxTicks=160)
+	public void practicalsRespectSamplesOrientationAndSeparateStudents(GameTestHelper h) {
+		var l=h.getLevel();
+		var p=h.makeMockServerPlayerInLevel();
+		var other=h.makeMockServerPlayerInLevel();
+		var pos=h.absolutePos(new BlockPos(4,2,4));
+		p.setPos(Vec3.atCenterOf(pos.east(2)));
+		other.setPos(Vec3.atCenterOf(pos.east(2)));
+		var f=BlockStateProperties.HORIZONTAL_FACING;
+		l.setBlockAndUpdate(pos,piece("lab_radiance"));
+		p.setItemInHand(InteractionHand.OFF_HAND,new ItemStack(Items.STICK));
+		touch(h,p,pos);
+		h.assertTrue(AcademyPracticals.marks(p)==0,"A stick gives no light");
+		p.setItemInHand(InteractionHand.OFF_HAND,new ItemStack(Items.TORCH));
+		touch(h,p,pos);
+		h.assertTrue(AcademyPracticals.marks(p)==1 && p.getOffhandItem().is(Items.TORCH),"Measured light, sample retained");
+		l.setBlockAndUpdate(pos,piece("lab_ember"));
+		p.setItemInHand(InteractionHand.OFF_HAND,new ItemStack(Items.COAL));
+		touch(h,p,pos);
+		h.assertTrue(AcademyPracticals.marks(p)==3 && p.getOffhandItem().is(Items.COAL),"Actual fuel time");
+		l.setBlockAndUpdate(pos,piece("lab_strata").setValue(f,Direction.EAST));
+		l.setBlockAndUpdate(pos.south(),piece("arch_left").setValue(f,Direction.EAST));
+		l.setBlockAndUpdate(pos.north(),piece("arch_right"));
+		touch(h,p,pos);
+		h.assertTrue(AcademyPracticals.marks(p)==3,"Rotated springer rejected");
+		l.setBlockAndUpdate(pos.north(),piece("arch_right").setValue(f,Direction.EAST));
+		touch(h,p,pos);
+		h.assertTrue(AcademyPracticals.marks(p)==11,"East-facing arch accepted");
+		l.setBlockAndUpdate(pos,piece("lab_echo"));
+		l.setBlockAndUpdate(pos.south(),piece("note_mid"));
+		l.setBlockAndUpdate(pos.north(),piece("note_low"));
+		l.setBlockAndUpdate(pos.west(),piece("note_high"));
+		touch(h,p,pos);
+		touch(h,other,pos);
+		touch(h,p,pos.south());
+		touch(h,other,pos.north());
+		touch(h,p,pos.north());
+		touch(h,p,pos.west());
+		touch(h,p,pos.south());
+		h.assertTrue(AcademyPracticals.marks(p)==75 && AcademyPracticals.marks(other)==0,"Separate phrases and credit");
+		h.runAfterDelay(41,()->{
+			h.assertTrue(!l.getBlockState(pos).getValue(BlockStateProperties.LIT),"Last note ends the display");
+			h.succeed();
+		});
+	}
+
+	@GameTest(maxTicks=150)
+	public void glassCastingNeedsBothToolsAndCoolsBetweenOrders(GameTestHelper h) {
+		var l=h.getLevel();
+		var p=h.makeMockServerPlayerInLevel();
+		p.setGameMode(GameType.SURVIVAL);
+		var pos=h.absolutePos(new BlockPos(4,2,4));
+		p.setPos(Vec3.atCenterOf(pos.east(2)));
+		var facing=BlockStateProperties.HORIZONTAL_FACING;
+		l.setBlockAndUpdate(pos,piece("glass_hearth").setValue(facing,Direction.EAST));
+		l.setBlockAndUpdate(pos.south(),piece("foot_bellows").setValue(facing,Direction.EAST));
+		l.setBlockAndUpdate(pos.north(),piece("star_mould"));
+		var bottles=new ItemStack(Items.GLASS_BOTTLE,3);
+		p.setItemInHand(InteractionHand.OFF_HAND,bottles);
+		p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.GLOWSTONE_DUST,3));
+		touch(h,p,pos);
+		h.assertTrue(bottles.getCount()==3,"A turned mould cannot take payment");
+		l.setBlockAndUpdate(pos.north(),piece("star_mould").setValue(facing,Direction.EAST));
+		touch(h,p,pos);
+		touch(h,p,pos);
+		h.assertTrue(bottles.getCount()==2 && p.getMainHandItem().getCount()==2,"Only one pair spent");
+		h.assertTrue(p.getInventory().countItem(piece("bottle_dawn").getBlock().asItem())==1,"One dawn lamp");
+		h.assertTrue((AcademySecrets.discoveries(p)&16384)!=0,"Glass story saved");
+		h.runAfterDelay(110,() -> {
+			h.assertTrue(!l.getBlockState(pos).getValue(BlockStateProperties.LIT),"The hearth cooled");
+			p.setItemInHand(InteractionHand.MAIN_HAND,bottles);
+			p.setItemInHand(InteractionHand.OFF_HAND,new ItemStack(Items.PRISMARINE_CRYSTALS));
+			touch(h,p,pos);
+			h.assertTrue(p.getInventory().countItem(piece("bottle_tide").getBlock().asItem())==1,"Reversed hands cast tide");
+			h.succeed();
+		});
+	}
+
+	@GameTest
+	public void passageKnowsTheReaderAndAlwaysLetsVisitorsOut(GameTestHelper h) {
+		var l=h.getLevel();
+		var a=h.makeMockServerPlayerInLevel();
+		var b=h.makeMockServerPlayerInLevel();
+		var pos=h.absolutePos(new BlockPos(4,2,4));
+		for(var p:new ServerPlayer[]{a,b}) p.setPos(Vec3.atCenterOf(pos.north(2)));
+		l.setBlockAndUpdate(pos.north(),piece("survey_map"));
+		l.setBlockAndUpdate(pos,piece("quiet_wall"));
+		l.setBlockAndUpdate(pos.above(),piece("quiet_wall"));
+		l.setBlockAndUpdate(pos.above(2),piece("sliding_stack"));
+		touch(h,a,pos.north());
+		touch(h,b,pos);
+		h.assertTrue(!l.getBlockState(pos).getValue(BlockStateProperties.OPEN),"Clue belongs to its reader");
+		touch(h,a,pos.above());
+		for(var at:new BlockPos[]{pos,pos.above()})
+			h.assertTrue(l.getBlockState(at).getCollisionShape(l,at).isEmpty(),"Both halves clear");
+		h.assertTrue(!l.getBlockState(pos.above(2)).getValue(BlockStateProperties.OPEN),"Adjacent bookcase stays closed");
+		h.assertTrue((AcademySecrets.discoveries(a)&65536)!=0,"Personal discovery");
+		l.setBlockAndUpdate(pos,piece("quiet_wall"));
+		b.setPos(Vec3.atCenterOf(pos.south(2)));
+		touch(h,b,pos);
+		h.assertTrue(l.getBlockState(pos).getValue(BlockStateProperties.OPEN),"Uninitiated player can leave");
+		h.succeed();
+	}
+
+	@GameTest(maxTicks=90)
+	public void optionalCluesChimesAndQuietReading(GameTestHelper h) {
+		var world=h.getLevel();
+		var player=h.makeMockServerPlayerInLevel();
+		var pos=h.absolutePos(new BlockPos(3,2,3));
+		player.setPos(Vec3.atCenterOf(pos.north(2)));
+		var before=ConcordanceProgress.knowledge(player);
+		world.setBlockAndUpdate(pos,piece("curtain_sky"));
+		h.assertTrue(world.getBlockState(pos).getCollisionShape(world,pos).isEmpty(),"Walk through the hanging stars");
+		world.setBlockAndUpdate(pos,piece("diary"));
+		touch(h,player,pos);
+		touch(h,player,pos);
+		world.setBlockAndUpdate(pos,piece("vacant"));
+		touch(h,player,pos);
+		h.assertTrue(AcademySecrets.discoveries(player)==8,"The desk needs a lead and the diary credits only once");
+		world.setBlockAndUpdate(pos,piece("notes"));
+		touch(h,player,pos);
+		h.assertTrue(AcademySecrets.discoveries(player)==72,"The lab itself is never locked");
+		world.setBlockAndUpdate(pos,piece("score"));
+		touch(h,player,pos);
+		var beat=world.getBlockState(pos).getBlock().getStateDefinition().getProperty("beat");
+		h.assertTrue(beat!=null && !world.getBlockState(pos).getValue(beat).equals(0),"Cylinder starts");
+		int offset=-2;
+		for (String s:new String[]{"tide","pine","ember","snow"})
+			world.setBlockAndUpdate(pos.south().east(offset++),piece("seal_"+s));
+		player.setShiftKeyDown(true);
+		touch(h,player,pos.south().east());
+		player.setShiftKeyDown(false);
+		for (int n:new int[]{-1,-2,0,-1}) touch(h,player,pos.south().east(n));
+		h.assertTrue(AcademySecrets.discoveries(player)==72,"Listening alone does not solve the tune");
+		for (int n:new int[]{1,-1,-2,0,-1}) touch(h,player,pos.south().east(n));
+		h.assertTrue(AcademySecrets.discoveries(player)==76,"The return to Pine completes the five-note answer");
+		h.assertTrue(before.equals(ConcordanceProgress.knowledge(player)),"No research shortcut");
+		h.runAfterDelay(50,() -> {
+			h.assertTrue(world.getBlockState(pos).getValue(beat).equals(0),"Cylinder comes to rest");
+			h.succeed();
+		});
+	}
+
+	@GameTest(maxTicks=130)
+	public void bridgeAndAugurKeepResearchAndRecordSeparateDiscoveries(GameTestHelper h) {
+		var l=h.getLevel();
+		var a=h.makeMockServerPlayerInLevel();
+		var b=h.makeMockServerPlayerInLevel();
+		var pos=h.absolutePos(new BlockPos(3,3,3));
+		for (var p:new ServerPlayer[]{a,b}) p.setPos(Vec3.atCenterOf(pos.north(2)));
+		var before=ConcordanceProgress.knowledge(a);
+		l.setBlockAndUpdate(pos,piece("wind_folio"));
+		for (String mark:new String[]{"breath","feather","bell"}) {
+			l.setBlockAndUpdate(pos.east(),piece("wind_"+mark));
+			touch(h,a,pos);
+			h.assertTrue((AcademySecrets.discoveries(a)&4096)==0,"The lecture needs all three marks");
+			touch(h,a,pos.east());
+			h.assertTrue(l.getBlockState(pos.east()).getValue(BlockStateProperties.LIT),"Touch reveals a mark even indoors");
+		}
+		touch(h,a,pos);
+		touch(h,b,pos);
+		h.assertTrue(AcademySecrets.discoveries(a)==7680 && AcademySecrets.discoveries(b)==0,"Only the field reader gets the lecture");
+		l.setBlockAndUpdate(pos,piece("augur_font"));
+		touch(h,a,pos);
+		h.assertTrue(!l.getBlockState(pos).getValue(BlockStateProperties.LIT),"No clue yet");
+		var notes=new ItemStack(io.github.jimbozoomer.jugcraft.concordance.JugcraftConcordance.RESEARCH_NOTES_ITEM);
+		var original=notes.copy();
+		a.setItemInHand(InteractionHand.OFF_HAND,notes);
+		touch(h,a,pos);
+		touch(h,b,pos);
+		h.assertTrue(l.getBlockState(pos).getValue(BlockStateProperties.LIT),"The font recognizes offhand notes");
+		h.assertTrue(AcademySecrets.discoveries(a)==15872 && AcademySecrets.discoveries(b)==0,"Shared light does not grant a discovery");
+		h.assertTrue(ItemStack.matches(original,a.getOffhandItem()) && ConcordanceProgress.knowledge(a).equals(before),"Notes and knowledge unchanged");
+		h.runAfterDelay(96,() -> {
+			h.assertTrue(!l.getBlockState(pos).getValue(BlockStateProperties.LIT),"Font dims");
+			h.assertTrue(!l.getBlockState(pos.east()).getValue(BlockStateProperties.LIT),"Indoor gust fades");
+			h.succeed();
+		});
+	}
+
+	@GameTest
+	public void nightInstrumentsWorkInRotatedHomes(GameTestHelper h) {
+		var l=h.getLevel();
+		var a=h.makeMockServerPlayerInLevel();
+		var b=h.makeMockServerPlayerInLevel();
+		var pos=h.absolutePos(new BlockPos(3,3,3));
+		a.setPos(Vec3.atCenterOf(pos.west(2)));
+		a.setShiftKeyDown(true);
+		l.setBlockAndUpdate(pos,piece("garden_sight"));
+		l.setBlockAndUpdate(pos.below(),piece("inlay_hare"));
+		touch(h,a,pos);
+		h.assertTrue(AcademySecrets.discoveries(a)==0,"Wrong mosaic");
+		a.setShiftKeyDown(false);
+		touch(h,a,pos);
+		touch(h,a,pos);
+		a.setShiftKeyDown(true);
+		touch(h,a,pos);
+		h.assertTrue(AcademySecrets.discoveries(a)==128,"The sight reads the actual tile");
+		var dial=piece("sky_plate").setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING,net.minecraft.core.Direction.WEST);
+		var sign=io.github.jimbozoomer.jugcraft.academy.AcademyNight.SIGN;
+		l.setBlockAndUpdate(pos,dial.setValue(sign,2));
+		l.setBlockAndUpdate(pos.north(),dial.setValue(sign,3));
+		l.setBlockAndUpdate(pos.south(),piece("sky_plate").setValue(sign,1));
+		touch(h,a,pos);
+		h.assertTrue(AcademySecrets.discoveries(a)==128,"Sideways plate cannot complete the crossing");
+		l.setBlockAndUpdate(pos.south(),dial.setValue(sign,1));
+		touch(h,a,pos);
+		h.assertTrue(AcademySecrets.discoveries(a)==384 && AcademySecrets.discoveries(b)==0,"Only the reader earns the sky story");
+		h.succeed();
+	}
+
+	@GameTest(maxTicks=640)
+	public void twoReadersAndTheRelicHand(GameTestHelper h) {
+		var world=h.getLevel();
+		var a=h.makeMockServerPlayerInLevel();
+		var b=h.makeMockServerPlayerInLevel();
+		var key=h.absolutePos(new BlockPos(3,3,3));
+		var wing=key.east();
+		var bell=key.west();
+		var door=key.below();
+		for (var p:new ServerPlayer[]{a,b}) p.setPos(Vec3.atCenterOf(door.north(2)));
+		world.setBlockAndUpdate(bell,piece("seal_bell"));
+		world.setBlockAndUpdate(key,piece("seal_key"));
+		world.setBlockAndUpdate(wing,piece("seal_wing"));
+		world.setBlockAndUpdate(door,piece("sliding_stack"));
+		world.setBlockAndUpdate(door.below(),Blocks.BOOKSHELF.defaultBlockState());
+		for (var pos:new BlockPos[]{wing,bell,key}) touch(h,a,pos);
+		h.assertTrue(world.getBlockState(door.below()).is(Blocks.BOOKSHELF)
+				&& AcademySecrets.discoveries(a)==0,"Never replace a foreign block");
+		world.setBlockAndUpdate(door.below(),piece("sliding_stack"));
+		touch(h,a,wing);
+		touch(h,b,bell);
+		touch(h,b,key);
+		touch(h,b,door);
+		h.assertTrue(!world.getBlockState(door).getCollisionShape(world,door).isEmpty(),"No shared partial solutions or entry from front");
+		a.setShiftKeyDown(true);
+		touch(h,a,key);
+		a.setShiftKeyDown(false);
+		touch(h,a,bell);
+		touch(h,a,key);
+		for (var at:new BlockPos[]{door,door.below()})
+			h.assertTrue(world.getBlockState(at).getCollisionShape(world,at).isEmpty(),"Both halves retract");
+		h.assertTrue(AcademySecrets.discoveries(a)==1 && AcademySecrets.discoveries(b)==0,"Public door, private memory");
+		world.setBlockAndUpdate(door,piece("sliding_stack"));
+		world.setBlockAndUpdate(door.below(),piece("sliding_stack"));
+		b.setPos(Vec3.atCenterOf(door.south()));
+		touch(h,b,door.below());
+		h.assertTrue(world.getBlockState(door).getValue(BlockStateProperties.OPEN)
+				&& AcademySecrets.discoveries(b)==0,"Exit does not strand visitors or award a solve");
+		int i=2;
+		for (String s:new String[]{"seed","wave","sun","leaf","moon"})
+			world.setBlockAndUpdate(key.east(i--),piece("seal_"+s));
+		for (int off:new int[]{2,1,0,-1,-2}) touch(h,a,key.east(off));
+		h.assertTrue(AcademySecrets.discoveries(a)==1,"Reject wrong finger order");
+		for (int repeat=0;repeat<2;repeat++)
+			for (int off:new int[]{2,1,-1,0,-2}) touch(h,a,key.east(off));
+		h.assertTrue(AcademySecrets.discoveries(a)==3,"Mirrored hand grants exactly one more entry");
+		for (int j=-2;j<=2;j++) h.assertTrue(world.getBlockState(key.east(j)).getValue(BlockStateProperties.LIT),"All five lit");
+		var saved=net.minecraft.world.level.storage.TagValueOutput.createWithContext(
+				net.minecraft.util.ProblemReporter.DISCARDING,world.registryAccess());
+		a.saveWithoutId(saved);
+		var restored=h.makeMockServerPlayerInLevel();
+		restored.load(net.minecraft.world.level.storage.TagValueInput.create(net.minecraft.util.ProblemReporter.DISCARDING,
+				world.registryAccess(),saved.buildResult()));
+		h.assertTrue(AcademySecrets.discoveries(restored)==3,"Both personal entries survive loading");
+		h.runAfterDelay(605,() -> {
+			for (int j=-2;j<=2;j++) h.assertTrue(!world.getBlockState(key.east(j)).getValue(BlockStateProperties.LIT),"Light expires");
+			h.succeed();
+		});
 	}
 
 	@GameTest
@@ -133,7 +489,9 @@ public class AcademyGameTests {
 		helper.assertBlockPresent(Blocks.SPRUCE_WALL_SIGN, new BlockPos(68, 32, 52));
 		helper.assertBlockPresent(Blocks.ENCHANTING_TABLE, new BlockPos(109, 25, 98));
 		helper.assertBlockPresent(Blocks.SPRUCE_DOOR, new BlockPos(83, 17, 33));
-		helper.assertBlockPresent(Blocks.SOUL_CAMPFIRE, new BlockPos(42, 17, 31));
+		helper.assertBlockPresent(Blocks.SOUL_CAMPFIRE, new BlockPos(47, 17, 30));
+		helper.assertBlockPresent(piece("glass_hearth").getBlock(),new BlockPos(42,18,31));
+		helper.assertBlockPresent(piece("survey_map").getBlock(),new BlockPos(56,18,31));
 		var lectern = helper.getBlockEntity(new BlockPos(112, 25, 23), ConclaveLecternBlockEntity.class);
 		helper.assertTrue(lectern.owner() == null && lectern.projectOwner().isEmpty(),
 				"Template placement must not fabricate an owner or a communal project");

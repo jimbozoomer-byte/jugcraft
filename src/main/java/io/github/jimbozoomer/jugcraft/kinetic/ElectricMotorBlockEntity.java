@@ -1,6 +1,7 @@
 package io.github.jimbozoomer.jugcraft.kinetic;
 
 import io.github.jimbozoomer.jugcraft.energy.SimpleEnergyStorage;
+import io.github.jimbozoomer.jugcraft.machine.LineDispatch;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Block;
@@ -52,6 +53,7 @@ public class ElectricMotorBlockEntity extends BlockEntity {
 			// JE used, rounded up so the motor never makes power out of rounding.
 			long used = (taken * 100 + stats.efficiencyPercent() - 1) / stats.efficiencyPercent();
 			energy.setAmount(Math.max(0, energy.getAmount() - used));
+			LineDispatch.converted(level,pos,used,taken);
 		}
 		boolean turning = taken > 0;
 		if (state.getValue(ShaftBlock.TURNING) != turning) {

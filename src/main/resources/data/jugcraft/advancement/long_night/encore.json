@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "jugcraft:krampus_aurora_globe"
+    },
+    "frame": "challenge",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.jugcraft.long_night.encore.title"
+    },
+    "description": {
+      "translate": "advancements.jugcraft.long_night.encore.description"
+    }
+  },
+  "criteria": {
+    "concert": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:krampus_aurora_globe"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "jugcraft:long_night/snowfall",
+  "rewards": {
+    "experience": 180
+  }
+}

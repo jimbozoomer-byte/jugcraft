@@ -120,10 +120,11 @@ public class HandbookScreen extends Screen {
 		}
 	}
 
-	private void load() {
+	static List<JsonObject> readChapters() {
+		List<JsonObject> chapters = new ArrayList<>();
 		Optional<Resource> resource = Minecraft.getInstance().getResourceManager().getResource(CONTENT);
 		if (resource.isEmpty()) {
-			return;
+			return chapters;
 		}
 		try (Reader reader = resource.get().openAsReader()) {
 			for (JsonElement element : JsonParser.parseReader(reader).getAsJsonObject().getAsJsonArray("chapters")) {
@@ -132,6 +133,11 @@ public class HandbookScreen extends Screen {
 		} catch (Exception e) {
 			Jugcraft.LOGGER.warn("Could not read the Engineer's Handbook", e);
 		}
+		return chapters;
+	}
+
+	private void load() {
+		chapters.addAll(readChapters());
 		chapter = Math.max(0, Math.min(chapter, chapters.size() - 1));
 	}
 

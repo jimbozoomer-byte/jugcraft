@@ -61,13 +61,10 @@ def write_all(write, assets, data, lang):
         tier = 0 if name.startswith("novice") else 2 if name.startswith(("archmage", "creative")) else 1
         write(data / "concordance/instrument" / (entry["id"] + ".json"), {"schema": 1, "item": "jugcraft:" + entry["id"],
               "capacity": [16, 32, 64][tier], "targets": [32, 48, 64][tier], "work": [160, 256, 384][tier], "branches": 2, "duration": 2400})
-    # Native tags and data-driven instrument selection share the same identity.
-    import json
-    for tag in ("concordance_instruments", "concordance/instrument"):
-        path = data / "tags/item" / (tag + ".json")
-        value = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"values": []}
-        value["values"] = list(dict.fromkeys(value["values"] + ["jugcraft:" + e["id"] for e in CATALOG["items"].values() if e["kind"] in {"instrument", "spellbook"}]))
-        write(path, value)
+    # ComposedSpells accepts this family alongside the Concordance wand tag.
+    write(data / "tags/item/concordance/instrument.json", {"values": [
+        "jugcraft:" + e["id"] for e in CATALOG["items"].values() if e["kind"] in {"instrument", "spellbook"}
+    ]})
     for kind in ("nouveau", "nouveau_block", "nouveau_creature"):
         lang["compose.jugcraft.explain.operation." + kind] = "%s"
     for aspect, _ in MODIFIERS.values(): lang["compose.jugcraft.aspect." + aspect] = aspect.replace("_", " ").title()

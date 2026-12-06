@@ -7,6 +7,8 @@ LANG = {
     'hud.jugcraft.strain': 'Strain %s · %s · Falling %s/min',
     'hud.jugcraft.strain_next': 'Next dose: +%s → %s · %s',
     'hud.jugcraft.strain_combination': 'Includes +%s combination strain',
+    'tooltip.jugcraft.strain_now': 'Now %s strain, falling %s per online minute',
+    'tooltip.jugcraft.strain_wait': 'Without more, Stable in about %s online (min:sec)',
     'tooltip.jugcraft.strain_forecast': 'Next dose: +%s strain → %s · %s',
     'tooltip.jugcraft.drug.timing': '%s s benefit · %s s onset · +%s strain (safe threshold %s)',
     'tooltip.jugcraft.drug.redosing': 'One formulation per family. Replacing pays full strain and restarts onset. Repeats last 75%, then 50%; duration never banks.',
@@ -25,6 +27,7 @@ def write_all(lang):
 
 def handbook_pages():
     return [{'title': 'Strain and Redosing', 'icon': 'jugcraft:caffeine_drink', 'text': [
+        'At 112 strain, waiting with no new effects brings you back to Stable in one to two online minutes. The rate doubles when the last pending or active effect ends. Hover a formulation to see the wait for your current strain separately from the next-use preview. Logging out pauses both clocks.',
         '100 strain is a safe threshold, not a consumption cap. Every new dose immediately adds its full strain cost, including replacements. Strain falls by 6 points per online minute during onset or an active dose, and by 12 per minute when no doses remain active. Long benefits can outlast their strain.',
         'Above 100 through 125: Strained, activity food cost +15% and firearm spread +10%. Above 125 through 150: Overloaded, movement/mining -10%, food cost +25% and spread +20%.',
         'Above 150 through 200: Severe, movement -20%, mining -25%, attack speed -15%, food cost +40% and spread +35%. Above 200: Critical, movement -30%, mining -40%, attack speed -25%, food cost +60% and spread +50%. Matching drug and strain penalties use the stronger value rather than multiplying.',

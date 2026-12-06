@@ -1,5 +1,7 @@
 package io.github.jimbozoomer.jugcraft.jimtafacts.industry;
 
+import io.github.jimbozoomer.jugcraft.machine.LineDispatch;
+
 import io.github.jimbozoomer.jugcraft.Jugcraft;
 import io.github.jimbozoomer.jugcraft.chemistry.*;
 import io.github.jimbozoomer.jugcraft.concordance.Authority;
@@ -114,7 +116,18 @@ public final class WorkshopEngines {
                     if(value>0&&fuel.millibuckets()>=1&&room>=value){fuel.drain(1);energy.setAmount(energy.getAmount()+value);working=changed=true;}}
                 case "electric_engine"->working=energy.getAmount()>0;
                 case "creative_engine"->{energy.setAmount(Math.min(energy.getCapacity(),energy.getAmount()+2048));working=changed=true;}
-                case "kinetic_dynamo"->{int use=Math.min(64,kinetic);int generated=(use*85+conversionRemainder)/100;if(use>0&&generated<=room){conversionRemainder=(use*85+conversionRemainder)%100;kinetic-=use;energy.setAmount(energy.getAmount()+generated);working=changed=true;}}
+                case "kinetic_dynamo" -> {
+                    int use=Math.min(64,kinetic);
+                    int before=conversionRemainder;
+                    int generated=(use*85+before)/100;
+                    if(use>0&&generated<=room) {
+                        conversionRemainder=(use*85+before)%100;
+                        kinetic-=use;
+                        energy.setAmount(energy.getAmount()+generated);
+                        LineDispatch.converted(s,worldPosition,use,generated,before,conversionRemainder);
+                        working=changed=true;
+                    }
+                }
                 default->{}
             }
             if(s.getGameTime()%20==0){if(kind().equals("combustion_engine")){if(water.millibuckets()>0&&temperature>0){water.drain(1);temperature=Math.max(0,temperature-4);changed=true;}temperature=Math.clamp(temperature+(working?2:-1),0,100);if(temperature>=100)tripped=true;else if(temperature<=40)tripped=false;}

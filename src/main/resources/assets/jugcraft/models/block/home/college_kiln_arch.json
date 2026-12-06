@@ -1,0 +1,555 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bronze": "jugcraft:block/home/bronze",
+    "college_kiln_brick": "jugcraft:block/home/college_kiln_brick",
+    "gilt": "jugcraft:block/home/gilt",
+    "particle": "jugcraft:block/home/slate"
+  },
+  "elements": [
+    {
+      "from": [
+        0.0,
+        13,
+        0.0
+      ],
+      "to": [
+        16.0,
+        16,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#college_kiln_brick",
+          "uv": [
+            0.0,
+            0,
+            16.0,
+            3
+          ]
+        },
+        "south": {
+          "texture": "#college_kiln_brick",
+          "uv": [
+            0.0,
+            0,
+            16.0,
+            3
+          ]
+        },
+        "west": {
+          "texture": "#college_kiln_brick",
+          "uv": [
+            0.0,
+            0,
+            16.0,
+            3
+          ]
+        },
+        "east": {
+          "texture": "#college_kiln_brick",
+          "uv": [
+            0.0,
+            0,
+            16.0,
+            3
+          ]
+        },
+        "up": {
+          "texture": "#college_kiln_brick",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#college_kiln_brick",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0.0,
+        0,
+        0.0
+      ],
+      "to": [
+        3.0,
+        13,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#college_kiln_brick",
+          "uv": [
+            13.0,
+            3,
+            16.0,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#college_kiln_brick",
+          "uv": [
+            0.0,
+            3,
+            3.0,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#college_kiln_brick",
+          "uv": [
+            0.0,
+            3,
+            16.0,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#college_kiln_brick",
+          "uv": [
+            0.0,
+            3,
+            16.0,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#college_kiln_brick",
+          "uv": [
+            0.0,
+            0.0,
+            3.0,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#college_kiln_brick",
+          "uv": [
+            0.0,
+            0.0,
+            3.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3.0,
+        10,
+        0.0
+      ],
+      "to": [
+        5.0,
+        13,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#college_kiln_brick",
+          "uv": [
+            11.0,
+            3,
+            13.0,
+            6
+          ]
+        },
+        "south": {
+          "texture": "#college_kiln_brick",
+          "uv": [
+            3.0,
+            3,
+            5.0,
+            6
+          ]
+        },
+        "west": {
+          "texture": "#college_kiln_brick",
+          "uv": [
+            0.0,
+            3,
+            16.0,
+            6
+          ]
+        },
+        "east": {
+          "texture": "#college_kiln_brick",
+          "uv": [
+            0.0,
+            3,
+            16.0,
+            6
+          ]
+        },
+        "up": {
+          "texture": "#college_kiln_brick",
+          "uv": [
+            3.0,
+            0.0,
+            5.0,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#college_kiln_brick",
+          "uv": [
+            3.0,
+            0.0,
+            5.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        -0.1,
+        9,
+        -0.1
+      ],
+      "to": [
+        4.0,
+        9.8,
+        16.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bronze",
+          "uv": [
+            12.0,
+            6.2,
+            16.0,
+            7.0
+          ]
+        },
+        "south": {
+          "texture": "#bronze",
+          "uv": [
+            0.0,
+            6.2,
+            4.0,
+            7.0
+          ]
+        },
+        "west": {
+          "texture": "#bronze",
+          "uv": [
+            0.0,
+            6.2,
+            16.0,
+            7.0
+          ]
+        },
+        "east": {
+          "texture": "#bronze",
+          "uv": [
+            0.0,
+            6.2,
+            16.0,
+            7.0
+          ]
+        },
+        "up": {
+          "texture": "#bronze",
+          "uv": [
+            0.0,
+            0.0,
+            4.0,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#bronze",
+          "uv": [
+            0.0,
+            0.0,
+            4.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        13.0,
+        0,
+        0.0
+      ],
+      "to": [
+        16.0,
+        13,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#college_kiln_brick",
+          "uv": [
+            0.0,
+            3,
+            3.0,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#college_kiln_brick",
+          "uv": [
+            13.0,
+            3,
+            16.0,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#college_kiln_brick",
+          "uv": [
+            0.0,
+            3,
+            16.0,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#college_kiln_brick",
+          "uv": [
+            0.0,
+            3,
+            16.0,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#college_kiln_brick",
+          "uv": [
+            13.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#college_kiln_brick",
+          "uv": [
+            13.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        11.0,
+        10,
+        0.0
+      ],
+      "to": [
+        13.0,
+        13,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#college_kiln_brick",
+          "uv": [
+            3.0,
+            3,
+            5.0,
+            6
+          ]
+        },
+        "south": {
+          "texture": "#college_kiln_brick",
+          "uv": [
+            11.0,
+            3,
+            13.0,
+            6
+          ]
+        },
+        "west": {
+          "texture": "#college_kiln_brick",
+          "uv": [
+            0.0,
+            3,
+            16.0,
+            6
+          ]
+        },
+        "east": {
+          "texture": "#college_kiln_brick",
+          "uv": [
+            0.0,
+            3,
+            16.0,
+            6
+          ]
+        },
+        "up": {
+          "texture": "#college_kiln_brick",
+          "uv": [
+            11.0,
+            0.0,
+            13.0,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#college_kiln_brick",
+          "uv": [
+            11.0,
+            0.0,
+            13.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        12.0,
+        9,
+        -0.1
+      ],
+      "to": [
+        16.1,
+        9.8,
+        16.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bronze",
+          "uv": [
+            0.0,
+            6.2,
+            4.0,
+            7.0
+          ]
+        },
+        "south": {
+          "texture": "#bronze",
+          "uv": [
+            12.0,
+            6.2,
+            16.0,
+            7.0
+          ]
+        },
+        "west": {
+          "texture": "#bronze",
+          "uv": [
+            0.0,
+            6.2,
+            16.0,
+            7.0
+          ]
+        },
+        "east": {
+          "texture": "#bronze",
+          "uv": [
+            0.0,
+            6.2,
+            16.0,
+            7.0
+          ]
+        },
+        "up": {
+          "texture": "#bronze",
+          "uv": [
+            12.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#bronze",
+          "uv": [
+            12.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.0,
+        12.5,
+        -0.1
+      ],
+      "to": [
+        9.0,
+        16.1,
+        0.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gilt",
+          "uv": [
+            7.0,
+            0.0,
+            9.0,
+            3.5
+          ]
+        },
+        "south": {
+          "texture": "#gilt",
+          "uv": [
+            7.0,
+            0.0,
+            9.0,
+            3.5
+          ]
+        },
+        "west": {
+          "texture": "#gilt",
+          "uv": [
+            0.0,
+            0.0,
+            0.6,
+            3.5
+          ]
+        },
+        "east": {
+          "texture": "#gilt",
+          "uv": [
+            15.4,
+            0.0,
+            16.0,
+            3.5
+          ]
+        },
+        "up": {
+          "texture": "#gilt",
+          "uv": [
+            7.0,
+            0.0,
+            9.0,
+            0.6
+          ]
+        },
+        "down": {
+          "texture": "#gilt",
+          "uv": [
+            7.0,
+            15.4,
+            9.0,
+            16.0
+          ]
+        }
+      }
+    }
+  ]
+}

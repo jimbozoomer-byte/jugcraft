@@ -1,0 +1,147 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "gilt": "jugcraft:block/home/gilt",
+    "market_bread_clock": "jugcraft:block/home/market_bread_clock",
+    "walnut": "jugcraft:block/home/walnut",
+    "particle": "jugcraft:block/home/walnut"
+  },
+  "elements": [
+    {
+      "from": [
+        1.0,
+        1,
+        14.0
+      ],
+      "to": [
+        15.0,
+        15,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#walnut",
+          "uv": [
+            1.0,
+            1,
+            15.0,
+            15
+          ]
+        },
+        "south": {
+          "texture": "#walnut",
+          "uv": [
+            1.0,
+            1,
+            15.0,
+            15
+          ]
+        },
+        "west": {
+          "texture": "#walnut",
+          "uv": [
+            14.0,
+            1,
+            16.0,
+            15
+          ]
+        },
+        "east": {
+          "texture": "#walnut",
+          "uv": [
+            0.0,
+            1,
+            2.0,
+            15
+          ]
+        },
+        "up": {
+          "texture": "#walnut",
+          "uv": [
+            1.0,
+            14.0,
+            15.0,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#walnut",
+          "uv": [
+            1.0,
+            0.0,
+            15.0,
+            2.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1.5,
+        1.5,
+        13.68
+      ],
+      "to": [
+        14.5,
+        14.5,
+        14.18
+      ],
+      "faces": {
+        "north": {
+          "texture": "#market_bread_clock",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#gilt",
+          "uv": [
+            1.5,
+            1.5,
+            14.5,
+            14.5
+          ]
+        },
+        "west": {
+          "texture": "#gilt",
+          "uv": [
+            13.68,
+            1.5,
+            14.18,
+            14.5
+          ]
+        },
+        "east": {
+          "texture": "#gilt",
+          "uv": [
+            1.82,
+            1.5,
+            2.32,
+            14.5
+          ]
+        },
+        "up": {
+          "texture": "#gilt",
+          "uv": [
+            1.5,
+            13.68,
+            14.5,
+            14.18
+          ]
+        },
+        "down": {
+          "texture": "#gilt",
+          "uv": [
+            1.5,
+            1.82,
+            14.5,
+            2.32
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "ingredients": [
+    "minecraft:clock",
+    "minecraft:red_dye",
+    "minecraft:quartz"
+  ],
+  "result": {
+    "id": "jugcraft:market_timer",
+    "count": 1
+  }
+}

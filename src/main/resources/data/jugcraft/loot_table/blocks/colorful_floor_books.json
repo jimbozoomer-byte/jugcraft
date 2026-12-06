@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jugcraft:colorful_floor_books"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "jugcraft:blocks/colorful_floor_books"
+}

@@ -1,0 +1,213 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "pale_birch": "jugcraft:block/home/pale_birch",
+    "particle": "jugcraft:block/home/pale_birch"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        2
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pale_birch",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#pale_birch",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#pale_birch",
+          "uv": [
+            2,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#pale_birch",
+          "uv": [
+            0,
+            0,
+            14,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#pale_birch",
+          "uv": [
+            0,
+            2,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#pale_birch",
+          "uv": [
+            0,
+            0,
+            16,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0.26,
+        0,
+        1.03
+      ],
+      "to": [
+        7.87,
+        15.74,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pale_birch",
+          "uv": [
+            8.13,
+            0.26,
+            15.74,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#pale_birch",
+          "uv": [
+            0.26,
+            0.26,
+            7.87,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#pale_birch",
+          "uv": [
+            1.03,
+            0.26,
+            2.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#pale_birch",
+          "uv": [
+            14,
+            0.26,
+            14.97,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#pale_birch",
+          "uv": [
+            0.26,
+            1.03,
+            7.87,
+            2.0
+          ]
+        },
+        "down": {
+          "texture": "#pale_birch",
+          "uv": [
+            0.26,
+            14,
+            7.87,
+            14.97
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        8.13,
+        0,
+        1.03
+      ],
+      "to": [
+        15.74,
+        15.74,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pale_birch",
+          "uv": [
+            0.26,
+            0.26,
+            7.87,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#pale_birch",
+          "uv": [
+            8.13,
+            0.26,
+            15.74,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#pale_birch",
+          "uv": [
+            1.03,
+            0.26,
+            2.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#pale_birch",
+          "uv": [
+            14,
+            0.26,
+            14.97,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#pale_birch",
+          "uv": [
+            8.13,
+            1.03,
+            15.74,
+            2.0
+          ]
+        },
+        "down": {
+          "texture": "#pale_birch",
+          "uv": [
+            8.13,
+            14,
+            15.74,
+            14.97
+          ]
+        }
+      }
+    }
+  ]
+}

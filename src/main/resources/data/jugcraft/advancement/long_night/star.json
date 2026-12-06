@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "jugcraft:krampus_midnight_star"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.jugcraft.long_night.star.title"
+    },
+    "description": {
+      "translate": "advancements.jugcraft.long_night.star.description"
+    }
+  },
+  "criteria": {
+    "star": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:krampus_midnight_star"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "jugcraft:long_night/heart",
+  "rewards": {
+    "experience": 75
+  }
+}
