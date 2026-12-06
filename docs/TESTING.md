@@ -6,6 +6,10 @@ Keep automated Minecraft windows off the owner's desktop. From an isolated test 
 
 ## Current foundation
 
+For the two steel stations, building templates, guide and rod records, see the [Daylight play route](plans/daylight-play-review.md). Run `python tools/test_building_examples.py` before refreshing either optional example pack.
+
+Fabric may load a GameTest entrypoint before common block registration. Resolve registered block fields inside a test or helper called at test time. Caching `JugcraftLogistics.BRASS_ITEM_PIPE` in a static final test field once captured null, causing three order-dependent item routing failures in the full manifest.
+
 For delayed server test stages, register callbacks before they execute. Minecraft 26.3's `GameTestInfo` invokes callbacks while iterating its live Fastutil map; nested `runAfterDelay`, `runAtTickTime` or `onEachTick` registration can invalidate that iterator and crash the test server. Queue later stages at the equivalent absolute offsets during fixture setup, retaining references to entities created by an earlier stage as needed. Preserve all input ticks, checks and timeouts. The November 14 combined run exposed this in horse, Pegasus, gun and pirate fixtures; the fix is test-only and does not replace the game's scheduler.
 
 Run `python scripts/check_repository.py` with Python 3.11+. The Foundation / repository job checks required files, relative Markdown links, and the phase declaration. It is not a Java compiler, mod test, security audit, or gameplay approval. In the `bootstrap` phase, Java/Gradle sources are allowed. The Build workflow compiles the mod (`./gradlew build`), checks generated JSON is current and runs `tools/check_mod_data.py`, which validates material data and audits recipes offline. None of these is a game test.

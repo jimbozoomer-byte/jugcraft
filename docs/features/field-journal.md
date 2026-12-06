@@ -1,7 +1,10 @@
 # Finding a project in the Jugcraft Field Guide
 
-Open the inventory scroll or press **B** by default. If the book opened on a block, choose **Contents**. You do not need to carry a book. The left page has six shortcuts.
+Open the inventory scroll or press **B** by default. If the book opened on a block, choose **Contents**. You do not need to carry a book. Use the contents pages to pick a task.
 
+* **Find items** connects materials to their sources, recipe ingredients and workshop jobs. See [Find items](#find-items).
+* **Magic recipes** shows the server’s station recipes and checks selected ritual layouts. See [Magic recipes](#magic-recipes).
+* **Angler’s log** shows your catches and the waters to try next. See [Angler’s log](#anglers-log).
 * **Quests** shows the illustrated paths and the individual things you still need to find. See [following a quest](#following-a-quest).
 
 * **Search all guides** finds a topic, an item and the ingredients shown on recipe pages. Try `aurora concert globe`, `plan a night outside` or `technology map`. The list ranks exact titles first. A match in the body can also find a page. Select the result and press **Open page**. Escape returns from the reader. A chapter also has a **Find** shortcut.
@@ -20,7 +23,7 @@ Ore pages mark the usual height range for the start of a vein and your current O
 
 Follow a Hollow entry into the Blackpine Atlas. Use **Recipes** for server-shared crafting and **Factory** for the connected job list. The first learned recipe links to its ingredients. Click a shopping row or grid ingredient to compare all acceptable items. Returning keeps your existing plan unless you explicitly replaced or cleared it.
 
-The 223 notes now include wild crops, orchard fruit, trellises and everyday ingredients. Try `tomato seeds` or `clay ball`. First builds links directly to these notes from its shopping lists.
+The 245 notes include wild crops, orchard fruit, trellises, fishing catches and everyday ingredients. Try `tomato seeds` or `clay ball`. First builds links directly to these notes from its shopping lists.
 
 Run `python tools/field_sources.py --check` after changing deposits, harvests or chest tables. Regenerate without the flag. Check the illustrated route with ItemSourcesReview. OpenAI Codex (GPT-6) added this directory.
 

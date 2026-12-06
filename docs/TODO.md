@@ -1,5 +1,14 @@
 # Jugcraft TODO
 
+## December 5 — Daylight play review
+
+The [play route and local checks](plans/daylight-play-review.md) cover 84 new building pieces, two steel machines, guide navigation, magic layouts and fishing. The [creative examples and survival lists](examples/BUILDING_LISTS.md) now cover five buildings and 284 crafting recipes.
+
+- [x] Add four [First builds](features/first-builds.md) for cable, circuits, casting and pressing. Connect stock lists to harvest notes.
+- [x] Add the 40-piece Pattern Shop, reusable tool display and optional example. Export whole-batch shopping lists and layer plans.
+- [x] Preserve chapter reading history, add keyboard navigation and keep a linked fish selected while the log loads.
+- [ ] Review both new buildings at player scale and try a fresh survival run through casting and pressing. Check narration and controller comfort separately.
+
 ## December 5 — Fishing waters
 
 - [x] [Angler’s log](features/field-journal.md#anglers-log) checks the float biome, searches 38 rod catches, compares personal records and links to item sources. The guide also indexes sealed boxes and open-water treasure.
