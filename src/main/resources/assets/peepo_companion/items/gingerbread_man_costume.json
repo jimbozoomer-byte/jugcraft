@@ -1,0 +1,28 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "peepo_companion:item/gingerbread_man_costume",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 16777215
+      },
+      {
+        "type": "minecraft:constant",
+        "value": 14863801
+      },
+      {
+        "type": "minecraft:constant",
+        "value": 16774878
+      },
+      {
+        "type": "minecraft:constant",
+        "value": 14763851
+      },
+      {
+        "type": "minecraft:constant",
+        "value": 3781483
+      }
+    ]
+  }
+}

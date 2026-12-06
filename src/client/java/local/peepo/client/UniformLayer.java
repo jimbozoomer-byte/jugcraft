@@ -14,6 +14,7 @@ final class UniformLayer extends RenderLayer<PeepoState,PeepoModel> {
     /** Reuse real cloth, canvas, straw, leather and hardware surfaces, never wool. */
     private enum Material {
         CLOTH("minecraft:textures/entity/banner/banner_base.png",2/64F,2/64F,18/64F,34/64F),
+        GINGERBREAD("jugcraft:textures/menagerie/cavern/block/gingerbread_block.png",2/16F,2/16F,14/16F,14/16F),
         CANVAS("jugcraft:textures/block/dz_canvas.png",2/16F,4/16F,14/16F,15/16F),
         STRAW("jugcraft:textures/block/scarecrow_straw.png",0,0,1,1),
         LEATHER("jugcraft:textures/block/pi_leather.png",0,0,1,1),
@@ -215,6 +216,9 @@ final class UniformLayer extends RenderLayer<PeepoState,PeepoModel> {
                         add(m,leg,-.54F,.65F,-.83F,1.08F,.45F,1.4F,0x514A35);
                     }
                 }
+                case SNOWMAN -> snowmanCostume(m);
+                case GINGERBREAD_MAN -> gingerbreadCostume(m);
+                case WORKSHOP_ELF, SANTA -> winterCostume(m,type==Type.SANTA);
                 case PILGRIM -> {
                     int black=0x29292D, ivory=0xF4EDDC, belt=0x4D3325, gold=0xD8AC50;
                     add(m,"body",-3.1F,8.86F,-2.24F,6.2F,4.04F,4.48F,black);costumeLimbs(m,black,ivory,0x232326);
@@ -269,12 +273,131 @@ final class UniformLayer extends RenderLayer<PeepoState,PeepoModel> {
     private static void add(Map<String,List<Piece>> m,String bone,float x,float y,float z,float w,float h,float d,Material material,int color){
         m.computeIfAbsent(bone,b->new ArrayList<>()).add(new Piece(material,new Box(x,y,z,w,h,d,color)));
     }
+    private static void snowmanCostume(Map<String,List<Piece>> m){
+        int snow=0xFFFDF7, shadow=0xDAE8EA, coal=0x292728, scarf=0xAA3B32;
+        costumeLimbs(m,snow,shadow,snow,Material.CLOTH);
+        // A narrow shoulder and hem frame the fuller middle snowball.
+        add(m,"body",-3.07F,8.88F,-2.21F,6.14F,1.24F,4.42F,snow);
+        add(m,"body",-3.30F,10.12F,-2.45F,6.6F,2.12F,4.90F,snow);
+        add(m,"body",-3.08F,12.24F,-2.23F,6.16F,.68F,4.46F,shadow);
+        add(m,"body",-3.16F,8.90F,-2.34F,6.32F,.68F,4.68F,scarf);
+        add(m,"body",1.58F,9.56F,-2.52F,.88F,1.78F,.23F,scarf);
+        add(m,"body",1.58F,10.94F,-2.55F,.88F,.22F,.05F,0xE2785B);
+        for(float y:new float[]{10.42F,11.57F})
+            add(m,"body",-.24F,y,-2.57F,.48F,.45F,.14F,coal);
+
+        add(m,"head",-2.86F,-4.67F,-2.38F,5.72F,.54F,4.76F,shadow);
+        add(m,"head",-3.06F,-6.10F,-2.59F,6.12F,1.43F,5.18F,snow);
+        add(m,"head",-2.66F,-6.82F,-2.22F,5.32F,.72F,4.44F,snow);
+        add(m,"head",-1.93F,-7.19F,-1.63F,3.86F,.37F,3.26F,snow);
+        for(float x:new float[]{-1.52F,.98F})
+            add(m,"head",x,-5.94F,-2.73F,.54F,.53F,.16F,coal);
+        add(m,"head",-.46F,-5.48F,-3.34F,.92F,.71F,.76F,0xE47D26);
+        add(m,"head",-.31F,-5.48F,-4.03F,.62F,.48F,.69F,0xF18C30);
+        add(m,"head",-.15F,-5.46F,-4.53F,.30F,.24F,.50F,0xFFAD55);
+    }
+
+    private static void gingerbreadCostume(Map<String,List<Piece>> m){
+        int crumb=0xFFFFFF, crust=0xE2CDB9, icing=0xFFF6DE;
+        var dough=Material.GINGERBREAD;
+        add(m,"body",-3.10F,8.86F,-2.25F,6.20F,4.05F,4.50F,dough,crumb);
+        gumdrop(m,9.43F,-2.25F,0xE1474B,0xFFA6A0);
+        gumdrop(m,11.17F,-2.25F,0x39B36B,0xB5F29C);
+
+        for(String arm:List.of("left_arm","right_arm")){
+            add(m,arm,-.64F,-.20F,-.64F,1.28F,1.84F,1.28F,dough,crumb);
+            icingCuff(m,arm,1.23F,.66F,.66F,icing);
+        }
+        for(String leg:List.of("left_leg","right_leg")){
+            add(m,leg,-.49F,-.13F,-.51F,.98F,1.19F,1.02F,dough,crumb);
+            add(m,leg,-.54F,1.06F,-.81F,1.08F,.49F,1.32F,dough,crust);
+            icingCuff(m,leg,.64F,.51F,.53F,icing);
+        }
+
+        add(m,"head",-2.41F,-5.54F,-2.18F,4.82F,.36F,4.36F,dough,crust);
+        add(m,"head",-2.92F,-5.18F,-2.50F,5.84F,.44F,5.00F,dough,crumb);
+        add(m,"head",-3.23F,-4.74F,-2.68F,6.46F,.82F,5.36F,dough,crumb);
+        for(int sign:new int[]{-1,1}){
+            float side=sign*3.07F;
+            add(m,"head",side-.25F,-3.92F,-2.76F,.50F,3.67F,5.21F,dough,crumb);
+            add(m,"head",side-.18F,-4.13F,-2.86F,.36F,3.91F,.14F,icing);
+        }
+        add(m,"head",-3.19F,-3.92F,2.45F,6.38F,3.67F,.23F,dough,crust);
+        add(m,"head",-3.12F,-.25F,-2.66F,6.24F,.53F,5.32F,dough,crumb);
+
+        // Two low dips at the brow and a single shallow curve beneath the smile.
+        for(int i=0;i<5;i++){
+            float top=-4.42F+(i%2)*.13F;
+            add(m,"head",-3.10F+i*1.24F,top,-2.80F,1.24F,.34F,.14F,icing);
+        }
+        for(int i=0;i<3;i++){
+            float bottom=i==1?-.27F:-.38F;
+            add(m,"head",-3.06F+i*2.04F,bottom,-2.77F,2.04F,.28F,.14F,icing);
+        }
+    }
+
+    private static void gumdrop(Map<String,List<Piece>> m,float y,float z,int sugar,int glint){
+        add(m,"body",-.39F,y,z-.21F,.78F,.98F,.23F,sugar);
+        add(m,"body",-.55F,y+.17F,z-.25F,1.10F,.64F,.28F,sugar);
+        add(m,"body",-.34F,y+.20F,z-.28F,.27F,.22F,.05F,glint);
+    }
+
+    private static void icingCuff(Map<String,List<Piece>> m,String bone,float y,float x,float z,int icing){
+        for(float face:new float[]{-z,z-.10F})
+            for(int step=0;step<3;step++)
+                add(m,bone,-x+step*2*x/3,y+(step==1?.17F:0),face,2*x/3,.26F,.10F,icing);
+        for(float side:new float[]{-x,x-.10F})
+            add(m,bone,side,y,-z+.10F,.10F,.26F,2*z-.20F,icing);
+    }
+
+    private static void winterCostume(Map<String,List<Piece>> m,boolean santa){
+        int cream=0xF8EDD5, red=0xAE293B, green=0x236243, gold=0xE4B64E;
+        int cloth=santa?red:green, trim=santa?cream:red, leather=santa?0x302D32:0x6C442C;
+        add(m,"body",-3.1F,8.86F,-2.24F,6.2F,4.04F,4.48F,cloth);
+        costumeLimbs(m,cloth,cream,leather);
+        for(String arm:List.of("left_arm","right_arm"))
+            add(m,arm,-.62F,1.44F,-.65F,1.24F,.5F,1.3F,trim);
+        if(santa){
+            add(m,"body",-3.13F,12.45F,-2.27F,6.26F,.49F,4.54F,cream);
+            add(m,"body",-.24F,9,-2.29F,.48F,3.45F,.07F,cream);
+        }else{
+            for(float x:new float[]{-2.55F,.55F}){
+                add(m,"body",x,9.05F,-2.31F,2,.44F,.1F,red);
+                add(m,"body",x+.42F,9.49F,-2.31F,1.16F,.35F,.1F,red);
+                add(m,"body",x+.75F,9.84F,-2.31F,.5F,.28F,.1F,red);
+            }
+            for(float x:new float[]{-2.7F,-.45F,1.8F})
+                add(m,"body",x,12.9F,-2.22F,.9F,.37F,.26F,green);
+            for(String leg:List.of("left_leg","right_leg")){
+                add(m,leg,-.45F,.64F,-.45F,.9F,.22F,.9F,red);
+                add(m,leg,-.48F,1.05F,-1.04F,.96F,.32F,.24F,Material.LEATHER,leather);
+            }
+        }
+        add(m,"body",-3.16F,11.53F,-2.34F,6.32F,.58F,4.68F,Material.LEATHER,leather);
+        buckle(m,"body",-.49F,11.49F,-2.44F,.98F,.66F,gold);
+        ring(m,-4.92F,3,2.46F,.73F,0,Material.CLOTH,trim);
+        add(m,"head",-2.75F,-6.12F,-2.18F,5.5F,1.2F,4.36F,cloth);
+        if(santa){
+            add(m,"head",-1.84F,-7.04F,-1.96F,3.68F,.92F,4.5F,cloth);
+            add(m,"head",-1.23F,-6.93F,2.54F,2.46F,1.03F,1.12F,cloth);
+            add(m,"head",-.78F,-5.9F,3.16F,1.56F,.91F,.78F,cloth);
+            add(m,"head",-.99F,-4.99F,2.93F,1.98F,1.38F,1.4F,cream);
+        }else{
+            add(m,"head",-.98F,-7.12F,-1.57F,3.62F,1,3.14F,green);
+            add(m,"head",1.3F,-7.77F,-.92F,2.13F,.65F,1.84F,green);
+            add(m,"head",3.43F,-7.58F,-.43F,.48F,.54F,.86F,green);
+            add(m,"head",3.44F,-7.04F,-.55F,.82F,.78F,1.1F,Material.METAL,gold);
+        }
+    }
     private static void costumeLimbs(Map<String,List<Piece>> m,int cloth,int stocking,int shoe){
+        costumeLimbs(m,cloth,stocking,shoe,Material.LEATHER);
+    }
+    private static void costumeLimbs(Map<String,List<Piece>> m,int cloth,int stocking,int shoe,Material shoeMaterial){
         for(String arm:List.of("left_arm","right_arm"))add(m,arm,-.61F,-.2F,-.64F,1.22F,1.82F,1.28F,cloth);
         for(String leg:List.of("left_leg","right_leg")){
             add(m,leg,-.49F,-.12F,-.51F,.98F,.57F,1.02F,cloth);
             add(m,leg,-.43F,.45F,-.43F,.86F,.62F,.86F,stocking);
-            add(m,leg,-.53F,1.04F,-.81F,1.06F,.49F,1.32F,Material.LEATHER,shoe);
+            add(m,leg,-.53F,1.04F,-.81F,1.06F,.49F,1.32F,shoeMaterial,shoe);
         }
     }
     private static void buckle(Map<String,List<Piece>> m,String bone,float x,float y,float z,float w,float h,int color){
