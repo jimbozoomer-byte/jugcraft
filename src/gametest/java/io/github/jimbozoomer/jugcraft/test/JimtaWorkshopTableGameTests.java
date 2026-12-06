@@ -61,8 +61,11 @@ public final class JimtaWorkshopTableGameTests {
         h.runAfterDelay(125,()->{
             h.assertTrue(still.input.millibuckets()==2 && still.output.millibuckets()==0 && still.status==5,
                     "A full cycle under a roof spends no water");
-            h.setBlock(pos.above(2),net.minecraft.world.level.block.Blocks.AIR);
+            // Clear glass admits direct skylight even while the old lighting is queued.
+            h.setBlock(pos.above(2),net.minecraft.world.level.block.Blocks.GLASS);
         });
+        h.runAfterDelay(135,()->h.assertTrue(still.status==0 && still.input.millibuckets()==2
+                && still.output.millibuckets()==0,"Glass resumes the partial batch without granting a free cycle"));
         h.runAfterDelay(175,()->{
             h.assertTrue(still.input.millibuckets()==1 && still.output.millibuckets()==1
                     && still.output.has(IndustrialFluidServices.DISTILLED.source(),1),
