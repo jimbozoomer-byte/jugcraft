@@ -45,13 +45,19 @@ public final class TitleReturnReview implements FabricClientGameTest {
             if(!JournalHonours.stamps(p).isEmpty()||!JournalHonours.stamps(mc.player).isEmpty())throw new AssertionError("Private album leaked");
             var state=mc.getEntityRenderDispatcher().getRenderer(p).createRenderState(p,0);
             if(hidden?state.nameTag!=null:state.nameTag==null||state.nameTag.getString().contains("Shaftwright")!=worn)
-                throw new AssertionError("Unexpected rendered name "+state.nameTag);
+                throw new AssertionError(name+" unexpected rendered name "+state.nameTag+" (HUD hidden="+mc.gui.hud.isHidden()+")");
             mc.gui.toastManager().clear();mc.gui.hud.getChat().clearMessages(true);
         });
         c.waitTicks(4);c.takeScreenshot(name);
     }
+    private static void hud(ClientGameTestContext c,boolean hidden){
+        c.runOnClient(mc->{if(mc.gui.hud.isHidden()!=hidden)mc.gui.hud.toggle();});
+    }
     @Override public void runTest(ClientGameTestContext c){
+        // Earlier screenshot tests can leave F1 active, suppressing even normal player names.
+        boolean previous=c.computeOnClient(mc->mc.gui.hud.isHidden());
         try(var w=c.worldBuilder().adjustSettings(a->{for(var p:a.getNormalPresetList())if(p.preset().is(WorldPresets.FLAT))a.setWorldType(p);a.setGenerateStructures(false);}).create()){
+            hud(c,false);
             w.getConnection().waitForChunksRender();
             var s=w.getServer();
             s.runCommand("fill -8 98 -6 8 98 10 minecraft:spruce_planks");
@@ -78,6 +84,8 @@ public final class TitleReturnReview implements FabricClientGameTest {
             s.runOnServer(server->FieldJournal.edit(server.getPlayerList().getPlayer(id),new FieldJournal.Edit("wear","")));
             visible(c,"removed",false,false);
             s.runOnServer(server->TestPlayers.leave(server.getPlayerList().getPlayer(id)));
+        } finally {
+            hud(c,previous);
         }
     }
 }
