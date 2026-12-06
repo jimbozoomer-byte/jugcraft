@@ -79,7 +79,8 @@ def box(x,y,z,X,Y,Z, mat, *, turn=None, glow=0, cull=False):
     e = {"from":[round(a,4) for a in (x,y,z)], "to":[round(a,4) for a in (X,Y,Z)], "faces":{}}
     if turn:
         axis,angle,origin = turn
-        e["rotation"] = {"axis":axis,"angle":angle,"origin":list(origin)}
+        # Trigonometric pivots can differ by a final bit between Windows and Linux.
+        e["rotation"] = {"axis":axis,"angle":angle,"origin":[round(v, 9) for v in origin]}
     if glow:
         e["light_emission"] = glow
     for side in FACES:

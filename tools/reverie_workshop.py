@@ -22,6 +22,7 @@ RECIPES={
     "folding_loom":([" A ","SLS"," P "],dict(A="amethyst_shard",S="string",L="loom",P="paper")),
 }
 MESSAGES=dict(
+    cast_name="%s · %s · %s",
     place="Use a workshop you can build at in the Overworld.",
     folio="Bring a Dream Folio. Keep it anywhere in your inventory.",
     sight="Return with Dream Sight or stronger. The folio shows how to arrange this study.",

@@ -4,6 +4,7 @@ Keep the arc cuts in sync with SweepingRail.makePieces. Sample global pixel cent
 including a half block of overhang on each edge. Exactly one cell owns a given angle.
 The timber below and metal above meet the next model even across a chunk boundary.
 """
+from asset_png import save_rgba
 import json
 import math
 from PIL import Image
@@ -102,7 +103,7 @@ def generate(write,assets,data):
         elements=[]
         for j,(layer,img) in enumerate(zip(("ties","steel"),paint(piece),strict=True)):
             tex=key+"_"+layer
-            img.save(art/(tex+".png"))
+            save_rgba(img, art/(tex+".png"))
             textures[layer]=f"{MOD}:block/railway/{tex}"
             height=.6 if j==0 else 1
             elements.append({"from":[-8,height-.05,-8],"to":[24,height,24],
@@ -112,7 +113,7 @@ def generate(write,assets,data):
         for turns,face in enumerate(("north","east","south","west")):
             variants[f"piece={i},facing={face}"]={"model":f"{MOD}:block/{key}","y":90*turns}
     write(assets/"blockstates/sweeping_rail.json",{"variants":variants})
-    tool().save(assets/"textures/item/rail_bender.png")
+    save_rgba(tool(), assets/"textures/item/rail_bender.png")
     write(assets/"models/item/rail_bender.json",{"parent":"minecraft:item/generated","textures":{"layer0":"jugcraft:item/rail_bender"}})
     write(assets/"items/rail_bender.json",{"model":{"type":"minecraft:model","model":"jugcraft:item/rail_bender"}})
     write(data/"recipe/rail_bender.json",{"fabric:load_conditions":[{"condition":"jugcraft:feature_enabled","feature":"machines"}],"type":"minecraft:crafting_shaped","category":"equipment","pattern":[" CI","CI ","  S"],

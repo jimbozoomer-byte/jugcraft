@@ -152,12 +152,18 @@ def write(p,v):
     p.parent.mkdir(parents=True,exist_ok=True)
     p.write_text(json.dumps(v,ensure_ascii=False,indent=2)+"\n",encoding="utf8",newline="\n")
 
-def generate():
+def add_profession(writer, text):
     data=ROOT/"data"
     tags=data/"minecraft/tags/point_of_interest_type/acquirable_job_site.json"
     t=json.loads(tags.read_bytes()) if tags.exists() else {"replace":False,"values":[]}
     if "jugcraft:astrologer" not in t["values"]:t["values"].append("jugcraft:astrologer")
-    write(tags,t)
+    writer(tags,t)
+    text.update({"oriel.jugcraft."+k:v for k,v in TEXT.items()})
+    text["entity.minecraft.villager.jugcraft.astrologer"]="Astrologer"
+    text["item.jugcraft.night_letter"]="Night Letter"
+
+def generate():
+    data=ROOT/"data"
     def stack(k,n):return {"id":k if ":" in k else "minecraft:"+k,"count":n}
     for level,trades in enumerate(TRADES,1):
         refs=[]
@@ -171,9 +177,7 @@ def generate():
         write(data/"jugcraft/trade_set"/(k+".json"),dict(amount=2,trades="#jugcraft:"+k,random_sequence="jugcraft:trade_set/"+k))
     lang=ASSETS/"lang/en_us.json"
     text=json.loads(lang.read_bytes())
-    text.update({"oriel.jugcraft."+k:v for k,v in TEXT.items()})
-    text["entity.minecraft.villager.jugcraft.astrologer"]="Astrologer"
-    text["item.jugcraft.night_letter"]="Night Letter"
+    add_profession(write, text)
     write(lang,text)
     write(ASSETS/"items/night_letter.json",dict(model=dict(type="minecraft:model",model="jugcraft:item/night_letter")))
     write(ASSETS/"models/item/night_letter.json",dict(parent="minecraft:item/generated",textures=dict(layer0="jugcraft:item/night_letter")))

@@ -1347,10 +1347,11 @@ def build():
     # Keep every registered industrial form discoverable, including later chemistry/farm additions.
     # Existing authored pages keep their positions; only missing station pages are appended.
     import industrial_forms
-    covered = {page.get("icon") for chapter in chapters for page in chapter["pages"]}
+    # A tutorial can borrow a machine icon without explaining its construction.
+    covered = {(page.get("icon"), page["title"]) for chapter in chapters for page in chapter["pages"]}
     chemistry = next(chapter for chapter in chapters if chapter["title"] == "Chemistry")
     for form in industrial_forms.FORMS:
-        if f"{MOD}:{form}" not in covered:
+        if (f"{MOD}:{form}", industrial_forms.FORMS[form]["display"]) not in covered:
             chemistry["pages"].append(form_page(form))
     chemistry["pages"].append({"title": "Four shared process machines", "icon": "jugcraft:brine_concentrator", "text": [
         "Build a Concentrator for seawater or acid; a Gas Scrubber for synthesis gas, biogas or fermentation gas; a Filter Press for aluminate or digestate; and an Industrial Oven for drying, calcination or PTFE sintering. Each handles multiple resources without a separate named machine for every output.",

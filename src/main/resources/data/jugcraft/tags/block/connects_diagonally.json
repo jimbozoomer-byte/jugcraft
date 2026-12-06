@@ -528,12 +528,6 @@
     "jugcraft:chocolate_shop_milk_wall",
     "jugcraft:chocolate_shop_dark_wall",
     "jugcraft:chocolate_shop_white_wall",
-    "jugcraft:starfall_glass_glacier_pane",
-    "jugcraft:starfall_glass_rose_pane",
-    "jugcraft:starfall_glass_violet_pane",
-    "jugcraft:starfall_glass_honey_pane",
-    "jugcraft:starfall_glass_aurora_pane",
-    "jugcraft:starfall_glass_pearl_pane",
     "jugcraft:citadel_ashlar_wall",
     "jugcraft:citadel_honey_wall",
     "jugcraft:citadel_basalt_wall",
@@ -557,6 +551,12 @@
     "jugcraft:millworks_siding_wall",
     "jugcraft:millworks_oxide_wall",
     "jugcraft:patternshop_firebrick_wall",
-    "jugcraft:patternshop_engineer_wall"
+    "jugcraft:patternshop_engineer_wall",
+    "jugcraft:starfall_glass_glacier_pane",
+    "jugcraft:starfall_glass_rose_pane",
+    "jugcraft:starfall_glass_violet_pane",
+    "jugcraft:starfall_glass_honey_pane",
+    "jugcraft:starfall_glass_aurora_pane",
+    "jugcraft:starfall_glass_pearl_pane"
   ]
 }

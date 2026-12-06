@@ -1,4 +1,5 @@
 """The mount of Blackpine Hall. Original model, star map coat, embroidered tack and gait."""
+from asset_png import save_rgba
 import math
 from random import Random
 
@@ -195,4 +196,4 @@ def generate(write,assets,data,lang):
     write(assets/f"geckolib/animations/entity/menagerie/{ID}.animation.json",clips())
     path=assets/f"textures/{SKIN}.png"
     path.parent.mkdir(parents=True,exist_ok=True)
-    atlas().save(path)
+    save_rgba(atlas(), path)

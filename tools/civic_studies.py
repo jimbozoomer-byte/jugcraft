@@ -1,4 +1,5 @@
 """Market study collections. Each book and its matching tabletop models opens a practical lesson."""
+from asset_png import save_rgba
 import json
 from functools import partial
 from PIL import Image
@@ -27,7 +28,7 @@ def palette(assets):
                 grain=((x//4+y*3)%9==0) if key in ("oak","walnut") else False
                 f=-.46 if grain else r.choice([-.26,-.15,0,0,.09,.27])
                 im.putpixel((x,y),tuple(round(v+abs(f)*(w-v)) for v,w in zip(m,a if f<0 else t)))
-        im.save(assets/f"textures/block/market_study_{key}.png",optimize=True)
+        save_rgba(im, assets/f"textures/block/market_study_{key}.png")
 
 
 def plinth(w=13,d=10,trim="gold"):

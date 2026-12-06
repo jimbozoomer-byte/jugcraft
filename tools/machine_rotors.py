@@ -22,6 +22,11 @@ import math
 GAP = 0.1
 
 
+def _coordinate(value):
+    # Discard platform noise before rounding vertices on a four-place midpoint.
+    return round(round(value, 10), 4)
+
+
 def _cross(a, b):
     return (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
 
@@ -44,7 +49,7 @@ def quad(points, uvs, texture, normal):
         if not (-1e-6 <= u <= 1 + 1e-6 and -1e-6 <= v <= 1 + 1e-6):
             raise ValueError(f"rotor quad UV {u}, {v} is outside the texture ({texture})")
     return {"texture": texture, "normal": [round(c, 4) for c in normal],
-            "vertices": [[round(x, 4), round(y, 4), round(z, 4), round(min(1.0, max(0.0, u)), 5), round(min(1.0, max(0.0, v)), 5)]
+            "vertices": [[_coordinate(x), _coordinate(y), _coordinate(z), round(min(1.0, max(0.0, u)), 5), round(min(1.0, max(0.0, v)), 5)]
                          for (x, y, z), (u, v) in pts]}
 
 
@@ -172,7 +177,7 @@ def turned(quads, axis, degrees, origin):
         verts = [rot(v[:3], origin) + v[3:] for v in q["vertices"]]
         normal = rot(q["normal"], (0, 0, 0))
         result.append({"texture": q["texture"], "normal": [round(v, 4) for v in normal],
-                       "vertices": [[round(v[0], 4), round(v[1], 4), round(v[2], 4), v[3], v[4]] for v in verts]})
+                       "vertices": [[_coordinate(v[0]), _coordinate(v[1]), _coordinate(v[2]), v[3], v[4]] for v in verts]})
     return result
 
 

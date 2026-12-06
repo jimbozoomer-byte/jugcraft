@@ -2240,6 +2240,36 @@
     },
     {
       "type": "minecraft:single",
+      "resource": "jugcraft:item/jimtafacts/crops/coffee_mug",
+      "sprite": "jugcraft:block/food_serving_material/jugcraft/jimta_coffee_mug"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "jugcraft:item/jimtafacts/crops/dark_coffee_mug",
+      "sprite": "jugcraft:block/food_serving_material/jugcraft/jimta_dark_coffee_mug"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "jugcraft:item/jimtafacts/crops/iced_coffee_mug",
+      "sprite": "jugcraft:block/food_serving_material/jugcraft/jimta_iced_coffee_mug"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "jugcraft:item/jimtafacts/crops/beer_mug",
+      "sprite": "jugcraft:block/food_serving_material/jugcraft/jimta_beer_mug"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "jugcraft:item/jimtafacts/crops/empty_mug",
+      "sprite": "jugcraft:block/food_serving_material/jugcraft/jimta_empty_mug"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "jugcraft:newest/jugtania/item/mana_cookie",
+      "sprite": "jugcraft:block/food_serving_material/jugcraft/jugtania_mana_cookie"
+    },
+    {
+      "type": "minecraft:single",
       "resource": "minecraft:entity/chest/normal"
     },
     {
@@ -37173,36 +37203,6 @@
     {
       "type": "minecraft:single",
       "resource": "jugcraft:newest/supps/block/lumisene/lumisene"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "jugcraft:item/jimtafacts/crops/coffee_mug",
-      "sprite": "jugcraft:block/food_serving_material/jugcraft/jimta_coffee_mug"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "jugcraft:item/jimtafacts/crops/dark_coffee_mug",
-      "sprite": "jugcraft:block/food_serving_material/jugcraft/jimta_dark_coffee_mug"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "jugcraft:item/jimtafacts/crops/iced_coffee_mug",
-      "sprite": "jugcraft:block/food_serving_material/jugcraft/jimta_iced_coffee_mug"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "jugcraft:item/jimtafacts/crops/beer_mug",
-      "sprite": "jugcraft:block/food_serving_material/jugcraft/jimta_beer_mug"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "jugcraft:item/jimtafacts/crops/empty_mug",
-      "sprite": "jugcraft:block/food_serving_material/jugcraft/jimta_empty_mug"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "jugcraft:newest/jugtania/item/mana_cookie",
-      "sprite": "jugcraft:block/food_serving_material/jugcraft/jugtania_mana_cookie"
     }
   ]
 }

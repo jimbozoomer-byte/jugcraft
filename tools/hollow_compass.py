@@ -1,4 +1,5 @@
 """The red needle follows the vanilla lodestone angle. Frame 16 points straight ahead."""
+from asset_png import save_rgba
 from math import sin,cos,tau
 from PIL import Image,ImageDraw
 
@@ -33,7 +34,7 @@ def dial(index):
 def generate(write,assets,key):
     def frame(i):
         name=key if i is None else key+"_"+str(i).zfill(2)
-        dial(i).save(assets/f"textures/item/{name}.png")
+        save_rgba(dial(i), assets/f"textures/item/{name}.png")
         model="jugcraft:item/"+name
         write(assets/f"models/item/{name}.json",{"parent":"minecraft:item/generated","textures":{"layer0":model}})
         return {"type":"minecraft:model","model":model}

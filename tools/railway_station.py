@@ -1,4 +1,5 @@
 """Original green enamel and brass railway kit. Models face north. Text is lettered on the pixel grid."""
+from asset_png import save_rgba
 import math
 from PIL import Image,ImageDraw
 from home_art import box, panel, paint, color, noise
@@ -383,7 +384,7 @@ def generate(write,assets,data):
     art.mkdir(parents=True,exist_ok=True)
     for name,img in textures().items():
         if img.width!=img.height:img=img.resize((64,64),Image.Resampling.NEAREST)
-        img.save(art/(name+".png"))
+        save_rgba(img, art/(name+".png"))
     import transport_sets
     transport_sets.generate(write,assets,data,LIST,"railway_","railway",variants)
 

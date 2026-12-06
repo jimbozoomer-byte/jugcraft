@@ -51,16 +51,16 @@
     "jugcraft:twigworks_red_silt_shingle_stairs",
     "jugcraft:twigworks_black_silt_shingle_stairs",
     "jugcraft:chocolate_roof_stairs",
-    {
-      "id": "jugcraft:cottage_cranberry_stairs",
-      "required": false
-    },
     "jugcraft:bluebell_porcelain_stairs",
     "jugcraft:bluebell_boards_stairs",
     "jugcraft:bluebell_shingles_stairs",
     "jugcraft:chocolate_shop_milk_stairs",
     "jugcraft:chocolate_shop_dark_stairs",
     "jugcraft:chocolate_shop_white_stairs",
+    {
+      "id": "jugcraft:cottage_cranberry_stairs",
+      "required": false
+    },
     "jugcraft:citadel_ashlar_stairs",
     "jugcraft:citadel_honey_stairs",
     "jugcraft:citadel_basalt_stairs",

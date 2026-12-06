@@ -1,4 +1,5 @@
 """Numbered racing skiffs. All geometry, number plates and paint are generated together."""
+from asset_png import save_rgba
 import json
 import random
 
@@ -166,9 +167,9 @@ def generate(write,assets,data):
         write(assets/f"geckolib/models/entity/{key}.geo.json",geo)
         write(assets/f"geckolib/animations/entity/{key}.animation.json",{"format_version":"1.8.0",
             "animations":{"rest":{"loop":True,"animation_length":1,"bones":{"root":{"position":[0,0,0]}}}}})
-        hull.atlas.save(assets/f"textures/entity/{key}.png",optimize=True)
+        save_rgba(hull.atlas, assets/f"textures/entity/{key}.png")
         image=geo_preview.render(geo,hull.atlas.convert("RGBA"),yaw=-48,pitch=21,size=(460,340),scale=140,centre=(0,.46,0))
-        inventory_sprite(image).save(assets/f"textures/item/{key}.png",optimize=True)
+        save_rgba(inventory_sprite(image), assets/f"textures/item/{key}.png")
         write(assets/f"models/item/{key}.json",dict(parent="minecraft:item/generated",textures={"layer0":"jugcraft:item/"+key}))
         write(assets/f"items/{key}.json",{"model":{"type":"minecraft:model","model":"jugcraft:item/"+key}})
         title=f"{name} Ice Racing Boat ({cc} cc)"

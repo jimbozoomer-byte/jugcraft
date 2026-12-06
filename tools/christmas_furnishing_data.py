@@ -27,6 +27,12 @@ DESIGNS = {
 SQUARE = ("starlight_parcel_fir", "gingerbread_bench", "top_hat_snowman", "candy_cane_hedgerow", "lantern_hedge_post")
 
 
+UNIFORM_TOOLTIPS = {
+    "tooltip.jugcraft.nutcracker.dress": "Use on an Iron Golem to dress it as a giant soldier.",
+    "tooltip.jugcraft.nutcracker.remove": "Crouch and use shears to take the uniform back."
+}
+
+
 def generate():
     names = {}
     for name,(display,pattern,ingredients,count) in DESIGNS.items():
@@ -63,10 +69,7 @@ def generate():
             write(ASSETS/f"items/{name}.json",{"model":{"type":"minecraft:model","model":"jugcraft:item/"+name}})
         names["block.jugcraft."+name] = display
 
-    names.update({
-        "tooltip.jugcraft.nutcracker.dress": "Use on an Iron Golem to dress it as a giant soldier.",
-        "tooltip.jugcraft.nutcracker.remove": "Crouch and use shears to take the uniform back."
-    })
+    names.update(UNIFORM_TOOLTIPS)
     path = ASSETS/"lang/en_us.json"
     # Insert only the new keys, preserving the formatting and ordering of unrelated translations.
     content = path.read_text(encoding="utf8")

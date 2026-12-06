@@ -1,4 +1,5 @@
 """Krampus Hollow catalog, craft access, exploration and encounter rewards."""
+from asset_png import save_rgba
 import json
 import krampus_art as art
 import krampus_court as court
@@ -111,7 +112,7 @@ def generate(write,assets,data):
         model="jugcraft:"+kind+"/"+key
         write(assets/f"items/{key}.json",{"model":{"type":"minecraft:model","model":model}})
         if block:
-            art.tile(k).save(assets/f"textures/block/{key}.png")
+            save_rgba(art.tile(k), assets/f"textures/block/{key}.png")
             write(assets/f"models/block/{key}.json",{"parent":"minecraft:block/cube_all","textures":{"all":model}})
             write(assets/f"blockstates/{key}.json",{"variants":{"":{"model":model}}})
             write(data/f"loot_table/blocks/{key}.json",{"type":"minecraft:block",
@@ -123,7 +124,7 @@ def generate(write,assets,data):
         elif k=="long_night_crown":
             write(assets/f"models/item/{key}.json",crown())
         else:
-            art.icon(k).save(assets/f"textures/item/{key}.png")
+            save_rgba(art.icon(k), assets/f"textures/item/{key}.png")
             write(assets/f"models/item/{key}.json",{"parent":"minecraft:item/generated","textures":{"layer0":model}})
     for tool,values in tools.items():
         tag=data.parent/f"minecraft/tags/block/mineable/{tool}.json"
@@ -157,11 +158,11 @@ def generate(write,assets,data):
         else:loot.append(pool("!black_mark"))
         model,atlas=court.figure(name)
         write(assets/f"wildlife_models/{name}.json",model)
-        atlas.save(assets/f"textures/entity/{name}.png",optimize=True)
+        save_rgba(atlas, assets/f"textures/entity/{name}.png")
         if name in ("cinder_elf","bell_thief"):
             lang["crew.jugcraft.captain"]="%s Captain"
             for crew,spec in bands.CREWS.items():
-                bands.dress(model,atlas,crew,name=="bell_thief").save(assets/f"textures/entity/{name}_{crew}.png",optimize=True)
+                save_rgba(bands.dress(model,atlas,crew,name=="bell_thief"), assets/f"textures/entity/{name}_{crew}.png")
                 lang["crew.jugcraft."+crew]=spec[0]
                 lang["hint.jugcraft.krampus."+crew+"_colors"]="Defeat the captain of the "+spec[0]+". The bell grants "+spec[5]+" to nearby members."
         lang["entity.jugcraft."+name]=title
@@ -173,7 +174,7 @@ def generate(write,assets,data):
     for name,h in reg.HOUSES.items():
         model,atlas=hollow_lords.figure(h.lord)
         write(assets/f"wildlife_models/{h.lord}.json",model)
-        atlas.save(assets/f"textures/entity/{h.lord}.png",optimize=True)
+        save_rgba(atlas, assets/f"textures/entity/{h.lord}.png")
         lang["entity.jugcraft."+h.lord]=h.title_lord
         write(data/f"loot_table/entities/{h.lord}.json",{"type":"minecraft:entity","pools":[
             pool("!"+h.token),pool("!"+h.effigy),pool("!black_mark 6"),pool("diamond 4"),

@@ -72,16 +72,16 @@
     "jugcraft:twigworks_red_silt_shingle_slab",
     "jugcraft:twigworks_black_silt_shingle_slab",
     "jugcraft:chocolate_roof_slab",
-    {
-      "id": "jugcraft:cottage_cranberry_slab",
-      "required": false
-    },
     "jugcraft:bluebell_porcelain_slab",
     "jugcraft:bluebell_boards_slab",
     "jugcraft:bluebell_shingles_slab",
     "jugcraft:chocolate_shop_milk_slab",
     "jugcraft:chocolate_shop_dark_slab",
     "jugcraft:chocolate_shop_white_slab",
+    {
+      "id": "jugcraft:cottage_cranberry_slab",
+      "required": false
+    },
     "jugcraft:citadel_ashlar_slab",
     "jugcraft:citadel_honey_slab",
     "jugcraft:citadel_basalt_slab",

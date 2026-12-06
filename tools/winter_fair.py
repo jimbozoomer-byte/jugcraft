@@ -1,4 +1,5 @@
 """Winter County Fair. Original north-facing joinery, felt animals and woven pictures in model pixels."""
+from asset_png import save_rgba
 import json
 from home_art import model, box, noise, paint, color, palette, panel, octagon, stamp
 from blush_art import bar as b, disk
@@ -486,7 +487,7 @@ def bounds(parts):
 def generate(write,assets,data):
     dest=assets/"textures/block/home"
     dest.mkdir(parents=True,exist_ok=True)
-    for name,image in textures().items():image.save(dest/(name+".png"))
+    for name,image in textures().items(): save_rgba(image, dest/(name+".png"))
     lang_path=assets/"lang/en_us.json"
     lang=json.loads(lang_path.read_bytes())
     tags={}

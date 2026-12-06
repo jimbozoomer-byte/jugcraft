@@ -1,4 +1,5 @@
 """Shared survival, block, collision and guide output for architectural sets."""
+from asset_png import save_rgba
 from dataclasses import dataclass
 from collections import defaultdict
 import json
@@ -84,7 +85,7 @@ def generate(write,assets,data):
             mat="metal" if style in ("steel","rib","tread") else "stone"
             tex="jugcraft:block/home/"+name
             img=kit.surface(k,col,style) if style in kit.CUSTOM else masonry(name,col,style)
-            img.save(art/(name+".png"))
+            save_rgba(img, art/(name+".png"))
             base=mdl(name,dict(parent="minecraft:block/cube_all",textures={"all":tex}))
             register(name,title,mat,"cube",{"variants":{"":{"model":base}}})
             craft(name,inputs,4)
@@ -119,7 +120,7 @@ def generate(write,assets,data):
                 recipe(key,item,dict(type="minecraft:crafting_shaped",category="building",pattern=pattern,key={"X":item}),n)
                 recipe(key,item,dict(type="minecraft:stonecutting",ingredient=item),2 if form=="slab" else 1,"_cut")
         for tex,img in kit.textures().items():
-            img.save(art/(tex+".png"))
+            save_rgba(img, art/(tex+".png"))
         for p in kit.pieces():
             name=pre+p.key
             def save(suf,parts):

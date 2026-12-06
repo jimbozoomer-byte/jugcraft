@@ -1,4 +1,5 @@
 """The four lost carols and their combined finale. Original miniatures in sixteenths."""
+from asset_png import save_rgba
 from PIL import Image
 from blush_art import bar as b, disk
 from hollow_treasury import base
@@ -98,7 +99,7 @@ def glass(assets):
                 if band=="top" and ((x==rim+4 and 3<y<23) or y==0):col=(203,249,255,255)
                 if band=="foot" and (y>=30 or (x,y) in ((22,6),(7,4),(12,10))):col=(176,224,245,255)
                 if col:im.putpixel((x,y),col)
-        im.save(assets/f"textures/block/hollow/crystal_{band}.png",optimize=True)
+        save_rgba(im, assets/f"textures/block/hollow/crystal_{band}.png")
 
 
 def shell():

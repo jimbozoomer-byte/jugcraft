@@ -1,4 +1,5 @@
 """Falling Stars. Original miniature mineral specimens, painted night skies and observatory architecture."""
+from asset_png import save_rgba
 import json, math, random
 from PIL import Image, ImageDraw
 from home_art import box, color, model, noise, paint, panel
@@ -518,8 +519,8 @@ def generate(write,assets,data):
     art.mkdir(parents=True,exist_ok=True)
     gallery=assets/"textures/gui/starfall"
     gallery.mkdir(parents=True,exist_ok=True)
-    for k,img in textures().items():img.save(art/(k+".png"))
-    for i,k in enumerate(KEYS):vista(i).save(gallery/(k+".png"))
+    for k,img in textures().items(): save_rgba(img, art/(k+".png"))
+    for i,k in enumerate(KEYS): save_rgba(vista(i), gallery/(k+".png"))
     lang_path=assets/"lang/en_us.json"
     lang=json.loads(lang_path.read_bytes())
     defs=[]

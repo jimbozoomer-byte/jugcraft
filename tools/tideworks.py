@@ -1,4 +1,5 @@
 """Tideworks. Original harbor joinery and hand-charted instrument faces. Coordinates face north."""
+from asset_png import save_rgba
 import math
 from PIL import Image, ImageDraw
 from home_art import box, color, model, noise, paint, panel, stamp
@@ -471,7 +472,7 @@ def chapter():
 def generate(write,assets,data):
     art=assets/"textures/block/home"
     art.mkdir(parents=True,exist_ok=True)
-    for name,img in textures().items():img.save(art/(name+".png"))
+    for name,img in textures().items(): save_rgba(img, art/(name+".png"))
     write(art/"tide_turning.png.mcmeta",{"animation":{"frametime":3}})
     import transport_sets
     transport_sets.generate(write,assets,data,LIST,"tidal_","tideworks",variants)

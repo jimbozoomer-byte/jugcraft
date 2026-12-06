@@ -313,6 +313,15 @@ def replace_selected_rows(existing, generated, key, selected):
     return result
 
 
+def serving_names(lang, rows, only=None):
+    for row in rows:
+        if only is not None and row["id"] not in only:
+            continue
+        ns, n = row["id"].split(":")
+        name = lang.get("item." + ns + "." + n, lang.get("block." + ns + "." + n, n.replace("_", " ").title()))
+        lang["block.jugcraft.food_serving." + ns + "." + n] = "Placed " + name
+
+
 def generate(writer=None, only=None):
     emit = writer or write
     catalog = ROOT / "tools/food_servings_catalog.json"
@@ -458,12 +467,7 @@ def generate(writer=None, only=None):
     emit(manifest_path, manifest)
     langpath = RES / "assets/jugcraft/lang/en_us.json"
     lang = json.loads(langpath.read_text(encoding="utf-8"))
-    for row in rows:
-        if only is not None and row["id"] not in only:
-            continue
-        ns, n = row["id"].split(":")
-        name = lang.get("item." + ns + "." + n, lang.get("block." + ns + "." + n, n.replace("_", " ").title()))
-        lang["block.jugcraft.food_serving." + ns + "." + n] = "Placed " + name
+    serving_names(lang, rows, only)
     emit(langpath, lang)
     emit(atlaspath, atlas)
     print(len(rows), "servings", counts, "native", sum(r["native_geometry"] for r in rows))
