@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "AAA",
+    "NKN",
+    "GMG"
+  ],
+  "key": {
+    "A": "minecraft:acacia_planks",
+    "N": "minecraft:iron_nugget",
+    "K": "minecraft:barrel",
+    "G": "minecraft:green_dye",
+    "M": "minecraft:lime_dye"
+  },
+  "result": {
+    "id": "jugcraft:cider_drawers",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

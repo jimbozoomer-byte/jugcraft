@@ -1,0 +1,214 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "jugcraft:block/sealed_willow",
+    "wood": "jugcraft:block/sealed_willow",
+    "mail": "jugcraft:block/willow_landing_delivered"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        2
+      ],
+      "to": [
+        15,
+        10,
+        14
+      ],
+      "faces": {
+        "up": {
+          "texture": "#wood",
+          "uv": [
+            0,
+            0,
+            14,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#wood",
+          "uv": [
+            0,
+            0,
+            14,
+            12
+          ]
+        },
+        "north": {
+          "texture": "#mail",
+          "uv": [
+            0,
+            0,
+            14,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#mail",
+          "uv": [
+            0,
+            0,
+            14,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#mail",
+          "uv": [
+            0,
+            0,
+            12,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#mail",
+          "uv": [
+            0,
+            0,
+            12,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        10,
+        4
+      ],
+      "to": [
+        12,
+        11,
+        12
+      ],
+      "faces": {
+        "up": {
+          "texture": "#wood",
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#wood",
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ]
+        },
+        "north": {
+          "texture": "#wood",
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#wood",
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#wood",
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#wood",
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        11,
+        5
+      ],
+      "to": [
+        11,
+        16,
+        11
+      ],
+      "faces": {
+        "up": {
+          "texture": "#mail",
+          "uv": [
+            0,
+            10,
+            6,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#mail",
+          "uv": [
+            0,
+            10,
+            6,
+            16
+          ]
+        },
+        "north": {
+          "texture": "#mail",
+          "uv": [
+            0,
+            10,
+            6,
+            15
+          ]
+        },
+        "south": {
+          "texture": "#mail",
+          "uv": [
+            0,
+            10,
+            6,
+            15
+          ]
+        },
+        "east": {
+          "texture": "#mail",
+          "uv": [
+            0,
+            10,
+            6,
+            15
+          ]
+        },
+        "west": {
+          "texture": "#mail",
+          "uv": [
+            0,
+            10,
+            6,
+            15
+          ]
+        }
+      }
+    }
+  ]
+}

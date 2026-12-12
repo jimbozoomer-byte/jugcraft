@@ -1,14 +1,15 @@
 {
   "replace": false,
   "values": [
-    "jugcraft:field_kitchen",
     "#minecraft:campfires",
+    "jugcraft:ember_bed",
+    "jugcraft:field_kitchen",
+    "jugcraft:kitchen_stove",
+    "jugcraft:milkglass_range",
+    "jugcraft:woodstove",
     "minecraft:fire",
-    "minecraft:soul_fire",
     "minecraft:lava",
     "minecraft:magma_block",
-    "jugcraft:ember_bed",
-    "jugcraft:woodstove",
-    "jugcraft:kitchen_stove"
+    "minecraft:soul_fire"
   ]
 }

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "filled=false": {
+      "model": "jugcraft:block/glazed_watercourse_dry"
+    },
+    "filled=true": {
+      "model": "jugcraft:block/glazed_watercourse_wet"
+    }
+  }
+}

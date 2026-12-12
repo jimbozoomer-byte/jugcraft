@@ -1,0 +1,1030 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bellwater_weave": "jugcraft:block/bellwater_weave",
+    "bellwater_binding": "jugcraft:block/bellwater_binding",
+    "particle": "jugcraft:block/bellwater_weave"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        10,
+        2
+      ],
+      "to": [
+        14,
+        11.25,
+        14
+      ],
+      "faces": {
+        "up": {
+          "texture": "#bellwater_weave",
+          "uv": [
+            1,
+            1,
+            13,
+            13
+          ]
+        },
+        "down": {
+          "texture": "#bellwater_weave",
+          "uv": [
+            1,
+            1,
+            13,
+            13
+          ]
+        },
+        "north": {
+          "texture": "#bellwater_weave",
+          "uv": [
+            1,
+            1,
+            13,
+            2.25
+          ]
+        },
+        "south": {
+          "texture": "#bellwater_weave",
+          "uv": [
+            1,
+            1,
+            13,
+            2.25
+          ]
+        },
+        "east": {
+          "texture": "#bellwater_weave",
+          "uv": [
+            1,
+            1,
+            13,
+            2.25
+          ]
+        },
+        "west": {
+          "texture": "#bellwater_weave",
+          "uv": [
+            1,
+            1,
+            13,
+            2.25
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        10.65,
+        1
+      ],
+      "to": [
+        2,
+        13.5,
+        15
+      ],
+      "faces": {
+        "up": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            0,
+            0,
+            1,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            0,
+            0,
+            1,
+            14
+          ]
+        },
+        "north": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            0,
+            0,
+            1,
+            2.85
+          ]
+        },
+        "south": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            0,
+            0,
+            1,
+            2.85
+          ]
+        },
+        "east": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            0,
+            0,
+            14,
+            2.85
+          ]
+        },
+        "west": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            0,
+            0,
+            14,
+            2.85
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        13.5,
+        4
+      ],
+      "to": [
+        2,
+        14.75,
+        5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            2,
+            0,
+            3,
+            1
+          ]
+        },
+        "down": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            2,
+            0,
+            3,
+            1
+          ]
+        },
+        "north": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            2,
+            0,
+            3,
+            1.25
+          ]
+        },
+        "south": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            2,
+            0,
+            3,
+            1.25
+          ]
+        },
+        "east": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            2,
+            0,
+            3,
+            1.25
+          ]
+        },
+        "west": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            2,
+            0,
+            3,
+            1.25
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        13.5,
+        10
+      ],
+      "to": [
+        2,
+        14.75,
+        11
+      ],
+      "faces": {
+        "up": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            2,
+            0,
+            3,
+            1
+          ]
+        },
+        "down": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            2,
+            0,
+            3,
+            1
+          ]
+        },
+        "north": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            2,
+            0,
+            3,
+            1.25
+          ]
+        },
+        "south": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            2,
+            0,
+            3,
+            1.25
+          ]
+        },
+        "east": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            2,
+            0,
+            3,
+            1.25
+          ]
+        },
+        "west": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            2,
+            0,
+            3,
+            1.25
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        14.75,
+        4
+      ],
+      "to": [
+        2,
+        15.5,
+        11
+      ],
+      "faces": {
+        "up": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            0,
+            0,
+            1,
+            7
+          ]
+        },
+        "down": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            0,
+            0,
+            1,
+            7
+          ]
+        },
+        "north": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            0,
+            0,
+            1,
+            0.75
+          ]
+        },
+        "south": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            0,
+            0,
+            1,
+            0.75
+          ]
+        },
+        "east": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            0,
+            0,
+            7,
+            0.75
+          ]
+        },
+        "west": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            0,
+            0,
+            7,
+            0.75
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        14,
+        10.65,
+        1
+      ],
+      "to": [
+        15,
+        13.5,
+        15
+      ],
+      "faces": {
+        "up": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            0,
+            0,
+            1,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            0,
+            0,
+            1,
+            14
+          ]
+        },
+        "north": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            0,
+            0,
+            1,
+            2.85
+          ]
+        },
+        "south": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            0,
+            0,
+            1,
+            2.85
+          ]
+        },
+        "east": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            0,
+            0,
+            14,
+            2.85
+          ]
+        },
+        "west": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            0,
+            0,
+            14,
+            2.85
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        14,
+        13.5,
+        4
+      ],
+      "to": [
+        15,
+        14.75,
+        5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            2,
+            0,
+            3,
+            1
+          ]
+        },
+        "down": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            2,
+            0,
+            3,
+            1
+          ]
+        },
+        "north": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            2,
+            0,
+            3,
+            1.25
+          ]
+        },
+        "south": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            2,
+            0,
+            3,
+            1.25
+          ]
+        },
+        "east": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            2,
+            0,
+            3,
+            1.25
+          ]
+        },
+        "west": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            2,
+            0,
+            3,
+            1.25
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        14,
+        13.5,
+        10
+      ],
+      "to": [
+        15,
+        14.75,
+        11
+      ],
+      "faces": {
+        "up": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            2,
+            0,
+            3,
+            1
+          ]
+        },
+        "down": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            2,
+            0,
+            3,
+            1
+          ]
+        },
+        "north": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            2,
+            0,
+            3,
+            1.25
+          ]
+        },
+        "south": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            2,
+            0,
+            3,
+            1.25
+          ]
+        },
+        "east": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            2,
+            0,
+            3,
+            1.25
+          ]
+        },
+        "west": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            2,
+            0,
+            3,
+            1.25
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        14,
+        14.75,
+        4
+      ],
+      "to": [
+        15,
+        15.5,
+        11
+      ],
+      "faces": {
+        "up": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            0,
+            0,
+            1,
+            7
+          ]
+        },
+        "down": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            0,
+            0,
+            1,
+            7
+          ]
+        },
+        "north": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            0,
+            0,
+            1,
+            0.75
+          ]
+        },
+        "south": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            0,
+            0,
+            1,
+            0.75
+          ]
+        },
+        "east": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            0,
+            0,
+            7,
+            0.75
+          ]
+        },
+        "west": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            0,
+            0,
+            7,
+            0.75
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        10.65,
+        1
+      ],
+      "to": [
+        14,
+        13.5,
+        2
+      ],
+      "faces": {
+        "up": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            0,
+            0,
+            12,
+            1
+          ]
+        },
+        "down": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            0,
+            0,
+            12,
+            1
+          ]
+        },
+        "north": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            0,
+            0,
+            12,
+            2.85
+          ]
+        },
+        "south": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            0,
+            0,
+            12,
+            2.85
+          ]
+        },
+        "east": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            0,
+            0,
+            1,
+            2.85
+          ]
+        },
+        "west": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            0,
+            0,
+            1,
+            2.85
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        10.65,
+        14
+      ],
+      "to": [
+        14,
+        13.5,
+        15
+      ],
+      "faces": {
+        "up": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            0,
+            0,
+            12,
+            1
+          ]
+        },
+        "down": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            0,
+            0,
+            12,
+            1
+          ]
+        },
+        "north": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            0,
+            0,
+            12,
+            2.85
+          ]
+        },
+        "south": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            0,
+            0,
+            12,
+            2.85
+          ]
+        },
+        "east": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            0,
+            0,
+            1,
+            2.85
+          ]
+        },
+        "west": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            0,
+            0,
+            1,
+            2.85
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        3.5,
+        10,
+        3.5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            4,
+            0,
+            5.5,
+            1.5
+          ]
+        },
+        "down": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            4,
+            0,
+            5.5,
+            1.5
+          ]
+        },
+        "north": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            4,
+            0,
+            5.5,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            4,
+            0,
+            5.5,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            4,
+            0,
+            5.5,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            4,
+            0,
+            5.5,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        0,
+        12.5
+      ],
+      "to": [
+        3.5,
+        10,
+        14.0
+      ],
+      "faces": {
+        "up": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            4,
+            0,
+            5.5,
+            1.5
+          ]
+        },
+        "down": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            4,
+            0,
+            5.5,
+            1.5
+          ]
+        },
+        "north": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            4,
+            0,
+            5.5,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            4,
+            0,
+            5.5,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            4,
+            0,
+            5.5,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            4,
+            0,
+            5.5,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        12.5,
+        0,
+        2
+      ],
+      "to": [
+        14.0,
+        10,
+        3.5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            4,
+            0,
+            5.5,
+            1.5
+          ]
+        },
+        "down": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            4,
+            0,
+            5.5,
+            1.5
+          ]
+        },
+        "north": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            4,
+            0,
+            5.5,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            4,
+            0,
+            5.5,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            4,
+            0,
+            5.5,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            4,
+            0,
+            5.5,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        12.5,
+        0,
+        12.5
+      ],
+      "to": [
+        14.0,
+        10,
+        14.0
+      ],
+      "faces": {
+        "up": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            4,
+            0,
+            5.5,
+            1.5
+          ]
+        },
+        "down": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            4,
+            0,
+            5.5,
+            1.5
+          ]
+        },
+        "north": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            4,
+            0,
+            5.5,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            4,
+            0,
+            5.5,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            4,
+            0,
+            5.5,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#bellwater_binding",
+          "uv": [
+            4,
+            0,
+            5.5,
+            10
+          ]
+        }
+      }
+    }
+  ]
+}

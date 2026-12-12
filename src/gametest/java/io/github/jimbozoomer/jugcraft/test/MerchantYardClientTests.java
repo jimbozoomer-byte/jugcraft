@@ -37,7 +37,7 @@ public final class MerchantYardClientTests implements FabricClientGameTest {
         c.runOnClient(mc->{
             var button=mc.gui.screen().children().stream().filter(Button.class::isInstance).map(Button.class::cast)
                 .filter(b->b.visible && b.active && b.getMessage().getString().startsWith(label)).findFirst().orElseThrow();
-            button.onPress(new MouseButtonInfo(0,0));
+            button.onPress(new MouseButtonInfo(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT,0));
         });
     }
 

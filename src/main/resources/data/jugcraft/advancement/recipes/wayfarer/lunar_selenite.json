@@ -1,0 +1,25 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "sample": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:lunar_selenite"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "jugcraft:choir_fresco",
+      "jugcraft:bellmarket_star_glass",
+      "jugcraft:choir_tide",
+      "jugcraft:choir_star",
+      "jugcraft:choir_crescent",
+      "jugcraft:choir_cantor"
+    ]
+  }
+}

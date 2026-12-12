@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " B ",
+    "DCD",
+    " T "
+  ],
+  "key": {
+    "B": "minecraft:paper",
+    "D": "minecraft:pink_dye",
+    "C": "minecraft:cherry_planks",
+    "T": "minecraft:string"
+  },
+  "result": {
+    "id": "jugcraft:rosebow_letter_o",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " C ",
+    "BFB",
+    "III"
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "B": "minecraft:brick",
+    "F": "minecraft:furnace",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "jugcraft:cider_oven",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

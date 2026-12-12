@@ -18,7 +18,7 @@ public final class CourseClientTests implements FabricClientGameTest {
         c.runOnClient(mc->{
             var button=mc.gui.screen().children().stream().filter(Button.class::isInstance).map(Button.class::cast)
                 .filter(b->b.active && b.getMessage().getString().equals(text)).findFirst().orElseThrow();
-            button.onPress(new MouseButtonInfo(0,0));
+            button.onPress(new MouseButtonInfo(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT,0));
         });
         c.waitTicks(5);
     }

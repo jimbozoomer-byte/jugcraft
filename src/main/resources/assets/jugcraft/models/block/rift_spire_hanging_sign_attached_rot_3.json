@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_attached_hanging_sign_rot_3",
+  "textures": {
+    "all": "jugcraft:block/rift_spire_hanging_sign",
+    "particle": "jugcraft:block/stripped_rift_spire_log"
+  }
+}

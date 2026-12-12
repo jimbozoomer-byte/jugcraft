@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": "jugcraft:milkglass_pear_planks"
+  },
+  "result": {
+    "id": "jugcraft:milkglass_pear_slab",
+    "count": 6
+  }
+}

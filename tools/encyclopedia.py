@@ -199,6 +199,7 @@ DOSSIERS.update({
 
 # What each Jugcraft key does, for the Keys page (key.jugcraft.<name>; every key the client registers).
 KEY_HELP = {
+    "tablet_dissolve": "Dissolve the staged stack in the Transmutation Tablet or Philosopher's Stone",
     "third_person_orbit": "Orbit the third-person camera",
     "chat_animation_settings": "Configure the chat presentation on this computer",
     "owner_zoom_settings": "Configure zoom strength, smoothing and overlays",

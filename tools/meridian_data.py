@@ -7,12 +7,13 @@ import meridian_art as art
 import meridian_elves as elves
 import hour_keepers as keepers
 import hour_glass as glass
+import meridian_workshop as workshop
 
 DEEP = glass.TILES | glass.BOXES | glass.KEYS
 HOURS = dict(
     winding="The gears are turning. Stay by the dial for a few seconds while the hall opens.",
     blocked="The hall could not open safely. You can still use the market and return home.",
-    welcome="The Thirteenth Hour. Walk towards any keeper. Use I, II and III. Sneak and use any key to hear and read the clue. Your progress survives the crossing. /meridian market returns upstairs. /meridian leave goes home.",
+    welcome="The Thirteenth Hour. Walk towards any keeper. Use I, II and III. Sneak and use any key to hear and read the clue. Sneak and use the south dial to meet Iona in the Infinite Workshop. Your progress survives the crossing. /meridian market returns upstairs. /meridian leave goes home.",
     back="Back in the market. Your original return time still applies.",
     court="%s   •   %s", echo="Repeat %s   •   %s of 3",
     mirror="Mirror %s   •   Read backwards and swap I with III   •   %s of 3",
@@ -57,6 +58,7 @@ MESSAGES = dict(crossing="Use in the Overworld during an active Clockwork vision
 
 def textures(assets):
     root=assets/"textures"
+    workshop.textures(assets)
     import hour_sky
     hour_sky.generate(root/"misc/thirteenth")
     save_rgba(art.tower(),root/"block/meridian/tower.png")
@@ -136,6 +138,7 @@ def generate(write,assets,data):
             condition=dict(type="minecraft:all_of",terms=[condition,dict(type="minecraft:match_block",blocks=ident,state={"part":"0"})])
         write(data/f"loot_table/blocks/{name}.json",dict(type="minecraft:block",pools=[dict(rolls=1,
             entries=[dict(type="minecraft:item",name=ident)],condition=condition)]))
+    workshop.generate(write,assets,data,lang,pick)
     write(tag,pick)
     for key,(pattern,keys,unlock) in RECIPES.items():
         keys={k:v if ":" in v else "minecraft:"+v for k,v in keys.items()}

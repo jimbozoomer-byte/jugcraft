@@ -2270,6 +2270,41 @@
     },
     {
       "type": "minecraft:single",
+      "resource": "jugcraft:item/moon_pear",
+      "sprite": "jugcraft:block/food_serving_material/jugcraft/moon_pear"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "jugcraft:item/helix_fig",
+      "sprite": "jugcraft:block/food_serving_material/jugcraft/helix_fig"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "jugcraft:item/glass_fig",
+      "sprite": "jugcraft:block/food_serving_material/jugcraft/glass_fig"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "jugcraft:item/glazier_date_square",
+      "sprite": "jugcraft:block/food_serving_material/jugcraft/glazier_date_square"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "jugcraft:item/tether_root",
+      "sprite": "jugcraft:block/food_serving_material/jugcraft/tether_root"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "jugcraft:item/mica_fan",
+      "sprite": "jugcraft:block/food_serving_material/jugcraft/mica_fan"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "jugcraft:item/orchid_nectar",
+      "sprite": "jugcraft:block/food_serving_material/jugcraft/orchid_nectar"
+    },
+    {
+      "type": "minecraft:single",
       "resource": "minecraft:entity/chest/normal"
     },
     {

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "BB",
+    "BB",
+    "B "
+  ],
+  "key": {
+    "B": "jugcraft:lunar_basalt"
+  },
+  "result": {
+    "id": "jugcraft:cut_lunar_basalt",
+    "count": 4
+  }
+}

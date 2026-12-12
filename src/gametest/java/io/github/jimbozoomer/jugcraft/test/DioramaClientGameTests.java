@@ -12,6 +12,12 @@ import net.minecraft.client.KeyMapping;
 public class DioramaClientGameTests implements FabricClientGameTest {
     @Override
     public void runTest(ClientGameTestContext context) {
+        String phase = System.getenv("JUGCRAFT_MAP_REVIEW");
+        if (phase != null && !phase.isBlank()) {
+            require(FabricLoader.getInstance().isModLoaded("diorama"), "Map review needs the pinned Diorama client mod");
+            DioramaCoverageReview.run(context, phase);
+            return;
+        }
         if (!FabricLoader.getInstance().isModLoaded("diorama")) {
             context.runOnClient(client -> require(Arrays.stream(client.options.keyMappings)
                     .noneMatch(k -> k.getName().startsWith("key.diorama.")), "Absent map must not register controls"));

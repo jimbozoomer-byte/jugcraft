@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "comb=0,facing=north": {
+      "model": "jugcraft:block/silverbee_hive_0"
+    },
+    "comb=0,facing=east": {
+      "model": "jugcraft:block/silverbee_hive_0",
+      "y": 90
+    },
+    "comb=0,facing=south": {
+      "model": "jugcraft:block/silverbee_hive_0",
+      "y": 180
+    },
+    "comb=0,facing=west": {
+      "model": "jugcraft:block/silverbee_hive_0",
+      "y": 270
+    },
+    "comb=1,facing=north": {
+      "model": "jugcraft:block/silverbee_hive_1"
+    },
+    "comb=1,facing=east": {
+      "model": "jugcraft:block/silverbee_hive_1",
+      "y": 90
+    },
+    "comb=1,facing=south": {
+      "model": "jugcraft:block/silverbee_hive_1",
+      "y": 180
+    },
+    "comb=1,facing=west": {
+      "model": "jugcraft:block/silverbee_hive_1",
+      "y": 270
+    },
+    "comb=2,facing=north": {
+      "model": "jugcraft:block/silverbee_hive_2"
+    },
+    "comb=2,facing=east": {
+      "model": "jugcraft:block/silverbee_hive_2",
+      "y": 90
+    },
+    "comb=2,facing=south": {
+      "model": "jugcraft:block/silverbee_hive_2",
+      "y": 180
+    },
+    "comb=2,facing=west": {
+      "model": "jugcraft:block/silverbee_hive_2",
+      "y": 270
+    },
+    "comb=3,facing=north": {
+      "model": "jugcraft:block/silverbee_hive_3"
+    },
+    "comb=3,facing=east": {
+      "model": "jugcraft:block/silverbee_hive_3",
+      "y": 90
+    },
+    "comb=3,facing=south": {
+      "model": "jugcraft:block/silverbee_hive_3",
+      "y": 180
+    },
+    "comb=3,facing=west": {
+      "model": "jugcraft:block/silverbee_hive_3",
+      "y": 270
+    }
+  }
+}

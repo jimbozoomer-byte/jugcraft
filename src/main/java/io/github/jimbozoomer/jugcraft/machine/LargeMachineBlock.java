@@ -128,10 +128,15 @@ public class LargeMachineBlock extends MachineBlock implements WorldlyContainerH
 		Level level = context.getLevel();
 		BlockPos pos = context.getClickedPos();
 		Direction facing = state.getValue(FACING);
-		for (int part = 1; part < footprint(state).size(); part++) {
-			BlockPos partPos = footprint(state).partPos(pos, facing, part);
+		Footprint shape = footprint(state);
+		for (int part = 1; part < shape.size(); part++) {
+			BlockPos partPos = shape.partPos(pos, facing, part);
 			if (level.isOutsideBuildHeight(partPos) || !level.getWorldBorder().isWithinBounds(partPos)
 					|| !level.getBlockState(partPos).canBeReplaced(BlockPlaceContext.at(context, partPos, Direction.UP))) {
+				if (context.getPlayer() instanceof net.minecraft.server.level.ServerPlayer player) {
+					player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("machine.jugcraft.room_needed",
+							getName(), partPos.getX(), partPos.getY(), partPos.getZ()));
+				}
 				return null;
 			}
 		}

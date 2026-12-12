@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RRR",
+    "MMM"
+  ],
+  "key": {
+    "R": "jugcraft:tether_root",
+    "M": "jugcraft:grazer_molt"
+  },
+  "result": {
+    "id": "jugcraft:harbor_sailcloth",
+    "count": 6
+  }
+}

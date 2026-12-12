@@ -142,6 +142,8 @@ public class TownsfolkModel extends HumanoidModel<TownsfolkRenderer.State> {
 	@Override
 	public void setupAnim(TownsfolkRenderer.State state) {
 		super.setupAnim(state);
+        // The shared rig must reset these flags even when two differently dressed citizens alternate.
+        body.visible = leftArm.visible = rightArm.visible = leftLeg.visible = rightLeg.visible = !state.parade;
 		if (guestHead != null) {
 			// The guest a skin belongs to in any outfit (guest_<id> or guest_<id>_<outfit>); none over a player skin.
 			guestHead.setup(state.skin, state.playerSkin != null);

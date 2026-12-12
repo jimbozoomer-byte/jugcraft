@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "jugcraft:mica_fan",
+    "jugcraft:mica_fan",
+    "jugcraft:tether_root",
+    "jugcraft:grazer_molt"
+  ],
+  "result": {
+    "id": "jugcraft:mica_fan_griddle"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "jugcraft:item/warden_pistol",
+  "textures": {
+    "particle": "jugcraft:item/guns/burgundy_brigadier"
+  }
+}

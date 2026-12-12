@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "key=0,lit=false": {
+      "model": "jugcraft:block/orbit_key_0"
+    },
+    "key=0,lit=true": {
+      "model": "jugcraft:block/orbit_key_0_bright"
+    },
+    "key=1,lit=false": {
+      "model": "jugcraft:block/orbit_key_1"
+    },
+    "key=1,lit=true": {
+      "model": "jugcraft:block/orbit_key_1_bright"
+    },
+    "key=2,lit=false": {
+      "model": "jugcraft:block/orbit_key_2"
+    },
+    "key=2,lit=true": {
+      "model": "jugcraft:block/orbit_key_2_bright"
+    }
+  }
+}

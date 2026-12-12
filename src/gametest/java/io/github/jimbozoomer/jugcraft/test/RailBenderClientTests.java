@@ -17,7 +17,7 @@ public class RailBenderClientTests implements FabricClientGameTest {
     private void press(ClientGameTestContext c,String label) {
         c.runOnClient(mc->mc.gui.screen().children().stream().filter(Button.class::isInstance).map(Button.class::cast)
                 .filter(b->b.active&&b.getMessage().getString().equals(label)).findFirst().orElseThrow()
-                .onPress(new MouseButtonInfo(0,0)));
+                .onPress(new MouseButtonInfo(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT,0)));
     }
     private void bed(ServerLevel l) {
         for(int x=-4;x<=22;x++)for(int z=-14;z<=12;z++) {

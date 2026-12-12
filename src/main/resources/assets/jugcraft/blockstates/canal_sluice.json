@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "filled=false": {
+      "model": "jugcraft:block/canal_sluice_dry"
+    },
+    "filled=true": {
+      "model": "jugcraft:block/canal_sluice_wet"
+    }
+  }
+}

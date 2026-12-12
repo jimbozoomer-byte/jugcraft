@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "IFI",
+    "PPP"
+  ],
+  "key": {
+    "S": "jugcraft:lunar_basalt_brick_slab",
+    "I": "minecraft:iron_ingot",
+    "F": "minecraft:furnace",
+    "P": "jugcraft:rift_spire_planks"
+  },
+  "result": {
+    "id": "jugcraft:freight_yard_stove",
+    "count": 1
+  }
+}

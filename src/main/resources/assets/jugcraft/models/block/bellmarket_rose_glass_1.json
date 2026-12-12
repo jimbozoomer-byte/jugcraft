@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "jugcraft:block/bellmarket_rose_glass_1"
+  }
+}

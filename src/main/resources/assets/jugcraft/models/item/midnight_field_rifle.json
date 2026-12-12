@@ -1,0 +1,6 @@
+{
+  "parent": "jugcraft:item/drover_rifle",
+  "textures": {
+    "particle": "jugcraft:item/guns/midnight_field_rifle"
+  }
+}

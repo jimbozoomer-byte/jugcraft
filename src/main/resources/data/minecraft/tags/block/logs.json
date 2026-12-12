@@ -1,12 +1,13 @@
 {
   "replace": false,
   "values": [
-    "jugcraft:tree_fern_trunk",
-    "jugcraft:rubber_log",
-    "jugcraft:banana_stem",
-    "#jugcraft:nouveau_vexing_logs",
+    "#jugcraft:nouveau_blazing_logs",
     "#jugcraft:nouveau_cascading_logs",
     "#jugcraft:nouveau_flourishing_logs",
-    "#jugcraft:nouveau_blazing_logs"
+    "#jugcraft:nouveau_vexing_logs",
+    "jugcraft:banana_stem",
+    "jugcraft:rubber_log",
+    "jugcraft:silverbee_hollow",
+    "jugcraft:tree_fern_trunk"
   ]
 }

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " S ",
+    "TTT",
+    "ALA"
+  ],
+  "key": {
+    "A": "minecraft:glass",
+    "L": "minecraft:lantern",
+    "S": "minecraft:stick",
+    "T": "minecraft:dark_oak_slab"
+  },
+  "result": {
+    "id": "jugcraft:folio_hanging",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

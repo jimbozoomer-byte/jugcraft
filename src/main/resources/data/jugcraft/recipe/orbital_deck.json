@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "HHH",
+    " R "
+  ],
+  "key": {
+    "H": "jugcraft:orbital_hull",
+    "R": "jugcraft:orbital_rib"
+  },
+  "result": {
+    "id": "jugcraft:orbital_deck",
+    "count": 4
+  }
+}

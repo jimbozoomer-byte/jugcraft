@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "AGA",
+    " A "
+  ],
+  "key": {
+    "A": "jugcraft:choir_ashlar",
+    "G": "minecraft:gold_nugget"
+  },
+  "result": {
+    "id": "jugcraft:choir_inlay",
+    "count": 4
+  }
+}

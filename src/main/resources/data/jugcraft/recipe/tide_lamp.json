@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "W",
+    "G",
+    "W"
+  ],
+  "key": {
+    "W": "jugcraft:canal_wave_tile",
+    "G": "minecraft:glowstone"
+  },
+  "result": {
+    "id": "jugcraft:tide_lamp",
+    "count": 2
+  }
+}

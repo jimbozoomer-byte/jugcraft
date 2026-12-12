@@ -85,13 +85,35 @@ class RecoveredWildlifeTests(unittest.TestCase):
     def test_all_part_hierarchies_and_animation_values_are_well_formed(self):
         for path in MODELS.glob('*.json'):
             if path.name == 'bindings.json': continue
-            model = json.loads(path.read_text()); names = {'$mesh'}
+            model = json.loads(path.read_text())
+            names = {'$mesh'}
+            children = set()
+            parents = {bone['parent'] for bone in model['parts']}
             for bone in model['parts']:
-                self.assertIn(bone['parent'], names, path.name)
-                self.assertNotIn(bone['name'], names, path.name)
-                names.add(bone['name'])
-            # The two seasonal figures animate in Java. Their files contain geometry only.
-            if path.stem in ('nutcracker_golem', 'santa_flight'):
+                name, parent = bone['name'], bone['parent']
+                self.assertIn(parent, names, path.name)
+                self.assertNotIn((parent, name), children, path.name)
+                # Java poses look up mirrored leaves under a specific limb.
+                # Parent references and imported animation targets are global.
+                if 'actions' in model or name in parents:
+                    self.assertNotIn(name, names, path.name)
+                children.add((parent, name))
+                names.add(name)
+            # These bespoke rigs animate in Java. Keep the list explicit so a
+            # missing animation table on an imported animal still fails here.
+            if path.stem in {
+                'balloon_sheep', 'bell_moth', 'burrowbee', 'canal_chicken',
+                'canal_chicken_iris', 'crew_snowcat', 'expedition_snowcoach', 'festive_wardrobe',
+                'grim_reaper', 'harbor_salvager', 'hover_freight_cart', 'keeper_of_tides',
+                'lantern_moth', 'lunaryan_charter', 'lunaryan_dairy', 'lunaryan_keeper',
+                'lunaryan_porter', 'lunaryan_rancher', 'lunaryan_shellkeeper', 'lunaryan_tuner',
+                'lunaryan_warden', 'martian_glazier', 'martian_grower', 'martian_pilot',
+                'martian_surveyor', 'mirror_beetle', 'moon_cow', 'nutcracker_golem',
+                'orchid_apothecary', 'parade_resident', 'parade_villager', 'post_saucer',
+                'red_archivist', 'sailback', 'santa_flight', 'silverbee',
+                'starlight_tree_costume', 'stone_grazer', 'studio_tram', 'wayfarer_lander',
+                'willow_post_boat', 'woodland_mechanisms',
+            }:
                 self.assertTrue(model['parts'])
                 self.assertNotIn('actions', model)
                 continue

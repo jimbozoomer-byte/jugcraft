@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "LLL",
+    "LLL"
+  ],
+  "key": {
+    "L": "jugcraft:ashcombe_split_log"
+  },
+  "result": {
+    "id": "jugcraft:ashcombe_stacked_logs",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

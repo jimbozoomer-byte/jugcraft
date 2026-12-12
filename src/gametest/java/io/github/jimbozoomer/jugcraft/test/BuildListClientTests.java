@@ -13,12 +13,12 @@ public final class BuildListClientTests implements FabricClientGameTest {
         c.runOnClient(mc -> mc.gui.screen().children().stream().filter(Button.class::isInstance).map(Button.class::cast)
                 .filter(b -> b.visible && b.active && (text.endsWith(" ") ? b.getMessage().getString().startsWith(text) : b.getMessage().getString().equals(text))).findFirst()
                 .orElseThrow(() -> new AssertionError("Missing button " + text + " on " + mc.gui.screen()))
-                .onPress(new MouseButtonInfo(0, 0)));
+                .onPress(new MouseButtonInfo(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT, 0)));
     }
     private void openFactory(ClientGameTestContext c) {
         c.runOnClient(mc->mc.gui.screen().children().stream().filter(Button.class::isInstance).map(Button.class::cast)
                 .filter(b->b.visible && b.active && b.getMessage().getString().startsWith("Factory"))
-                .findFirst().orElseThrow().onPress(new MouseButtonInfo(0,0)));
+                .findFirst().orElseThrow().onPress(new MouseButtonInfo(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT,0)));
     }
     private void await(ClientGameTestContext c, String text) {
         c.waitFor(mc -> mc.gui.screen().children().stream().anyMatch(w -> w instanceof Button b

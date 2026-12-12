@@ -84,8 +84,22 @@ public final class FiestaWinds {
 	}
 
 	public static Vec3 at(ServerLevel level, double y) {
+        if(level.dimension().equals(io.github.jimbozoomer.jugcraft.space.Spaceflight.VENUS))return cloudCurrent(y);
 		return at(level.getSeed(), level.getSeaLevel(), level.getGameTime(), y, level.isRaining());
 	}
+
+    /** The orchid ports use four stable shipping lanes. The pibal and full-sized envelope sample the same current. */
+    public static Vec3 cloudCurrent(double y) {
+        Vec3 east=new Vec3(.16,0,0), west=new Vec3(-.16,0,0);
+        Vec3 north=new Vec3(0,0,-.13), south=new Vec3(0,0,.13);
+        if(y<158)return east;
+        if(y<164)return east.lerp(west,(y-158)/6);
+        if(y<175)return west;
+        if(y<181)return west.lerp(north,(y-175)/6);
+        if(y<190)return north;
+        if(y<196)return north.lerp(south,(y-190)/6);
+        return south;
+    }
 
 	/** A wind's compass point, as a pilot reads it: where it blows towards. */
 	public static String compass(Vec3 wind) {

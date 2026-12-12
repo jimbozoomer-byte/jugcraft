@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GGG",
+    "GCG",
+    "IDI"
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "C": "jugcraft:silver_clover",
+    "D": "minecraft:dirt",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "jugcraft:silver_clover_bed",
+    "count": 1
+  }
+}

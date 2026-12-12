@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "CC",
+    "PP",
+    "PS"
+  ],
+  "key": {
+    "P": "jugcraft:milkglass_pear_planks",
+    "C": "jugcraft:silver_clover",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "jugcraft:milkglass_pear_chart_table",
+    "count": 1
+  }
+}

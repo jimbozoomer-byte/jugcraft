@@ -1,9 +1,9 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "PPP",
-    " S ",
-    " S "
+    "P  ",
+    "PSS",
+    "P  "
   ],
   "key": {
     "P": "#minecraft:planks",

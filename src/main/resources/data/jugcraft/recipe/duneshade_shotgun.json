@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_transmute",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "guns"
+    }
+  ],
+  "category": "equipment",
+  "input": "jugcraft:impetus_shotgun",
+  "material": "minecraft:yellow_dye",
+  "result": {
+    "id": "jugcraft:duneshade_shotgun"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "quarters=1": {
+      "model": "jugcraft:block/crater_swiss_fondue_1"
+    },
+    "quarters=2": {
+      "model": "jugcraft:block/crater_swiss_fondue_2"
+    },
+    "quarters=3": {
+      "model": "jugcraft:block/crater_swiss_fondue_3"
+    },
+    "quarters=4": {
+      "model": "jugcraft:block/crater_swiss_fondue_4"
+    }
+  }
+}

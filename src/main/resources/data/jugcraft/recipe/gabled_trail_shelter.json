@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " G ",
+    "GPG",
+    "LWL"
+  ],
+  "key": {
+    "P": "minecraft:spruce_planks",
+    "G": "minecraft:green_terracotta",
+    "L": "minecraft:spruce_log",
+    "W": "minecraft:green_wool"
+  },
+  "result": {
+    "id": "jugcraft:gabled_trail_shelter",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

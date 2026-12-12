@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " I ",
+    "ISI",
+    " I "
+  ],
+  "key": {
+    "I": "jugcraft:choir_inlay",
+    "S": "jugcraft:lunar_selenite"
+  },
+  "result": {
+    "id": "jugcraft:choir_fresco",
+    "count": 4
+  }
+}

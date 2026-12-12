@@ -37,7 +37,10 @@ class FoodServingAssets(unittest.TestCase):
   from deepstead_shop_goods import FOODS
   guild={'jugcraft:'+key for key in FOODS}
   self.assertIn("jugcraft:jugtania_mana_cookie",{r["id"] for r in rows})
-  self.assertEqual(len(rows),402+len(guild)+len(INDUSTRIAL_MUGS)+1);self.assertEqual(len({r['id'] for r in rows}),len(rows))
+  harvest={'jugcraft:'+name for name in ('moon_pear','helix_fig','glass_fig','glazier_date_square','tether_root','mica_fan','orchid_nectar')}
+  self.assertTrue(harvest <= set(table_produce.IDS))
+  self.assertTrue(harvest <= {r['id'] for r in rows})
+  self.assertEqual(len(rows),402+len(guild)+len(INDUSTRIAL_MUGS)+1+len(harvest));self.assertEqual(len({r['id'] for r in rows}),len(rows))
   self.assertEqual({r['id'] for r in rows if r['id'] in guild and r.get('native_geometry')},guild)
   self.assertEqual({r['id'] for r in rows},{r['id'] for r in manifest})
   atlas=json.loads((f.RES/'assets/minecraft/atlases/blocks.json').read_text())['sources']

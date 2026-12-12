@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "CC",
+    "CX"
+  ],
+  "key": {
+    "C": "jugcraft:silver_clover",
+    "X": "jugcraft:cream_star"
+  },
+  "result": {
+    "id": "jugcraft:pearl_clover_cloth",
+    "count": 4
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "VGV",
+    " L ",
+    " W "
+  ],
+  "key": {
+    "V": "minecraft:purple_wool",
+    "G": "minecraft:gold_nugget",
+    "L": "minecraft:lantern",
+    "W": "minecraft:dark_oak_planks"
+  },
+  "result": {
+    "id": "jugcraft:nightbloom_lamp",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

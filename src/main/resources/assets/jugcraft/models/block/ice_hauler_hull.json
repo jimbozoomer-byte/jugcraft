@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "jugcraft:block/ice_hauler_hull",
+    "top": "jugcraft:block/ice_hauler_hull_cap",
+    "bottom": "jugcraft:block/ice_hauler_hull_cap"
+  }
+}

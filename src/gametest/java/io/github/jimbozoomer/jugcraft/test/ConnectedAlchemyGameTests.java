@@ -37,7 +37,7 @@ public class ConnectedAlchemyGameTests {
     private static AlchemyMachinesBlockEntity pedestal(GameTestHelper h,ServerPlayer p,String artifact){var pos=new BlockPos(2,3,2);h.setBlock(pos,AlchemyMachines.BLOCKS.get("dark_matter_pedestal"));var be=h.getBlockEntity(pos,AlchemyMachinesBlockEntity.class);be.placedBy(p);be.setEssence(1000);be.setItem(1,item(artifact));return be;}
     private static AlchemicalWorkshopBlockEntity collector(GameTestHelper h,ServerPlayer p){var pos=new BlockPos(2,3,2);h.setBlock(pos,AlchemicalWorkshops.BLOCKS.get("collector_mk3"));h.setBlock(pos.above(),Blocks.STONE);var be=h.getBlockEntity(pos,AlchemicalWorkshopBlockEntity.class);be.placedBy(p);return be;}
     @GameTest(maxTicks=20)public void patternsDissolveLearnAndFormWithoutSample(GameTestHelper h){
-        var p=player(h);var m=new AlchemyPatternMenu(1,p.getInventory(),()->true,ItemStack.EMPTY);m.getSlot(0).set(new ItemStack(Items.OAK_LOG));press(m,p,0);press(m,p,0);
+        var p=player(h);var m=new AlchemyPatternMenu(1,p.getInventory(),()->true,ItemStack.EMPTY);m.getSlot(0).set(new ItemStack(Items.OAK_LOG));press(m,p,0);
         h.assertTrue(AlchemyPatterns.known(p).contains("minecraft:oak_log")&&!m.getSlot(0).hasItem(),"Dissolving consumes the sample and teaches its identity");
         m.getSlot(0).set(ItemStack.EMPTY);long balance=Assaying.balance(p);press(m,p,1);
         h.assertTrue(m.getSlot(1).getItem().is(Items.OAK_LOG)&&Assaying.balance(p)==balance-m.price(),"Known pattern forms without a sample at audited cost");h.succeed();
@@ -60,7 +60,7 @@ public class ConnectedAlchemyGameTests {
     }
     @GameTest(maxTicks=20)public void fullPatternOutputAndLostAccessDoNotSpend(GameTestHelper h){
         var p=player(h);boolean[] access={true};var m=new AlchemyPatternMenu(1,p.getInventory(),()->access[0],ItemStack.EMPTY);
-        m.getSlot(0).set(new ItemStack(Items.OAK_LOG));press(m,p,0);press(m,p,0);m.getSlot(1).set(new ItemStack(Items.OAK_LOG,64));long before=Assaying.balance(p);press(m,p,1);
+        m.getSlot(0).set(new ItemStack(Items.OAK_LOG));press(m,p,0);m.getSlot(1).set(new ItemStack(Items.OAK_LOG,64));long before=Assaying.balance(p);press(m,p,1);
         h.assertTrue(Assaying.balance(p)==before,"Full output refuses payment");access[0]=false;m.getSlot(1).set(ItemStack.EMPTY);h.assertTrue(!press(m,p,1)&&Assaying.balance(p)==before,"Walking away closes authority");h.succeed();
     }
     @GameTest(maxTicks=20)public void carriedStarsPayAndRefundConservatively(GameTestHelper h){

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP",
+    "S S",
+    "PPP"
+  ],
+  "key": {
+    "P": "jugcraft:milkglass_pear_planks",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "jugcraft:pear_ripening_shelf",
+    "count": 3
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " T ",
+    "TPT",
+    " T "
+  ],
+  "key": {
+    "T": "jugcraft:milkglass_tile",
+    "P": "jugcraft:moon_pear"
+  },
+  "result": {
+    "id": "jugcraft:milkglass_calf_tile",
+    "count": 4
+  }
+}

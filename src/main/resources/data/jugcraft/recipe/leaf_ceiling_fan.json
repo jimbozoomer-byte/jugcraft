@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " S ",
+    "GCG",
+    " L "
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "G": "minecraft:moss_carpet",
+    "L": "minecraft:lantern",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "jugcraft:leaf_ceiling_fan",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

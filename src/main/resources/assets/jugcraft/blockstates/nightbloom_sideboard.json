@@ -1,0 +1,268 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "open": "false",
+        "part": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/nightbloom/nightbloom_sideboard_false_0",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "open": "false",
+        "part": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/nightbloom/nightbloom_sideboard_false_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "open": "false",
+        "part": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/nightbloom/nightbloom_sideboard_false_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "open": "false",
+        "part": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/nightbloom/nightbloom_sideboard_false_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "open": "false",
+        "part": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/nightbloom/nightbloom_sideboard_false_1",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "open": "false",
+        "part": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/nightbloom/nightbloom_sideboard_false_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "open": "false",
+        "part": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/nightbloom/nightbloom_sideboard_false_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "open": "false",
+        "part": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/nightbloom/nightbloom_sideboard_false_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "open": "false",
+        "part": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/nightbloom/nightbloom_sideboard_false_2",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "open": "false",
+        "part": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/nightbloom/nightbloom_sideboard_false_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "open": "false",
+        "part": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/nightbloom/nightbloom_sideboard_false_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "open": "false",
+        "part": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/nightbloom/nightbloom_sideboard_false_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "open": "true",
+        "part": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/nightbloom/nightbloom_sideboard_true_0",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "open": "true",
+        "part": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/nightbloom/nightbloom_sideboard_true_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "open": "true",
+        "part": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/nightbloom/nightbloom_sideboard_true_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "open": "true",
+        "part": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/nightbloom/nightbloom_sideboard_true_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "open": "true",
+        "part": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/nightbloom/nightbloom_sideboard_true_1",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "open": "true",
+        "part": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/nightbloom/nightbloom_sideboard_true_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "open": "true",
+        "part": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/nightbloom/nightbloom_sideboard_true_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "open": "true",
+        "part": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/nightbloom/nightbloom_sideboard_true_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "open": "true",
+        "part": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/nightbloom/nightbloom_sideboard_true_2",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "open": "true",
+        "part": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/nightbloom/nightbloom_sideboard_true_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "open": "true",
+        "part": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/nightbloom/nightbloom_sideboard_true_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "open": "true",
+        "part": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/nightbloom/nightbloom_sideboard_true_2",
+        "y": 270
+      }
+    }
+  ]
+}

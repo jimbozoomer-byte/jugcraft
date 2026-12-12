@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "jugcraft:block/expedition_enamel"
+      },
+      {
+        "model": "jugcraft:block/expedition_enamel_1"
+      },
+      {
+        "model": "jugcraft:block/expedition_enamel_2"
+      },
+      {
+        "model": "jugcraft:block/expedition_enamel_3"
+      },
+      {
+        "model": "jugcraft:block/expedition_enamel_4"
+      },
+      {
+        "model": "jugcraft:block/expedition_enamel_5"
+      },
+      {
+        "model": "jugcraft:block/expedition_enamel_6"
+      }
+    ]
+  }
+}

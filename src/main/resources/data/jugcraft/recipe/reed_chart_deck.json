@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "GGG",
+    "GGG"
+  ],
+  "key": {
+    "P": "minecraft:paper",
+    "G": "jugcraft:reed_grain"
+  },
+  "result": {
+    "id": "jugcraft:reed_chart_deck",
+    "count": 1
+  }
+}

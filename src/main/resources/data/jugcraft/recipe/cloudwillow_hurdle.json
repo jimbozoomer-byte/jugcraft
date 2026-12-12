@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DWD",
+    "DWD"
+  ],
+  "key": {
+    "W": "jugcraft:cloudwillow_wicker",
+    "D": "jugcraft:cloudwillow_deck"
+  },
+  "result": {
+    "id": "jugcraft:cloudwillow_hurdle",
+    "count": 3
+  }
+}

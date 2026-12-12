@@ -1,0 +1,1376 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "mica_substrate": "jugcraft:block/mica_substrate",
+    "mica_fan_stem": "jugcraft:block/mica_fan_stem",
+    "mica_fan_cap": "jugcraft:block/mica_fan_cap",
+    "mica_fan_gills": "jugcraft:block/mica_fan_gills",
+    "particle": "jugcraft:block/mica_substrate"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        2.8,
+        15
+      ],
+      "faces": {
+        "up": {
+          "texture": "#mica_substrate",
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ]
+        },
+        "down": {
+          "texture": "#mica_substrate",
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ]
+        },
+        "north": {
+          "texture": "#mica_substrate",
+          "uv": [
+            1,
+            1,
+            15,
+            3.8
+          ]
+        },
+        "south": {
+          "texture": "#mica_substrate",
+          "uv": [
+            1,
+            1,
+            15,
+            3.8
+          ]
+        },
+        "east": {
+          "texture": "#mica_substrate",
+          "uv": [
+            1,
+            1,
+            15,
+            3.8
+          ]
+        },
+        "west": {
+          "texture": "#mica_substrate",
+          "uv": [
+            1,
+            1,
+            15,
+            3.8
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        2.8,
+        3
+      ],
+      "to": [
+        6,
+        3.6,
+        5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#mica_substrate",
+          "uv": [
+            2,
+            3,
+            6,
+            5
+          ]
+        },
+        "down": {
+          "texture": "#mica_substrate",
+          "uv": [
+            2,
+            3,
+            6,
+            5
+          ]
+        },
+        "north": {
+          "texture": "#mica_substrate",
+          "uv": [
+            2,
+            3,
+            6,
+            3.8000000000000003
+          ]
+        },
+        "south": {
+          "texture": "#mica_substrate",
+          "uv": [
+            2,
+            3,
+            6,
+            3.8000000000000003
+          ]
+        },
+        "east": {
+          "texture": "#mica_substrate",
+          "uv": [
+            2,
+            3,
+            4,
+            3.8000000000000003
+          ]
+        },
+        "west": {
+          "texture": "#mica_substrate",
+          "uv": [
+            2,
+            3,
+            4,
+            3.8000000000000003
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        10,
+        2.8,
+        10
+      ],
+      "to": [
+        13,
+        3.6,
+        12
+      ],
+      "faces": {
+        "up": {
+          "texture": "#mica_substrate",
+          "uv": [
+            10,
+            10,
+            13,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#mica_substrate",
+          "uv": [
+            10,
+            10,
+            13,
+            12
+          ]
+        },
+        "north": {
+          "texture": "#mica_substrate",
+          "uv": [
+            10,
+            10,
+            13,
+            10.8
+          ]
+        },
+        "south": {
+          "texture": "#mica_substrate",
+          "uv": [
+            10,
+            10,
+            13,
+            10.8
+          ]
+        },
+        "east": {
+          "texture": "#mica_substrate",
+          "uv": [
+            10,
+            10,
+            12,
+            10.8
+          ]
+        },
+        "west": {
+          "texture": "#mica_substrate",
+          "uv": [
+            10,
+            10,
+            12,
+            10.8
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        2.8,
+        1
+      ],
+      "to": [
+        10,
+        3.6,
+        3
+      ],
+      "faces": {
+        "up": {
+          "texture": "#mica_substrate",
+          "uv": [
+            7,
+            1,
+            10,
+            3
+          ]
+        },
+        "down": {
+          "texture": "#mica_substrate",
+          "uv": [
+            7,
+            1,
+            10,
+            3
+          ]
+        },
+        "north": {
+          "texture": "#mica_substrate",
+          "uv": [
+            7,
+            1,
+            10,
+            1.8000000000000003
+          ]
+        },
+        "south": {
+          "texture": "#mica_substrate",
+          "uv": [
+            7,
+            1,
+            10,
+            1.8000000000000003
+          ]
+        },
+        "east": {
+          "texture": "#mica_substrate",
+          "uv": [
+            7,
+            1,
+            9,
+            1.8000000000000003
+          ]
+        },
+        "west": {
+          "texture": "#mica_substrate",
+          "uv": [
+            7,
+            1,
+            9,
+            1.8000000000000003
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4.5,
+        2.8,
+        7.0
+      ],
+      "to": [
+        6.5,
+        6.8,
+        9.0
+      ],
+      "faces": {
+        "up": {
+          "texture": "#mica_fan_stem",
+          "uv": [
+            5,
+            5,
+            7.0,
+            7.0
+          ]
+        },
+        "down": {
+          "texture": "#mica_fan_stem",
+          "uv": [
+            5,
+            5,
+            7.0,
+            7.0
+          ]
+        },
+        "north": {
+          "texture": "#mica_fan_stem",
+          "uv": [
+            5,
+            5,
+            7.0,
+            9.0
+          ]
+        },
+        "south": {
+          "texture": "#mica_fan_stem",
+          "uv": [
+            5,
+            5,
+            7.0,
+            9.0
+          ]
+        },
+        "east": {
+          "texture": "#mica_fan_stem",
+          "uv": [
+            5,
+            5,
+            7.0,
+            9.0
+          ]
+        },
+        "west": {
+          "texture": "#mica_fan_stem",
+          "uv": [
+            5,
+            5,
+            7.0,
+            9.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4.07,
+        6.3,
+        4.9904
+      ],
+      "to": [
+        6.93,
+        7.3,
+        6.0754
+      ],
+      "faces": {
+        "up": {
+          "texture": "#mica_fan_cap",
+          "uv": [
+            4.57,
+            2,
+            7.43,
+            3.085
+          ]
+        },
+        "down": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            4.57,
+            2,
+            7.43,
+            3.085
+          ]
+        },
+        "north": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            2,
+            5.859999999999999,
+            3.0
+          ]
+        },
+        "south": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            2,
+            5.859999999999999,
+            3.0
+          ]
+        },
+        "east": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            2,
+            4.085,
+            3.0
+          ]
+        },
+        "west": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            2,
+            4.085,
+            3.0
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          5.5,
+          6.8,
+          8
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        2.9975,
+        6.8,
+        6.0354
+      ],
+      "to": [
+        8.0025,
+        7.8,
+        7.1204
+      ],
+      "faces": {
+        "up": {
+          "texture": "#mica_fan_cap",
+          "uv": [
+            3.4975,
+            4,
+            8.5025,
+            5.085
+          ]
+        },
+        "down": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3.4975,
+            4,
+            8.5025,
+            5.085
+          ]
+        },
+        "north": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            4,
+            8.004999999999999,
+            5.0
+          ]
+        },
+        "south": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            4,
+            8.004999999999999,
+            5.0
+          ]
+        },
+        "east": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            4,
+            4.085,
+            5.0
+          ]
+        },
+        "west": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            4,
+            4.085,
+            5.0
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          5.5,
+          6.8,
+          8
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        2.75,
+        7.2,
+        7.0804
+      ],
+      "to": [
+        8.25,
+        8.2,
+        8.165399999999998
+      ],
+      "faces": {
+        "up": {
+          "texture": "#mica_fan_cap",
+          "uv": [
+            3.25,
+            6,
+            8.75,
+            7.084999999999998
+          ]
+        },
+        "down": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3.25,
+            6,
+            8.75,
+            7.084999999999998
+          ]
+        },
+        "north": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            6,
+            8.5,
+            6.999999999999999
+          ]
+        },
+        "south": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            6,
+            8.5,
+            6.999999999999999
+          ]
+        },
+        "east": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            6,
+            4.084999999999998,
+            6.999999999999999
+          ]
+        },
+        "west": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            6,
+            4.084999999999998,
+            6.999999999999999
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          5.5,
+          6.8,
+          8
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        3.52,
+        7.55,
+        8.125399999999999
+      ],
+      "to": [
+        7.48,
+        8.55,
+        9.210399999999998
+      ],
+      "faces": {
+        "up": {
+          "texture": "#mica_fan_cap",
+          "uv": [
+            4.02,
+            8,
+            7.98,
+            9.084999999999999
+          ]
+        },
+        "down": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            4.02,
+            8,
+            7.98,
+            9.084999999999999
+          ]
+        },
+        "north": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            8,
+            6.960000000000001,
+            9.0
+          ]
+        },
+        "south": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            8,
+            6.960000000000001,
+            9.0
+          ]
+        },
+        "east": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            8,
+            4.084999999999999,
+            9.0
+          ]
+        },
+        "west": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            8,
+            4.084999999999999,
+            9.0
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          5.5,
+          6.8,
+          8
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        9.75,
+        2.7,
+        9.25
+      ],
+      "to": [
+        11.25,
+        5.2,
+        10.75
+      ],
+      "faces": {
+        "up": {
+          "texture": "#mica_fan_stem",
+          "uv": [
+            5,
+            5,
+            6.5,
+            6.5
+          ]
+        },
+        "down": {
+          "texture": "#mica_fan_stem",
+          "uv": [
+            5,
+            5,
+            6.5,
+            6.5
+          ]
+        },
+        "north": {
+          "texture": "#mica_fan_stem",
+          "uv": [
+            5,
+            5,
+            6.5,
+            7.4
+          ]
+        },
+        "south": {
+          "texture": "#mica_fan_stem",
+          "uv": [
+            5,
+            5,
+            6.5,
+            7.4
+          ]
+        },
+        "east": {
+          "texture": "#mica_fan_stem",
+          "uv": [
+            5,
+            5,
+            6.5,
+            7.4
+          ]
+        },
+        "west": {
+          "texture": "#mica_fan_stem",
+          "uv": [
+            5,
+            5,
+            6.5,
+            7.4
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        9.486,
+        4.7,
+        7.86592
+      ],
+      "to": [
+        11.514,
+        5.7,
+        8.64692
+      ],
+      "faces": {
+        "up": {
+          "texture": "#mica_fan_cap",
+          "uv": [
+            4.986,
+            2,
+            7.0139999999999985,
+            2.7809999999999997
+          ]
+        },
+        "down": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            4.986,
+            2,
+            7.0139999999999985,
+            2.7809999999999997
+          ]
+        },
+        "north": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            2,
+            5.027999999999999,
+            3.0
+          ]
+        },
+        "south": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            2,
+            5.027999999999999,
+            3.0
+          ]
+        },
+        "east": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            2,
+            3.7809999999999997,
+            3.0
+          ]
+        },
+        "west": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            2,
+            3.7809999999999997,
+            3.0
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          10.5,
+          5.2,
+          10
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "from": [
+        8.7255,
+        5.2,
+        8.60692
+      ],
+      "to": [
+        12.2745,
+        6.2,
+        9.38792
+      ],
+      "faces": {
+        "up": {
+          "texture": "#mica_fan_cap",
+          "uv": [
+            4.2255,
+            4,
+            7.7745,
+            4.780999999999999
+          ]
+        },
+        "down": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            4.2255,
+            4,
+            7.7745,
+            4.780999999999999
+          ]
+        },
+        "north": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            4,
+            6.5489999999999995,
+            5.0
+          ]
+        },
+        "south": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            4,
+            6.5489999999999995,
+            5.0
+          ]
+        },
+        "east": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            4,
+            3.780999999999999,
+            5.0
+          ]
+        },
+        "west": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            4,
+            3.780999999999999,
+            5.0
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          10.5,
+          5.2,
+          10
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "from": [
+        8.55,
+        5.6000000000000005,
+        9.34792
+      ],
+      "to": [
+        12.45,
+        6.6000000000000005,
+        10.128919999999999
+      ],
+      "faces": {
+        "up": {
+          "texture": "#mica_fan_cap",
+          "uv": [
+            4.05,
+            6,
+            7.949999999999998,
+            6.780999999999999
+          ]
+        },
+        "down": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            4.05,
+            6,
+            7.949999999999998,
+            6.780999999999999
+          ]
+        },
+        "north": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            6,
+            6.899999999999999,
+            7.0
+          ]
+        },
+        "south": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            6,
+            6.899999999999999,
+            7.0
+          ]
+        },
+        "east": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            6,
+            3.780999999999999,
+            7.0
+          ]
+        },
+        "west": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            6,
+            3.780999999999999,
+            7.0
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          10.5,
+          5.2,
+          10
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "from": [
+        9.096,
+        5.95,
+        10.08892
+      ],
+      "to": [
+        11.904,
+        6.95,
+        10.869919999999999
+      ],
+      "faces": {
+        "up": {
+          "texture": "#mica_fan_cap",
+          "uv": [
+            4.596,
+            8,
+            7.404,
+            8.780999999999999
+          ]
+        },
+        "down": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            4.596,
+            8,
+            7.404,
+            8.780999999999999
+          ]
+        },
+        "north": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            8,
+            5.808,
+            9.0
+          ]
+        },
+        "south": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            8,
+            5.808,
+            9.0
+          ]
+        },
+        "east": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            8,
+            3.780999999999999,
+            9.0
+          ]
+        },
+        "west": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            8,
+            3.780999999999999,
+            9.0
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          10.5,
+          5.2,
+          10
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "from": [
+        7.75,
+        2.8,
+        3.95
+      ],
+      "to": [
+        9.25,
+        5.2,
+        5.45
+      ],
+      "faces": {
+        "up": {
+          "texture": "#mica_fan_stem",
+          "uv": [
+            5,
+            5,
+            6.5,
+            6.5
+          ]
+        },
+        "down": {
+          "texture": "#mica_fan_stem",
+          "uv": [
+            5,
+            5,
+            6.5,
+            6.5
+          ]
+        },
+        "north": {
+          "texture": "#mica_fan_stem",
+          "uv": [
+            5,
+            5,
+            6.5,
+            7.4
+          ]
+        },
+        "south": {
+          "texture": "#mica_fan_stem",
+          "uv": [
+            5,
+            5,
+            6.5,
+            7.4
+          ]
+        },
+        "east": {
+          "texture": "#mica_fan_stem",
+          "uv": [
+            5,
+            5,
+            6.5,
+            7.4
+          ]
+        },
+        "west": {
+          "texture": "#mica_fan_stem",
+          "uv": [
+            5,
+            5,
+            6.5,
+            7.4
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.668,
+        4.7,
+        2.94896
+      ],
+      "to": [
+        9.332,
+        5.7,
+        3.59696
+      ],
+      "faces": {
+        "up": {
+          "texture": "#mica_fan_cap",
+          "uv": [
+            5.168,
+            2,
+            6.832000000000001,
+            2.648
+          ]
+        },
+        "down": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            5.168,
+            2,
+            6.832000000000001,
+            2.648
+          ]
+        },
+        "north": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            2,
+            4.664000000000001,
+            3.0
+          ]
+        },
+        "south": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            2,
+            4.664000000000001,
+            3.0
+          ]
+        },
+        "east": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            2,
+            3.648,
+            3.0
+          ]
+        },
+        "west": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            2,
+            3.648,
+            3.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.044,
+        5.2,
+        3.55696
+      ],
+      "to": [
+        9.956,
+        6.2,
+        4.204960000000001
+      ],
+      "faces": {
+        "up": {
+          "texture": "#mica_fan_cap",
+          "uv": [
+            4.544,
+            4,
+            7.4559999999999995,
+            4.648000000000001
+          ]
+        },
+        "down": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            4.544,
+            4,
+            7.4559999999999995,
+            4.648000000000001
+          ]
+        },
+        "north": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            4,
+            5.912,
+            5.0
+          ]
+        },
+        "south": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            4,
+            5.912,
+            5.0
+          ]
+        },
+        "east": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            4,
+            3.6480000000000006,
+            5.0
+          ]
+        },
+        "west": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            4,
+            3.6480000000000006,
+            5.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.9,
+        5.6000000000000005,
+        4.164960000000001
+      ],
+      "to": [
+        10.1,
+        6.6000000000000005,
+        4.812960000000001
+      ],
+      "faces": {
+        "up": {
+          "texture": "#mica_fan_cap",
+          "uv": [
+            4.4,
+            6,
+            7.6,
+            6.648000000000001
+          ]
+        },
+        "down": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            4.4,
+            6,
+            7.6,
+            6.648000000000001
+          ]
+        },
+        "north": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            6,
+            6.199999999999999,
+            7.0
+          ]
+        },
+        "south": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            6,
+            6.199999999999999,
+            7.0
+          ]
+        },
+        "east": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            6,
+            3.6480000000000006,
+            7.0
+          ]
+        },
+        "west": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            6,
+            3.6480000000000006,
+            7.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.348,
+        5.95,
+        4.77296
+      ],
+      "to": [
+        9.652,
+        6.95,
+        5.42096
+      ],
+      "faces": {
+        "up": {
+          "texture": "#mica_fan_cap",
+          "uv": [
+            4.848,
+            8,
+            7.151999999999999,
+            8.648
+          ]
+        },
+        "down": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            4.848,
+            8,
+            7.151999999999999,
+            8.648
+          ]
+        },
+        "north": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            8,
+            5.303999999999999,
+            9.0
+          ]
+        },
+        "south": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            8,
+            5.303999999999999,
+            9.0
+          ]
+        },
+        "east": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            8,
+            3.6479999999999997,
+            9.0
+          ]
+        },
+        "west": {
+          "texture": "#mica_fan_gills",
+          "uv": [
+            3,
+            8,
+            3.6479999999999997,
+            9.0
+          ]
+        }
+      }
+    }
+  ]
+}

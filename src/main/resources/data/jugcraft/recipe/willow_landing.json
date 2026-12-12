@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " C ",
+    "WSW",
+    "WWW"
+  ],
+  "key": {
+    "W": "jugcraft:sealed_willow",
+    "C": "jugcraft:chiming_seed",
+    "S": "jugcraft:lunar_selenite"
+  },
+  "result": {
+    "id": "jugcraft:willow_landing",
+    "count": 2
+  }
+}

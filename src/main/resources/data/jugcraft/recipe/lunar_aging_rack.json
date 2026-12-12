@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "I I",
+    "PSP"
+  ],
+  "key": {
+    "P": "minecraft:spruce_planks",
+    "I": "minecraft:iron_ingot",
+    "S": "jugcraft:lunar_selenite"
+  },
+  "result": {
+    "id": "jugcraft:lunar_aging_rack",
+    "count": 1
+  }
+}

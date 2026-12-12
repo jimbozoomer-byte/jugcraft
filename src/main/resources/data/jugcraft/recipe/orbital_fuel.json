@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " R ",
+    "CBC",
+    " A "
+  ],
+  "key": {
+    "R": "minecraft:redstone",
+    "C": "minecraft:coal_block",
+    "B": "minecraft:blaze_powder",
+    "A": "jugcraft:aluminum_plate"
+  },
+  "result": {
+    "id": "jugcraft:orbital_fuel",
+    "count": 4
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "BBB",
+    "BFB",
+    "BIB"
+  ],
+  "key": {
+    "F": "minecraft:furnace",
+    "B": "minecraft:stone_bricks",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "jugcraft:ashcombe_chimney_forge",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

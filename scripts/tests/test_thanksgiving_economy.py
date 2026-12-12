@@ -5,7 +5,7 @@ Offline data checks, not game tests:
   tools/build_alchemy_values.py uses: the sum of each ingredient's cheapest option, divided by the count. Item tags are
   read from the repository, and 26.3's vanilla item tags from tools/data/survival-reference-26.3.json. No item sits at
   the one-essence fallback;
-- only explicitly priced inexpensive decor is formable; no town shop buys it,
+- the reviewed building set includes all priced decor; no town shop buys it,
   and no material-processing recipe can convert it into valuables;
 - its recipe follows the agriculture switch only (no research, no calendar), and nothing else consumes it;
 - breaking it drops exactly the one item, once (a multiblock from its part 0 only).
@@ -102,7 +102,7 @@ class ThanksgivingEconomy(unittest.TestCase):
                 self.assertEqual(VALUES["jugcraft:" + item]["source"], "recipe jugcraft:" + item)
                 self.assertEqual(value("jugcraft:" + item), recipe_value(recipe(item)))
 
-    def test_only_inexpensive_decor_is_formable_and_no_shop_buys_it(self):
+    def test_all_reviewed_decor_is_formable_and_no_shop_buys_it(self):
         formable = {entry if isinstance(entry, str) else entry["id"]
                     for entry in load(DATA / "jugcraft" / "tags" / "item" / "tablet_outputs.json")["values"]}
         shops = load(DATA / "jugcraft" / "town" / "shops.json")["shops"]
@@ -110,7 +110,8 @@ class ThanksgivingEconomy(unittest.TestCase):
         for item in ALL_NEW + REFINED:
             self.assertNotIn("jugcraft:" + item, bought, item)
         for item in ALL_NEW:
-            self.assertEqual("jugcraft:" + item in formable, value("jugcraft:" + item) <= 128, item)
+            self.assertGreater(value("jugcraft:" + item), 0, item)
+            self.assertIn("jugcraft:" + item, formable, item)
 
     def test_recipes_follow_the_agriculture_switch_only(self):
         for item in ALL_NEW + REFINED:

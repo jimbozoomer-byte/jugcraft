@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "pattern": [
+    "I I",
+    "G G",
+    "ISI"
+  ],
+  "key": {
+    "I": "minecraft:iron_bars",
+    "G": "minecraft:gold_nugget",
+    "S": "minecraft:spruce_slab"
+  },
+  "result": {
+    "id": "jugcraft:brass_rail_firewood_stand",
+    "count": 1
+  }
+}

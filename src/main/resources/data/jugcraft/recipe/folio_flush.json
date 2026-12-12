@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "TTT",
+    "ALA"
+  ],
+  "key": {
+    "A": "minecraft:glass",
+    "L": "minecraft:lantern",
+    "T": "minecraft:dark_oak_slab"
+  },
+  "result": {
+    "id": "jugcraft:folio_flush",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

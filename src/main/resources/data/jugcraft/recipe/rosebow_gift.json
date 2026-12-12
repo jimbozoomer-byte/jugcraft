@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " G ",
+    "PGP"
+  ],
+  "key": {
+    "G": "minecraft:gold_nugget",
+    "P": "minecraft:pink_wool"
+  },
+  "result": {
+    "id": "jugcraft:rosebow_gift",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

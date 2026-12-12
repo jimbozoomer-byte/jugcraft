@@ -1,0 +1,35 @@
+{
+  "has_precipitation": false,
+  "temperature": 1.3,
+  "downfall": 0.0,
+  "attributes": {
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawns_by_category": {},
+        "spawn_costs": {}
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/sky_color": "#aa5847",
+    "minecraft:visual/fog_color": "#e7915e",
+    "minecraft:visual/water_fog_color": "#116773"
+  },
+  "effects": {
+    "water_color": "#25a6ae"
+  },
+  "carvers": [],
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "jugcraft:canal_sites"
+    ]
+  ]
+}

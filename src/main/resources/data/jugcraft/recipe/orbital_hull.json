@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "AIA",
+    " A "
+  ],
+  "key": {
+    "A": "jugcraft:aluminum_plate",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "jugcraft:orbital_hull",
+    "count": 16
+  }
+}

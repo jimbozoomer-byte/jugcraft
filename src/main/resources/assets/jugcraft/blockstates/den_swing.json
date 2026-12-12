@@ -1,0 +1,180 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "lit": "true",
+        "part": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_swing_true_0",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lit": "true",
+        "part": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_swing_true_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lit": "true",
+        "part": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_swing_true_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lit": "true",
+        "part": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_swing_true_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lit": "true",
+        "part": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_swing_true_1",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lit": "true",
+        "part": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_swing_true_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lit": "true",
+        "part": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_swing_true_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lit": "true",
+        "part": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_swing_true_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lit": "false",
+        "part": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_swing_false_0",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lit": "false",
+        "part": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_swing_false_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lit": "false",
+        "part": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_swing_false_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lit": "false",
+        "part": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_swing_false_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lit": "false",
+        "part": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_swing_false_1",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lit": "false",
+        "part": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_swing_false_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lit": "false",
+        "part": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_swing_false_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lit": "false",
+        "part": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_swing_false_1",
+        "y": 270
+      }
+    }
+  ]
+}

@@ -1,0 +1,739 @@
+{
+  "variants": {
+    "star=0,turn=0": {
+      "model": "jugcraft:block/orbit_0"
+    },
+    "star=0,turn=1": {
+      "model": "jugcraft:block/orbit_0",
+      "y": 90
+    },
+    "star=0,turn=2": {
+      "model": "jugcraft:block/orbit_0",
+      "y": 180
+    },
+    "star=0,turn=3": {
+      "model": "jugcraft:block/orbit_0",
+      "y": 270
+    },
+    "star=1,turn=0": {
+      "model": "jugcraft:block/orbit_1"
+    },
+    "star=1,turn=1": {
+      "model": "jugcraft:block/orbit_1",
+      "y": 90
+    },
+    "star=1,turn=2": {
+      "model": "jugcraft:block/orbit_1",
+      "y": 180
+    },
+    "star=1,turn=3": {
+      "model": "jugcraft:block/orbit_1",
+      "y": 270
+    },
+    "star=2,turn=0": {
+      "model": "jugcraft:block/orbit_2"
+    },
+    "star=2,turn=1": {
+      "model": "jugcraft:block/orbit_2",
+      "y": 90
+    },
+    "star=2,turn=2": {
+      "model": "jugcraft:block/orbit_2",
+      "y": 180
+    },
+    "star=2,turn=3": {
+      "model": "jugcraft:block/orbit_2",
+      "y": 270
+    },
+    "star=3,turn=0": {
+      "model": "jugcraft:block/orbit_3"
+    },
+    "star=3,turn=1": {
+      "model": "jugcraft:block/orbit_3",
+      "y": 90
+    },
+    "star=3,turn=2": {
+      "model": "jugcraft:block/orbit_3",
+      "y": 180
+    },
+    "star=3,turn=3": {
+      "model": "jugcraft:block/orbit_3",
+      "y": 270
+    },
+    "star=4,turn=0": {
+      "model": "jugcraft:block/orbit_4"
+    },
+    "star=4,turn=1": {
+      "model": "jugcraft:block/orbit_4",
+      "y": 90
+    },
+    "star=4,turn=2": {
+      "model": "jugcraft:block/orbit_4",
+      "y": 180
+    },
+    "star=4,turn=3": {
+      "model": "jugcraft:block/orbit_4",
+      "y": 270
+    },
+    "star=5,turn=0": {
+      "model": "jugcraft:block/orbit_5"
+    },
+    "star=5,turn=1": {
+      "model": "jugcraft:block/orbit_5",
+      "y": 90
+    },
+    "star=5,turn=2": {
+      "model": "jugcraft:block/orbit_5",
+      "y": 180
+    },
+    "star=5,turn=3": {
+      "model": "jugcraft:block/orbit_5",
+      "y": 270
+    },
+    "star=6,turn=0": {
+      "model": "jugcraft:block/orbit_6"
+    },
+    "star=6,turn=1": {
+      "model": "jugcraft:block/orbit_6",
+      "y": 90
+    },
+    "star=6,turn=2": {
+      "model": "jugcraft:block/orbit_6",
+      "y": 180
+    },
+    "star=6,turn=3": {
+      "model": "jugcraft:block/orbit_6",
+      "y": 270
+    },
+    "star=7,turn=0": {
+      "model": "jugcraft:block/orbit_7"
+    },
+    "star=7,turn=1": {
+      "model": "jugcraft:block/orbit_7",
+      "y": 90
+    },
+    "star=7,turn=2": {
+      "model": "jugcraft:block/orbit_7",
+      "y": 180
+    },
+    "star=7,turn=3": {
+      "model": "jugcraft:block/orbit_7",
+      "y": 270
+    },
+    "star=8,turn=0": {
+      "model": "jugcraft:block/orbit_8"
+    },
+    "star=8,turn=1": {
+      "model": "jugcraft:block/orbit_8",
+      "y": 90
+    },
+    "star=8,turn=2": {
+      "model": "jugcraft:block/orbit_8",
+      "y": 180
+    },
+    "star=8,turn=3": {
+      "model": "jugcraft:block/orbit_8",
+      "y": 270
+    },
+    "star=9,turn=0": {
+      "model": "jugcraft:block/orbit_9"
+    },
+    "star=9,turn=1": {
+      "model": "jugcraft:block/orbit_9",
+      "y": 90
+    },
+    "star=9,turn=2": {
+      "model": "jugcraft:block/orbit_9",
+      "y": 180
+    },
+    "star=9,turn=3": {
+      "model": "jugcraft:block/orbit_9",
+      "y": 270
+    },
+    "star=10,turn=0": {
+      "model": "jugcraft:block/orbit_10"
+    },
+    "star=10,turn=1": {
+      "model": "jugcraft:block/orbit_10",
+      "y": 90
+    },
+    "star=10,turn=2": {
+      "model": "jugcraft:block/orbit_10",
+      "y": 180
+    },
+    "star=10,turn=3": {
+      "model": "jugcraft:block/orbit_10",
+      "y": 270
+    },
+    "star=11,turn=0": {
+      "model": "jugcraft:block/orbit_11"
+    },
+    "star=11,turn=1": {
+      "model": "jugcraft:block/orbit_11",
+      "y": 90
+    },
+    "star=11,turn=2": {
+      "model": "jugcraft:block/orbit_11",
+      "y": 180
+    },
+    "star=11,turn=3": {
+      "model": "jugcraft:block/orbit_11",
+      "y": 270
+    },
+    "star=12,turn=0": {
+      "model": "jugcraft:block/orbit_12"
+    },
+    "star=12,turn=1": {
+      "model": "jugcraft:block/orbit_12",
+      "y": 90
+    },
+    "star=12,turn=2": {
+      "model": "jugcraft:block/orbit_12",
+      "y": 180
+    },
+    "star=12,turn=3": {
+      "model": "jugcraft:block/orbit_12",
+      "y": 270
+    },
+    "star=13,turn=0": {
+      "model": "jugcraft:block/orbit_13"
+    },
+    "star=13,turn=1": {
+      "model": "jugcraft:block/orbit_13",
+      "y": 90
+    },
+    "star=13,turn=2": {
+      "model": "jugcraft:block/orbit_13",
+      "y": 180
+    },
+    "star=13,turn=3": {
+      "model": "jugcraft:block/orbit_13",
+      "y": 270
+    },
+    "star=14,turn=0": {
+      "model": "jugcraft:block/orbit_14"
+    },
+    "star=14,turn=1": {
+      "model": "jugcraft:block/orbit_14",
+      "y": 90
+    },
+    "star=14,turn=2": {
+      "model": "jugcraft:block/orbit_14",
+      "y": 180
+    },
+    "star=14,turn=3": {
+      "model": "jugcraft:block/orbit_14",
+      "y": 270
+    },
+    "star=15,turn=0": {
+      "model": "jugcraft:block/orbit_15"
+    },
+    "star=15,turn=1": {
+      "model": "jugcraft:block/orbit_15",
+      "y": 90
+    },
+    "star=15,turn=2": {
+      "model": "jugcraft:block/orbit_15",
+      "y": 180
+    },
+    "star=15,turn=3": {
+      "model": "jugcraft:block/orbit_15",
+      "y": 270
+    },
+    "star=16,turn=0": {
+      "model": "jugcraft:block/orbit_16"
+    },
+    "star=16,turn=1": {
+      "model": "jugcraft:block/orbit_16",
+      "y": 90
+    },
+    "star=16,turn=2": {
+      "model": "jugcraft:block/orbit_16",
+      "y": 180
+    },
+    "star=16,turn=3": {
+      "model": "jugcraft:block/orbit_16",
+      "y": 270
+    },
+    "star=17,turn=0": {
+      "model": "jugcraft:block/orbit_17"
+    },
+    "star=17,turn=1": {
+      "model": "jugcraft:block/orbit_17",
+      "y": 90
+    },
+    "star=17,turn=2": {
+      "model": "jugcraft:block/orbit_17",
+      "y": 180
+    },
+    "star=17,turn=3": {
+      "model": "jugcraft:block/orbit_17",
+      "y": 270
+    },
+    "star=18,turn=0": {
+      "model": "jugcraft:block/orbit_18"
+    },
+    "star=18,turn=1": {
+      "model": "jugcraft:block/orbit_18",
+      "y": 90
+    },
+    "star=18,turn=2": {
+      "model": "jugcraft:block/orbit_18",
+      "y": 180
+    },
+    "star=18,turn=3": {
+      "model": "jugcraft:block/orbit_18",
+      "y": 270
+    },
+    "star=19,turn=0": {
+      "model": "jugcraft:block/orbit_19"
+    },
+    "star=19,turn=1": {
+      "model": "jugcraft:block/orbit_19",
+      "y": 90
+    },
+    "star=19,turn=2": {
+      "model": "jugcraft:block/orbit_19",
+      "y": 180
+    },
+    "star=19,turn=3": {
+      "model": "jugcraft:block/orbit_19",
+      "y": 270
+    },
+    "star=20,turn=0": {
+      "model": "jugcraft:block/orbit_20"
+    },
+    "star=20,turn=1": {
+      "model": "jugcraft:block/orbit_20",
+      "y": 90
+    },
+    "star=20,turn=2": {
+      "model": "jugcraft:block/orbit_20",
+      "y": 180
+    },
+    "star=20,turn=3": {
+      "model": "jugcraft:block/orbit_20",
+      "y": 270
+    },
+    "star=21,turn=0": {
+      "model": "jugcraft:block/orbit_21"
+    },
+    "star=21,turn=1": {
+      "model": "jugcraft:block/orbit_21",
+      "y": 90
+    },
+    "star=21,turn=2": {
+      "model": "jugcraft:block/orbit_21",
+      "y": 180
+    },
+    "star=21,turn=3": {
+      "model": "jugcraft:block/orbit_21",
+      "y": 270
+    },
+    "star=22,turn=0": {
+      "model": "jugcraft:block/orbit_22"
+    },
+    "star=22,turn=1": {
+      "model": "jugcraft:block/orbit_22",
+      "y": 90
+    },
+    "star=22,turn=2": {
+      "model": "jugcraft:block/orbit_22",
+      "y": 180
+    },
+    "star=22,turn=3": {
+      "model": "jugcraft:block/orbit_22",
+      "y": 270
+    },
+    "star=23,turn=0": {
+      "model": "jugcraft:block/orbit_23"
+    },
+    "star=23,turn=1": {
+      "model": "jugcraft:block/orbit_23",
+      "y": 90
+    },
+    "star=23,turn=2": {
+      "model": "jugcraft:block/orbit_23",
+      "y": 180
+    },
+    "star=23,turn=3": {
+      "model": "jugcraft:block/orbit_23",
+      "y": 270
+    },
+    "star=24,turn=0": {
+      "model": "jugcraft:block/orbit_24"
+    },
+    "star=24,turn=1": {
+      "model": "jugcraft:block/orbit_24",
+      "y": 90
+    },
+    "star=24,turn=2": {
+      "model": "jugcraft:block/orbit_24",
+      "y": 180
+    },
+    "star=24,turn=3": {
+      "model": "jugcraft:block/orbit_24",
+      "y": 270
+    },
+    "star=25,turn=0": {
+      "model": "jugcraft:block/orbit_25"
+    },
+    "star=25,turn=1": {
+      "model": "jugcraft:block/orbit_25",
+      "y": 90
+    },
+    "star=25,turn=2": {
+      "model": "jugcraft:block/orbit_25",
+      "y": 180
+    },
+    "star=25,turn=3": {
+      "model": "jugcraft:block/orbit_25",
+      "y": 270
+    },
+    "star=26,turn=0": {
+      "model": "jugcraft:block/orbit_26"
+    },
+    "star=26,turn=1": {
+      "model": "jugcraft:block/orbit_26",
+      "y": 90
+    },
+    "star=26,turn=2": {
+      "model": "jugcraft:block/orbit_26",
+      "y": 180
+    },
+    "star=26,turn=3": {
+      "model": "jugcraft:block/orbit_26",
+      "y": 270
+    },
+    "star=27,turn=0": {
+      "model": "jugcraft:block/orbit_27"
+    },
+    "star=27,turn=1": {
+      "model": "jugcraft:block/orbit_27",
+      "y": 90
+    },
+    "star=27,turn=2": {
+      "model": "jugcraft:block/orbit_27",
+      "y": 180
+    },
+    "star=27,turn=3": {
+      "model": "jugcraft:block/orbit_27",
+      "y": 270
+    },
+    "star=28,turn=0": {
+      "model": "jugcraft:block/orbit_28"
+    },
+    "star=28,turn=1": {
+      "model": "jugcraft:block/orbit_28",
+      "y": 90
+    },
+    "star=28,turn=2": {
+      "model": "jugcraft:block/orbit_28",
+      "y": 180
+    },
+    "star=28,turn=3": {
+      "model": "jugcraft:block/orbit_28",
+      "y": 270
+    },
+    "star=29,turn=0": {
+      "model": "jugcraft:block/orbit_29"
+    },
+    "star=29,turn=1": {
+      "model": "jugcraft:block/orbit_29",
+      "y": 90
+    },
+    "star=29,turn=2": {
+      "model": "jugcraft:block/orbit_29",
+      "y": 180
+    },
+    "star=29,turn=3": {
+      "model": "jugcraft:block/orbit_29",
+      "y": 270
+    },
+    "star=30,turn=0": {
+      "model": "jugcraft:block/orbit_30"
+    },
+    "star=30,turn=1": {
+      "model": "jugcraft:block/orbit_30",
+      "y": 90
+    },
+    "star=30,turn=2": {
+      "model": "jugcraft:block/orbit_30",
+      "y": 180
+    },
+    "star=30,turn=3": {
+      "model": "jugcraft:block/orbit_30",
+      "y": 270
+    },
+    "star=31,turn=0": {
+      "model": "jugcraft:block/orbit_31"
+    },
+    "star=31,turn=1": {
+      "model": "jugcraft:block/orbit_31",
+      "y": 90
+    },
+    "star=31,turn=2": {
+      "model": "jugcraft:block/orbit_31",
+      "y": 180
+    },
+    "star=31,turn=3": {
+      "model": "jugcraft:block/orbit_31",
+      "y": 270
+    },
+    "star=32,turn=0": {
+      "model": "jugcraft:block/orbit_32"
+    },
+    "star=32,turn=1": {
+      "model": "jugcraft:block/orbit_32",
+      "y": 90
+    },
+    "star=32,turn=2": {
+      "model": "jugcraft:block/orbit_32",
+      "y": 180
+    },
+    "star=32,turn=3": {
+      "model": "jugcraft:block/orbit_32",
+      "y": 270
+    },
+    "star=33,turn=0": {
+      "model": "jugcraft:block/orbit_33"
+    },
+    "star=33,turn=1": {
+      "model": "jugcraft:block/orbit_33",
+      "y": 90
+    },
+    "star=33,turn=2": {
+      "model": "jugcraft:block/orbit_33",
+      "y": 180
+    },
+    "star=33,turn=3": {
+      "model": "jugcraft:block/orbit_33",
+      "y": 270
+    },
+    "star=34,turn=0": {
+      "model": "jugcraft:block/orbit_34"
+    },
+    "star=34,turn=1": {
+      "model": "jugcraft:block/orbit_34",
+      "y": 90
+    },
+    "star=34,turn=2": {
+      "model": "jugcraft:block/orbit_34",
+      "y": 180
+    },
+    "star=34,turn=3": {
+      "model": "jugcraft:block/orbit_34",
+      "y": 270
+    },
+    "star=35,turn=0": {
+      "model": "jugcraft:block/orbit_35"
+    },
+    "star=35,turn=1": {
+      "model": "jugcraft:block/orbit_35",
+      "y": 90
+    },
+    "star=35,turn=2": {
+      "model": "jugcraft:block/orbit_35",
+      "y": 180
+    },
+    "star=35,turn=3": {
+      "model": "jugcraft:block/orbit_35",
+      "y": 270
+    },
+    "star=36,turn=0": {
+      "model": "jugcraft:block/orbit_36"
+    },
+    "star=36,turn=1": {
+      "model": "jugcraft:block/orbit_36",
+      "y": 90
+    },
+    "star=36,turn=2": {
+      "model": "jugcraft:block/orbit_36",
+      "y": 180
+    },
+    "star=36,turn=3": {
+      "model": "jugcraft:block/orbit_36",
+      "y": 270
+    },
+    "star=37,turn=0": {
+      "model": "jugcraft:block/orbit_37"
+    },
+    "star=37,turn=1": {
+      "model": "jugcraft:block/orbit_37",
+      "y": 90
+    },
+    "star=37,turn=2": {
+      "model": "jugcraft:block/orbit_37",
+      "y": 180
+    },
+    "star=37,turn=3": {
+      "model": "jugcraft:block/orbit_37",
+      "y": 270
+    },
+    "star=38,turn=0": {
+      "model": "jugcraft:block/orbit_38"
+    },
+    "star=38,turn=1": {
+      "model": "jugcraft:block/orbit_38",
+      "y": 90
+    },
+    "star=38,turn=2": {
+      "model": "jugcraft:block/orbit_38",
+      "y": 180
+    },
+    "star=38,turn=3": {
+      "model": "jugcraft:block/orbit_38",
+      "y": 270
+    },
+    "star=39,turn=0": {
+      "model": "jugcraft:block/orbit_39"
+    },
+    "star=39,turn=1": {
+      "model": "jugcraft:block/orbit_39",
+      "y": 90
+    },
+    "star=39,turn=2": {
+      "model": "jugcraft:block/orbit_39",
+      "y": 180
+    },
+    "star=39,turn=3": {
+      "model": "jugcraft:block/orbit_39",
+      "y": 270
+    },
+    "star=40,turn=0": {
+      "model": "jugcraft:block/orbit_40"
+    },
+    "star=40,turn=1": {
+      "model": "jugcraft:block/orbit_40",
+      "y": 90
+    },
+    "star=40,turn=2": {
+      "model": "jugcraft:block/orbit_40",
+      "y": 180
+    },
+    "star=40,turn=3": {
+      "model": "jugcraft:block/orbit_40",
+      "y": 270
+    },
+    "star=41,turn=0": {
+      "model": "jugcraft:block/orbit_41"
+    },
+    "star=41,turn=1": {
+      "model": "jugcraft:block/orbit_41",
+      "y": 90
+    },
+    "star=41,turn=2": {
+      "model": "jugcraft:block/orbit_41",
+      "y": 180
+    },
+    "star=41,turn=3": {
+      "model": "jugcraft:block/orbit_41",
+      "y": 270
+    },
+    "star=42,turn=0": {
+      "model": "jugcraft:block/orbit_42"
+    },
+    "star=42,turn=1": {
+      "model": "jugcraft:block/orbit_42",
+      "y": 90
+    },
+    "star=42,turn=2": {
+      "model": "jugcraft:block/orbit_42",
+      "y": 180
+    },
+    "star=42,turn=3": {
+      "model": "jugcraft:block/orbit_42",
+      "y": 270
+    },
+    "star=43,turn=0": {
+      "model": "jugcraft:block/orbit_43"
+    },
+    "star=43,turn=1": {
+      "model": "jugcraft:block/orbit_43",
+      "y": 90
+    },
+    "star=43,turn=2": {
+      "model": "jugcraft:block/orbit_43",
+      "y": 180
+    },
+    "star=43,turn=3": {
+      "model": "jugcraft:block/orbit_43",
+      "y": 270
+    },
+    "star=44,turn=0": {
+      "model": "jugcraft:block/orbit_44"
+    },
+    "star=44,turn=1": {
+      "model": "jugcraft:block/orbit_44",
+      "y": 90
+    },
+    "star=44,turn=2": {
+      "model": "jugcraft:block/orbit_44",
+      "y": 180
+    },
+    "star=44,turn=3": {
+      "model": "jugcraft:block/orbit_44",
+      "y": 270
+    },
+    "star=45,turn=0": {
+      "model": "jugcraft:block/orbit_45"
+    },
+    "star=45,turn=1": {
+      "model": "jugcraft:block/orbit_45",
+      "y": 90
+    },
+    "star=45,turn=2": {
+      "model": "jugcraft:block/orbit_45",
+      "y": 180
+    },
+    "star=45,turn=3": {
+      "model": "jugcraft:block/orbit_45",
+      "y": 270
+    },
+    "star=46,turn=0": {
+      "model": "jugcraft:block/orbit_46"
+    },
+    "star=46,turn=1": {
+      "model": "jugcraft:block/orbit_46",
+      "y": 90
+    },
+    "star=46,turn=2": {
+      "model": "jugcraft:block/orbit_46",
+      "y": 180
+    },
+    "star=46,turn=3": {
+      "model": "jugcraft:block/orbit_46",
+      "y": 270
+    },
+    "star=47,turn=0": {
+      "model": "jugcraft:block/orbit_47"
+    },
+    "star=47,turn=1": {
+      "model": "jugcraft:block/orbit_47",
+      "y": 90
+    },
+    "star=47,turn=2": {
+      "model": "jugcraft:block/orbit_47",
+      "y": 180
+    },
+    "star=47,turn=3": {
+      "model": "jugcraft:block/orbit_47",
+      "y": 270
+    },
+    "star=48,turn=0": {
+      "model": "jugcraft:block/orbit_48"
+    },
+    "star=48,turn=1": {
+      "model": "jugcraft:block/orbit_48",
+      "y": 90
+    },
+    "star=48,turn=2": {
+      "model": "jugcraft:block/orbit_48",
+      "y": 180
+    },
+    "star=48,turn=3": {
+      "model": "jugcraft:block/orbit_48",
+      "y": 270
+    }
+  }
+}

@@ -114,7 +114,7 @@ public class StarfallClientTests implements FabricClientGameTest {
                     var watch=mc.gui.screen().children().stream().filter(Button.class::isInstance).map(Button.class::cast)
                             .filter(b->b.getMessage().getString().startsWith("Watch")).findFirst().orElseThrow();
                     if(!watch.active)throw new AssertionError("Watch should be available");
-                    watch.onPress(new MouseButtonInfo(0,0));
+                    watch.onPress(new MouseButtonInfo(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT,0));
                 });
                 if(day==0) {
                     c.waitTicks(8);

@@ -1,51 +1,165 @@
 [
   {
     "recipes": [
-      "minecraft:wooden_sword",
-      "jugcraft:furniture_material"
+      "minecraft:blaze_powder",
+      "jugcraft:supps_blaze_rod_placeable"
     ],
     "outputs": [
       {
-        "id": "minecraft:wooden_sword",
-        "count": 1
+        "count": 2,
+        "id": "minecraft:blaze_powder"
       },
       {
-        "id": "jugcraft:furniture_material",
-        "count": 8
+        "id": "jugcraft:supps_blaze_rod",
+        "count": 1
       }
     ],
     "witness": {
       "width": 1,
-      "height": 3,
+      "height": 1,
       "items": [
-        "jugcraft:aged_maple_planks",
-        "jugcraft:aged_maple_planks",
-        "minecraft:stick"
+        "minecraft:blaze_rod"
       ]
     }
   },
   {
     "recipes": [
-      "minecraft:wooden_sword",
-      "jugcraft:jimtafacts_gear/jimta_hand_treetap"
+      "minecraft:bookshelf",
+      "jugcraft:bell_willow_bookshelf"
     ],
     "outputs": [
       {
-        "id": "minecraft:wooden_sword",
+        "id": "minecraft:bookshelf",
         "count": 1
       },
       {
-        "id": "jugcraft:jimta_hand_treetap",
+        "id": "jugcraft:bell_willow_bookshelf",
+        "count": 1
+      }
+    ],
+    "witness": {
+      "width": 3,
+      "height": 3,
+      "items": [
+        "jugcraft:bell_willow_planks",
+        "jugcraft:bell_willow_planks",
+        "jugcraft:bell_willow_planks",
+        "minecraft:book",
+        "minecraft:book",
+        "minecraft:book",
+        "jugcraft:bell_willow_planks",
+        "jugcraft:bell_willow_planks",
+        "jugcraft:bell_willow_planks"
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "minecraft:bookshelf",
+      "jugcraft:milkglass_pear_bookshelf"
+    ],
+    "outputs": [
+      {
+        "id": "minecraft:bookshelf",
+        "count": 1
+      },
+      {
+        "id": "jugcraft:milkglass_pear_bookshelf",
+        "count": 1
+      }
+    ],
+    "witness": {
+      "width": 3,
+      "height": 3,
+      "items": [
+        "jugcraft:milkglass_pear_planks",
+        "jugcraft:milkglass_pear_planks",
+        "jugcraft:milkglass_pear_planks",
+        "minecraft:book",
+        "minecraft:book",
+        "minecraft:book",
+        "jugcraft:milkglass_pear_planks",
+        "jugcraft:milkglass_pear_planks",
+        "jugcraft:milkglass_pear_planks"
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "minecraft:bookshelf",
+      "jugcraft:rift_spire_bookshelf"
+    ],
+    "outputs": [
+      {
+        "id": "minecraft:bookshelf",
+        "count": 1
+      },
+      {
+        "id": "jugcraft:rift_spire_bookshelf",
+        "count": 1
+      }
+    ],
+    "witness": {
+      "width": 3,
+      "height": 3,
+      "items": [
+        "jugcraft:rift_spire_planks",
+        "jugcraft:rift_spire_planks",
+        "jugcraft:rift_spire_planks",
+        "minecraft:book",
+        "minecraft:book",
+        "minecraft:book",
+        "jugcraft:rift_spire_planks",
+        "jugcraft:rift_spire_planks",
+        "jugcraft:rift_spire_planks"
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "minecraft:chiseled_copper",
+      "jugcraft:newest/twigworks/copper_pillar"
+    ],
+    "outputs": [
+      {
+        "id": "minecraft:chiseled_copper",
+        "count": 1
+      },
+      {
+        "id": "jugcraft:twigworks_copper_pillar",
         "count": 1
       }
     ],
     "witness": {
       "width": 1,
-      "height": 3,
+      "height": 2,
       "items": [
-        "minecraft:oak_planks",
-        "minecraft:oak_planks",
-        "minecraft:stick"
+        "minecraft:cut_copper_slab",
+        "minecraft:cut_copper_slab"
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "minecraft:exposed_chiseled_copper",
+      "jugcraft:newest/twigworks/exposed_copper_pillar"
+    ],
+    "outputs": [
+      {
+        "id": "minecraft:exposed_chiseled_copper",
+        "count": 1
+      },
+      {
+        "id": "jugcraft:twigworks_exposed_copper_pillar",
+        "count": 1
+      }
+    ],
+    "witness": {
+      "width": 1,
+      "height": 2,
+      "items": [
+        "minecraft:exposed_cut_copper_slab",
+        "minecraft:exposed_cut_copper_slab"
       ]
     }
   },
@@ -82,152 +196,6 @@
   },
   {
     "recipes": [
-      "minecraft:iron_pickaxe",
-      "jugcraft:jimtafacts_utilities/wire_cutters"
-    ],
-    "outputs": [
-      {
-        "id": "minecraft:iron_pickaxe",
-        "count": 1
-      },
-      {
-        "id": "jugcraft:jimta_wire_cutters",
-        "count": 1
-      }
-    ],
-    "witness": {
-      "width": 3,
-      "height": 3,
-      "items": [
-        "minecraft:iron_ingot",
-        "minecraft:iron_ingot",
-        "minecraft:iron_ingot",
-        null,
-        "minecraft:stick",
-        null,
-        null,
-        "minecraft:stick",
-        null
-      ]
-    }
-  },
-  {
-    "recipes": [
-      "minecraft:stone_spear",
-      "jugcraft:jimtafacts/network/crank"
-    ],
-    "outputs": [
-      {
-        "id": "minecraft:stone_spear",
-        "count": 1
-      },
-      {
-        "id": "jugcraft:jimta_crank",
-        "count": 1
-      }
-    ],
-    "witness": {
-      "width": 3,
-      "height": 3,
-      "items": [
-        null,
-        null,
-        "minecraft:cobblestone",
-        null,
-        "minecraft:stick",
-        null,
-        "minecraft:stick",
-        null,
-        null
-      ]
-    }
-  },
-  {
-    "recipes": [
-      "minecraft:iron_spear",
-      "jugcraft:jimtafacts_crops/weeding_trowel"
-    ],
-    "outputs": [
-      {
-        "id": "minecraft:iron_spear",
-        "count": 1
-      },
-      {
-        "id": "jugcraft:jimta_weeding_trowel",
-        "count": 1
-      }
-    ],
-    "witness": {
-      "width": 3,
-      "height": 3,
-      "items": [
-        null,
-        null,
-        "minecraft:iron_ingot",
-        null,
-        "minecraft:stick",
-        null,
-        "minecraft:stick",
-        null,
-        null
-      ]
-    }
-  },
-  {
-    "recipes": [
-      "minecraft:iron_axe",
-      "jugcraft:jimtafacts_utilities/wire_cutters"
-    ],
-    "outputs": [
-      {
-        "id": "minecraft:iron_axe",
-        "count": 1
-      },
-      {
-        "id": "jugcraft:jimta_wire_cutters",
-        "count": 1
-      }
-    ],
-    "witness": {
-      "width": 2,
-      "height": 3,
-      "items": [
-        "minecraft:iron_ingot",
-        "minecraft:iron_ingot",
-        "minecraft:iron_ingot",
-        "minecraft:stick",
-        null,
-        "minecraft:stick"
-      ]
-    }
-  },
-  {
-    "recipes": [
-      "minecraft:stone_shovel",
-      "jugcraft:jimtafacts/network/crank"
-    ],
-    "outputs": [
-      {
-        "id": "minecraft:stone_shovel",
-        "count": 1
-      },
-      {
-        "id": "jugcraft:jimta_crank",
-        "count": 1
-      }
-    ],
-    "witness": {
-      "width": 1,
-      "height": 3,
-      "items": [
-        "minecraft:cobblestone",
-        "minecraft:stick",
-        "minecraft:stick"
-      ]
-    }
-  },
-  {
-    "recipes": [
       "minecraft:iron_nugget",
       "jugcraft:jimtafacts_industry/mint_iron_tokens"
     ],
@@ -251,41 +219,267 @@
   },
   {
     "recipes": [
-      "minecraft:white_wool_slab",
-      "travelersbackpack:white_sleeping_bag"
+      "minecraft:oxidized_chiseled_copper",
+      "jugcraft:newest/twigworks/oxidized_copper_pillar"
+    ],
+    "outputs": [
+      {
+        "id": "minecraft:oxidized_chiseled_copper",
+        "count": 1
+      },
+      {
+        "id": "jugcraft:twigworks_oxidized_copper_pillar",
+        "count": 1
+      }
+    ],
+    "witness": {
+      "width": 1,
+      "height": 2,
+      "items": [
+        "minecraft:oxidized_cut_copper_slab",
+        "minecraft:oxidized_cut_copper_slab"
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "minecraft:snow",
+      "jugcraft:groomed_snow_slab"
     ],
     "outputs": [
       {
         "count": 6,
-        "id": "minecraft:white_wool_slab"
+        "id": "minecraft:snow"
       },
       {
-        "id": "travelersbackpack:white_sleeping_bag",
-        "count": 1
+        "id": "jugcraft:groomed_snow_slab",
+        "count": 6
       }
     ],
     "witness": {
       "width": 3,
       "height": 1,
       "items": [
-        "minecraft:white_wool",
-        "minecraft:white_wool",
-        "minecraft:white_wool"
+        "minecraft:snow_block",
+        "minecraft:snow_block",
+        "minecraft:snow_block"
       ]
     }
   },
   {
     "recipes": [
-      "minecraft:iron_shovel",
-      "jugcraft:jimtafacts_crops/weeding_trowel"
+      "minecraft:tuff_stairs",
+      "jugcraft:newest/twigworks/tuff_stairs"
     ],
     "outputs": [
       {
-        "id": "minecraft:iron_shovel",
+        "count": 4,
+        "id": "minecraft:tuff_stairs"
+      },
+      {
+        "count": 4,
+        "id": "jugcraft:twigworks_tuff_stairs"
+      }
+    ],
+    "witness": {
+      "width": 3,
+      "height": 3,
+      "items": [
+        "minecraft:tuff",
+        null,
+        null,
+        "minecraft:tuff",
+        "minecraft:tuff",
+        null,
+        "minecraft:tuff",
+        "minecraft:tuff",
+        "minecraft:tuff"
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "minecraft:tuff_wall",
+      "jugcraft:newest/twigworks/tuff_wall"
+    ],
+    "outputs": [
+      {
+        "count": 6,
+        "id": "minecraft:tuff_wall"
+      },
+      {
+        "count": 6,
+        "id": "jugcraft:twigworks_tuff_wall"
+      }
+    ],
+    "witness": {
+      "width": 3,
+      "height": 2,
+      "items": [
+        "minecraft:tuff",
+        "minecraft:tuff",
+        "minecraft:tuff",
+        "minecraft:tuff",
+        "minecraft:tuff",
+        "minecraft:tuff"
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "minecraft:waxed_chiseled_copper",
+      "jugcraft:newest/twigworks/waxed_copper_pillar"
+    ],
+    "outputs": [
+      {
+        "id": "minecraft:waxed_chiseled_copper",
         "count": 1
       },
       {
-        "id": "jugcraft:jimta_weeding_trowel",
+        "id": "jugcraft:twigworks_waxed_copper_pillar",
+        "count": 1
+      }
+    ],
+    "witness": {
+      "width": 1,
+      "height": 2,
+      "items": [
+        "minecraft:waxed_cut_copper_slab",
+        "minecraft:waxed_cut_copper_slab"
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "minecraft:waxed_exposed_chiseled_copper",
+      "jugcraft:newest/twigworks/waxed_exposed_copper_pillar"
+    ],
+    "outputs": [
+      {
+        "id": "minecraft:waxed_exposed_chiseled_copper",
+        "count": 1
+      },
+      {
+        "id": "jugcraft:twigworks_waxed_exposed_copper_pillar",
+        "count": 1
+      }
+    ],
+    "witness": {
+      "width": 1,
+      "height": 2,
+      "items": [
+        "minecraft:waxed_exposed_cut_copper_slab",
+        "minecraft:waxed_exposed_cut_copper_slab"
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "minecraft:waxed_oxidized_chiseled_copper",
+      "jugcraft:newest/twigworks/waxed_oxidized_copper_pillar"
+    ],
+    "outputs": [
+      {
+        "id": "minecraft:waxed_oxidized_chiseled_copper",
+        "count": 1
+      },
+      {
+        "id": "jugcraft:twigworks_waxed_oxidized_copper_pillar",
+        "count": 1
+      }
+    ],
+    "witness": {
+      "width": 1,
+      "height": 2,
+      "items": [
+        "minecraft:waxed_oxidized_cut_copper_slab",
+        "minecraft:waxed_oxidized_cut_copper_slab"
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "minecraft:waxed_weathered_chiseled_copper",
+      "jugcraft:newest/twigworks/waxed_weathered_copper_pillar"
+    ],
+    "outputs": [
+      {
+        "id": "minecraft:waxed_weathered_chiseled_copper",
+        "count": 1
+      },
+      {
+        "id": "jugcraft:twigworks_waxed_weathered_copper_pillar",
+        "count": 1
+      }
+    ],
+    "witness": {
+      "width": 1,
+      "height": 2,
+      "items": [
+        "minecraft:waxed_weathered_cut_copper_slab",
+        "minecraft:waxed_weathered_cut_copper_slab"
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "minecraft:weathered_chiseled_copper",
+      "jugcraft:newest/twigworks/weathered_copper_pillar"
+    ],
+    "outputs": [
+      {
+        "id": "minecraft:weathered_chiseled_copper",
+        "count": 1
+      },
+      {
+        "id": "jugcraft:twigworks_weathered_copper_pillar",
+        "count": 1
+      }
+    ],
+    "witness": {
+      "width": 1,
+      "height": 2,
+      "items": [
+        "minecraft:weathered_cut_copper_slab",
+        "minecraft:weathered_cut_copper_slab"
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "minecraft:wind_charge",
+      "jugcraft:supps_breeze_rod_placeable"
+    ],
+    "outputs": [
+      {
+        "count": 4,
+        "id": "minecraft:wind_charge"
+      },
+      {
+        "id": "jugcraft:supps_breeze_rod",
+        "count": 1
+      }
+    ],
+    "witness": {
+      "width": 1,
+      "height": 1,
+      "items": [
+        "minecraft:breeze_rod"
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "minecraft:wooden_sword",
+      "jugcraft:jimtafacts_gear/jimta_hand_treetap"
+    ],
+    "outputs": [
+      {
+        "id": "minecraft:wooden_sword",
+        "count": 1
+      },
+      {
+        "id": "jugcraft:jimta_hand_treetap",
         "count": 1
       }
     ],
@@ -293,8 +487,8 @@
       "width": 1,
       "height": 3,
       "items": [
-        "minecraft:iron_ingot",
-        "minecraft:stick",
+        "minecraft:oak_planks",
+        "minecraft:oak_planks",
         "minecraft:stick"
       ]
     }
@@ -351,6 +545,105 @@
   },
   {
     "recipes": [
+      "jugcraft:ars_additions/crafting/buttons/polished_sourcestone_button",
+      "jugcraft:nouveau/smooth_sourcestone_to_sourcestone"
+    ],
+    "outputs": [
+      {
+        "count": 1,
+        "id": "jugcraft:ars_additions_polished_sourcestone_button"
+      },
+      {
+        "count": 1,
+        "id": "jugcraft:nouveau_sourcestone"
+      }
+    ],
+    "witness": {
+      "width": 1,
+      "height": 1,
+      "items": [
+        "jugcraft:nouveau_smooth_sourcestone"
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "jugcraft:ars_additions/imbued_spell_parchment",
+      "jugcraft:survival_completion/nouveau_blank_glyph"
+    ],
+    "outputs": [
+      {
+        "id": "jugcraft:ars_additions_imbued_spell_parchment",
+        "count": 1
+      },
+      {
+        "id": "jugcraft:nouveau_blank_glyph",
+        "count": 1
+      }
+    ],
+    "witness": {
+      "width": 2,
+      "height": 1,
+      "items": [
+        "jugcraft:nouveau_blank_parchment",
+        "jugcraft:nouveau_source_gem"
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "jugcraft:blackpine_atlas",
+      "jugcraft:college_folio_winter"
+    ],
+    "outputs": [
+      {
+        "id": "jugcraft:blackpine_atlas",
+        "count": 1
+      },
+      {
+        "id": "jugcraft:college_folio_winter",
+        "count": 1
+      }
+    ],
+    "witness": {
+      "width": 3,
+      "height": 2,
+      "items": [
+        "minecraft:book",
+        "minecraft:snowball",
+        "minecraft:gold_nugget",
+        "minecraft:ink_sac",
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "jugcraft:blindfold",
+      "jugcraft:newest/holidayworks/black_balloon"
+    ],
+    "outputs": [
+      {
+        "id": "jugcraft:blindfold",
+        "count": 1
+      },
+      {
+        "count": 1,
+        "id": "jugcraft:holidayworks_black_balloon"
+      }
+    ],
+    "witness": {
+      "width": 1,
+      "height": 2,
+      "items": [
+        "minecraft:black_wool",
+        "minecraft:string"
+      ]
+    }
+  },
+  {
+    "recipes": [
       "jugcraft:broken_column",
       "jugcraft:crafted/calcite_pillar_trim"
     ],
@@ -401,6 +694,37 @@
         "jugcraft:bronze_ingot",
         "minecraft:stick",
         null,
+        null
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "jugcraft:bunker_lamp",
+      "jugcraft:newest/lightworks/tavern_lantern"
+    ],
+    "outputs": [
+      {
+        "id": "jugcraft:bunker_lamp",
+        "count": 1
+      },
+      {
+        "count": 1,
+        "id": "jugcraft:lightworks_tavern_lantern"
+      }
+    ],
+    "witness": {
+      "width": 3,
+      "height": 3,
+      "items": [
+        null,
+        "minecraft:iron_nugget",
+        null,
+        "minecraft:iron_nugget",
+        "minecraft:torch",
+        "minecraft:iron_nugget",
+        null,
+        "minecraft:iron_nugget",
         null
       ]
     }
@@ -469,6 +793,65 @@
   },
   {
     "recipes": [
+      "jugcraft:cider_chair",
+      "jugcraft:jimtafacts_construction/wood_scaffold"
+    ],
+    "outputs": [
+      {
+        "id": "jugcraft:cider_chair",
+        "count": 1
+      },
+      {
+        "id": "jugcraft:jimta_wood_scaffold",
+        "count": 6
+      }
+    ],
+    "witness": {
+      "width": 3,
+      "height": 3,
+      "items": [
+        null,
+        null,
+        "minecraft:acacia_planks",
+        "minecraft:acacia_planks",
+        "minecraft:stick",
+        "minecraft:acacia_planks",
+        "minecraft:stick",
+        null,
+        "minecraft:stick"
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "jugcraft:college_reading_lamp",
+      "jugcraft:fair_light"
+    ],
+    "outputs": [
+      {
+        "id": "jugcraft:college_reading_lamp",
+        "count": 1
+      },
+      {
+        "id": "jugcraft:fair_light",
+        "count": 1
+      }
+    ],
+    "witness": {
+      "width": 3,
+      "height": 2,
+      "items": [
+        "minecraft:lantern",
+        "minecraft:green_dye",
+        "minecraft:copper_ingot",
+        "minecraft:gold_nugget",
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "recipes": [
       "jugcraft:cooking_pot",
       "jugcraft:jimtafacts_utilities/forge_hammer"
     ],
@@ -495,6 +878,130 @@
         "minecraft:iron_ingot",
         "minecraft:iron_ingot",
         "minecraft:iron_ingot"
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "jugcraft:coquette_bluebell_stockings",
+      "jugcraft:seed_pouch"
+    ],
+    "outputs": [
+      {
+        "id": "jugcraft:coquette_bluebell_stockings",
+        "count": 1
+      },
+      {
+        "id": "jugcraft:seed_pouch",
+        "count": 1
+      }
+    ],
+    "witness": {
+      "width": 3,
+      "height": 3,
+      "items": [
+        null,
+        "minecraft:string",
+        null,
+        "minecraft:light_blue_wool",
+        null,
+        "minecraft:purple_wool",
+        null,
+        "minecraft:white_wool",
+        null
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "jugcraft:crafted/acacia_side_table",
+      "jugcraft:newest/homeworks/acacia_drawer"
+    ],
+    "outputs": [
+      {
+        "count": 2,
+        "id": "jugcraft:crafted_acacia_side_table"
+      },
+      {
+        "count": 3,
+        "id": "jugcraft:homeworks_acacia_drawer"
+      }
+    ],
+    "witness": {
+      "width": 3,
+      "height": 3,
+      "items": [
+        "minecraft:acacia_slab",
+        "minecraft:acacia_slab",
+        "minecraft:acacia_slab",
+        "minecraft:acacia_planks",
+        "minecraft:chest",
+        "minecraft:acacia_planks",
+        "minecraft:acacia_planks",
+        null,
+        "minecraft:acacia_planks"
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "jugcraft:crafted/bamboo_side_table",
+      "jugcraft:newest/homeworks/bamboo_drawer"
+    ],
+    "outputs": [
+      {
+        "count": 2,
+        "id": "jugcraft:crafted_bamboo_side_table"
+      },
+      {
+        "count": 3,
+        "id": "jugcraft:homeworks_bamboo_drawer"
+      }
+    ],
+    "witness": {
+      "width": 3,
+      "height": 3,
+      "items": [
+        "minecraft:bamboo_slab",
+        "minecraft:bamboo_slab",
+        "minecraft:bamboo_slab",
+        "minecraft:bamboo_planks",
+        "minecraft:chest",
+        "minecraft:bamboo_planks",
+        "minecraft:bamboo_planks",
+        null,
+        "minecraft:bamboo_planks"
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "jugcraft:crafted/birch_side_table",
+      "jugcraft:newest/homeworks/birch_drawer"
+    ],
+    "outputs": [
+      {
+        "count": 2,
+        "id": "jugcraft:crafted_birch_side_table"
+      },
+      {
+        "count": 3,
+        "id": "jugcraft:homeworks_birch_drawer"
+      }
+    ],
+    "witness": {
+      "width": 3,
+      "height": 3,
+      "items": [
+        "minecraft:birch_slab",
+        "minecraft:birch_slab",
+        "minecraft:birch_slab",
+        "minecraft:birch_planks",
+        "minecraft:chest",
+        "minecraft:birch_planks",
+        "minecraft:birch_planks",
+        null,
+        "minecraft:birch_planks"
       ]
     }
   },
@@ -593,6 +1100,68 @@
   },
   {
     "recipes": [
+      "jugcraft:crafted/cherry_side_table",
+      "jugcraft:newest/homeworks/cherry_drawer"
+    ],
+    "outputs": [
+      {
+        "count": 2,
+        "id": "jugcraft:crafted_cherry_side_table"
+      },
+      {
+        "count": 3,
+        "id": "jugcraft:homeworks_cherry_drawer"
+      }
+    ],
+    "witness": {
+      "width": 3,
+      "height": 3,
+      "items": [
+        "minecraft:cherry_slab",
+        "minecraft:cherry_slab",
+        "minecraft:cherry_slab",
+        "minecraft:cherry_planks",
+        "minecraft:chest",
+        "minecraft:cherry_planks",
+        "minecraft:cherry_planks",
+        null,
+        "minecraft:cherry_planks"
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "jugcraft:crafted/crimson_side_table",
+      "jugcraft:newest/homeworks/crimson_drawer"
+    ],
+    "outputs": [
+      {
+        "count": 2,
+        "id": "jugcraft:crafted_crimson_side_table"
+      },
+      {
+        "count": 3,
+        "id": "jugcraft:homeworks_crimson_drawer"
+      }
+    ],
+    "witness": {
+      "width": 3,
+      "height": 3,
+      "items": [
+        "minecraft:crimson_slab",
+        "minecraft:crimson_slab",
+        "minecraft:crimson_slab",
+        "minecraft:crimson_planks",
+        "minecraft:chest",
+        "minecraft:crimson_planks",
+        "minecraft:crimson_planks",
+        null,
+        "minecraft:crimson_planks"
+      ]
+    }
+  },
+  {
+    "recipes": [
       "jugcraft:crafted/cyan_sheet",
       "jugcraft:seed_pouch"
     ],
@@ -619,6 +1188,37 @@
         null,
         "minecraft:cyan_wool",
         null
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "jugcraft:crafted/dark_oak_side_table",
+      "jugcraft:newest/homeworks/dark_oak_drawer"
+    ],
+    "outputs": [
+      {
+        "count": 2,
+        "id": "jugcraft:crafted_dark_oak_side_table"
+      },
+      {
+        "count": 3,
+        "id": "jugcraft:homeworks_dark_oak_drawer"
+      }
+    ],
+    "witness": {
+      "width": 3,
+      "height": 3,
+      "items": [
+        "minecraft:dark_oak_slab",
+        "minecraft:dark_oak_slab",
+        "minecraft:dark_oak_slab",
+        "minecraft:dark_oak_planks",
+        "minecraft:chest",
+        "minecraft:dark_oak_planks",
+        "minecraft:dark_oak_planks",
+        null,
+        "minecraft:dark_oak_planks"
       ]
     }
   },
@@ -681,6 +1281,37 @@
         null,
         "minecraft:green_wool",
         null
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "jugcraft:crafted/jungle_side_table",
+      "jugcraft:newest/homeworks/jungle_drawer"
+    ],
+    "outputs": [
+      {
+        "count": 2,
+        "id": "jugcraft:crafted_jungle_side_table"
+      },
+      {
+        "count": 3,
+        "id": "jugcraft:homeworks_jungle_drawer"
+      }
+    ],
+    "witness": {
+      "width": 3,
+      "height": 3,
+      "items": [
+        "minecraft:jungle_slab",
+        "minecraft:jungle_slab",
+        "minecraft:jungle_slab",
+        "minecraft:jungle_planks",
+        "minecraft:chest",
+        "minecraft:jungle_planks",
+        "minecraft:jungle_planks",
+        null,
+        "minecraft:jungle_planks"
       ]
     }
   },
@@ -810,6 +1441,68 @@
   },
   {
     "recipes": [
+      "jugcraft:crafted/mangrove_side_table",
+      "jugcraft:newest/homeworks/mangrove_drawer"
+    ],
+    "outputs": [
+      {
+        "count": 2,
+        "id": "jugcraft:crafted_mangrove_side_table"
+      },
+      {
+        "count": 3,
+        "id": "jugcraft:homeworks_mangrove_drawer"
+      }
+    ],
+    "witness": {
+      "width": 3,
+      "height": 3,
+      "items": [
+        "minecraft:mangrove_slab",
+        "minecraft:mangrove_slab",
+        "minecraft:mangrove_slab",
+        "minecraft:mangrove_planks",
+        "minecraft:chest",
+        "minecraft:mangrove_planks",
+        "minecraft:mangrove_planks",
+        null,
+        "minecraft:mangrove_planks"
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "jugcraft:crafted/oak_side_table",
+      "jugcraft:newest/homeworks/oak_drawer"
+    ],
+    "outputs": [
+      {
+        "count": 2,
+        "id": "jugcraft:crafted_oak_side_table"
+      },
+      {
+        "count": 3,
+        "id": "jugcraft:homeworks_oak_drawer"
+      }
+    ],
+    "witness": {
+      "width": 3,
+      "height": 3,
+      "items": [
+        "minecraft:oak_slab",
+        "minecraft:oak_slab",
+        "minecraft:oak_slab",
+        "minecraft:oak_planks",
+        "minecraft:chest",
+        "minecraft:oak_planks",
+        "minecraft:oak_planks",
+        null,
+        "minecraft:oak_planks"
+      ]
+    }
+  },
+  {
+    "recipes": [
       "jugcraft:crafted/orange_sheet",
       "jugcraft:seed_pouch"
     ],
@@ -934,6 +1627,96 @@
   },
   {
     "recipes": [
+      "jugcraft:crafted/spruce_side_table",
+      "jugcraft:newest/homeworks/spruce_drawer"
+    ],
+    "outputs": [
+      {
+        "count": 2,
+        "id": "jugcraft:crafted_spruce_side_table"
+      },
+      {
+        "count": 3,
+        "id": "jugcraft:homeworks_spruce_drawer"
+      }
+    ],
+    "witness": {
+      "width": 3,
+      "height": 3,
+      "items": [
+        "minecraft:spruce_slab",
+        "minecraft:spruce_slab",
+        "minecraft:spruce_slab",
+        "minecraft:spruce_planks",
+        "minecraft:chest",
+        "minecraft:spruce_planks",
+        "minecraft:spruce_planks",
+        null,
+        "minecraft:spruce_planks"
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "jugcraft:crafted/warped_side_table",
+      "jugcraft:newest/homeworks/warped_drawer"
+    ],
+    "outputs": [
+      {
+        "count": 2,
+        "id": "jugcraft:crafted_warped_side_table"
+      },
+      {
+        "count": 3,
+        "id": "jugcraft:homeworks_warped_drawer"
+      }
+    ],
+    "witness": {
+      "width": 3,
+      "height": 3,
+      "items": [
+        "minecraft:warped_slab",
+        "minecraft:warped_slab",
+        "minecraft:warped_slab",
+        "minecraft:warped_planks",
+        "minecraft:chest",
+        "minecraft:warped_planks",
+        "minecraft:warped_planks",
+        null,
+        "minecraft:warped_planks"
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "jugcraft:crafted/white_sheet",
+      "jugcraft:milkglass_cheesecloth"
+    ],
+    "outputs": [
+      {
+        "count": 8,
+        "id": "jugcraft:crafted_white_sheet"
+      },
+      {
+        "id": "jugcraft:milkglass_cheesecloth",
+        "count": 1
+      }
+    ],
+    "witness": {
+      "width": 3,
+      "height": 2,
+      "items": [
+        null,
+        "minecraft:string",
+        null,
+        "minecraft:white_wool",
+        "minecraft:white_wool",
+        "minecraft:white_wool"
+      ]
+    }
+  },
+  {
+    "recipes": [
       "jugcraft:crafted/white_sheet",
       "jugcraft:seed_pouch"
     ],
@@ -965,6 +1748,34 @@
   },
   {
     "recipes": [
+      "jugcraft:crafted/wood_bowl",
+      "jugcraft:window_bench"
+    ],
+    "outputs": [
+      {
+        "count": 3,
+        "id": "jugcraft:crafted_wood_bowl"
+      },
+      {
+        "id": "jugcraft:window_bench",
+        "count": 1
+      }
+    ],
+    "witness": {
+      "width": 3,
+      "height": 2,
+      "items": [
+        "minecraft:oak_slab",
+        null,
+        "minecraft:oak_slab",
+        null,
+        "minecraft:spruce_planks",
+        null
+      ]
+    }
+  },
+  {
+    "recipes": [
       "jugcraft:crafted/wood_plate",
       "jugcraft:platter"
     ],
@@ -976,6 +1787,31 @@
       {
         "id": "jugcraft:platter",
         "count": 1
+      }
+    ],
+    "witness": {
+      "width": 3,
+      "height": 1,
+      "items": [
+        "jugcraft:aged_maple_slab",
+        "jugcraft:aged_maple_slab",
+        "jugcraft:aged_maple_slab"
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "jugcraft:crafted/wood_plate",
+      "jugcraft:supps_item_shelf"
+    ],
+    "outputs": [
+      {
+        "count": 3,
+        "id": "jugcraft:crafted_wood_plate"
+      },
+      {
+        "id": "jugcraft:supps_item_shelf",
+        "count": 2
       }
     ],
     "witness": {
@@ -1021,6 +1857,60 @@
   },
   {
     "recipes": [
+      "jugcraft:folio_cubby",
+      "jugcraft:pantry_shelf"
+    ],
+    "outputs": [
+      {
+        "id": "jugcraft:folio_cubby",
+        "count": 2
+      },
+      {
+        "id": "jugcraft:pantry_shelf",
+        "count": 1
+      }
+    ],
+    "witness": {
+      "width": 3,
+      "height": 3,
+      "items": [
+        "minecraft:dark_oak_slab",
+        "minecraft:dark_oak_slab",
+        "minecraft:dark_oak_slab",
+        "minecraft:dark_oak_planks",
+        null,
+        "minecraft:dark_oak_planks",
+        "minecraft:dark_oak_slab",
+        "minecraft:dark_oak_slab",
+        "minecraft:dark_oak_slab"
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "jugcraft:forbidden/ender_pearl_fragment",
+      "jugcraft:pocket_nugget_ender"
+    ],
+    "outputs": [
+      {
+        "count": 4,
+        "id": "jugcraft:forbidden_ender_pearl_fragment"
+      },
+      {
+        "id": "jugcraft:pocket_nugget_ender",
+        "count": 9
+      }
+    ],
+    "witness": {
+      "width": 1,
+      "height": 1,
+      "items": [
+        "minecraft:ender_pearl"
+      ]
+    }
+  },
+  {
+    "recipes": [
       "jugcraft:furniture_material",
       "jugcraft:jimtafacts_gear/jimta_hand_treetap"
     ],
@@ -1035,12 +1925,114 @@
       }
     ],
     "witness": {
-      "width": 3,
-      "height": 1,
+      "width": 2,
+      "height": 2,
       "items": [
         "minecraft:oak_planks",
         "minecraft:oak_planks",
-        "minecraft:stick"
+        "minecraft:stick",
+        null
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "jugcraft:gas_curtain",
+      "jugcraft:market_shade"
+    ],
+    "outputs": [
+      {
+        "id": "jugcraft:gas_curtain",
+        "count": 1
+      },
+      {
+        "id": "jugcraft:market_shade",
+        "count": 1
+      }
+    ],
+    "witness": {
+      "width": 1,
+      "height": 3,
+      "items": [
+        "minecraft:stick",
+        "minecraft:red_wool",
+        "minecraft:white_wool"
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "jugcraft:gas_curtain",
+      "jugcraft:market_stripe"
+    ],
+    "outputs": [
+      {
+        "id": "jugcraft:gas_curtain",
+        "count": 1
+      },
+      {
+        "id": "jugcraft:market_stripe",
+        "count": 1
+      }
+    ],
+    "witness": {
+      "width": 1,
+      "height": 3,
+      "items": [
+        "minecraft:stick",
+        "minecraft:green_wool",
+        "minecraft:white_wool"
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "jugcraft:hanging_ghost",
+      "jugcraft:newest/holidayworks/ghost_balloon"
+    ],
+    "outputs": [
+      {
+        "id": "jugcraft:hanging_ghost",
+        "count": 2
+      },
+      {
+        "count": 1,
+        "id": "jugcraft:holidayworks_ghost_balloon"
+      }
+    ],
+    "witness": {
+      "width": 1,
+      "height": 3,
+      "items": [
+        "minecraft:black_dye",
+        "minecraft:white_wool",
+        "minecraft:string"
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "jugcraft:iron_knife",
+      "jugcraft:newest/chiselworks/chisel"
+    ],
+    "outputs": [
+      {
+        "id": "jugcraft:iron_knife",
+        "count": 1
+      },
+      {
+        "count": 1,
+        "id": "jugcraft:chiselworks_chisel"
+      }
+    ],
+    "witness": {
+      "width": 2,
+      "height": 2,
+      "items": [
+        null,
+        "minecraft:iron_ingot",
+        "minecraft:stick",
+        null
       ]
     }
   },
@@ -1066,6 +2058,68 @@
         "minecraft:white_wool",
         "minecraft:stick",
         "minecraft:iron_nugget"
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "jugcraft:jimtafacts_factory/gear_wood",
+      "jugcraft:supps_timber_frame"
+    ],
+    "outputs": [
+      {
+        "id": "jugcraft:jimta_wood_gear",
+        "count": 1
+      },
+      {
+        "id": "jugcraft:supps_timber_frame",
+        "count": 1
+      }
+    ],
+    "witness": {
+      "width": 3,
+      "height": 3,
+      "items": [
+        null,
+        "minecraft:stick",
+        null,
+        "minecraft:stick",
+        null,
+        "minecraft:stick",
+        null,
+        "minecraft:stick",
+        null
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "jugcraft:jimtafacts_gear/jimta_hand_treetap",
+      "jugcraft:newest/aquatic/wooden_fillet_knife"
+    ],
+    "outputs": [
+      {
+        "id": "jugcraft:jimta_hand_treetap",
+        "count": 1
+      },
+      {
+        "id": "jugcraft:aquatic_wooden_fillet_knife",
+        "count": 1
+      }
+    ],
+    "witness": {
+      "width": 3,
+      "height": 3,
+      "items": [
+        null,
+        null,
+        "minecraft:oak_planks",
+        null,
+        "minecraft:oak_planks",
+        null,
+        "minecraft:stick",
+        null,
+        null
       ]
     }
   },
@@ -1097,6 +2151,433 @@
         null,
         "minecraft:oak_planks",
         null
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "jugcraft:krampus_ember_glass",
+      "jugcraft:krampus_smoked_amber"
+    ],
+    "outputs": [
+      {
+        "id": "jugcraft:krampus_ember_glass",
+        "count": 4
+      },
+      {
+        "id": "jugcraft:krampus_smoked_amber",
+        "count": 6
+      }
+    ],
+    "witness": {
+      "width": 2,
+      "height": 2,
+      "items": [
+        "minecraft:glowstone",
+        "minecraft:glowstone",
+        "minecraft:glowstone",
+        "jugcraft:krampus_stolen_ribbon"
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "jugcraft:krampus_midnight_post",
+      "jugcraft:krampus_winter_ledger"
+    ],
+    "outputs": [
+      {
+        "id": "jugcraft:krampus_midnight_post",
+        "count": 6
+      },
+      {
+        "id": "jugcraft:krampus_winter_ledger",
+        "count": 4
+      }
+    ],
+    "witness": {
+      "width": 2,
+      "height": 2,
+      "items": [
+        "minecraft:paper",
+        "minecraft:paper",
+        "minecraft:paper",
+        "jugcraft:krampus_stolen_ribbon"
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "jugcraft:krampus_plum_parcel",
+      "jugcraft:krampus_plum_velvet"
+    ],
+    "outputs": [
+      {
+        "id": "jugcraft:krampus_plum_parcel",
+        "count": 4
+      },
+      {
+        "id": "jugcraft:krampus_plum_velvet",
+        "count": 6
+      }
+    ],
+    "witness": {
+      "width": 2,
+      "height": 2,
+      "items": [
+        "minecraft:purple_wool",
+        "minecraft:purple_wool",
+        "minecraft:purple_wool",
+        "jugcraft:krampus_stolen_ribbon"
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "jugcraft:newest/furnitureworks/dark_oak_counter",
+      "jugcraft:sloping_oak_rafter"
+    ],
+    "outputs": [
+      {
+        "count": 1,
+        "id": "jugcraft:furnitureworks_dark_oak_counter"
+      },
+      {
+        "id": "jugcraft:sloping_oak_rafter",
+        "count": 2
+      }
+    ],
+    "witness": {
+      "width": 1,
+      "height": 2,
+      "items": [
+        "minecraft:dark_oak_slab",
+        "minecraft:dark_oak_log"
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "jugcraft:newest/homeworks/cushion",
+      "jugcraft:wildlife_plush_bear"
+    ],
+    "outputs": [
+      {
+        "count": 1,
+        "id": "jugcraft:homeworks_cushion"
+      },
+      {
+        "id": "jugcraft:wildlife_plush_bear",
+        "count": 1
+      }
+    ],
+    "witness": {
+      "width": 3,
+      "height": 3,
+      "items": [
+        null,
+        "minecraft:string",
+        null,
+        "minecraft:string",
+        "minecraft:white_wool",
+        "minecraft:string",
+        null,
+        "minecraft:string",
+        null
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "jugcraft:newest/lightworks/white_paper_lamp",
+      "jugcraft:newest/twigworks/paper_lantern"
+    ],
+    "outputs": [
+      {
+        "count": 1,
+        "id": "jugcraft:lightworks_white_paper_lamp"
+      },
+      {
+        "count": 1,
+        "id": "jugcraft:twigworks_paper_lantern"
+      }
+    ],
+    "witness": {
+      "width": 3,
+      "height": 3,
+      "items": [
+        "minecraft:paper",
+        "minecraft:paper",
+        "minecraft:paper",
+        "minecraft:paper",
+        "minecraft:torch",
+        "minecraft:paper",
+        "minecraft:paper",
+        "minecraft:paper",
+        "minecraft:paper"
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "jugcraft:newest/twigworks/gravel_bricks",
+      "jugcraft:supps_gravel_bricks"
+    ],
+    "outputs": [
+      {
+        "count": 4,
+        "id": "jugcraft:twigworks_gravel_bricks"
+      },
+      {
+        "id": "jugcraft:supps_gravel_bricks",
+        "count": 4
+      }
+    ],
+    "witness": {
+      "width": 2,
+      "height": 2,
+      "items": [
+        "minecraft:gravel",
+        "minecraft:gravel",
+        "minecraft:gravel",
+        "minecraft:gravel"
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "jugcraft:newest/windowworks/bamboo_shutter",
+      "jugcraft:supps_flute"
+    ],
+    "outputs": [
+      {
+        "count": 1,
+        "id": "jugcraft:windowworks_bamboo_shutter"
+      },
+      {
+        "id": "jugcraft:supps_flute",
+        "count": 1
+      }
+    ],
+    "witness": {
+      "width": 1,
+      "height": 3,
+      "items": [
+        "minecraft:bamboo",
+        "minecraft:bamboo",
+        "minecraft:bamboo"
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "jugcraft:platter",
+      "jugcraft:supps_item_shelf"
+    ],
+    "outputs": [
+      {
+        "id": "jugcraft:platter",
+        "count": 1
+      },
+      {
+        "id": "jugcraft:supps_item_shelf",
+        "count": 2
+      }
+    ],
+    "witness": {
+      "width": 3,
+      "height": 1,
+      "items": [
+        "jugcraft:aged_maple_slab",
+        "jugcraft:aged_maple_slab",
+        "jugcraft:aged_maple_slab"
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "jugcraft:pyromaniacs_pants",
+      "jugcraft:workshop_overalls"
+    ],
+    "outputs": [
+      {
+        "id": "jugcraft:pyromaniacs_pants",
+        "count": 1
+      },
+      {
+        "id": "jugcraft:workshop_overalls",
+        "count": 1
+      }
+    ],
+    "witness": {
+      "width": 3,
+      "height": 3,
+      "items": [
+        "minecraft:blue_wool",
+        "minecraft:blue_wool",
+        "minecraft:blue_wool",
+        "minecraft:blue_wool",
+        null,
+        "minecraft:blue_wool",
+        "minecraft:black_wool",
+        null,
+        "minecraft:black_wool"
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "jugcraft:reverie_comet_puppet",
+      "jugcraft:reverie_fox_puppet"
+    ],
+    "outputs": [
+      {
+        "id": "jugcraft:reverie_comet_puppet",
+        "count": 1
+      },
+      {
+        "id": "jugcraft:reverie_fox_puppet",
+        "count": 1
+      }
+    ],
+    "witness": {
+      "width": 2,
+      "height": 3,
+      "items": [
+        null,
+        "minecraft:paper",
+        "minecraft:orange_dye",
+        null,
+        "minecraft:stick",
+        null
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "jugcraft:reverie_fern_puppet",
+      "jugcraft:reverie_hare_puppet"
+    ],
+    "outputs": [
+      {
+        "id": "jugcraft:reverie_fern_puppet",
+        "count": 1
+      },
+      {
+        "id": "jugcraft:reverie_hare_puppet",
+        "count": 1
+      }
+    ],
+    "witness": {
+      "width": 2,
+      "height": 3,
+      "items": [
+        null,
+        "minecraft:paper",
+        "minecraft:cyan_dye",
+        null,
+        "minecraft:stick",
+        null
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "jugcraft:reverie_heron_puppet",
+      "jugcraft:reverie_key_puppet"
+    ],
+    "outputs": [
+      {
+        "id": "jugcraft:reverie_heron_puppet",
+        "count": 1
+      },
+      {
+        "id": "jugcraft:reverie_key_puppet",
+        "count": 1
+      }
+    ],
+    "witness": {
+      "width": 2,
+      "height": 3,
+      "items": [
+        "minecraft:paper",
+        null,
+        null,
+        "minecraft:yellow_dye",
+        null,
+        "minecraft:stick"
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "jugcraft:string_from_flax",
+      "jugcraft:supps_doormat_2"
+    ],
+    "outputs": [
+      {
+        "id": "minecraft:string",
+        "count": 1
+      },
+      {
+        "id": "jugcraft:supps_doormat",
+        "count": 1
+      }
+    ],
+    "witness": {
+      "width": 2,
+      "height": 1,
+      "items": [
+        "jugcraft:flax",
+        "jugcraft:flax"
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "jugcraft:supps_shared_flax",
+      "jugcraft:supps_strings"
+    ],
+    "outputs": [
+      {
+        "id": "jugcraft:flax",
+        "count": 1
+      },
+      {
+        "id": "minecraft:string",
+        "count": 1
+      }
+    ],
+    "witness": {
+      "width": 1,
+      "height": 1,
+      "items": [
+        "jugcraft:supps_flax"
+      ]
+    }
+  },
+  {
+    "recipes": [
+      "minecraft:white_wool_slab",
+      "travelersbackpack:white_sleeping_bag"
+    ],
+    "outputs": [
+      {
+        "count": 6,
+        "id": "minecraft:white_wool_slab"
+      },
+      {
+        "id": "travelersbackpack:white_sleeping_bag",
+        "count": 1
+      }
+    ],
+    "witness": {
+      "width": 3,
+      "height": 1,
+      "items": [
+        "minecraft:white_wool",
+        "minecraft:white_wool",
+        "minecraft:white_wool"
       ]
     }
   }

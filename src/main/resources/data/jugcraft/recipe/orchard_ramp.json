@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "  T",
+    " T ",
+    "T S"
+  ],
+  "key": {
+    "S": "minecraft:stick",
+    "T": "minecraft:oak_slab"
+  },
+  "result": {
+    "id": "jugcraft:orchard_ramp",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

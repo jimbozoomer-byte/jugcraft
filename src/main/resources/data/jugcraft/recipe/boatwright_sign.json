@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "WWW",
+    " C "
+  ],
+  "key": {
+    "W": "jugcraft:sealed_willow",
+    "C": "jugcraft:chiming_seed"
+  },
+  "result": {
+    "id": "jugcraft:boatwright_sign",
+    "count": 2
+  }
+}

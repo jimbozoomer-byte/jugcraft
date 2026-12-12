@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "T T",
+    " P ",
+    " T "
+  ],
+  "key": {
+    "T": "minecraft:string",
+    "P": "minecraft:pink_wool"
+  },
+  "result": {
+    "id": "jugcraft:rosebow_heart",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " F ",
+    "GGG"
+  ],
+  "key": {
+    "F": "jugcraft:helix_fig",
+    "G": "jugcraft:reed_grain"
+  },
+  "result": {
+    "id": "jugcraft:reed_flatbread",
+    "count": 2
+  }
+}

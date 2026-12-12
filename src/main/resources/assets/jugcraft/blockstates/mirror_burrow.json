@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "shell=0": {
+      "model": "jugcraft:block/mirror_burrow_0"
+    },
+    "shell=1": {
+      "model": "jugcraft:block/mirror_burrow_1"
+    },
+    "shell=2": {
+      "model": "jugcraft:block/mirror_burrow_2"
+    },
+    "shell=3": {
+      "model": "jugcraft:block/mirror_burrow_3"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "jugcraft:item/satinwood_revolver",
+    "model": {
+      "type": "geckolib:geckolib"
+    }
+  }
+}

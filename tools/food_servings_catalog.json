@@ -2896,5 +2896,54 @@
     "source_model": "jugcraft:newest/jugtania/item/mana_cookie",
     "source_texture": "jugcraft:newest/jugtania/item/mana_cookie",
     "native_geometry": false
+  },
+  {
+    "id": "jugcraft:moon_pear",
+    "family": "fruit",
+    "native_geometry": false,
+    "source_model": "jugcraft:item/moon_pear",
+    "source_texture": "jugcraft:item/moon_pear"
+  },
+  {
+    "id": "jugcraft:helix_fig",
+    "family": "fruit",
+    "native_geometry": false,
+    "source_model": "jugcraft:item/helix_fig",
+    "source_texture": "jugcraft:item/helix_fig"
+  },
+  {
+    "id": "jugcraft:glass_fig",
+    "family": "fruit",
+    "native_geometry": false,
+    "source_model": "jugcraft:item/glass_fig",
+    "source_texture": "jugcraft:item/glass_fig"
+  },
+  {
+    "id": "jugcraft:glazier_date_square",
+    "family": "slice",
+    "native_geometry": false,
+    "source_model": "jugcraft:item/glazier_date_square",
+    "source_texture": "jugcraft:item/glazier_date_square"
+  },
+  {
+    "id": "jugcraft:tether_root",
+    "family": "vegetable",
+    "native_geometry": false,
+    "source_model": "jugcraft:item/tether_root",
+    "source_texture": "jugcraft:item/tether_root"
+  },
+  {
+    "id": "jugcraft:mica_fan",
+    "family": "mushroom",
+    "native_geometry": false,
+    "source_model": "jugcraft:item/mica_fan",
+    "source_texture": "jugcraft:item/mica_fan"
+  },
+  {
+    "id": "jugcraft:orchid_nectar",
+    "family": "bottle",
+    "native_geometry": false,
+    "source_model": "jugcraft:item/orchid_nectar",
+    "source_texture": "jugcraft:item/orchid_nectar"
   }
 ]

@@ -1,0 +1,227 @@
+{
+  "textures": {
+    "clay": "jugcraft:block/regolith_pot",
+    "particle": "jugcraft:block/regolith_pot",
+    "plant": "jugcraft:block/bell_willow_sapling_1"
+  },
+  "elements": [
+    {
+      "from": [
+        5.5,
+        0,
+        5.5
+      ],
+      "to": [
+        10.5,
+        4,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#clay",
+          "uv": [
+            0,
+            0,
+            5,
+            4
+          ]
+        },
+        "east": {
+          "texture": "#clay",
+          "uv": [
+            0,
+            0,
+            5,
+            4
+          ]
+        },
+        "south": {
+          "texture": "#clay",
+          "uv": [
+            0,
+            0,
+            5,
+            4
+          ]
+        },
+        "west": {
+          "texture": "#clay",
+          "uv": [
+            0,
+            0,
+            5,
+            4
+          ]
+        },
+        "up": {
+          "texture": "#clay",
+          "uv": [
+            6,
+            0,
+            11,
+            5
+          ]
+        },
+        "down": {
+          "texture": "#clay",
+          "uv": [
+            6,
+            0,
+            11,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        4,
+        5
+      ],
+      "to": [
+        11,
+        6,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#clay",
+          "uv": [
+            0,
+            4,
+            6,
+            6
+          ]
+        },
+        "east": {
+          "texture": "#clay",
+          "uv": [
+            0,
+            4,
+            6,
+            6
+          ]
+        },
+        "south": {
+          "texture": "#clay",
+          "uv": [
+            0,
+            4,
+            6,
+            6
+          ]
+        },
+        "west": {
+          "texture": "#clay",
+          "uv": [
+            0,
+            4,
+            6,
+            6
+          ]
+        },
+        "up": {
+          "texture": "#clay",
+          "uv": [
+            6,
+            6,
+            12,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#clay",
+          "uv": [
+            6,
+            0,
+            11,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        6,
+        8
+      ],
+      "to": [
+        12,
+        14,
+        8
+      ],
+      "rotation": {
+        "axis": "y",
+        "angle": -45,
+        "origin": [
+          8,
+          6,
+          8
+        ]
+      },
+      "faces": {
+        "north": {
+          "texture": "#plant",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#plant",
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        6,
+        8
+      ],
+      "to": [
+        12,
+        14,
+        8
+      ],
+      "rotation": {
+        "axis": "y",
+        "angle": 45,
+        "origin": [
+          8,
+          6,
+          8
+        ]
+      },
+      "faces": {
+        "north": {
+          "texture": "#plant",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#plant",
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

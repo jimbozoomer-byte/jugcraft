@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "jugcraft:block/drift_breccia",
+        "weight": 2
+      },
+      {
+        "model": "jugcraft:block/drift_breccia_ledge",
+        "weight": 1
+      },
+      {
+        "model": "jugcraft:block/drift_breccia_cleft",
+        "weight": 1
+      }
+    ]
+  }
+}

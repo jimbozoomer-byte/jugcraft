@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "jugcraft:block/canal_lotus_border",
+    "bottom": "jugcraft:block/shale_pavers",
+    "top": "jugcraft:block/canal_bed_dry"
+  }
+}

@@ -68,7 +68,10 @@ public class AlchemyArtifactGameTests {
     }
     @GameTest(maxTicks=20) public void flightIsPaidAndRemovingItRestoresSurvivalAbilities(GameTestHelper h) {
         var p=player(h);p.setItemInHand(InteractionHand.MAIN_HAND,active("swiftwolf_rending_gale"));AlchemyArtifacts.pulse(p);
-        h.assertTrue(p.getAbilities().mayfly&&Assaying.balance(p)==9984,"Paid flight lease");p.getAbilities().flying=true;p.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);AlchemyArtifacts.pulse(p);
+        h.assertTrue(p.getAbilities().mayfly&&Assaying.balance(p)==9992,"Swiftwolf costs eight per second");
+        for(int second=1;second<60;second++)AlchemyArtifacts.pulse(p);
+        h.assertTrue(Assaying.balance(p)==9520,"One minute costs 480");
+        p.getAbilities().flying=true;p.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);AlchemyArtifacts.pulse(p);
         h.assertTrue(!p.getAbilities().mayfly&&!p.getAbilities().flying&&p.hasEffect(MobEffects.SLOW_FALLING),"Removal revokes lease with safe descent");h.succeed();
     }
     @GameTest(maxTicks=20) public void unrelatedAndCreativeFlightAreNeverRevoked(GameTestHelper h) {
@@ -79,6 +82,13 @@ public class AlchemyArtifactGameTests {
     @GameTest(maxTicks=20) public void arcanaModesUseCorrespondingVisualFlagsAndReleaseFlight(GameTestHelper h) {
         var p=player(h);var ring=active("arcana_ring");AlchemyArtifacts.setMode(ring,3);p.setItemInHand(InteractionHand.MAIN_HAND,ring);AlchemyArtifacts.pulse(p);
         h.assertTrue(p.getAbilities().mayfly&&ring.has(AlchemyArtifacts.MODE_FLAGS.get(2)),"Wind mode flies and carries its visual selector");
+        h.assertTrue(Assaying.balance(p)==9984,"Arcana flight retains the ordinary cost");
+        var wind=active("swiftwolf_rending_gale");
+        AlchemyArtifacts.setMode(wind,1);p.setItemInHand(InteractionHand.OFF_HAND,wind);AlchemyArtifacts.pulse(p);
+        h.assertTrue(Assaying.balance(p)==9968,"Ward-only Swiftwolf does not discount Arcana");
+        AlchemyArtifacts.setMode(wind,2);AlchemyArtifacts.pulse(p);
+        h.assertTrue(Assaying.balance(p)==9960,"Both sources share the cheaper flight lease");
+        p.setItemInHand(InteractionHand.OFF_HAND,ItemStack.EMPTY);
         AlchemyArtifacts.setMode(ring,0);AlchemyArtifacts.pulse(p);h.assertTrue(!p.getAbilities().mayfly&&!ring.has(AlchemyArtifacts.MODE_FLAGS.get(2)),"Ice mode drops flight and old selector");h.succeed();
     }
     @GameTest(maxTicks=20) public void cropGrowthIsBoundedPaidAndRespectsClaims(GameTestHelper h) {

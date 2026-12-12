@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " G ",
+    "GPG",
+    " G "
+  ],
+  "key": {
+    "G": "jugcraft:clear_star_glass",
+    "P": "jugcraft:cream_star"
+  },
+  "result": {
+    "id": "jugcraft:honey_star_glass",
+    "count": 4
+  }
+}
