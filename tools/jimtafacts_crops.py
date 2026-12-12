@@ -67,7 +67,7 @@ def generate(shared=True):
  craft('coffee',['jugcraft:jimta_coffee_powder','jugcraft:jimta_empty_mug','minecraft:water_bucket'],'jugcraft:jimta_coffee_mug')
  craft('dark_coffee',['jugcraft:jimta_coffee_mug','jugcraft:jimta_coffee_powder','minecraft:sugar'],'jugcraft:jimta_dark_coffee_mug')
  craft('iced_coffee',['jugcraft:jimta_coffee_mug','minecraft:snowball','minecraft:sugar'],'jugcraft:jimta_iced_coffee_mug')
- craft('weeding_trowel',['minecraft:iron_ingot','minecraft:stick','minecraft:stick'],'jugcraft:jimta_weeding_trowel')
+ recipes['weeding_trowel']={'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': ['ISS'], 'key': {'I': 'minecraft:iron_ingot', 'S': 'minecraft:stick'}, 'result': {'id': 'jugcraft:jimta_weeding_trowel', 'count': 1}}
  craft('weed_ex',['minecraft:glass_bottle','minecraft:bone_meal','minecraft:spider_eye'],'jugcraft:jimta_weed_ex')
  craft('hydrating_cell',['jugcraft:tin_plate','minecraft:glass','jugcraft:rubber'],'jugcraft:jimta_hydrating_cell')
  recipes['coffee_powder']={'type':'jugcraft:crushing','ingredient':'jugcraft:jimta_coffee_beans','result':{'id':'jugcraft:jimta_coffee_powder','count':2},'time':100}

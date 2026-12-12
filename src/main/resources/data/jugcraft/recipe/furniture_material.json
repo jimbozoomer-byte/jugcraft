@@ -1,10 +1,13 @@
 {
-  "type": "minecraft:crafting_shapeless",
-  "ingredients": [
-    "#minecraft:planks",
-    "#minecraft:planks",
-    "minecraft:stick"
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PP",
+    "S "
   ],
+  "key": {
+    "P": "#minecraft:planks",
+    "S": "minecraft:stick"
+  },
   "result": {
     "id": "jugcraft:furniture_material",
     "count": 8

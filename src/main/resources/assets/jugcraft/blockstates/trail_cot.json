@@ -1,0 +1,84 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "part": "head"
+      },
+      "apply": {
+        "model": "jugcraft:block/woodland/trail_cot_head",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "head"
+      },
+      "apply": {
+        "model": "jugcraft:block/woodland/trail_cot_head",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "head"
+      },
+      "apply": {
+        "model": "jugcraft:block/woodland/trail_cot_head",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "head"
+      },
+      "apply": {
+        "model": "jugcraft:block/woodland/trail_cot_head",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "foot"
+      },
+      "apply": {
+        "model": "jugcraft:block/woodland/trail_cot_foot",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "foot"
+      },
+      "apply": {
+        "model": "jugcraft:block/woodland/trail_cot_foot",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "foot"
+      },
+      "apply": {
+        "model": "jugcraft:block/woodland/trail_cot_foot",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "foot"
+      },
+      "apply": {
+        "model": "jugcraft:block/woodland/trail_cot_foot",
+        "y": 270
+      }
+    }
+  ]
+}

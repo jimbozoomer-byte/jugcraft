@@ -1,0 +1,87 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "jugcraft:block/sail_selvedge",
+    "weft": "jugcraft:block/bridge_silk_7_4"
+  },
+  "elements": [
+    {
+      "from": [
+        -3.3137084989847594,
+        5.859667991878075,
+        0
+      ],
+      "to": [
+        19.31370849898476,
+        7.1596679918780755,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#weft",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#weft",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "north": {
+          "texture": "#weft",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#weft",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#weft",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#weft",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "z",
+        "angle": 45,
+        "origin": [
+          8,
+          6.509667991878075,
+          8
+        ]
+      }
+    }
+  ]
+}

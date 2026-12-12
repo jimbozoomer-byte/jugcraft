@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "GGG",
+    "GSG",
+    "GGG"
+  ],
+  "key": {
+    "G": "jugcraft:pressure_glass",
+    "S": "jugcraft:martian_sun_tile"
+  },
+  "result": {
+    "id": "jugcraft:sunburst_glass",
+    "count": 8
+  }
+}

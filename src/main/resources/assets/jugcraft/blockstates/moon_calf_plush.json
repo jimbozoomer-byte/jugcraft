@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/moon_calf_plush",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "jugcraft:block/moon_calf_plush",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/moon_calf_plush",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/moon_calf_plush",
+      "y": 270
+    }
+  }
+}

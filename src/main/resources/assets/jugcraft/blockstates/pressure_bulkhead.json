@@ -1,0 +1,132 @@
+{
+  "variants": {
+    "facing=north,half=lower,open=false,cycling=false": {
+      "model": "jugcraft:block/pressure_bulkhead_lower_closed",
+      "y": 0
+    },
+    "facing=east,half=lower,open=false,cycling=false": {
+      "model": "jugcraft:block/pressure_bulkhead_lower_closed",
+      "y": 90
+    },
+    "facing=south,half=lower,open=false,cycling=false": {
+      "model": "jugcraft:block/pressure_bulkhead_lower_closed",
+      "y": 180
+    },
+    "facing=west,half=lower,open=false,cycling=false": {
+      "model": "jugcraft:block/pressure_bulkhead_lower_closed",
+      "y": 270
+    },
+    "facing=north,half=lower,open=false,cycling=true": {
+      "model": "jugcraft:block/pressure_bulkhead_lower_cycling",
+      "y": 0
+    },
+    "facing=east,half=lower,open=false,cycling=true": {
+      "model": "jugcraft:block/pressure_bulkhead_lower_cycling",
+      "y": 90
+    },
+    "facing=south,half=lower,open=false,cycling=true": {
+      "model": "jugcraft:block/pressure_bulkhead_lower_cycling",
+      "y": 180
+    },
+    "facing=west,half=lower,open=false,cycling=true": {
+      "model": "jugcraft:block/pressure_bulkhead_lower_cycling",
+      "y": 270
+    },
+    "facing=north,half=lower,open=true,cycling=false": {
+      "model": "jugcraft:block/pressure_bulkhead_lower_open",
+      "y": 0
+    },
+    "facing=north,half=lower,open=true,cycling=true": {
+      "model": "jugcraft:block/pressure_bulkhead_lower_open",
+      "y": 0
+    },
+    "facing=east,half=lower,open=true,cycling=false": {
+      "model": "jugcraft:block/pressure_bulkhead_lower_open",
+      "y": 90
+    },
+    "facing=east,half=lower,open=true,cycling=true": {
+      "model": "jugcraft:block/pressure_bulkhead_lower_open",
+      "y": 90
+    },
+    "facing=south,half=lower,open=true,cycling=false": {
+      "model": "jugcraft:block/pressure_bulkhead_lower_open",
+      "y": 180
+    },
+    "facing=south,half=lower,open=true,cycling=true": {
+      "model": "jugcraft:block/pressure_bulkhead_lower_open",
+      "y": 180
+    },
+    "facing=west,half=lower,open=true,cycling=false": {
+      "model": "jugcraft:block/pressure_bulkhead_lower_open",
+      "y": 270
+    },
+    "facing=west,half=lower,open=true,cycling=true": {
+      "model": "jugcraft:block/pressure_bulkhead_lower_open",
+      "y": 270
+    },
+    "facing=north,half=upper,open=false,cycling=false": {
+      "model": "jugcraft:block/pressure_bulkhead_upper_closed",
+      "y": 0
+    },
+    "facing=east,half=upper,open=false,cycling=false": {
+      "model": "jugcraft:block/pressure_bulkhead_upper_closed",
+      "y": 90
+    },
+    "facing=south,half=upper,open=false,cycling=false": {
+      "model": "jugcraft:block/pressure_bulkhead_upper_closed",
+      "y": 180
+    },
+    "facing=west,half=upper,open=false,cycling=false": {
+      "model": "jugcraft:block/pressure_bulkhead_upper_closed",
+      "y": 270
+    },
+    "facing=north,half=upper,open=false,cycling=true": {
+      "model": "jugcraft:block/pressure_bulkhead_upper_cycling",
+      "y": 0
+    },
+    "facing=east,half=upper,open=false,cycling=true": {
+      "model": "jugcraft:block/pressure_bulkhead_upper_cycling",
+      "y": 90
+    },
+    "facing=south,half=upper,open=false,cycling=true": {
+      "model": "jugcraft:block/pressure_bulkhead_upper_cycling",
+      "y": 180
+    },
+    "facing=west,half=upper,open=false,cycling=true": {
+      "model": "jugcraft:block/pressure_bulkhead_upper_cycling",
+      "y": 270
+    },
+    "facing=north,half=upper,open=true,cycling=false": {
+      "model": "jugcraft:block/pressure_bulkhead_upper_open",
+      "y": 0
+    },
+    "facing=north,half=upper,open=true,cycling=true": {
+      "model": "jugcraft:block/pressure_bulkhead_upper_open",
+      "y": 0
+    },
+    "facing=east,half=upper,open=true,cycling=false": {
+      "model": "jugcraft:block/pressure_bulkhead_upper_open",
+      "y": 90
+    },
+    "facing=east,half=upper,open=true,cycling=true": {
+      "model": "jugcraft:block/pressure_bulkhead_upper_open",
+      "y": 90
+    },
+    "facing=south,half=upper,open=true,cycling=false": {
+      "model": "jugcraft:block/pressure_bulkhead_upper_open",
+      "y": 180
+    },
+    "facing=south,half=upper,open=true,cycling=true": {
+      "model": "jugcraft:block/pressure_bulkhead_upper_open",
+      "y": 180
+    },
+    "facing=west,half=upper,open=true,cycling=false": {
+      "model": "jugcraft:block/pressure_bulkhead_upper_open",
+      "y": 270
+    },
+    "facing=west,half=upper,open=true,cycling=true": {
+      "model": "jugcraft:block/pressure_bulkhead_upper_open",
+      "y": 270
+    }
+  }
+}

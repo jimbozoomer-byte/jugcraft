@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "jugcraft:block/pear_ripening_shelf",
+    "end": "jugcraft:block/milkglass_pear_planks"
+  }
+}

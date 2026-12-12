@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "jugcraft:block/dusk_selenite_lantern"
+    },
+    "hanging=true": {
+      "model": "jugcraft:block/dusk_selenite_lantern_hanging"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SCS",
+    "BBB",
+    " W "
+  ],
+  "key": {
+    "S": "jugcraft:crater_swiss_wedge",
+    "C": "jugcraft:silver_clover",
+    "B": "minecraft:bread",
+    "W": "minecraft:bowl"
+  },
+  "result": {
+    "id": "jugcraft:crater_swiss_fondue",
+    "count": 1
+  }
+}

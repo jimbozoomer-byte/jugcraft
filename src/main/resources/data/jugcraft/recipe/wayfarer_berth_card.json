@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PGP",
+    " C "
+  ],
+  "key": {
+    "P": "minecraft:paper",
+    "G": "minecraft:glow_ink_sac",
+    "C": "minecraft:compass"
+  },
+  "result": {
+    "id": "jugcraft:wayfarer_berth_card",
+    "count": 1
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "jugcraft:block/studio_sky"
+      },
+      {
+        "model": "jugcraft:block/studio_sky_1"
+      },
+      {
+        "model": "jugcraft:block/studio_sky_2"
+      },
+      {
+        "model": "jugcraft:block/studio_sky_3"
+      },
+      {
+        "model": "jugcraft:block/studio_sky_4"
+      },
+      {
+        "model": "jugcraft:block/studio_sky_5"
+      },
+      {
+        "model": "jugcraft:block/studio_sky_6"
+      }
+    ]
+  }
+}

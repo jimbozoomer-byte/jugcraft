@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "jugcraft:block/stripped_rift_spire_log",
+    "end": "jugcraft:block/stripped_rift_spire_log_top"
+  }
+}

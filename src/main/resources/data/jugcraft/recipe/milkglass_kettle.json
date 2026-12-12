@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " S ",
+    "MIM",
+    " B "
+  ],
+  "key": {
+    "B": "minecraft:blue_dye",
+    "I": "minecraft:iron_ingot",
+    "M": "minecraft:iron_nugget",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "jugcraft:milkglass_kettle",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

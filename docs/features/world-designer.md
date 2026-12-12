@@ -18,6 +18,12 @@ Schema 1 stores name, bounded immutable height grid, biome cell IDs, spawn, opti
 
 Catalog block IDs reserve space for future building tools; they do not imply a working block painter. Roads, arbitrary city assembly, rotations, schematic import, cave sculpting, custom water levels, 3D previews, collision exclusion of random structures, and retrogen are outside this version.
 
+## Martian settlements, December 8, 2026
+
+OpenAI Codex (GPT-6) added an optional `martianCanals` design setting. See [the controls](../WORLD_DESIGNER.md#martian-canal-cities). An inherited setting leaves old designs and exports unchanged. The editor validates schema 1, a boolean switch and whole spacing from 12 through 64 chunks. Mars reads the same bounds. New seed-dependent survey sites appear in generated terrain.
+
+The 25 Node checks passed. For a game check, I used the editor model with the full vanilla 26.3 Overworld noise settings to export two ZIPs at 12 chunks. I loaded each ZIP in a fresh dedicated fixture world. All nine predicted plazas and sluices appeared with cities enabled. All nine were absent with cities disabled. Chart lookup followed the switch in both worlds. The small synthetic noise object in the Node unit tests is insufficient for a playable export.
+
 ## Validation evidence
 
 Evidence was collected on Windows on 5 October 2026 with the approved full dependency collection. Tests use disposable local worlds; the owner's normal server was not used.

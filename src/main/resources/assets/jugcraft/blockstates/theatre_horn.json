@@ -1,0 +1,43 @@
+{
+  "variants": {
+    "bar=0": {
+      "model": "jugcraft:block/horn_quiet"
+    },
+    "bar=1": {
+      "model": "jugcraft:block/horn_song"
+    },
+    "bar=2": {
+      "model": "jugcraft:block/horn_song"
+    },
+    "bar=3": {
+      "model": "jugcraft:block/horn_song"
+    },
+    "bar=4": {
+      "model": "jugcraft:block/horn_song"
+    },
+    "bar=5": {
+      "model": "jugcraft:block/horn_song"
+    },
+    "bar=6": {
+      "model": "jugcraft:block/horn_song"
+    },
+    "bar=7": {
+      "model": "jugcraft:block/horn_song"
+    },
+    "bar=8": {
+      "model": "jugcraft:block/horn_song"
+    },
+    "bar=9": {
+      "model": "jugcraft:block/horn_song"
+    },
+    "bar=10": {
+      "model": "jugcraft:block/horn_song"
+    },
+    "bar=11": {
+      "model": "jugcraft:block/horn_song"
+    },
+    "bar=12": {
+      "model": "jugcraft:block/horn_song"
+    }
+  }
+}

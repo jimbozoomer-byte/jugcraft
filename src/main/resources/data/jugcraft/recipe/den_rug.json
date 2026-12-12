@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "EHE",
+    "YEY"
+  ],
+  "key": {
+    "E": "minecraft:green_wool",
+    "H": "minecraft:white_wool",
+    "Y": "minecraft:brown_wool"
+  },
+  "result": {
+    "id": "jugcraft:den_rug",
+    "count": 6
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

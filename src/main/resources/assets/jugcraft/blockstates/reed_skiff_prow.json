@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/reed_skiff_prow"
+    },
+    "facing=east": {
+      "model": "jugcraft:block/reed_skiff_prow",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/reed_skiff_prow",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/reed_skiff_prow",
+      "y": 270
+    }
+  }
+}

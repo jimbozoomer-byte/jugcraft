@@ -75,6 +75,40 @@ The separate hall spans 16 chunks around 208, 64, 16 in Meridian. First use chec
 
 The new source lives in `HourHall`, `HourKeeper`, `Hours`, `Resonator` and the corresponding client renderers. The standard generators call `hour_keepers.py`, `hour_glass.py` and `hour_sky.py`. Run `HourGameTests` for puzzle arithmetic, reusable patterns and redstone. Run `HourReview` for real entry, conflict handling, personal clues, rewards, a full inventory, safe return and pictures. Check simultaneous visitors and optional shader packs with players before promotion.
 
+## The Infinite Workshop
+
+OpenAI Codex (GPT-6), December 7, 2026. Local development.
+
+Enter the Thirteenth Hour as usual. At its **south return dial**, sneak and use to visit Iona. Using the dial standing up still takes you to the market. You can visit before solving any of the three halls. The original return timer keeps running.
+
+Iona is a vast clockwork elf suspended in a dark nave. The wheels behind her turn in pairs. She watches the visitor and holds a living model of the selected world. She is harmless. Each visitor sees their own work, even at the same bench. Reduced motion holds the moving scenery still. On a first completion a small copy of the world travels from her hands to the middle key and a brass seal closes around it. Reduced motion skips that animation. The alternating escapements use Ambient volume. The keys and the finishing chimes use Blocks volume.
+
+- **I** selects the core. **III** selects the sky. Sneak to turn either one backwards.
+- **II** finishes the model. Sneak and use II for the next commission. There is no timing requirement or penalty for experimenting.
+- The dial behind you returns to the market. Use `/meridian leave` to go home. Iona remembers the settings and finished commissions on later visits.
+- If your inventory fills up, free a slot and use `/meridian gifts`. Each first completion earns one model. Finishing all three opens the lens in Iona’s crown and earns the clock. Repeating a design keeps your original reward.
+
+<details>
+<summary>Commission solutions</summary>
+
+| Patron | Core | Sky |
+| --- | --- | --- |
+| Nella | Water | Twin moons |
+| Brindle | Ember | Rings |
+| Pip | Seed | Sun |
+
+</details>
+
+At home, use a model or pulse it with redstone to see its other state. Keep the model or clock in your off hand at the Clockmaker’s Press. One Dream Bearing makes another copy. Eight Midnight Enamel make eight matching mosaic tiles. You keep the pattern.
+
+[WorkshopPairReview](../TESTING.md#two-isolated-clients) checks two visitors at the same bench. In the December 7 private run, one client saw an ocean and the other saw a ringed ember. Each received only their own commission. Leaving early kept the other player’s ticket intact.
+
+The four sample rewards stand in pairs along the sides of the nave. Keep the rear candle rows behind the plinths. The client review checks the block on each plinth as well as the rewards in the player’s inventory. The layout is built on first entry. A disposable world that already opened the earlier December 7 prototype keeps its original layout. Use a fresh test world to inspect changes.
+
+The December 7 art revision by OpenAI Codex (GPT-6) gives Iona tapered porcelain cheek plates, pointed ears, painted irises, gilded repairs, embroidered panels and engraved wheel hubs. Her moving eyes, fingers, crown and commissions still use the existing animation and player state. The 512-pixel alloy sheet uses eight columns of 64-pixel tiles. Keep the first white texel for planet colors. The first sixteen tiles are materials, the next sixteen are elongated versions, and tiles 32 through 43 hold fitted artwork. Update the UV mapping and generator together.
+
+The room uses a shared floor and client-rendered scenery. Its gears, windows and elf require no ticking entities. Edit the native scene in `WorkshopStage`, `WorkshopMesh` and `WorkshopWorlds`. The art sources are `tools/meridian_workshop.py` and `tools/workshop_cathedral.py`. The dedicated tests live in `HourGameTests`. The private client route and screenshots live in `WorkshopReview`.
+
 ## Process restart fixture
 
 The Windows review passed in two separate Minecraft JVMs on December 3. In a fresh disposable game directory, run just MeridianReview with `-Djugcraft.review.meridianRestart=save`. This purchases four bearings, quits inside the market and marks the newly created test save. Exit the JVM completely. Run again in the same directory with `-Djugcraft.review.meridianRestart=resume`. Keep the same local test account. The fixture opens only a marked save, checks the exact home block, four bearings, one visit and a cleared ticket, then waits for shutdown. Omit the property for the usual single-process gallery. This exercises an integrated server restart. Simultaneous human shoppers on a dedicated host remain a separate check.

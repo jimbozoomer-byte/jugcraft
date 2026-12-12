@@ -1,0 +1,353 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "dairy_brass": "jugcraft:block/dairy_brass",
+    "dairy_culture": "jugcraft:block/dairy_culture",
+    "dairy_glass": "jugcraft:block/dairy_glass",
+    "dairy_tin": "jugcraft:block/dairy_tin",
+    "oak": "jugcraft:block/luna_oak",
+    "particle": "jugcraft:block/dairy_culture"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        0,
+        4
+      ],
+      "to": [
+        12,
+        1,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#dairy_tin",
+          "uv": [
+            4,
+            15,
+            12,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#dairy_tin",
+          "uv": [
+            4,
+            15,
+            12,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#dairy_tin",
+          "uv": [
+            4,
+            15,
+            12,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#dairy_tin",
+          "uv": [
+            4,
+            15,
+            12,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#dairy_tin",
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#dairy_tin",
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        1,
+        4
+      ],
+      "to": [
+        12,
+        8,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#dairy_glass",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#dairy_glass",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#dairy_glass",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#dairy_glass",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#dairy_glass",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#dairy_glass",
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4.5,
+        0.9,
+        4.5
+      ],
+      "to": [
+        11.5,
+        6,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#dairy_culture",
+          "uv": [
+            4.5,
+            10,
+            11.5,
+            15
+          ]
+        },
+        "south": {
+          "texture": "#dairy_culture",
+          "uv": [
+            4.5,
+            10,
+            11.5,
+            15
+          ]
+        },
+        "west": {
+          "texture": "#dairy_culture",
+          "uv": [
+            4.5,
+            10,
+            11.5,
+            15
+          ]
+        },
+        "east": {
+          "texture": "#dairy_culture",
+          "uv": [
+            4.5,
+            10,
+            11.5,
+            15
+          ]
+        },
+        "up": {
+          "texture": "#dairy_culture",
+          "uv": [
+            4.5,
+            4.5,
+            11.5,
+            11.5
+          ]
+        },
+        "down": {
+          "texture": "#dairy_culture",
+          "uv": [
+            4.5,
+            4.5,
+            11.5,
+            11.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        8,
+        5
+      ],
+      "to": [
+        11,
+        9,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#dairy_brass",
+          "uv": [
+            5,
+            7,
+            11,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#dairy_brass",
+          "uv": [
+            5,
+            7,
+            11,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#dairy_brass",
+          "uv": [
+            5,
+            7,
+            11,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#dairy_brass",
+          "uv": [
+            5,
+            7,
+            11,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#dairy_brass",
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#dairy_brass",
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        9,
+        5
+      ],
+      "to": [
+        11,
+        10,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#oak",
+          "uv": [
+            5,
+            6,
+            11,
+            7
+          ]
+        },
+        "south": {
+          "texture": "#oak",
+          "uv": [
+            5,
+            6,
+            11,
+            7
+          ]
+        },
+        "west": {
+          "texture": "#oak",
+          "uv": [
+            5,
+            6,
+            11,
+            7
+          ]
+        },
+        "east": {
+          "texture": "#oak",
+          "uv": [
+            5,
+            6,
+            11,
+            7
+          ]
+        },
+        "up": {
+          "texture": "#oak",
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#oak",
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ]
+        }
+      }
+    }
+  ]
+}

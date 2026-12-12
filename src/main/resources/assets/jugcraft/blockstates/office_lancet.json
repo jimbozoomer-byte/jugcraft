@@ -1,0 +1,31 @@
+{
+  "variants": {
+    "design=0": {
+      "model": "jugcraft:block/office_lancet_0"
+    },
+    "design=1": {
+      "model": "jugcraft:block/office_lancet_1"
+    },
+    "design=2": {
+      "model": "jugcraft:block/office_lancet_2"
+    },
+    "design=3": {
+      "model": "jugcraft:block/office_lancet_3"
+    },
+    "design=4": {
+      "model": "jugcraft:block/office_lancet_4"
+    },
+    "design=5": {
+      "model": "jugcraft:block/office_lancet_5"
+    },
+    "design=6": {
+      "model": "jugcraft:block/office_lancet_6"
+    },
+    "design=7": {
+      "model": "jugcraft:block/office_lancet_7"
+    },
+    "design=8": {
+      "model": "jugcraft:block/office_lancet_8"
+    }
+  }
+}

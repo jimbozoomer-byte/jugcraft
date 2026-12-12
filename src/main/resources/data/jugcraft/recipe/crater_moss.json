@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "RW",
+    "WR"
+  ],
+  "key": {
+    "R": "jugcraft:lunar_regolith",
+    "W": "jugcraft:tide_blossom"
+  },
+  "result": {
+    "id": "jugcraft:crater_moss",
+    "count": 4
+  }
+}

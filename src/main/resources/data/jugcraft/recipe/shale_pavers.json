@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AA",
+    "AA"
+  ],
+  "key": {
+    "A": "jugcraft:martian_shale"
+  },
+  "result": {
+    "id": "jugcraft:shale_pavers",
+    "count": 4
+  }
+}

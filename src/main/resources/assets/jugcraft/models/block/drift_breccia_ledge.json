@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "jugcraft:block/drift_breccia_ledge"
+  }
+}

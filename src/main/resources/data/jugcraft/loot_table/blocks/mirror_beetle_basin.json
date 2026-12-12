@@ -1,0 +1,154 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jugcraft:mirror_beetle_basin"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jugcraft:mirror_beetle_pod",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "jugcraft:mirror_beetle_basin",
+            "state": {
+              "brood": "1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jugcraft:mirror_beetle_pod",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "jugcraft:mirror_beetle_basin",
+            "state": {
+              "brood": "2"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jugcraft:mirror_beetle_pod",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "jugcraft:mirror_beetle_basin",
+            "state": {
+              "brood": "3"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jugcraft:mirror_beetle_pod",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "jugcraft:mirror_beetle_basin",
+            "state": {
+              "brood": "4"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jugcraft:mirror_beetle_pod",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "jugcraft:mirror_beetle_basin",
+            "state": {
+              "brood": "5"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jugcraft:mirror_beetle_pod",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "jugcraft:mirror_beetle_basin",
+            "state": {
+              "brood": "6"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jugcraft:glass_fig",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "jugcraft:mirror_beetle_basin",
+            "state": {
+              "brood": "6"
+            }
+          },
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": 2
+          }
+        }
+      ]
+    }
+  ]
+}

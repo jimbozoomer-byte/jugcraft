@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "pattern": [
+    " G ",
+    "PYP"
+  ],
+  "key": {
+    "G": "minecraft:green_dye",
+    "P": "minecraft:paper",
+    "Y": "minecraft:yellow_dye"
+  },
+  "result": {
+    "id": "jugcraft:holly_green_parcel",
+    "count": 1
+  }
+}

@@ -42,8 +42,12 @@ public final class ReverieBook extends Screen implements ScreenKit.Fitted {
     }
     private static Component msg(String k,Object... args) { return DreamWorkshop.text(k,args); }
     static void hint(List<Component> lines,Component text) {
+        // Creative search indexes tooltip text on a worker. Measuring a new glyph can
+        // upload its texture, so only wrap the tooltip on the client render thread.
+        var client=Minecraft.getInstance();
+        if (client==null || !client.isSameThread()) { lines.add(text);return; }
         String line="";
-        var font=Minecraft.getInstance().font;
+        var font=client.font;
         if (font==null) { lines.add(text);return; }
         for (String word:text.getString().split(" ")) {
             if (!line.isEmpty() && font.width(line+" "+word)>200) {

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP",
+    " A "
+  ],
+  "key": {
+    "P": "minecraft:paper",
+    "A": "minecraft:acacia_planks"
+  },
+  "result": {
+    "id": "jugcraft:cider_napkins",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "jugcraft:block/milkglass_pear_bookshelf",
+    "bottom": "jugcraft:block/milkglass_pear_planks",
+    "top": "jugcraft:block/milkglass_pear_planks"
+  }
+}

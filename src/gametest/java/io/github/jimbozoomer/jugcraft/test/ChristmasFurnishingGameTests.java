@@ -18,6 +18,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.inventory.StonecutterMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
@@ -51,6 +52,41 @@ public final class ChristmasFurnishingGameTests {
         var result = recipe.map(r -> r.value().assemble(input)).orElse(ItemStack.EMPTY);
         h.assertTrue(!result.isEmpty() && result.is(block(name).asItem()) && result.getCount() == count,
                 "Survival crafting yields "+count+" "+name+", got "+result);
+    }
+
+    @GameTest public void cutPlaceRecoverAndRecombineCandyStripes(GameTestHelper h) {
+        var level=h.getLevel();
+        var at=h.absolutePos(new BlockPos(2,3,2));
+        var p=player(h,at);
+        var striped=block("cavern_candy_cane_block");
+        var cutter=new StonecutterMenu(1,p.getInventory());
+        cutter.getSlot(0).set(new ItemStack(striped));
+        for(String color:List.of("red","white")){
+            var solid=block("solid_"+color+"_candy_cane_block");
+            boolean found=false;
+            for(int i=0;i<cutter.getNumberOfVisibleRecipes();i++){
+                cutter.clickMenuButton(p,i);
+                var result=cutter.getSlot(1).getItem();
+                if(result.is(solid.asItem()) && result.getCount()==1)found=true;
+            }
+            h.assertTrue(found,"Cut a single "+color+" block from one striped block");
+            for(var face:List.of(Direction.UP,Direction.EAST,Direction.SOUTH)){
+                var support=at.relative(face.getOpposite());
+                level.setBlockAndUpdate(support,Blocks.STONE.defaultBlockState());
+                place(p,solid,support,face);
+                var state=level.getBlockState(at);
+                h.assertTrue(state.is(solid) && state.getValue(BlockStateProperties.AXIS)==face.getAxis(),
+                        color+" end swirl follows the clicked face "+face);
+                h.assertTrue(state.isCollisionShapeFullBlock(level,at) && state.canOcclude(),"Solid candy wall");
+                var drops=Block.getDrops(state,level,at,null,p,new ItemStack(Items.IRON_PICKAXE));
+                h.assertTrue(drops.size()==1 && drops.getFirst().is(solid.asItem())
+                        && drops.getFirst().getCount()==1,"Recover one finish without Silk Touch");
+                level.removeBlock(at,false);
+                level.removeBlock(support,false);
+            }
+        }
+        craft(h,"cavern_candy_cane_block",2,"jugcraft:solid_white_candy_cane_block jugcraft:solid_red_candy_cane_block");
+        h.succeed();
     }
 
     @GameTest public void allFourteenPiecesCraftFromTheirSurvivalPatterns(GameTestHelper h) {

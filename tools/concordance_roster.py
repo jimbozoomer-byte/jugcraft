@@ -65,9 +65,12 @@ KIND_PORTRAITS = {"familiar": "jugcraft:hearthling", "spirit": "", "construct": 
 # (tools/lairs.py LAIRS' display, as lair.jugcraft.<lair> says it, its "The" lower-cased mid-sentence) and a Planarium's
 # cells by the block's name (block.jugcraft.nouveau_planarium; the unit review, D8). check_roster holds it to
 # data/jugcraft/dimension.
-DIMENSIONS = {"jugcraft:krampus_hollow": "Krampus Hollow", "jugcraft:meridian": "Meridian", "minecraft:overworld": "the Overworld", "minecraft:the_nether": "the Nether", "minecraft:the_end": "the End",
+DIMENSIONS = {"jugcraft:deaths_office": "Death's Office", "jugcraft:mars": "Mars", "jugcraft:moon": "the Moon",
+              "jugcraft:orbit": "orbit", "jugcraft:venus": "Venus",
+              "jugcraft:krampus_hollow": "Krampus Hollow", "jugcraft:meridian": "Meridian", "minecraft:overworld": "the Overworld", "minecraft:the_nether": "the Nether", "minecraft:the_end": "the End",
               **{f"{MOD}:{lair}": "t" + spec["display"][1:] if spec["display"].startswith("The ") else spec["display"]
                  for lair, spec in lairs.LAIRS.items()},
+              f"{MOD}:asteroid_belt": "the Asteroid Belt",
               f"{MOD}:nouveau_planarium": "a Planarium",
               # Main's Jimtafacts spellbooks (#475): its Pocket Dimension spell's place.
               f"{MOD}:jimtafacts_pocket_dimension": "a Pocket Dimension"}

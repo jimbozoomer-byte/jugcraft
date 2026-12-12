@@ -58,6 +58,50 @@
   const zoneColor={frigid:'#d5e6e8',central:'#5f8b58',hot:'#dcab5f',temperate:'#2e6b57'}, zoneInk={frigid:'#1b2c2c',central:'#eef5e4',hot:'#2d2212',temperate:'#e6f2e9'};
   const zoneName={frigid:'Frigid',central:'Central',hot:'Hot',temperate:'Temperate'}, zoneHint={frigid:'frigid biome pools only · painted cells still win',central:'normal biome mix, unchanged',hot:'desert · savanna · jungle pools',temperate:'forest · taiga · grassland pools'};
   const climateOn=()=>Boolean(design.climate&&design.climate.enabled===true), climateValues=()=>design.climate||M.createClimate();
+  function marsNote(mode,spacing){
+    $('mars-spacing-label').hidden=mode!=='on';
+    $('mars-note').textContent=mode==='inherit'?'No Mars override will be exported.':mode==='off'?
+      'New Mars chunks will have no canal cities or pyramids. Existing towns remain.':
+      spacing+' chunks (about '+(spacing*16)+' blocks). The first city stays near the origin. Use Martian Ochre on Mars to find a plaza.';
+  }
+  function syncMars(){
+    const rule=design.martianCanals;
+    const mode=!rule?'inherit':rule.enabled?'on':'off';
+    $('mars-mode').value=mode;
+    $('mars-spacing').value=String(rule?.spacing??24);
+    marsNote(mode,Number($('mars-spacing').value));
+  }
+  $('mars-spacing').oninput=()=>marsNote('on',Number($('mars-spacing').value));
+  $('mars-mode').onchange=$('mars-spacing').onchange=()=>{
+    remember();
+    const mode=$('mars-mode').value;
+    if(mode==='inherit')delete design.martianCanals;
+    else design.martianCanals={schema:1,enabled:mode==='on',spacing:Number($('mars-spacing').value)};
+    syncMars();validation();
+  };
+  function syncMoon(){
+    const rule=design.lunarDistricts;
+    $('moon-mode').value=!rule?'inherit':rule.enabled?'on':'off';
+    $('moon-spacing').value=String(rule?.spacing??2);
+    $('moon-spacing-label').hidden=$('moon-preview').hidden=!rule?.enabled;
+    $('moon-note').textContent=!rule?'No Moon override will be exported.':rule.enabled?
+      'One candidate per '+(rule.spacing*96)+' block square. The outline marks the origin sector. North is up. The seed and local terrain determine actual entrances. Use a new world with district support.':
+      'This pack disables districts in new terrain. Use a new world with district support.';
+  }
+  for(let z=-2;z<=2;z++)for(let x=-2;x<=2;x++){
+    const cell=document.createElement('span'),guild=M.lunarGuild(x,z);
+    cell.textContent=guild==='Closed Gate'?'G':guild[0];
+    cell.dataset.guild=cell.textContent;
+    cell.title=guild;
+    $('moon-grid').append(cell);
+  }
+  $('moon-mode').onchange=$('moon-spacing').onchange=()=>{
+    remember();
+    const mode=$('moon-mode').value;
+    if(mode==='inherit')delete design.lunarDistricts;
+    else design.lunarDistricts={schema:1,enabled:mode==='on',spacing:Number($('moon-spacing').value)};
+    syncMoon();validation();
+  };
   function syncClimate(){
     const c=design.climate,on=climateOn(),values=climateValues(),issues=on?M.climateIssues(c):[],bad=new Set(issues.map(i=>i.field));
     $('climate-enabled').checked=on;$('climate-state').textContent=on?'On':'Off';
@@ -132,7 +176,7 @@
     });
   }
   function validation(){const errors=M.validate(design,catalog,true);$('validation-title').textContent=errors.length?'Before you export':'Ready to export';$('validation').replaceChildren();errors.slice(0,6).forEach(error=>{const li=document.createElement('li');li.textContent=error;$('validation').append(li);});if(errors.length>6){const li=document.createElement('li');li.textContent=`And ${errors.length-6} more issue(s). Fix the above first.`;$('validation').append(li);}return errors;}
-  function refresh(){climatePending={};landmarks();validation();syncClimate();buildPreview();caption();}
+  function refresh(){climatePending={};landmarks();validation();syncClimate();syncMoon();syncMars();buildPreview();caption();}
   function place(kind,x,z){if(!Number.isFinite(x)||!Number.isFinite(z)){notify('Enter valid X and Z coordinates.');return;}let p={x:Math.round(x),z:Math.round(z)};if(kind==='town')p=M.snapTown(p.x,p.z,content().townSize||192);if(kind==='structure')p={x:Math.floor(x/16)*16+8,z:Math.floor(z/16)*16+8,id:$('structure').value};if(M.weight(design,p.x,p.z)!==1){notify('Place landmarks inside the dotted border.');return;}if(kind==='structure'&&(!p.id||design.structures.length>=32)){notify('Select a structure; a design supports up to 32 markers.');return;}
     remember();if(kind==='structure')design.structures.push(p);else design[kind]=p;refresh();notify(kind==='town'?'Walled city placed. Its builder will level the footprint.':kind==='structure'?'Structure start chunk pinned. Check its biome requirements.':'Spawn moved.');
   }

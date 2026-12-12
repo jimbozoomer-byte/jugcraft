@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_wall_sign",
+  "textures": {
+    "all": "jugcraft:block/bell_willow_sign",
+    "particle": "jugcraft:block/bell_willow_planks"
+  }
+}

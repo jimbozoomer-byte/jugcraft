@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "jugcraft:milkglass_cloud_cheese",
+    "jugcraft:moon_pear",
+    "jugcraft:silver_comb",
+    "minecraft:bread"
+  ],
+  "result": {
+    "id": "jugcraft:honey_pear_toast",
+    "count": 2
+  }
+}

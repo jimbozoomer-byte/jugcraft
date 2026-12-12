@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "jugcraft:block/launch_plating",
+    "end": "jugcraft:block/launch_plating_top"
+  }
+}

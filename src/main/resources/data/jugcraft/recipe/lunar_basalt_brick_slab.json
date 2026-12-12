@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": "jugcraft:lunar_basalt_bricks"
+  },
+  "result": {
+    "id": "jugcraft:lunar_basalt_brick_slab",
+    "count": 6
+  }
+}

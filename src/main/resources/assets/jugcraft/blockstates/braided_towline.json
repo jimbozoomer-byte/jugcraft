@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "jugcraft:block/braided_towline"
+    },
+    "axis=z": {
+      "model": "jugcraft:block/braided_towline",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "jugcraft:block/braided_towline",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

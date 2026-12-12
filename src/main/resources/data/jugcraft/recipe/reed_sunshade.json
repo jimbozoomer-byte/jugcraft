@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GGG",
+    " S "
+  ],
+  "key": {
+    "G": "jugcraft:reed_grain",
+    "S": "minecraft:string"
+  },
+  "result": {
+    "id": "jugcraft:reed_sunshade",
+    "count": 2
+  }
+}

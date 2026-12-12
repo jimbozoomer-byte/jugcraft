@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SS",
+    "VF"
+  ],
+  "key": {
+    "S": "minecraft:spruce_slab",
+    "V": "minecraft:vine",
+    "F": "minecraft:spruce_fence"
+  },
+  "result": {
+    "id": "jugcraft:ivy_bracket_shelf",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

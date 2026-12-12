@@ -51,8 +51,7 @@ def limit_recalculation(existing, records, edges, roots):
     return result
 
 
-def build(jar, affected_items=None, output_path=None):
-    seeds = json.loads((ROOT / 'tools/data/alchemy_value_seeds.json').read_text())
+def recipe_data(jar):
     tags, recipes = {}, {}
     def take(name, data):
         parts = name.split('/')
@@ -83,11 +82,107 @@ def build(jar, affected_items=None, output_path=None):
         tag=x[1:]
         if tag in seen:return set()
         return set().union(*(expand(v,seen|{tag}) for v in tags.get(tag,[])))
+    return recipes,expand
+
+
+RETURN_BUCKET={'minecraft:water_bucket','minecraft:lava_bucket','minecraft:milk_bucket'}
+BUCKET_CRAFTS={'jugcraft:college_rain_glass','jugcraft:bobbing_tub','jugcraft:eyewash_station','jugcraft:planter_box',
+               'jugcraft:simmer_pot','jugcraft:water_cooler','jugcraft:sugartea_cupcake','jugcraft:concrete','jugcraft:stable_water','jugcraft:newest/lightworks/lava_lamp',
+               'jugcraft:chocolate_shop_white','jugcraft:chocolate_shop_white_from_cavern'}
+
+
+def credit(rid,inputs,values):
+    if rid in ('jugcraft:sugar_from_glucose_syrup','jugcraft:citrus_preserve_jars'):
+        return values['minecraft:glass_bottle']
+    if rid in BUCKET_CRAFTS or rid.endswith('_kitchen_sink'):
+        return sum(values['minecraft:bucket'] for slot in inputs if len(slot)==1 and next(iter(slot)) in RETURN_BUCKET)
+    return 0
+
+
+def building_roots():
+    # Podzol and nylium return the underlying soil/rock. Cavity chocolate is
+    # ordinary cave terrain. Four silt balls make the existing four-essence silt.
+    # Keep the existing one-essence salvage value on earned materials.
+    earned={'jugcraft:starfall_sample_'+k:(1,'local observation sample salvage')
+            for k in ('crown','drift','eclipse','ember','petal','pine','sail','twin')}
+    earned.update({'jugcraft:fair_'+k:(1,'local brushing bundle salvage')
+                   for k in ('hearth_fleece','pearl_flake','sunny_down','winter_velvet')})
+    reviewed=json.loads((Path(__file__).with_name('data')/'tablet_building_roots.json').read_text(encoding='utf-8'))
+    return {**earned,**reviewed,'minecraft:lilac':(16,'local double flower accounting'),
+            'minecraft:peony':(16,'local double flower accounting'),
+            'minecraft:rose_bush':(16,'local double flower accounting'),
+            'minecraft:podzol':(1,'local dirt accounting'),
+            'minecraft:crimson_nylium':(1,'local netherrack accounting'),
+            'minecraft:warped_nylium':(1,'local netherrack accounting'),
+            'jugcraft:cavern_block_of_chocolate':(1,'local Candy Cavity terrain'),
+            'jugcraft:twigworks_silt_ball':(1,'local silt accounting')}
+
+
+def dairy_portions():
+    # Milk refills a reusable can. Serving a pot divides its existing value.
+    yield 'jugcraft:filled_moon_milk_can','jugcraft:moon_milk_can',1,'local reusable milk can'
+    yield 'jugcraft:swiss_fondue_plate','jugcraft:crater_swiss_fondue',4,'local quarter of one shared pot'
+
+
+def press_patterns():
+    for theme,name in zip(('tide','ember','orchard','hour'),('tide_world','ember_world','orchard_world','impossible_clock')):
+        for output,material in ((name,'bearing'),(theme+'_mosaic','enamel')):
+            yield 'jugcraft:meridian_'+output,'jugcraft:meridian_'+material,"local Clockmaker's Press "+material
+
+
+def recipe_edges(recipes,expand):
+    edges=[]
+    counted_outputs=set()
+    for rid,r in recipes.items():
+        typ=r.get('type',''); ingredients=[]; out=r.get('result')
+        if typ in ('minecraft:crafting_shaped','jugcraft:botanical_armor_upgrade','jugcraft:botanical_water_shaped','jugcraft:botanical_water_crafting','jugcraft:packworks_tier_upgrade'):
+            for c,n in Counter(''.join(r['pattern'])).items():
+                if c!=' ':ingredients.extend([expand(r['key'][c])]*n)
+        elif typ=='minecraft:crafting_shapeless': ingredients=[expand(x) for x in r['ingredients']]
+        elif typ=='minecraft:smithing_transform': ingredients=[expand(r[k]) for k in ('template','base','addition') if k in r]
+        elif typ in ('minecraft:smelting','minecraft:blasting','minecraft:smoking','minecraft:campfire_cooking','minecraft:stonecutting'): ingredients=[expand(r['ingredient'])]
+        elif typ == 'jugcraft:pressing' and isinstance(out, dict):
+            ingredients = [expand(r['ingredient'])] * r.get('input_count', 1)
+            counted_outputs.add(out['id'])
+        elif (typ == 'jugcraft:lithography' or r.get('capability') in ('jugcraft:polymer_molding', 'jugcraft:polymer_extrusion')) and len(r.get('results', [])) == 1 and not r.get('byproducts'):
+            # These counted batches have one solid product and reusable tooling.
+            # Ignoring the consumed fluid cost is conservative: solids alone pay
+            # for every output, including the higher-yield nitric-acid chip route.
+            out = r['results'][0]
+            for entry in r.get('items', []):
+                ingredients.extend([expand(entry['ingredient'])] * entry.get('count', 1))
+            counted_outputs.add(out['id'])
+        elif typ.startswith('jugcraft:') and isinstance(r.get('ingredients'),list) and isinstance(r.get('result'),dict) and not any(k in r for k in ('fluids','fluid_inputs','fluid','byproducts','secondary')):
+            for entry in r['ingredients']:
+                if isinstance(entry,dict) and 'ingredient' in entry:
+                    ingredients.extend([expand(entry['ingredient'])]*entry.get('count',1))
+                else:ingredients.append(expand(entry))
+        else: continue
+        out={'id':out} if isinstance(out,str) else out
+        if not isinstance(out,dict) or not out.get('id') or not ingredients or any(not x for x in ingredients):continue
+        # Vanilla shaped/shapeless crafting returns one empty bucket for each
+        # reviewed filled bucket slot. Leave custom serializers and mixed choices alone.
+        containers=[slot for slot in ingredients if any(k.endswith('_bucket') or k=='minecraft:honey_bottle' for k in slot)]
+        honey_jar=rid=="jugcraft:citrus_preserve_jars" and containers==[{"minecraft:honey_bottle"}]
+        if containers and not honey_jar and not (typ in ('minecraft:crafting_shaped','minecraft:crafting_shapeless')
+                and (rid in BUCKET_CRAFTS or (rid.startswith('jugcraft:newest/furnitureworks/') and rid.endswith('_kitchen_sink')))
+                and all(len(slot)==1 and next(iter(slot)) in RETURN_BUCKET for slot in containers)):
+            continue
+        edges.append((rid,ingredients,out['id'],out.get('count',r.get('count',1))))
+    return edges,counted_outputs
+
+
+def build(jar, affected_items=None, output_path=None):
+    seeds = json.loads((ROOT / 'tools/data/alchemy_value_seeds.json').read_text())
+    recipes,expand=recipe_data(jar)
     values={k:Fraction(v) for k,v in seeds['items'].items()}
     origins={k:'reference' for k in values}
     for tag,v in seeds['tags'].items():
         for item in expand('#'+tag): values[item]=Fraction(v); origins[item]='reference tag '+tag
     if not affected_items:
+        for item,(price,source) in building_roots().items():
+            values[item]=Fraction(price)
+            origins[item]=source
         # Container values include the recoverable shell. Filling water does not create a cheap bucket.
         for item,price in {'bucket':768,'water_bucket':768,'powder_snow_bucket':769,'lava_bucket':832,
                            'milk_bucket':832,'cod_bucket':832,'salmon_bucket':832,'pufferfish_bucket':832,
@@ -169,38 +264,7 @@ def build(jar, affected_items=None, output_path=None):
             values['jugcraft:' + crop] = Fraction(1)
             origins['jugcraft:' + crop] = 'fallback (balance pending)'
     locked=set(values)
-    edges=[]
-    counted_outputs=set()
-    for rid,r in recipes.items():
-        typ=r.get('type',''); ingredients=[]; out=r.get('result')
-        if typ in ('minecraft:crafting_shaped','jugcraft:botanical_armor_upgrade','jugcraft:botanical_water_shaped','jugcraft:botanical_water_crafting','jugcraft:packworks_tier_upgrade'):
-            for c,n in Counter(''.join(r['pattern'])).items():
-                if c!=' ':ingredients.extend([expand(r['key'][c])]*n)
-        elif typ=='minecraft:crafting_shapeless': ingredients=[expand(x) for x in r['ingredients']]
-        elif typ=='minecraft:smithing_transform': ingredients=[expand(r[k]) for k in ('template','base','addition') if k in r]
-        elif typ in ('minecraft:smelting','minecraft:blasting','minecraft:smoking','minecraft:campfire_cooking','minecraft:stonecutting'): ingredients=[expand(r['ingredient'])]
-        elif typ == 'jugcraft:pressing' and isinstance(out, dict):
-            ingredients = [expand(r['ingredient'])] * r.get('input_count', 1)
-            counted_outputs.add(out['id'])
-        elif (typ == 'jugcraft:lithography' or r.get('capability') in ('jugcraft:polymer_molding', 'jugcraft:polymer_extrusion')) and len(r.get('results', [])) == 1 and not r.get('byproducts'):
-            # These counted batches have one solid product and reusable tooling.
-            # Ignoring the consumed fluid cost is conservative: solids alone pay
-            # for every output, including the higher-yield nitric-acid chip route.
-            out = r['results'][0]
-            for entry in r.get('items', []):
-                ingredients.extend([expand(entry['ingredient'])] * entry.get('count', 1))
-            counted_outputs.add(out['id'])
-        elif typ.startswith('jugcraft:') and isinstance(r.get('ingredients'),list) and isinstance(r.get('result'),dict) and not any(k in r for k in ('fluids','fluid_inputs','fluid','byproducts','secondary')):
-            for entry in r['ingredients']:
-                if isinstance(entry,dict) and 'ingredient' in entry:
-                    ingredients.extend([expand(entry['ingredient'])]*entry.get('count',1))
-                else:ingredients.append(expand(entry))
-        else: continue
-        out={'id':out} if isinstance(out,str) else out
-        if not isinstance(out,dict) or not out.get('id') or not ingredients or any(not x for x in ingredients):continue
-        # Recipes with remaining containers require explicit net accounting, not a guessed ingredient cost.
-        if any(any(s.endswith('_bucket') or s=='minecraft:honey_bottle' for s in opts) for opts in ingredients):continue
-        edges.append((rid,ingredients,out['id'],out.get('count',r.get('count',1))))
+    edges,counted_outputs=recipe_edges(recipes,expand)
     # Replace stale pre-batch machine estimates with their actual recipe yields.
     locked -= counted_outputs
     local_items={'jugcraft:'+p.stem for p in (ROOT/'src/main/resources/assets/jugcraft/items').glob('*.json')}
@@ -236,7 +300,7 @@ def build(jar, affected_items=None, output_path=None):
                 costs=[min((values[i] for i in options if i in values),default=None) for options in inputs]
                 if any(v is None for v in costs) or out in locked:continue
                 # Keep fractions: forcing a cheap nugget/slab up to one creates value in crafting loops.
-                v=(sum(costs) - (values["minecraft:glass_bottle"] if rid == "jugcraft:sugar_from_glucose_syrup" else 0))/count
+                v=(sum(costs) - credit(rid,inputs,values))/count
                 if v<=0 or v>1_000_000_000 or v.numerator>2**63-1 or v.denominator>2**63-1:continue
                 if out not in values or v<values[out]:values[out]=v;origins[out]='recipe '+rid;changed=True
             if not changed:break
@@ -311,6 +375,24 @@ def build(jar, affected_items=None, output_path=None):
         values['jugcraft:walnut_husk']=values['minecraft:brown_dye']
         origins['jugcraft:walnut_husk']='local walnut dye accounting (resolved brown dye)'
     propagate()
+    if not affected_items:
+        # Copies from the Clockmaker's Press consume the stock and keep the pattern.
+        for key,material,source in press_patterns():
+            if key in local_items:
+                values[key]=values[material]
+                origins[key]=source
+    for key,whole,count,source in dairy_portions():
+        if key in local_items and whole in values:
+            values[key]=values[whole]/count
+            origins[key]=source
+    # A free Overworld refill changes the contents, never the value of its container.
+    if 'jugcraft:eva_full_cylinder' in local_items and 'jugcraft:eva_air_cylinder' in values:
+        values['jugcraft:eva_full_cylinder']=values['jugcraft:eva_air_cylinder']
+        origins['jugcraft:eva_full_cylinder']='local refillable air cylinder'
+    # The sink fills the existing cup for free. Drinking leaves that same vessel.
+    if 'jugcraft:milkglass_water' in local_items and 'jugcraft:milkglass_cup' in values:
+        values['jugcraft:milkglass_water']=values['jugcraft:milkglass_cup']
+        origins['jugcraft:milkglass_water']='local refillable cup'
     records={k:{'numerator':v.numerator,'denominator':v.denominator,'source':origins[k]} for k,v in sorted(values.items())}
     if affected_items:
         records=limit_recalculation(existing,records,edges,affected_items)

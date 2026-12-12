@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "depth=0": {
+      "model": "jugcraft:block/tidal_lining_0"
+    },
+    "depth=1": {
+      "model": "jugcraft:block/tidal_lining_1"
+    },
+    "depth=2": {
+      "model": "jugcraft:block/tidal_lining_2"
+    },
+    "depth=3": {
+      "model": "jugcraft:block/tidal_lining_3"
+    }
+  }
+}

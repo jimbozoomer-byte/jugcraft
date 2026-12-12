@@ -1,5 +1,10 @@
 {
+  "plugin": "io.github.jimbozoomer.jugcraft.client.map.DioramaPlugin",
   "client": [
+    "DioramaWorldKeyMixin",
+    "DioramaLevelMixin",
+    "DioramaViewportMixin",
+    "DioramaSessionMixin",
     "JournalTitleMixin",
     "BotanicalArmorLayerMixin",
     "OwnerEnchantmentLightMixin",
@@ -20,6 +25,7 @@
     "ArmsItemInHandLayerMixin",
     "ArmsRenderStateMixin",
     "NutcrackerRenderStateMixin",
+    "ParadeVillagerStateMixin",
     "GoatFleeceMixin",
     "PigFleeceMixin",
     "ClientLevelSeasonMixin",

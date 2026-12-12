@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "jugcraft:block/orchid_market_canvas"
+  }
+}

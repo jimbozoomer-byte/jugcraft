@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "pattern": [
+    "G G",
+    "SSS"
+  ],
+  "key": {
+    "G": "minecraft:gold_nugget",
+    "S": "minecraft:dark_oak_slab"
+  },
+  "result": {
+    "id": "jugcraft:walnut_serving_tray",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "KRK",
+    "KRK"
+  ],
+  "key": {
+    "K": "jugcraft:honey_kiln_bricks",
+    "R": "jugcraft:verdigris_faience"
+  },
+  "result": {
+    "id": "jugcraft:glassyard_gate",
+    "count": 2
+  }
+}

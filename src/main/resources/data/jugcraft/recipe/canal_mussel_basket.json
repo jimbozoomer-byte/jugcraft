@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S S",
+    "PPP"
+  ],
+  "key": {
+    "S": "minecraft:stick",
+    "P": "jugcraft:bell_willow_planks"
+  },
+  "result": {
+    "id": "jugcraft:canal_mussel_basket",
+    "count": 1
+  }
+}

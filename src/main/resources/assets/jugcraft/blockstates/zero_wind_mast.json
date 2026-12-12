@@ -1,0 +1,37 @@
+{
+  "variants": {
+    "gust=0": {
+      "model": "jugcraft:block/zero_wind_mast"
+    },
+    "gust=1": {
+      "model": "jugcraft:block/zero_wind_mast",
+      "y": 90
+    },
+    "gust=2": {
+      "model": "jugcraft:block/zero_wind_mast",
+      "y": 180
+    },
+    "gust=3": {
+      "model": "jugcraft:block/zero_wind_mast",
+      "y": 270
+    },
+    "gust=4": {
+      "model": "jugcraft:block/zero_wind_mast"
+    },
+    "gust=5": {
+      "model": "jugcraft:block/zero_wind_mast",
+      "y": 90
+    },
+    "gust=6": {
+      "model": "jugcraft:block/zero_wind_mast",
+      "y": 180
+    },
+    "gust=7": {
+      "model": "jugcraft:block/zero_wind_mast",
+      "y": 270
+    },
+    "gust=8": {
+      "model": "jugcraft:block/zero_wind_mast"
+    }
+  }
+}

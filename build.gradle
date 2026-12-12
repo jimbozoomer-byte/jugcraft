@@ -323,11 +323,28 @@ tasks.matching { it.name == "runGameTest" }.configureEach {
 }
 def clientTestShard = providers.gradleProperty("clientTestShard").getOrElse("")
 def clientTestShards = providers.gradleProperty("clientTestShards").getOrElse("")
+// GameTestServer selects a closed flat preset. Include the shipped destinations in
+// the fixture only, inheriting the vanilla generators from the current Loom jar.
+def flightDestinations = ["orbit", "moon", "mars", "asteroid_belt", "venus"]
+def testMinecraft = sourceSets.gametest.compileClasspath.filter { it.name.startsWith("minecraft-common-") && it.name.endsWith(".jar") }
 tasks.named("processGametestResources", ProcessResources) {
+	inputs.files(testMinecraft)
+	inputs.files(flightDestinations.collect { file("src/main/resources/data/jugcraft/dimension/${it}.json") })
 	inputs.property("clientTests", clientTests)
 	inputs.property("clientTestShard", clientTestShard)
 	inputs.property("clientTestShards", clientTestShards)
 	doLast { task ->
+		def presetPath = "data/minecraft/worldgen/world_preset/flat_all_dimensions.json"
+		def reader = new groovy.json.JsonSlurper()
+		def preset = new java.util.zip.ZipFile(testMinecraft.singleFile).withCloseable { jar ->
+			jar.getInputStream(jar.getEntry(presetPath)).withCloseable { reader.parse(it) }
+		}
+		flightDestinations.each { name ->
+			preset.dimensions["jugcraft:${name}".toString()] = reader.parse(file("src/main/resources/data/jugcraft/dimension/${name}.json"))
+		}
+		def output = new File(task.destinationDir, presetPath)
+		output.parentFile.mkdirs()
+		output.setText(groovy.json.JsonOutput.toJson(preset), "UTF-8")
 		if (clientTests.isEmpty() && clientTestShard.isEmpty() && clientTestShards.isEmpty()) {
 			return
 		}

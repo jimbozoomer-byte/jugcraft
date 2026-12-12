@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " S ",
+    "SPS",
+    " S "
+  ],
+  "key": {
+    "S": "jugcraft:martian_shale",
+    "P": "jugcraft:mirror_beetle_pod"
+  },
+  "result": {
+    "id": "jugcraft:mirror_burrow",
+    "count": 1
+  }
+}

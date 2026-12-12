@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "squares=1": {
+      "model": "jugcraft:block/glazier_date_mat_1"
+    },
+    "squares=2": {
+      "model": "jugcraft:block/glazier_date_mat_2"
+    },
+    "squares=3": {
+      "model": "jugcraft:block/glazier_date_mat_3"
+    },
+    "squares=4": {
+      "model": "jugcraft:block/glazier_date_mat"
+    }
+  }
+}

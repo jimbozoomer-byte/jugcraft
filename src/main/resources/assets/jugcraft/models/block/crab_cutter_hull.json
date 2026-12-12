@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "jugcraft:block/crab_cutter_hull",
+    "top": "jugcraft:block/crab_cutter_hull_cap",
+    "bottom": "jugcraft:block/crab_cutter_hull_cap"
+  }
+}

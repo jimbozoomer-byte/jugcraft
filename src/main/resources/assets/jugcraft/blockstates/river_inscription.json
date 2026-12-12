@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "mark=0": {
+      "model": "jugcraft:block/river_inscription_0"
+    },
+    "mark=1": {
+      "model": "jugcraft:block/river_inscription_1"
+    },
+    "mark=2": {
+      "model": "jugcraft:block/river_inscription_2"
+    },
+    "mark=3": {
+      "model": "jugcraft:block/river_inscription_3"
+    }
+  }
+}

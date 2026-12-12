@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ASA"
+  ],
+  "key": {
+    "A": "jugcraft:canal_wave_tile",
+    "S": "jugcraft:martian_sun_tile"
+  },
+  "result": {
+    "id": "jugcraft:canal_lotus_border",
+    "count": 3
+  }
+}

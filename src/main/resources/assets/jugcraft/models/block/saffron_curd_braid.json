@@ -1,0 +1,554 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "freight_saffron_curd": "jugcraft:block/freight_saffron_curd",
+    "freight_spire_leaf": "jugcraft:block/freight_spire_leaf",
+    "particle": "jugcraft:block/freight_saffron_curd"
+  },
+  "elements": [
+    {
+      "from": [
+        1.5,
+        0,
+        4
+      ],
+      "to": [
+        14.5,
+        0.65,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#freight_spire_leaf",
+          "uv": [
+            1.5,
+            15.35,
+            14.5,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#freight_spire_leaf",
+          "uv": [
+            1.5,
+            15.35,
+            14.5,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#freight_spire_leaf",
+          "uv": [
+            4,
+            15.35,
+            11.5,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#freight_spire_leaf",
+          "uv": [
+            4.5,
+            15.35,
+            12,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#freight_spire_leaf",
+          "uv": [
+            1.5,
+            4,
+            14.5,
+            11.5
+          ]
+        },
+        "down": {
+          "texture": "#freight_spire_leaf",
+          "uv": [
+            1.5,
+            4.5,
+            14.5,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        0.65,
+        3.25
+      ],
+      "to": [
+        12.5,
+        1.2,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#freight_spire_leaf",
+          "uv": [
+            3.5,
+            14.8,
+            13,
+            15.35
+          ]
+        },
+        "south": {
+          "texture": "#freight_spire_leaf",
+          "uv": [
+            3,
+            14.8,
+            12.5,
+            15.35
+          ]
+        },
+        "west": {
+          "texture": "#freight_spire_leaf",
+          "uv": [
+            3.25,
+            14.8,
+            11,
+            15.35
+          ]
+        },
+        "east": {
+          "texture": "#freight_spire_leaf",
+          "uv": [
+            5,
+            14.8,
+            12.75,
+            15.35
+          ]
+        },
+        "up": {
+          "texture": "#freight_spire_leaf",
+          "uv": [
+            3,
+            3.25,
+            12.5,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#freight_spire_leaf",
+          "uv": [
+            3,
+            5,
+            12.5,
+            12.75
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        1.12,
+        5.5
+      ],
+      "to": [
+        6.1,
+        3.3,
+        8.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#freight_saffron_curd",
+          "uv": [
+            9.9,
+            12.7,
+            13,
+            14.879999999999999
+          ]
+        },
+        "south": {
+          "texture": "#freight_saffron_curd",
+          "uv": [
+            3,
+            12.7,
+            6.1,
+            14.879999999999999
+          ]
+        },
+        "west": {
+          "texture": "#freight_saffron_curd",
+          "uv": [
+            5.5,
+            12.7,
+            8.7,
+            14.879999999999999
+          ]
+        },
+        "east": {
+          "texture": "#freight_saffron_curd",
+          "uv": [
+            7.300000000000001,
+            12.7,
+            10.5,
+            14.879999999999999
+          ]
+        },
+        "up": {
+          "texture": "#freight_saffron_curd",
+          "uv": [
+            3,
+            5.5,
+            6.1,
+            8.7
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          4.5,
+          2.25,
+          7.1
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "from": [
+        5,
+        1.12,
+        6.5
+      ],
+      "to": [
+        8.1,
+        3.65,
+        9.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#freight_saffron_curd",
+          "uv": [
+            7.9,
+            12.35,
+            11,
+            14.879999999999999
+          ]
+        },
+        "south": {
+          "texture": "#freight_saffron_curd",
+          "uv": [
+            5,
+            12.35,
+            8.1,
+            14.879999999999999
+          ]
+        },
+        "west": {
+          "texture": "#freight_saffron_curd",
+          "uv": [
+            6.5,
+            12.35,
+            9.7,
+            14.879999999999999
+          ]
+        },
+        "east": {
+          "texture": "#freight_saffron_curd",
+          "uv": [
+            6.300000000000001,
+            12.35,
+            9.5,
+            14.879999999999999
+          ]
+        },
+        "up": {
+          "texture": "#freight_saffron_curd",
+          "uv": [
+            5,
+            6.5,
+            8.1,
+            9.7
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          6.5,
+          2.25,
+          8.1
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        7,
+        1.12,
+        5.4
+      ],
+      "to": [
+        10.1,
+        3.45,
+        8.600000000000001
+      ],
+      "faces": {
+        "north": {
+          "texture": "#freight_saffron_curd",
+          "uv": [
+            5.9,
+            12.55,
+            9,
+            14.879999999999999
+          ]
+        },
+        "south": {
+          "texture": "#freight_saffron_curd",
+          "uv": [
+            7,
+            12.55,
+            10.1,
+            14.879999999999999
+          ]
+        },
+        "west": {
+          "texture": "#freight_saffron_curd",
+          "uv": [
+            5.4,
+            12.55,
+            8.600000000000001,
+            14.879999999999999
+          ]
+        },
+        "east": {
+          "texture": "#freight_saffron_curd",
+          "uv": [
+            7.399999999999999,
+            12.55,
+            10.6,
+            14.879999999999999
+          ]
+        },
+        "up": {
+          "texture": "#freight_saffron_curd",
+          "uv": [
+            7,
+            5.4,
+            10.1,
+            8.600000000000001
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.5,
+          2.25,
+          7.0
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "from": [
+        9,
+        1.12,
+        6.3
+      ],
+      "to": [
+        12.1,
+        3.2,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#freight_saffron_curd",
+          "uv": [
+            3.9000000000000004,
+            12.8,
+            7,
+            14.879999999999999
+          ]
+        },
+        "south": {
+          "texture": "#freight_saffron_curd",
+          "uv": [
+            9,
+            12.8,
+            12.1,
+            14.879999999999999
+          ]
+        },
+        "west": {
+          "texture": "#freight_saffron_curd",
+          "uv": [
+            6.3,
+            12.8,
+            9.5,
+            14.879999999999999
+          ]
+        },
+        "east": {
+          "texture": "#freight_saffron_curd",
+          "uv": [
+            6.5,
+            12.8,
+            9.7,
+            14.879999999999999
+          ]
+        },
+        "up": {
+          "texture": "#freight_saffron_curd",
+          "uv": [
+            9,
+            6.3,
+            12.1,
+            9.5
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          10.5,
+          2.25,
+          7.9
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        2.3,
+        1.2,
+        8.9
+      ],
+      "to": [
+        4.8,
+        1.8,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#freight_saffron_curd",
+          "uv": [
+            11.2,
+            14.2,
+            13.7,
+            14.8
+          ]
+        },
+        "south": {
+          "texture": "#freight_saffron_curd",
+          "uv": [
+            2.3,
+            14.2,
+            4.8,
+            14.8
+          ]
+        },
+        "west": {
+          "texture": "#freight_saffron_curd",
+          "uv": [
+            8.9,
+            14.2,
+            10,
+            14.8
+          ]
+        },
+        "east": {
+          "texture": "#freight_saffron_curd",
+          "uv": [
+            6,
+            14.2,
+            7.1,
+            14.8
+          ]
+        },
+        "up": {
+          "texture": "#freight_saffron_curd",
+          "uv": [
+            2.3,
+            8.9,
+            4.8,
+            10
+          ]
+        },
+        "down": {
+          "texture": "#freight_saffron_curd",
+          "uv": [
+            2.3,
+            6,
+            4.8,
+            7.1
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        11.1,
+        1.3,
+        4.5
+      ],
+      "to": [
+        13.3,
+        2,
+        5.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#freight_spire_leaf",
+          "uv": [
+            2.6999999999999993,
+            14,
+            4.9,
+            14.7
+          ]
+        },
+        "south": {
+          "texture": "#freight_spire_leaf",
+          "uv": [
+            11.1,
+            14,
+            13.3,
+            14.7
+          ]
+        },
+        "west": {
+          "texture": "#freight_spire_leaf",
+          "uv": [
+            4.5,
+            14,
+            5.4,
+            14.7
+          ]
+        },
+        "east": {
+          "texture": "#freight_spire_leaf",
+          "uv": [
+            10.6,
+            14,
+            11.5,
+            14.7
+          ]
+        },
+        "up": {
+          "texture": "#freight_spire_leaf",
+          "uv": [
+            11.1,
+            4.5,
+            13.3,
+            5.4
+          ]
+        },
+        "down": {
+          "texture": "#freight_spire_leaf",
+          "uv": [
+            11.1,
+            10.6,
+            13.3,
+            11.5
+          ]
+        }
+      }
+    }
+  ]
+}

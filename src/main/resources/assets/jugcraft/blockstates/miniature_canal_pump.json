@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "motion=0": {
+      "model": "jugcraft:block/miniature_canal_pump_0"
+    },
+    "motion=1": {
+      "model": "jugcraft:block/miniature_canal_pump_1"
+    },
+    "motion=2": {
+      "model": "jugcraft:block/miniature_canal_pump_2"
+    },
+    "motion=3": {
+      "model": "jugcraft:block/miniature_canal_pump_3"
+    },
+    "motion=4": {
+      "model": "jugcraft:block/miniature_canal_pump_4"
+    },
+    "motion=5": {
+      "model": "jugcraft:block/miniature_canal_pump_5"
+    },
+    "motion=6": {
+      "model": "jugcraft:block/miniature_canal_pump_6"
+    }
+  }
+}

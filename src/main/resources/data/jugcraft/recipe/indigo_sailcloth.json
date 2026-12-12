@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "OW",
+    "WD"
+  ],
+  "key": {
+    "O": "jugcraft:martian_ochre",
+    "W": "minecraft:string",
+    "D": "minecraft:blue_dye"
+  },
+  "result": {
+    "id": "jugcraft:indigo_sailcloth",
+    "count": 1
+  }
+}

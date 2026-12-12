@@ -122,8 +122,14 @@ public final class GunAnimations {
 				// Slice 15E: a gun that loads several rounds a step (JugcraftGuns.LOAD_STEPS) plays its loop once a step.
 				int step = JugcraftGuns.loadStep(gun);
 				for (int steps = 1; steps <= Math.ceilDiv(spec.capacity(), step); steps++) {
-					controller.triggerableAnim(as + reloadName(gun, spec, steps * step), RawAnimation.begin().then(as + "reload_start", LoopType.PLAY_ONCE)
-							.thenPlayXTimes(as + "reload_loop", steps).then(as + "reload_stop", LoopType.PLAY_ONCE).thenLoop(idle));
+					var reload = RawAnimation.begin().then(as + "reload_start", LoopType.PLAY_ONCE);
+					// The source clips loop. GeckoLib's thenPlayXTimes leaves the last
+					// repetition on its source loop type, so it never reaches the closing clip.
+					for (int n = 0; n < steps; n++) {
+						reload.then(as + "reload_loop", LoopType.PLAY_ONCE);
+					}
+					reload.then(as + "reload_stop", LoopType.PLAY_ONCE).thenLoop(idle);
+					controller.triggerableAnim(as + reloadName(gun, spec, steps * step), reload);
 				}
 			} else {
 				controller.triggerableAnim(as + "reload", once(as + "reload", idle));

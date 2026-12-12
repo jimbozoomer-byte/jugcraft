@@ -1,5 +1,6 @@
 package io.github.jimbozoomer.jugcraft.client;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import io.github.jimbozoomer.jugcraft.machine.*;
 import io.github.jimbozoomer.jugcraft.machine.form.*;
 import java.util.*;
@@ -266,7 +267,7 @@ public final class FactoryMapScreen extends FactoryPage {
     private int gridTop(int size){return y+69+(h-141-size*rows)/2;}
 
     @Override public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent e,boolean twice) {
-        if(e.button()==0) {
+        if(e.button()==InputConstants.MOUSE_BUTTON_LEFT) {
             int n=cellSize();
             int col=(int)Math.floor((e.x()-gridLeft(n))/n);
             int row=rows-1-(int)Math.floor((e.y()-gridTop(n))/n);

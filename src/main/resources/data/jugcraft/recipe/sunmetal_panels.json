@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "BBB",
+    "BSB",
+    "BBB"
+  ],
+  "key": {
+    "B": "jugcraft:lunar_basalt",
+    "S": "jugcraft:lunar_selenite"
+  },
+  "result": {
+    "id": "jugcraft:sunmetal_panels",
+    "count": 8
+  }
+}

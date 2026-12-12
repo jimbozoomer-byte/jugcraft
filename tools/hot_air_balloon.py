@@ -61,6 +61,8 @@ ADVANCEMENT_RULES = {"up_height": 32, "box_home": 16, "box_away": 64, "aloft": 8
 
 # The three designs: their items and names, and what goes in the middle of the recipe.
 KINDS = {
+    "orchid": {"item":"orchid_trade_balloon","display":"Orchid Trade Balloon","key":"jugcraft:lantern_pollen",
+               "cloth":"jugcraft:buoyant_fleece","basket":"jugcraft:cloudwillow_wicker"},
     "harvest": {"item": "harvest_balloon", "display": "Harvest Stripes Balloon", "key": "minecraft:orange_dye"},
     "pumpkin": {"item": "pumpkin_balloon", "display": "Jack-o'-Lantern Balloon", "key": "minecraft:carved_pumpkin"},
     "moon": {"item": "harvest_moon_balloon", "display": "Harvest Moon Balloon", "key": "minecraft:blue_dye"},
@@ -87,7 +89,7 @@ SHAPED = [
      "result": MOORING["block"], "count": 1, "category": "building"},
 ] + [
     {"id": spec["item"], "pattern": ["WDW", "WBW", "KKK"],
-     "key": {"W": "#minecraft:wool", "D": spec["key"], "B": "jugcraft:" + BURNER["item"], "K": "minecraft:bamboo"},
+     "key": {"W": spec.get("cloth", "#minecraft:wool"), "D": spec["key"], "B": "jugcraft:" + BURNER["item"], "K": spec.get("basket", "minecraft:bamboo")},
      "result": spec["item"], "count": 1, "category": "misc"}
     for spec in KINDS.values()
 ]

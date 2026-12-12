@@ -1,5 +1,7 @@
 # Alchemy interfaces and immediate equipment use
 
+> December 7 local update. See the [shared tablet controls](tablet-and-winter-fixes.md) for immediate dissolution, direct stack withdrawal and Quick mode. Earlier tablet screenshots and confirmation steps describe previous versions.
+
 Owner-directed local work by **OpenAI Codex (GPT-6)**, 17 October 2026. This supersedes the equipment research requirement in [Alchemy Playability](alchemy-playability.md). The owner accepted the presentation and authorized publishing the alchemy suite and UI fixes on 18 October 2026.
 
 ## Player experience

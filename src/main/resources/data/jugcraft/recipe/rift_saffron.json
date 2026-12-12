@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "jugcraft:ember_resin",
+    "jugcraft:lunar_regolith"
+  ],
+  "result": {
+    "id": "jugcraft:rift_saffron",
+    "count": 2
+  }
+}

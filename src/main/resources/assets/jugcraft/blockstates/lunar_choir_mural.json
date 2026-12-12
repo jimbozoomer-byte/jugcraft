@@ -1,0 +1,31 @@
+{
+  "variants": {
+    "panel=0": {
+      "model": "jugcraft:block/lunar_choir_mural_0"
+    },
+    "panel=1": {
+      "model": "jugcraft:block/lunar_choir_mural_1"
+    },
+    "panel=2": {
+      "model": "jugcraft:block/lunar_choir_mural_2"
+    },
+    "panel=3": {
+      "model": "jugcraft:block/lunar_choir_mural_3"
+    },
+    "panel=4": {
+      "model": "jugcraft:block/lunar_choir_mural_4"
+    },
+    "panel=5": {
+      "model": "jugcraft:block/lunar_choir_mural_5"
+    },
+    "panel=6": {
+      "model": "jugcraft:block/lunar_choir_mural_6"
+    },
+    "panel=7": {
+      "model": "jugcraft:block/lunar_choir_mural_7"
+    },
+    "panel=8": {
+      "model": "jugcraft:block/lunar_choir_mural_8"
+    }
+  }
+}

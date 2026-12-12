@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "III",
+    "IBI",
+    "III"
+  ],
+  "key": {
+    "I": "jugcraft:lunaryan_ivory",
+    "B": "jugcraft:lunar_choir_music_box"
+  },
+  "result": {
+    "id": "jugcraft:lunar_choir_mural",
+    "count": 9
+  }
+}

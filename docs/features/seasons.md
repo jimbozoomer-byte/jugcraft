@@ -1,17 +1,31 @@
 # Seasons: colours, events and winter snow
 
-Status: implemented on branch `claude/seasons` (PR #80). Compiles and passes its server and client game tests in CI (see Results). **Not yet played.**
+For current snow behavior and the setting on existing servers, see the [December 7 winter checks](winter-dec07-verification.md). The original seasonal system was developed in PR #80 on `claude/seasons`. Its CI results are recorded below.
 Proposal issue: none.
 - On 1 October 2026 the owner asked for seasonal biomes that change colour with the real date, and chose "Seasonal colours first" on a new branch.
 - On 2 October they chose:
   - one season clock with a Thanksgiving Harvest Feast;
-  - opt-in real snow cover;
+  - winter ground cover, enabled by default on new installs,
   - seasons in every biome that has four seasons;
   - this upgrade before the Alpine Spawn biome.
 
 Owner: @jimbozoomer-byte
 Target milestone and tier: none; world atmosphere and events for every tier.
 Primary specialty and supported player role: exploration and building (looks), seasonal events
+
+## Winter storms
+
+December 7 local change by OpenAI Codex (GPT-6).
+
+From November 25 through March 10 inclusive, natural Overworld precipitation lasts **30–50 minutes**, with **7½–17½ minutes** of clear weather between spells at 20 ticks per second. Thunder follows its own clock. Its active periods last 10–20 minutes, separated by 35–80 minutes. Lightning still requires suitable weather. Sleep and commands can cut a spell short.
+
+Run `/jugcraft season` to see the timing in effect. The server uses its configured calendar zone in either hemisphere. A date preview overrides fixed modes. Fixed winter keeps this schedule, while other fixed seasons and disabled seasons use ordinary timing. The snow cover toggle is independent. Global winter precipitation and cover still follow December 1 through March 14. Water uses the existing freezing rules.
+
+The change applies only when Minecraft rolls the next natural interval. A saved clear spell can therefore finish after November 25, and a storm can cross March 11. Explicit durations, weather locks, sleeping and the weather cycle game rule still work. Other dimensions use their own weather. There is no per-player timer or terrain scan.
+
+`WinterWeatherGameTests` checks every day in a leap year and an ordinary year, both hemispheres, fixed modes, paused weather, command timers, the actual four natural rolls and the March return to vanilla timing.
+
+The December 7 packaged server passed `WinterWeatherGameTests`, including the calendar boundaries, natural timer rolls and command overrides. This checks scheduling directly. No live weather was changed.
 
 ## Player experience
 - **Colours.** Grass and tree leaves in four-season biomes change colour through the year, following the **server's** date:
@@ -23,11 +37,11 @@ Primary specialty and supported player role: exploration and building (looks), s
     - In late October they turn gold, orange and red in patches about 12 blocks across, with smaller speckles, so neighbouring trees turn different colours.
     - By late November the leaves are copper and amber. Grass goes straw-coloured.
 - Colours change a little each day (no sudden jumps) and blend smoothly into neighbouring biomes that have no seasons.
-- **Winter weather.** From 1 December through the last day of February on the server's calendar, storms bring snow to every outdoor Overworld biome, including deserts and jungles. Clear weather, shelter and other dimensions keep their usual behavior. The server also synchronizes date previews and fixed seasons with clients.
+- **Winter weather.** From 1 December through March 14 on the server's calendar, storms bring snow to every outdoor Overworld biome, including deserts and jungles. Clear weather, shelter and other dimensions keep their usual behavior. The server also synchronizes date previews and fixed seasons with clients.
   - With `seasons.snow=on`, snow settles on the ground, roofs and tree crowns, up to `seasons.snow_depth` layers (default 2). With cover off, players still see falling snow during storms.
-  - From March it melts away layer by layer.
-  - It never freezes water and never lies on farmland or paths.
-  - It never touches snow the player placed, or the snow vanilla already has on cold mountains.
+  - Sunlight, torches and lamps leave the layers intact all winter. Shovels still work. Seasonal layers start thawing one at a time on March 15.
+  - Storms only freeze water in naturally frozen biomes, subject to normal light and shoreline checks. Existing ice and Frost Walker are unchanged.
+  - Ground cover leaves occupied blocks, farmland and paths alone. Natural and player-placed layers stay vanilla and resume their usual light response in spring.
 - **Events**, all on the same clock. An event is announced in chat when it begins and when a player joins during it (not while an operator previews a date).
   - **Harvest Feast** (Thanksgiving). By default it follows the US date: from the fourth Thursday of November over the weekend (26–29 November 2026). Operators can use Canada's date instead (the weekend up to the second Monday of October: 9–12 October 2026) or turn it off.
   - **December**: 1 December to 6 January by default.
@@ -90,7 +104,7 @@ Primary specialty and supported player role: exploration and building (looks), s
   | `seasons.mode` | `auto` follows the date; `spring`, `summer`, `autumn` or `winter` hold that season (for testing and off-season worlds); `off` gives vanilla colours | `auto` |
   | `seasons.hemisphere` | `north` or `south`. Southern colours are half a year ahead. June through August also brings optional snow in tagged biomes. | `north` |
   | `seasons.timezone` | an IANA zone such as `Europe/London`. It decides when the day turns over, for colours and events alike. | `UTC` |
-  | `seasons.snow` | `off` or `on` (opt-in winter snow cover) | `off` |
+  | `seasons.snow` | `on` lays temporary ground cover. `off` keeps the winter storm visuals. **Upgrading an existing server?** Change the old generated `seasons.snow=off` to `on` in `config/jugcraft.properties` before startup to enable accumulation. | `on` |
   | `seasons.snow_depth` | the most layers winter lays, 1–8 | 2 |
   | `harvest_feast` | `us`, `canada` or `off` | `us` |
   | `harvest_feast.days` | how long the feast lasts, 1–7 | 4 |
@@ -101,10 +115,10 @@ Primary specialty and supported player role: exploration and building (looks), s
   - Each renderer caches the blended result.
   - When the season day changes, the client clears the tint cache and rebuilds the chunk meshes once (about once a day).
 - **Snow.**
-  - Server precipitation queries and the client weather renderer use the server's winter flag. December through February storms bring snow across the outdoor Overworld, including deserts. Rain checks and cauldron weather use the same precipitation. The game still controls storm timing, roofs shelter the blocks below them, and other dimensions use their usual weather.
-  - Biome temperatures still control ice, world generation and native snow.
-  - The season lays its own block, `jugcraft:seasonal_snow`. It looks like vanilla snow and is in `#minecraft:snow`, so grass under it turns snowy. Its light is reckoned by block, not by its shape (`useShapeForLightOcclusion` is false): vanilla kills grass under anything whose shape shuts out its light except one layer of vanilla snow, so grass under seasonal snow would otherwise turn to dirt over winter and have no grass to spread back from in spring. Below a full block of 8 layers grass lives; the layers still hide the faces they cover from rendering. It is placed by `SeasonalSnow`: 2 spots per player per tick, within 48 blocks, only in loaded chunks, only while it rains and not while the game is frozen (`/tick freeze`).
-  - Once it is no longer snowing, the block's random ticks melt it.
+  - Server precipitation queries and the client weather renderer use the server's winter flag. December 1 through March 14 storms bring snow across the outdoor Overworld, including deserts. Rain checks and cauldron weather use the same precipitation. The game still controls storm timing, roofs shelter the blocks below them, and other dimensions use their usual weather.
+  - Winter checks the underlying biome at sea level before allowing a weather freeze. High ground alone cannot freeze warm-biome water. Outside global winter the vanilla decision applies.
+  - Storms reuse the game’s ordinary precipitation samples across ticking chunks, including old terrain. This adds no player scans or chunk loads. A zero vanilla snow accumulation limit also disables new cover. The season caps its own layers at `seasons.snow_depth`.
+  - Temporary layers use `jugcraft:seasonal_snow` in `#minecraft:snow`. Grass stays snowy and survives under less than eight layers. Once winter ends or cover is switched off, each random tick removes one layer. Spring never removes ordinary snow this way.
 - A client without the mod, or a server without Jugcraft, shows vanilla colours and rain. Leaving a server resets both.
 - **Saved data.** Nothing is saved for colours or events. Seasonal snow is ordinary block data in loaded chunks:
   - It melts away in spring wherever it is ticked.
@@ -215,7 +229,7 @@ Later, on a branch built on this one (run [36968803297](https://github.com/jimbo
   - **Earned content**: none is created.
     - Seasonal snow only lies on top of blocks and melts away, leaving them as they were.
     - Player-placed snow is vanilla snow and never melts this way.
-- Old chunks are not rewritten. Colours change while chunks are drawn. Snow lies only in loaded chunks near players, and melts the same way.
+- Old chunks pick up snow as they receive weather ticks. Unloaded areas resume accumulation or thaw when they tick again.
 
 ## Rollout and open questions
 - **Colours and winter snowfall follow the real date** with the default `seasons.mode=auto`. Placing seasonal snow on outdoor surfaces requires `seasons.snow=on`.
@@ -241,3 +255,7 @@ All 12 leaf block types that save a winter state resolve to full crowns, includi
 Release packaging now checks the actual JAR. It follows winter blockstates through their models to the delivered textures, checks the fruit variants, and verifies that the client loads the shared foliage tint hook. The previous candidate failed this check and the corrected one passed.
 
 Both the stock Minecraft renderer and Sodium passed the in-game canopy and seasonal tint tests on the repaired JAR. Each rendered the same green winter oaks and full russet maple, including during snowfall. All 20 selected dedicated-server tests passed.
+
+## December 7 winter checks
+
+OpenAI Codex (GPT-6) verified the March 14 inclusive boundary in normal and leap years. All 15 season and biome server tests passed. WinterCoverReview opened a world twice, checked seasonal and ordinary layers by glowstone, and sampled a high taiga pool and a frozen river across the boundary. Only the river froze. On March 15 the temporary layer thawed, the lit vanilla layer resumed melting and existing ice stayed intact. These checks previewed the server calendar.

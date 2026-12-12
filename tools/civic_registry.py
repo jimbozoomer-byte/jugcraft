@@ -9,6 +9,7 @@ import looking_glass
 import ice_skiffs
 import ice_circuit
 import christmas_furnishing_data
+import solid_candy_canes
 import christmas_guard_data
 import christmas_toy_railway
 import coquette_decor
@@ -50,6 +51,7 @@ TOWN_BLOCKS |= {
     "green_seam_crate", "patch_pane_lantern", "rope_bound_pile_sleeve", "riveted_knee_brace", "claim_tag_rail",
 }
 # These systems register directly from Jugcraft.onInitialize, independently of the feature switches.
+WINTER_BLOCKS.update(solid_candy_canes.BLOCKS.values())
 WINTER_BLOCKS.update(prefix+k for prefix,group in winter_shops.COLLECTIONS.items() for k in group)
 WINTER_BLOCKS.update("ice_race_"+k for k in ice_circuit.PROPS)
 WINTER_BLOCKS.update("coquette_bluebell_"+k for k in bluebell_data.DECOR)

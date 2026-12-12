@@ -171,7 +171,7 @@ class AlchemyValueTests(unittest.TestCase):
             self.assertIn(item,VALUES,item)
             self.assertFalse(VALUES[item]['source'].startswith('fallback'),item)
         names={e if isinstance(e,str) else e['id'] for e in tag}
-        for item in ('quartz_block','quartz_slab','copper_block','copper_bulb','exposed_copper_bulb','waxed_cut_copper'):
+        for item in ('quartz_block','quartz_slab','copper_block','copper_bulb','exposed_copper_bulb','waxed_copper_block'):
             self.assertNotIn('minecraft:'+item,names,item)
 
     def test_manipulation_essence_makes_no_calcite_or_tuff_from_tablet_stone(self):

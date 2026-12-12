@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " W ",
+    "FCF"
+  ],
+  "key": {
+    "W": "jugcraft:sealed_willow",
+    "F": "jugcraft:tide_blossom",
+    "C": "jugcraft:silver_clover"
+  },
+  "result": {
+    "id": "jugcraft:bellmarket_pennant",
+    "count": 4
+  }
+}

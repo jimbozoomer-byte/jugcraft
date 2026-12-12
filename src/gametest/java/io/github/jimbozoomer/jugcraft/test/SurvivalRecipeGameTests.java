@@ -124,66 +124,7 @@ public class SurvivalRecipeGameTests {
         for (var entry : read("/survival-recipe-cases.json").getAsJsonArray()) {
             String name = entry.getAsString();
             try {
-            var data = read("/data/jugcraft/recipe/survival_completion/" + name + ".json").getAsJsonObject();
-            var key = ResourceKey.create(Registries.RECIPE, Jugcraft.id("survival_completion/" + name));
-            var recipe = h.getLevel().recipeAccess().byKey(key).orElseThrow(() -> new IllegalStateException("Recipe rejected by reload: " + name)).value();
-            if (recipe instanceof CraftingRecipe crafting) {
-                List<ItemStack> stacks = new ArrayList<>(); int width = 3, height;
-                if (data.has("pattern")) {
-                    var pattern = data.getAsJsonArray("pattern"); width = pattern.get(0).getAsString().length(); height = pattern.size();
-                    for (var row : pattern) for (char c : row.getAsString().toCharArray())
-                        stacks.add(c == ' ' ? ItemStack.EMPTY : ingredient(h, data.getAsJsonObject("key").get(Character.toString(c))));
-                } else {
-                    for (var i : data.getAsJsonArray("ingredients")) stacks.add(ingredient(h, i));
-                    height = (stacks.size() + 2) / 3;
-                    while (stacks.size() < width * height) stacks.add(ItemStack.EMPTY);
-                }
-                var grid = CraftingInput.of(width, height, stacks);
-                h.assertTrue(crafting.matches(grid, h.getLevel()), "Actual grid matches " + name);
-                result(h, crafting.assemble(grid), data.getAsJsonObject("result"), name);
-                // Validate the default output or the actual conflicting-recipe picker.
-                var selected = h.getLevel().recipeAccess().getRecipeFor(RecipeType.CRAFTING, grid, h.getLevel()).orElseThrow();
-                if (selected.id().equals(key)) {
-                    result(h, selected.value().assemble(grid), data.getAsJsonObject("result"), "selected grid " + name);
-                } else {
-                    // Shared layouts are intentionally supported by the owner's
-                    // output picker; verify this recipe remains reachable there.
-                    var player=TestPlayers.survivor(h);
-                    var pos=h.absolutePos(net.minecraft.core.BlockPos.ZERO);
-                    h.getLevel().setBlockAndUpdate(pos,net.minecraft.world.level.block.Blocks.CRAFTING_TABLE.defaultBlockState());
-                    player.setPos(pos.getX()+.5,pos.getY()+1,pos.getZ()+.5);
-                    var menu=new net.minecraft.world.inventory.CraftingMenu(63,player.getInventory(),net.minecraft.world.inventory.ContainerLevelAccess.create(h.getLevel(),pos));
-                    player.containerMenu=menu;
-                    var choiceGrid=io.github.jimbozoomer.jugcraft.crafting.CraftingChoices.grid(menu);
-                    for(int y=0;y<height;y++)for(int x=0;x<width;x++)choiceGrid.inputs().setItem(y*3+x,stacks.get(y*width+x).copy());
-                    var choices=io.github.jimbozoomer.jugcraft.crafting.CraftingChoices.state(choiceGrid.result());
-                    h.assertTrue(io.github.jimbozoomer.jugcraft.crafting.CraftingChoices.select(player,63,choices.revision(),key.identifier()),"Completion recipe is selectable: "+name);
-                    result(h,menu.getSlot(0).getItem(),data.getAsJsonObject("result"),"selected grid "+name);
-                }
-                h.assertTrue(!crafting.matches(CraftingInput.EMPTY, h.getLevel()), "No free empty-grid output: " + name);
-            } else if (recipe instanceof CuttingRecipe cutting) {
-                var input = new SingleRecipeInput(ingredient(h, data.get("ingredient")));
-                h.assertTrue(cutting.matches(input, h.getLevel()) && !cutting.tool().isEmpty(), "Cutting input and knife exist: " + name);
-                var results = cutting.cut(); var expected = data.getAsJsonArray("results");
-                h.assertTrue(results.size() == expected.size(), "All cutting byproducts are retained: " + name);
-                for (int i = 0; i < results.size(); i++) result(h, results.get(i), expected.get(i).getAsJsonObject(), name);
-            } else if (recipe instanceof CookingPotRecipe cooking) {
-                var stacks = new ArrayList<ItemStack>();
-                for(var material:data.getAsJsonArray("ingredients")){
-                    var part=material.getAsJsonObject();var stack=ingredient(h,part.get("ingredient"));
-                    stack.setCount(part.has("count")?part.get("count").getAsInt():1);stacks.add(stack);
-                }
-                var input=new CookingPotRecipe.Input(stacks);
-                h.assertTrue(cooking.matches(input,h.getLevel()),"Cooking pot accepts complete paid ingredients: "+name);
-                result(h,cooking.assemble(input),data.getAsJsonObject("result"),name);
-            } else if (recipe instanceof HouseholdConstruction construction) {
-                for (var material : data.getAsJsonArray("ingredients")) ingredient(h, material.getAsJsonObject().get("ingredient"));
-                result(h, construction.assemble(new SingleRecipeInput(ItemStack.EMPTY)), data.getAsJsonObject("result"), name);
-            } else if (recipe instanceof SingleItemRecipe single) {
-                var input = new SingleRecipeInput(ingredient(h, data.get("ingredient")));
-                h.assertTrue(single.matches(input, h.getLevel()), "Cooking/stonecutting input matches: " + name);
-                result(h, single.assemble(input), data.getAsJsonObject("result"), name);
-            } else throw new IllegalStateException("Untested serializer " + name);
+                checkRecipe(h,"survival_completion/" + name);
             checked++;
             } catch (RuntimeException error) { failures.add(name+": "+error.getMessage()); }
         }
@@ -191,6 +132,98 @@ public class SurvivalRecipeGameTests {
         h.assertTrue(checked >= 124, "All completion recipes were exercised");
         h.succeed();
     }
+
+    @GameTest(maxTicks = 40)
+    public void lunarRecipeBookRoutesCanBeCrafted(GameTestHelper h) {
+        String prefix = "advancement/recipes/lunar/";
+        var paths = h.getLevel().getServer().getResourceManager()
+                .listResources("advancement/recipes/lunar", id -> id.getNamespace().equals("jugcraft") && id.getPath().endsWith(".json"));
+        h.assertTrue(paths.size() >= 104, "All lunar recipe unlocks loaded");
+        for (var id : paths.keySet()) {
+            String name = id.getPath().substring(prefix.length(), id.getPath().length()-5);
+            checkRecipe(h,name);
+        }
+        h.succeed();
+    }
+
+    @GameTest(maxTicks = 40)
+    public void martianRecipeBookRoutesCanBeCrafted(GameTestHelper h) {
+        var checked=new java.util.HashSet<String>();
+        for(var sample:("martian_ochre martian_scarp martian_saltstone martian_shale saltstone_ashlar "
+                +"canal_wave_tile glazed_watercourse canal_adobe madder_sailcloth helix_fig reed_grain delta_egg milkglass_recipe_card canal_recipe_card").split(" ")){
+            var book=read("/data/jugcraft/advancement/recipes/wayfarer/"+sample+".json").getAsJsonObject();
+            for(var id:book.getAsJsonObject("rewards").getAsJsonArray("recipes")){
+                String name=id.getAsString().substring("jugcraft:".length());
+                if(checked.add(name))checkRecipe(h,name);
+            }
+        }
+        h.assertTrue(checked.size()>=25,"Martian recipes reachable through the book");
+        h.succeed();
+    }
+
+    private static void checkRecipe(GameTestHelper h, String name) {
+        var data = read("/data/jugcraft/recipe/" + name + ".json").getAsJsonObject();
+        var key = ResourceKey.create(Registries.RECIPE, Jugcraft.id(name));
+        var recipe = h.getLevel().recipeAccess().byKey(key).orElseThrow(() -> new IllegalStateException("Recipe rejected by reload: " + name)).value();
+        if (recipe instanceof CraftingRecipe crafting) {
+            List<ItemStack> stacks = new ArrayList<>(); int width = 3, height;
+            if (data.has("pattern")) {
+                var pattern = data.getAsJsonArray("pattern"); width = pattern.get(0).getAsString().length(); height = pattern.size();
+                for (var row : pattern) for (char c : row.getAsString().toCharArray())
+                    stacks.add(c == ' ' ? ItemStack.EMPTY : ingredient(h, data.getAsJsonObject("key").get(Character.toString(c))));
+            } else {
+                for (var i : data.getAsJsonArray("ingredients")) stacks.add(ingredient(h, i));
+                height = (stacks.size() + 2) / 3;
+                while (stacks.size() < width * height) stacks.add(ItemStack.EMPTY);
+            }
+            var grid = CraftingInput.of(width, height, stacks);
+            h.assertTrue(crafting.matches(grid, h.getLevel()), "Actual grid matches " + name);
+            result(h, crafting.assemble(grid), data.getAsJsonObject("result"), name);
+            // Validate the default output or the actual conflicting-recipe picker.
+            var selected = h.getLevel().recipeAccess().getRecipeFor(RecipeType.CRAFTING, grid, h.getLevel()).orElseThrow();
+            if (selected.id().equals(key)) {
+                result(h, selected.value().assemble(grid), data.getAsJsonObject("result"), "selected grid " + name);
+            } else {
+                // Shared layouts are intentionally supported by the owner's
+                // output picker; verify this recipe remains reachable there.
+                var player=TestPlayers.survivor(h);
+                var pos=h.absolutePos(net.minecraft.core.BlockPos.ZERO);
+                h.getLevel().setBlockAndUpdate(pos,net.minecraft.world.level.block.Blocks.CRAFTING_TABLE.defaultBlockState());
+                player.setPos(pos.getX()+.5,pos.getY()+1,pos.getZ()+.5);
+                var menu=new net.minecraft.world.inventory.CraftingMenu(63,player.getInventory(),net.minecraft.world.inventory.ContainerLevelAccess.create(h.getLevel(),pos));
+                player.containerMenu=menu;
+                var choiceGrid=io.github.jimbozoomer.jugcraft.crafting.CraftingChoices.grid(menu);
+                for(int y=0;y<height;y++)for(int x=0;x<width;x++)choiceGrid.inputs().setItem(y*3+x,stacks.get(y*width+x).copy());
+                var choices=io.github.jimbozoomer.jugcraft.crafting.CraftingChoices.state(choiceGrid.result());
+                h.assertTrue(io.github.jimbozoomer.jugcraft.crafting.CraftingChoices.select(player,63,choices.revision(),key.identifier()),"Recipe is selectable: "+name);
+                result(h,menu.getSlot(0).getItem(),data.getAsJsonObject("result"),"selected grid "+name);
+            }
+            h.assertTrue(!crafting.matches(CraftingInput.EMPTY, h.getLevel()), "No free empty-grid output: " + name);
+        } else if (recipe instanceof CuttingRecipe cutting) {
+            var input = new SingleRecipeInput(ingredient(h, data.get("ingredient")));
+            h.assertTrue(cutting.matches(input, h.getLevel()) && !cutting.tool().isEmpty(), "Cutting input and knife exist: " + name);
+            var results = cutting.cut(); var expected = data.getAsJsonArray("results");
+            h.assertTrue(results.size() == expected.size(), "All cutting byproducts are retained: " + name);
+            for (int i = 0; i < results.size(); i++) result(h, results.get(i), expected.get(i).getAsJsonObject(), name);
+        } else if (recipe instanceof CookingPotRecipe cooking) {
+            var stacks = new ArrayList<ItemStack>();
+            for(var material:data.getAsJsonArray("ingredients")){
+                var part=material.getAsJsonObject();var stack=ingredient(h,part.get("ingredient"));
+                stack.setCount(part.has("count")?part.get("count").getAsInt():1);stacks.add(stack);
+            }
+            var input=new CookingPotRecipe.Input(stacks);
+            h.assertTrue(cooking.matches(input,h.getLevel()),"Cooking pot accepts complete paid ingredients: "+name);
+            result(h,cooking.assemble(input),data.getAsJsonObject("result"),name);
+        } else if (recipe instanceof HouseholdConstruction construction) {
+            for (var material : data.getAsJsonArray("ingredients")) ingredient(h, material.getAsJsonObject().get("ingredient"));
+            result(h, construction.assemble(new SingleRecipeInput(ItemStack.EMPTY)), data.getAsJsonObject("result"), name);
+        } else if (recipe instanceof SingleItemRecipe single) {
+            var input = new SingleRecipeInput(ingredient(h, data.get("ingredient")));
+            h.assertTrue(single.matches(input, h.getLevel()), "Cooking/stonecutting input matches: " + name);
+            result(h, single.assemble(input), data.getAsJsonObject("result"), name);
+        } else throw new IllegalStateException("Untested serializer " + name);
+    }
+
     @GameTest(maxTicks = 20)
     public void exportActualItemRegistryForTheAcquisitionAudit(GameTestHelper h) {
         try {
@@ -218,7 +251,28 @@ public class SurvivalRecipeGameTests {
         }
         var recipes = h.getLevel().getServer().getRecipeManager().getRecipes().stream()
                 .map(r -> r.id().identifier().toString()).sorted().toList();
-        java.nio.file.Files.writeString(path, new Gson().toJson(Map.of("plain", items, "recipes", recipes)));
+        var report = new LinkedHashMap<String, Object>();
+        report.put("plain", items);
+        report.put("recipes", recipes);
+        // Rebuilding creative tabs changes shared state. Only request it in an isolated audit run.
+        if (Boolean.getBoolean("jugcraft.tabletAuditBuildings")) {
+            var blocks = new TreeMap<String, String>();
+            for (Item item : BuiltInRegistries.ITEM) {
+                if (item instanceof BlockItem placeable) {
+                    blocks.put(BuiltInRegistries.ITEM.getKey(item).toString(),
+                            BuiltInRegistries.BLOCK.getKey(placeable.getBlock()).toString());
+                }
+            }
+            CreativeModeTabs.tryRebuildTabContents(h.getLevel().enabledFeatures(), false, h.getLevel().registryAccess());
+            var building = BuiltInRegistries.CREATIVE_MODE_TAB.getValue(CreativeModeTabs.BUILDING_BLOCKS)
+                    .getDisplayItems().stream().map(s -> BuiltInRegistries.ITEM.getKey(s.getItem()).toString())
+                    .distinct().sorted().toList();
+            h.assertTrue(building.contains("minecraft:bricks") && building.contains("jugcraft:millworks_paving"),
+                    "Building tab must include both vanilla and Jugcraft entries");
+            report.put("block_items", blocks);
+            report.put("building_tab", building);
+        }
+        java.nio.file.Files.writeString(path, new Gson().toJson(report));
     }
 
     @GameTest(maxTicks = 20)

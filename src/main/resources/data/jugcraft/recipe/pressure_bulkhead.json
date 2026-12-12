@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "HRH",
+    "GIG",
+    "HRH"
+  ],
+  "key": {
+    "H": "jugcraft:orbital_hull",
+    "R": "jugcraft:rubber",
+    "G": "jugcraft:orbital_glass",
+    "I": "minecraft:iron_door"
+  },
+  "result": {
+    "id": "jugcraft:pressure_bulkhead",
+    "count": 2
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FFF",
+    "GGG"
+  ],
+  "key": {
+    "F": "jugcraft:reed_grain",
+    "G": "jugcraft:reed_grain"
+  },
+  "result": {
+    "id": "jugcraft:reed_grain_basket",
+    "count": 1
+  }
+}

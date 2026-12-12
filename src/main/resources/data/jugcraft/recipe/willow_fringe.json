@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "jugcraft:bell_willow_leaves"
+  ],
+  "result": {
+    "id": "jugcraft:willow_fringe",
+    "count": 4
+  }
+}

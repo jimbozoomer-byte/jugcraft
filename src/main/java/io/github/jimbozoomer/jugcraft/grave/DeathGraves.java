@@ -49,8 +49,10 @@ public final class DeathGraves {
                 var level = player.level();
                 // Never replace a build or force-load a chunk. The recovery command also works if no marker fits.
                 if (canPlaceTerrain(player, pos) && store.at(grave.location()).id().equals(grave.id())
-                    && level.setBlockAndUpdate(pos, MARKER.defaultBlockState()))
+                    && level.setBlockAndUpdate(pos, MARKER.defaultBlockState())) {
+                    GraveMarkers.label(level, pos, grave.id().toString());
                     store.put(new GraveStore.Grave(grave.id(), grave.owner(), grave.location(), grave.items(), true));
+                }
                 player.sendSystemMessage(Component.literal("Your belongings are safe in a grave at " + pos.toShortString()
                     + ". Use /jugcraft graves to find or recover them."));
             }
@@ -98,39 +100,15 @@ public final class DeathGraves {
     }
 
     public static int recover(ServerPlayer player, UUID id) {
-        if (!player.isAlive() || player.isSpectator()) return 0;
-        var store = GraveStore.get(player.level().getServer());
-        var grave = store.get(id);
-        if (grave == null || !grave.owner().equals(player.getUUID())) return 0;
-        ServerLevel level = player.level().getServer().getLevel(grave.location().dimension());
-        BlockPos pos = grave.location().pos();
-        // An unloaded marker must not be mistaken for a missing marker.
-        if (grave.marked() && (level == null || level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) == null)) {
-            player.sendSystemMessage(Component.literal("Travel to the grave's area before recovering it.")); return 0;
-        }
-        boolean marker = grave.marked() && level != null && level.getBlockState(pos).is(MARKER);
-        if (marker && (level != player.level() || player.distanceToSqr(pos.getX() + .5, pos.getY() + .5, pos.getZ() + .5) > 64)) {
-            player.sendSystemMessage(Component.literal("Move within 8 blocks of your grave.")); return 0;
-        }
-        var remaining = new ArrayList<ItemStack>();
-        int before = grave.count();
-        for (var saved : grave.items()) {
-            ItemStack item = saved.copy();
-            player.getInventory().add(item);
-            if (!item.isEmpty()) remaining.add(item);
-        }
-        if (remaining.isEmpty()) {
-            store.remove(id);
-            if (marker) level.removeBlock(pos, false);
-        } else store.put(new GraveStore.Grave(id, grave.owner(), grave.location(), List.copyOf(remaining), grave.marked()));
-        int restored = before - remaining.stream().mapToInt(ItemStack::getCount).sum();
-        player.containerMenu.broadcastChanges();
-        player.sendSystemMessage(Component.literal("Recovered " + restored + " items. "
-            + (remaining.isEmpty() ? "Grave emptied." : "Make room and return for the rest.")));
-        return restored;
+        var result = GraveClaims.atMarker(player, id);
+        player.sendSystemMessage(Component.literal(result.message()));
+        return result.count();
     }
 
     public static void register() {
+        GraveMarkers.register();
+        GraveClaims.register();
+        DeathsOffice.register();
         var id = Jugcraft.id("death_gravestone");
         MARKER = Registry.register(BuiltInRegistries.BLOCK, id, new GraveMarkerBlock(BlockBehaviour.Properties.of()
             .setId(ResourceKey.create(Registries.BLOCK, id)).strength(-1, 3600000).noOcclusion().pushReaction(PushReaction.IMMOVEABLE)));

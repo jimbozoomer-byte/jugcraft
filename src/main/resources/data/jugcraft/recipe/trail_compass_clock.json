@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "VSC",
+    " G "
+  ],
+  "key": {
+    "C": "minecraft:clock",
+    "S": "minecraft:spruce_planks",
+    "G": "minecraft:gold_nugget",
+    "V": "minecraft:vine"
+  },
+  "result": {
+    "id": "jugcraft:trail_compass_clock",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

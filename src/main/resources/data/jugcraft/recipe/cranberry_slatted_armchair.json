@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "pattern": [
+    "  F",
+    "WRF",
+    "S S"
+  ],
+  "key": {
+    "F": "minecraft:spruce_fence",
+    "W": "minecraft:spruce_slab",
+    "R": "minecraft:red_wool",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "jugcraft:cranberry_slatted_armchair",
+    "count": 1
+  }
+}

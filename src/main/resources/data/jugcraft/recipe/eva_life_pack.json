@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "W W",
+    "ACA",
+    "RBR"
+  ],
+  "key": {
+    "W": "minecraft:white_wool",
+    "A": "jugcraft:aluminum_plate",
+    "C": "jugcraft:eva_air_cylinder",
+    "R": "jugcraft:rubber",
+    "B": "jugcraft:basic_circuit"
+  },
+  "result": {
+    "id": "jugcraft:eva_life_pack",
+    "count": 1
+  }
+}

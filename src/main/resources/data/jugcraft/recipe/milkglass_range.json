@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "IMI",
+    "HOH",
+    "WTW"
+  ],
+  "key": {
+    "H": "minecraft:white_terracotta",
+    "I": "minecraft:iron_ingot",
+    "M": "minecraft:iron_nugget",
+    "O": "jugcraft:kitchen_stove",
+    "T": "minecraft:jungle_slab",
+    "W": "minecraft:jungle_planks"
+  },
+  "result": {
+    "id": "jugcraft:milkglass_range",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

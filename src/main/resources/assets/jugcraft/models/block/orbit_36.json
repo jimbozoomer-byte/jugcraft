@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "north": "jugcraft:block/funerary_basalt",
+    "south": "jugcraft:block/funerary_basalt",
+    "east": "jugcraft:block/funerary_basalt",
+    "west": "jugcraft:block/funerary_basalt",
+    "up": "jugcraft:block/orbit_36",
+    "down": "jugcraft:block/funerary_basalt",
+    "particle": "jugcraft:block/funerary_basalt"
+  }
+}

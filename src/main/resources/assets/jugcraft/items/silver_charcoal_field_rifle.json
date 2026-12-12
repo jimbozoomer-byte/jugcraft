@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "jugcraft:item/silver_charcoal_field_rifle",
+    "model": {
+      "type": "geckolib:geckolib"
+    }
+  }
+}

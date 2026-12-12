@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "jugcraft:ember_resin"
+  ],
+  "result": {
+    "id": "jugcraft:rift_spire_sapling",
+    "count": 1
+  }
+}

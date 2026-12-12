@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "RCR",
+    " H "
+  ],
+  "key": {
+    "G": "jugcraft:orbital_glass",
+    "C": "minecraft:comparator",
+    "R": "minecraft:redstone",
+    "H": "jugcraft:orbital_hull"
+  },
+  "result": {
+    "id": "jugcraft:orbital_pressure_gauge",
+    "count": 1
+  }
+}

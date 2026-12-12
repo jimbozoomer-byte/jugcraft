@@ -106,7 +106,7 @@ public class PharmacologyVisualClientGameTests implements FabricClientGameTest {
 				// Cloth tabs extend AbstractButton rather than Button, so Fabric's generic button helper cannot press them.
 				var tab=c.gui.screen().children().stream().filter(w -> w instanceof me.shedaniel.clothconfig2.gui.ClothConfigTabButton)
 						.map(w -> (me.shedaniel.clothconfig2.gui.ClothConfigTabButton)w).filter(w -> w.getMessage().getString().equals(title)).findFirst().orElseThrow();
-				tab.onPress(new net.minecraft.client.input.MouseButtonInfo(0,0));
+				tab.onPress(new net.minecraft.client.input.MouseButtonInfo(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT,0));
 				if(!((me.shedaniel.clothconfig2.gui.ClothConfigScreen)c.gui.screen()).getSelectedCategory().getString().equals(title))throw new AssertionError("Drug visuals tab must open");
 			});
 			context.waitTicks(5); context.takeScreenshot("alcohol_display_controls");

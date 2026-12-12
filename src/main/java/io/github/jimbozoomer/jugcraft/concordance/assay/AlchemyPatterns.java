@@ -33,6 +33,11 @@ public final class AlchemyPatterns {
         AREA=Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE,Jugcraft.id("alchemy_build_area"),DataComponentType.<Integer>builder().persistent(Codec.INT).networkSynchronized(ByteBufCodecs.INT).build());
         TARGET=Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE,Jugcraft.id("alchemy_target"),DataComponentType.<String>builder().persistent(Codec.STRING).networkSynchronized(ByteBufCodecs.STRING_UTF8).build());
         MENU=Registry.register(BuiltInRegistries.MENU,Jugcraft.id("alchemy_patterns"),new MenuType<>(AlchemyPatternMenu::new,FeatureFlags.DEFAULT_FLAGS));
+        PayloadTypeRegistry.serverboundPlay().register(Transfer.TYPE,Transfer.CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(Transfer.TYPE,(request,ctx)->{
+            var p=ctx.player();
+            if(p.containerMenu instanceof AlchemyPatternMenu menu)menu.transfer(p,request);
+        });
         PayloadTypeRegistry.serverboundPlay().register(Search.TYPE,Search.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(Search.TYPE,(request,ctx)->{
             var p=ctx.player();
@@ -58,6 +63,15 @@ public final class AlchemyPatterns {
         var m=AlchemicalWorkshopBlockEntity.material(stack);
         return m!=null&&m.formable()&&TabletOutputs.allowed(stack)&&stack.getItem() instanceof BlockItem b&&!b.getBlock().defaultBlockState().hasBlockEntity()
                 &&b.getBlock().defaultBlockState().getFluidState().isEmpty();
+    }
+    /** Only a click and the visible plain item identity travel upstream. The server computes every amount. */
+    public record Transfer(int menu,int slot,int item,int count,boolean select) implements CustomPacketPayload {
+        public static final Type<Transfer> TYPE=new Type<>(Jugcraft.id("alchemy_pattern_transfer"));
+        public static final StreamCodec<RegistryFriendlyByteBuf,Transfer> CODEC=StreamCodec.composite(
+                ByteBufCodecs.VAR_INT,Transfer::menu,ByteBufCodecs.VAR_INT,Transfer::slot,
+                ByteBufCodecs.VAR_INT,Transfer::item,ByteBufCodecs.VAR_INT,Transfer::count,
+                ByteBufCodecs.BOOL,Transfer::select,Transfer::new);
+        @Override public Type<? extends CustomPacketPayload> type(){return TYPE;}
     }
     public record Search(int menu,String text) implements CustomPacketPayload {
         public static final Type<Search> TYPE=new Type<>(Jugcraft.id("alchemy_pattern_search"));

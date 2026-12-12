@@ -7,6 +7,9 @@ import org.spongepowered.asm.mixin.Unique;
 
 @Mixin(SkyRenderState.class)
 public abstract class JimtaRealmSkyStateMixin implements JimtaRealmSkyState {
+    @Unique private net.minecraft.resources.Identifier jugcraft$flight;
+    public void jugcraft$flightSky(net.minecraft.resources.Identifier texture){jugcraft$flight=texture;}
+    public net.minecraft.resources.Identifier jugcraft$flightSky(){return jugcraft$flight;}
     @Unique private boolean jugcraft$realm;
     @Unique private double jugcraft$ticks;
     @Unique private net.minecraft.world.phys.Vec3 jugcraft$border=net.minecraft.world.phys.Vec3.ZERO;

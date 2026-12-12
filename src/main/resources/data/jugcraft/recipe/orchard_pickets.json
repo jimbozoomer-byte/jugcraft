@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "WPW",
+    "WSW"
+  ],
+  "key": {
+    "P": "minecraft:white_dye",
+    "S": "minecraft:stick",
+    "W": "minecraft:oak_planks"
+  },
+  "result": {
+    "id": "jugcraft:orchard_pickets",
+    "count": 4
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

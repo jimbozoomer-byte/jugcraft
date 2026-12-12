@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AAA",
+    "G G",
+    " R "
+  ],
+  "key": {
+    "A": "jugcraft:aluminum_plate",
+    "G": "minecraft:glass",
+    "R": "jugcraft:rubber"
+  },
+  "result": {
+    "id": "jugcraft:eva_helmet",
+    "count": 1
+  }
+}

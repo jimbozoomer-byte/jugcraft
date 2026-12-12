@@ -4,6 +4,8 @@ package io.github.jimbozoomer.jugcraft.client.jimtafacts;
 public interface JimtaRealmSkyState {
     void jugcraft$realmSky(boolean active, double ticks, net.minecraft.world.phys.Vec3 borderOffset);
     boolean jugcraft$realmSky();
+    void jugcraft$flightSky(net.minecraft.resources.Identifier texture);
+    net.minecraft.resources.Identifier jugcraft$flightSky();
     double jugcraft$realmTicks();
     net.minecraft.world.phys.Vec3 jugcraft$realmBorder();
 }

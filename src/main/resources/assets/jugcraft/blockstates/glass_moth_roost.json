@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "silk=0": {
+      "model": "jugcraft:block/glass_moth_roost_0"
+    },
+    "silk=1": {
+      "model": "jugcraft:block/glass_moth_roost_1"
+    },
+    "silk=2": {
+      "model": "jugcraft:block/glass_moth_roost_2"
+    }
+  }
+}

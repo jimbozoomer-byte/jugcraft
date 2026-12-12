@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "sample": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:reed_grain"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "jugcraft:singing_reed",
+      "jugcraft:reed_flatbread",
+      "jugcraft:helix_fig_basket",
+      "jugcraft:reed_grain_basket",
+      "jugcraft:reed_sunshade",
+      "jugcraft:reed_fence_gate",
+      "jugcraft:reed_skiff_prow",
+      "jugcraft:reed_chart_deck",
+      "jugcraft:martian_wind_string"
+    ]
+  }
+}

@@ -54,6 +54,10 @@ class SurvivalGraphTests(unittest.TestCase):
         # A copying recipe cannot supply the first globe. Require the bound
         # chest, and keep conditional awards tied to their gameplay sources.
         for name, source in {
+            'bellmarket_reliquary': 'space/LunarChoir.java',
+            'stage_capsule': 'space/ZeroDepot.java',
+            'last_arrival_reel': 'space/ZeroWorks.java',
+            'meridian_impossible_clock': 'clockwork/Workshop.java',
             'krampus_airship_globe': 'chests/lost_airmail.json',
             'krampus_sleigh_globe': 'chests/fallen_sleigh.json',
             'krampus_village_globe': 'chests/broken_globe.json',
@@ -66,6 +70,27 @@ class SurvivalGraphTests(unittest.TestCase):
             row = rows['jugcraft:' + name]
             self.assertTrue(any(e['source'].endswith(source) for e in row['evidence']), name)
             self.assertNotEqual('recipe_chain_reachable', row['status'], name)
+        # A portable projector can be crafted before either trip. Pair
+        # recordings or recover both voices at the flooded archive.
+        for name in ('glass_fig', 'sunwheel_tart', 'station_zero_chart', 'canal_tide_clock',
+                     'harbor_miniature', 'water_stair_hanging', 'twin_sails_hanging', 'wind_harp_hanging'):
+            self.assertEqual('chain_with_acquisition_evidence', rows['jugcraft:' + name]['status'], name)
+        surveys = [e for e in report['edges'] if 'jugcraft:station_zero_chart' in e['outputs']]
+        lunar = {'jugcraft:choir_cantor', 'jugcraft:lunar_choir_music_box',
+                 'jugcraft:lunar_market_music_box', 'jugcraft:lunar_signal_music_box'}
+        intercepted = [e for e in surveys if ['jugcraft:red_broadcast'] in e['inputs']]
+        self.assertEqual(1, len(intercepted))
+        for required in ('glassway_chart', 'tidal_lining', 'conch_valve', 'shore_projector'):
+            self.assertIn(['jugcraft:' + required], intercepted[0]['inputs'])
+        surveys.remove(intercepted[0])
+        self.assertEqual(len(lunar), len(surveys))
+        for route in surveys:
+            self.assertIn(['jugcraft:memory_of_the_sea'], route['inputs'])
+            self.assertIn(['jugcraft:shore_projector'], route['inputs'])
+            sources = {item for slot in route['inputs'] for item in slot} & lunar
+            self.assertEqual(1, len(sources))
+            lunar -= sources
+        self.assertFalse(lunar)
         unresolved = [r['item'] for r in report['items'] if r['status'] in ('no_documented_route','recipe_chain_needs_review')]
         self.assertEqual([], unresolved, 'Every active survival chain needs a real source')
         from survival_jimtafacts_routes import DEFERRED_ACQUISITION

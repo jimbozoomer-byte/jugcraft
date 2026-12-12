@@ -19,7 +19,7 @@ public final class BlackpineAtlasClientTests implements FabricClientGameTest {
     static void click(ClientGameTestContext c,String name) {
         c.runOnClient(mc->mc.gui.screen().children().stream().filter(Button.class::isInstance).map(Button.class::cast)
             .filter(b->b.visible && b.active && (name.equals("Progress")?b.getMessage().getString().startsWith("Progress "):b.getMessage().getString().equals(name))).findFirst()
-            .orElseThrow(()->new AssertionError("Missing "+name)).onPress(new MouseButtonInfo(0,0)));
+            .orElseThrow(()->new AssertionError("Missing "+name)).onPress(new MouseButtonInfo(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT,0)));
     }
 
     @Override public void runTest(ClientGameTestContext c) {

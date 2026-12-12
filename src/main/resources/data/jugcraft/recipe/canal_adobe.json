@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AA",
+    "AA"
+  ],
+  "key": {
+    "A": "jugcraft:martian_ochre"
+  },
+  "result": {
+    "id": "jugcraft:canal_adobe",
+    "count": 4
+  }
+}

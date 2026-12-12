@@ -1,0 +1,8 @@
+{
+  "feature": "jugcraft:choir_field",
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

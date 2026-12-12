@@ -38,16 +38,27 @@ import org.jspecify.annotations.Nullable;
 public class GunItem extends Item implements GeoItem {
 	private final String name;
 	private final GunSpec spec;
+	private final String modelName;
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
 	public GunItem(String name, GunSpec spec, Properties properties) {
+		this(name, spec, name, properties);
+	}
+
+	public GunItem(String name, GunSpec spec, String modelName, Properties properties) {
 		super(properties);
 		this.name = name;
+		this.modelName = modelName;
 		this.spec = spec;
 	}
 
 	public String name() {
 		return name;
+	}
+
+	/** Geometry can vary while an edition uses the same play and animation profile. */
+	public String modelName() {
+		return modelName;
 	}
 
 	/** The gun's own numbers, without attachments. */
@@ -282,7 +293,7 @@ public class GunItem extends Item implements GeoItem {
 			}
 			tooltip.accept(Component.translatable("tooltip.jugcraft.guns.fitted", names).withStyle(ChatFormatting.DARK_AQUA));
 		}
-		tooltip.accept(Component.translatable("tooltip.jugcraft.guns." + name).withStyle(ChatFormatting.GRAY));
+		tooltip.accept(Component.translatable("tooltip.jugcraft.guns." + net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(this).getPath()).withStyle(ChatFormatting.GRAY));
 	}
 
 	@Override

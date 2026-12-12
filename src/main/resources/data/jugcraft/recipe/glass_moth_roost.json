@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "SCS",
+    " S "
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "S": "minecraft:stick",
+    "C": "jugcraft:glass_moth_cocoon"
+  },
+  "result": {
+    "id": "jugcraft:glass_moth_roost",
+    "count": 1
+  }
+}

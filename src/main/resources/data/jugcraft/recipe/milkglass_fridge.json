@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "HXH",
+    "ICI",
+    "HCH"
+  ],
+  "key": {
+    "C": "minecraft:chest",
+    "H": "minecraft:white_terracotta",
+    "I": "minecraft:iron_ingot",
+    "X": "minecraft:snowball"
+  },
+  "result": {
+    "id": "jugcraft:milkglass_fridge",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

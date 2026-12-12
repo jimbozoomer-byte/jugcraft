@@ -26,7 +26,7 @@ final class ConnectedAlchemyClientChecks {
             for(var slot:mc.player.containerMenu.slots)if(slot.x<0||slot.y<0||slot.x+16>320||slot.y+16>238)throw new AssertionError("All tablet slots fit the panel");
         });
         server.runOnServer(s->{var p=s.getPlayerList().getPlayers().getFirst();p.containerMenu.getSlot(0).set(new ItemStack(Items.OAK_LOG));p.containerMenu.broadcastChanges();});c.waitTicks(8);
-        click(c,"screen.jugcraft.pattern.learn");click(c,"screen.jugcraft.pattern.confirm");click(c,"screen.jugcraft.pattern.favorite");click(c,"screen.jugcraft.pattern.make");
+        click(c,"screen.jugcraft.pattern.learn");click(c,"screen.jugcraft.pattern.favorite");click(c,"screen.jugcraft.pattern.make");
         server.runOnServer(s->{var p=s.getPlayerList().getPlayers().getFirst();if(!AlchemyPatterns.known(p).contains("minecraft:oak_log")||!AlchemyPatterns.favorites(p).contains("minecraft:oak_log")||!p.containerMenu.getSlot(1).getItem().is(Items.OAK_LOG))throw new AssertionError("Networked learn, favorite and paid formation");
             for(Item item:new Item[]{Items.SPRUCE_LOG,Items.COAL,Items.STONE,Items.GLASS,Items.DIAMOND,Items.OAK_LOG})AlchemyPatterns.learn(p,new ItemStack(item));p.containerMenu.broadcastChanges();});c.waitTicks(8);
         shot(c,"learned_transmutation_patterns");

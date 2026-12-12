@@ -43,14 +43,17 @@ final class OwnerAmendmentRenderer implements BlockEntityRenderer<OwnerAmendment
         final List<BlockStateModelPart> parts=new ArrayList<>();final ItemStackRenderState item=new ItemStackRenderState();
         final List<net.minecraft.client.renderer.blockentity.state.SkullBlockRenderState> heads=new ArrayList<>();
         net.minecraft.world.level.block.entity.BannerPatternLayers bannerPatterns;net.minecraft.world.item.DyeColor bannerColor;float phase,rotation,sway;
-        int[] tint=new int[0];String name="",attachment="";Direction facing=Direction.NORTH;
+        private static final int[] NO_TINT=new int[0];
+        int[] tint=NO_TINT;String name="",attachment="";Direction facing=Direction.NORTH;
     }
     @Override public State createRenderState(){return new State();}
     @Override public boolean shouldRenderOffScreen(){return true;}
     @Override public int getViewDistance(){return 64;}
     @Override public void extractRenderState(OwnerAmendmentData data,State state,float partial,Vec3 camera,ModelFeatureRenderer.CrumblingOverlay overlay){
         BlockEntityRenderState.extractBase(data,state,overlay);state.name=data.getBlockState().getBlock() instanceof OwnerAmendmentBlock b?b.name:"carpet";state.facing=HouseholdBlock.facing(data.getBlockState());state.attachment=HouseholdBlock.value(data.getBlockState(),"attachment");
-        state.parts.clear();state.heads.clear();state.bannerPatterns=null;BlockState base=data.actualBase();
+        state.parts.clear();state.heads.clear();state.bannerPatterns=null;
+        state.sway=0;state.tint=State.NO_TINT;
+        BlockState base=data.actualBase();
         if(state.name.startsWith("skull")){
             var stack=data.displayed;for(int i=0;i<2;i++){
                 if(i==1)stack=data.secondary;if(stack.isEmpty()||!(stack.getItem() instanceof net.minecraft.world.item.BlockItem head)||!(head.getBlock() instanceof AbstractSkullBlock))continue;
@@ -65,7 +68,16 @@ final class OwnerAmendmentRenderer implements BlockEntityRenderer<OwnerAmendment
             state.rotation=Float.parseFloat(HouseholdBlock.value(data.getBlockState(),"rotation"))*22.5F;state.phase=((data.getBlockPos().asLong()+(data.getLevel()==null?0:data.getLevel().getGameTime()))%100+partial)/100F;base=Blocks.AIR.defaultBlockState();
         }
         if(state.name.equals("tool_hook")||state.name.endsWith("cauldron"))base=Blocks.AIR.defaultBlockState();
-        if(state.name.contains("lantern")){base=base.setValue(LanternBlock.HANGING,true);var side=state.facing.getClockWise();state.sway=OwnerHangingMotion.angle(data,partial,new Vec3(side.getStepX(),0,side.getStepZ()),true);}
+        if(state.name.contains("lantern")){
+            // The wall attachment can arrive before its block entity's Base update.
+            if(base.isAir()||!base.hasProperty(LanternBlock.HANGING)){
+                base=Blocks.AIR.defaultBlockState();
+            }else{
+                base=base.setValue(LanternBlock.HANGING,true);
+                var side=state.facing.getClockWise();
+                state.sway=OwnerHangingMotion.angle(data,partial,new Vec3(side.getStepX(),0,side.getStepZ()),true);
+            }
+        }
         if(state.name.equals("hanging_flower_pot")&&!data.decoration.isAir()){
             for(var block:net.minecraft.core.registries.BuiltInRegistries.BLOCK)if(block instanceof FlowerPotBlock pot&&pot.getPotted()==data.decoration.getBlock()){base=block.defaultBlockState();break;}
         }

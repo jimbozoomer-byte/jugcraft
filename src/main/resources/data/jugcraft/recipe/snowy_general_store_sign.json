@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SSS",
+    "BIB",
+    " L "
+  ],
+  "key": {
+    "S": "minecraft:snowball",
+    "B": "minecraft:spruce_sign",
+    "L": "minecraft:lantern",
+    "I": "minecraft:chest"
+  },
+  "result": {
+    "id": "jugcraft:snowy_general_store_sign",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "textures": {
+    "stem": "jugcraft:block/spiral_ribs",
+    "fruit": "jugcraft:block/helix_blossom",
+    "particle": "jugcraft:block/spiral_ribs"
+  },
+  "elements": [
+    {
+      "from": [
+        6,
+        0,
+        6
+      ],
+      "to": [
+        10,
+        8,
+        10
+      ],
+      "faces": {
+        "up": {
+          "texture": "#stem",
+          "uv": [
+            7,
+            0,
+            11,
+            4
+          ]
+        },
+        "down": {
+          "texture": "#stem",
+          "uv": [
+            7,
+            0,
+            11,
+            4
+          ]
+        },
+        "north": {
+          "texture": "#stem",
+          "uv": [
+            0,
+            6,
+            4,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#stem",
+          "uv": [
+            0,
+            6,
+            4,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#stem",
+          "uv": [
+            0,
+            6,
+            4,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#stem",
+          "uv": [
+            0,
+            6,
+            4,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        5,
+        7
+      ],
+      "to": [
+        6,
+        11,
+        10
+      ],
+      "faces": {
+        "up": {
+          "texture": "#stem",
+          "uv": [
+            7,
+            0,
+            10,
+            3
+          ]
+        },
+        "down": {
+          "texture": "#stem",
+          "uv": [
+            7,
+            0,
+            10,
+            3
+          ]
+        },
+        "north": {
+          "texture": "#stem",
+          "uv": [
+            0,
+            8,
+            3,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#stem",
+          "uv": [
+            0,
+            8,
+            3,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#stem",
+          "uv": [
+            0,
+            8,
+            3,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#stem",
+          "uv": [
+            0,
+            8,
+            3,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        9,
+        3,
+        10
+      ],
+      "to": [
+        12,
+        7,
+        12
+      ],
+      "faces": {
+        "up": {
+          "texture": "#stem",
+          "uv": [
+            7,
+            0,
+            10,
+            2
+          ]
+        },
+        "down": {
+          "texture": "#stem",
+          "uv": [
+            7,
+            0,
+            10,
+            2
+          ]
+        },
+        "north": {
+          "texture": "#stem",
+          "uv": [
+            0,
+            10,
+            3,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#stem",
+          "uv": [
+            0,
+            10,
+            3,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#stem",
+          "uv": [
+            0,
+            10,
+            2,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#stem",
+          "uv": [
+            0,
+            10,
+            2,
+            14
+          ]
+        }
+      }
+    }
+  ],
+  "parent": "minecraft:block/block"
+}

@@ -70,8 +70,8 @@ def candidates():
 if __name__ == '__main__':
     path = DATA / 'tags/item/tablet_outputs.json'
     tag = json.loads(path.read_text())
-    before = set(tag['values'])
+    before = {entry if isinstance(entry, str) else entry['id'] for entry in tag['values']}
     additions = candidates()
-    tag['values'] = sorted(before | additions.keys())
+    tag['values'].extend(sorted(additions.keys() - before))
     path.write_text(json.dumps(tag, indent=2) + '\n')
     print(f'Added {len(set(additions) - before)} reviewed decorative outputs; {len(tag["values"])} total.')

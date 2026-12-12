@@ -13,6 +13,8 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.material.PushReaction;
 
@@ -21,15 +23,33 @@ public final class ChristmasFurnishings {
     private ChristmasFurnishings() {}
 
     public static void register() {
+        candyPillar("solid_red_candy_cane_block", MapColor.COLOR_RED);
+        candyPillar("solid_white_candy_cane_block", MapColor.SNOW);
+        Fireside.register();
+        ChristmasTreeCostume.register();
         SnowboundHarbour.register();
         ReindeerLivery.register();
         Reindeer.register();
         io.github.jimbozoomer.jugcraft.snowmobile.SnowFortKit.register();
         GingerbreadStorefront.register();
         registerParcelFir();
+        register("giant_santa_hat",Blocks.WOOL.red(),p -> new GiantSantaHat(p.pushReaction(PushReaction.IMMOVEABLE)),
+                GiantSantaHat.HatItem::new);
         SantaTable.register();
         CoquetteDecor.register();
         HomeInteriors.register();
+        WoodlandCamp.install();
+        Nightbloom.install();
+        VillageSmithy.install();
+        WalnutLibrary.install();
+        PlaidRoom.install();
+        CreamKitchen.install();
+        OrchardYard.install();
+        RoseGarden.install();
+        RoseTea.install();
+        CiderPatio.install();
+        SnowyShopSign.install();
+        FestiveWardrobe.register();
         WinterFair.register();
         Tideworks.register();
         RailwayFurnishings.register();
@@ -59,6 +79,19 @@ public final class ChristmasFurnishings {
                 p -> new FacingDecorationBlock(p, new double[]{0,0,3,16,.35,13}));
         register("ribboned_parcel_stack", Blocks.WOOL.red(),
                 p -> new FacingDecorationBlock(p, new double[]{.75,0,1.6,15.15,8.6,13.4}));
+    }
+
+    // Full building blocks share the original Candy Cavity pillar's placement,
+    // strength and solid faces, including normal piston movement.
+    private static void candyPillar(String name, MapColor color) {
+        var id = Jugcraft.id(name);
+        var key = ResourceKey.create(Registries.BLOCK, id);
+        var block = Registry.register(BuiltInRegistries.BLOCK, key, new RotatedPillarBlock(
+                Properties.of().strength(2).mapColor(color).setId(key)));
+        var itemKey = ResourceKey.create(Registries.ITEM, id);
+        var item = Registry.register(BuiltInRegistries.ITEM, itemKey,
+                new BlockItem(block, new Item.Properties().setId(itemKey).useBlockDescriptionPrefix()));
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(out -> out.accept(item));
     }
 
     static Block registerBlock(String name, Block material, Function<Properties, Block> factory) {

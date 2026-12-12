@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/chart_keepers_desk_set",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "jugcraft:block/chart_keepers_desk_set",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/chart_keepers_desk_set",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/chart_keepers_desk_set",
+      "y": 270
+    }
+  }
+}

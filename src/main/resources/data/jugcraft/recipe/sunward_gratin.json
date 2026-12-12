@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "jugcraft:sunward_gold_wedge",
+    "jugcraft:reed_grain",
+    "jugcraft:reed_grain"
+  ],
+  "result": {
+    "id": "jugcraft:sunward_gratin",
+    "count": 1
+  }
+}

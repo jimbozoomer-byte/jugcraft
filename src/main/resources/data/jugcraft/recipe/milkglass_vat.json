@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "G G",
+    "G G",
+    "ISI"
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "I": "minecraft:iron_ingot",
+    "S": "jugcraft:lunar_selenite"
+  },
+  "result": {
+    "id": "jugcraft:milkglass_vat",
+    "count": 1
+  }
+}

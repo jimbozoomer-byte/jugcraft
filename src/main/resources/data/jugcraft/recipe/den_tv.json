@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "M M",
+    "IGI",
+    "WRW"
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "I": "minecraft:iron_ingot",
+    "M": "minecraft:iron_nugget",
+    "R": "minecraft:redstone",
+    "W": "minecraft:dark_oak_planks"
+  },
+  "result": {
+    "id": "jugcraft:den_tv",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

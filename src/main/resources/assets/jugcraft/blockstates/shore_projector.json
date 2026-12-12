@@ -1,0 +1,55 @@
+{
+  "variants": {
+    "beat=0": {
+      "model": "jugcraft:block/shore_projector"
+    },
+    "beat=1": {
+      "model": "jugcraft:block/shore_projector_1"
+    },
+    "beat=2": {
+      "model": "jugcraft:block/shore_projector_1"
+    },
+    "beat=3": {
+      "model": "jugcraft:block/shore_projector_1"
+    },
+    "beat=4": {
+      "model": "jugcraft:block/shore_projector_2"
+    },
+    "beat=5": {
+      "model": "jugcraft:block/shore_projector_2"
+    },
+    "beat=6": {
+      "model": "jugcraft:block/shore_projector_2"
+    },
+    "beat=7": {
+      "model": "jugcraft:block/shore_projector_3"
+    },
+    "beat=8": {
+      "model": "jugcraft:block/shore_projector_3"
+    },
+    "beat=9": {
+      "model": "jugcraft:block/shore_projector_3"
+    },
+    "beat=10": {
+      "model": "jugcraft:block/shore_projector_4"
+    },
+    "beat=11": {
+      "model": "jugcraft:block/shore_projector_4"
+    },
+    "beat=12": {
+      "model": "jugcraft:block/shore_projector_4"
+    },
+    "beat=13": {
+      "model": "jugcraft:block/shore_projector_4"
+    },
+    "beat=14": {
+      "model": "jugcraft:block/shore_projector_4"
+    },
+    "beat=15": {
+      "model": "jugcraft:block/shore_projector_4"
+    },
+    "beat=16": {
+      "model": "jugcraft:block/shore_projector_4"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "jugcraft:wind_date",
+    "jugcraft:wind_date",
+    "jugcraft:reed_grain",
+    "jugcraft:helix_fig"
+  ],
+  "result": {
+    "id": "jugcraft:glazier_date_mat",
+    "count": 1
+  }
+}

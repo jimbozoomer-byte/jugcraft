@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MSM",
+    "P P"
+  ],
+  "key": {
+    "M": "jugcraft:grazer_molt",
+    "S": "jugcraft:harbor_shell_shingles",
+    "P": "jugcraft:salvager_walkplate"
+  },
+  "result": {
+    "id": "jugcraft:shell_sorting_table",
+    "count": 1
+  }
+}

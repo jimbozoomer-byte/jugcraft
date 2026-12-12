@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WDW",
+    "WDW"
+  ],
+  "key": {
+    "W": "jugcraft:cloudwillow_wicker",
+    "D": "jugcraft:cloudwillow_deck"
+  },
+  "result": {
+    "id": "jugcraft:cloudwillow_rail",
+    "count": 6
+  }
+}

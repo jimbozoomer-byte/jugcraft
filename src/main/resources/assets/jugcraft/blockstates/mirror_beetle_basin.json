@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "brood=0": {
+      "model": "jugcraft:block/mirror_beetle_basin"
+    },
+    "brood=1": {
+      "model": "jugcraft:block/mirror_beetle_basin_1"
+    },
+    "brood=2": {
+      "model": "jugcraft:block/mirror_beetle_basin_2"
+    },
+    "brood=3": {
+      "model": "jugcraft:block/mirror_beetle_basin_3"
+    },
+    "brood=4": {
+      "model": "jugcraft:block/mirror_beetle_basin_4"
+    },
+    "brood=5": {
+      "model": "jugcraft:block/mirror_beetle_basin_5"
+    },
+    "brood=6": {
+      "model": "jugcraft:block/mirror_beetle_basin_6"
+    }
+  }
+}

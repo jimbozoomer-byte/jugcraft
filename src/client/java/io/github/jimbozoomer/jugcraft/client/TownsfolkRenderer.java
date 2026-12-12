@@ -1,6 +1,8 @@
 package io.github.jimbozoomer.jugcraft.client;
 
 import io.github.jimbozoomer.jugcraft.Jugcraft;
+import io.github.jimbozoomer.jugcraft.agriculture.HarvestFestival;
+import io.github.jimbozoomer.jugcraft.season.TownUniforms;
 import io.github.jimbozoomer.jugcraft.town.MarketNeighbors;
 import io.github.jimbozoomer.jugcraft.town.CustomNpcs;
 import io.github.jimbozoomer.jugcraft.town.TownRoutine;
@@ -39,6 +41,7 @@ public class TownsfolkRenderer extends HumanoidMobRenderer<Townsfolk, TownsfolkR
 		@Nullable Identifier playerSkin;
 		boolean slim;
         boolean seasonalTownResident;
+        boolean parade;
         MarketNeighborModels.@Nullable Look neighbor;
 	}
 
@@ -47,6 +50,7 @@ public class TownsfolkRenderer extends HumanoidMobRenderer<Townsfolk, TownsfolkR
 	public TownsfolkRenderer(EntityRendererProvider.Context context) {
 		super(context, new TownsfolkModel(context.bakeLayer(TownsfolkModel.SKINNABLE_LAYER)), 0.5F);
 		standard = model;
+        addLayer(new TownParadeLayer(this));
 		for (String id : GuestPortraitModel.GUESTS) portraits.put(id, GuestPortraitModel.read(id));
 	}
 
@@ -83,6 +87,8 @@ public class TownsfolkRenderer extends HumanoidMobRenderer<Townsfolk, TownsfolkR
 		super.extractRenderState(townsfolk, state, partialTick);
 		String skin = townsfolk.skin();
         state.seasonalTownResident = !townsfolk.isCustomNpc();
+        state.parade = TownUniforms.dressed(townsfolk) && !state.headEquipment.is(HarvestFestival.PILGRIM_COAT)
+                && !state.headEquipment.is(HarvestFestival.PILGRIM_DRESS);
         var person=MarketNeighbors.of(townsfolk);
         state.neighbor=person==null?null:neighbors.get(person);
 		state.playerSkin = null;

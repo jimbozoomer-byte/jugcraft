@@ -92,7 +92,8 @@ public class HotAirBalloon extends Entity {
 
 	/** The three designs: the id the client draws, and the item that places one. */
 	public enum Kind {
-		HARVEST("harvest", "harvest_balloon"), PUMPKIN("pumpkin", "pumpkin_balloon"), MOON("moon", "harvest_moon_balloon");
+		HARVEST("harvest", "harvest_balloon"), PUMPKIN("pumpkin", "pumpkin_balloon"), MOON("moon", "harvest_moon_balloon"),
+		ORCHID("orchid", "orchid_trade_balloon");
 
 		public final String id;
 		public final String item;

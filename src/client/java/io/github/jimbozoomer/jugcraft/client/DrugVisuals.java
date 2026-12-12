@@ -110,6 +110,10 @@ public final class DrugVisuals {
 		float thc=channel(6,partial,scale), opioid=channel(7,partial,scale), echo=echoCamera?channel(8,partial,scale):0;
 		float psilocybin=channel(9,partial,scale),mescaline=channel(10,partial,scale);
 		float lsd=channel(11,partial,scale),dmt=channel(12,partial,scale);
+        // Inside Iona's nave the giant and her moving surroundings replace the flat preview.
+        // Leave independent effects and the server's visit state alone.
+        if (dmt>0 && client.level.dimension().equals(io.github.jimbozoomer.jugcraft.clockwork.Clockwork.REALM)
+                && io.github.jimbozoomer.jugcraft.clockwork.Workshop.within(player.position())) dmt=0;
 		float strongest=Math.max(Math.max(psilocybin,mescaline),Math.max(Math.max(thc,Math.max(opioid,echo)),Math.max(amount,Math.max(focus,Math.max(energy,Math.max(fatigue,Math.max(warning,jitter)))))));
 		if (Math.max(Math.max(lsd,dmt),strongest) < .0001F) { frame = Frame.NONE;DrugTrails.clear();return false; }
 		float time = (Math.floorMod(client.level.getGameTime(), 120000) + partial) / 20F;

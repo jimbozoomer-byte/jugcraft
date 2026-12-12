@@ -96,7 +96,7 @@ public final class JugcraftConfig {
 			Map.entry("halloween.graveyard_rising", "on"),
 			Map.entry("costumes.disguises", "on"),
 			Map.entry("seasons.mode", "auto"), Map.entry("seasons.hemisphere", "north"), Map.entry("seasons.timezone", "UTC"),
-			Map.entry("seasons.snow", "off"), Map.entry("seasons.snow_depth", "2"),
+			Map.entry("seasons.snow", "on"), Map.entry("seasons.snow_depth", "2"),
 			Map.entry("harvest_feast", "us"), Map.entry("harvest_feast.days", "4"),
 			Map.entry("december", "12-01..01-06"),
 			Map.entry("parties.max_size", "8"), Map.entry("parties.invite_minutes", "5"), Map.entry("parties.invites_per_minute", "10"),
@@ -201,7 +201,7 @@ public final class JugcraftConfig {
 					+ " that protection judges as that owner; guns.beam_mining=false stops the mining beams cutting blocks; halloween.* sets when"
 					+ " the Halloween event runs: start and end as MM-DD, a timezone, mode auto, on or off, and the Harvest Moon's day;"
 					+ " seasons.*: seasonal colours follow the server's date; mode auto, spring, summer, autumn, winter or off,"
-					+ " hemisphere north or south, a timezone, and opt-in winter snow; harvest_feast us, canada or off;"
+					+ " hemisphere north or south, a timezone, and winter snow cover; harvest_feast us, canada or off;"
 					+ " december MM-DD..MM-DD or off; parties.max_size 2-64, parties.invite_minutes 1-60, parties.invites_per_minute 1-60;"
 					+ " alpine_spawn.start on or off: new worlds start in the Alpine Spawn biome;"
 					+ " biomes.region_size in blocks and biomes.region_share from 0 to 1: Jugcraft regions with the new biomes;"

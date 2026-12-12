@@ -1,0 +1,214 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "float_fleece_tufts": "jugcraft:block/float_fleece_tufts",
+    "float_cushion_piping": "jugcraft:block/float_cushion_piping",
+    "particle": "jugcraft:block/float_fleece_tufts"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        1,
+        2
+      ],
+      "to": [
+        14,
+        6,
+        14
+      ],
+      "faces": {
+        "up": {
+          "texture": "#float_fleece_tufts",
+          "uv": [
+            0,
+            0,
+            12,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#float_fleece_tufts",
+          "uv": [
+            0,
+            0,
+            12,
+            12
+          ]
+        },
+        "north": {
+          "texture": "#float_fleece_tufts",
+          "uv": [
+            0,
+            0,
+            12,
+            5
+          ]
+        },
+        "south": {
+          "texture": "#float_fleece_tufts",
+          "uv": [
+            0,
+            0,
+            12,
+            5
+          ]
+        },
+        "east": {
+          "texture": "#float_fleece_tufts",
+          "uv": [
+            0,
+            0,
+            12,
+            5
+          ]
+        },
+        "west": {
+          "texture": "#float_fleece_tufts",
+          "uv": [
+            0,
+            0,
+            12,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        2,
+        1
+      ],
+      "to": [
+        15,
+        5,
+        15
+      ],
+      "faces": {
+        "up": {
+          "texture": "#float_fleece_tufts",
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ]
+        },
+        "down": {
+          "texture": "#float_fleece_tufts",
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ]
+        },
+        "north": {
+          "texture": "#float_cushion_piping",
+          "uv": [
+            0,
+            0,
+            14,
+            3
+          ]
+        },
+        "south": {
+          "texture": "#float_cushion_piping",
+          "uv": [
+            0,
+            0,
+            14,
+            3
+          ]
+        },
+        "east": {
+          "texture": "#float_cushion_piping",
+          "uv": [
+            0,
+            0,
+            14,
+            3
+          ]
+        },
+        "west": {
+          "texture": "#float_cushion_piping",
+          "uv": [
+            0,
+            0,
+            14,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        5,
+        3
+      ],
+      "to": [
+        13,
+        7,
+        13
+      ],
+      "faces": {
+        "up": {
+          "texture": "#float_fleece_tufts",
+          "uv": [
+            2,
+            2,
+            12,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#float_fleece_tufts",
+          "uv": [
+            2,
+            2,
+            12,
+            12
+          ]
+        },
+        "north": {
+          "texture": "#float_fleece_tufts",
+          "uv": [
+            2,
+            2,
+            12,
+            4
+          ]
+        },
+        "south": {
+          "texture": "#float_fleece_tufts",
+          "uv": [
+            2,
+            2,
+            12,
+            4
+          ]
+        },
+        "east": {
+          "texture": "#float_fleece_tufts",
+          "uv": [
+            2,
+            2,
+            12,
+            4
+          ]
+        },
+        "west": {
+          "texture": "#float_fleece_tufts",
+          "uv": [
+            2,
+            2,
+            12,
+            4
+          ]
+        }
+      }
+    }
+  ]
+}

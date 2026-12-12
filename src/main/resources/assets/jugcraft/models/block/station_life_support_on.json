@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "jugcraft:block/station_life_support_on",
+    "top": "jugcraft:block/station_life_support_top",
+    "side": "jugcraft:block/station_life_support_side"
+  }
+}

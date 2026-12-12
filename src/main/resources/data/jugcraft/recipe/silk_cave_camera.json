@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "BFB",
+    "S S"
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "B": "jugcraft:lunar_selenite",
+    "F": "jugcraft:silk_cave_print",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "jugcraft:silk_cave_camera",
+    "count": 1
+  }
+}

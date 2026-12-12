@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " QQ",
+    "IWI",
+    " B "
+  ],
+  "key": {
+    "Q": "minecraft:quartz",
+    "I": "minecraft:iron_nugget",
+    "W": "minecraft:spruce_planks",
+    "B": "minecraft:barrel"
+  },
+  "result": {
+    "id": "jugcraft:ashcombe_stock_bin",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

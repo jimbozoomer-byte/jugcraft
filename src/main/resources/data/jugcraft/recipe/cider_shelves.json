@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "AAA",
+    "S S",
+    "GMG"
+  ],
+  "key": {
+    "A": "minecraft:acacia_planks",
+    "S": "minecraft:stick",
+    "G": "minecraft:green_dye",
+    "M": "minecraft:lime_dye"
+  },
+  "result": {
+    "id": "jugcraft:cider_shelves",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "TRT",
+    "WHW",
+    "SPS"
+  ],
+  "key": {
+    "H": "minecraft:hay_block",
+    "P": "minecraft:white_dye",
+    "R": "minecraft:red_dye",
+    "S": "minecraft:stick",
+    "T": "minecraft:oak_slab",
+    "W": "minecraft:oak_planks"
+  },
+  "result": {
+    "id": "jugcraft:orchard_coop",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

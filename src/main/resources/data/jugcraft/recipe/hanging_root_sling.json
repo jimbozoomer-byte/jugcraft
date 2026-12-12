@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "T T",
+    "RMR"
+  ],
+  "key": {
+    "T": "minecraft:string",
+    "R": "jugcraft:tether_root",
+    "M": "jugcraft:grazer_molt"
+  },
+  "result": {
+    "id": "jugcraft:hanging_root_sling",
+    "count": 1
+  }
+}

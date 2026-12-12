@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "DDD",
+    "D D",
+    "K K"
+  ],
+  "key": {
+    "D": "minecraft:blue_wool",
+    "K": "minecraft:black_wool"
+  },
+  "result": {
+    "id": "jugcraft:workshop_overalls",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

@@ -31,6 +31,21 @@ public final class SnowRiderPose {
     private SnowRiderPose() {}
 
     public static void extract(LivingEntity entity, ArmedEntityRenderState state, float partial) {
+        if (entity instanceof Player rider && rider.getVehicle() instanceof io.github.jimbozoomer.jugcraft.snowmobile.Snowcat cat) {
+            float scale=.9375F*rider.getScale(),hip=26.5F;
+            float feet=hip-(float)rider.getVehicleAttachmentPoint(cat).y*16;
+            Matrix4f local=new Matrix4f().translation(0,1.501F*16+feet/scale,0).scale(-1/scale,-1/scale,1/scale);
+            boolean driver=cat.seat(rider)==0;
+            float y=driver?31.7F:29,z=driver?-8:-4,turn=driver?cat.steering(partial)*2:0;
+            boolean slim=rider instanceof AbstractClientPlayer avatar && avatar.getSkin().model()==PlayerModelType.SLIM;
+            state.setData(DATA,new Frame(point(local,0,hip,0),
+                    point(local,-4.4F,y+turn,z),point(local,4.4F,y-turn,z),
+                    point(local,-3.2F,20.5F,-8),point(local,3.2F,20.5F,-8),.04F,0,
+                    canGrip(rider,rider.getMainArm()==HumanoidArm.LEFT?InteractionHand.MAIN_HAND:InteractionHand.OFF_HAND),
+                    canGrip(rider,rider.getMainArm()==HumanoidArm.RIGHT?InteractionHand.MAIN_HAND:InteractionHand.OFF_HAND),
+                    slim?.5F:1));
+            return;
+        }
         if (entity instanceof Player rider && rider.getVehicle() instanceof HillSled sled) {
             extractHillRider(rider, sled, state, partial);
             return;

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "jugcraft:bellmarket_reliquary"
+  ],
+  "result": {
+    "id": "jugcraft:curd_cap",
+    "count": 2
+  }
+}

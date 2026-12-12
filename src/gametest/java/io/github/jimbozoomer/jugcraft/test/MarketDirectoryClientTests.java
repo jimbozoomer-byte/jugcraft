@@ -15,7 +15,7 @@ public final class MarketDirectoryClientTests implements FabricClientGameTest {
             var button=mc.gui.screen().children().stream().filter(Button.class::isInstance).map(Button.class::cast)
                 .filter(b->b.visible && b.active && b.getMessage().getString().equals(label)).findFirst()
                 .orElseThrow(()->new AssertionError("Missing button "+label));
-            button.onPress(new MouseButtonInfo(0,0));
+            button.onPress(new MouseButtonInfo(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT,0));
         });
     }
 

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "SWS",
+    " G "
+  ],
+  "key": {
+    "G": "jugcraft:reed_grain",
+    "S": "minecraft:string",
+    "W": "jugcraft:canal_wave_tile"
+  },
+  "result": {
+    "id": "jugcraft:martian_wind_string",
+    "count": 3
+  }
+}

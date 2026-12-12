@@ -132,7 +132,7 @@ public class SeasonGameTests {
 			equal(helper, SeasonCalendar.Settings.fromConfig(), fromFile, "settings in the file after overrides");
 			JugcraftSeasons.serverStarted(server);
 			equal(helper, JugcraftSeasons.settings(), fromFile, "settings after a server start");
-			helper.assertTrue(!SeasonState.serverSnowing(), "Still snowing after a server start with seasons.snow off");
+			helper.assertTrue(SeasonState.serverSnowing() == fromFile.snowOn(JugcraftSeasons.date()), "Restart did not restore calendar snow");
 		} finally {
 			JugcraftSeasons.serverStarted(server);
 		}
@@ -230,18 +230,18 @@ public class SeasonGameTests {
 				SeasonCalendar.Feast.US, 4, us.december(), null);
 		equal(helper, south.eventsOn(LocalDate.of(2026, 11, 26)), feast, "the feast in the south");
 		helper.assertTrue(us.withSnow(true).snowOn(LocalDate.of(2027, 1, 10)), "No snow on 10 January in the north");
-		helper.assertTrue(!us.withSnow(true).snowOn(LocalDate.of(2027, 3, 1)), "Snow on 1 March in the north");
+		helper.assertTrue(us.snowOn(LocalDate.of(2027, 3, 14)) && !us.snowOn(LocalDate.of(2027, 3, 15)), "March 15 thaw");
 		helper.assertTrue(south.snowOn(LocalDate.of(2026, 7, 10)), "No snow on 10 July in the south");
 		helper.assertTrue(south.snowOn(LocalDate.of(2026, 6, 1)) && south.snowOn(LocalDate.of(2026, 8, 31)),
 				"The southern snow season does not run from 1 June to 31 August");
 		helper.assertTrue(!south.snowOn(LocalDate.of(2026, 5, 31)) && !south.snowOn(LocalDate.of(2026, 9, 1)),
 				"Snow outside June to August in the south");
 		helper.assertTrue(us.withSnow(true).snowOn(LocalDate.of(2028, 2, 29)), "No snow on 29 February in the north");
-		helper.assertTrue(!us.snowOn(LocalDate.of(2027, 1, 10)), "Snow while seasons.snow is off");
+		helper.assertTrue(!us.withSnow(false).snowOn(LocalDate.of(2027, 1, 10)), "Snow while seasons.snow is off");
 		helper.assertTrue(!us.globalWinterOn(LocalDate.of(2026, 11, 30))
 				&& us.globalWinterOn(LocalDate.of(2026, 12, 1)) && south.globalWinterOn(LocalDate.of(2026, 12, 1))
-				&& us.globalWinterOn(LocalDate.of(2028, 2, 29)) && !us.globalWinterOn(LocalDate.of(2028, 3, 1)),
-				"Overworld snowfall follows December 1 through the last day of February");
+				&& us.globalWinterOn(LocalDate.of(2028, 2, 29)) && us.globalWinterOn(LocalDate.of(2028, 3, 14)) && !us.globalWinterOn(LocalDate.of(2028, 3, 15)),
+				"Overworld snowfall follows December 1 through the March 14 even in leap years");
 		// A preview date drives the season and the events.
 		SeasonCalendar.Settings preview = us.withMode(SeasonCalendar.Mode.WINTER).withFixedDate(MonthDay.of(11, 26));
 		equal(helper, preview.dayOn(LocalDate.of(2026, 6, 1)), 330, "preview day");
@@ -348,7 +348,7 @@ public class SeasonGameTests {
 				"Grass under two layers of seasonal snow became " + level.getBlockState(lawn));
 
 		// Spring: the season's snow melts a layer per random tick; vanilla snow stays.
-		JugcraftSeasons.setMode(server, SeasonCalendar.Mode.SPRING);
+		JugcraftSeasons.setFixedDate(server, MonthDay.of(3, 15));
 		helper.assertTrue(level.precipitationAt(open.above()) == Biome.Precipitation.RAIN, "Spring rain still falls as snow");
 		level.getBlockState(open).randomTick(level, open, level.getRandom());
 		helper.assertTrue(level.getBlockState(open).is(SeasonalSnow.BLOCK) && level.getBlockState(open).getValue(SnowLayerBlock.LAYERS) == 1,
@@ -373,8 +373,46 @@ public class SeasonGameTests {
 		helper.setBlock(new BlockPos(1, 14, 1), Blocks.AIR);
 		helper.assertTrue(SeasonalSnow.snowAt(level, open, 2) && SeasonalSnow.snowAt(level, open.above(), 2)
 				&& !SeasonalSnow.snowAt(level, open.above(), 2) && level.getBlockState(open.above()).isAir(), "Depth cap applies above a seasonal layer");
+		BlockPos sand = helper.absolutePos(new BlockPos(2, 12, 1));
+		level.tickPrecipitation(sand);
+		helper.assertTrue(level.getBlockState(sand).is(SeasonalSnow.BLOCK), "Desert storm left no temporary cover");
+		level.tickPrecipitation(sand);
+		level.tickPrecipitation(sand);
+		helper.assertTrue(level.getBlockState(sand).getValue(SnowLayerBlock.LAYERS) == 2 && level.isEmptyBlock(sand.above()),
+				"Storm ignored the configured depth");
+		waterBoundary(helper, server, open);
 		level.setRainLevel(0);
 		helper.assertTrue(level.precipitationAt(open.above()) == Biome.Precipitation.NONE, "Clear winter weather stays clear");
+	}
+
+	// At this altitude vanilla can freeze both pools. Winter must distinguish the actual biomes.
+	private static void waterBoundary(GameTestHelper helper, MinecraftServer server, BlockPos origin) {
+		ServerLevel level = helper.getLevel();
+		BlockPos mild = new BlockPos(origin.getX(), 270, origin.getZ());
+		BlockPos frozen = mild.east(16);
+		try {
+			for (BlockPos pool : List.of(mild, frozen)) {
+				String biome = pool.equals(mild) ? "taiga" : "frozen_river";
+				server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(),
+						String.format(Locale.ROOT, "fillbiome %d 262 %d %d 278 %d minecraft:%s",
+								pool.getX() - 8, pool.getZ() - 8, pool.getX() + 7, pool.getZ() + 7, biome));
+				level.setBlockAndUpdate(pool.below(), Blocks.STONE.defaultBlockState());
+				level.setBlockAndUpdate(pool, Blocks.WATER.defaultBlockState());
+				helper.assertTrue(level.getBiome(pool).value().shouldFreeze(level, pool), biome + " must exercise natural freezing");
+			}
+			JugcraftSeasons.setFixedDate(server, MonthDay.of(3, 14));
+			level.tickPrecipitation(mild);
+			level.tickPrecipitation(frozen);
+			helper.assertTrue(level.getBlockState(mild).is(Blocks.WATER), "Altitude froze a warm biome in winter");
+			helper.assertTrue(level.getBlockState(frozen).is(Blocks.ICE), "Frozen river stopped freezing");
+			JugcraftSeasons.setFixedDate(server, MonthDay.of(3, 15));
+			level.tickPrecipitation(mild);
+			helper.assertTrue(level.getBlockState(mild).is(Blocks.ICE), "Spring did not restore vanilla weather");
+		} finally {
+			for (BlockPos pool : List.of(mild, frozen)) {
+				for (int y = 1; y >= -1; y--) level.setBlockAndUpdate(pool.above(y), Blocks.AIR.defaultBlockState());
+			}
+		}
 	}
 
 	private static void equal(GameTestHelper helper, Object actual, Object expected, String what) {

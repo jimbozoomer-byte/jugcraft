@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_hanging_sign_rot_0",
+  "textures": {
+    "all": "jugcraft:block/milkglass_pear_hanging_sign",
+    "particle": "jugcraft:block/stripped_milkglass_pear_log"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GN",
+    "DW"
+  ],
+  "key": {
+    "G": "jugcraft:orchid_greenhouse_glass",
+    "N": "jugcraft:orchid_nectar",
+    "D": "jugcraft:cloudwillow_deck",
+    "W": "jugcraft:cloudwillow_wicker"
+  },
+  "result": {
+    "id": "jugcraft:orchid_perfumer_counter",
+    "count": 1
+  }
+}

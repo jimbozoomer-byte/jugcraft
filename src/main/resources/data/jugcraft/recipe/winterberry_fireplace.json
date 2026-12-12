@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "pattern": [
+    "SSS",
+    "WFW",
+    "BBB"
+  ],
+  "key": {
+    "S": "minecraft:stone_bricks",
+    "W": "minecraft:spruce_log",
+    "F": "minecraft:campfire",
+    "B": "minecraft:stone_brick_slab"
+  },
+  "result": {
+    "id": "jugcraft:winterberry_fireplace",
+    "count": 1
+  }
+}

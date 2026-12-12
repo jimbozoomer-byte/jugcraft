@@ -1,5 +1,7 @@
 # Decorations from the transmutation tablet
 
+**December 7 local update · OpenAI Codex (GPT-6).** Learn each pattern by dissolving a plain sample. The Tablet, Table and Philosopher’s Stone share the catalogue. The latest pass adds 2,420 patterns, including matching waxed copper finishes and ordinary Krampus building materials. The [building audit](../plans/tablet-building-coverage.md) now covers 8,308 approved patterns and 365 restrictions, including the full Building Blocks tab. Older counts below describe earlier passes.
+
 Status: implemented on the contributor's fork, pending review.
 
 Proposal issue: none. On 29 October 2026 the contributor asked for the decorative blocks the tablet could not make (vanilla walls and building sets, bamboo, crimson, warped and poplar wood, shelves, leaves, copper, lights, plants, furnishings, and Jugcraft's woods, stone, glass, columns, lamps, furniture, pots and decorations) to be made, "not any of the quartz or copper blocks that can be turned back into materials or be crafted into non decorative items", and for a note to the owner that the modded woods lack doors and other pieces.
@@ -23,7 +25,7 @@ The tablet's list of what it may make (`jugcraft:tablet_outputs`) grows from 394
 - every small flower, pink petals, wildflowers, ferns, grass, dead bushes, vines, leaf litter, moss and pale moss, azaleas, dripleaves, spore blossoms, lily pads, mushroom blocks, coral blocks and fans, hay, bone blocks, packed ice, magma, wart blocks and mycelium;
 - the 16 colours' beds, banners, cushions, wool slabs and wool stairs, and flower pots, decorated pots, paintings, item frames, glow item frames, bookshelves, chiseled bookshelves, lecterns and bells.
 
-**Kept out**, as asked: the quartz block (it makes the Craps Table) and quartz slab (the TSC Status Board), the copper block (it turns back into ingots), every copper bulb (one goes into the Thunderstorm scroll), the plain weathered copper blocks (they scrape back to a copper block), waxed copper, and Jugcraft's certus quartz bricks, pillar and glass (recipes use them). 
+**Kept out**, as asked: the quartz block (it makes the Craps Table) and quartz slab (the TSC Status Board), the copper block (it turns back into ingots), every copper bulb (one goes into the Thunderstorm scroll), the plain weathered copper blocks (they scrape back to a copper block), and Jugcraft's certus quartz bricks, pillar and glass (recipes use them).
 
 **Jugcraft:** every piece of all 56 woods (logs, wood, planks, slabs, stairs, fences, gates, doors, trapdoors, buttons, plates, signs and leaves where they exist), stone and brick families, glass, columns, lamps, pots and planters, decorations, and household and crafted furniture (chairs, tables, desks, sofas, stools, benches, beds, cabinets, baths, basins, sinks, toilets, hedges, lattice fences, trims, tableware and trophies). Machines, food, tools and boss, quest or ritual items stay out.
 

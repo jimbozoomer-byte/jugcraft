@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MIM",
+    "IBI",
+    "MIM"
+  ],
+  "key": {
+    "M": "jugcraft:grazer_molt",
+    "I": "jugcraft:drift_brine_ice",
+    "B": "jugcraft:ice_seamed_breccia"
+  },
+  "result": {
+    "id": "jugcraft:amber_mooring_lamp",
+    "count": 4
+  }
+}

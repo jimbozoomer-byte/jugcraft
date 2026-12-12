@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WDW",
+    "WBW",
+    "KKK"
+  ],
+  "key": {
+    "W": "jugcraft:buoyant_fleece",
+    "D": "jugcraft:lantern_pollen",
+    "B": "jugcraft:balloon_burner",
+    "K": "jugcraft:cloudwillow_wicker"
+  },
+  "result": {
+    "id": "jugcraft:orchid_trade_balloon",
+    "count": 1
+  }
+}

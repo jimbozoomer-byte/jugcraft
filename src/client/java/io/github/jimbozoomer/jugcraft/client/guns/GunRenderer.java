@@ -97,7 +97,9 @@ public final class GunRenderer extends GeoItemRenderer<GunItem> {
 	private final float eyeRelief;
 
 	public GunRenderer(GunItem gun) {
-		super(new DefaultedItemGeoModel<GunItem>(Jugcraft.id(gun.name())).withAltTexture(Jugcraft.id("guns/" + gun.name())));
+		super(new DefaultedItemGeoModel<GunItem>(Jugcraft.id(gun.name()))
+				.withAltModel(Jugcraft.id(gun.modelName()))
+				.withAltTexture(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(gun).withPrefix("guns/")));
 		eyeRelief = GunLooks.EYE_RELIEF.getOrDefault(gun.name(), 0.0F) / 16.0F;
 		withRenderLayer(new GunArmsLayer(this));
 		withRenderLayer(new GunFlashLayer(this));

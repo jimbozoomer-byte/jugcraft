@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "LL",
+    "LL"
+  ],
+  "key": {
+    "L": "jugcraft:milkglass_pear_log"
+  },
+  "result": {
+    "id": "jugcraft:milkglass_pear_wood",
+    "count": 3
+  }
+}

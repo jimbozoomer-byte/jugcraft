@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " Y ",
+    "YYY",
+    "WTW"
+  ],
+  "key": {
+    "T": "minecraft:dark_oak_slab",
+    "W": "minecraft:dark_oak_planks",
+    "Y": "minecraft:blue_wool"
+  },
+  "result": {
+    "id": "jugcraft:folio_armchair",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

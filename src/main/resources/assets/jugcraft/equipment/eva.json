@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "jugcraft:eva"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "jugcraft:eva"
+      }
+    ]
+  }
+}

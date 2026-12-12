@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PBP",
+    "PPP"
+  ],
+  "key": {
+    "P": "jugcraft:bell_willow_planks",
+    "B": "jugcraft:canal_mussel_basket"
+  },
+  "result": {
+    "id": "jugcraft:bell_willow_market_skiff",
+    "count": 1
+  }
+}

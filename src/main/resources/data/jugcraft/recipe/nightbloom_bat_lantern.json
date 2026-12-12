@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " B ",
+    "PLP",
+    " W "
+  ],
+  "key": {
+    "B": "minecraft:black_wool",
+    "P": "minecraft:pink_stained_glass",
+    "L": "minecraft:lantern",
+    "W": "minecraft:dark_oak_planks"
+  },
+  "result": {
+    "id": "jugcraft:nightbloom_bat_lantern",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "knit": "jugcraft:block/giant_santa_hat",
+    "particle": "minecraft:block/red_wool"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        0,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#knit",
+          "uv": [
+            1.4375,
+            0.0625,
+            2.4375,
+            1.0625
+          ]
+        }
+      }
+    }
+  ]
+}

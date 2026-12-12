@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "facing=north,lit=false": {
+      "model": "jugcraft:block/meridian/ember_world",
+      "y": 0
+    },
+    "facing=east,lit=false": {
+      "model": "jugcraft:block/meridian/ember_world",
+      "y": 90
+    },
+    "facing=south,lit=false": {
+      "model": "jugcraft:block/meridian/ember_world",
+      "y": 180
+    },
+    "facing=west,lit=false": {
+      "model": "jugcraft:block/meridian/ember_world",
+      "y": 270
+    },
+    "facing=north,lit=true": {
+      "model": "jugcraft:block/meridian/ember_world_open",
+      "y": 0
+    },
+    "facing=east,lit=true": {
+      "model": "jugcraft:block/meridian/ember_world_open",
+      "y": 90
+    },
+    "facing=south,lit=true": {
+      "model": "jugcraft:block/meridian/ember_world_open",
+      "y": 180
+    },
+    "facing=west,lit=true": {
+      "model": "jugcraft:block/meridian/ember_world_open",
+      "y": 270
+    }
+  }
+}

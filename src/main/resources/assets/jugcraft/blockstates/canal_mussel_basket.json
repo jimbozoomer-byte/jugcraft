@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "colony=0": {
+      "model": "jugcraft:block/canal_mussel_basket_0"
+    },
+    "colony=1": {
+      "model": "jugcraft:block/canal_mussel_basket_1"
+    },
+    "colony=2": {
+      "model": "jugcraft:block/canal_mussel_basket_2"
+    },
+    "colony=3": {
+      "model": "jugcraft:block/canal_mussel_basket_3"
+    }
+  }
+}

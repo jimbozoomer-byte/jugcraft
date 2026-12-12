@@ -187,9 +187,14 @@ public abstract class MultiDecorationBlock extends Block {
 	}
 
 	/** Placed facing the player, from the block they aimed at to their right and up: every block it needs must be free. */
+	/** Wall brackets can project sideways while sharing the same footprint and permission checks. */
+	protected Direction placementFacing(BlockPlaceContext context) {
+		return context.getHorizontalDirection().getOpposite();
+	}
+
 	@Override
 	public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
-		Direction facing = context.getHorizontalDirection().getOpposite();
+		Direction facing = placementFacing(context);
 		Level level = context.getLevel();
 		BlockPos master = context.getClickedPos();
 		for (int part = 1; part < cells().length; part++) {

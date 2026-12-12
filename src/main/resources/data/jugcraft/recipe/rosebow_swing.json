@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "RQR",
+    "T T",
+    "QCQ"
+  ],
+  "key": {
+    "R": "minecraft:rose_bush",
+    "Q": "minecraft:quartz",
+    "T": "minecraft:string",
+    "C": "minecraft:cherry_planks"
+  },
+  "result": {
+    "id": "jugcraft:rosebow_swing",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

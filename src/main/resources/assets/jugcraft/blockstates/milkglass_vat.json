@@ -1,0 +1,164 @@
+{
+  "variants": {
+    "batch=0,facing=north": {
+      "model": "jugcraft:block/milkglass_vat_0",
+      "y": 0
+    },
+    "batch=0,facing=east": {
+      "model": "jugcraft:block/milkglass_vat_0",
+      "y": 90
+    },
+    "batch=0,facing=south": {
+      "model": "jugcraft:block/milkglass_vat_0",
+      "y": 180
+    },
+    "batch=0,facing=west": {
+      "model": "jugcraft:block/milkglass_vat_0",
+      "y": 270
+    },
+    "batch=1,facing=north": {
+      "model": "jugcraft:block/milkglass_vat_1",
+      "y": 0
+    },
+    "batch=1,facing=east": {
+      "model": "jugcraft:block/milkglass_vat_1",
+      "y": 90
+    },
+    "batch=1,facing=south": {
+      "model": "jugcraft:block/milkglass_vat_1",
+      "y": 180
+    },
+    "batch=1,facing=west": {
+      "model": "jugcraft:block/milkglass_vat_1",
+      "y": 270
+    },
+    "batch=2,facing=north": {
+      "model": "jugcraft:block/milkglass_vat_2",
+      "y": 0
+    },
+    "batch=2,facing=east": {
+      "model": "jugcraft:block/milkglass_vat_2",
+      "y": 90
+    },
+    "batch=2,facing=south": {
+      "model": "jugcraft:block/milkglass_vat_2",
+      "y": 180
+    },
+    "batch=2,facing=west": {
+      "model": "jugcraft:block/milkglass_vat_2",
+      "y": 270
+    },
+    "batch=3,facing=north": {
+      "model": "jugcraft:block/milkglass_vat_3",
+      "y": 0
+    },
+    "batch=3,facing=east": {
+      "model": "jugcraft:block/milkglass_vat_3",
+      "y": 90
+    },
+    "batch=3,facing=south": {
+      "model": "jugcraft:block/milkglass_vat_3",
+      "y": 180
+    },
+    "batch=3,facing=west": {
+      "model": "jugcraft:block/milkglass_vat_3",
+      "y": 270
+    },
+    "batch=4,facing=north": {
+      "model": "jugcraft:block/milkglass_vat_4",
+      "y": 0
+    },
+    "batch=4,facing=east": {
+      "model": "jugcraft:block/milkglass_vat_4",
+      "y": 90
+    },
+    "batch=4,facing=south": {
+      "model": "jugcraft:block/milkglass_vat_4",
+      "y": 180
+    },
+    "batch=4,facing=west": {
+      "model": "jugcraft:block/milkglass_vat_4",
+      "y": 270
+    },
+    "batch=5,facing=north": {
+      "model": "jugcraft:block/milkglass_vat_5",
+      "y": 0
+    },
+    "batch=5,facing=east": {
+      "model": "jugcraft:block/milkglass_vat_5",
+      "y": 90
+    },
+    "batch=5,facing=south": {
+      "model": "jugcraft:block/milkglass_vat_5",
+      "y": 180
+    },
+    "batch=5,facing=west": {
+      "model": "jugcraft:block/milkglass_vat_5",
+      "y": 270
+    },
+    "batch=6,facing=north": {
+      "model": "jugcraft:block/milkglass_vat_0",
+      "y": 0
+    },
+    "batch=6,facing=east": {
+      "model": "jugcraft:block/milkglass_vat_0",
+      "y": 90
+    },
+    "batch=6,facing=south": {
+      "model": "jugcraft:block/milkglass_vat_0",
+      "y": 180
+    },
+    "batch=6,facing=west": {
+      "model": "jugcraft:block/milkglass_vat_0",
+      "y": 270
+    },
+    "batch=7,facing=north": {
+      "model": "jugcraft:block/milkglass_vat_0",
+      "y": 0
+    },
+    "batch=7,facing=east": {
+      "model": "jugcraft:block/milkglass_vat_0",
+      "y": 90
+    },
+    "batch=7,facing=south": {
+      "model": "jugcraft:block/milkglass_vat_0",
+      "y": 180
+    },
+    "batch=7,facing=west": {
+      "model": "jugcraft:block/milkglass_vat_0",
+      "y": 270
+    },
+    "batch=8,facing=north": {
+      "model": "jugcraft:block/milkglass_vat_0",
+      "y": 0
+    },
+    "batch=8,facing=east": {
+      "model": "jugcraft:block/milkglass_vat_0",
+      "y": 90
+    },
+    "batch=8,facing=south": {
+      "model": "jugcraft:block/milkglass_vat_0",
+      "y": 180
+    },
+    "batch=8,facing=west": {
+      "model": "jugcraft:block/milkglass_vat_0",
+      "y": 270
+    },
+    "batch=9,facing=north": {
+      "model": "jugcraft:block/milkglass_vat_0",
+      "y": 0
+    },
+    "batch=9,facing=east": {
+      "model": "jugcraft:block/milkglass_vat_0",
+      "y": 90
+    },
+    "batch=9,facing=south": {
+      "model": "jugcraft:block/milkglass_vat_0",
+      "y": 180
+    },
+    "batch=9,facing=west": {
+      "model": "jugcraft:block/milkglass_vat_0",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BC",
+    "FR"
+  ],
+  "key": {
+    "B": "minecraft:bread",
+    "C": "jugcraft:crescent_cream_wedge",
+    "F": "minecraft:sweet_berries",
+    "R": "jugcraft:silver_clover"
+  },
+  "result": {
+    "id": "jugcraft:crescent_cream_toast",
+    "count": 2
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "B B",
+    "BSB",
+    " Q "
+  ],
+  "key": {
+    "B": "minecraft:bone",
+    "Q": "minecraft:quartz",
+    "S": "minecraft:spruce_planks"
+  },
+  "result": {
+    "id": "jugcraft:ram_skull_mount",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

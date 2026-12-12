@@ -1,0 +1,80 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "slide": "jugcraft:block/last_arrival_reel_slide_6",
+    "particle": "jugcraft:block/expedition_rib"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        17,
+        7.875
+      ],
+      "to": [
+        16,
+        29,
+        8.125
+      ],
+      "light_emission": 15,
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#slide",
+          "uv": [
+            0,
+            0,
+            16,
+            12
+          ]
+        },
+        "south": {
+          "texture": "#slide",
+          "uv": [
+            0,
+            0,
+            16,
+            12
+          ]
+        },
+        "up": {
+          "texture": "#slide",
+          "uv": [
+            0,
+            0,
+            16,
+            0.25
+          ]
+        },
+        "down": {
+          "texture": "#slide",
+          "uv": [
+            0,
+            11.75,
+            16,
+            12
+          ]
+        },
+        "west": {
+          "texture": "#slide",
+          "uv": [
+            0,
+            0,
+            0.25,
+            12
+          ]
+        },
+        "east": {
+          "texture": "#slide",
+          "uv": [
+            15.75,
+            0,
+            16,
+            12
+          ]
+        }
+      }
+    }
+  ]
+}

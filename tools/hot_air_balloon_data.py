@@ -106,6 +106,9 @@ def surface_point(kind, s, k):
         r = pumpkin_profile(s) * (1.0 if k % 2 else 0.92)
     else:
         r = profile(s)
+        if kind == "orchid":
+            # Six petal-shaped panels gather into the embroidered skirt.
+            r *= 1 - .06 * (1 - math.cos(theta*6)) * math.sin(s*math.pi)**2
     return [r * 16 * math.cos(theta), THROAT + HEIGHT * s, r * 16 * math.sin(theta)]
 
 

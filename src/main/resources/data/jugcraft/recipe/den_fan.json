@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " I ",
+    "DRD",
+    " L "
+  ],
+  "key": {
+    "D": "minecraft:gray_wool",
+    "I": "minecraft:iron_ingot",
+    "L": "minecraft:lantern",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "jugcraft:den_fan",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "A A",
+    "R R"
+  ],
+  "key": {
+    "A": "jugcraft:aluminum_plate",
+    "R": "jugcraft:rubber"
+  },
+  "result": {
+    "id": "jugcraft:eva_boots",
+    "count": 1
+  }
+}

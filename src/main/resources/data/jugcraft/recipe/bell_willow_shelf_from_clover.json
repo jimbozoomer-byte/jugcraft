@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP",
+    "CCC",
+    "PPP"
+  ],
+  "key": {
+    "P": "jugcraft:bell_willow_planks",
+    "C": "jugcraft:silver_clover"
+  },
+  "result": {
+    "id": "jugcraft:bell_willow_bookshelf",
+    "count": 1
+  }
+}

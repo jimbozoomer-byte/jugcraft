@@ -1,0 +1,6 @@
+{
+  "parent": "jugcraft:item/goshawk_revolver",
+  "textures": {
+    "particle": "jugcraft:item/guns/silvercrest_revolver"
+  }
+}

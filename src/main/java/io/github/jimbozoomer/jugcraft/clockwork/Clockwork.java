@@ -36,6 +36,9 @@ public final class Clockwork {
         for (String name:Hours.GLASS) register(name,13,null);
         for (String name:Hours.KEYS) register(name,8,new double[]{1,0,2,15,15,14});
         for (String name:Hours.BOXES) register(name,10,new double[]{2,0,2,14,16,14});
+        for (String name:Workshop.TILES) register(name,5,null);
+        for (String name:Workshop.GIFTS) register(name,5,new double[]{1,0,1,15,16,15});
+        Workshop.register();
         register("tower_clock",9,null);
         register("dial", 11, new double[]{1,0,1,15,16,15});
         register("orrery", 9, new double[]{1,0,1,15,16,15});
@@ -82,6 +85,7 @@ public final class Clockwork {
                 .lightLevel(s -> light).setId(key);
         Block block = name.equals("tower_clock") ? new TowerClock(props) : bounds == null ? new Block(props) : name.equals("music_box") ? new Chimes(props.noOcclusion(),bounds)
                 : Hours.BOXES.contains(name) || Hours.KEYS.contains(name) ? new Resonator(props.noOcclusion(),bounds,name)
+                : Workshop.GIFTS.contains(name) ? new PocketWorld(props.noOcclusion(),bounds,name)
                 : new Furnishing(props.noOcclusion(), bounds, name);
         Registry.register(BuiltInRegistries.BLOCK, key, block);
         BLOCKS.put(name, block);

@@ -1,0 +1,23 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "sample": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:canal_wave_tile"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "jugcraft:martian_sun_tile",
+      "jugcraft:canal_lotus_border",
+      "jugcraft:tide_lamp",
+      "jugcraft:glazed_watercourse"
+    ]
+  }
+}

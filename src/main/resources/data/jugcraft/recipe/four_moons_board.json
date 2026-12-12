@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "PPP"
+  ],
+  "key": {
+    "S": "jugcraft:lunar_selenite",
+    "P": "minecraft:spruce_slab"
+  },
+  "result": {
+    "id": "jugcraft:four_moons_board",
+    "count": 1
+  }
+}

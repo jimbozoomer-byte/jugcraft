@@ -14,6 +14,62 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 public final class HourGameTests {
+    @GameTest
+    public void workshopBookSurvivesTripsAndPaysOnce(GameTestHelper h) {
+        var a=new Workshop.Book(0,0,0,0,0,0).arrive(4);
+        h.assertTrue(a.arrive(4).equals(a)&&a.arrive(5).visits()==2,"Count distinct crossings");
+        h.assertTrue(a.assemble().equals(a),"Unmatched sky is harmless");
+        h.assertTrue(a.turn(true,-1).core()==2&&a.turn(false,-1).sky()==2,"Reverse keys wrap");
+        for(int core=0;core<3;core++)for(int sky=0;sky<3;sky++){
+            var sample=new Workshop.Book(core,sky,0,0,1,4).assemble();
+            h.assertTrue(sample.made()==(sky==(core+1)%3?1<<core:0),"Exactly three valid designs");
+        }
+        a=a.turn(false,1).assemble().delivered(1);
+        var json=Workshop.Book.CODEC.encodeStart(JsonOps.INSTANCE,a).getOrThrow();
+        a=Workshop.Book.CODEC.parse(JsonOps.INSTANCE,json).getOrThrow().arrive(5);
+        for(int i=0;i<2;i++)a=a.turn(true,1).turn(false,1).assemble();
+        h.assertTrue(a.outstanding()==14,"Three remaining gifts include the final clock");
+        a=a.delivered(2).delivered(4).delivered(8);
+        h.assertTrue(a.outstanding()==0&&a.assemble().equals(a),"No repeat payout");
+        h.succeed();
+    }
+
+    @GameTest(structure="jugcraft-test:tatterlace_arena")
+    public void pocketWorldDisplaysAndPress(GameTestHelper h) {
+        var p=TestPlayers.survivor(h);
+        var level=h.getLevel();
+        var pos=h.absolutePos(new BlockPos(6,2,6));
+        var display=pos.east(2);
+        level.setBlockAndUpdate(pos,Block.byItem(item("gear_press")).defaultBlockState());
+        p.snapTo(pos.getX()+.5,pos.getY(),pos.getZ()+2,180,20);
+        String[] designs={"tide_world","ember_world","orchard_world","impossible_clock"};
+        String[] tiles={"tide_mosaic","ember_mosaic","orchard_mosaic","hour_mosaic"};
+        for(int i=0;i<4;i++){
+            var gift=item(designs[i]);
+            var block=Block.byItem(gift);
+            level.setBlockAndUpdate(display,block.defaultBlockState());
+            level.setBlockAndUpdate(display.east(),Blocks.REDSTONE_BLOCK.defaultBlockState());
+            h.assertTrue(level.getBlockState(display).getValue(BlockStateProperties.LIT),"Open on rising edge");
+            level.removeBlock(display.east(),false);
+            h.assertTrue(level.getBlockState(display).getValue(BlockStateProperties.LIT),"Falling edge holds pose");
+            level.setBlockAndUpdate(display.east(),Blocks.REDSTONE_BLOCK.defaultBlockState());
+            h.assertTrue(!level.getBlockState(display).getValue(BlockStateProperties.LIT),"Close on next pulse");
+            level.removeBlock(display.east(),false);
+            p.setItemInHand(InteractionHand.OFF_HAND,new ItemStack(gift));
+            p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(item("enamel"),7));
+            use(p,pos);
+            h.assertTrue(p.getMainHandItem().getCount()==7,"Short orders are free");
+            p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(item("enamel"),8));
+            use(p,pos);
+            h.assertTrue(p.getInventory().countItem(item(tiles[i]))==8,"Eight mosaic tiles");
+            int before=p.getInventory().countItem(gift);
+            p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(item("bearing")));
+            use(p,pos);
+            h.assertTrue(p.getOffhandItem().is(gift)&&p.getInventory().countItem(gift)==before+1,"Reusable pattern");
+        }
+        h.succeed();
+    }
+
     @GameTest(structure="jugcraft-test:tatterlace_arena")
     public void privatePhrasesAndCarry(GameTestHelper h) {
         for (int i=0;i<71;i++) {

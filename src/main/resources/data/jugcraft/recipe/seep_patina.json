@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "TT",
+    "TW"
+  ],
+  "key": {
+    "T": "jugcraft:sunmetal_panels",
+    "W": "jugcraft:tide_blossom"
+  },
+  "result": {
+    "id": "jugcraft:seep_patina",
+    "count": 4
+  }
+}

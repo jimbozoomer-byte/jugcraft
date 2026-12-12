@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jugcraft:chiming_seed",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "jugcraft:bell_willow_cluster",
+            "state": {
+              "growth": "3"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

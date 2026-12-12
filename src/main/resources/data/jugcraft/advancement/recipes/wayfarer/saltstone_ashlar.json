@@ -1,0 +1,23 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "sample": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:saltstone_ashlar"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "jugcraft:saltstone_stairs",
+      "jugcraft:saltstone_slab",
+      "jugcraft:fluted_saltstone",
+      "jugcraft:canal_wave_tile"
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "jugcraft:block/lost_shore_6",
+    "end": "jugcraft:block/shale_pavers"
+  }
+}

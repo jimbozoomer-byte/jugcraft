@@ -1,0 +1,166 @@
+{
+  "variants": {
+    "panel=0,portrait=0": {
+      "model": "jugcraft:block/watcher_0_0"
+    },
+    "panel=1,portrait=0": {
+      "model": "jugcraft:block/watcher_0_1"
+    },
+    "panel=2,portrait=0": {
+      "model": "jugcraft:block/watcher_0_2"
+    },
+    "panel=3,portrait=0": {
+      "model": "jugcraft:block/watcher_0_3"
+    },
+    "panel=4,portrait=0": {
+      "model": "jugcraft:block/watcher_0_4"
+    },
+    "panel=5,portrait=0": {
+      "model": "jugcraft:block/watcher_0_5"
+    },
+    "panel=6,portrait=0": {
+      "model": "jugcraft:block/watcher_0_6"
+    },
+    "panel=7,portrait=0": {
+      "model": "jugcraft:block/watcher_0_7"
+    },
+    "panel=8,portrait=0": {
+      "model": "jugcraft:block/watcher_0_8"
+    },
+    "panel=0,portrait=1": {
+      "model": "jugcraft:block/watcher_1_0"
+    },
+    "panel=1,portrait=1": {
+      "model": "jugcraft:block/watcher_1_1"
+    },
+    "panel=2,portrait=1": {
+      "model": "jugcraft:block/watcher_1_2"
+    },
+    "panel=3,portrait=1": {
+      "model": "jugcraft:block/watcher_0_3"
+    },
+    "panel=4,portrait=1": {
+      "model": "jugcraft:block/watcher_1_4"
+    },
+    "panel=5,portrait=1": {
+      "model": "jugcraft:block/watcher_0_5"
+    },
+    "panel=6,portrait=1": {
+      "model": "jugcraft:block/watcher_0_6"
+    },
+    "panel=7,portrait=1": {
+      "model": "jugcraft:block/watcher_0_7"
+    },
+    "panel=8,portrait=1": {
+      "model": "jugcraft:block/watcher_0_8"
+    },
+    "panel=0,portrait=2": {
+      "model": "jugcraft:block/watcher_2_0"
+    },
+    "panel=1,portrait=2": {
+      "model": "jugcraft:block/watcher_2_1"
+    },
+    "panel=2,portrait=2": {
+      "model": "jugcraft:block/watcher_2_2"
+    },
+    "panel=3,portrait=2": {
+      "model": "jugcraft:block/watcher_2_3"
+    },
+    "panel=4,portrait=2": {
+      "model": "jugcraft:block/watcher_2_4"
+    },
+    "panel=5,portrait=2": {
+      "model": "jugcraft:block/watcher_2_5"
+    },
+    "panel=6,portrait=2": {
+      "model": "jugcraft:block/watcher_2_6"
+    },
+    "panel=7,portrait=2": {
+      "model": "jugcraft:block/watcher_2_7"
+    },
+    "panel=8,portrait=2": {
+      "model": "jugcraft:block/watcher_2_8"
+    },
+    "panel=0,portrait=3": {
+      "model": "jugcraft:block/watcher_3_0"
+    },
+    "panel=1,portrait=3": {
+      "model": "jugcraft:block/watcher_3_1"
+    },
+    "panel=2,portrait=3": {
+      "model": "jugcraft:block/watcher_3_2"
+    },
+    "panel=3,portrait=3": {
+      "model": "jugcraft:block/watcher_3_3"
+    },
+    "panel=4,portrait=3": {
+      "model": "jugcraft:block/watcher_3_4"
+    },
+    "panel=5,portrait=3": {
+      "model": "jugcraft:block/watcher_3_5"
+    },
+    "panel=6,portrait=3": {
+      "model": "jugcraft:block/watcher_3_6"
+    },
+    "panel=7,portrait=3": {
+      "model": "jugcraft:block/watcher_3_7"
+    },
+    "panel=8,portrait=3": {
+      "model": "jugcraft:block/watcher_3_8"
+    },
+    "panel=0,portrait=4": {
+      "model": "jugcraft:block/watcher_4_0"
+    },
+    "panel=1,portrait=4": {
+      "model": "jugcraft:block/watcher_4_1"
+    },
+    "panel=2,portrait=4": {
+      "model": "jugcraft:block/watcher_4_2"
+    },
+    "panel=3,portrait=4": {
+      "model": "jugcraft:block/watcher_4_3"
+    },
+    "panel=4,portrait=4": {
+      "model": "jugcraft:block/watcher_4_4"
+    },
+    "panel=5,portrait=4": {
+      "model": "jugcraft:block/watcher_4_5"
+    },
+    "panel=6,portrait=4": {
+      "model": "jugcraft:block/watcher_4_6"
+    },
+    "panel=7,portrait=4": {
+      "model": "jugcraft:block/watcher_4_7"
+    },
+    "panel=8,portrait=4": {
+      "model": "jugcraft:block/watcher_4_8"
+    },
+    "panel=0,portrait=5": {
+      "model": "jugcraft:block/watcher_5_0"
+    },
+    "panel=1,portrait=5": {
+      "model": "jugcraft:block/watcher_5_1"
+    },
+    "panel=2,portrait=5": {
+      "model": "jugcraft:block/watcher_5_2"
+    },
+    "panel=3,portrait=5": {
+      "model": "jugcraft:block/watcher_5_3"
+    },
+    "panel=4,portrait=5": {
+      "model": "jugcraft:block/watcher_5_4"
+    },
+    "panel=5,portrait=5": {
+      "model": "jugcraft:block/watcher_5_5"
+    },
+    "panel=6,portrait=5": {
+      "model": "jugcraft:block/watcher_5_6"
+    },
+    "panel=7,portrait=5": {
+      "model": "jugcraft:block/watcher_5_7"
+    },
+    "panel=8,portrait=5": {
+      "model": "jugcraft:block/watcher_5_8"
+    }
+  }
+}

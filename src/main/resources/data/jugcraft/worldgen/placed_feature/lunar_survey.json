@@ -1,0 +1,8 @@
+{
+  "feature": "jugcraft:lunar_survey",
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

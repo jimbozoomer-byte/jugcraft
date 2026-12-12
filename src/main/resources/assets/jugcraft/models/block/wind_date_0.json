@@ -1,0 +1,395 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "jugcraft:block/date_bark",
+    "bark": "jugcraft:block/date_bark",
+    "fans": "jugcraft:block/date_fans",
+    "bunch": "jugcraft:block/date_bunch"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        0,
+        5
+      ],
+      "to": [
+        11,
+        4,
+        11
+      ],
+      "faces": {
+        "up": {
+          "texture": "#bark",
+          "uv": [
+            0,
+            0,
+            6,
+            6
+          ]
+        },
+        "down": {
+          "texture": "#bark",
+          "uv": [
+            0,
+            0,
+            6,
+            6
+          ]
+        },
+        "north": {
+          "texture": "#bark",
+          "uv": [
+            0,
+            0,
+            6,
+            4
+          ]
+        },
+        "south": {
+          "texture": "#bark",
+          "uv": [
+            0,
+            0,
+            6,
+            4
+          ]
+        },
+        "east": {
+          "texture": "#bark",
+          "uv": [
+            0,
+            0,
+            6,
+            4
+          ]
+        },
+        "west": {
+          "texture": "#bark",
+          "uv": [
+            0,
+            0,
+            6,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        3,
+        2
+      ],
+      "to": [
+        10,
+        4,
+        8.1
+      ],
+      "faces": {
+        "up": {
+          "texture": "#fans",
+          "uv": [
+            7,
+            0,
+            13,
+            16
+          ],
+          "rotation": 180
+        },
+        "down": {
+          "texture": "#fans",
+          "uv": [
+            7,
+            0,
+            13,
+            16
+          ],
+          "rotation": 0
+        },
+        "north": {
+          "texture": "#bunch",
+          "uv": [
+            5,
+            2,
+            9,
+            3
+          ]
+        },
+        "south": {
+          "texture": "#bunch",
+          "uv": [
+            5,
+            2,
+            9,
+            3
+          ]
+        },
+        "east": {
+          "texture": "#bunch",
+          "uv": [
+            5,
+            2,
+            9,
+            3
+          ]
+        },
+        "west": {
+          "texture": "#bunch",
+          "uv": [
+            5,
+            2,
+            9,
+            3
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          3,
+          8
+        ],
+        "axis": "x",
+        "angle": 45
+      }
+    },
+    {
+      "from": [
+        5.9,
+        3,
+        7.9
+      ],
+      "to": [
+        10.1,
+        4,
+        14
+      ],
+      "faces": {
+        "up": {
+          "texture": "#fans",
+          "uv": [
+            7,
+            0,
+            13,
+            16
+          ],
+          "rotation": 0
+        },
+        "down": {
+          "texture": "#fans",
+          "uv": [
+            7,
+            0,
+            13,
+            16
+          ],
+          "rotation": 180
+        },
+        "north": {
+          "texture": "#bunch",
+          "uv": [
+            5,
+            2,
+            9,
+            3
+          ]
+        },
+        "south": {
+          "texture": "#bunch",
+          "uv": [
+            5,
+            2,
+            9,
+            3
+          ]
+        },
+        "east": {
+          "texture": "#bunch",
+          "uv": [
+            5,
+            2,
+            9,
+            3
+          ]
+        },
+        "west": {
+          "texture": "#bunch",
+          "uv": [
+            5,
+            2,
+            9,
+            3
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          3,
+          8
+        ],
+        "axis": "x",
+        "angle": -45
+      }
+    },
+    {
+      "from": [
+        2,
+        3,
+        6
+      ],
+      "to": [
+        8.1,
+        4,
+        10
+      ],
+      "faces": {
+        "up": {
+          "texture": "#fans",
+          "uv": [
+            7,
+            0,
+            13,
+            16
+          ],
+          "rotation": 90
+        },
+        "down": {
+          "texture": "#fans",
+          "uv": [
+            7,
+            0,
+            13,
+            16
+          ],
+          "rotation": 90
+        },
+        "north": {
+          "texture": "#bunch",
+          "uv": [
+            5,
+            2,
+            9,
+            3
+          ]
+        },
+        "south": {
+          "texture": "#bunch",
+          "uv": [
+            5,
+            2,
+            9,
+            3
+          ]
+        },
+        "east": {
+          "texture": "#bunch",
+          "uv": [
+            5,
+            2,
+            9,
+            3
+          ]
+        },
+        "west": {
+          "texture": "#bunch",
+          "uv": [
+            5,
+            2,
+            9,
+            3
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          3,
+          8
+        ],
+        "axis": "z",
+        "angle": -45
+      }
+    },
+    {
+      "from": [
+        7.9,
+        3,
+        5.9
+      ],
+      "to": [
+        14,
+        4,
+        10.1
+      ],
+      "faces": {
+        "up": {
+          "texture": "#fans",
+          "uv": [
+            7,
+            0,
+            13,
+            16
+          ],
+          "rotation": 270
+        },
+        "down": {
+          "texture": "#fans",
+          "uv": [
+            7,
+            0,
+            13,
+            16
+          ],
+          "rotation": 270
+        },
+        "north": {
+          "texture": "#bunch",
+          "uv": [
+            5,
+            2,
+            9,
+            3
+          ]
+        },
+        "south": {
+          "texture": "#bunch",
+          "uv": [
+            5,
+            2,
+            9,
+            3
+          ]
+        },
+        "east": {
+          "texture": "#bunch",
+          "uv": [
+            5,
+            2,
+            9,
+            3
+          ]
+        },
+        "west": {
+          "texture": "#bunch",
+          "uv": [
+            5,
+            2,
+            9,
+            3
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          3,
+          8
+        ],
+        "axis": "z",
+        "angle": 45
+      }
+    }
+  ]
+}

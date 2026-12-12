@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "jugcraft:block/stage_foil"
+      },
+      {
+        "model": "jugcraft:block/stage_foil_1"
+      },
+      {
+        "model": "jugcraft:block/stage_foil_2"
+      },
+      {
+        "model": "jugcraft:block/stage_foil_3"
+      },
+      {
+        "model": "jugcraft:block/stage_foil_4"
+      },
+      {
+        "model": "jugcraft:block/stage_foil_5"
+      },
+      {
+        "model": "jugcraft:block/stage_foil_6"
+      }
+    ]
+  }
+}

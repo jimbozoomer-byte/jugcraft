@@ -1,0 +1,780 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_case"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "hand": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_0"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "hand": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_1"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "hand": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_2"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "hand": "3"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_3"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "hand": "4"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_4"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "hand": "5"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_5"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "hand": "6"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_6"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "hand": "7"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_7"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "hand": "8"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_8"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "hand": "9"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_9"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "hand": "10"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_10"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "hand": "11"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_11"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "hand": "12"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_12"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "hand": "13"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_13"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "hand": "14"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_14"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "hand": "15"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_15"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "tide": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_water_0"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "tide": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_water_1"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "tide": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_water_2"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_case",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "hand": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "hand": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "hand": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "hand": "3"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "hand": "4"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "hand": "5"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_5",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "hand": "6"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_6",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "hand": "7"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_7",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "hand": "8"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_8",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "hand": "9"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_9",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "hand": "10"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_10",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "hand": "11"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_11",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "hand": "12"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_12",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "hand": "13"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_13",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "hand": "14"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_14",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "hand": "15"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_15",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "tide": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_water_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "tide": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_water_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "tide": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_water_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_case",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "hand": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "hand": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "hand": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "hand": "3"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "hand": "4"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_4",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "hand": "5"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_5",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "hand": "6"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_6",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "hand": "7"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_7",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "hand": "8"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_8",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "hand": "9"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_9",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "hand": "10"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_10",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "hand": "11"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_11",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "hand": "12"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_12",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "hand": "13"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_13",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "hand": "14"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_14",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "hand": "15"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_15",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "tide": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_water_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "tide": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_water_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "tide": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_water_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_case",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "hand": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "hand": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "hand": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "hand": "3"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "hand": "4"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_4",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "hand": "5"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_5",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "hand": "6"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_6",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "hand": "7"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_7",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "hand": "8"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_8",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "hand": "9"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_9",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "hand": "10"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_10",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "hand": "11"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_11",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "hand": "12"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_12",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "hand": "13"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_13",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "hand": "14"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_14",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "hand": "15"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_hand_15",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "tide": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_water_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "tide": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_water_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "tide": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/canal_tide_clock_water_2",
+        "y": 270
+      }
+    }
+  ]
+}

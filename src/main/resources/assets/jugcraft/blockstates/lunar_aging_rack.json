@@ -1,0 +1,564 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "batch": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_0",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "batch": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "batch": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "batch": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "batch": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_1",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "batch": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "batch": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "batch": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "batch": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_2",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "batch": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "batch": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "batch": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "batch": "3"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_3",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "batch": "3"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "batch": "3"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "batch": "3"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "batch": "4"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_4",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "batch": "4"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "batch": "4"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_4",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "batch": "4"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_4",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "batch": "5"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_5",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "batch": "5"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_5",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "batch": "5"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_5",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "batch": "5"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_5",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "batch": "6"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_6",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "batch": "6"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_6",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "batch": "6"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_6",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "batch": "6"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_6",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "batch": "7"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_7",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "batch": "7"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_7",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "batch": "7"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_7",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "batch": "7"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_7",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "batch": "8"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_8",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "batch": "8"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_8",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "batch": "8"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_8",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "batch": "8"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_8",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "batch": "9"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_9",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "batch": "9"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_9",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "batch": "9"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_9",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "batch": "9"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_9",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "join_left": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_left_end",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "join_left": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_left_end",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "join_left": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_left_end",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "join_left": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_left_end",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "join_left": "true"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_left_joint",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "join_left": "true"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_left_joint",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "join_left": "true"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_left_joint",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "join_left": "true"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_left_joint",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "join_right": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_right_end",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "join_right": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_right_end",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "join_right": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_right_end",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "join_right": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_right_end",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "join_right": "true"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_right_joint",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "join_right": "true"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_right_joint",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "join_right": "true"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_right_joint",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "join_right": "true"
+      },
+      "apply": {
+        "model": "jugcraft:block/lunar_aging_rack_right_joint",
+        "y": 270
+      }
+    }
+  ]
+}

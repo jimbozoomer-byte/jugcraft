@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "VVV",
+    "PKP"
+  ],
+  "key": {
+    "V": "minecraft:purple_wool",
+    "P": "minecraft:pink_dye",
+    "K": "minecraft:black_dye"
+  },
+  "result": {
+    "id": "jugcraft:nightbloom_damask",
+    "count": 6
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

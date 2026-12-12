@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/fence_post",
+  "textures": {
+    "texture": "jugcraft:block/rift_spire_planks"
+  }
+}

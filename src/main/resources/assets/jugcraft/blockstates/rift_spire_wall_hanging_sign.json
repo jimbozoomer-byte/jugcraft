@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/rift_spire_wall_hanging_sign",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "jugcraft:block/rift_spire_wall_hanging_sign",
+      "y": 270
+    },
+    "facing=south": {
+      "model": "jugcraft:block/rift_spire_wall_hanging_sign"
+    },
+    "facing=west": {
+      "model": "jugcraft:block/rift_spire_wall_hanging_sign",
+      "y": 90
+    }
+  }
+}

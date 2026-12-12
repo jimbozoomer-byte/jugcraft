@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " VP",
+    "S S"
+  ],
+  "key": {
+    "V": "minecraft:purple_wool",
+    "P": "minecraft:pink_dye",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "jugcraft:nightbloom_ottoman",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

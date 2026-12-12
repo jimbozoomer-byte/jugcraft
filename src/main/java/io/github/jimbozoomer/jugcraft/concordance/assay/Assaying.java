@@ -187,7 +187,9 @@ public final class Assaying {
 		if (stack.isEmpty()) return "empty";
         // Default item types are all valued. State-bearing stacks must be emptied/reset first;
         // withdrawing a pattern always creates the default item, never a saved inventory or entity.
-        return patched(stack).isEmpty() ? "" : "stateful";
+        // The tablet browses many default stacks when a pattern is learned. An empty patch
+        // already proves equality with the defaults, without walking every component type.
+        return stack.getComponentsPatch().isEmpty() || patched(stack).isEmpty() ? "" : "stateful";
 	}
 
 	/** Generated universal catalogue load errors. This is not a proof of every industrial recipe's economic balance. */
@@ -274,6 +276,11 @@ public final class Assaying {
 	 * into the ledger by the shared resource rules (all of it or none); then the items are taken. Returns the grains.
 	 */
 	public static long dissolve(ServerPlayer player, ItemStack stack, Material material) {
+        return dissolve(player, stack, material, true);
+    }
+
+    // The tablet displays its own receipt, including when many stacks arrive in one tick.
+    static long dissolve(ServerPlayer player, ItemStack stack, Material material, boolean announce) {
 		long room = Assay.MAX_BALANCE - balance(player);
 		int count = Math.min(stack.getCount(), Assay.MAX_BATCH);
 		while (count > 0 && Assay.dissolve(material, count) > room) {
@@ -293,7 +300,7 @@ public final class Assaying {
 		stack.shrink(count);
 		setBalance(player, insertion.reservoir().amount());
 		ConcordanceProgress.record(player, new Evidence.Practiced(ACTIVITY, material.item()));
-		player.sendSystemMessage(Component.translatable("message.jugcraft.concordance.assay.dissolved", count, name, grains, balance(player)));
+		if (announce) player.sendSystemMessage(Component.translatable("message.jugcraft.concordance.assay.dissolved", count, name, grains, balance(player)));
 		return grains;
 	}
 

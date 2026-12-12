@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "R R",
+    " R "
+  ],
+  "key": {
+    "R": "jugcraft:lunar_regolith"
+  },
+  "result": {
+    "id": "jugcraft:regolith_pot",
+    "count": 2
+  }
+}

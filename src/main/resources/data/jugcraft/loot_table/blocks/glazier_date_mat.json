@@ -1,0 +1,97 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jugcraft:glazier_date_square",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "jugcraft:glazier_date_mat",
+            "state": {
+              "squares": "1"
+            }
+          },
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jugcraft:glazier_date_square",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "jugcraft:glazier_date_mat",
+            "state": {
+              "squares": "2"
+            }
+          },
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": 2
+          }
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jugcraft:glazier_date_square",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "jugcraft:glazier_date_mat",
+            "state": {
+              "squares": "3"
+            }
+          },
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": 3
+          }
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jugcraft:glazier_date_square",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "jugcraft:glazier_date_mat",
+            "state": {
+              "squares": "4"
+            }
+          },
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": 4
+          }
+        }
+      ]
+    }
+  ]
+}

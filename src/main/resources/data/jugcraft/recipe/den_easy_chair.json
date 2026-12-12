@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " Y ",
+    "YHY",
+    "TWT"
+  ],
+  "key": {
+    "H": "minecraft:white_wool",
+    "T": "minecraft:dark_oak_slab",
+    "W": "minecraft:dark_oak_planks",
+    "Y": "minecraft:brown_wool"
+  },
+  "result": {
+    "id": "jugcraft:den_easy_chair",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

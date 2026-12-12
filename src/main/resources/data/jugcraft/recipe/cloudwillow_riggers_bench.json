@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DD",
+    "WW"
+  ],
+  "key": {
+    "D": "jugcraft:cloudwillow_deck",
+    "W": "jugcraft:cloudwillow_wicker"
+  },
+  "result": {
+    "id": "jugcraft:cloudwillow_riggers_bench",
+    "count": 1
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " M ",
+    "RNI",
+    "TTT"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "M": "minecraft:iron_nugget",
+    "N": "minecraft:note_block",
+    "R": "minecraft:redstone",
+    "T": "minecraft:dark_oak_slab"
+  },
+  "result": {
+    "id": "jugcraft:den_radio",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "CC",
+    "CX"
+  ],
+  "key": {
+    "C": "jugcraft:silver_clover",
+    "X": "jugcraft:choir_ashlar"
+  },
+  "result": {
+    "id": "jugcraft:violet_clover_cloth",
+    "count": 4
+  }
+}

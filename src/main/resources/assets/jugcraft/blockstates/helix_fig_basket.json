@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/helix_fig_basket"
+    },
+    "facing=east": {
+      "model": "jugcraft:block/helix_fig_basket",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/helix_fig_basket",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/helix_fig_basket",
+      "y": 270
+    }
+  }
+}

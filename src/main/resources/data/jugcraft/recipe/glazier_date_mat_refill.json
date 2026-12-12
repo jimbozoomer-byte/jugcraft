@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "jugcraft:glazier_date_square",
+    "jugcraft:glazier_date_square",
+    "jugcraft:glazier_date_square",
+    "jugcraft:glazier_date_square"
+  ],
+  "result": {
+    "id": "jugcraft:glazier_date_mat",
+    "count": 1
+  }
+}

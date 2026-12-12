@@ -55,7 +55,8 @@ OTHER = {
     "pixel_hollows": "cave",
     # The lairs' and pocket dimensions' own biomes: closed arenas with fixed looks (lair/, nouveau/).
     **{name: "dimension" for name in (
-        "church_bridge", "cinder_kiln", "crowfield", "crown_of_thunder", "crypt_archive", "cydonian_sanctum", "foundry_trench", "glacier_hall", "glass_chapel", "hollow_acre",
+        "deaths_office", "moon", "martian_seabed", "orbit", "orchid_cloud_sea",
+        "asteroid_belt", "church_bridge", "cinder_kiln", "crowfield", "crown_of_thunder", "crypt_archive", "cydonian_sanctum", "foundry_trench", "glacier_hall", "glass_chapel", "hollow_acre",
         "krampus_hollow", "lantern_fen", "meridian", "moonlit_ring", "nouveau_jar", "spindle_loft")},
 }
 

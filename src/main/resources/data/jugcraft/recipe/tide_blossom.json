@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "jugcraft:chiming_seed",
+    "jugcraft:lunar_regolith"
+  ],
+  "result": {
+    "id": "jugcraft:tide_blossom",
+    "count": 2
+  }
+}

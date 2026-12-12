@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "G  ",
+    "GG ",
+    " GG"
+  ],
+  "key": {
+    "G": "jugcraft:reed_grain"
+  },
+  "result": {
+    "id": "jugcraft:reed_skiff_prow",
+    "count": 2
+  }
+}

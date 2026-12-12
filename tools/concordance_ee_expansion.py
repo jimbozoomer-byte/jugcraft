@@ -68,7 +68,7 @@ def write_all(write,assets,data,lang,condition,self_drop):
 def codex():
     return {('equivalence','connected_alchemy'):{'name':'Connected Alchemy','x':18,'y':0,'icon':'jugcraft:transmutation_tablet','condition':None,'description':'Learn patterns; automate a living workshop',
         'pages':[
-         ('text','Learn Once','The tablet opens **dissolving and learned items together**. Put an item into the input, inspect its value and confirm dissolution: the input is consumed and its default form is learned permanently. Choose an icon, then **1 / 16 / 64 / Max** and Withdraw. Pay the exact value, no surcharge, using wallet then carried stars. Max fills one affordable output stack. Empty containers and charge first; custom state is not copied. All registered types are valued, but **only approved building and convenience supplies can be withdrawn**. Dissolving valuables does not unlock their withdrawal. Unfamiliar custom items may use provisional local values.'),
+         ('text','Learn Once','Shift-click to stage an item. Check the payout, then press **Dissolve** once. Quick mode dissolves Shift-clicked inventory stacks immediately. Shift-click a learned ring icon to withdraw an affordable stack straight to inventory. Choose an icon, then **1 / 16 / 64 / Max** and Withdraw. Pay the exact value, no surcharge, using wallet then carried stars. Max fills one affordable output stack. Empty containers and charge first; custom state is not copied. All registered types are valued, but **only approved building and convenience supplies can be withdrawn**. Dissolving valuables does not unlock their withdrawal. Unfamiliar custom items may use provisional local values.'),
          ('text','Automatic Storage','Configure a **Density Gem** or sneak-use a **Void Ring**. Copy up to nine allowed input types into its filter and start it. Only plain matching material is consumed. Density forms its selected approved building-supply target; Void deposits essence. A carried bag or owned chest also supports active **Repair Talisman** and **Black Hole Band**. Seed storage with a desired item to filter pickup. Storage menus pause their own background writer.'),
          ('text','Collector Fuels','Choose **Charge**, **Alchemical Coal**, **Mobius Fuel** or **Aeternalis Fuel** in a collector. Each step consumes one previous fuel and **the difference between input and output item values**. Intermediate fuels remain in output and can continue until the chosen stop. Clear output space is required. Charge mode retains the existing neighbor/star export behavior.'),
          ('text','Pedestal Workshop','Original six effects remain. **Harvest Goddess now replants ripe crops**. **Black Hole Band** transfers drops into adjacent inventories. **Mind Stone** stores nearby XP, preserving merged orb counts. **Archangel**, **Ignition**, **Zero** defend against monsters. **Watch** gives adjacent furnaces/condensers one extra paid work pulse per second, shared across all Watches. All effects use the pedestal buffer and owner authority.'),
@@ -80,7 +80,7 @@ def codex():
 LANG.update({"screen.jugcraft.pattern."+k:v for k,v in {
  "title":"Transmutation tablet", "learn":"Dissolve", "confirm":"Confirm", "make":"Withdraw",
  "sample":"Dissolve", "sources":"Wallet %s / stars %s", "total":"Total price: %s essence",
- "learn_help":"Consumes the input stack for essence. Valuables can be dissolved but cannot be withdrawn. Click twice to confirm. Stored contents and altered items are protected.",
+ "learn_help":"Consumes the staged stack immediately and learns its pattern. Only eligible supplies can be withdrawn.",
  "make_help":"Withdraw permitted building and convenience items at their essence value. Valuables, equipment and machines are excluded. Wallet first, then carried stars.",
  "batch_0":"1", "batch_1":"16", "batch_2":"64", "batch_3":"Max",
  "input_0":"Dissolve for +%s essence", "input_1":"Put an item in the input.",
@@ -152,3 +152,43 @@ LANG["screen.jugcraft.pattern.economy"] = "Building & convenience only"
 
 # Convenience-only tablet labels; output policy is server-owned.
 LANG.update({"screen.jugcraft.pattern.economy_building": "Building supplies", "screen.jugcraft.pattern.economy_convenience": "Convenience only"})
+
+# Shared tablet, table, stone and building palette controls.
+LANG.update({
+    "screen.jugcraft.pattern.receipt_in": "%1$s × %2$s   +%3$s",
+    "screen.jugcraft.pattern.receipt_out": "%1$s × %2$s   −%3$s",
+    "screen.jugcraft.pattern.receipt_changed": "Slot changed. Try again.",
+    "screen.jugcraft.pattern.receipt_room": "No inventory space.",
+    "screen.jugcraft.pattern.receipt_funds": "Not enough essence.",
+    "screen.jugcraft.pattern.receipt_protected": "This item cannot be dissolved.",
+    "screen.jugcraft.pattern.receipt_full": "Essence wallet is full.",
+    "screen.jugcraft.pattern.receipt_small": "No payout. Stage it to learn.",
+    "screen.jugcraft.pattern.receipt_busy": "Too many clicks. Try again.",
+    "screen.jugcraft.pattern.quick_on": "Quick is ON",
+    "screen.jugcraft.pattern.quick_off": "Quick dissolve",
+    "screen.jugcraft.pattern.quick_help": "Quick Dissolve consumes eligible inventory stacks immediately when you Shift-click them. It leaves the input slot alone and resets when you close the tablet.",
+    "screen.jugcraft.pattern.instant_warning": "Shift-click dissolves instantly",
+    "screen.jugcraft.pattern.bind_hint": "Bind Dissolve in Controls",
+    "screen.jugcraft.pattern.bound": "Dissolve key  %s",
+    "screen.jugcraft.pattern.show_all": "Showing favorites. Click for all patterns.",
+    "screen.jugcraft.pattern.show_favorites": "Showing all patterns. Click for favorites.",
+    "screen.jugcraft.pattern.palette": "Building area",
+    "screen.jugcraft.pattern.offering": "Dissolve into essence",
+    "screen.jugcraft.pattern.stage_hint": "Shift-click to add a stack",
+    "screen.jugcraft.pattern.stage": "Place an item",
+    "screen.jugcraft.pattern.yield": "+%s essence",
+    "screen.jugcraft.pattern.pick": "Choose a pattern",
+    "screen.jugcraft.pattern.empty": "No matching patterns",
+    "screen.jugcraft.pattern.shift_hint": "Shift-click for a stack",
+    "screen.jugcraft.pattern.batch_cost": "%s essence total",
+    "screen.jugcraft.pattern.unit": "%s essence per item",
+    "screen.jugcraft.pattern.select_hint": "Click to select",
+    "screen.jugcraft.pattern.direct": "Shift-click for %1$s   ·   %2$s essence",
+    "screen.jugcraft.pattern.learn_help": "Consumes the staged stack immediately and learns its pattern. Only eligible supplies can be withdrawn.",
+    "screen.jugcraft.pattern.input_1": "Shift-click to add",
+    "screen.jugcraft.pattern.input_2": "Item protected",
+    "screen.jugcraft.pattern.input_3": "Wallet full",
+    "screen.jugcraft.pattern.search": "Find a pattern",
+    "screen.jugcraft.pattern.make_help": "Withdraw to the center slot. Shift-click a ring item to send up to one affordable stack straight to inventory. Uses your wallet first, then carried stars.",
+    "key.jugcraft.tablet_dissolve": "Dissolve tablet input"
+})

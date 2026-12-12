@@ -1,0 +1,8 @@
+{
+  "feature": "jugcraft:wild_grove",
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FEF",
+    "GGG"
+  ],
+  "key": {
+    "F": "jugcraft:helix_fig",
+    "E": "jugcraft:delta_egg",
+    "G": "jugcraft:reed_grain"
+  },
+  "result": {
+    "id": "jugcraft:sunrise_tart",
+    "count": 2
+  }
+}

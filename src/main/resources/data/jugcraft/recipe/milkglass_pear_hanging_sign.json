@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "C C",
+    "LLL",
+    "LLL"
+  ],
+  "key": {
+    "L": "jugcraft:stripped_milkglass_pear_log",
+    "C": "minecraft:iron_chain"
+  },
+  "result": {
+    "id": "jugcraft:milkglass_pear_hanging_sign",
+    "count": 6
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "motion=0": {
+      "model": "jugcraft:block/horizon_capstone_0"
+    },
+    "motion=1": {
+      "model": "jugcraft:block/horizon_capstone_1"
+    },
+    "motion=2": {
+      "model": "jugcraft:block/horizon_capstone_0"
+    },
+    "motion=3": {
+      "model": "jugcraft:block/horizon_capstone_1"
+    },
+    "motion=4": {
+      "model": "jugcraft:block/horizon_capstone_0"
+    },
+    "motion=5": {
+      "model": "jugcraft:block/horizon_capstone_1"
+    },
+    "motion=6": {
+      "model": "jugcraft:block/horizon_capstone_0"
+    }
+  }
+}

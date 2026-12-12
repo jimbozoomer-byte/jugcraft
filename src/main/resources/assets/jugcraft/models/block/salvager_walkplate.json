@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "jugcraft:block/salvager_walkplate_edge",
+    "top": "jugcraft:block/salvager_walkplate",
+    "bottom": "jugcraft:block/salvager_walkplate_edge"
+  }
+}

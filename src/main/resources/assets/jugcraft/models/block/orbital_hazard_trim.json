@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "jugcraft:block/orbital_hazard_trim",
+    "end": "jugcraft:block/orbital_deck"
+  }
+}

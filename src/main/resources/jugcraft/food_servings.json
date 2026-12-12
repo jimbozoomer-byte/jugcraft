@@ -4966,5 +4966,89 @@
       2.88,
       12.0
     ]
+  },
+  {
+    "id": "jugcraft:moon_pear",
+    "shape": "SERVING",
+    "bounds": [
+      2,
+      0,
+      2,
+      14,
+      10,
+      14
+    ]
+  },
+  {
+    "id": "jugcraft:helix_fig",
+    "shape": "SERVING",
+    "bounds": [
+      2,
+      0,
+      2,
+      14,
+      6.4,
+      14
+    ]
+  },
+  {
+    "id": "jugcraft:glass_fig",
+    "shape": "SERVING",
+    "bounds": [
+      2,
+      0,
+      2,
+      14,
+      5,
+      14
+    ]
+  },
+  {
+    "id": "jugcraft:glazier_date_square",
+    "shape": "SERVING",
+    "bounds": [
+      2,
+      0,
+      2,
+      14,
+      4.75,
+      14
+    ]
+  },
+  {
+    "id": "jugcraft:tether_root",
+    "shape": "SERVING",
+    "bounds": [
+      2,
+      0,
+      2,
+      14,
+      7.5,
+      14
+    ]
+  },
+  {
+    "id": "jugcraft:mica_fan",
+    "shape": "SERVING",
+    "bounds": [
+      2,
+      0,
+      2,
+      14,
+      4.75,
+      14
+    ]
+  },
+  {
+    "id": "jugcraft:orchid_nectar",
+    "shape": "SERVING",
+    "bounds": [
+      5,
+      0,
+      4.75,
+      11,
+      8.75,
+      11
+    ]
   }
 ]

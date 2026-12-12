@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "growth=0": {
+      "model": "jugcraft:block/singing_reed_0"
+    },
+    "growth=1": {
+      "model": "jugcraft:block/singing_reed_1"
+    },
+    "growth=2": {
+      "model": "jugcraft:block/singing_reed_2"
+    },
+    "growth=3": {
+      "model": "jugcraft:block/singing_reed_3"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "L L",
+    "BRB",
+    " B "
+  ],
+  "key": {
+    "B": "minecraft:brown_wool",
+    "L": "minecraft:stick",
+    "R": "minecraft:red_wool"
+  },
+  "result": {
+    "id": "jugcraft:rednose_hood",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

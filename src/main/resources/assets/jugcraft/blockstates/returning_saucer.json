@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "motion=0": {
+      "model": "jugcraft:block/returning_saucer_0"
+    },
+    "motion=1": {
+      "model": "jugcraft:block/returning_saucer_1"
+    },
+    "motion=2": {
+      "model": "jugcraft:block/returning_saucer_2"
+    },
+    "motion=3": {
+      "model": "jugcraft:block/returning_saucer_3"
+    },
+    "motion=4": {
+      "model": "jugcraft:block/returning_saucer_4"
+    },
+    "motion=5": {
+      "model": "jugcraft:block/returning_saucer_5"
+    },
+    "motion=6": {
+      "model": "jugcraft:block/returning_saucer_6"
+    }
+  }
+}

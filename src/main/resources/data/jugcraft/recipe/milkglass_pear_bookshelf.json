@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP",
+    "BBB",
+    "PPP"
+  ],
+  "key": {
+    "P": "jugcraft:milkglass_pear_planks",
+    "B": "minecraft:book"
+  },
+  "result": {
+    "id": "jugcraft:milkglass_pear_bookshelf",
+    "count": 1
+  }
+}
