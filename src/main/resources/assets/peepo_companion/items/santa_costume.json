@@ -1,0 +1,24 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "peepo_companion:item/santa_costume",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 11413819
+      },
+      {
+        "type": "minecraft:constant",
+        "value": 16313813
+      },
+      {
+        "type": "minecraft:constant",
+        "value": 16313813
+      },
+      {
+        "type": "minecraft:constant",
+        "value": 3157298
+      }
+    ]
+  }
+}
