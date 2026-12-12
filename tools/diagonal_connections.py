@@ -96,7 +96,7 @@ def blocks():
             # The lunar generator writes these after creating the straight sides.
             + [f"{MOD}:{k}" for k in ("bell_willow_fence", "milkglass_pear_fence", "rift_spire_fence", "sunmetal_grille")]
             # Home interiors emits its own arms after the main diagonal pass.
-            + [f"{MOD}:college_balustrade", f"{MOD}:college_ivory_rail"]
+            + [f"{MOD}:college_balustrade", f"{MOD}:college_ivory_rail", f"{MOD}:orchard_pickets"]
             + [f"{MOD}:starfall_glass_{k}_pane" for k in ("glacier", "rose", "violet", "honey", "aurora", "pearl")])
 
 
@@ -308,7 +308,36 @@ def _load(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def orchard_pickets(write, assets_dir):
+    """The yard uses sixteen full models. Take only the extra picket and rails from the north variant."""
+    path = assets_dir / "blockstates/orchard_pickets.json"
+    parts = [part for part in _load(path)["multipart"]
+             if not set(part.get("when", {})).intersection(name for name, _ in DIAGONALS)]
+    def variant(north):
+        condition = dict(north=north, east="false", south="false", west="false")
+        ref = next(part["apply"]["model"] for part in parts if part["when"] == condition)
+        return _load(assets_dir / "models" / (ref.split(":")[1] + ".json"))
+    post = variant("false")["elements"]
+    source = variant("true")
+    north = source["elements"]
+    # A vanilla element accepts one axis of rotation. Cap the diagonal picket with a
+    # narrow square of painted end grain in place of its already tilted peak.
+    arm = []
+    for box in north:
+        if box in post:
+            continue
+        if box.get("rotation"):
+            box = {k: v for k, v in box.items() if k != "rotation"}
+            box["from"] = [box["from"][0], 13.9, box["from"][2]]
+            box["to"] = [box["to"][0], 15.1, box["to"][2]]
+        arm.append(box)
+    write(assets_dir / "models/block/diagonal/orchard_pickets.json",
+          {"parent": source["parent"], "textures": source["textures"], "elements": turned(arm)})
+    write(path, {"multipart": parts + diagonal_parts(f"{MOD}:block/diagonal/orchard_pickets")})
+
+
 def write_all(write, assets_dir, minecraft_assets_dir):
+    orchard_pickets(write, assets_dir)
     # Runtime walls use the supplied model family; aliases let the shared diagonal
     # generator inherit exactly those textures and standard wall geometry.
     for name in JUGCRAFT_WALLS:

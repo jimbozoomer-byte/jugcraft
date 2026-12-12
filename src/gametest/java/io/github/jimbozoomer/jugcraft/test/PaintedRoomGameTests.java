@@ -17,7 +17,7 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 public final class PaintedRoomGameTests {
-    private static final List<String> SETS=List.of("nightbloom_","ashcombe_","folio_","den_","milkglass_","orchard_","rosebow_","sugartea_","cider_");
+    private static final List<String> SETS=List.of("nightbloom_","ashcombe_","folio_","den_","orchard_","rosebow_","sugartea_","cider_");
     @GameTest public void householdHeatStatesAreWritableByFurnaceTicks(GameTestHelper h){
         int checked=0;
         for(var b:BuiltInRegistries.BLOCK){
@@ -31,10 +31,14 @@ public final class PaintedRoomGameTests {
         h.assertTrue(checked>1,"Checked patio and established appliances");
         h.succeed();
     }
+    // The Moon also has a Milkglass dairy and an entire pear wood family.
+    private static final Set<String> KITCHEN=Set.of("milkglass_upper","milkglass_base","milkglass_drawers",
+            "milkglass_fridge","milkglass_range","milkglass_sink","milkglass_kettle","milkglass_toaster",
+            "milkglass_press","milkglass_pendant","milkglass_cart","milkglass_dispenser","milkglass_cup","milkglass_water");
     private static List<Block> pieces(){
         return BuiltInRegistries.BLOCK.stream().filter(b->{
             var id=BuiltInRegistries.BLOCK.getKey(b);
-            return "jugcraft".equals(id.getNamespace())&&!Set.of("orchard_handcart","orchard_ladder","cider_press","cider_barrel").contains(id.getPath())&&SETS.stream().anyMatch(id.getPath()::startsWith);
+            return "jugcraft".equals(id.getNamespace())&&!Set.of("orchard_handcart","orchard_ladder","cider_press","cider_barrel").contains(id.getPath())&&(KITCHEN.contains(id.getPath())||SETS.stream().anyMatch(id.getPath()::startsWith));
         }).toList();
     }
     private static JsonObject recipe(String name){
@@ -45,7 +49,7 @@ public final class PaintedRoomGameTests {
     @GameTest public void realCraftingGridSelectsEachRoomPiece(GameTestHelper h){
         var level=h.getLevel();
         var blocks=pieces();
-        h.assertTrue(!blocks.isEmpty(),"Room collection is installed");
+        h.assertTrue(blocks.stream().filter(b->KITCHEN.contains(BuiltInRegistries.BLOCK.getKey(b).getPath())).count()==KITCHEN.size(),"Every cream kitchen piece is installed");
         var conflicts=new ArrayList<String>();
         for(var b:blocks){
             var name=BuiltInRegistries.BLOCK.getKey(b).getPath();

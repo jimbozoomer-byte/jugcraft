@@ -2104,11 +2104,13 @@ def main():
     ice_circuit.generate(write, ASSETS, RES / "data/jugcraft")
     import bulk_furnaces
     bulk_furnaces.integrate(write, ASSETS, RES / "data/jugcraft")
+    import wayfarer_registry
+    wayfarer_registry.merge_resources(RES, write)
     # Imported food names can arrive after the serving models are built.
     langpath = ASSETS / "lang/en_us.json"
     labels = json.loads(langpath.read_bytes())
     food_servings.serving_names(labels, json.loads((food_servings.ROOT / "tools/food_servings_catalog.json").read_bytes()))
-    food_servings.write(langpath, labels)
+    write(langpath, dict(sorted(labels.items())))
     from generated_resource_cleanup import prune
     prune(RES, previous, WRITTEN_RESOURCES)
     # Include finished server recipes after removing obsolete generated recipes.

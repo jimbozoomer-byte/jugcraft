@@ -85,11 +85,20 @@ class RecoveredWildlifeTests(unittest.TestCase):
     def test_all_part_hierarchies_and_animation_values_are_well_formed(self):
         for path in MODELS.glob('*.json'):
             if path.name == 'bindings.json': continue
-            model = json.loads(path.read_text()); names = {'$mesh'}
+            model = json.loads(path.read_text())
+            names = {'$mesh'}
+            children = set()
+            parents = {bone['parent'] for bone in model['parts']}
             for bone in model['parts']:
-                self.assertIn(bone['parent'], names, path.name)
-                self.assertNotIn(bone['name'], names, path.name)
-                names.add(bone['name'])
+                name, parent = bone['name'], bone['parent']
+                self.assertIn(parent, names, path.name)
+                self.assertNotIn((parent, name), children, path.name)
+                # Java poses look up mirrored leaves under a specific limb.
+                # Parent references and imported animation targets are global.
+                if 'actions' in model or name in parents:
+                    self.assertNotIn(name, names, path.name)
+                children.add((parent, name))
+                names.add(name)
             # These bespoke rigs animate in Java. Keep the list explicit so a
             # missing animation table on an imported animal still fails here.
             if path.stem in {

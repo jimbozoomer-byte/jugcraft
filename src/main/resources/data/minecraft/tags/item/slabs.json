@@ -78,6 +78,10 @@
     "jugcraft:chocolate_shop_milk_slab",
     "jugcraft:chocolate_shop_dark_slab",
     "jugcraft:chocolate_shop_white_slab",
+    "jugcraft:tide_roof_slab",
+    "jugcraft:moon_chalk_slab",
+    "jugcraft:lunar_basalt_brick_slab",
+    "jugcraft:saltstone_slab",
     {
       "id": "jugcraft:cottage_cranberry_slab",
       "required": false
@@ -111,10 +115,6 @@
     "jugcraft:sunline_skin_slab",
     "jugcraft:sunline_milk_slab",
     "jugcraft:sunline_lagoon_slab",
-    "jugcraft:sunline_graphite_slab",
-    "jugcraft:tide_roof_slab",
-    "jugcraft:moon_chalk_slab",
-    "jugcraft:lunar_basalt_brick_slab",
-    "jugcraft:saltstone_slab"
+    "jugcraft:sunline_graphite_slab"
   ]
 }

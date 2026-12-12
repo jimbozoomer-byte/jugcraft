@@ -17,6 +17,25 @@ def extend(root, edge, evidence, items):
     def found(names, source, note):
         for n in names:
             evidence[j(n)].append(dict(kind='native_acquisition', source=java+source+'.java', note=note))
+    if j('orchid_nectar') in items:
+        found(['perfume_orchid_basket'], 'space/OrchidFlotilla', 'The nursery raft generates planted baskets.')
+        found(['marigold_lift_silk', 'plum_lift_silk'], 'space/OrchidFlotilla',
+              'Recover both colors of silk from the market canopies and lift envelopes.')
+        route('space/OrchidApothecary', [j('orchid_nectar')], ['nectar_harbor_light'], 'flotilla_trade')
+        route('space/OrchidBasket', [j('perfume_orchid_basket')], ['orchid_nectar', 'lantern_pollen'], 'pick_ripe_orchid')
+        found(['buoyant_fleece'], 'space/BalloonSheep', 'Shear adult balloon sheep on the shearing raft.')
+        evidence[j('venus_scoria')].append(dict(kind='worldgen_reference',
+            source='src/main/resources/data/jugcraft/worldgen/noise_settings/venus.json',
+            note='Violet scoria is the native terrain under the clouds.'))
+        for payment, product in [('orchid_nectar', 'cloudwillow_deck'), ('orchid_nectar', 'cloudwillow_wicker'),
+                                 ('orchid_nectar', 'orchid_greenhouse_pane'), ('lantern_pollen', 'orchid_greenhouse_glass')]:
+            route('space/OrchidApothecary', [j(payment)], [product], 'flotilla_trade')
+    if j('mica_fan') in items:
+        found(['mica_fan_bed'], 'space/DriftGlasshouse', 'Planted mineral beds occur in the harbor glasshouse.')
+        route('space/MineralBeds', [j('mica_fan_bed')], ['mica_fan'], 'harvest_ripe_fans')
+    if j('saffron_curd_braid') in items:
+        route('space/FreightCanteen', [j('freight_yard_stove'), j('moon_curd'), j('rift_saffron')],
+              ['saffron_curd_braid'], 'cook_curd_with_saffron')
     # A press needs an existing miniature as a template. Only the Workshop
     # encounter awards the first one. Enamel produces eight matching tiles.
     if j('meridian_impossible_clock') in items:

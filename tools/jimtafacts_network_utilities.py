@@ -34,5 +34,8 @@ def generate(source, assets, res, model, texture, dump, recipe):
     for definition in detector['variants'].values(): definition['model'] = model(definition['model'].split(':', 1)[1])
     dump(assets/'blockstates/jimta_light_detector.json', detector)
     dump(assets/'items/jimtafacts/ae2/crank_handle.json', {'model':{'type':'minecraft:model','model':model('block/crank_handle')}})
-    for name, parts in [('crank', ['minecraft:stick','minecraft:stick','minecraft:cobblestone']), ('light_detector',[ji('quartz_fixture'),'minecraft:redstone','minecraft:quartz']), ('crystal_resonance_generator',[ji('sky_stone_block'),ji('charged_certus_quartz_crystal'),ji('fluix_crystal'),'minecraft:copper_ingot'])]:
+    # Keep the crank distinct from the starter workshop's shapeless recipe.
+    recipe('crank', {'type': 'minecraft:crafting_shaped', 'pattern': ['SSC'],
+                     'key': {'S': 'minecraft:stick', 'C': 'minecraft:cobblestone'}, 'result': {'id': ji('crank')}})
+    for name, parts in [('light_detector',[ji('quartz_fixture'),'minecraft:redstone','minecraft:quartz']), ('crystal_resonance_generator',[ji('sky_stone_block'),ji('charged_certus_quartz_crystal'),ji('fluix_crystal'),'minecraft:copper_ingot'])]:
         recipe(name, {'type':'minecraft:crafting_shapeless','ingredients':parts,'result':{'id':ji(name)}})

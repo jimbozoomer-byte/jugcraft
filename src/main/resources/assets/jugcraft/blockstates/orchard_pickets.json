@@ -175,6 +175,41 @@
       "apply": {
         "model": "jugcraft:block/orchard_yard/orchard_pickets_true_true_true_true"
       }
+    },
+    {
+      "apply": {
+        "model": "jugcraft:block/diagonal/orchard_pickets"
+      },
+      "when": {
+        "north_east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jugcraft:block/diagonal/orchard_pickets",
+        "y": 90
+      },
+      "when": {
+        "south_east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jugcraft:block/diagonal/orchard_pickets",
+        "y": 180
+      },
+      "when": {
+        "south_west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jugcraft:block/diagonal/orchard_pickets",
+        "y": 270
+      },
+      "when": {
+        "north_west": "true"
+      }
     }
   ]
 }

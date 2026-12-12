@@ -1,8 +1,8 @@
 {
   "replace": false,
   "values": [
-    "jugcraft:jimta_spellbooks_wisewood_bookshelf",
-    "jugcraft:ribcage_bookcase",
+    "jugcraft:bell_willow_bookshelf",
+    "jugcraft:folio_books",
     "jugcraft:furnitureworks_acacia_bookshelf",
     "jugcraft:furnitureworks_acacia_bookshelf_cupboard",
     "jugcraft:furnitureworks_acacia_bookshelf_drawer",
@@ -99,9 +99,9 @@
     "jugcraft:furnitureworks_warped_bookshelf_cupboard",
     "jugcraft:furnitureworks_warped_bookshelf_drawer",
     "jugcraft:furnitureworks_warped_lower_bookshelf_drawer",
-    "jugcraft:folio_books",
-    "jugcraft:bell_willow_bookshelf",
+    "jugcraft:jimta_spellbooks_wisewood_bookshelf",
     "jugcraft:milkglass_pear_bookshelf",
+    "jugcraft:ribcage_bookcase",
     "jugcraft:rift_spire_bookshelf"
   ]
 }

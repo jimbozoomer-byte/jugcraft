@@ -1,22 +1,22 @@
 {
   "replace": false,
   "values": [
-    "jugcraft:flame_tree_leaves",
-    "jugcraft:osmanthus_leaves",
-    "jugcraft:wattle_leaves",
-    "jugcraft:gorse_leaves",
-    "jugcraft:tall_lavender",
-    "jugcraft:clover",
-    "jugcraft:hydrangea",
-    "jugcraft:snowpetals",
+    "jugcraft:asphodel",
     "jugcraft:black_rose",
+    "jugcraft:clover",
+    "jugcraft:cream_star",
+    "jugcraft:flame_tree_leaves",
     "jugcraft:foxglove",
     "jugcraft:funeral_lily",
-    "jugcraft:asphodel",
+    "jugcraft:gorse_leaves",
     "jugcraft:grave_moss",
+    "jugcraft:hydrangea",
+    "jugcraft:osmanthus_leaves",
     "jugcraft:pampas_grass",
+    "jugcraft:rift_saffron",
+    "jugcraft:snowpetals",
+    "jugcraft:tall_lavender",
     "jugcraft:tide_blossom",
-    "jugcraft:cream_star",
-    "jugcraft:rift_saffron"
+    "jugcraft:wattle_leaves"
   ]
 }

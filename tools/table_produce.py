@@ -405,3 +405,98 @@ table_catch.install(serve,COLORS,SIDES)
 table_seafood.install(serve,COLORS,SIDES)
 table_butcher.install(serve,COLORS,SIDES)
 table_bowls.install(serve,COLORS,SIDES)
+
+
+# Produce from the Moon, Mars, the Belt and the Venus sky farms. Each plate takes
+# its palette from the harvest sprite. Irregular skin, seeds and crumbs live in
+# the paint so that the cuts and stems can carry the silhouette.
+COLORS.update({
+    "moonpeel": "986080 c97887 ffb786 ffda9a", "moonleaf": "415170 61879a 86a8ac a5c6b9",
+    "starpip": "bc6462 eda980 fff1c6 fffff4", "fig": "732343 9e2752 e84569 ff7075",
+    "helix": "17403c 15564b 216f58 37875c", "sunfig": "7d2736 b54428 eb6926 ffd44b",
+    "enamel": "262049 353572 355898 2694ac", "amber": "b05625 e89e3a f8c362 fff3ad",
+    "date": "391934 672437 9d3830 ce792c", "root": "703c55 924d5b cc7f72 e49d82",
+    "shoot": "30434b 405758 748b78 97a288", "gill": "604964 805b79 b59baa cdb7bd",
+    "stipe": "433039 664545 945a43 bb834e", "orchid": "365e62 487c74 659680 bbd4a3",
+    "juice": "824052 cc6c3f f7af53 ffce73",
+})
+SIDES.update({
+    "moonpeel": ("22232212","22122221","11112111"), "fig": ("21232212","12121222","11011111"),
+    "sunfig": ("32223221","23222121","10111011"), "root": ("22122212","12110111","11101011"),
+    "amber": ("23232222","21222121"), "date": ("11011101","12221212"),
+    "gill": ("22322232","11212121"), "juice": ("32322232","22221222","12111211"),
+})
+
+
+def moon_pear():
+    return [
+        *oval("moonpeel", 4, 5, 10.5, 12, 1.5, 2.4, 1.3),
+        *oval("moonpeel", 3.5, 4.5, 11, 12.5, 2.4, 5.5, 1.5),
+        *oval("moonpeel", 4.5, 5.5, 10.5, 11.5, 5.5, 6.8),
+        *oval("moonpeel", 5.75, 6, 9.75, 10, 6.8, 8.4, .75),
+        b("stem", 7.5, 7, 8.25, 8, 8.4, 10),
+        b("moonleaf", 8.25, 6.5, 11.25, 8.5, 9, 9.4),
+        b("moonleaf", 11.25, 6.75, 12, 7.75, 9, 9.4),
+    ]
+
+
+def helix_fig():
+    # Two ridged halves with offset, curling sepals.
+    out = []
+    for x, z in ((3, 4.5), (8, 6)):
+        out += oval("fig", x, z, x+5, z+6, 1.5, 4.5, 1)
+        out += oval("fig", x+.5, z+.5, x+4.5, z+5.5, 4.5, 5.5, .75)
+        out += [b("helix", x+1, z+1, x+4, z+2, 5.5, 6),
+                b("helix", x+1, z+2, x+2, z+4, 5.5, 6.4)]
+    return out
+
+
+def glass_fig():
+    return [
+        *oval("enamel", 4, 4, 12, 12, 1.5, 2.75, 1.5),
+        *oval("sunfig", 4, 4, 12, 12, 2.75, 4.25, 1.5),
+        *oval("amber", 5, 5, 11, 11, 4.25, 4.65, 1),
+        *oval("sunfig", 6, 6, 10, 10, 4.65, 5, 1),
+    ]
+
+
+def date_square():
+    return [b("amber", 4, 4, 12, 12, 1.5, 2.4), b("date", 4, 4, 12, 12, 2.4, 3.75),
+            b("amber", 4, 4, 12, 12, 3.75, 4.75), b("amber", 9, 3, 10.5, 4, 1.5, 1.9),
+            b("amber", 5, 12, 6, 13, 1.5, 2)]
+
+
+def tether_root():
+    return [
+        *oval("root", 6, 5, 12, 11, 1.5, 5.25, 1),
+        b("root", 4, 7, 6, 10, 1.5, 3.75), b("root", 2.5, 8, 4, 9.5, 1.5, 2.5),
+        b("shoot", 11, 6, 12, 8, 5.25, 6.5), b("shoot", 12, 4.5, 13, 7, 6, 7),
+        b("shoot", 10, 4, 12, 6, 6.5, 7.5),
+    ]
+
+
+def mica_fan():
+    return [
+        b("stipe", 6, 7, 10, 12, 1.5, 3), b("stipe", 5, 6, 11, 9, 3, 3.75),
+        b("gill", 4, 4, 12, 9, 3.75, 4.75), b("gill", 5, 3, 11, 4, 3.75, 4.75),
+        b("gill", 2.75, 5, 4, 8, 3.75, 4.75), b("gill", 12, 5, 13.25, 8, 3.75, 4.75),
+        b("gill", 6, 9, 10, 10, 3.75, 4.75),
+    ]
+
+
+def orchid_nectar():
+    return [
+        *oval("orchid", 5, 5, 11, 11, 0, .75), *oval("juice", 5, 5, 11, 11, .75, 5.25),
+        *oval("orchid", 5, 5, 11, 11, 5.25, 6), *oval("orchid", 6, 6, 10, 10, 6, 7.75, .75),
+        b("cork", 6.75, 6.75, 9.25, 9.25, 7.75, 8.75), b("juice", 7, 4.75, 9, 5, 5, 6.5),
+        b("starpip", 6, 4.9, 6.75, 5, 3, 4.75),
+    ]
+
+
+serve("jugcraft:moon_pear", moon_pear, "wood_plate", patterns={"moonpeel": ("222122","232222","222223","212222")})
+serve("jugcraft:helix_fig", helix_fig, patterns={"fig": ("122221","212212","232232","212212")})
+serve("jugcraft:glass_fig", glass_fig, patterns={"sunfig": ("2322","3123","2312","3223")})
+serve("jugcraft:glazier_date_square", date_square, "wood_plate", patterns={"amber": ("223121","322232","212322","223223")})
+serve("jugcraft:tether_root", tether_root, patterns={"root": ("122212","212221","222132","232212")})
+serve("jugcraft:mica_fan", mica_fan, "wood_plate", patterns={"gill": ("32123212","23122312","12321232","11231231")})
+serve("jugcraft:orchid_nectar", orchid_nectar, "stand")

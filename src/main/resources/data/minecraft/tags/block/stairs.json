@@ -226,6 +226,10 @@
     "jugcraft:chocolate_shop_milk_stairs",
     "jugcraft:chocolate_shop_dark_stairs",
     "jugcraft:chocolate_shop_white_stairs",
+    "jugcraft:tide_roof_stairs",
+    "jugcraft:moon_chalk_stairs",
+    "jugcraft:lunar_basalt_brick_stairs",
+    "jugcraft:saltstone_stairs",
     {
       "id": "jugcraft:cottage_cranberry_stairs",
       "required": false
@@ -263,10 +267,6 @@
     "jugcraft:starfall_basalt_stairs",
     "jugcraft:starfall_ashlar_stairs",
     "jugcraft:starfall_ivory_stairs",
-    "jugcraft:starfall_peacock_stairs",
-    "jugcraft:tide_roof_stairs",
-    "jugcraft:moon_chalk_stairs",
-    "jugcraft:lunar_basalt_brick_stairs",
-    "jugcraft:saltstone_stairs"
+    "jugcraft:starfall_peacock_stairs"
   ]
 }

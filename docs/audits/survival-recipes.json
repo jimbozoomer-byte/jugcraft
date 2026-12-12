@@ -172,13 +172,11 @@
     "Reachability is qualitative; energy, quantities, research and encounter difficulty require playtesting."
   ],
   "summary": {
-    "chain_with_acquisition_evidence": 4849,
+    "chain_with_acquisition_evidence": 4875,
     "loot_only": 518,
-    "recipe_chain_reachable": 11406,
-    "natural_or_interaction_source": 791,
-    "intentional_noncraftable": 441,
-    "no_documented_route": 23,
-    "recipe_chain_needs_review": 9
+    "recipe_chain_reachable": 11407,
+    "natural_or_interaction_source": 796,
+    "intentional_noncraftable": 441
   },
   "recipe_types": {
     "minecraft:crafting_shaped": 8495,
@@ -292,14 +290,6 @@
       "type": "jugcraft:beast_mimicream_repair"
     },
     {
-      "source": "src/main/resources/data/jugcraft/recipe/burgundy_brigadier.json",
-      "type": "minecraft:crafting_transmute"
-    },
-    {
-      "source": "src/main/resources/data/jugcraft/recipe/duneshade_shotgun.json",
-      "type": "minecraft:crafting_transmute"
-    },
-    {
       "source": "src/main/resources/data/jugcraft/recipe/forbidden/apply_aquatic_modifier.json",
       "type": "jugcraft:arcane_modifier"
     },
@@ -326,10 +316,6 @@
     {
       "source": "src/main/resources/data/jugcraft/recipe/forbidden/aureal_bottle.json",
       "type": "jugcraft:arcane_aureal_bottle"
-    },
-    {
-      "source": "src/main/resources/data/jugcraft/recipe/graphite_survey_rifle.json",
-      "type": "minecraft:crafting_transmute"
     },
     {
       "source": "src/main/resources/data/jugcraft/recipe/gun_attachment.json",
@@ -416,40 +402,12 @@
       "type": "jugcraft:key_copying"
     },
     {
-      "source": "src/main/resources/data/jugcraft/recipe/midnight_field_rifle.json",
-      "type": "minecraft:crafting_transmute"
-    },
-    {
-      "source": "src/main/resources/data/jugcraft/recipe/mirrorback_revolver.json",
-      "type": "minecraft:crafting_transmute"
-    },
-    {
       "source": "src/main/resources/data/jugcraft/recipe/newest/aquatic/fish_fillet.json",
       "type": "jugcraft:aquatic_fillet"
     },
     {
       "source": "src/main/resources/data/jugcraft/recipe/newest/factoryworks/mason_table_old.json",
       "type": "chipped:mason_table"
-    },
-    {
-      "source": "src/main/resources/data/jugcraft/recipe/satinwood_revolver.json",
-      "type": "minecraft:crafting_transmute"
-    },
-    {
-      "source": "src/main/resources/data/jugcraft/recipe/silver_charcoal_field_rifle.json",
-      "type": "minecraft:crafting_transmute"
-    },
-    {
-      "source": "src/main/resources/data/jugcraft/recipe/silvercrest_revolver.json",
-      "type": "minecraft:crafting_transmute"
-    },
-    {
-      "source": "src/main/resources/data/jugcraft/recipe/smoke_ash_field_rifle.json",
-      "type": "minecraft:crafting_transmute"
-    },
-    {
-      "source": "src/main/resources/data/jugcraft/recipe/striped_walnut_field_rifle.json",
-      "type": "minecraft:crafting_transmute"
     },
     {
       "source": "src/main/resources/data/jugcraft/recipe/supps_antique_book.json",
@@ -16589,19 +16547,27 @@
     },
     {
       "item": "jugcraft:buoyant_fleece",
-      "status": "no_documented_route",
+      "status": "natural_or_interaction_source",
       "reason": "",
       "route_count": 0,
       "routes": [],
-      "evidence": [],
+      "evidence": [
+        {
+          "kind": "native_acquisition",
+          "source": "src/main/java/io/github/jimbozoomer/jugcraft/space/BalloonSheep.java",
+          "note": "Shear adult balloon sheep on the shearing raft."
+        }
+      ],
       "blocked_by": []
     },
     {
       "item": "jugcraft:burgundy_brigadier",
-      "status": "no_documented_route",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
-      "route_count": 0,
-      "routes": [],
+      "route_count": 1,
+      "routes": [
+        "src/main/resources/data/jugcraft/recipe/burgundy_brigadier.json"
+      ],
       "evidence": [],
       "blocked_by": []
     },
@@ -47330,61 +47296,56 @@
     },
     {
       "item": "jugcraft:cloudwillow_deck",
-      "status": "no_documented_route",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
-      "route_count": 0,
-      "routes": [],
+      "route_count": 1,
+      "routes": [
+        "src/main/java/io/github/jimbozoomer/jugcraft/space/OrchidApothecary.java"
+      ],
       "evidence": [],
       "blocked_by": []
     },
     {
       "item": "jugcraft:cloudwillow_hurdle",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/cloudwillow_hurdle.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:cloudwillow_deck",
-        "jugcraft:cloudwillow_wicker"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:cloudwillow_rail",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/cloudwillow_rail.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:cloudwillow_deck",
-        "jugcraft:cloudwillow_wicker"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:cloudwillow_riggers_bench",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/cloudwillow_riggers_bench.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:cloudwillow_deck",
-        "jugcraft:cloudwillow_wicker"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:cloudwillow_wicker",
-      "status": "no_documented_route",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
-      "route_count": 0,
-      "routes": [],
+      "route_count": 1,
+      "routes": [
+        "src/main/java/io/github/jimbozoomer/jugcraft/space/OrchidApothecary.java"
+      ],
       "evidence": [],
       "blocked_by": []
     },
@@ -63749,10 +63710,12 @@
     },
     {
       "item": "jugcraft:duneshade_shotgun",
-      "status": "no_documented_route",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
-      "route_count": 0,
-      "routes": [],
+      "route_count": 1,
+      "routes": [
+        "src/main/resources/data/jugcraft/recipe/duneshade_shotgun.json"
+      ],
       "evidence": [],
       "blocked_by": []
     },
@@ -72207,17 +72170,14 @@
     },
     {
       "item": "jugcraft:floating_fleece_cushion",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/floating_fleece_cushion.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:buoyant_fleece",
-        "jugcraft:cloudwillow_wicker"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:floating_oak_shelf",
@@ -87167,10 +87127,12 @@
     },
     {
       "item": "jugcraft:graphite_survey_rifle",
-      "status": "no_documented_route",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
-      "route_count": 0,
-      "routes": [],
+      "route_count": 1,
+      "routes": [
+        "src/main/resources/data/jugcraft/recipe/graphite_survey_rifle.json"
+      ],
       "evidence": [],
       "blocked_by": []
     },
@@ -144998,10 +144960,12 @@
     },
     {
       "item": "jugcraft:lantern_pollen",
-      "status": "no_documented_route",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
-      "route_count": 0,
-      "routes": [],
+      "route_count": 1,
+      "routes": [
+        "src/main/java/io/github/jimbozoomer/jugcraft/space/OrchidBasket.java"
+      ],
       "evidence": [],
       "blocked_by": []
     },
@@ -149240,11 +149204,17 @@
     },
     {
       "item": "jugcraft:marigold_lift_silk",
-      "status": "no_documented_route",
+      "status": "natural_or_interaction_source",
       "reason": "",
       "route_count": 0,
       "routes": [],
-      "evidence": [],
+      "evidence": [
+        {
+          "kind": "native_acquisition",
+          "source": "src/main/java/io/github/jimbozoomer/jugcraft/space/OrchidFlotilla.java",
+          "note": "Recover both colors of silk from the market canopies and lift envelopes."
+        }
+      ],
       "blocked_by": []
     },
     {
@@ -151829,10 +151799,12 @@
     },
     {
       "item": "jugcraft:mica_fan",
-      "status": "no_documented_route",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
-      "route_count": 0,
-      "routes": [],
+      "route_count": 1,
+      "routes": [
+        "src/main/java/io/github/jimbozoomer/jugcraft/space/MineralBeds.java"
+      ],
       "evidence": [],
       "blocked_by": []
     },
@@ -151844,21 +151816,25 @@
       "routes": [
         "src/main/resources/data/jugcraft/recipe/mica_fan_bed.json"
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "kind": "native_acquisition",
+          "source": "src/main/java/io/github/jimbozoomer/jugcraft/space/DriftGlasshouse.java",
+          "note": "Planted mineral beds occur in the harbor glasshouse."
+        }
+      ],
       "blocked_by": []
     },
     {
       "item": "jugcraft:mica_fan_griddle",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/mica_fan_griddle.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:mica_fan"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:microchip",
@@ -151896,10 +151872,12 @@
     },
     {
       "item": "jugcraft:midnight_field_rifle",
-      "status": "no_documented_route",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
-      "route_count": 0,
-      "routes": [],
+      "route_count": 1,
+      "routes": [
+        "src/main/resources/data/jugcraft/recipe/midnight_field_rifle.json"
+      ],
       "evidence": [],
       "blocked_by": []
     },
@@ -154077,10 +154055,12 @@
     },
     {
       "item": "jugcraft:mirrorback_revolver",
-      "status": "no_documented_route",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
-      "route_count": 0,
-      "routes": [],
+      "route_count": 1,
+      "routes": [
+        "src/main/resources/data/jugcraft/recipe/mirrorback_revolver.json"
+      ],
       "evidence": [],
       "blocked_by": []
     },
@@ -155431,10 +155411,12 @@
     },
     {
       "item": "jugcraft:nectar_harbor_light",
-      "status": "no_documented_route",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
-      "route_count": 0,
-      "routes": [],
+      "route_count": 1,
+      "routes": [
+        "src/main/java/io/github/jimbozoomer/jugcraft/space/OrchidApothecary.java"
+      ],
       "evidence": [],
       "blocked_by": []
     },
@@ -166899,79 +166881,70 @@
     },
     {
       "item": "jugcraft:orchid_greenhouse_glass",
-      "status": "no_documented_route",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
-      "route_count": 0,
-      "routes": [],
+      "route_count": 1,
+      "routes": [
+        "src/main/java/io/github/jimbozoomer/jugcraft/space/OrchidApothecary.java"
+      ],
       "evidence": [],
       "blocked_by": []
     },
     {
       "item": "jugcraft:orchid_greenhouse_pane",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
-      "route_count": 1,
+      "route_count": 2,
       "routes": [
-        "src/main/resources/data/jugcraft/recipe/orchid_greenhouse_pane.json"
+        "src/main/resources/data/jugcraft/recipe/orchid_greenhouse_pane.json",
+        "src/main/java/io/github/jimbozoomer/jugcraft/space/OrchidApothecary.java"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:orchid_greenhouse_glass"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:orchid_market_canvas",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/orchid_market_canvas.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:buoyant_fleece",
-        "jugcraft:lantern_pollen"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:orchid_nectar",
-      "status": "no_documented_route",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
-      "route_count": 0,
-      "routes": [],
+      "route_count": 1,
+      "routes": [
+        "src/main/java/io/github/jimbozoomer/jugcraft/space/OrchidBasket.java"
+      ],
       "evidence": [],
       "blocked_by": []
     },
     {
       "item": "jugcraft:orchid_perfumer_counter",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/orchid_perfumer_counter.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:cloudwillow_deck",
-        "jugcraft:cloudwillow_wicker",
-        "jugcraft:orchid_greenhouse_glass",
-        "jugcraft:orchid_nectar"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:orchid_trade_balloon",
-      "status": "recipe_chain_needs_review",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
       "route_count": 1,
       "routes": [
         "src/main/resources/data/jugcraft/recipe/orchid_trade_balloon.json"
       ],
       "evidence": [],
-      "blocked_by": [
-        "jugcraft:buoyant_fleece",
-        "jugcraft:cloudwillow_wicker",
-        "jugcraft:lantern_pollen"
-      ]
+      "blocked_by": []
     },
     {
       "item": "jugcraft:ore_drill",
@@ -173649,11 +173622,17 @@
     },
     {
       "item": "jugcraft:perfume_orchid_basket",
-      "status": "no_documented_route",
+      "status": "natural_or_interaction_source",
       "reason": "",
       "route_count": 0,
       "routes": [],
-      "evidence": [],
+      "evidence": [
+        {
+          "kind": "native_acquisition",
+          "source": "src/main/java/io/github/jimbozoomer/jugcraft/space/OrchidFlotilla.java",
+          "note": "The nursery raft generates planted baskets."
+        }
+      ],
       "blocked_by": []
     },
     {
@@ -174814,11 +174793,17 @@
     },
     {
       "item": "jugcraft:plum_lift_silk",
-      "status": "no_documented_route",
+      "status": "natural_or_interaction_source",
       "reason": "",
       "route_count": 0,
       "routes": [],
-      "evidence": [],
+      "evidence": [
+        {
+          "kind": "native_acquisition",
+          "source": "src/main/java/io/github/jimbozoomer/jugcraft/space/OrchidFlotilla.java",
+          "note": "Recover both colors of silk from the market canopies and lift envelopes."
+        }
+      ],
       "blocked_by": []
     },
     {
@@ -187657,10 +187642,12 @@
     },
     {
       "item": "jugcraft:saffron_curd_braid",
-      "status": "no_documented_route",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
-      "route_count": 0,
-      "routes": [],
+      "route_count": 1,
+      "routes": [
+        "src/main/java/io/github/jimbozoomer/jugcraft/space/FreightCanteen.java"
+      ],
       "evidence": [],
       "blocked_by": []
     },
@@ -188284,10 +188271,12 @@
     },
     {
       "item": "jugcraft:satinwood_revolver",
-      "status": "no_documented_route",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
-      "route_count": 0,
-      "routes": [],
+      "route_count": 1,
+      "routes": [
+        "src/main/resources/data/jugcraft/recipe/satinwood_revolver.json"
+      ],
       "evidence": [],
       "blocked_by": []
     },
@@ -189673,10 +189662,12 @@
     },
     {
       "item": "jugcraft:silver_charcoal_field_rifle",
-      "status": "no_documented_route",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
-      "route_count": 0,
-      "routes": [],
+      "route_count": 1,
+      "routes": [
+        "src/main/resources/data/jugcraft/recipe/silver_charcoal_field_rifle.json"
+      ],
       "evidence": [],
       "blocked_by": []
     },
@@ -189854,10 +189845,12 @@
     },
     {
       "item": "jugcraft:silvercrest_revolver",
-      "status": "no_documented_route",
+      "status": "recipe_chain_reachable",
       "reason": "",
-      "route_count": 0,
-      "routes": [],
+      "route_count": 1,
+      "routes": [
+        "src/main/resources/data/jugcraft/recipe/silvercrest_revolver.json"
+      ],
       "evidence": [],
       "blocked_by": []
     },
@@ -191249,10 +191242,12 @@
     },
     {
       "item": "jugcraft:smoke_ash_field_rifle",
-      "status": "no_documented_route",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
-      "route_count": 0,
-      "routes": [],
+      "route_count": 1,
+      "routes": [
+        "src/main/resources/data/jugcraft/recipe/smoke_ash_field_rifle.json"
+      ],
       "evidence": [],
       "blocked_by": []
     },
@@ -205231,10 +205226,12 @@
     },
     {
       "item": "jugcraft:striped_walnut_field_rifle",
-      "status": "no_documented_route",
+      "status": "chain_with_acquisition_evidence",
       "reason": "",
-      "route_count": 0,
-      "routes": [],
+      "route_count": 1,
+      "routes": [
+        "src/main/resources/data/jugcraft/recipe/striped_walnut_field_rifle.json"
+      ],
       "evidence": [],
       "blocked_by": []
     },
@@ -217639,11 +217636,17 @@
     },
     {
       "item": "jugcraft:venus_scoria",
-      "status": "no_documented_route",
+      "status": "natural_or_interaction_source",
       "reason": "",
       "route_count": 0,
       "routes": [],
-      "evidence": [],
+      "evidence": [
+        {
+          "kind": "worldgen_reference",
+          "source": "src/main/resources/data/jugcraft/worldgen/noise_settings/venus.json",
+          "note": "Violet scoria is the native terrain under the clouds."
+        }
+      ],
       "blocked_by": []
     },
     {
@@ -254326,6 +254329,21 @@
       ],
       "outputs": [
         "jugcraft:supps_bunting_yellow"
+      ]
+    },
+    {
+      "source": "src/main/resources/data/jugcraft/recipe/burgundy_brigadier.json",
+      "type": "minecraft:crafting_transmute",
+      "inputs": [
+        [
+          "jugcraft:warden_pistol"
+        ],
+        [
+          "minecraft:red_dye"
+        ]
+      ],
+      "outputs": [
+        "jugcraft:burgundy_brigadier"
       ]
     },
     {
@@ -322752,6 +322770,21 @@
       ]
     },
     {
+      "source": "src/main/resources/data/jugcraft/recipe/duneshade_shotgun.json",
+      "type": "minecraft:crafting_transmute",
+      "inputs": [
+        [
+          "jugcraft:impetus_shotgun"
+        ],
+        [
+          "minecraft:yellow_dye"
+        ]
+      ],
+      "outputs": [
+        "jugcraft:duneshade_shotgun"
+      ]
+    },
+    {
       "source": "src/main/resources/data/jugcraft/recipe/dusk_selenite_lantern.json",
       "type": "minecraft:crafting_shaped",
       "inputs": [
@@ -346088,6 +346121,21 @@
       ],
       "outputs": [
         "jugcraft:graphene_lattice_stairs"
+      ]
+    },
+    {
+      "source": "src/main/resources/data/jugcraft/recipe/graphite_survey_rifle.json",
+      "type": "minecraft:crafting_transmute",
+      "inputs": [
+        [
+          "jugcraft:longhorn_rifle"
+        ],
+        [
+          "minecraft:black_dye"
+        ]
+      ],
+      "outputs": [
+        "jugcraft:graphite_survey_rifle"
       ]
     },
     {
@@ -463145,6 +463193,24 @@
       ]
     },
     {
+      "source": "src/main/resources/data/jugcraft/recipe/midnight_field_rifle.json",
+      "type": "minecraft:crafting_transmute",
+      "inputs": [
+        [
+          "jugcraft:drover_rifle",
+          "jugcraft:silver_charcoal_field_rifle",
+          "jugcraft:smoke_ash_field_rifle",
+          "jugcraft:striped_walnut_field_rifle"
+        ],
+        [
+          "minecraft:black_dye"
+        ]
+      ],
+      "outputs": [
+        "jugcraft:midnight_field_rifle"
+      ]
+    },
+    {
       "source": "src/main/resources/data/jugcraft/recipe/milk_bottle.json",
       "type": "minecraft:crafting_shapeless",
       "inputs": [
@@ -467599,6 +467665,21 @@
       ],
       "outputs": [
         "jugcraft:mirror_inscription"
+      ]
+    },
+    {
+      "source": "src/main/resources/data/jugcraft/recipe/mirrorback_revolver.json",
+      "type": "minecraft:crafting_transmute",
+      "inputs": [
+        [
+          "jugcraft:sapper_revolver"
+        ],
+        [
+          "minecraft:white_dye"
+        ]
+      ],
+      "outputs": [
+        "jugcraft:mirrorback_revolver"
       ]
     },
     {
@@ -689201,6 +689282,21 @@
       ]
     },
     {
+      "source": "src/main/resources/data/jugcraft/recipe/satinwood_revolver.json",
+      "type": "minecraft:crafting_transmute",
+      "inputs": [
+        [
+          "jugcraft:marshal_revolver"
+        ],
+        [
+          "minecraft:brown_dye"
+        ]
+      ],
+      "outputs": [
+        "jugcraft:satinwood_revolver"
+      ]
+    },
+    {
       "source": "src/main/resources/data/jugcraft/recipe/sauerkraut.json",
       "type": "minecraft:crafting_shapeless",
       "inputs": [
@@ -693016,6 +693112,24 @@
       ]
     },
     {
+      "source": "src/main/resources/data/jugcraft/recipe/silver_charcoal_field_rifle.json",
+      "type": "minecraft:crafting_transmute",
+      "inputs": [
+        [
+          "jugcraft:drover_rifle",
+          "jugcraft:midnight_field_rifle",
+          "jugcraft:smoke_ash_field_rifle",
+          "jugcraft:striped_walnut_field_rifle"
+        ],
+        [
+          "minecraft:gray_dye"
+        ]
+      ],
+      "outputs": [
+        "jugcraft:silver_charcoal_field_rifle"
+      ]
+    },
+    {
       "source": "src/main/resources/data/jugcraft/recipe/silver_clover_bed.json",
       "type": "minecraft:crafting_shaped",
       "inputs": [
@@ -693264,6 +693378,21 @@
       ],
       "outputs": [
         "jugcraft:silverbee_hive"
+      ]
+    },
+    {
+      "source": "src/main/resources/data/jugcraft/recipe/silvercrest_revolver.json",
+      "type": "minecraft:crafting_transmute",
+      "inputs": [
+        [
+          "jugcraft:goshawk_revolver"
+        ],
+        [
+          "minecraft:light_gray_dye"
+        ]
+      ],
+      "outputs": [
+        "jugcraft:silvercrest_revolver"
       ]
     },
     {
@@ -694557,6 +694686,24 @@
       ],
       "outputs": [
         "jugcraft:small_turbine_generator"
+      ]
+    },
+    {
+      "source": "src/main/resources/data/jugcraft/recipe/smoke_ash_field_rifle.json",
+      "type": "minecraft:crafting_transmute",
+      "inputs": [
+        [
+          "jugcraft:drover_rifle",
+          "jugcraft:midnight_field_rifle",
+          "jugcraft:silver_charcoal_field_rifle",
+          "jugcraft:striped_walnut_field_rifle"
+        ],
+        [
+          "minecraft:light_gray_dye"
+        ]
+      ],
+      "outputs": [
+        "jugcraft:smoke_ash_field_rifle"
       ]
     },
     {
@@ -707365,6 +707512,24 @@
       ],
       "outputs": [
         "jugcraft:striped_sweater"
+      ]
+    },
+    {
+      "source": "src/main/resources/data/jugcraft/recipe/striped_walnut_field_rifle.json",
+      "type": "minecraft:crafting_transmute",
+      "inputs": [
+        [
+          "jugcraft:drover_rifle",
+          "jugcraft:midnight_field_rifle",
+          "jugcraft:silver_charcoal_field_rifle",
+          "jugcraft:smoke_ash_field_rifle"
+        ],
+        [
+          "minecraft:brown_dye"
+        ]
+      ],
+      "outputs": [
+        "jugcraft:striped_walnut_field_rifle"
       ]
     },
     {
@@ -932951,30 +933116,6 @@
         ]
       ],
       "outputs": [
-        "jugcraft:salt_water_taffy"
-      ]
-    },
-    {
-      "source": "tools/agriculture.py:CANDY/syrup",
-      "type": "candy_temperature",
-      "inputs": [
-        [
-          "jugcraft:candy_kettle"
-        ],
-        [
-          "jugcraft:candy_tray"
-        ],
-        [
-          "minecraft:sugar"
-        ],
-        [
-          "minecraft:water_bucket"
-        ],
-        [
-          "minecraft:campfire"
-        ]
-      ],
-      "outputs": [
         "jugcraft:caramel"
       ]
     },
@@ -932999,7 +933140,7 @@
         ]
       ],
       "outputs": [
-        "jugcraft:rock_candy"
+        "jugcraft:salt_water_taffy"
       ]
     },
     {
@@ -933047,6 +933188,30 @@
         ]
       ],
       "outputs": [
+        "jugcraft:hard_candy"
+      ]
+    },
+    {
+      "source": "tools/agriculture.py:CANDY/syrup",
+      "type": "candy_temperature",
+      "inputs": [
+        [
+          "jugcraft:candy_kettle"
+        ],
+        [
+          "jugcraft:candy_tray"
+        ],
+        [
+          "minecraft:sugar"
+        ],
+        [
+          "minecraft:water_bucket"
+        ],
+        [
+          "minecraft:campfire"
+        ]
+      ],
+      "outputs": [
         "jugcraft:burnt_sugar"
       ]
     },
@@ -933071,7 +933236,34 @@
         ]
       ],
       "outputs": [
-        "jugcraft:hard_candy"
+        "jugcraft:rock_candy"
+      ]
+    },
+    {
+      "source": "tools/agriculture.py:CANDY/cream",
+      "type": "candy_temperature",
+      "inputs": [
+        [
+          "jugcraft:candy_kettle"
+        ],
+        [
+          "jugcraft:candy_tray"
+        ],
+        [
+          "minecraft:sugar"
+        ],
+        [
+          "minecraft:water_bucket"
+        ],
+        [
+          "minecraft:campfire"
+        ],
+        [
+          "minecraft:milk_bucket"
+        ]
+      ],
+      "outputs": [
+        "jugcraft:burnt_sugar"
       ]
     },
     {
@@ -933125,7 +933317,7 @@
         ]
       ],
       "outputs": [
-        "jugcraft:burnt_sugar"
+        "jugcraft:fudge"
       ]
     },
     {
@@ -933153,33 +933345,6 @@
       ],
       "outputs": [
         "jugcraft:cream_caramel"
-      ]
-    },
-    {
-      "source": "tools/agriculture.py:CANDY/cream",
-      "type": "candy_temperature",
-      "inputs": [
-        [
-          "jugcraft:candy_kettle"
-        ],
-        [
-          "jugcraft:candy_tray"
-        ],
-        [
-          "minecraft:sugar"
-        ],
-        [
-          "minecraft:water_bucket"
-        ],
-        [
-          "minecraft:campfire"
-        ],
-        [
-          "minecraft:milk_bucket"
-        ]
-      ],
-      "outputs": [
-        "jugcraft:fudge"
       ]
     },
     {
@@ -976512,6 +976677,109 @@
       ],
       "outputs": [
         "jugcraft:forbidden_rune_block"
+      ]
+    },
+    {
+      "source": "src/main/java/io/github/jimbozoomer/jugcraft/space/OrchidApothecary.java",
+      "type": "flotilla_trade",
+      "inputs": [
+        [
+          "jugcraft:orchid_nectar"
+        ]
+      ],
+      "outputs": [
+        "jugcraft:nectar_harbor_light"
+      ]
+    },
+    {
+      "source": "src/main/java/io/github/jimbozoomer/jugcraft/space/OrchidBasket.java",
+      "type": "pick_ripe_orchid",
+      "inputs": [
+        [
+          "jugcraft:perfume_orchid_basket"
+        ]
+      ],
+      "outputs": [
+        "jugcraft:lantern_pollen",
+        "jugcraft:orchid_nectar"
+      ]
+    },
+    {
+      "source": "src/main/java/io/github/jimbozoomer/jugcraft/space/OrchidApothecary.java",
+      "type": "flotilla_trade",
+      "inputs": [
+        [
+          "jugcraft:orchid_nectar"
+        ]
+      ],
+      "outputs": [
+        "jugcraft:cloudwillow_deck"
+      ]
+    },
+    {
+      "source": "src/main/java/io/github/jimbozoomer/jugcraft/space/OrchidApothecary.java",
+      "type": "flotilla_trade",
+      "inputs": [
+        [
+          "jugcraft:orchid_nectar"
+        ]
+      ],
+      "outputs": [
+        "jugcraft:cloudwillow_wicker"
+      ]
+    },
+    {
+      "source": "src/main/java/io/github/jimbozoomer/jugcraft/space/OrchidApothecary.java",
+      "type": "flotilla_trade",
+      "inputs": [
+        [
+          "jugcraft:orchid_nectar"
+        ]
+      ],
+      "outputs": [
+        "jugcraft:orchid_greenhouse_pane"
+      ]
+    },
+    {
+      "source": "src/main/java/io/github/jimbozoomer/jugcraft/space/OrchidApothecary.java",
+      "type": "flotilla_trade",
+      "inputs": [
+        [
+          "jugcraft:lantern_pollen"
+        ]
+      ],
+      "outputs": [
+        "jugcraft:orchid_greenhouse_glass"
+      ]
+    },
+    {
+      "source": "src/main/java/io/github/jimbozoomer/jugcraft/space/MineralBeds.java",
+      "type": "harvest_ripe_fans",
+      "inputs": [
+        [
+          "jugcraft:mica_fan_bed"
+        ]
+      ],
+      "outputs": [
+        "jugcraft:mica_fan"
+      ]
+    },
+    {
+      "source": "src/main/java/io/github/jimbozoomer/jugcraft/space/FreightCanteen.java",
+      "type": "cook_curd_with_saffron",
+      "inputs": [
+        [
+          "jugcraft:freight_yard_stove"
+        ],
+        [
+          "jugcraft:moon_curd"
+        ],
+        [
+          "jugcraft:rift_saffron"
+        ]
+      ],
+      "outputs": [
+        "jugcraft:saffron_curd_braid"
       ]
     },
     {

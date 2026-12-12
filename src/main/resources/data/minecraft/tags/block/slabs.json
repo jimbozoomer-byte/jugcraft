@@ -227,6 +227,10 @@
     "jugcraft:chocolate_shop_milk_slab",
     "jugcraft:chocolate_shop_dark_slab",
     "jugcraft:chocolate_shop_white_slab",
+    "jugcraft:tide_roof_slab",
+    "jugcraft:moon_chalk_slab",
+    "jugcraft:lunar_basalt_brick_slab",
+    "jugcraft:saltstone_slab",
     {
       "id": "jugcraft:cottage_cranberry_slab",
       "required": false
@@ -264,10 +268,6 @@
     "jugcraft:starfall_basalt_slab",
     "jugcraft:starfall_ashlar_slab",
     "jugcraft:starfall_ivory_slab",
-    "jugcraft:starfall_peacock_slab",
-    "jugcraft:tide_roof_slab",
-    "jugcraft:moon_chalk_slab",
-    "jugcraft:lunar_basalt_brick_slab",
-    "jugcraft:saltstone_slab"
+    "jugcraft:starfall_peacock_slab"
   ]
 }

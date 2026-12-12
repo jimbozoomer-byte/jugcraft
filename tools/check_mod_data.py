@@ -246,6 +246,11 @@ def texture(ref):
             return  # Supplied rectangular face atlases retain their original pixels and mapped UVs.
         if not animated and ref == "jugcraft:menagerie/rotten/block/treasure_chest" and img.size == (48, 32):
             return  # Supplied chest atlas; its original block-model UVs are normalized to 0..16.
+        if ref in wayfarer_registry.MODEL_SHEETS:
+            expected = wayfarer_registry.MODEL_SHEETS[ref]
+            if animated or img.size != expected:
+                err(f"Model sheet {ref} must be static with dimensions {expected}, got {img.size}")
+            return
         if not animated and ref.startswith("jugcraft:crafted/") and all(0 < v <= 1024 for v in img.size): return  # Authored rectangular trophy skins retain their supplied UV dimensions.
         if not animated and ref.startswith(("jugcraft:household/", "jugcraft:menagerie/")) and all(v > 0 and v <= 1024 and v & (v-1) == 0 for v in img.size):
             return  # supplied model atlases use rectangular UV sheets

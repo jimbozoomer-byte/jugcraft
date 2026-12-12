@@ -36,6 +36,15 @@ def furnishing_recipe(name,recipe):
     save(D/'recipe'/(name+'.json'),recipe)
 
 def save(p,obj,compact=False):
+    # Item scaling and cutting a model into cells can bring painted faces
+    # together. Finish the exported copy after both transforms.
+    if 'models' in p.parts and isinstance(obj, dict) and obj.get('elements'):
+        import model_writer
+        obj = dict(obj, elements=list(obj['elements']))
+        if p.stem.startswith(('den_drapes', 'den_landscape', 'den_print', 'snowy_pet_sign')):
+            model_writer.finish_closed(obj['elements'])
+        else:
+            model_writer.finish_elements(obj['elements'])
     p.parent.mkdir(parents=True,exist_ok=True)
     p.write_text(json.dumps(obj,ensure_ascii=False,indent=None if compact else 2,
                  separators=(',',':') if compact else None)+'\n',encoding='utf8',newline='\n')

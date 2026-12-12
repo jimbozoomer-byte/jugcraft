@@ -136,7 +136,7 @@ public final class WayfarerReview implements FabricClientGameTest {
                     clickPacking(ctx,237,173);
                     ctx.runOnClient(mc->{
                         String sheet=mc.gui.screen().getNarrationMessage().getString();
-                        check(sheet.contains("/27") && sheet.contains("108 clay balls") && !sheet.contains("packing.field_tip."),
+                        check(sheet.contains("Clay Ball 0/108") && sheet.contains("108 clay balls for 27 brick blocks") && !sheet.contains("packing.field_tip."),
                                 "Second gathering sheet "+sheet);
                     });
                     ctx.takeScreenshot("gather_blocks");

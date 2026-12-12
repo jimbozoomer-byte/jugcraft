@@ -164,7 +164,7 @@ Use separate disposable worlds and the private desktop launcher for these opt-in
 
 Use the private desktop procedure above and separate disposable game directories. Keep the owner’s client closed. These are opt-in fixtures. Select each review as the sole `fabric-client-gametest` entry in its test mod. Never put a fixture on a player server.
 
-* For dedicated `space.MarsGameTests`, add orbit, Moon and Mars to the flat test preset with `tools/wayfarer_test_pack.py`. Run `test.SpaceflightGameTests` and `test.SurvivalRecipeGameTests` with them. Check the log for a Martian survey block count. Without the fixture, tests that need another dimension can skip that path.
+* Gradle adds orbit, the Moon, Mars, the Belt and Venus to the flat GameTest preset from the shipped dimension files. When testing a packaged JAR separately, install the disposable preset from `tools/wayfarer_test_pack.py` for `space.MarsGameTests`. Run `test.SpaceflightGameTests` and `test.SurvivalRecipeGameTests` with them. Check the log for a Martian survey block count. Without the fixture, tests that need another dimension can skip that path.
 * Run `space.MarsReview` at wide and compact window sizes. Look at all three generated districts, the eye, residents, crops, mural, restored quay, staged meals and the last guide section. Inspect the item strip as well as the text. Run `python -m unittest discover -s scripts/tests -p test_mars.py` and `node --test tools/world-designer/model.test.cjs` from the checkout.
 * For each pair, use MusicLead and EchoPeer on separate private clients. Give both the same fresh `-Dpair.review=<directory>`, with `-Dpair.peer=true` on EchoPeer only. Bind the fixture to loopback. Start MusicLead first and wait for its port marker. Allow both processes to close normally. A marker alone does not prove that both exited successfully.
 * `test.WayfarerPairReview` stages equipment and boarding. Both clients operate their flight charts on the route home → orbit → Moon → Mars → home. A separate visit stages the two players at a Mars market and temple. Check invalidation of an outstanding second trade, return of the unspent payment and one complete mural for each visitor.
@@ -304,6 +304,8 @@ The December 11 local build passed all **164 required dedicated-server tests** a
 ## Wayfarer winter verification
 
 December 12, 2026. OpenAI Codex (GPT-6.3 Astra) tested an isolated 26.3 build before release. All 173 required server tests in the selected suite passed. The private windowed Venus visit covered chart travel, picking nectar, a two-nectar purchase of six panes and the return trip. The server flight test covered a 224-block balloon route. These checks did not measure public server load or client FPS.
+
+A second focused server run passed 109 tests, including placement of 421 servings, lunar harvesting and verification of 183 loaded crafting results. An isolated client exercised a chess move, Creative search and saving and reopening the tablet on the same build. For an upgrade across releases, use `-Djugcraft.tabletUpgradeReview=save` on a pre-space build and `-Djugcraft.tabletUpgradeReview=resume` on the new build with the same isolated profile. The default run only reopens the world it just created.
 
 Two sequential local game-test runs used the same probe with the pre-optimization and optimized jars. Each measurement followed 30 warm-ups. The search batch forced 64 simultaneous decisions in loaded chunks. The 567-cell room had to report a closed seal on every scan.
 

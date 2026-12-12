@@ -49,7 +49,7 @@ public class CreativeCatalogClientTests implements FabricClientGameTest {
             var screen = (CreativeModeInventoryScreen) mc.gui.screen();
             var button = screen.children().stream().filter(CatalogButton.class::isInstance).map(CatalogButton.class::cast)
                     .filter(b -> b.visible && b.getMessage().getString().equals(title)).findFirst().orElseThrow();
-            var click = new MouseButtonEvent(button.getX()+5,button.getY()+7,new MouseButtonInfo(0,0));
+            var click = new MouseButtonEvent(button.getX()+5,button.getY()+7,new MouseButtonInfo(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT,0));
             screen.mouseClicked(click,false);
             screen.mouseReleased(click);
         });

@@ -30,6 +30,10 @@ def read(p):
 
 
 def save(p, obj):
+    if "models" in p.parts and isinstance(obj, dict) and obj.get("elements"):
+        import model_writer
+        obj = dict(obj, elements=list(obj["elements"]))
+        model_writer.finish_elements(obj["elements"])
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(obj, ensure_ascii=False, indent=2)+"\n", encoding="utf8", newline="\n")
 

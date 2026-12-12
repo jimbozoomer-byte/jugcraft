@@ -25,7 +25,8 @@ import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import java.nio.file.*;
 
 /**
- * Opt-in compatibility check across two actual mod builds. Use the same offline
+ * Default to a save and reopen on this build. Explicit save/resume phases test
+ * compatibility across two actual mod builds. Use the same offline
  * profile in a disposable instance on both runs. Only open our marked test save.
  * Keep this fixture compatible with the last build before the Moon was added.
  */
@@ -42,7 +43,8 @@ public final class TabletUpgradeReview implements FabricClientGameTest {
     @Override public void runTest(ClientGameTestContext ctx){
         String phase=System.getProperty("jugcraft.tabletUpgradeReview","");
         if ("resume".equals(phase)){resume(ctx);return;}
-        check("save".equals(phase),"Set jugcraft.tabletUpgradeReview to save or resume");
+        boolean legacy="save".equals(phase);
+        check(legacy || phase.isEmpty(),"Unknown tablet upgrade phase");
         Path save;
         try(var world=ctx.worldBuilder().adjustSettings(s->{
             for(var preset:s.getNormalPresetList())if(preset.preset().is(WorldPresets.FLAT))s.setWorldType(preset);
@@ -51,9 +53,9 @@ public final class TabletUpgradeReview implements FabricClientGameTest {
             world.getServer().runOnServer(server->{
                 var p=server.getPlayerList().getPlayers().getFirst();
                 p.setGameMode(GameType.SURVIVAL);
-                check(server.getLevel(ResourceKey.create(Registries.DIMENSION,Jugcraft.id("moon")))==null,"Pre-space world required");
+                check((server.getLevel(ResourceKey.create(Registries.DIMENSION,Jugcraft.id("moon")))==null)==legacy,"Moon registration must match test build");
                 var sample=new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(KEY)));
-                check(!TabletOutputs.allowed(sample),"Door must be hidden on old build");
+                check(TabletOutputs.allowed(sample)!=legacy,"Door availability must match test build");
                 ConcordanceProgress.grant(p,"jugcraft:first_light",ResearchState.UNDERSTOOD);
                 ConcordanceProgress.grant(p,Assaying.RESEARCH,ResearchState.UNDERSTOOD);
                 p.getInventory().setItem(0,item("transmutation_tablet"));
@@ -61,16 +63,17 @@ public final class TabletUpgradeReview implements FabricClientGameTest {
                 m.getSlot(0).set(sample);
                 m.broadcastChanges();
                 m.transfer(p,m.transfer(0));
-                check(AlchemyPatterns.known(p).contains(KEY),"Learn from old tablet");
+                check(AlchemyPatterns.known(p).contains(KEY),"Learn door from tablet");
                 AlchemyPatterns.favorite(p,KEY);
                 Assaying.setBalance(p,STACK_PRICE);
                 p.closeContainer();
                 p.level().setBlockAndUpdate(MARK,Blocks.EMERALD_BLOCK.defaultBlockState());
-                System.out.println("PRE-SPACE "+p.getUUID()+" learned the unavailable door");
+                System.out.println("Tablet save "+p.getUUID()+" learned the door, legacy="+legacy);
             });
             ctx.waitTicks(20);
             save=world.getWorldSave().getSaveDirectory();
         }
+        if (!legacy){reopen(ctx,save);return;}
         try{Files.writeString(save.resolve(".pre-space"),"upgrade",StandardOpenOption.CREATE_NEW);}catch(Exception e){throw new AssertionError(e);}
     }
     private void resume(ClientGameTestContext ctx){
@@ -83,6 +86,9 @@ public final class TabletUpgradeReview implements FabricClientGameTest {
             dir=found.getFirst();
             check("upgrade".equals(Files.readString(dir.resolve(".pre-space"))),"Invalid disposable save marker");
         }catch(Exception e){throw new AssertionError(e);}
+        reopen(ctx,dir);
+    }
+    private void reopen(ClientGameTestContext ctx,Path dir){
         ctx.runOnClient(mc->mc.createWorldOpenFlows().openWorld(dir.getFileName().toString(),()->{throw new AssertionError("Reopen failed");}));
         ctx.waitFor(mc->mc.player!=null&&mc.getSingleplayerServer()!=null,2400);
         ctx.waitTicks(40);

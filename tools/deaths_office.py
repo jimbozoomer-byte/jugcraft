@@ -128,6 +128,10 @@ def reaper():
 
 
 def data(path, obj):
+    if path.startswith("models/") and isinstance(obj, dict) and obj.get("elements"):
+        import model_writer
+        obj = dict(obj, elements=list(obj["elements"]))
+        model_writer.finish_elements(obj["elements"])
     path=ASSETS/(path+".json")
     path.parent.mkdir(parents=True,exist_ok=True)
     path.write_text(json.dumps(obj,indent=2)+"\n",encoding="utf8",newline="\n")
