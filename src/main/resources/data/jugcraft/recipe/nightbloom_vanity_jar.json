@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " W ",
+    " G ",
+    " P "
+  ],
+  "key": {
+    "W": "minecraft:dark_oak_planks",
+    "G": "minecraft:gold_nugget",
+    "P": "minecraft:pink_stained_glass"
+  },
+  "result": {
+    "id": "jugcraft:nightbloom_vanity_jar",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

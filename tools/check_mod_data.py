@@ -21,6 +21,8 @@ from materials import (MOD, METALS, MINERALS, ROCKS, ITEMS, FEATURES, COMPONENTS
                        all_blocks, all_items, feature_of, ore_gens, ore_gen_owners)
 import agriculture as ag
 import kitchen
+import mars_registry
+import wayfarer_registry
 import feasts
 import menu
 import rice
@@ -78,6 +80,7 @@ import trains
 import artillery
 import tower_guns
 import guns
+import field_rifle_finishes
 import fortifications
 import bunkerworks
 import aged_wood
@@ -250,8 +253,18 @@ def texture(ref):
             err(f"Animated texture {ref} is {img.size}, expected a strip of 16x16, 32x32, 48x48 or 64x64 frames")
         elif not animated and not (ref in {"jugcraft:nouveau/entity/signs/archwood", "jugcraft:nouveau/entity/signs/hanging/archwood"} and img.size == (64,32)) and img.size not in ((16, 16), (32, 32), (48, 48), (64, 64), (128, 128)) \
                 and not (img.size in ((256, 256), (512, 512), (1024, 1024)) and _sharp(png.stem)) \
-                and img.size != (_owner_sized_gun_atlases().get(ref),) * 2:
+                and img.size != (_owner_sized_gun_atlases().get(ref),) * 2 \
+                and img.size != _edition_texture_sizes().get(ref):
             err(f"Texture {ref} is {img.size}, expected 16x16, 32x32, 48x48, 64x64 or 128x128")
+
+
+@cache
+def _edition_texture_sizes():
+    sizes = {f"{MOD}:item/guns/{name}": field_rifle_finishes.ATLAS_SIZE for name in field_rifle_finishes.ids()}
+    for name, edition in guns.frontier_finishes.EDITIONS.items():
+        with Image.open(ASSETS / "textures" / "item" / "guns" / (edition.donor + ".png")) as donor:
+            sizes[f"{MOD}:item/guns/{name}"] = guns.frontier_finishes.atlas_size(*donor.size)
+    return sizes
 
 
 @cache
@@ -260,7 +273,9 @@ def _owner_sized_gun_atlases():
     Impetus Shotgun keeps the owner's 256 px Inertial texture, whose pieces halving would run together
     (tools/guns.py atlas_limit())."""
     import guns
-    return {f"{MOD}:item/guns/{gun}": guns.atlas_limit(gun) for gun in guns.GUNS if guns.atlas_limit(gun) > 128}
+    limits = {f"{MOD}:item/guns/{gun}": guns.atlas_limit(gun) for gun in guns.GUNS if guns.atlas_limit(gun) > 128}
+
+    return limits
 
 
 # The special item renderers registered by client/StructureItemRenderers.java.
@@ -332,10 +347,10 @@ def check_assets(registered):
     import starter_workshop
     import storage_crates
     import newest_registry
-    native_blocks = set(bulk_furnaces.SIZES) | newest_registry.entries()["block"] | civic_registry.BLOCKS | {"chess_table", "checkers_table", "giant_turkey_feast"}
+    native_blocks = set(bulk_furnaces.SIZES) | newest_registry.entries()["block"] | mars_registry.entries()["block"] | wayfarer_registry.BLOCKS | civic_registry.BLOCKS | {"chess_table", "checkers_table", "giant_turkey_feast"}
     crates = [metal + '_crate' for metal, _ in storage_crates.TIERS]
     lang = load(ASSETS / "lang" / "en_us.json") or {}
-    for block in (list(bulk_furnaces.SIZES) + all_blocks() + machine_blocks() + ag.all_blocks() + petro.petro_blocks() + deposits.all_blocks()
+    for block in (sorted(mars_registry.entries()["block"]) + list(bulk_furnaces.SIZES) + all_blocks() + machine_blocks() + ag.all_blocks() + petro.petro_blocks() + deposits.all_blocks()
                   + list(tank_display.BLOCKS) + plastic.blocks() + ph.blocks() + (town_assets.blocks() + styx.blocks()) + seasons.BLOCKS
                   + construction.blocks() + control_electronics.blocks() + rocketry.blocks() + dieselworks.blocks() + kaiserworks.blocks() + trenchworks.blocks() + fortifications.blocks() + bunkerworks.blocks() + aged_wood.blocks() + fire_control.blocks()
                   + concordance.blocks() + guns.blocks() + industrial_forms.blocks() + list(vehicle_bays.BLOCKS) + menagerie.blocks() + starter_workshop.BLOCKS + ["cursed_mirror"]
@@ -541,6 +556,10 @@ def item_units(ref):
         minimum = {metal: min(units.get(metal, 0) for units in choices) for metal in metals}
         return {metal: units for metal, units in minimum.items() if units}
     ns, path = split(ref.lstrip("#"))
+    if ref == "jugcraft:freight_yard_stove":
+        return {"iron": 18}  # Two ingots form the pan and grate.
+    if ns == MOD and not ref.startswith("#") and (path in mars_registry.NO_RECOVERY or path in wayfarer_registry.ITEMS):
+        return {}
     if not ref.startswith('#') and ns == MOD and path in RIBBITS_WOOD_ITEMS:
         return {}
     if ref in {'#jugcraft:supps_blackboard_white','#jugcraft:supps_straw','#c:ash','#c:crops/flax','#c:dyes','#c:rods/wooden','#c:slime_balls','#c:strings'}:
@@ -580,7 +599,7 @@ def item_units(ref):
         form, _, metal = path.partition("/")
         if metal in MINERALS or path in {info["tag"] for info in ITEMS.values()} \
                 or path in ("fermentable", "grave_flowers", "mourning_flowers", "werewolf_pelts", "atmospheric_rocket_motors") \
-                or ns == MOD and form == "concordance":
+                or ns == MOD and (form == "concordance" or path in wayfarer_registry.LOG_TAGS):
             return {}  # ... and the Concordance's own item tags (luminous matter) and the werewolves' pelts hold no metal
         if form not in UNITS or not metal:
             err(f"Recipe uses unsupported tag {ref}")
@@ -709,7 +728,11 @@ def check_recipes(registered):
         # Owner household families register unconditionally, unlike the older
         # switch-gated industrial recipes; do not require a nonexistent toggle.
         ribbits_output = RIBBITS_WOOD_RECIPE_OUTPUTS.get(name)
-        always_on = name in civic_registry.YEAR_ROUND_ITEMS or name.startswith(('supps_', 'amends_')) or (
+        # The Mars registrars load in every season. Only recognize actual
+        # registered outputs. A similarly named foreign recipe still needs its switch.
+        mars_output = (name in mars_registry.entries()["item"] or name == "glazier_date_mat_refill") and (
+            recipe.get("result", {}).get("id") == f"{MOD}:" + name.removesuffix("_refill"))
+        always_on = mars_output or wayfarer_registry.year_round(name, recipe) or name in civic_registry.YEAR_ROUND_ITEMS or name.startswith(('supps_', 'amends_')) or (
             ribbits_output in registered and recipe.get('result', {}).get('id') == f'{MOD}:{ribbits_output}') or name in {
             'chess_table', 'checkers_table', 'giant_turkey_feast',
             'pilgrim_coat_costume', 'pilgrim_dress_costume', 'harvest_dinner_roll',
@@ -724,7 +747,7 @@ def check_recipes(registered):
             continue
         result = split(recipe["result"]["id"])[1]
         if features and result in registered:
-            owner = feature_of(result)
+            owner = wayfarer_registry.FEATURE.get(result) or feature_of(result)
             owner = sorted(owner) if isinstance(owner, list) else [owner]
             if owner not in groups:
                 err(f"{name}: gated by {groups} but its result belongs to {owner} (any of them)")
@@ -750,6 +773,10 @@ def check_recipes(registered):
                     err(f"{name}: invalid counted pot ingredient {row}")
                     continue
                 inputs.extend([row["ingredient"]] * count)
+        elif kind == "minecraft:crafting_transmute":
+            inputs = [recipe["input"], recipe["material"]]
+            if recipe["result"].get("count", 1) != 1:
+                err(f"{name}: a finish must produce one item")
         elif kind == "minecraft:crafting_dye":
             # 26.3's dyeing (as vanilla's leather_helmet_dyed): the item and a dye give the item back, dyed.
             inputs = [recipe["target"], recipe["dye"]]
@@ -979,11 +1006,12 @@ def check_tags():
         import nouveau_content
         known = set(known)
         if registry in ('block', 'item'): known.update(bulk_furnaces.SIZES)
-        if registry == 'block': known.update(civic_registry.BLOCKS)
-        if registry == 'item': known.update(civic_registry.ITEMS)
+        if registry == 'block': known.update(civic_registry.BLOCKS | wayfarer_registry.BLOCKS)
+        if registry == 'item': known.update(civic_registry.ITEMS | wayfarer_registry.ITEMS)
         if registry == 'block': known.update(pharmacology.blocks())
         import newest_registry
         known.update(newest_registry.entries().get(registry, set()))
+        known.update(mars_registry.entries().get(registry, set()))
         if registry == 'block': known.update(starter_workshop.BLOCKS)
         if registry == 'block': known.add("cursed_mirror")
         if registry == 'item': known.update(starter_workshop.NAMES); known.update({'pilgrim_coat_costume','pilgrim_dress_costume'})
@@ -1057,6 +1085,8 @@ def check_tags():
         if registry == 'entity_type':known.update(nouveau_content.ENTITY_IDS)
         if registry == 'mob_effect':known.update(nouveau_content.EFFECT_IDS)
         if registry == "entity_type":
+            skiff = (JAVA_ROOT / "space" / "MarketSkiff.java").read_text(encoding="utf-8")
+            known.update(re.findall(r'ResourceKey\.create\(Registries\.ENTITY_TYPE, Jugcraft\.id\("([a-z_]+)"\)', skiff))
             # These entity IDs have no same-named item. Derive them from actual registrations.
             scary = (JAVA_ROOT / "creatures" / "scary" / "ScaryMod.java").read_text(encoding="utf-8")
             known |= set(re.findall(r'Registry\.register\(BuiltInRegistries\.ENTITY_TYPE,\s*id\("([a-z_]+)"\)', scary))
@@ -1092,7 +1122,7 @@ def check_tags():
 
 def check_worldgen():
     import newest_registry
-    native_blocks = newest_registry.entries()["block"]
+    native_blocks = newest_registry.entries()["block"] | wayfarer_registry.BLOCKS
     if any((DATA / MOD / "worldgen" / "configured_feature").rglob('*.json')):
         err("worldgen/configured_feature/ is the pre-26.x layout; Minecraft 26.3 reads worldgen/feature/")
     for path in sorted((DATA / MOD / "worldgen" / "feature").glob("*.json")):
@@ -2132,7 +2162,7 @@ def check_guns():
     for gun, share in guns.CARRY_SPEED.items():
         if gun not in guns.GUNS or not 0.5 <= share < 1.0:
             err(f"tools/guns.py CARRY_SPEED names {gun}, which is not a gun, or gives it {share} (0.5 to under 1)")
-    if ("carried(name, properties" not in java or "share - 1.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.MAINHAND"
+    if ("carried(profile, properties" not in java or "share - 1.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.MAINHAND"
             not in java):
         err("JugcraftGuns must give each CARRY_SPEED gun's item a main-hand movement-speed modifier of its share (carried)")
     jet_java = JAVA_ROOT / "guns" / "Microjet.java"
@@ -20101,7 +20131,16 @@ def check_game_test_entrypoints():
     """Every game test class is registered, or its tests silently never run (Fabric finds them only through the
     gametest source set's fabric.mod.json entrypoints)."""
     mod = load(ROOT / "src" / "gametest" / "resources" / "fabric.mod.json") or {}
+    import paired_client_fixture as pairs
     listed = {cls for classes in mod.get("entrypoints", {}).values() for cls in classes}
+    # A pair waits on another client. Its fixture creates a separate Fabric
+    # entrypoint for the selected review, outside the single-client suite.
+    for review in pairs.REVIEWS:
+        path = ROOT / "src/gametest/java" / Path(*pairs.PACKAGE.rstrip(".").split(".")) / (review + ".java")
+        if not path.is_file() or "extends PairedClients implements FabricClientGameTest" not in path.read_text(encoding="utf8"):
+            err(f"Missing paired client test {review}")
+        else:
+            listed.add(pairs.PACKAGE + review)
     for path in sorted((ROOT / "src" / "gametest" / "java" / "io" / "github" / "jimbozoomer" / "jugcraft" / "test").glob("*.java")):
         text = path.read_text(encoding="utf-8")
         if ("@GameTest" in text or re.search(r"\bimplements\b[^{]+\bFabricClientGameTest\b", text)) and f"io.github.jimbozoomer.jugcraft.test.{path.stem}" not in listed:
@@ -29284,6 +29323,7 @@ def registered_items():
     registered |= {cursed_mirror.BLOCK, cursed_mirror.ITEM}
     import newest_registry
     registered |= newest_registry.entries()["item"]
+    registered |= mars_registry.entries()["item"] | wayfarer_registry.ITEMS
     import thanksgiving_data
     registered |= set(thanksgiving_data.FOODS) | {
         'pilgrim_coat_costume', 'pilgrim_dress_costume', 'giant_turkey_feast',

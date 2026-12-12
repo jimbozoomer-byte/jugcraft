@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "jugcraft:crescent_cream_wedge",
+    "jugcraft:helix_fig",
+    "jugcraft:helix_fig"
+  ],
+  "result": {
+    "id": "jugcraft:crescent_figs",
+    "count": 1
+  }
+}

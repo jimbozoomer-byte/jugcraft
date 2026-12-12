@@ -1,0 +1,22 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "sample": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:cloudwillow_wicker"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "jugcraft:cloudwillow_rail",
+      "jugcraft:cloudwillow_hurdle",
+      "jugcraft:cloudwillow_riggers_bench"
+    ]
+  }
+}

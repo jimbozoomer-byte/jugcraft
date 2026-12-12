@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " G ",
+    "GBG",
+    " G "
+  ],
+  "key": {
+    "B": "jugcraft:lunar_basalt",
+    "G": "jugcraft:clear_star_glass"
+  },
+  "result": {
+    "id": "jugcraft:smoked_star_glass",
+    "count": 4
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "jugcraft:tether_root",
+    "jugcraft:tether_root",
+    "minecraft:wheat"
+  ],
+  "result": {
+    "id": "jugcraft:drift_root_pasty",
+    "count": 1
+  }
+}

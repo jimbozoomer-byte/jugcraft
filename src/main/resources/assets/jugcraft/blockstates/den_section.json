@@ -1,0 +1,324 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "join": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_section_0",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "join": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_section_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "join": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_section_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "join": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_section_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "join": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_section_1",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "join": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_section_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "join": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_section_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "join": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_section_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "join": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_section_2",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "join": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_section_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "join": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_section_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "join": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_section_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "join": "3"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_section_3",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "join": "3"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_section_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "join": "3"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_section_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "join": "3"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_section_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "join": "4"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_section_4",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "join": "4"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_section_4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "join": "4"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_section_4",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "join": "4"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_section_4",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "join": "6"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_section_6",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "join": "6"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_section_6",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "join": "6"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_section_6",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "join": "6"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_section_6",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "join": "8"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_section_8",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "join": "8"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_section_8",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "join": "8"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_section_8",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "join": "8"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_section_8",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "join": "9"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_section_9",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "join": "9"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_section_9",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "join": "9"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_section_9",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "join": "9"
+      },
+      "apply": {
+        "model": "jugcraft:block/hearthside/den_section_9",
+        "y": 270
+      }
+    }
+  ]
+}

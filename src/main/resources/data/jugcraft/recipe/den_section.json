@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "YYY",
+    "HTH",
+    "S S"
+  ],
+  "key": {
+    "H": "minecraft:white_wool",
+    "S": "minecraft:stick",
+    "T": "minecraft:dark_oak_slab",
+    "Y": "minecraft:brown_wool"
+  },
+  "result": {
+    "id": "jugcraft:den_section",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

@@ -21,6 +21,7 @@ public final class OwnerCollectionsClientGameTests implements FabricClientGameTe
             settings.setSeed("owner-collections-oct19");
         }).create()) {
             world.getConnection().waitForChunksRender();var server=world.getServer();
+            c.runOnClient(io.github.jimbozoomer.jugcraft.client.WallLanternRenderChecks::verify);
             var start=c.computeOnClient(mc->mc.player.blockPosition());int x=start.getX(),y=120,z=start.getZ();
             server.runCommand("fill %d %d %d %d %d %d minecraft:stone".formatted(x-5,y-1,z-5,x+30,y-1,z+30));
             server.runCommand("time set noon");server.runCommand("weather clear");server.runCommand("gamerule minecraft:spawn_mobs false");

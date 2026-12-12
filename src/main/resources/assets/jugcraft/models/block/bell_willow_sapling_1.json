@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "jugcraft:block/bell_willow_sapling_1"
+  }
+}

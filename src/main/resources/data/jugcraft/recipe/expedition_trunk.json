@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PGP",
+    "GCG",
+    "PLP"
+  ],
+  "key": {
+    "C": "minecraft:chest",
+    "P": "minecraft:spruce_planks",
+    "G": "minecraft:gold_nugget",
+    "L": "minecraft:leather"
+  },
+  "result": {
+    "id": "jugcraft:expedition_trunk",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

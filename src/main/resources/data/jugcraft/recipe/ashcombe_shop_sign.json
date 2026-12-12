@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "II ",
+    "C C",
+    " W "
+  ],
+  "key": {
+    "I": "minecraft:iron_nugget",
+    "C": "minecraft:iron_chain",
+    "W": "minecraft:spruce_sign"
+  },
+  "result": {
+    "id": "jugcraft:ashcombe_shop_sign",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

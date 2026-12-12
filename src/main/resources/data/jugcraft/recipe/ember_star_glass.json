@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " G ",
+    "GFG",
+    " G "
+  ],
+  "key": {
+    "F": "jugcraft:rift_saffron",
+    "G": "jugcraft:clear_star_glass"
+  },
+  "result": {
+    "id": "jugcraft:ember_star_glass",
+    "count": 4
+  }
+}

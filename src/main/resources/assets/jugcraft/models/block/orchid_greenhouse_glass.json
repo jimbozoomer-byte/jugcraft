@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": {
+      "sprite": "jugcraft:block/orchid_greenhouse_glass",
+      "force_translucent": true
+    }
+  }
+}

@@ -90,8 +90,21 @@ class RecoveredWildlifeTests(unittest.TestCase):
                 self.assertIn(bone['parent'], names, path.name)
                 self.assertNotIn(bone['name'], names, path.name)
                 names.add(bone['name'])
-            # The two seasonal figures animate in Java. Their files contain geometry only.
-            if path.stem in ('nutcracker_golem', 'santa_flight'):
+            # These bespoke rigs animate in Java. Keep the list explicit so a
+            # missing animation table on an imported animal still fails here.
+            if path.stem in {
+                'balloon_sheep', 'bell_moth', 'burrowbee', 'canal_chicken',
+                'canal_chicken_iris', 'crew_snowcat', 'expedition_snowcoach', 'festive_wardrobe',
+                'grim_reaper', 'harbor_salvager', 'hover_freight_cart', 'keeper_of_tides',
+                'lantern_moth', 'lunaryan_charter', 'lunaryan_dairy', 'lunaryan_keeper',
+                'lunaryan_porter', 'lunaryan_rancher', 'lunaryan_shellkeeper', 'lunaryan_tuner',
+                'lunaryan_warden', 'martian_glazier', 'martian_grower', 'martian_pilot',
+                'martian_surveyor', 'mirror_beetle', 'moon_cow', 'nutcracker_golem',
+                'orchid_apothecary', 'parade_resident', 'parade_villager', 'post_saucer',
+                'red_archivist', 'sailback', 'santa_flight', 'silverbee',
+                'starlight_tree_costume', 'stone_grazer', 'studio_tram', 'wayfarer_lander',
+                'willow_post_boat', 'woodland_mechanisms',
+            }:
                 self.assertTrue(model['parts'])
                 self.assertNotIn('actions', model)
                 continue

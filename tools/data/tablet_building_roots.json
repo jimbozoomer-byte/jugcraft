@@ -1,0 +1,1546 @@
+{
+  "jugcraft:acorn": [
+    "1",
+    "local renewable farm harvest salvage (retain existing one essence per ingredient)"
+  ],
+  "jugcraft:acorn_squash": [
+    "1",
+    "local renewable farm harvest salvage (retain existing one essence per ingredient)"
+  ],
+  "jugcraft:amethyst_mourningbell": [
+    "1",
+    "local renewable plant credit (retain one essence per harvest)"
+  ],
+  "jugcraft:ammonite_limestone": [
+    "1",
+    "local glass market salvage and repeatable trade"
+  ],
+  "jugcraft:apple_pie": [
+    "1",
+    "local kitchen serving salvage (retain existing one essence per ingredient)"
+  ],
+  "jugcraft:asphalt_binder": [
+    "1",
+    "local plant byproduct salvage (retain existing one essence per ingredient)"
+  ],
+  "jugcraft:astral_verbena": [
+    "1",
+    "local renewable plant credit (retain one essence per harvest)"
+  ],
+  "jugcraft:barque_carving": [
+    "1",
+    "local temple salvage and repeatable trade"
+  ],
+  "jugcraft:basil": [
+    "1",
+    "local renewable farm harvest salvage (retain existing one essence per ingredient)"
+  ],
+  "jugcraft:bell_moth_cocoon": [
+    "1",
+    "local reserved Lunaryan discovery salvage"
+  ],
+  "jugcraft:bell_willow_leaves": [
+    "1",
+    "local lunar foliage"
+  ],
+  "jugcraft:bell_willow_log": [
+    "32",
+    "local renewable lunar timber"
+  ],
+  "jugcraft:bell_willow_sapling": [
+    "32",
+    "local cutting from a single lunar harvest"
+  ],
+  "jugcraft:bellmarket_awning": [
+    "20",
+    "local dyed guild canvas salvage"
+  ],
+  "jugcraft:bellmarket_chart": [
+    "1",
+    "local reserved Lunaryan discovery salvage"
+  ],
+  "jugcraft:bellmarket_crest": [
+    "1",
+    "local guild stamp salvage capped at four per Gold wheel"
+  ],
+  "jugcraft:bellmarket_lift": [
+    "1",
+    "local reserved Lunaryan discovery salvage"
+  ],
+  "jugcraft:bellmarket_reliquary": [
+    "2",
+    "local Bellmarket dairy salvage. One per cutting, curd or serving"
+  ],
+  "jugcraft:bellmarket_rose_glass": [
+    "16",
+    "local guild window tile below the eight-crystal price per set of 25"
+  ],
+  "jugcraft:bellwater_mussel": [
+    "1",
+    "local renewable canal harvest salvage"
+  ],
+  "jugcraft:bellwater_nacre": [
+    "1",
+    "local renewable canal harvest salvage"
+  ],
+  "jugcraft:blight_wart_block": [
+    "2",
+    "local Cap may drop two fungi"
+  ],
+  "jugcraft:buoyant_fleece": [
+    "1",
+    "local renewable shorn fleece"
+  ],
+  "jugcraft:butter": [
+    "1",
+    "local kitchen serving salvage (retain existing one essence per ingredient)"
+  ],
+  "jugcraft:butternut_squash": [
+    "1",
+    "local renewable farm harvest salvage (retain existing one essence per ingredient)"
+  ],
+  "jugcraft:cabbage": [
+    "1",
+    "local renewable farm harvest salvage (retain existing one essence per ingredient)"
+  ],
+  "jugcraft:cabin_quilt": [
+    "1",
+    "local Station Zero salvage"
+  ],
+  "jugcraft:canal_lotus_border": [
+    "1",
+    "local canal market salvage for bulk goods traded for crops"
+  ],
+  "jugcraft:canal_sluice": [
+    "1",
+    "local canal market salvage for bulk goods traded for crops"
+  ],
+  "jugcraft:canal_tide_clock": [
+    "4",
+    "pilot exchange after all three original recordings"
+  ],
+  "jugcraft:cavern_limestone": [
+    "1",
+    "local terrain, one essence per raw block"
+  ],
+  "jugcraft:chart_keepers_desk_set": [
+    "32",
+    "local Lunaryan counter furniture salvage"
+  ],
+  "jugcraft:chiming_seed": [
+    "32",
+    "local renewable lunar cluster harvest"
+  ],
+  "jugcraft:chives": [
+    "1",
+    "local renewable farm harvest salvage (retain existing one essence per ingredient)"
+  ],
+  "jugcraft:cistern_mirror": [
+    "1",
+    "local temple salvage and repeatable trade"
+  ],
+  "jugcraft:cistern_orrery": [
+    "1",
+    "reserved Martian port item"
+  ],
+  "jugcraft:closed_gate_awning": [
+    "20",
+    "local dyed guild canvas salvage"
+  ],
+  "jugcraft:closed_gate_chart": [
+    "1",
+    "local reserved Lunaryan discovery salvage"
+  ],
+  "jugcraft:closed_gate_crest": [
+    "1",
+    "local guild stamp salvage capped at four per Gold wheel"
+  ],
+  "jugcraft:closed_gate_lift": [
+    "1",
+    "local reserved Lunaryan discovery salvage"
+  ],
+  "jugcraft:closed_gate_rose_glass": [
+    "16",
+    "local guild window tile below the eight-crystal price per set of 25"
+  ],
+  "jugcraft:cloudwillow_deck": [
+    "4",
+    "local cloudwillow timber"
+  ],
+  "jugcraft:cloudwillow_wicker": [
+    "2",
+    "local woven cloudwillow"
+  ],
+  "jugcraft:conch_valve": [
+    "1",
+    "local glass market salvage and repeatable trade"
+  ],
+  "jugcraft:corn": [
+    "1",
+    "local renewable farm harvest salvage (retain existing one essence per ingredient)"
+  ],
+  "jugcraft:crab_cutter_hull": [
+    "2",
+    "local stamped walkplate"
+  ],
+  "jugcraft:crab_cutter_pattern": [
+    "1",
+    "local purchased pattern salvage"
+  ],
+  "jugcraft:cracked_bell_fragment": [
+    "1",
+    "local reserved Lunaryan discovery salvage"
+  ],
+  "jugcraft:crater_swiss_wedge": [
+    "1",
+    "local lunar cheese serving"
+  ],
+  "jugcraft:crater_swiss_wheel": [
+    "4",
+    "local four lunar cheese servings"
+  ],
+  "jugcraft:crescent_chime": [
+    "32",
+    "local Lunaryan counter furniture salvage"
+  ],
+  "jugcraft:crescent_chime_door": [
+    "16",
+    "local inlaid district door salvage"
+  ],
+  "jugcraft:crescent_cream_wedge": [
+    "1",
+    "local Bellmarket dairy salvage. One per cutting, curd or serving"
+  ],
+  "jugcraft:crescent_trial_tile": [
+    "8",
+    "local trial architecture salvage"
+  ],
+  "jugcraft:customs_ledger": [
+    "1",
+    "local reserved Lunaryan discovery salvage"
+  ],
+  "jugcraft:customs_reserve": [
+    "1",
+    "local reserved Lunaryan discovery salvage"
+  ],
+  "jugcraft:deep_sea_tile": [
+    "1",
+    "local glass market salvage and repeatable trade"
+  ],
+  "jugcraft:delta_egg": [
+    "1",
+    "local renewable canal farm harvest"
+  ],
+  "jugcraft:digestate_fiber": [
+    "1",
+    "local plant byproduct salvage (retain existing one essence per ingredient)"
+  ],
+  "jugcraft:dill": [
+    "1",
+    "local renewable farm harvest salvage (retain existing one essence per ingredient)"
+  ],
+  "jugcraft:drained_moon_curds": [
+    "4",
+    "local four lunar cheese servings"
+  ],
+  "jugcraft:drift_breccia": [
+    "4",
+    "local asteroid rock salvage"
+  ],
+  "jugcraft:drift_brine_ice": [
+    "4",
+    "local brine ice salvage"
+  ],
+  "jugcraft:drift_harbor_chart": [
+    "1",
+    "local harbor chart salvage"
+  ],
+  "jugcraft:dry_chalice": [
+    "1",
+    "local temple salvage and repeatable trade"
+  ],
+  "jugcraft:earthrise_clock": [
+    "1",
+    "local orbital crew order reward salvage"
+  ],
+  "jugcraft:earthrise_print": [
+    "4",
+    "local contact print from one sheet of paper"
+  ],
+  "jugcraft:eclipse_beacon": [
+    "1",
+    "local reserved Lunaryan discovery salvage"
+  ],
+  "jugcraft:eclipse_blue_wedge": [
+    "1",
+    "local lunar cheese serving"
+  ],
+  "jugcraft:eclipse_blue_wheel": [
+    "4",
+    "local four lunar cheese servings"
+  ],
+  "jugcraft:eclipse_camellia": [
+    "1",
+    "local renewable plant credit (retain one essence per harvest)"
+  ],
+  "jugcraft:eclipse_vault_door": [
+    "16",
+    "local inlaid district door salvage"
+  ],
+  "jugcraft:ember_resin": [
+    "32",
+    "local renewable lunar cluster harvest"
+  ],
+  "jugcraft:empty_stage_print": [
+    "1",
+    "local Station Zero salvage"
+  ],
+  "jugcraft:empty_stage_reel": [
+    "1",
+    "local Station Zero salvage"
+  ],
+  "jugcraft:expedition_bunk": [
+    "1",
+    "local Station Zero salvage"
+  ],
+  "jugcraft:expedition_camera": [
+    "1",
+    "local Station Zero salvage"
+  ],
+  "jugcraft:expedition_enamel": [
+    "1",
+    "local Station Zero salvage"
+  ],
+  "jugcraft:expedition_grating": [
+    "1",
+    "local Station Zero salvage"
+  ],
+  "jugcraft:expedition_ladder": [
+    "1",
+    "local Station Zero salvage"
+  ],
+  "jugcraft:expedition_orange": [
+    "1",
+    "local Station Zero salvage"
+  ],
+  "jugcraft:expedition_pillow": [
+    "1",
+    "local Station Zero salvage"
+  ],
+  "jugcraft:expedition_rib": [
+    "1",
+    "local Station Zero salvage"
+  ],
+  "jugcraft:ferry_bale": [
+    "1",
+    "local temple salvage and repeatable trade"
+  ],
+  "jugcraft:ferry_bow": [
+    "1",
+    "local temple salvage and repeatable trade"
+  ],
+  "jugcraft:ferry_deck": [
+    "1",
+    "local temple salvage and repeatable trade"
+  ],
+  "jugcraft:ferry_silk": [
+    "1",
+    "reserved Martian port item"
+  ],
+  "jugcraft:film_case": [
+    "1",
+    "local Station Zero salvage"
+  ],
+  "jugcraft:first_step_print": [
+    "1",
+    "local Station Zero salvage"
+  ],
+  "jugcraft:first_step_reel": [
+    "1",
+    "local Station Zero salvage"
+  ],
+  "jugcraft:flax": [
+    "1",
+    "local renewable farm harvest salvage (retain existing one essence per ingredient)"
+  ],
+  "jugcraft:flood_line": [
+    "1",
+    "local temple salvage and repeatable trade"
+  ],
+  "jugcraft:forbidden_aurum_log": [
+    "32",
+    "local Log budget, including stripping and charcoal"
+  ],
+  "jugcraft:forbidden_carved_edelwood_log": [
+    "32",
+    "local Log budget, including stripping and charcoal"
+  ],
+  "jugcraft:forbidden_darkstone": [
+    "2",
+    "local Darkstone uses the deepslate budget"
+  ],
+  "jugcraft:forbidden_edelwood_branch": [
+    "8",
+    "local Branch wood, one quarter log"
+  ],
+  "jugcraft:forbidden_edelwood_log": [
+    "32",
+    "local Log budget, including stripping and charcoal"
+  ],
+  "jugcraft:forbidden_fungyss": [
+    "1",
+    "local Loose fungus salvage"
+  ],
+  "jugcraft:forbidden_fungyss_block": [
+    "2",
+    "local Cap may drop two fungi"
+  ],
+  "jugcraft:forbidden_fungyss_stem": [
+    "32",
+    "local Log budget, including stripping and charcoal"
+  ],
+  "jugcraft:forbidden_growing_edelwood": [
+    "32",
+    "local Fresh log before tapping"
+  ],
+  "jugcraft:forbidden_soulless_sand": [
+    "1",
+    "local Sand and raked sand share the underlying terrain price"
+  ],
+  "jugcraft:forbidden_stripped_aurum_log": [
+    "32",
+    "local Log budget, including stripping and charcoal"
+  ],
+  "jugcraft:four_moons_rosette": [
+    "1",
+    "local reserved Lunaryan discovery salvage"
+  ],
+  "jugcraft:funerary_basalt": [
+    "1",
+    "local temple salvage and repeatable trade"
+  ],
+  "jugcraft:gatekeeper_effigy": [
+    "1",
+    "local reserved Lunaryan discovery salvage"
+  ],
+  "jugcraft:glass_fig": [
+    "1",
+    "renewable mirror beetle harvest"
+  ],
+  "jugcraft:glass_moth_cocoon": [
+    "1",
+    "local glass moth harvest"
+  ],
+  "jugcraft:glassway_chart": [
+    "1",
+    "local glass market salvage and repeatable trade"
+  ],
+  "jugcraft:glassworks_embers": [
+    "1",
+    "local glass market salvage and repeatable trade"
+  ],
+  "jugcraft:glazed_watercourse": [
+    "1",
+    "local canal market salvage for bulk goods traded for crops"
+  ],
+  "jugcraft:glazier_date_square": [
+    "1",
+    "one of four portions from two dates, one fig and one grain"
+  ],
+  "jugcraft:glowcap_block": [
+    "2",
+    "local Cap may drop two fungi"
+  ],
+  "jugcraft:grazer_molt": [
+    "1",
+    "local renewable shed shell"
+  ],
+  "jugcraft:groundfall_print": [
+    "4",
+    "local contact print from one sheet of paper"
+  ],
+  "jugcraft:guild_floor": [
+    "4",
+    "local Lunaryan market timber salvage"
+  ],
+  "jugcraft:guild_orrery": [
+    "1",
+    "local orbital crew order reward salvage"
+  ],
+  "jugcraft:gypsum_binder": [
+    "1",
+    "local plant byproduct salvage (retain existing one essence per ingredient)"
+  ],
+  "jugcraft:harbor_miniature": [
+    "4",
+    "pilot exchange after all three original recordings"
+  ],
+  "jugcraft:harbour_air_sign": [
+    "4",
+    "local painted cabin sign salvage"
+  ],
+  "jugcraft:harp_bearing": [
+    "1",
+    "local temple salvage and repeatable trade"
+  ],
+  "jugcraft:harp_orrery": [
+    "1",
+    "reserved Martian port item"
+  ],
+  "jugcraft:hauler_builders_plate": [
+    "1",
+    "local original maker plate salvage"
+  ],
+  "jugcraft:helix_fig": [
+    "1",
+    "local renewable canal farm harvest"
+  ],
+  "jugcraft:hollow_bier": [
+    "1",
+    "local temple salvage and repeatable trade"
+  ],
+  "jugcraft:honey_kiln_bricks": [
+    "1",
+    "local glass market salvage and repeatable trade"
+  ],
+  "jugcraft:horizon_capstone": [
+    "1",
+    "local glass market salvage and repeatable trade"
+  ],
+  "jugcraft:hover_freight_cart": [
+    "1",
+    "local glass market salvage and repeatable trade"
+  ],
+  "jugcraft:ibis_carving": [
+    "1",
+    "local temple salvage and repeatable trade"
+  ],
+  "jugcraft:ice_hauler_hull": [
+    "2",
+    "local stamped walkplate"
+  ],
+  "jugcraft:ice_hauler_pattern": [
+    "1",
+    "local paper rubbing salvage"
+  ],
+  "jugcraft:ice_seamed_breccia": [
+    "6",
+    "local ice-bearing asteroid rock"
+  ],
+  "jugcraft:indigo_sailcloth": [
+    "1",
+    "local canal market salvage for bulk goods traded for crops"
+  ],
+  "jugcraft:inkvein_helleborine": [
+    "1",
+    "local renewable plant credit (retain one essence per harvest)"
+  ],
+  "jugcraft:inspection_east": [
+    "1",
+    "local reserved Lunaryan discovery salvage"
+  ],
+  "jugcraft:inspection_south": [
+    "1",
+    "local reserved Lunaryan discovery salvage"
+  ],
+  "jugcraft:inspection_west": [
+    "1",
+    "local reserved Lunaryan discovery salvage"
+  ],
+  "jugcraft:jugtania_bifrost_perm": [
+    "1",
+    "local Credit the underlying elf glass only. Magical stock stays gated"
+  ],
+  "jugcraft:jugtania_dreamwood_log": [
+    "1",
+    "local Retain the one-essence magical log credit. The log stays gated"
+  ],
+  "jugcraft:jugtania_elf_glass": [
+    "1",
+    "local underlying glass"
+  ],
+  "jugcraft:jugtania_livingrock": [
+    "1",
+    "local underlying stone"
+  ],
+  "jugcraft:jugtania_livingwood_log": [
+    "1",
+    "local Retain the one-essence magical log credit. The log stays gated"
+  ],
+  "jugcraft:jugtania_mana_glass": [
+    "1",
+    "local underlying glass"
+  ],
+  "jugcraft:jugtania_metamorphic_desert_cobblestone": [
+    "1",
+    "local metamorphic cobble, same as ordinary cobble"
+  ],
+  "jugcraft:jugtania_metamorphic_forest_cobblestone": [
+    "1",
+    "local metamorphic cobble, same as ordinary cobble"
+  ],
+  "jugcraft:jugtania_metamorphic_fungal_cobblestone": [
+    "1",
+    "local metamorphic cobble, same as ordinary cobble"
+  ],
+  "jugcraft:jugtania_metamorphic_mesa_cobblestone": [
+    "1",
+    "local metamorphic cobble, same as ordinary cobble"
+  ],
+  "jugcraft:jugtania_metamorphic_mountain_cobblestone": [
+    "1",
+    "local metamorphic cobble, same as ordinary cobble"
+  ],
+  "jugcraft:jugtania_metamorphic_plains_cobblestone": [
+    "1",
+    "local metamorphic cobble, same as ordinary cobble"
+  ],
+  "jugcraft:jugtania_metamorphic_swamp_cobblestone": [
+    "1",
+    "local metamorphic cobble, same as ordinary cobble"
+  ],
+  "jugcraft:jugtania_metamorphic_taiga_cobblestone": [
+    "1",
+    "local metamorphic cobble, same as ordinary cobble"
+  ],
+  "jugcraft:jugtania_quartz_elven": [
+    "256",
+    "local underlying quartz"
+  ],
+  "jugcraft:jugtania_quartz_mana": [
+    "256",
+    "local underlying quartz"
+  ],
+  "jugcraft:jugtania_stripped_dreamwood_log": [
+    "1",
+    "local Retain the one-essence magical log credit. The log stays gated"
+  ],
+  "jugcraft:jugtania_stripped_livingwood_log": [
+    "1",
+    "local Retain the one-essence magical log credit. The log stays gated"
+  ],
+  "jugcraft:krampus_stolen_ribbon": [
+    "1",
+    "local Preserve the existing earned ribbon salvage. No ribbon output"
+  ],
+  "jugcraft:landscape_black_sand": [
+    "1",
+    "local terrain, one essence per raw block"
+  ],
+  "jugcraft:landscape_orange_sand": [
+    "1",
+    "local terrain, one essence per raw block"
+  ],
+  "jugcraft:landscape_pink_flower_petal_block": [
+    "1",
+    "local Giant flower harvest retains one essence per pink petal block"
+  ],
+  "jugcraft:landscape_stripped_dead_log": [
+    "32",
+    "local stripped log at the same price as its unstripped log"
+  ],
+  "jugcraft:landscape_stripped_empyreal_log": [
+    "32",
+    "local stripped log at the same price as its unstripped log"
+  ],
+  "jugcraft:landscape_stripped_fir_log": [
+    "32",
+    "local stripped log at the same price as its unstripped log"
+  ],
+  "jugcraft:landscape_stripped_hellbark_log": [
+    "32",
+    "local stripped log at the same price as its unstripped log"
+  ],
+  "jugcraft:landscape_stripped_jacaranda_log": [
+    "32",
+    "local stripped log at the same price as its unstripped log"
+  ],
+  "jugcraft:landscape_stripped_magic_log": [
+    "64",
+    "local stripped log at the same price as its unstripped log"
+  ],
+  "jugcraft:landscape_stripped_mahogany_log": [
+    "32",
+    "local stripped log at the same price as its unstripped log"
+  ],
+  "jugcraft:landscape_stripped_maple_log": [
+    "32",
+    "local stripped log at the same price as its unstripped log"
+  ],
+  "jugcraft:landscape_stripped_origin_oak_log": [
+    "32",
+    "local stripped log at the same price as its unstripped log"
+  ],
+  "jugcraft:landscape_stripped_palm_log": [
+    "32",
+    "local stripped log at the same price as its unstripped log"
+  ],
+  "jugcraft:landscape_stripped_pine_log": [
+    "32",
+    "local stripped log at the same price as its unstripped log"
+  ],
+  "jugcraft:landscape_stripped_redwood_log": [
+    "32",
+    "local stripped log at the same price as its unstripped log"
+  ],
+  "jugcraft:landscape_stripped_umbran_log": [
+    "32",
+    "local stripped log at the same price as its unstripped log"
+  ],
+  "jugcraft:landscape_stripped_willow_log": [
+    "32",
+    "local stripped log at the same price as its unstripped log"
+  ],
+  "jugcraft:landscape_white_sand": [
+    "1",
+    "local terrain, one essence per raw block"
+  ],
+  "jugcraft:lantern_pollen": [
+    "1",
+    "local renewable orchid harvest"
+  ],
+  "jugcraft:last_arrival_print": [
+    "1",
+    "local Station Zero salvage"
+  ],
+  "jugcraft:last_arrival_reel": [
+    "1",
+    "local Station Zero salvage"
+  ],
+  "jugcraft:lost_shore_1": [
+    "1",
+    "local reserved river temple salvage"
+  ],
+  "jugcraft:lost_shore_2": [
+    "1",
+    "local reserved river temple salvage"
+  ],
+  "jugcraft:lost_shore_3": [
+    "1",
+    "local reserved river temple salvage"
+  ],
+  "jugcraft:lost_shore_4": [
+    "1",
+    "local reserved river temple salvage"
+  ],
+  "jugcraft:lost_shore_5": [
+    "1",
+    "local reserved river temple salvage"
+  ],
+  "jugcraft:lost_shore_6": [
+    "1",
+    "local reserved river temple salvage"
+  ],
+  "jugcraft:lotus_carving": [
+    "1",
+    "local temple salvage and repeatable trade"
+  ],
+  "jugcraft:lunar_basalt": [
+    "4",
+    "local lunar mineral salvage"
+  ],
+  "jugcraft:lunar_choir_music_box": [
+    "64",
+    "one Ringing Selenite recorded at a lunar archive"
+  ],
+  "jugcraft:lunar_market_music_box": [
+    "64",
+    "one Ringing Selenite recorded at a lunar archive"
+  ],
+  "jugcraft:lunar_regolith": [
+    "2",
+    "local lunar mineral salvage"
+  ],
+  "jugcraft:lunar_selenite": [
+    "64",
+    "local lunar mineral salvage"
+  ],
+  "jugcraft:lunar_signal_music_box": [
+    "64",
+    "one Ringing Selenite recorded at a lunar archive"
+  ],
+  "jugcraft:madder_sailcloth": [
+    "1",
+    "local canal market salvage for bulk goods traded for crops"
+  ],
+  "jugcraft:marigold_lift_silk": [
+    "2",
+    "local woven lift silk"
+  ],
+  "jugcraft:martian_ochre": [
+    "2",
+    "local Martian seabed stone and clay"
+  ],
+  "jugcraft:martian_saltstone": [
+    "2",
+    "local Martian seabed stone and clay"
+  ],
+  "jugcraft:martian_scarp": [
+    "2",
+    "local Martian seabed stone and clay"
+  ],
+  "jugcraft:martian_shale": [
+    "2",
+    "local Martian seabed stone and clay"
+  ],
+  "jugcraft:martian_sun_tile": [
+    "1",
+    "local canal market salvage for bulk goods traded for crops"
+  ],
+  "jugcraft:memory_of_the_sea": [
+    "1",
+    "local reserved river temple salvage"
+  ],
+  "jugcraft:meridian_bell_lace": [
+    "8",
+    "local Two amethyst shards buy eight tiles. Pressed finishes retain the enamel or ivory cost"
+  ],
+  "jugcraft:meridian_brass_frame": [
+    "8",
+    "local Two amethyst shards buy eight tiles. Pressed finishes retain the enamel or ivory cost"
+  ],
+  "jugcraft:meridian_cog_tile": [
+    "8",
+    "local Two amethyst shards buy eight tiles. Pressed finishes retain the enamel or ivory cost"
+  ],
+  "jugcraft:meridian_dawn_frieze": [
+    "8",
+    "local Two amethyst shards buy eight tiles. Pressed finishes retain the enamel or ivory cost"
+  ],
+  "jugcraft:meridian_dial_index": [
+    "8",
+    "local Two amethyst shards buy eight tiles. Pressed finishes retain the enamel or ivory cost"
+  ],
+  "jugcraft:meridian_eclipse_frieze": [
+    "8",
+    "local Two amethyst shards buy eight tiles. Pressed finishes retain the enamel or ivory cost"
+  ],
+  "jugcraft:meridian_eclipse_glass": [
+    "8",
+    "local Two amethyst shards buy eight tiles. Pressed finishes retain the enamel or ivory cost"
+  ],
+  "jugcraft:meridian_ember_glass": [
+    "8",
+    "local Two amethyst shards buy eight tiles. Pressed finishes retain the enamel or ivory cost"
+  ],
+  "jugcraft:meridian_ember_mosaic": [
+    "8",
+    "local Two amethyst shards buy eight tiles. Pressed finishes retain the enamel or ivory cost"
+  ],
+  "jugcraft:meridian_enamel": [
+    "8",
+    "local Two amethyst shards buy eight tiles. Pressed finishes retain the enamel or ivory cost"
+  ],
+  "jugcraft:meridian_fluted_column": [
+    "8",
+    "local Two amethyst shards buy eight tiles. Pressed finishes retain the enamel or ivory cost"
+  ],
+  "jugcraft:meridian_hour_mosaic": [
+    "8",
+    "local Two amethyst shards buy eight tiles. Pressed finishes retain the enamel or ivory cost"
+  ],
+  "jugcraft:meridian_ivory_brick": [
+    "8",
+    "local Two amethyst shards buy eight tiles. Pressed finishes retain the enamel or ivory cost"
+  ],
+  "jugcraft:meridian_lagoon_glass": [
+    "8",
+    "local Two amethyst shards buy eight tiles. Pressed finishes retain the enamel or ivory cost"
+  ],
+  "jugcraft:meridian_lapis_brick": [
+    "8",
+    "local Two amethyst shards buy eight tiles. Pressed finishes retain the enamel or ivory cost"
+  ],
+  "jugcraft:meridian_mirror_knot": [
+    "8",
+    "local Two amethyst shards buy eight tiles. Pressed finishes retain the enamel or ivory cost"
+  ],
+  "jugcraft:meridian_moon_lens": [
+    "8",
+    "local Two amethyst shards buy eight tiles. Pressed finishes retain the enamel or ivory cost"
+  ],
+  "jugcraft:meridian_open_eye": [
+    "8",
+    "local Two amethyst shards buy eight tiles. Pressed finishes retain the enamel or ivory cost"
+  ],
+  "jugcraft:meridian_orchard_mosaic": [
+    "8",
+    "local Two amethyst shards buy eight tiles. Pressed finishes retain the enamel or ivory cost"
+  ],
+  "jugcraft:meridian_rose_tile": [
+    "8",
+    "local Two amethyst shards buy eight tiles. Pressed finishes retain the enamel or ivory cost"
+  ],
+  "jugcraft:meridian_royal_maze": [
+    "8",
+    "local Two amethyst shards buy eight tiles. Pressed finishes retain the enamel or ivory cost"
+  ],
+  "jugcraft:meridian_star_tile": [
+    "8",
+    "local Two amethyst shards buy eight tiles. Pressed finishes retain the enamel or ivory cost"
+  ],
+  "jugcraft:meridian_sun_lens": [
+    "8",
+    "local Two amethyst shards buy eight tiles. Pressed finishes retain the enamel or ivory cost"
+  ],
+  "jugcraft:meridian_tide_frieze": [
+    "8",
+    "local Two amethyst shards buy eight tiles. Pressed finishes retain the enamel or ivory cost"
+  ],
+  "jugcraft:meridian_tide_mosaic": [
+    "8",
+    "local Two amethyst shards buy eight tiles. Pressed finishes retain the enamel or ivory cost"
+  ],
+  "jugcraft:meridian_violet_glass": [
+    "8",
+    "local Two amethyst shards buy eight tiles. Pressed finishes retain the enamel or ivory cost"
+  ],
+  "jugcraft:mesa_afterimage": [
+    "1",
+    "local Water Stair discovery salvage"
+  ],
+  "jugcraft:milkglass_awning": [
+    "20",
+    "local dyed guild canvas salvage"
+  ],
+  "jugcraft:milkglass_chart": [
+    "1",
+    "local reserved Lunaryan discovery salvage"
+  ],
+  "jugcraft:milkglass_cloud_cheese": [
+    "1",
+    "local cultured dairy serving"
+  ],
+  "jugcraft:milkglass_crest": [
+    "1",
+    "local guild stamp salvage capped at four per Gold wheel"
+  ],
+  "jugcraft:milkglass_culture": [
+    "1",
+    "local renewable dairy harvest"
+  ],
+  "jugcraft:milkglass_lift": [
+    "1",
+    "local reserved Lunaryan discovery salvage"
+  ],
+  "jugcraft:milkglass_pear_leaves": [
+    "1",
+    "local lunar foliage"
+  ],
+  "jugcraft:milkglass_pear_log": [
+    "32",
+    "local renewable lunar timber"
+  ],
+  "jugcraft:milkglass_pear_sapling": [
+    "32",
+    "local cutting from a single lunar harvest"
+  ],
+  "jugcraft:milkglass_prize_cabinet": [
+    "1",
+    "local reserved Lunaryan discovery salvage"
+  ],
+  "jugcraft:milkglass_rose_glass": [
+    "16",
+    "local guild window tile below the eight-crystal price per set of 25"
+  ],
+  "jugcraft:milkglass_tasting_desk": [
+    "1",
+    "local reserved Lunaryan discovery salvage"
+  ],
+  "jugcraft:milkglass_tile": [
+    "1/8",
+    "local Milkglass exchange of one four-essence Swiss wheel for 32 tiles"
+  ],
+  "jugcraft:miniature_canal_pump": [
+    "1",
+    "local glass market salvage and repeatable trade"
+  ],
+  "jugcraft:mint": [
+    "1",
+    "local renewable farm harvest salvage (retain existing one essence per ingredient)"
+  ],
+  "jugcraft:mirror_beetle_basin": [
+    "2",
+    "empty glazed dish from the canal grower"
+  ],
+  "jugcraft:mirror_beetle_pod": [
+    "1",
+    "renewable mirror beetle harvest"
+  ],
+  "jugcraft:mirror_burrow": [
+    "9",
+    "four Martian shale and one mirror beetle pod"
+  ],
+  "jugcraft:moon_calf_carrier": [
+    "1",
+    "local reserved Lunaryan discovery salvage"
+  ],
+  "jugcraft:moon_calf_plush": [
+    "1",
+    "local reserved Lunaryan discovery salvage"
+  ],
+  "jugcraft:moon_cow_spawn_egg": [
+    "1",
+    "local creative-only herd egg salvage"
+  ],
+  "jugcraft:moon_curd": [
+    "1",
+    "local Bellmarket dairy salvage. One per cutting, curd or serving"
+  ],
+  "jugcraft:moon_pear": [
+    "32",
+    "local renewable lunar cluster harvest"
+  ],
+  "jugcraft:nectar_harbor_light": [
+    "4",
+    "local nectar lamp"
+  ],
+  "jugcraft:nouveau_sourcestone": [
+    "4",
+    "local decorative accounting"
+  ],
+  "jugcraft:orbital_observation_chair": [
+    "1",
+    "local orbital crew order reward salvage"
+  ],
+  "jugcraft:orchid_greenhouse_glass": [
+    "1",
+    "local greenhouse glass"
+  ],
+  "jugcraft:orchid_nectar": [
+    "1",
+    "local renewable orchid harvest"
+  ],
+  "jugcraft:parsley": [
+    "1",
+    "local renewable farm harvest salvage (retain existing one essence per ingredient)"
+  ],
+  "jugcraft:pear": [
+    "1",
+    "local renewable farm harvest salvage (retain existing one essence per ingredient)"
+  ],
+  "jugcraft:pearl_ashlar": [
+    "1",
+    "local glass market salvage and repeatable trade"
+  ],
+  "jugcraft:perfume_orchid_basket": [
+    "1",
+    "local renewable orchid harvest"
+  ],
+  "jugcraft:platform_chevron": [
+    "1",
+    "local Station Zero salvage"
+  ],
+  "jugcraft:plum_lift_silk": [
+    "2",
+    "local woven lift silk"
+  ],
+  "jugcraft:polished_martian_eye": [
+    "1",
+    "local Water Stair discovery salvage"
+  ],
+  "jugcraft:porters_cylinder_rack": [
+    "32",
+    "local Lunaryan counter furniture salvage"
+  ],
+  "jugcraft:pressure_glass": [
+    "1",
+    "local glass market salvage and repeatable trade"
+  ],
+  "jugcraft:prism_shard": [
+    "1",
+    "local retain existing shard salvage"
+  ],
+  "jugcraft:prop_crate": [
+    "1",
+    "local Station Zero salvage"
+  ],
+  "jugcraft:prop_saucer": [
+    "1",
+    "local Station Zero salvage"
+  ],
+  "jugcraft:quarantine_dispatch": [
+    "1",
+    "local reserved Lunaryan discovery salvage"
+  ],
+  "jugcraft:quay_fringe": [
+    "1",
+    "local temple salvage and repeatable trade"
+  ],
+  "jugcraft:ravenquill_lupine": [
+    "1",
+    "local renewable plant credit (retain one essence per harvest)"
+  ],
+  "jugcraft:red_broadcast": [
+    "1",
+    "local glass market salvage and repeatable trade"
+  ],
+  "jugcraft:reed_chart_deck": [
+    "1",
+    "local moored market salvage"
+  ],
+  "jugcraft:reed_grain": [
+    "1",
+    "local renewable canal farm harvest"
+  ],
+  "jugcraft:reed_skiff_prow": [
+    "1",
+    "local moored market salvage"
+  ],
+  "jugcraft:returning_saucer": [
+    "1",
+    "local glass market salvage and repeatable trade"
+  ],
+  "jugcraft:rice_panicle": [
+    "1/9",
+    "local Nine rice panicles pack into the existing one-essence bale"
+  ],
+  "jugcraft:rift_spire_leaves": [
+    "1",
+    "local lunar foliage"
+  ],
+  "jugcraft:rift_spire_log": [
+    "32",
+    "local renewable lunar timber"
+  ],
+  "jugcraft:rift_spire_sapling": [
+    "32",
+    "local cutting from a single lunar harvest"
+  ],
+  "jugcraft:river_dial": [
+    "1",
+    "local reserved river temple salvage"
+  ],
+  "jugcraft:river_inscription": [
+    "1",
+    "local reserved river temple salvage"
+  ],
+  "jugcraft:rose_salt": [
+    "1",
+    "reserved Martian port item"
+  ],
+  "jugcraft:rosemary": [
+    "1",
+    "local renewable farm harvest salvage (retain existing one essence per ingredient)"
+  ],
+  "jugcraft:sage": [
+    "1",
+    "local renewable farm harvest salvage (retain existing one essence per ingredient)"
+  ],
+  "jugcraft:sail_selvedge": [
+    "1",
+    "local temple salvage and repeatable trade"
+  ],
+  "jugcraft:salt_pan": [
+    "1",
+    "reserved Martian port item"
+  ],
+  "jugcraft:salvage_cache": [
+    "1",
+    "local empty wreck locker salvage"
+  ],
+  "jugcraft:saucer_basalt": [
+    "1",
+    "local Station Zero salvage"
+  ],
+  "jugcraft:saucer_glass": [
+    "1",
+    "local Station Zero salvage"
+  ],
+  "jugcraft:saucer_post": [
+    "1",
+    "two public posts for two renewable Glass Figs at the wet quay"
+  ],
+  "jugcraft:saucer_script": [
+    "1",
+    "local Station Zero salvage"
+  ],
+  "jugcraft:saucer_silver": [
+    "1",
+    "local Station Zero salvage"
+  ],
+  "jugcraft:shadow_clock": [
+    "1",
+    "local temple salvage and repeatable trade"
+  ],
+  "jugcraft:shadow_werewolf_pelt": [
+    "1",
+    "local ungraded hide salvage (retain existing one essence per ingredient)"
+  ],
+  "jugcraft:shore_projector": [
+    "1",
+    "local Station Zero salvage"
+  ],
+  "jugcraft:silk_cave_print": [
+    "4",
+    "local contact print from one sheet of paper"
+  ],
+  "jugcraft:silver_clover": [
+    "1",
+    "local renewable dairy harvest"
+  ],
+  "jugcraft:silver_clover_bed": [
+    "128",
+    "local Milkglass two-crystal clover bed trade"
+  ],
+  "jugcraft:silver_comb": [
+    "16",
+    "local renewable silverbee comb"
+  ],
+  "jugcraft:silverbee_hollow": [
+    "32",
+    "local occupied Milkglass pear log"
+  ],
+  "jugcraft:snow_werewolf_pelt": [
+    "1",
+    "local ungraded hide salvage (retain existing one essence per ingredient)"
+  ],
+  "jugcraft:soundings_1": [
+    "1",
+    "local glass market salvage and repeatable trade"
+  ],
+  "jugcraft:soundings_2": [
+    "1",
+    "local glass market salvage and repeatable trade"
+  ],
+  "jugcraft:soundings_3": [
+    "1",
+    "local glass market salvage and repeatable trade"
+  ],
+  "jugcraft:split_carillon": [
+    "1",
+    "local reserved Lunaryan discovery salvage"
+  ],
+  "jugcraft:stage_aerial": [
+    "1",
+    "local Station Zero salvage"
+  ],
+  "jugcraft:stage_capsule": [
+    "1",
+    "local Station Zero salvage"
+  ],
+  "jugcraft:stage_foil": [
+    "1",
+    "local Station Zero salvage"
+  ],
+  "jugcraft:stage_landing_foot": [
+    "1",
+    "local Station Zero salvage"
+  ],
+  "jugcraft:stage_saucer": [
+    "1",
+    "local glass market salvage and repeatable trade"
+  ],
+  "jugcraft:star_chime_door": [
+    "16",
+    "local inlaid district door salvage"
+  ],
+  "jugcraft:star_pavement": [
+    "1",
+    "local temple salvage and repeatable trade"
+  ],
+  "jugcraft:star_trial_tile": [
+    "8",
+    "local trial architecture salvage"
+  ],
+  "jugcraft:station_zero_chart": [
+    "1",
+    "local Station Zero salvage"
+  ],
+  "jugcraft:stolas_starflower": [
+    "1",
+    "local renewable plant credit (retain one essence per harvest)"
+  ],
+  "jugcraft:straw": [
+    "1",
+    "local Preserve the existing straw salvage"
+  ],
+  "jugcraft:stripped_bell_willow_log": [
+    "32",
+    "local axe-stripped lunar timber"
+  ],
+  "jugcraft:stripped_milkglass_pear_log": [
+    "32",
+    "local axe-stripped lunar timber"
+  ],
+  "jugcraft:stripped_rift_spire_log": [
+    "32",
+    "local axe-stripped lunar timber"
+  ],
+  "jugcraft:studio_earth": [
+    "1",
+    "local Station Zero salvage"
+  ],
+  "jugcraft:studio_floodlight": [
+    "1",
+    "local Station Zero salvage"
+  ],
+  "jugcraft:studio_sky": [
+    "1",
+    "local Station Zero salvage"
+  ],
+  "jugcraft:studio_strip_light": [
+    "1",
+    "local Station Zero salvage"
+  ],
+  "jugcraft:sun_channel": [
+    "1",
+    "local temple salvage and repeatable trade"
+  ],
+  "jugcraft:sunward_gold_wedge": [
+    "1",
+    "local Bellmarket dairy salvage. One per cutting, curd or serving"
+  ],
+  "jugcraft:sunward_gold_wheel": [
+    "4",
+    "local Bellmarket dairy salvage. One per cutting, curd or serving"
+  ],
+  "jugcraft:supps_flax": [
+    "1",
+    "local renewable plant credit (retain one essence per harvest)"
+  ],
+  "jugcraft:supps_soap": [
+    "1",
+    "local cleaning input (retain existing credit for clearing a board)"
+  ],
+  "jugcraft:surveyor_mantle": [
+    "1",
+    "local glass market salvage and repeatable trade"
+  ],
+  "jugcraft:surveyor_wrap": [
+    "1",
+    "local glass market salvage and repeatable trade"
+  ],
+  "jugcraft:suspended_sail": [
+    "1",
+    "local temple salvage and repeatable trade"
+  ],
+  "jugcraft:tether_root": [
+    "1",
+    "local renewable root harvest"
+  ],
+  "jugcraft:theatre_horn": [
+    "1",
+    "reserved Martian port item"
+  ],
+  "jugcraft:thyme": [
+    "1",
+    "local renewable farm harvest salvage (retain existing one essence per ingredient)"
+  ],
+  "jugcraft:tidal_lining": [
+    "1",
+    "local glass market salvage and repeatable trade"
+  ],
+  "jugcraft:tide_chime_door": [
+    "16",
+    "local inlaid district door salvage"
+  ],
+  "jugcraft:tide_lamp": [
+    "1",
+    "local canal market salvage for bulk goods traded for crops"
+  ],
+  "jugcraft:tide_seal": [
+    "1",
+    "local reserved river temple salvage"
+  ],
+  "jugcraft:tide_shutter": [
+    "1",
+    "local reserved river temple salvage"
+  ],
+  "jugcraft:tide_trial_tile": [
+    "8",
+    "local trial architecture salvage"
+  ],
+  "jugcraft:tomb_orrery": [
+    "1",
+    "reserved Martian port item"
+  ],
+  "jugcraft:torn_pennant": [
+    "1",
+    "local temple salvage and repeatable trade"
+  ],
+  "jugcraft:tram_bell": [
+    "1",
+    "local Station Zero salvage"
+  ],
+  "jugcraft:tram_guide": [
+    "1",
+    "local Station Zero salvage"
+  ],
+  "jugcraft:twigworks_bamboo_leaves": [
+    "1",
+    "local ordinary foliage"
+  ],
+  "jugcraft:twigworks_pebble": [
+    "1",
+    "local loose stone"
+  ],
+  "jugcraft:twin_sails_chart": [
+    "1",
+    "local moored market salvage"
+  ],
+  "jugcraft:twin_sails_hanging": [
+    "1",
+    "local canal weaving salvage"
+  ],
+  "jugcraft:twin_sails_loom": [
+    "1",
+    "local canal weaving salvage"
+  ],
+  "jugcraft:venus_scoria": [
+    "4",
+    "local Venusian quarry stone"
+  ],
+  "jugcraft:verdigris_faience": [
+    "1",
+    "local glass market salvage and repeatable trade"
+  ],
+  "jugcraft:violet_lanternbloom": [
+    "1",
+    "local renewable plant credit (retain one essence per harvest)"
+  ],
+  "jugcraft:warty_gourd": [
+    "1",
+    "local renewable farm harvest salvage (retain existing one essence per ingredient)"
+  ],
+  "jugcraft:watcher_relief": [
+    "1",
+    "local temple salvage and repeatable trade"
+  ],
+  "jugcraft:water_stair_chart": [
+    "1",
+    "local moored market salvage"
+  ],
+  "jugcraft:water_stair_hanging": [
+    "1",
+    "local canal weaving salvage"
+  ],
+  "jugcraft:water_stair_loom": [
+    "1",
+    "local canal weaving salvage"
+  ],
+  "jugcraft:well_of_light": [
+    "1",
+    "local temple salvage and repeatable trade"
+  ],
+  "jugcraft:werewolf_pelt": [
+    "1",
+    "local ungraded hide salvage (retain existing one essence per ingredient)"
+  ],
+  "jugcraft:white_pumpkin": [
+    "1",
+    "local renewable farm harvest salvage (retain existing one essence per ingredient)"
+  ],
+  "jugcraft:whitecap_frieze": [
+    "1",
+    "local glass market salvage and repeatable trade"
+  ],
+  "jugcraft:wilds_clawed_log": [
+    "32",
+    "local Log budget, including stripping and charcoal"
+  ],
+  "jugcraft:wilds_raked_sand": [
+    "1",
+    "local Sand and raked sand share the underlying terrain price"
+  ],
+  "jugcraft:wilds_red_raked_sand": [
+    "1",
+    "local Sand and raked sand share the underlying terrain price"
+  ],
+  "jugcraft:wind_date": [
+    "1",
+    "local glass market salvage and repeatable trade"
+  ],
+  "jugcraft:wind_harp_chart": [
+    "1",
+    "local moored market salvage"
+  ],
+  "jugcraft:wind_harp_hanging": [
+    "1",
+    "local canal weaving salvage"
+  ],
+  "jugcraft:wind_harp_loom": [
+    "1",
+    "local canal weaving salvage"
+  ],
+  "jugcraft:wind_packed_ochre": [
+    "1",
+    "local Station Zero salvage"
+  ],
+  "jugcraft:witchglass_orchid": [
+    "1",
+    "local renewable plant credit (retain one essence per harvest)"
+  ],
+  "jugcraft:wreck_tally": [
+    "1",
+    "local single wreck receipt salvage"
+  ],
+  "jugcraft:yarn": [
+    "1",
+    "local spun fiber salvage (retain existing one essence per ingredient)"
+  ],
+  "jugcraft:zero_wind_mast": [
+    "1",
+    "local Station Zero salvage"
+  ],
+  "jugcraft:zucchini": [
+    "1",
+    "local renewable farm harvest salvage (retain existing one essence per ingredient)"
+  ],
+  "minecraft:amethyst_cluster": [
+    "1",
+    "local intact specimen credit for the display model (retain existing salvage, no cluster output)"
+  ],
+  "minecraft:cinnabar": [
+    "4",
+    "local Uncommon cave stone, priced like tuff"
+  ],
+  "minecraft:exposed_copper": [
+    "1152",
+    "local Oxidation preserves nine copper ingots"
+  ],
+  "minecraft:exposed_copper_bulb": [
+    "1264",
+    "local Oxidation preserves the unwaxed bulb"
+  ],
+  "minecraft:gilded_blackstone": [
+    "10240/9",
+    "local Maximum five gold nuggets from a broken block"
+  ],
+  "minecraft:oxidized_copper": [
+    "1152",
+    "local Oxidation preserves nine copper ingots"
+  ],
+  "minecraft:oxidized_copper_bulb": [
+    "1264",
+    "local Oxidation preserves the unwaxed bulb"
+  ],
+  "minecraft:reinforced_deepslate": [
+    "2",
+    "local Structure stone, deepslate salvage only"
+  ],
+  "minecraft:soul_soil": [
+    "49",
+    "local soul soil at the interchangeable soul sand price for torches and campfires"
+  ],
+  "minecraft:sulfur": [
+    "768",
+    "local Four industrial sulfur dust at 192 each"
+  ],
+  "minecraft:sulfur_spike": [
+    "192",
+    "local Four spikes make one sulfur block"
+  ],
+  "minecraft:sunflower": [
+    "16",
+    "local double flower accounting"
+  ],
+  "minecraft:weathered_copper": [
+    "1152",
+    "local Oxidation preserves nine copper ingots"
+  ],
+  "minecraft:weathered_copper_bulb": [
+    "1264",
+    "local Oxidation preserves the unwaxed bulb"
+  ]
+}

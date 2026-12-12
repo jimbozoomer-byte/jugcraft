@@ -60,7 +60,8 @@ public final class Jugs {
                 MarketDirectory.DeliveryNews.CODEC.listOf().optionalFieldOf("market_news",java.util.List.of()).forGetter(d->d.marketNews),
                 ApartmentBook.CODEC.optionalFieldOf("apartments").forGetter(d -> java.util.Optional.of(d.apartments)),
                 Codec.unboundedMap(UUIDUtil.STRING_CODEC,net.minecraft.core.BlockPos.CODEC.listOf()).optionalFieldOf("reclaim_locations",Map.of()).forGetter(d->d.reclaimLocations),
-                WesternTradeBook.CODEC.optionalFieldOf("western_business").forGetter(d -> java.util.Optional.of(d.business)))
+                WesternTradeBook.CODEC.optionalFieldOf("western_business").forGetter(d -> java.util.Optional.of(d.business)),
+                Codec.unboundedMap(UUIDUtil.STRING_CODEC, Codec.STRING).optionalFieldOf("grave_payments", Map.of()).forGetter(d -> d.gravePayments))
 				.apply(i, Data::new));
 		static final SavedDataType<Data> TYPE = new SavedDataType<>(Jugcraft.id("jugs"), Data::new, CODEC, null);
 
@@ -69,6 +70,20 @@ public final class Jugs {
         final java.util.List<MarketDirectory.DeliveryNews> marketNews = new java.util.ArrayList<>();
         final ApartmentBook apartments;
         final WesternTradeBook business;
+        // One recent receipt per payer, saved in the same record as the debit.
+        private final Map<UUID,String> gravePayments = new HashMap<>();
+
+        public boolean paidForGrave(UUID owner, UUID receipt) {
+            return receipt.toString().equals(gravePayments.get(owner));
+        }
+
+        public boolean payForGrave(UUID owner, UUID receipt, long fee) {
+            if (paidForGrave(owner, receipt)) return true;
+            if (!take(owner, fee)) return false;
+            gravePayments.put(owner, receipt.toString());
+            setDirty();
+            return true;
+        }
         final Map<UUID,java.util.List<net.minecraft.core.BlockPos>> reclaimLocations = new HashMap<>();
 
 		Data() {
@@ -77,7 +92,8 @@ public final class Jugs {
 		}
 
 		Data(Map<UUID, Long> saved, Map<String, TownCommissions.Delivery> civic, java.util.List<MarketDirectory.DeliveryNews> news, java.util.Optional<ApartmentBook> apartments,
-                Map<UUID,java.util.List<net.minecraft.core.BlockPos>> reclaimLocations, java.util.Optional<WesternTradeBook> business) {
+                Map<UUID,java.util.List<net.minecraft.core.BlockPos>> reclaimLocations, java.util.Optional<WesternTradeBook> business, Map<UUID,String> gravePayments) {
+            this.gravePayments.putAll(gravePayments);
             this.marketNews.addAll(news.stream().limit(6).toList());
             this.business = business.orElseGet(WesternTradeBook::new);
             this.reclaimLocations.putAll(reclaimLocations);

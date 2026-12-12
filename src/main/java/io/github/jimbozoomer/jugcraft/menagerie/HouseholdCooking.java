@@ -21,6 +21,16 @@ public final class HouseholdCooking extends AbstractCookingRecipe {
             SERIALIZERS.put(kind,Registry.register(BuiltInRegistries.RECIPE_SERIALIZER,Jugcraft.id("household_"+kind),new RecipeSerializer<>(cookingMapCodec(factory),cookingStreamCodec(factory))));
         }
     }
+    /** The countertop appliances share the current household recipes and cooking durations.
+     * Their slots represent plain slices and sandwiches, so reject incompatible pack outputs. */
+    public static int toasterTicks(net.minecraft.server.level.ServerLevel level,Item input,Item expected){
+        var type=TYPES.get("toaster");
+        if(type==null)return 0;
+        var slot=new SingleRecipeInput(input.getDefaultInstance());
+        return level.recipeAccess().getRecipeFor(type,slot,level)
+            .filter(r->ItemStack.matches(r.value().assemble(slot),expected.getDefaultInstance()))
+            .map(r->Math.max(1,r.value().cookingTime())).orElse(0);
+    }
     @Override protected Item furnaceIcon(){return Items.FURNACE;}
     @Override public RecipeSerializer<HouseholdCooking> getSerializer(){return SERIALIZERS.get(appliance);}
     @Override public RecipeType<HouseholdCooking> getType(){return TYPES.get(appliance);}

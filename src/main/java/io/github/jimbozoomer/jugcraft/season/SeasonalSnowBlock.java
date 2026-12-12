@@ -31,9 +31,7 @@ public class SeasonalSnowBlock extends SnowLayerBlock {
 	protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
 		if (!SeasonState.serverSnowing()) {
 			melt(state, level, pos);
-			return;
 		}
-		super.randomTick(state, level, pos, random);
 	}
 
 	/** Takes one layer off (the last one leaves air); no snowballs drop, the snow just melts. */

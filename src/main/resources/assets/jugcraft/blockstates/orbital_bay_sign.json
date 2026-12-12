@@ -1,0 +1,260 @@
+{
+  "variants": {
+    "facing=north,mark=0": {
+      "model": "jugcraft:block/orbital_bay_sign_0",
+      "y": 0
+    },
+    "facing=east,mark=0": {
+      "model": "jugcraft:block/orbital_bay_sign_0",
+      "y": 90
+    },
+    "facing=south,mark=0": {
+      "model": "jugcraft:block/orbital_bay_sign_0",
+      "y": 180
+    },
+    "facing=west,mark=0": {
+      "model": "jugcraft:block/orbital_bay_sign_0",
+      "y": 270
+    },
+    "facing=north,mark=1": {
+      "model": "jugcraft:block/orbital_bay_sign_1",
+      "y": 0
+    },
+    "facing=east,mark=1": {
+      "model": "jugcraft:block/orbital_bay_sign_1",
+      "y": 90
+    },
+    "facing=south,mark=1": {
+      "model": "jugcraft:block/orbital_bay_sign_1",
+      "y": 180
+    },
+    "facing=west,mark=1": {
+      "model": "jugcraft:block/orbital_bay_sign_1",
+      "y": 270
+    },
+    "facing=north,mark=2": {
+      "model": "jugcraft:block/orbital_bay_sign_2",
+      "y": 0
+    },
+    "facing=east,mark=2": {
+      "model": "jugcraft:block/orbital_bay_sign_2",
+      "y": 90
+    },
+    "facing=south,mark=2": {
+      "model": "jugcraft:block/orbital_bay_sign_2",
+      "y": 180
+    },
+    "facing=west,mark=2": {
+      "model": "jugcraft:block/orbital_bay_sign_2",
+      "y": 270
+    },
+    "facing=north,mark=3": {
+      "model": "jugcraft:block/orbital_bay_sign_3",
+      "y": 0
+    },
+    "facing=east,mark=3": {
+      "model": "jugcraft:block/orbital_bay_sign_3",
+      "y": 90
+    },
+    "facing=south,mark=3": {
+      "model": "jugcraft:block/orbital_bay_sign_3",
+      "y": 180
+    },
+    "facing=west,mark=3": {
+      "model": "jugcraft:block/orbital_bay_sign_3",
+      "y": 270
+    },
+    "facing=north,mark=4": {
+      "model": "jugcraft:block/orbital_bay_sign_4",
+      "y": 0
+    },
+    "facing=east,mark=4": {
+      "model": "jugcraft:block/orbital_bay_sign_4",
+      "y": 90
+    },
+    "facing=south,mark=4": {
+      "model": "jugcraft:block/orbital_bay_sign_4",
+      "y": 180
+    },
+    "facing=west,mark=4": {
+      "model": "jugcraft:block/orbital_bay_sign_4",
+      "y": 270
+    },
+    "facing=north,mark=5": {
+      "model": "jugcraft:block/orbital_bay_sign_5",
+      "y": 0
+    },
+    "facing=east,mark=5": {
+      "model": "jugcraft:block/orbital_bay_sign_5",
+      "y": 90
+    },
+    "facing=south,mark=5": {
+      "model": "jugcraft:block/orbital_bay_sign_5",
+      "y": 180
+    },
+    "facing=west,mark=5": {
+      "model": "jugcraft:block/orbital_bay_sign_5",
+      "y": 270
+    },
+    "facing=north,mark=6": {
+      "model": "jugcraft:block/orbital_bay_sign_6",
+      "y": 0
+    },
+    "facing=east,mark=6": {
+      "model": "jugcraft:block/orbital_bay_sign_6",
+      "y": 90
+    },
+    "facing=south,mark=6": {
+      "model": "jugcraft:block/orbital_bay_sign_6",
+      "y": 180
+    },
+    "facing=west,mark=6": {
+      "model": "jugcraft:block/orbital_bay_sign_6",
+      "y": 270
+    },
+    "facing=north,mark=7": {
+      "model": "jugcraft:block/orbital_bay_sign_7",
+      "y": 0
+    },
+    "facing=east,mark=7": {
+      "model": "jugcraft:block/orbital_bay_sign_7",
+      "y": 90
+    },
+    "facing=south,mark=7": {
+      "model": "jugcraft:block/orbital_bay_sign_7",
+      "y": 180
+    },
+    "facing=west,mark=7": {
+      "model": "jugcraft:block/orbital_bay_sign_7",
+      "y": 270
+    },
+    "facing=north,mark=8": {
+      "model": "jugcraft:block/orbital_bay_sign_8",
+      "y": 0
+    },
+    "facing=east,mark=8": {
+      "model": "jugcraft:block/orbital_bay_sign_8",
+      "y": 90
+    },
+    "facing=south,mark=8": {
+      "model": "jugcraft:block/orbital_bay_sign_8",
+      "y": 180
+    },
+    "facing=west,mark=8": {
+      "model": "jugcraft:block/orbital_bay_sign_8",
+      "y": 270
+    },
+    "facing=north,mark=9": {
+      "model": "jugcraft:block/orbital_bay_sign_9",
+      "y": 0
+    },
+    "facing=east,mark=9": {
+      "model": "jugcraft:block/orbital_bay_sign_9",
+      "y": 90
+    },
+    "facing=south,mark=9": {
+      "model": "jugcraft:block/orbital_bay_sign_9",
+      "y": 180
+    },
+    "facing=west,mark=9": {
+      "model": "jugcraft:block/orbital_bay_sign_9",
+      "y": 270
+    },
+    "facing=north,mark=10": {
+      "model": "jugcraft:block/orbital_bay_sign_10",
+      "y": 0
+    },
+    "facing=east,mark=10": {
+      "model": "jugcraft:block/orbital_bay_sign_10",
+      "y": 90
+    },
+    "facing=south,mark=10": {
+      "model": "jugcraft:block/orbital_bay_sign_10",
+      "y": 180
+    },
+    "facing=west,mark=10": {
+      "model": "jugcraft:block/orbital_bay_sign_10",
+      "y": 270
+    },
+    "facing=north,mark=11": {
+      "model": "jugcraft:block/orbital_bay_sign_11",
+      "y": 0
+    },
+    "facing=east,mark=11": {
+      "model": "jugcraft:block/orbital_bay_sign_11",
+      "y": 90
+    },
+    "facing=south,mark=11": {
+      "model": "jugcraft:block/orbital_bay_sign_11",
+      "y": 180
+    },
+    "facing=west,mark=11": {
+      "model": "jugcraft:block/orbital_bay_sign_11",
+      "y": 270
+    },
+    "facing=north,mark=12": {
+      "model": "jugcraft:block/orbital_bay_sign_12",
+      "y": 0
+    },
+    "facing=east,mark=12": {
+      "model": "jugcraft:block/orbital_bay_sign_12",
+      "y": 90
+    },
+    "facing=south,mark=12": {
+      "model": "jugcraft:block/orbital_bay_sign_12",
+      "y": 180
+    },
+    "facing=west,mark=12": {
+      "model": "jugcraft:block/orbital_bay_sign_12",
+      "y": 270
+    },
+    "facing=north,mark=13": {
+      "model": "jugcraft:block/orbital_bay_sign_13",
+      "y": 0
+    },
+    "facing=east,mark=13": {
+      "model": "jugcraft:block/orbital_bay_sign_13",
+      "y": 90
+    },
+    "facing=south,mark=13": {
+      "model": "jugcraft:block/orbital_bay_sign_13",
+      "y": 180
+    },
+    "facing=west,mark=13": {
+      "model": "jugcraft:block/orbital_bay_sign_13",
+      "y": 270
+    },
+    "facing=north,mark=14": {
+      "model": "jugcraft:block/orbital_bay_sign_14",
+      "y": 0
+    },
+    "facing=east,mark=14": {
+      "model": "jugcraft:block/orbital_bay_sign_14",
+      "y": 90
+    },
+    "facing=south,mark=14": {
+      "model": "jugcraft:block/orbital_bay_sign_14",
+      "y": 180
+    },
+    "facing=west,mark=14": {
+      "model": "jugcraft:block/orbital_bay_sign_14",
+      "y": 270
+    },
+    "facing=north,mark=15": {
+      "model": "jugcraft:block/orbital_bay_sign_15",
+      "y": 0
+    },
+    "facing=east,mark=15": {
+      "model": "jugcraft:block/orbital_bay_sign_15",
+      "y": 90
+    },
+    "facing=south,mark=15": {
+      "model": "jugcraft:block/orbital_bay_sign_15",
+      "y": 180
+    },
+    "facing=west,mark=15": {
+      "model": "jugcraft:block/orbital_bay_sign_15",
+      "y": 270
+    }
+  }
+}

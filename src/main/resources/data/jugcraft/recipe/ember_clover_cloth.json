@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "CC",
+    "CX"
+  ],
+  "key": {
+    "C": "jugcraft:silver_clover",
+    "X": "jugcraft:rift_saffron"
+  },
+  "result": {
+    "id": "jugcraft:ember_clover_cloth",
+    "count": 4
+  }
+}

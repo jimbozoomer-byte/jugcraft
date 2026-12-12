@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "jugcraft:block/river_dial_2",
+    "end": "jugcraft:block/river_dial_2"
+  }
+}

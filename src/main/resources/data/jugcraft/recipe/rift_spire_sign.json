@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP",
+    "PPP",
+    " S "
+  ],
+  "key": {
+    "P": "jugcraft:rift_spire_planks",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "jugcraft:rift_spire_sign",
+    "count": 3
+  }
+}

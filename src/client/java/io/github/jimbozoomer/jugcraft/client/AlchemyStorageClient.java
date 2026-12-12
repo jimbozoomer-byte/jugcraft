@@ -13,6 +13,7 @@ public final class AlchemyStorageClient {
         MenuScreens.register(io.github.jimbozoomer.jugcraft.concordance.assay.AlchemyAutomation.MENU,AlchemyAutomationScreen::new);
         net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(AlchemyStorage.ENTITY,AlchemyChestRenderer::new);
         net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(io.github.jimbozoomer.jugcraft.concordance.assay.AlchemicalWorkshops.ENTITY,AlchemyChestRenderer::new);
+        AlchemyPatternScreen.registerKey();
         GemAbilitiesScreen.register();
         AlchemyFeedbackClient.register();
         AlchemyStorage.openManual=()->Minecraft.getInstance().gui.setScreen(new AlchemyStorageManualScreen());

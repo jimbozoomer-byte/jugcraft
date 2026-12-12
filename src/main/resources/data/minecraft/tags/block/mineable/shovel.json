@@ -84,6 +84,12 @@
     "jugcraft:ecology_snow_brick_stairs",
     "jugcraft:ecology_snow_brick_slab",
     "jugcraft:ecology_snow_brick_wall",
-    "jugcraft:diagonal_ecology_snow_brick_wall"
+    "jugcraft:diagonal_ecology_snow_brick_wall",
+    "jugcraft:lunar_regolith",
+    "jugcraft:crater_moss",
+    "jugcraft:silver_pasture",
+    "jugcraft:martian_ochre",
+    "jugcraft:wind_packed_ochre",
+    "jugcraft:mirror_burrow"
   ]
 }

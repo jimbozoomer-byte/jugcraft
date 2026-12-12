@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": "jugcraft:moon_chalk"
+  },
+  "result": {
+    "id": "jugcraft:moon_chalk_slab",
+    "count": 6
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "beat=0": {
+      "model": "jugcraft:block/shore_note_1"
+    },
+    "beat=1": {
+      "model": "jugcraft:block/shore_note_3"
+    },
+    "beat=2": {
+      "model": "jugcraft:block/shore_note_2"
+    },
+    "beat=3": {
+      "model": "jugcraft:block/shore_note_0"
+    },
+    "beat=4": {
+      "model": "jugcraft:block/shore_note_1"
+    },
+    "beat=5": {
+      "model": "jugcraft:block/shore_note_0"
+    },
+    "beat=6": {
+      "model": "jugcraft:block/shore_note_2"
+    }
+  }
+}

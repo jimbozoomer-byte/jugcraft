@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "growth=0": {
+      "model": "jugcraft:block/silver_clover_bed_0"
+    },
+    "growth=1": {
+      "model": "jugcraft:block/silver_clover_bed_1"
+    },
+    "growth=2": {
+      "model": "jugcraft:block/silver_clover_bed_2"
+    },
+    "growth=3": {
+      "model": "jugcraft:block/silver_clover_bed_3"
+    }
+  }
+}

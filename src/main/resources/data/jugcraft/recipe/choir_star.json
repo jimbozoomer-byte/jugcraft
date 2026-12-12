@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " D ",
+    " F ",
+    " A "
+  ],
+  "key": {
+    "D": "minecraft:yellow_dye",
+    "F": "jugcraft:choir_fresco",
+    "A": "jugcraft:choir_ashlar"
+  },
+  "result": {
+    "id": "jugcraft:choir_star",
+    "count": 1
+  }
+}

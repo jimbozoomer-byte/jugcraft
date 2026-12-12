@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SGS",
+    "SGS"
+  ],
+  "key": {
+    "S": "minecraft:stick",
+    "G": "jugcraft:reed_grain"
+  },
+  "result": {
+    "id": "jugcraft:reed_fence_gate",
+    "count": 1
+  }
+}

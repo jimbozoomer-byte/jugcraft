@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "jugcraft:block/rift_spire_sapling_1"
+  }
+}

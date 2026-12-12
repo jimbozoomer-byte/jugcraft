@@ -172,6 +172,8 @@
       "required": false
     },
     "jugcraft:college_balustrade",
-    "jugcraft:college_ivory_rail"
+    "jugcraft:college_ivory_rail",
+    "jugcraft:orchard_pickets",
+    "jugcraft:cloudwillow_rail"
   ]
 }

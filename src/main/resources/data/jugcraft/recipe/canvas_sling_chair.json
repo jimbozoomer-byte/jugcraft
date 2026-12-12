@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " S ",
+    "RWR",
+    "GWG"
+  ],
+  "key": {
+    "W": "minecraft:white_wool",
+    "G": "minecraft:green_wool",
+    "R": "minecraft:string",
+    "S": "minecraft:iron_chain"
+  },
+  "result": {
+    "id": "jugcraft:canvas_sling_chair",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

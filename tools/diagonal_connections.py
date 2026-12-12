@@ -66,13 +66,14 @@ JUGCRAFT_WALLS += sorted(OWNER_WALLS | NEWEST_CONNECTIONS["wall"])
 from jimtafacts_network_decor import FAMILIES as JIMTA_WALL_FAMILIES
 JUGCRAFT_WALLS += ['jimta_' + stem + '_wall' for stem, _ in JIMTA_WALL_FAMILIES]
 JUGCRAFT_PANES = [f"wildlife_{color}_froglass_pane" for color in ["azure", "crimson", "verdant"]]
-JUGCRAFT_PANES += ["rime_glass_pane", "rime_oak_window_pane", "rime_abbey_glass_pane"]
+JUGCRAFT_PANES += ["rime_glass_pane", "rime_oak_window_pane", "rime_abbey_glass_pane", "orchid_greenhouse_pane"]
 JUGCRAFT_PANES += sorted(NEWEST_CONNECTIONS["pane"] | NEWEST_CONNECTIONS["bars"])
 # The block each wall becomes while it joins diagonally.
 DIAGONAL_WALL = "diagonal_{}"
 
 
 import builders_yard
+JUGCRAFT_WALLS.append("lunar_basalt_brick_wall")
 JUGCRAFT_WALLS += sorted(k for k in builders_yard.names() if k.endswith("_wall"))
 JUGCRAFT_WALLS += ["bluebell_porcelain_wall", "chocolate_shop_milk_wall", "chocolate_shop_dark_wall", "chocolate_shop_white_wall"]
 
@@ -85,13 +86,15 @@ def all_walls():
 def jugcraft_fences():
     """Jugcraft's own fences: every wood set's and the wrought-iron cemetery fence."""
     import agriculture
-    return [f"{wood}_fence" for wood in agriculture.WOOD_SETS] + [agriculture.CEMETERY_FENCE["fence"], "nouveau_archwood_fence", "jimta_iron_fence", "cottage_bow_railing"] + sorted(OWNER_FENCES | NEWEST_CONNECTIONS["fence"])
+    return [f"{wood}_fence" for wood in agriculture.WOOD_SETS] + [agriculture.CEMETERY_FENCE["fence"], "nouveau_archwood_fence", "jimta_iron_fence", "cottage_bow_railing", "cloudwillow_rail"] + sorted(OWNER_FENCES | NEWEST_CONNECTIONS["fence"])
 
 
 def blocks():
     """Every block in #jugcraft:connects_diagonally, as IDs."""
     return ([f"minecraft:{name}" for name in VANILLA_FENCES + VANILLA_PANES + list(VANILLA_BARS) + VANILLA_WALLS]
             + [f"{MOD}:{name}" for name in jugcraft_fences() + JUGCRAFT_WALLS + JUGCRAFT_PANES]
+            # The lunar generator writes these after creating the straight sides.
+            + [f"{MOD}:{k}" for k in ("bell_willow_fence", "milkglass_pear_fence", "rift_spire_fence", "sunmetal_grille")]
             # Home interiors emits its own arms after the main diagonal pass.
             + [f"{MOD}:college_balustrade", f"{MOD}:college_ivory_rail"]
             + [f"{MOD}:starfall_glass_{k}_pane" for k in ("glacier", "rose", "violet", "honey", "aurora", "pearl")])

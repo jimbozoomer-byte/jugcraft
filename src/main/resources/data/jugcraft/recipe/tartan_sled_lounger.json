@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "pattern": [
+    "  R",
+    "SGS",
+    "I I"
+  ],
+  "key": {
+    "R": "minecraft:red_wool",
+    "S": "minecraft:spruce_slab",
+    "G": "minecraft:green_carpet",
+    "I": "minecraft:iron_nugget"
+  },
+  "result": {
+    "id": "jugcraft:tartan_sled_lounger",
+    "count": 1
+  }
+}

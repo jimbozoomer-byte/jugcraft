@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "P"
+  ],
+  "key": {
+    "P": "jugcraft:rift_spire_planks"
+  },
+  "result": {
+    "id": "jugcraft:rift_spire_button",
+    "count": 1
+  }
+}

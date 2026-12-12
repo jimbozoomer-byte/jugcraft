@@ -1,0 +1,85 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "jugcraft:block/rosebow/rosebow_table"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/rosebow/rosebow_corner",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "north": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/rosebow/rosebow_edging",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/rosebow/rosebow_corner",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/rosebow/rosebow_edging",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/rosebow/rosebow_corner",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/rosebow/rosebow_edging",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "south": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/rosebow/rosebow_corner",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/rosebow/rosebow_edging",
+        "y": 270
+      }
+    }
+  ]
+}

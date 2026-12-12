@@ -1,5 +1,218 @@
 # Jugcraft TODO
 
+## December 12 — Venus and station performance
+
+- [x] Connect the [Orchid Flotillas](features/venus.md) to the flight chart. Add nursery work, apothecary trades, balloon sheep and passenger flights between markets.
+- [x] Skip empty garden sections during pollinator searches, deduplicate port checks and reduce station air scan allocations. See [verification](TESTING.md#wayfarer-winter-verification).
+
+## December 11 — Drift Harbor, Bellmarket and the first workshop
+
+- [x] Add an Asteroid Belt destination. Fly to [Drift Harbor](features/asteroid-belt.md), walk the wreck and ice haulways, tend hanging roots and stone grazers, and pilot a lander out to copy the ice tender's original ship pattern.
+- [x] Give the Belt a flyable glasshouse berth, ice-fed mineral mushroom beds, digging burrowbees, a portable brood cell and a cooked griddle for the harbor trade.
+- [x] Offer free passenger passage from the two public counters at Drift Harbor to each traveler’s last safe Overworld departure. Test canceling, boarding, returning with personal inventory and leaving the ship behind.
+- [x] Build the [Closed Gate freight-yard kitchen](features/lunaryan-districts.md#cook-at-the-closed-gate-freight-yard). Cook native saffron and moon curd for lunar porters. Check the entrance, stove and serving at player height.
+- [x] Give Bellmarket a [working shellfish landing](features/lunar-fieldwork.md). Grow and eat mussels, cook chowder, load a willow skiff and sell a catch from the hold while seated at the keeper's dock.
+- [x] Build the first workshop from an empty survival inventory. Fuel the generator, alloy the first four brass, and run the hillside press on copper cable to stamp iron, bronze and tin plates. Use the first four brass to craft a wire drawer and draw three copper wires on the same network. Resolve the starter tool recipe conflicts. Give the three machines' dimensions and show where a blocked placement fails.
+- [ ] Continue the same survival route from the powered wire drawer through the coke oven, steel foundry, remaining machines, flight parts, launch and oxygen stops. Reopen a suitable closed busy multiplayer save when available. The local two-player upgrade rehearsal is recorded in [testing](TESTING.md).
+- [x] Inspect the existing gun collection at inventory scale and map the [six photo groups](plans/dec08-item-art/catalog-review.md) to the project's models, textures, animation rigs, sounds and recipes.
+
+## December 10 — Work in the ports and on the Moon
+
+For new areas, start with what people do there. Give visitors routes to explore, salvage to bring home, animals to tend and useful jobs for neighbors. Reserve puzzles for specific stories. Leave existing quests in place.
+
+- [x] Give fresh [Martian ports](features/river-ports.md) distinct pyramids, public interiors and local rewards. Harvest rose salt at Water Stair, salvage ferry silk and repair the market shade at Twin Sails, or hear a performance under Wind Harp. Each works before the older river archive opens.
+- [x] Add a [working dairy porch](features/lunar-fieldwork.md) to fresh Milkglass streets. Hang curds for Cloud Cheese and serve it on Honey Pear Toast. Mark the stairs and lift at Closed Gate.
+- [x] Visit three lunar survey stops. Copy prints from each camera and raise glass moths on native leaves. Read the field book again while sneaking for farther sites.
+- [x] Review the Moon and Mars farm art at player height. Show light and heavy cargo on both sailback coats and make individual date squares easier to see. See the [comparison](plans/farm-art-review.md).
+- [x] Give Martian Ochre a second use. Sneak to find each new port type, even from an older town. Bring Rose Salt to Milkglass for a wheel to share or sell at Bellmarket.
+- [x] Add a [first workshop list](features/spaceflight.md#build-the-workshop) and check the full machine and launch recipes with coal power. See [play checks and limits](TESTING.md#ports-ranches-and-the-first-workshop).
+- [ ] Continue the regional art review in the other settlements. Check the street from its entrance and from a working counter. Give residents different spaces to gather, eat and trade.
+
+## December 9 — The Singing Cut
+
+- [x] Cross the [glass road](features/singing-cut.md), hear the orchard, grow Wind Dates, share date squares, breed and pack sailbacks, raise wild mirror beetles and send parcels by saucer.
+- [x] Divert the flooded archive, face the Keeper and recover the reply together. Bring home a pump, survey clothes, capstones, two working exhibits and a freight cart.
+- [x] Survey Cydonia from orbit. Follow a held chart. Let natural dust storms uncover Station Zero. Keep the clear-weather route available.
+- [x] Add a [walkable lunar descent](features/lunaryan-districts.md#climb-down-without-the-lifts) to fresh courts and towns. Preserve older terrain.
+- [x] Add a live first-flight packing list. Exercise the workshop, both worlds and the trip home with supplied materials. Check the crossing with two clients and reopen older test saves. See [coverage and limits](TESTING.md#the-singing-cut).
+- [x] Expand the [pyramid interiors](plans/space-exploration.md#mars) with separate streets, salvage and local work.
+
+## December 9 — The lost shore and lunar mail
+
+- [x] Give the three [Martian markets](features/mars.md#ride-the-market-tide) distinct western streets, raised crossings, regional weaving and a moving chart trader. Finish partially generated older towns with their original plans. [Check copied saves](TESTING.md#the-lost-shore-and-lunar-mail) on both worlds.
+- [x] Connect the two archives. Pair recordings, project the coast, follow the survey to [Station Zero](features/station-zero.md), compare the three films and ride the tram together. Trade for a working tide clock and a rising harbor miniature.
+- [x] Raise [mirror beetles](features/mars.md#raise-mirror-beetles), harvest Glass Figs, breed another brood and serve Sunwheel Tart. Include the farms and expedition in the illustrated guide.
+- [x] Grow [wild lunar orchards](features/lunar-orchards.md#find-a-wild-orchard) beyond the towns. Use resin to seal willow boards. Build the Bellmarket boat shed and let players send parcels along their own canals.
+## December 8 — Holiday building blocks
+
+- [x] Add [solid red and white Candy Cane Blocks](features/winter-building-kits.md#giant-candy-canes) for giant builds. Cut either finish at the stonecutter. Both keep the end swirl and cost 64 essence.
+
+## December 8 — First Mars expedition and shared farms
+
+- [x] [Fly to Mars](features/mars.md) with a second traveler, restore the canal market, visit all three regional landmarks, read the Cydonia eye and open the lost shore under a pyramid. Give each visitor their own mural and musical souvenir.
+- [x] Give Mars its own building materials, growers, crops, canal chickens, irrigation and recipes. Add settlement controls to World Designer. Allow the tablet to learn 28 ordinary local materials and furnishings.
+- [x] Exchange copyable recipes between Milkglass and the canal towns. Serve Crescent Figs and Sunward Gratin. Run the orbital herd and dairy with two clients across unload and restart.
+
+## December 8 — Requested gun additions
+
+- [x] Compare all 111 existing Jugcraft guns in Minecraft and identify the art, poses, audio and integration each new design can share. See the [catalog review](plans/dec08-item-art/catalog-review.md).
+- [x] Implement all ten looks in the six [owner photo groups](plans/dec08-item-art/catalog-review.md#playable-finishes). The crafting recipes retain the original item’s ammo, attachments and name. Each finish has been checked in first person, third person, inventory and dropped-item views.
+
+## December 8 — Native worlds, farming and model quality
+
+[Planetary farm and building plans](plans/planetary-agriculture.md) · [Art standard for all future work](ART_DIRECTION.md#standard-for-every-new-model-and-building)
+
+- [x] **Rebuild the generated Moon palette.** [Orchards, materials, screenshots and checks](features/lunar-orchards.md). Three native wood families, nursery cuttings, local ground cover, masonry, pots and working joinery are in the local build. All nine new court, archive and district samples use only local materials plus air and water. Existing chunks keep their builds.
+- [x] **Give the three lunar districts different buildings and routes.** Bellmarket has canals and an island stage, Milkglass has orchards, a dairy and a cellar, and the Closed Gate has cliff checkpoints. Keep the wider settlement review below open. The December 9 copied-world check covers all three district boundaries.
+- [x] **Start regional farming in Milkglass.** Silverbees collect clover pollen, ripen pears and return comb. Players can move colonies, make honey pear tarts and trade with herders. The illustrated flight guide covers the full loop.
+- [ ] **Give every planet and moon its own farming traditions.** Design genuinely alien farms, regional relatives of familiar animals like Moon cattle, entirely new livestock, distinctive bees or other pollinators, native crops and local meals. Let players raise, harvest, trade and bring species home to suitable habitats. [Plans by destination](plans/planetary-agriculture.md#agriculture-by-destination).
+- [ ] **Differentiate civilizations sharing a world.** Give each people their own growers, farm techniques, architecture, cuisine, trade and useful rewards. Include Pleiadians, Reptilians, Greys and rival communities. [Civilization plans](plans/planetary-agriculture.md#traditions-that-travel-with-a-civilization).
+- [ ] **Review existing sets against the furniture standard.** Continue from the [Moon and Mars comparison](plans/farm-art-review.md). Fresh Martian towns now have distinct skylines. Flag weak surfaces, repeated buildings and unfinished details for individual refits. Apply the same standard to every future model, decoration, creature, plant, food, drink, machine and structure. Use intricate geometry where shape matters and dedicated pixel art on visible surfaces. Compare real in-game views up close and from normal playing distance.
+
+## December 7 — Map discovery and fog of war
+
+[Local comparison, screenshots and reproduction](features/diorama-pack.md#exploration-coverage-check) for the Complete pack's optional Diorama 0.1.1+26.3 map.
+
+- [x] **Clear known terrain faster on open.** Request nearby saved coverage at login. The two larger-route comparisons reached a clear center in 109 and 194 ms.
+- [x] **Keep explored areas visible through zoom changes.** Reuse aligned imagery and coverage while waiting for detail or overview tiles. Both runs kept known terrain visible across 48 rapid changes. Unknown land, cave, dimension and world checks passed locally.
+- [x] Reproduce shared multiplayer discoveries when switching accounts on one installation. Add an [optional separate map per login](features/diorama-pack.md#two-accounts-on-one-installation) and keep existing histories intact. Two private clients explored separate routes. Switching accounts hid the first route and switching back restored it.
+- [ ] Compare on a busy multiplayer save with independent player histories. Check Realms and retest before changing the optional map version.
+
+## December 7 — Winter rollout
+
+[December 7 local checks and rollout notes](features/winter-dec07-verification.md)
+
+## December 7 — Clockwork cathedral
+
+- [x] [The Infinite Workshop](features/meridian.md#the-infinite-workshop) is in local development. Meet Iona through the Thirteenth Hour’s south dial, build three little worlds, earn a clock and use the four patterns at home.
+
+## December 7 — Player bug reports
+
+[Local fixes and verification](features/tablet-and-winter-fixes.md) · Pending release.
+
+- [x] **Hanging decoration crash.** Guarded the reported invalid hanging state in [OwnerAmendmentRenderer](../src/client/java/io/github/jimbozoomer/jugcraft/client/OwnerAmendmentRenderer.java). Verified regular and soul lanterns recover when valid data arrives. The original player log was unavailable.
+- [x] **Present Wall Deco.** The thin upright outline follows the clicked wall. Checked placement, targeting, removal and walking space on all four faces.
+- [x] **Buildable Christmas tree targeting.** Reuse exact pick boxes and outline edges. Checked the geometry across the tree variants and measured frame times while aiming at and beside a decorated tree.
+
+## December 7 — Transmutation interface and visual refresh
+
+Apply these changes to the shared [tablet screen](../src/client/java/io/github/jimbozoomer/jugcraft/client/AlchemyPatternScreen.java). Check the Transmutation Tablet, placed Transmutation Table and Philosopher's Stone. Preserve learned patterns, ordinary clicks and current server-side eligibility and essence accounting. See [alchemy interfaces](features/alchemy-interface-and-access.md) and [building block coverage](plans/tablet-building-coverage.md).
+
+- [x] **Fix typing E in search.** Players report that typing `e` closes the screen. While the search box has focus, let it consume text and editing keys before inventory or action shortcuts. Test `e`, `E`, a rebound inventory key, paste and Escape. Keep normal shortcuts working outside search.
+- [x] **Shift + left-click a withdrawal ring item to put up to one full stack directly into inventory.** For example, give 64 grass blocks when affordable and space permits. Respect the item's stack limit, merge into compatible partial stacks first and cap the quantity by free space and available essence. Charge only for items delivered. If none fit, explain why. Leave the cursor stack alone.
+- [x] **Remove dissolve confirmations by default.** In the Tablet, Table and Philosopher's Stone, one click on Dissolve should immediately convert the eligible contents of the input slot, even with Quick Dissolve off. Remove the second click, confirmation prompt and pending confirmation state. Show the payout before the click and the result afterward. Keep eligibility checks and protect stored contents. Verify each action processes the stack exactly once.
+- [x] **Add a rebindable Dissolve shortcut.** Shift-clicking inventory items into the dissolve slot already works. Keep that behavior in normal mode. One key press should dissolve the staged stack immediately, just like one click on the button. Show the binding beside the action. Prevent held-key repeats and typing in search from consuming items.
+- [x] **Offer Quick Dissolve.** While enabled, Shift + left-click on an eligible inventory stack converts it directly into essence and learns its pattern where applicable. Allow ten different stacks in succession without a dialog, button press or extra key per stack. Keep withdrawal ring clicks separate. Leave rejected items and any existing staged input untouched. Show the item, quantity and essence credited.
+- [x] **Make the destructive mode unmistakable.** Quick mode starts off each time the screen opens. Explain the irreversible action beside the toggle, show a persistent labeled indicator and make it easy to turn off. Keep server protections for ineligible items and stored contents. Never dissolve an item just because the toggle changed.
+- [x] **Redesign the shared screen.** Keep the recognizable withdrawal ring. Give search more room, group inputs and actions together, separate dissolving from withdrawing visually and make the essence balance prominent. Show the hovered item's name, unit price, affordable stack quantity and click shortcuts. Preview the dissolve payout. Explain disabled actions, use readable contrast and spacing, and distinguish active modes with text and icons as well as color.
+- [x] **Check every entry point.** Opened the Tablet, Table and Stone in Minecraft and checked staging, one-click dissolution and reset on close. Compared the original and new screens, including two GUI scales. Server tests cover capacity, payment, repeated clicks and stale requests.
+- [x] **Two-player tablet transfers.** Fixed stale inventory slots when closing mid-transfer. Two clients passed burst withdrawals, dissolves, filter changes, immediate close and balance checks after reopening, including 220 ms of added round-trip delay.
+- [ ] Revisit the affected winter build after chunk reload and reconnect if the reporting player can supply the world details or crash log.
+
+## December 7 — Rocketry, alien worlds and space stations
+
+[Space exploration plan](plans/space-exploration.md) · Build an Ad Astra-inspired space program in Jugcraft. Players should be able to launch together, pilot a ship, settle in orbit and bring home discoveries from distinct alien civilizations.
+
+Local first expedition, December 7 · OpenAI Codex (GPT-6). See [Wayfarer and the Moon](features/spaceflight.md) for recipes, limits, checks and remaining work. The broader goals below stay open for the missing ships, settlements and destinations.
+
+- [x] Fly solo or with a passenger between the Overworld, orbit and the Moon. Carry cargo, confirm the route together, mark a berth and call for rescue if stranded.
+- [x] Build a sealed station. Supply JE and water, cycle paired doors, inspect pressure and leaks, and refill EVA cylinders. Add hull finishes, portholes, grating, working gauges and changeable bay signs.
+- [x] Find Lunaryan listening courts in new Moon terrain, echo their songs and visit three underground archive variants. Record music boxes and rebuild the murals.
+- [x] Grow curd caps, age cheese and serve individual portions. Add vanilla recipe discoveries.
+- [x] [Explore the first three underground districts](features/lunaryan-districts.md). Follow charts and colored lifts. Choose district spacing or courts alone in World Designer for new worlds. Browse 42 illustrated topics through `/flightguide contents`.
+- [x] Give all six [Lunaryan roles](features/lunaryan-districts.md#meet-the-lunaryans) moon-gray faces, large reflective eyes and individual ranch outfits. Match the singing effigy to the Keeper.
+- [x] Trade with Lunaryans, restore Bellmarket’s split bell, hatch a musical companion and power the public air room. Bring home awnings, playable doors and rose windows.
+- [x] Raise a Milkglass herd, culture milk and press and age four cheeses. Enter tastings, serve fondue and fill daily orders for a working clock, chair and orrery.
+- [x] Pass the Closed Gate inspections, expand an EVA pack and walk the Keeper’s five signs. Include an untimed option with the same rewards.
+- [x] Add [Milkglass cattle rounds](features/lunaryan-districts.md#milk-rounds). A working hand visits the pens and dairy, reports the herd, calls a ready cow to the rail and gives the next milk time.
+- [ ] Extend the lunar settlements with more street layouts, resident routines and the Inverted Choir. Check simultaneous visitors on separate clients and travel across old terrain borders before release.
+- [ ] [Crewed spaceflight](plans/space-exploration.md#flight). Build launch facilities, reusable ships, suits and an orbital chart. Support piloted approaches, cargo, shared trips, planetary transfers and reliable return or rescue. Keep Rocket Post deliveries working.
+- [ ] [Player-built space stations](plans/space-exploration.md#stations). Require sealed rooms, cycling airlocks and continuous powered oxygen production for sustained habitation. Include reserves, pressure gauges, leak warnings, repair, docking and crew access. Use the same life support in planetary bases.
+- [ ] [The Moon and the Lunaryans](plans/space-exploration.md#moon). Hide underground cities beneath fields of ringing obelisks. Give friendly cities markets, merchants and daily life. Turn rival quarantine cities and inverted temples into dungeons with distinct stories, bosses and treasure.
+- [x] [Connect lunar aging racks](features/lunar-orchards.md#run-a-cheese-cellar). Milkglass has three working bays. A sealed orbital test line finished two wheels across unload and restart.
+- [x] [Build and stock an orbital dairy](features/lunar-orchards.md#build-a-small-orbital-dairy) with two automated survival clients. Start from one anchor, cycle the airlock, raise cattle and collect both wheels after unloading and restarting.
+- [ ] [Play the whole dairy trip in survival](plans/space-exploration.md#cheese-farms). Gather the materials, haul them into orbit, build and stock the farm by hand and check access to the upper hoppers without test positioning.
+- [ ] [Pleiadians](plans/space-exploration.md#pleiadians). Model tall, pale, blond Nordic visitors from the Pleiades. Make them benevolent rescuers, healers and trading partners. Let players earn a visit to their garden ship and eventually travel to their home system.
+- [ ] [Reptilians](plans/space-exploration.md#reptilians). Build a hostile empire with disguised infiltrators in authored encounters, prison barges, subterranean citadels, a ruler to challenge and valuable salvage.
+- [ ] [Greys](plans/space-exploration.md#greys). Add mysterious neutral observers, silent saucers, optional examinations, strange exchanges and a hidden archive. Let players slowly learn how to communicate.
+- [ ] [First contact across worlds](plans/space-exploration.md#first-contact). Connect the three through a missing lunar crew, a duplicate ship and a playable rescue. Add station visits, personal discoveries and collectible building sets. Keep local Lunaryan and Martian stories intact.
+- [x] [Expand Mars](features/singing-cut.md) with glass tunnels, rival accounts of the lost ocean and a second route to the lunar reply through the flooded archive.
+- [x] [Asteroid Belt](features/asteroid-belt.md). Fly between the harbor and the stranded tender, salvage wrecks, mine ice caves and keep a herd of stone grazers.
+- [ ] [Venus](plans/space-exploration.md#venus). Explore floating orchid markets and the Glass Queen's buried conservatory.
+- [ ] [Jupiter](plans/space-exploration.md#jupiter). Visit cloud ports, thunder whales and the citadel in the Great Red Spot.
+- [ ] [Saturn](plans/space-exploration.md#saturn). Travel the rings between bell makers, singing ice and a silent abbey.
+- [ ] [Uranus](plans/space-exploration.md#uranus). Explore sideways glass cities and a shifting gravity palace.
+- [ ] [Neptune](plans/space-exploration.md#neptune). Descend to glowing ocean settlements, false beacons and a sunken lighthouse.
+- [ ] [Further voyages](plans/space-exploration.md#further-voyages). Expand to Mercury, outlying moons, Pluto and original worlds.
+- [ ] [Exploration rewards](plans/space-exploration.md#reasons-to-return). Give each destination friendly and hostile factions, alien wildlife, repeatable trade, unique building sets, decorations, collectibles and valuable upgrades. Keep discoveries rewarding on a shared server.
+
+## December 6 — Furniture, food and holiday costumes
+
+Model and implement all 22 pictured references. The [illustrated checklist](plans/furniture-and-costumes-dec06/README.md) keeps the original images with 198 tasks across 14 sets. The local build covers 198 tasks in 14 sets. See [painted rooms and in-game pictures](features/painted-rooms.md), [fireside, signs and costumes](features/christmas-fireside.md) and [woodland camp](features/woodland-camp.md). Check off each set after its pieces work in game.
+
+- [x] Reviewed the other finished sets against the references and repainted the [woodland camp](features/woodland-camp.md#december-7-art-revision), [shop signs, costumes and miniatures](features/christmas-fireside.md#december-7-signs-and-costume-revision). Checked the revised art in a private client.
+- [x] [Christmas fireside](plans/furniture-and-costumes-dec06/README.md#christmas-fireside) (image 1). Reworked the shapes and painted surfaces on December 7. Iona received a separate [porcelain and brass art pass](features/meridian.md#the-infinite-workshop).
+- [x] [Christmas tree costume](plans/furniture-and-costumes-dec06/README.md#christmas-tree-costume) (image 2)
+- [x] [Woodland explorer camp](plans/furniture-and-costumes-dec06/README.md#woodland-explorer-camp) (image 3)
+- [x] [Vampire castle parlor](plans/furniture-and-costumes-dec06/README.md#vampire-castle-parlor) (images 4–5)
+- [x] [Village smithy](plans/furniture-and-costumes-dec06/README.md#village-smithy) (images 6–7)
+- [x] [Walnut library](plans/furniture-and-costumes-dec06/README.md#walnut-library) (images 8–10)
+- [x] [Plaid living room](plans/furniture-and-costumes-dec06/README.md#plaid-living-room) (images 11–12)
+- [x] [Cream and walnut kitchen](plans/furniture-and-costumes-dec06/README.md#cream-and-walnut-kitchen) (image 13)
+- [x] [Chicken yard and hay barn](plans/furniture-and-costumes-dec06/README.md#chicken-yard-and-hay-barn) (images 14–15)
+- [x] [Valentine garden party](plans/furniture-and-costumes-dec06/README.md#valentine-garden-party) (image 16)
+- [x] [Valentine dessert table](plans/furniture-and-costumes-dec06/README.md#valentine-dessert-table) (image 17)
+- [x] [Snowy shop signs](plans/furniture-and-costumes-dec06/README.md#snowy-shop-signs) (image 18)
+- [x] [Gingham patio and outdoor kitchen](plans/furniture-and-costumes-dec06/README.md#gingham-patio-and-outdoor-kitchen) (image 19)
+- [x] [Festive outfits and miniatures](plans/furniture-and-costumes-dec06/README.md#festive-outfits-and-miniatures) (images 20–22)
+
+## December 6 — Looping reload animation
+
+- [x] Fixed the repeated reload in the held slot. A native survival client exercised all 121 registered guns and observed the clip finish, the correct ammo count and a return to idle with the original item still selected. [Native regression check](../src/gametest/java/io/github/jimbozoomer/jugcraft/test/GunReloadReview.java)
+
+## December 6 — Equivalent Exchange building blocks
+
+- [ ] Go back through **all vanilla and Jugcraft building sets**. Players should be able to learn each building block from a sample, find it in both tablets and spend essence to make it. Include older sets, seasonal blocks and every matching shape, finish and color. Preserve previously learned patterns.
+- [ ] Assign real essence prices. Check batch yields, cheaper alternate recipes, stonecutting, reversible conversions and shop trades. Keep exact fractions for slabs and other partial blocks. Check both what dissolving pays and what forming costs. Record exceptions individually where an item also stores valuables or gates progression.
+- [x] Price and unlock all 284 Builders Yard pieces and review established collections. The [December 7 coverage audit](plans/tablet-building-coverage.md) added 5,185 permissions, checked 5,712 approved prices against Minecraft and recorded 156 restricted finishes. Continue the wider audit above.
+- [x] Test new and returning builders. A December 6 player kept a hidden favorite and bought it through both tablet interfaces after upgrading. A new player learned a cupboard, logged out and back in and paid for it. The condenser and conversion gem charged the same price. Tests cover filled samples, restricted finishes and insufficient funds.
+- [x] Add 176 furniture patterns and a repeatable [registry check](plans/tablet-building-coverage.md#checking-new-building-items). At that checkpoint the game matched 5,888 reviewed prices and 156 restrictions.
+- [x] Reviewed all 968 missing Building Blocks entries. Added 795 there and 1,625 outside the tab, including matching waxed finishes and ordinary Krampus masonry. All 782 home interior catalogue pieces now have paid patterns. The [audit](plans/tablet-building-coverage.md) records the exceptions and verifies real survival purchases. Continue checking other placement kits and special conversions outside the tab.
+
+The December 7 package passed paid withdrawals for all 2,420 additions. An earlier save kept its favorite and learned pattern and bought a full stack through the tablet. See [the before and after screenshots](plans/tablet-building-coverage.md#packaged-checks-on-december-7) and the remaining off-tab checks.
+
+## December 6 — Swiftwolf flight cost
+
+- [x] **Swiftwolf’s Rending Gale** now costs 8 essence per second in local builds. The dedicated test measures 480 over one minute. Other flight sources retain their rate and the wind ward is unchanged. The item guide and its generator use the new price. OpenAI Codex (GPT-6), December 7.
+
+## December 6 — Spawn uniforms and winter snow
+
+- [x] **Nutcracker Soldiers throughout spawn, through January 15 inclusive.** Dress the spawn city NPCs and guards in Nutcracker Soldier uniforms, including the [Giant Nutcracker Soldier look](features/winter-building-kits.md#giant-nutcracker-soldier) for Iron Golems. Cover existing residents and new arrivals. Preserve their identities, jobs and equipment. Restore their usual appearance on January 16 without removing player-applied outfits.
+- [x] **[Persistent Overworld snow](features/seasons.md) until spring, around March 15.** Make snowfall lay actual snow layers on suitable exposed ground across the Overworld, including normally warm biomes and previously explored areas. Keep the snow from melting throughout winter, including in sunlight and near lights. Players can still shovel it away. Around March 15, let seasonal snow thaw gradually while naturally snowy biomes keep their normal snow.
+- [x] **Only freeze water in frozen biomes.** Keep snow accumulation separate from water freezing. Rivers, lakes, oceans and player water should stay liquid outside frozen biomes even under heavy snowfall. Preserve existing ice and deliberate player effects. Check both sides of a frozen biome boundary during snowfall, after a reload and at the spring transition.
+- [x] **Longer, more frequent winter storms** run November 25 through March 10. [Timing and operator controls](features/seasons.md#winter-storms). The ordinary schedule resumes for new rolls March 11. Ground cover still thaws March 15. Water freezing keeps the existing biome rules.
+
+December 7 local checks passed across the biome boundary, beside glowstone, after saving and reopening, and on March 15. **Release setting** — on December 7 the hosted server still had `seasons.mode=auto`, `seasons.snow=off` and `seasons.snow_depth=2`. Existing explicit settings survive upgrades. Enable `seasons.snow=on` during rollout for ground cover. The read-only check left the live configuration unchanged.
+
+## December 6 — Giant Santa hat
+
+- [x] The [Giant Santa Hat](features/winter-building-kits.md#giant-santa-hat) centers on a full-grown pumpkin in one placement. The 3×3×2 model has a reversible fold, fleece brim, knitted snowflakes and a pom-pom. Local tests covered both folds, all facings, blocked space, carving preservation, support removal and single drops.
+
+## December 6 — Death’s Office
+
+[Implemented December 7. Portal commands, fees and recovery](features/deaths-office.md).
+
+- [x] Build a dedicated dimension reached through a portal the server owner can place and link manually. Give it a towering Grim Reaper NPC and a safe return portal. Follow the [OSRS office and Reaper references](plans/deaths-office/README.md).
+- [x] Let each player pay the Reaper to recover **any of their outstanding death inventories**, including older graves across dimensions. Preview the remaining items and fee before confirmation. Keep ordinary graveside recovery available.
+- [x] On successful purchase, retire that exact grave and remove its tombstone, including deferred cleanup for unloaded chunks. Both recovery routes must share one record so items can only be claimed once. Leave every other grave untouched.
+
+## December 6 — Multi-passenger snowcats
+
+- [x] Model the [orange crew snowcat](plans/passenger-snowcats-dec06/README.md#orange-crew-snowcat) with its sloped windshield, broad tracks, roof beacon and open rear deck.
+- [x] Model the [yellow expedition snowcoach](plans/passenger-snowcats-dec06/README.md#yellow-expedition-snowcoach) with its long windowed cabin, roof rack and front plow. Give it the larger passenger capacity.
+
+The [four-seat crew cab and eight-seat coach](features/winter-snow-vehicles.md#passenger-snowcats) are in the local build. See the [original photos](plans/passenger-snowcats-dec06/README.md).
+
 ## December 5 — Daylight play review
 
 The [play route and local checks](plans/daylight-play-review.md) cover 84 new building pieces, two steel machines, guide navigation, magic layouts and fishing. The [creative examples and survival lists](examples/BUILDING_LISTS.md) now cover five buildings and 284 crafting recipes.
@@ -606,7 +819,7 @@ chose star-bred lines first and it is designed; the others are not scoped yet.
   - [x] [Pattern clocks and a public observatory dome](features/public-observatory.md) are available locally. Town siting remains open.
   - rocket launch windows to Mars at planetary alignments, so astronomy plans space travel.
 
-  Space travel timing still needs a design.
+  Proposed [space travel timing](plans/space-exploration.md#flight) gives forecast alignments a fuel discount while keeping ordinary departures available.
 - [ ] **Star-signs: constellations on gear and spells (needs more thought).** Learned constellations inscribed on gear
   or spells, waxing and waning with their pattern: a blade sharper under the Full Moon, a Lance stronger while the
   Winter Crown is up, a star forge that works only at alignments. Needs thinking through before any design.

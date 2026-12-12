@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "amber=true,stage=0": {
+      "model": "jugcraft:block/perfume_orchid_basket_gold_0"
+    },
+    "amber=true,stage=1": {
+      "model": "jugcraft:block/perfume_orchid_basket_gold_1"
+    },
+    "amber=true,stage=2": {
+      "model": "jugcraft:block/perfume_orchid_basket_gold_2"
+    },
+    "amber=true,stage=3": {
+      "model": "jugcraft:block/perfume_orchid_basket_gold_3"
+    },
+    "amber=false,stage=0": {
+      "model": "jugcraft:block/perfume_orchid_basket_rose_0"
+    },
+    "amber=false,stage=1": {
+      "model": "jugcraft:block/perfume_orchid_basket_rose_1"
+    },
+    "amber=false,stage=2": {
+      "model": "jugcraft:block/perfume_orchid_basket_rose_2"
+    },
+    "amber=false,stage=3": {
+      "model": "jugcraft:block/perfume_orchid_basket_rose_3"
+    }
+  }
+}

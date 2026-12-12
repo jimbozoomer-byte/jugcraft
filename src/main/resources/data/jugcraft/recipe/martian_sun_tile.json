@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AAA",
+    "AGA",
+    "AAA"
+  ],
+  "key": {
+    "A": "jugcraft:canal_wave_tile",
+    "G": "minecraft:gold_nugget"
+  },
+  "result": {
+    "id": "jugcraft:martian_sun_tile",
+    "count": 8
+  }
+}

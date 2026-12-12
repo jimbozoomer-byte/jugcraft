@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "III"
+  ],
+  "key": {
+    "I": "jugcraft:choir_ashlar"
+  },
+  "result": {
+    "id": "jugcraft:tide_slate",
+    "count": 3
+  }
+}

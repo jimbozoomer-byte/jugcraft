@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "HRH",
+    "MCM",
+    "HTH"
+  ],
+  "key": {
+    "H": "jugcraft:orbital_hull",
+    "R": "jugcraft:rubber",
+    "M": "jugcraft:electric_motor",
+    "C": "jugcraft:basic_circuit",
+    "T": "jugcraft:eva_air_cylinder"
+  },
+  "result": {
+    "id": "jugcraft:station_life_support",
+    "count": 1
+  }
+}

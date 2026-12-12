@@ -5,7 +5,9 @@
   },
   "minVersion": "0.8",
   "mixins": [
+    "OrbitalMovementMixin",
     "ApartmentPlayerSaveAccess",
+    "GraveStorageAccess",
     "MountMenuAccess",
     "ArcaneBucketRemainderMixin",
     "ArcaneDroppedMatterMixin",
@@ -197,6 +199,7 @@
     "PoweredUpgradeRecipeMixin",
     "ClimateParameterListAccess",
     "ClimateRTreeAccess",
+    "VoxelShapeAccess",
     "CompanionJukeboxMixin",
     "LineageBreedingMixin",
     "HorseLineageMixin"

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "RR",
+    "CC"
+  ],
+  "key": {
+    "C": "jugcraft:silver_clover",
+    "R": "jugcraft:lunar_regolith"
+  },
+  "result": {
+    "id": "jugcraft:silver_pasture",
+    "count": 4
+  }
+}

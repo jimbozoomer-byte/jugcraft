@@ -4,6 +4,22 @@
 
 Keep automated Minecraft windows off the owner's desktop. From an isolated test instance run `python <checkout>/scripts/windows_game_test.py game.log <jdk>/bin/java.exe @java.args` with the normal Fabric test arguments and absolute tool paths. This needs Python with pywin32. The launcher creates a separate desktop for that process, waits, records its exit code and never switches the interactive desktop. Keep the test instance windowed and capture frames with the game test screenshot API. The launcher rejects `--fullscreen` and enabled fullscreen options before starting Java. Run `python scripts/tests/test_windows_game_test.py` to verify the guard and private desktop on Windows. Leave the player's launcher, saves and options alone. If setup fails, investigate using logs and headless checks before trying another isolated run.
 
+## Two isolated clients
+
+OpenAI Codex (GPT-6) added four opt-in reviews for cases where the client’s view matters. These stay outside the regular single-client list. Each uses an offline, two-player server bound to loopback inside the host test process. Use fresh disposable profiles and a fresh shared directory for every run.
+
+1. Run `compileGametestJava jar`. Use `python tools/paired_client_fixture.py WorkshopPairReview <new-fixture.jar>` with an absolute output path in a disposable test folder. Substitute any review from the table.
+2. Install the same development jar, dependencies and this single test fixture into each isolated Fabric client test instance. Use the usual Fabric client game test launch arguments. Set both clients to windowed mode. On Windows run **each** through the private desktop launcher above.
+3. Give both JVMs `-Dpair.review=<same absolute empty directory>`. Use the offline name `MusicLead` on the host. Use `EchoPeer` and `-Dpair.peer=true` on the other client. Start them together. The host publishes its ephemeral port and admits the peer.
+4. Require both processes to pass and the `left` marker to appear. Save the two logs and screenshots separately. Marker files alone do not prove success.
+
+| Fixture | What should happen |
+| --- | --- |
+| `WorkshopPairReview` | Both visitors use the same keys. Each sees and earns a different world. One can leave without ending the other visit. |
+| `TabletPairReview` | Burst transfers, filter changes and immediate close preserve both inventories and balances. The peer receives 110 ms of extra delay in each direction. |
+| `OfficePairReview` | Each ledger and return arch stays private. Buying one grave leaves the other available for recovery. |
+| `SnowPairReview` | Two clients and stand-ins fill both vehicles. Passenger input cannot steer. The rear seat stays stable while moving and both players can exit. |
+
 ## Current foundation
 
 For the two steel stations, building templates, guide and rod records, see the [Daylight play route](plans/daylight-play-review.md). Run `python tools/test_building_examples.py` before refreshing either optional example pack.
@@ -136,3 +152,168 @@ Use the cases relevant to the feature; do not claim a scenario was run just beca
 Maintainers test the combined candidate, not just individual PRs, on an isolated staging server. Publish a numbered release with checksums, exact requirements, changelog, known issues, and migration notes. Promote only explicitly approved artifacts. Never automatically deploy arbitrary main or PR builds to the viewer server.
 
 Back up world, player data, configs, and exact previous artifacts before upgrading. Test restoration. If migration is not reversible, restoring the matching backup and old artifacts is the rollback; merely reverting a source commit or replacing a JAR may not restore the world.
+
+## Candy Cane Blocks and Milkglass cattle
+
+Use separate disposable worlds and the private desktop launcher for these opt-in client checks.
+
+* Run `test.WinterBuildingReview`. Compare the red and white pillars with the striped original, including the ends and turns on the large hooks. Run `python -m unittest discover -s scripts/tests -p test_solid_candy_canes.py` to rebuild both finishes in a temporary directory and check their loot conditions, data and texture pixels. Run `test.ChristmasFurnishingGameTests` and `test.SurvivalRecipeGameTests` on the dedicated server. Pass the exported registry to `tools/tablet_building_sets.py --tablet` along with the Minecraft jar and previous mod. Both new finishes should cost 64 essence.
+* Run `space.LunarRoundsReview` with the Moon available. It sets four clock times in a generated Milkglass, waits for the hand to walk to each stop and calls a cow from the back of the east pen. Look for a clear aisle, a visible pail and a closed gate. Run `space.MoonDairyGameTests` for shared milk availability. The generated resident, town and tree checks are in `scripts/tests/test_lunar_*.py`.
+
+## Mars, shared travel and the orbital dairy
+
+Use the private desktop procedure above and separate disposable game directories. Keep the owner’s client closed. These are opt-in fixtures. Select each review as the sole `fabric-client-gametest` entry in its test mod. Never put a fixture on a player server.
+
+* For dedicated `space.MarsGameTests`, add orbit, Moon and Mars to the flat test preset with `tools/wayfarer_test_pack.py`. Run `test.SpaceflightGameTests` and `test.SurvivalRecipeGameTests` with them. Check the log for a Martian survey block count. Without the fixture, tests that need another dimension can skip that path.
+* Run `space.MarsReview` at wide and compact window sizes. Look at all three generated districts, the eye, residents, crops, mural, restored quay, staged meals and the last guide section. Inspect the item strip as well as the text. Run `python -m unittest discover -s scripts/tests -p test_mars.py` and `node --test tools/world-designer/model.test.cjs` from the checkout.
+* For each pair, use MusicLead and EchoPeer on separate private clients. Give both the same fresh `-Dpair.review=<directory>`, with `-Dpair.peer=true` on EchoPeer only. Bind the fixture to loopback. Start MusicLead first and wait for its port marker. Allow both processes to close normally. A marker alone does not prove that both exited successfully.
+* `test.WayfarerPairReview` stages equipment and boarding. Both clients operate their flight charts on the route home → orbit → Moon → Mars → home. A separate visit stages the two players at a Mars market and temple. Check invalidation of an outstanding second trade, return of the unspent payment and one complete mural for each visitor.
+* `test.DairyPairReview` stages a sealed station, supplies, mature beds and two cows. The fixture uses harvest, feeding and milking interactions, stocks the input hopper and waits for normal processing. Both players leave before the save. After both processes exit, copy the host’s entire closed disposable `world` directory, including `.dairy-pair`, into a fresh host instance. Start a new pair with a fresh coordination directory and `-Ddairy.resume=true` on both. The test calls the pinned Fabric dedicated runner directly on this copy because the normal world builder clears its target. Expect the same batch in progress, joined racks, breathable air, two adults and a calf. EchoPeer takes the two finished wheels through the barrel menu. Check returned tins, starter and both process exits. Keep this fast staged case for save compatibility.
+* For the construction case, set `-Ddairy.build=true` on both clients. Start with a fresh world and no resume flag. Repeat the closed-save procedure above with a new coordination directory and both flags. [BuiltOrbitalFarm](../src/gametest/java/io/github/jimbozoomer/jugcraft/space/BuiltOrbitalFarm.java) gives the crew materials, one anchor and positions within reach. It calls survival placement and menu actions on the server. The players build the enclosure and opposed bulkheads, fill the life support unit with buckets, fuel a generator, plant beds and release calves. The fixture raises crop tick speed and supplies clover to shorten growth. Look for the closed seal, positive air, two adults, door cycle, harvested beds and two cans in the log. The restart checks are the same as above. A human survival run still needs to cover gathering, transport, movement and aiming.
+
+## The Singing Cut
+
+December 9, 2026 · OpenAI Codex (GPT-6) · [Field guide](features/singing-cut.md) · [Lunar descent](features/lunaryan-districts.md#climb-down-without-the-lifts)
+
+Use disposable directories, the private windowed launcher above and a loopback server. Enable the Moon, orbit and Mars. Check the logs for actual destination visits. Some tests return early when the dimension is disabled.
+
+### First flight and travel
+
+* Run `MarsFirstFlightGameTests`, `MarsJourneyGameTests` and `MarsWorkshopGameTests`. In `MarsJourneyReview`, check the first air refill, the last stair below the pyramid, six mural panels, both recordings, the three films and the return to the pad. Using the final handheld cylinder must leave the empty cylinder in inventory. New pyramids give the stair headroom. In an older pyramid the seal can point out the obstructing block.
+* The December 9 normal-terrain journey used seed 42, survival inventory, real crafting and the flight clock. That fixture supplied 13 kinds of workshop inputs and installed the machines. For the current route from raw workshop materials, see [the expanded test](#workshop-and-return-flight).
+* In `WayfarerReview`, inspect each page at the tested GUI scale, including the Factory, Stock and Bench views, ingredient hints and section links. In orbit compare the three survey angles with the Water Stair relief. Try charts in each hand and turn through north. Check the exit marker and remaining air with the bearing visible.
+* Run `LunarFissureGameTests` in fresh terrain. Check both mirrored slopes, rung support, dry headroom, the transfer shelf and a walk around the bookcases with both lift positions excluded. A foreign block in the shaft must leave the whole approach unchanged. Inspect the descent with `LunarFissureReview`. Keep old courts intact.
+
+### Market, storms and archive
+
+* Run `MarsCutGameTests`, `MarsDustGameTests`, `MarsPostGameTests`, `MarsSoundingGameTests` and `MarsPrizeGameTests` alongside the older Moon, station and Mars tests. Check a loaded exposed mast during the crest, a covered entrance, a distant mast and the manual clear-weather route. The tests advance weather directly. Leave an occupied world running to assess natural pacing.
+* Inspect `MarsCutReview`, `MarsDustReview`, `MarsPostReview`, `MarsSoundingReview` and `MarsPrizeReview`. Check the glass edges, sailback gait, parcel arrival, lunch portions, changing pools, warning rings, coat over EVA and loaded cart. Carry a named stack and block its destination. Check total contents after delivery.
+* For balance, bring a second survival player to a fresh court. Read the symbols without the solution, split the valves, fight through a full call and compare rewards. The scripted encounter uses controlled damage and checks state transitions. It cannot establish difficulty.
+
+### Copies and two players
+
+1. Run `test.CrossingPairReview` with the [two-client setup](#two-isolated-clients). Keep both offline names stable. Drive the cart, lead the animal, share food, check a denied inventory request and close during the encounter.
+2. Copy the closed lead world to a fresh lead profile. Give both peers a new shared directory and `-Dcut.resume=true`. Recover exactly 17 amethyst and 11 dates through the two menus. Retry the interrupted encounter. Check both replies and transport the loaded animal home.
+3. Separately use a closed world from the preceding paired studio review, with its original two names. Set both `-Dcut.resume=true` and `-Dcut.previous=true`. Check old charts, prints, purchases and travel before visiting a crossing. This is a constructed multiplayer fixture. A busy player-built world still needs a separate rehearsal.
+4. For a terrain boundary run `MarsBoundaryReview` three times with `-Dcanal.glass=true`. Compile the fixture against the new sources. Use the preceding runtime for `-Dcanal.fixture=prepare`. Copy its closed, marked world for `inspect` on the candidate. Repeat with the closed inspected copy for `resume`. Preserve player markers, town and station. The chart must skip the clipped gorge and allow the untouched site. Never point these fixtures at a personal or live world.
+
+### Data checks
+
+From `scripts/tests` run `python -m unittest test_mars test_lunar_districts test_survival_recipes test_paired_client_fixture`. Regenerate the space assets in scratch and compare against source. The local comparison matched 3,224 outputs, comparing shared language keys individually. Run `tools/mars_registry.py` and `tools/audit_survival_recipes.py --registry` with the dedicated survival registry export. Check the tablet export against the preceding jar and the building review. Run `python tools/audit_space_update.py PREVIOUS_REGISTRY CURRENT_REGISTRY MOD_JAR MINECRAFT_CLIENT_JAR` from the project root. Supply the two survival item exports in chronological order. This checks for removed IDs, duplicate entries, ZIP corruption and missing or stale local models and sprites for added items. Use it for updates where all new items follow the local space art rules. Entity rigs and behavior still need the Minecraft checks above.
+
+The December 9 candidate passed 102 selected dedicated tests and 23 focused Python tests. The private journey returned to the original pad after 1,396 collision-checked steps with all six panels, both accounts and three films. The guide run opened 63 pages. Earlier paired runs exercised shared food, a moving cart and an interrupted encounter across restart. Recheck balance with unassisted players.
+
+The previous item registry was a subset of the candidate registry. The package check covered 31 added items, 25 blockstates, 69 model references and 45 local textures. The tablet retained 11,068 prior permissions and added 17. Its export matched 8,519 allowed and 474 reserved building patterns, with 19,248 recipe routes checked. The survival graph reported zero ingredient diagnostics.
+
+The repository-wide data check still needs work. Comparing diagnostic lines with the preceding local report, excluding timing, left 5,326, removed 771 and added none. The focused checks cover the changes here. Keep the broad report open.
+
+## Ports, ranches and the first workshop
+
+December 10, 2026 · Local development · OpenAI Codex (GPT-6)
+
+See [Three Martian ports](features/river-ports.md), [Moon fieldwork](features/lunar-fieldwork.md), [the first workshop](features/spaceflight.md#build-the-workshop) and [farm views](plans/farm-art-review.md). Use isolated, windowed clients and disposable saves. Include the Moon, Mars and orbit in the test preset. Look for actual visits in the log because several dimension tests skip when a world is absent.
+
+### Local results
+
+* The dedicated run passed all 112 selected space, settlement, travel and survival recipe tests. The four compiled TideArchive classes matched the December 9 build byte for byte. The journey also exercised the archive in play.
+* The package check followed 43 new items, 39 blockstates, 216 model references and 219 local textures. All 186 entries in the Mars registry matched the dedicated export. The final jar changed only the English survey text relative to the build used for the last paired visit and the full return flight. It contains none of the retired puzzle classes or 154 retired resources.
+* A second visitor joined the same port. Both visitors earned their own rewards and returned to the repaired awning after reopening. At Bellmarket the merchant menu exchanged a whole wheel for six Lunar Selenite.
+* All four save checks below passed through the second reopening. The old roof test covered partially generated towns and a site where only terrain had generated. Only the latter received the new roof.
+* Run `python -m unittest test_lunar_districts test_lunar_groves test_lunar_residents test_mars` with `scripts/tests`, `scripts` and `tools` on the Python import path. All 28 tests passed. A separate regeneration in a scratch tree matched 3,897 files, comparing parsed JSON where formatting differed.
+* The 19 tests in `test_tablet_building_sets` and `test_tablet_decor` passed. The tablet check kept 11,085 earlier permissions and added 22. It checked 19,257 recipe routes and matched 8,541 approved and 493 reserved building patterns against the server export. The survival recipe audit reported zero ingredient diagnostics.
+
+The repository structure and documentation links passed. **The full data check still fails.** Comparing diagnostic lines with their repeat counts, excluding the art timing summary, `tools/check_mod_data.py` reported 5,265 against 5,326 on December 9. All 5,265 also occurred in that earlier log. Examples include the shared Tide Chime name and unknown drops outside this expedition. The focused checks above cover a smaller scope.
+
+### Open streets and older quests
+
+* Run `MarsPyramidGameTests` with the other Mars tests. Walk into all three public rooms before starting the archive. Deliver salt, salvage silk, mend the awning and hear the duet. Check full bags, repeat visits, movable exhibits and the separate old archive. The survey compares bearings against nearby candidates at positive and negative coordinates and checks the loaded chunk count.
+* In `MarsPyramidReview`, inspect each approach, both ends of the bridge, the boat hall, the theatre, the miniature and the chat bearings. These pictures use staged cameras. The dedicated tests check routes at player size.
+* Run `test.TemplePairReview` on two private clients with distinct offline names, a fresh shared `-Dpair.review` directory and `-Dpair.peer=true` on the guest. Start the host first. After both exit, use a copy of the closed host world, a fresh meeting directory and `-Dtemple.resume=true` on both. Check that the cloth stays mended, each visitor keeps their own salvage record and the stall still pays for spares. Both runs passed locally. The older `CrossingPairReview` also reopened a previous freight save with named cargo.
+* Run `LunarSurveyGameTests`, `MoonDairyGameTests`, `LunarSurveyReview`, `LunarPorchReview` and `MarsPastureReview`. Check the camera copies, leaves beside a roost, both sides of the cloth, support loss, all four wheel cuts and both cargo coats. The ranch counting fixture keeps both pens' occupants within one active chunk. A neighboring test plot can introduce extra animals or leave part of the test herd inactive.
+
+### Workshop and return flight
+
+* `MarsWorkshopGameTests.workshopToLaunch` checks the equipped route and meters 422,400 JE net draw. `fuelledWorkshop` starts one step earlier. Give it the two published material lists and a crafting table. It spends ingredients in crafting slots, smelts the bronze, assembles the machine footprints and exchanges processors beside one coal generator. The fixture counts each machine once and loses its buffered charge when swapping. The run started 12 generator coal over 31,953 accelerated processing ticks and boarded with four fuel.
+* `MarsJourneyReview` starts in survival on normal terrain with seed 42. It places the bench, takes pictures of Factory, Stock and Bench, assembles the ship, charges the suit and flies to Mars, the Moon, Mars and home. The local pilot returned with the original recordings, six panels and three films after 1,398 checked movement steps. `WayfarerReview` checks guide navigation, line bounds and narration.
+* Both workshop runs supply materials. The fixtures stage machine placement, advance processing and know the routes. The journey assists movement. Mining, manual construction, hunger and elapsed time for an empty-handed player remain open.
+
+### Reopening closed worlds
+
+Use `space.MarsBoundaryReview` with `-Dcanal.fixture=prepare`, then `inspect`, then `resume`. Start in a fresh directory and copy each closed fixture before the next phase. Keep its marker. Use separate loopback ports with `-Dcanal.port` if running concurrently. For historical coverage, prepare with the indicated older build and its matching test helper. Use the current build for the last two phases.
+
+| Fixture | Check after reopening |
+| --- | --- |
+| Original ports | The old bridge, player marker, open market and route survive. Compare all three earlier lunar districts against the saved side and the new plan across the boundary. Recover the named parcel. |
+| `-Dcanal.glass=true` | Keep raised streets, the film studio and player edits. Route the chart around an already touched crossing. |
+| `-Dcanal.roofs=true` | Prepare before regional roofs. Keep three partial roofs, the open stair and both edits. Allow the new roof where only raw terrain existed. The work survey skips older towns. |
+| `-Dcanal.farm=true` | Use the current build throughout. Save with 23 seconds of draining left and one cocoon. Finish both batches after reopening and collect once on the next visit. |
+
+These checks use small local saves. Rehearse on a closed copy of a representative populated server before drawing conclusions about that world's history or startup cost.
+
+## The lost shore and lunar mail
+
+December 9, 2026 · OpenAI Codex (GPT-6) · [Mars](features/mars.md) · [Station Zero](features/station-zero.md) · [Moon](features/lunar-orchards.md)
+
+Use disposable directories on private Windows desktops as described above. Keep the two-client reviews and the three-launch upgrade review out of the automatic single-client suite. Each dedicated review binds loopback. Close its test server before starting the next one on the same port. Use only closed copies of the marked fixture worlds.
+
+### Packaged server and resources
+
+1. Run `gradlew --offline compileGametestJava jar` and use the resulting mod plus the compiled test classes. Add the three travel dimensions to the flat fixture as described in [the first expedition checks](#mars-shared-travel-and-the-orbital-dairy). Include the Mars, lunar, station, flight and survival tests. Look for the block counts in the server log to rule out missing dimensions.
+2. Enable `-Djugcraft.auditLunarModels=true`, `-Djugcraft.tabletAuditBuildings=true` and `-Djugcraft.tabletAuditOutput=tablet.json` on the test JVM. Run `python tools/audit_lunar_art.py SERVER_LOG MOD_JAR MINECRAFT_JAR` and `python tools/tablet_building_sets.py --minecraft-jar MINECRAFT_JAR --previous-mod PREVIOUS_JAR --tablet tablet.json --report REVIEW.csv`. Compare the two survival item registry exports.
+3. With `tools`, `scripts` and `scripts/tests` on the Python path, run `python -m unittest test_mars test_lunar_groves test_lunar_districts test_lunar_residents`. Regenerate the Mars and lunar assets in a scratch copy and compare bytes. Inspect the cloth backs, beetle wing crops, individual film frames, paddle wheels and regional rooflines in Minecraft.
+
+The local package passed 80 selected dedicated tests. The paired studio clients visited both archives, rode together and bought both souvenirs. The expanded guide and generated district views were checked in windowed Minecraft on private desktops. The first town matched 26,245 planned blocks and Station Zero matched 35,223. The lunar material check covered nine samples, 148 blocks, 411 model references and 376 local textures. The registry gained 56 IDs and lost none against the December 8 candy build. The tablet retained all 11,030 previous permissions, added 38 and checked 19,242 recipe routes. Its building review matched 8,502 approved and 462 reserved entries. The refreshed survival acquisition graph includes the two archives, pilot trades, crops and original film rewards. It reported zero ingredient diagnostics and no unresolved acquisition chains. The film IDs in that graph represent personal discoveries. Players keep the reels when trading.
+
+The broad static checker still reports issues. Against the previous local report, the added unknown item, result and tag references all resolved in the game registry. Its metal accounting and feature switch rules still flag the new recipes. It also expects the three opt-in two-client fixtures to run automatically. Keep those fixtures isolated. The first art scan caught open film edges and coplanar details on several models. The corrected generators close the film edges and separate those surfaces. Run `test_mars.MarsAssets.test_expedition_faces` to repeat the repository face checks on the 53 new block state files. This focused pass does not clear the full repository backlog.
+
+### Travel and shared interactions
+
+Select the following opt-in classes as client test entrypoints in the test mod. The package prefix is `io.github.jimbozoomer.jugcraft`. For pairs, use the shared marker directory, separate game folders, names and peer flag described under the first expedition.
+
+- `space.MarsStreetReview`, `space.MarsPilotReview`, `space.MarsMirrorReview` and `space.MarsStudioReview` visit generated terrain. Check all three stops, both bridge clearances, the nursery flight, the projector, film playback, tram and harbor.
+- `space.LunarWildReview` and `space.LunarPostReview` find all three wild forms and send a named stack along the generated canal. Obstruct the passage, recall and retry. `test.WayfarerReview` checks all 53 illustrated pages across nine sections, including navigation and item examples.
+- `test.PilotPairReview` buys a chart through one client while the other holds a paid preview. Drain the channel, check the refund, restore the route and leave a player block in the way. At Bellmarket have the recipient fill the far post during the crossing. Verify both stacks before retrying.
+- `test.StudioPairReview` stages archive visits in different orders. Check independent discoveries, a shared projection, collectible films, interrupted and successful two-seat journeys, separate exits and both return trades through the clients.
+
+### Upgrade across a chunk boundary
+
+Run `space.MarsBoundaryReview` in three fresh processes with the same fixture classes. Set the JVM property `canal.fixture` to each phase below. Keep a copy of each closed world including its hidden marker. The review refuses an unmarked world or a repeat in place.
+
+1. **prepare** uses the December 8 pre-expansion jar. Leave three Martian and three lunar districts across decoration boundaries. Mark player ground. Reserve one future station with a decorated chunk and another with terrain only.
+2. **inspect** uses the new jar and a copy. Compare the old plan fingerprints and columns. Check that a fresh city gets arches and that surveys bypass the interrupted station. Park the named pilot away from home. Save during a beetle flight, a timed tide, a tram trip and a parcel crossing.
+3. **resume** uses a second copy and the new jar. Check pilot identity and travel limits, a single harvest, timer progress, a completed tram trip and one retried parcel after a fresh address preview.
+
+All three old Martian plans survived in the local fixture. The pilot turned at the low crossings and stayed between 16.92 and 22.09 blocks south of the plaza. Each lunar district matched 73,087 planned block IDs. Previously explored ground stayed bare at nine prospective tree sites and eleven fresh trees appeared across the boundary. This covers a controlled upgrade with unchanged settlement settings. A full survival trip and a representative older multiplayer save still need a playthrough.
+
+## Drift Harbor, Closed Gate and the first survival workshop
+
+The December 11 local build passed all **164 required dedicated-server tests** across the flight, settlement, farming, firearms and tablet suites. The final packaged stove and serving also passed the private Minecraft client check at four player-height viewpoints.
+
+**Fresh survival character.** In an isolated seed-42 world, the pilot started with an empty inventory, made tools, mined ore and redstone, smelted metal, chopped larch and crafted the generator, alloy smelter and metal press. The first fueled generator took 2 h 45 min including idle test time. The pilot carried it back to the surface and aligned its control block with the smelter inlet to turn three copper and one zinc into four brass. Three copper cables stepped up the hillside from the relocated generator to the press, which stamped two iron, four bronze and four tin plates. The pilot returned to the zinc workings for the wire drawer’s casing, used the first brass batch to build it, and drew three copper wires from one ingot using the same generator. The private client closed with those wires and ten plates in the inventory. The save and action journal are the continuation point. A launch from this inventory is still open. [See the three-wire output in the survival workshop](images/wayfarer/survival-wire-drawer.jpg).
+
+**Flight and food.** A separately equipped pilot landed in the Belt, piloted the lander to the detached ice tender and glasshouse, brought back a ship pattern and mineral mushrooms, and flew home. A return test canceled ferry boarding on foot, boarded the next departure and reached the original launch site with the same personal cargo. The tracked ship stayed at Drift Harbor. On the Moon, a seated rower sold mussels from the skiff’s hold at Bellmarket. At Closed Gate, a pilot brought moon curd and rift saffron to the cook’s stall and served the finished braid. The [Belt guide](features/asteroid-belt.md) and [Closed Gate guide](features/lunaryan-districts.md#cook-at-the-closed-gate-freight-yard) show the locations.
+
+**Upgrade.** Two passes on copies of a closed multiplayer fixture kept the existing Martian street, player alteration, repaired market and saved claims. A returning player retained their own claim, and the fresh claim survived reopening without paying twice. A representative busy multiplayer save remains a separate play check.
+
+**Building values.** The dedicated run exercised the tablet’s learn, search, dissolve and form loop for all 2,666 approved entries in the explicit review list. The Building Blocks tab export contained 2,123 items, with 1,950 available and 173 deliberately reserved. The wider placement catalogue contained 8,554 approved and 507 reserved. These counts describe different lists.
+
+**Data and art checks.** The full repository scan still reports pre-existing findings. Compared with the preceding delivery, its only new finding was the gap between two lower faces on the saffron curd braid. The final model omits the hidden lower faces. The same face and UV checker passed both the stove and the braid after that change.
+
+**Equipment.** The reload client exercised all 121 game guns while holding the original hotbar slot. Each completed its reload and returned to idle. The [catalog review](plans/dec08-item-art/catalog-review.md) shows the ten new appearances from the six supplied reference groups.
+
+## Wayfarer winter verification
+
+December 12, 2026. OpenAI Codex (GPT-6.3 Astra) tested an isolated 26.3 build before release. All 173 required server tests in the selected suite passed. The private windowed Venus visit covered chart travel, picking nectar, a two-nectar purchase of six panes and the return trip. The server flight test covered a 224-block balloon route. These checks did not measure public server load or client FPS.
+
+Two sequential local game-test runs used the same probe with the pre-optimization and optimized jars. Each measurement followed 30 warm-ups. The search batch forced 64 simultaneous decisions in loaded chunks. The 567-cell room had to report a closed seal on every scan.
+
+| Work | Repeats | Median ms before / after | p95 ms before / after | Bytes per batch before / after |
+| --- | ---: | ---: | ---: | ---: |
+| 64 empty searches | 120 | 3.043 / 0.039 | 3.349 / 0.053 | 12,531 / 4,098 |
+| 64 blooming searches | 120 | 1.630 / 0.663 | 1.723 / 0.729 | 16,560 / 12,448 |
+| Idle atmosphere | 1,200 | 0.0005 / 0.0001 | 0.0006 / 0.0002 | 704 / 0 |
+| Sealed cabin | 160 | 0.159 / 0.157 | 0.404 / 0.183 | 157,088 / 63,258 |
+
+The single cabin scan took 0.365 ms in an earlier busy run. With roughly 60 moths moving normally, sampled server tick p95 varied between 0.38 and 0.72 ms after the change. Counts and routes vary between runs. Use the fixed search batches for comparison.
+
+The building audit retained 11,120 earlier permissions and added 14. It checked 19,281 recipe routes. The reviewed building set contains 8,568 approved and 512 reserved items.

@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "sample": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:orbital_rib"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "jugcraft:orbital_porthole",
+      "jugcraft:orbital_grating",
+      "jugcraft:orbital_deck",
+      "jugcraft:orbital_enamel",
+      "jugcraft:orbital_rescue_band",
+      "jugcraft:orbital_hazard_trim",
+      "jugcraft:orbital_guide_light",
+      "jugcraft:orbital_bay_sign",
+      "jugcraft:orbital_pressure_gauge"
+    ]
+  }
+}

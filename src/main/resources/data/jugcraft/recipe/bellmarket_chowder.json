@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "jugcraft:bellwater_mussel",
+    "jugcraft:bellwater_mussel",
+    "jugcraft:milkglass_cloud_cheese",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "jugcraft:bellmarket_chowder",
+    "count": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "turn=0": {
+      "model": "jugcraft:block/cistern_mirror"
+    },
+    "turn=1": {
+      "model": "jugcraft:block/cistern_mirror",
+      "y": 90
+    },
+    "turn=2": {
+      "model": "jugcraft:block/cistern_mirror",
+      "y": 180
+    },
+    "turn=3": {
+      "model": "jugcraft:block/cistern_mirror",
+      "y": 270
+    }
+  }
+}

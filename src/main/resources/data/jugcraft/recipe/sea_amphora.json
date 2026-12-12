@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " T ",
+    "A A",
+    " A "
+  ],
+  "key": {
+    "T": "jugcraft:canal_wave_tile",
+    "A": "jugcraft:canal_adobe"
+  },
+  "result": {
+    "id": "jugcraft:sea_amphora",
+    "count": 2
+  }
+}

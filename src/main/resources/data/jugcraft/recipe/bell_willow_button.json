@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "P"
+  ],
+  "key": {
+    "P": "jugcraft:bell_willow_planks"
+  },
+  "result": {
+    "id": "jugcraft:bell_willow_button",
+    "count": 1
+  }
+}

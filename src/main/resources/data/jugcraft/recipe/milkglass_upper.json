@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "WWW",
+    "MCM",
+    "TTT"
+  ],
+  "key": {
+    "C": "minecraft:chest",
+    "M": "minecraft:iron_nugget",
+    "T": "minecraft:jungle_slab",
+    "W": "minecraft:jungle_planks"
+  },
+  "result": {
+    "id": "jugcraft:milkglass_upper",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_sign_rot_0",
+  "textures": {
+    "all": "jugcraft:block/milkglass_pear_sign",
+    "particle": "jugcraft:block/milkglass_pear_planks"
+  }
+}

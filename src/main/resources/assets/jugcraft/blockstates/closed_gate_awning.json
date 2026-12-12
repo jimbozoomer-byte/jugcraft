@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/closed_gate_awning",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "jugcraft:block/closed_gate_awning",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/closed_gate_awning",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/closed_gate_awning",
+      "y": 270
+    }
+  }
+}

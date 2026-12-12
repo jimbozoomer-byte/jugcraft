@@ -1,0 +1,324 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "contents": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/sugartea/sugartea_plate_0",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "contents": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/sugartea/sugartea_plate_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "contents": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/sugartea/sugartea_plate_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "contents": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/sugartea/sugartea_plate_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "contents": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/sugartea/sugartea_plate_1",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "contents": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/sugartea/sugartea_plate_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "contents": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/sugartea/sugartea_plate_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "contents": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/sugartea/sugartea_plate_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "contents": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/sugartea/sugartea_plate_2",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "contents": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/sugartea/sugartea_plate_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "contents": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/sugartea/sugartea_plate_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "contents": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/sugartea/sugartea_plate_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "contents": "3"
+      },
+      "apply": {
+        "model": "jugcraft:block/sugartea/sugartea_plate_3",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "contents": "3"
+      },
+      "apply": {
+        "model": "jugcraft:block/sugartea/sugartea_plate_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "contents": "3"
+      },
+      "apply": {
+        "model": "jugcraft:block/sugartea/sugartea_plate_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "contents": "3"
+      },
+      "apply": {
+        "model": "jugcraft:block/sugartea/sugartea_plate_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "contents": "4"
+      },
+      "apply": {
+        "model": "jugcraft:block/sugartea/sugartea_plate_4",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "contents": "4"
+      },
+      "apply": {
+        "model": "jugcraft:block/sugartea/sugartea_plate_4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "contents": "4"
+      },
+      "apply": {
+        "model": "jugcraft:block/sugartea/sugartea_plate_4",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "contents": "4"
+      },
+      "apply": {
+        "model": "jugcraft:block/sugartea/sugartea_plate_4",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "contents": "5"
+      },
+      "apply": {
+        "model": "jugcraft:block/sugartea/sugartea_plate_5",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "contents": "5"
+      },
+      "apply": {
+        "model": "jugcraft:block/sugartea/sugartea_plate_5",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "contents": "5"
+      },
+      "apply": {
+        "model": "jugcraft:block/sugartea/sugartea_plate_5",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "contents": "5"
+      },
+      "apply": {
+        "model": "jugcraft:block/sugartea/sugartea_plate_5",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "contents": "6"
+      },
+      "apply": {
+        "model": "jugcraft:block/sugartea/sugartea_plate_6",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "contents": "6"
+      },
+      "apply": {
+        "model": "jugcraft:block/sugartea/sugartea_plate_6",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "contents": "6"
+      },
+      "apply": {
+        "model": "jugcraft:block/sugartea/sugartea_plate_6",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "contents": "6"
+      },
+      "apply": {
+        "model": "jugcraft:block/sugartea/sugartea_plate_6",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "contents": "7"
+      },
+      "apply": {
+        "model": "jugcraft:block/sugartea/sugartea_plate_7",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "contents": "7"
+      },
+      "apply": {
+        "model": "jugcraft:block/sugartea/sugartea_plate_7",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "contents": "7"
+      },
+      "apply": {
+        "model": "jugcraft:block/sugartea/sugartea_plate_7",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "contents": "7"
+      },
+      "apply": {
+        "model": "jugcraft:block/sugartea/sugartea_plate_7",
+        "y": 270
+      }
+    }
+  ]
+}

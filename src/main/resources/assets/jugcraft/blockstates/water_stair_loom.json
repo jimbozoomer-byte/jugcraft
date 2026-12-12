@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/water_stair_loom"
+    },
+    "facing=east": {
+      "model": "jugcraft:block/water_stair_loom",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/water_stair_loom",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/water_stair_loom",
+      "y": 270
+    }
+  }
+}

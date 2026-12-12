@@ -15,6 +15,7 @@ final class HourDial {
 
     static void register() {
         HourSky.register();
+        WorkshopStage.register();
         HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR,Jugcraft.id("hour_dial"),(g,delta)->draw(g));
     }
 
@@ -24,6 +25,20 @@ final class HourDial {
         if (p==null || mc.level==null || !mc.level.dimension().equals(Clockwork.REALM) || mc.gui.hud.isHidden()
                 || mc.gui.screen()!=null || p.isSpectator()) return;
         var font=mc.font;
+        if (Workshop.within(p.position())) {
+            var b=Workshop.book(p);
+            var rows=java.util.List.of(
+                    Workshop.text("title",Integer.bitCount(b.made())),
+                    Workshop.text("order"+b.next()),
+                    Workshop.text("controls",Workshop.text("core"+b.core()),Workshop.text("sky"+b.sky())),
+                    Workshop.text(b.outstanding()!=0?"pending":"return"));
+            int right=20;
+            for(var row:rows)right=Math.max(right,font.width(row)+22);
+            g.fill(6,6,right,61,INK);
+            g.fill(6,6,right,7,GOLD);
+            for(int i=0;i<rows.size();i++)g.text(font,rows.get(i),13,12+i*12,i==0?GOLD:i==2?STONES[1]:IVORY,false);
+            return;
+        }
         if (!Hours.below(p.position())) {
             if (p.position().distanceToSqr(16.5,65.5,4.5)<30) {
                 g.fill(6,6,186,35,INK);
@@ -31,6 +46,12 @@ final class HourDial {
                 g.text(font,"Use the dial to return home",13,12,IVORY,false);
                 g.text(font,"Sneak + use for the hall",13,23,GOLD,false);
             }
+            return;
+        }
+        if (p.position().distanceToSqr(208.5,65.5,29.5)<20) {
+            var hint=Workshop.text("enter");
+            g.fill(6,6,20+font.width(hint),27,INK);
+            g.text(font,hint,13,12,GOLD,false);
             return;
         }
         var c=Hours.nearby(p.position());

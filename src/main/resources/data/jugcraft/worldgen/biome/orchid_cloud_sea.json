@@ -1,0 +1,36 @@
+{
+  "has_precipitation": false,
+  "temperature": 1.8,
+  "downfall": 0.0,
+  "attributes": {
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawns_by_category": {},
+        "spawn_costs": {}
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/sky_color": "#edbf96",
+    "minecraft:visual/fog_color": "#e5af80",
+    "minecraft:visual/water_fog_color": "#64546a"
+  },
+  "effects": {
+    "water_color": "#8d7472"
+  },
+  "carvers": [],
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "jugcraft:orchid_flotilla"
+    ]
+  ]
+}

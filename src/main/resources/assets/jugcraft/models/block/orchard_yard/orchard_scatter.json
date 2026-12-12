@@ -1,0 +1,1 @@
+{"parent":"minecraft:block/block","textures":{"paint_0":"jugcraft:block/orchard_yard/paint_0","particle":"jugcraft:block/orchard_yard/chip"},"elements":[{"from":[0.1,0.04,0.1],"to":[15.9,0.09,15.9],"faces":{"up":{"texture":"#paint_0","uv":[0.125,11.0625,1.125,12.0625]},"down":{"texture":"#paint_0","uv":[0.125,11.0625,1.125,12.0625]}}}]}

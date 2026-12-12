@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AA",
+    "AA"
+  ],
+  "key": {
+    "A": "jugcraft:choir_ashlar"
+  },
+  "result": {
+    "id": "jugcraft:choir_pavers",
+    "count": 4
+  }
+}

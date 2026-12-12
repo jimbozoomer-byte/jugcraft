@@ -17,6 +17,219 @@ def extend(root, edge, evidence, items):
     def found(names, source, note):
         for n in names:
             evidence[j(n)].append(dict(kind='native_acquisition', source=java+source+'.java', note=note))
+    # A press needs an existing miniature as a template. Only the Workshop
+    # encounter awards the first one. Enamel produces eight matching tiles.
+    if j('meridian_impossible_clock') in items:
+        for theme in ('tide', 'ember', 'orchard', 'hour'):
+            miniature = 'meridian_' + ('impossible_clock' if theme == 'hour' else theme + '_world')
+            found([miniature], 'clockwork/Workshop', 'Personal reward from the matching Workshop encounter.')
+            route('clockwork/MeridianPress', [j('meridian_gear_press'), j(miniature), j('meridian_enamel')],
+                  ['meridian_' + theme + '_mosaic'], 'press_eight_enamel')
+    if j('drift_breccia') in items:
+        found(['drift_breccia', 'ice_seamed_breccia', 'drift_brine_ice', 'salvager_walkplate',
+               'harbor_shell_shingles', 'amber_mooring_lamp', 'hanging_root_sling', 'salvage_cache'],
+              'space/DriftHarbor', 'Land at Drift Harbor and recover local materials from the quay, galleries and ice mine.')
+        found(['crab_cutter_hull','ice_hauler_hull','hauler_builders_plate','shell_sorting_table',
+               'tether_windlass','braided_towline','harbor_sailcloth'],'space/DriftYard',
+              'Recover fittings from the harbor, wreck and ice tender.')
+        route('space/HarborSalvager',[j('grazer_molt')],['crab_cutter_pattern'],'purchase_shipwright_pattern')
+        route('space/HarborFittings',['minecraft:paper',j('hauler_builders_plate')],['ice_hauler_pattern'],'trace_original_plate')
+        route('space/RootSling', [j('hanging_root_sling'), j('ice_seamed_breccia')], ['tether_root'], 'harvest_mature_roots')
+        found(['grazer_molt'], 'space/StoneGrazer', 'Hand-gather a loose scale from an adult grazer at the harbor.')
+        route('space/WreckLocker', [j('salvage_cache')], ['wreck_tally'], 'copy_manifest_at_original_wreck')
+        route('space/HarborSalvager', [j('grazer_molt')], ['drift_harbor_chart', 'drift_root_pasty'], 'pier_trade')
+    if j('martian_ochre') in items:
+        found(['martian_ochre','martian_scarp','martian_shale','martian_saltstone'], 'space/Lander',
+              'Fly to Mars and mine the ochre surface, cliff beds and buried seams.')
+        found(['spiral_cactus','singing_reed','river_inscription','river_dial','tide_seal','tide_shutter',
+               'canal_sluice','glazed_watercourse'], 'space/CanalPlan',
+              'Recover a sample in a canal settlement. Use Martian Ochre toward open sky to survey.')
+        route('space/CanalFarm', [j('spiral_cactus'),j('canal_sluice'),j('glazed_watercourse')], ['helix_fig'])
+        route('space/CanalFarm', [j('singing_reed'),j('canal_sluice'),j('glazed_watercourse')], ['reed_grain'])
+        route('space/Martian', [j('helix_fig')], ['delta_egg'], 'grower_trade')
+        route('space/CanalChicken', [j('canal_sluice'),j('glazed_watercourse')], ['delta_egg'], 'forage_at_ebb')
+        route('space/RiverMarket', [j('helix_fig'),j('canal_sluice'),j('reed_chart_deck')],
+              ['water_stair_chart','twin_sails_chart','wind_harp_chart'], 'moored_chart_trade')
+        route('space/Lunaryan', [j('crescent_cream_wedge')], ['milkglass_recipe_card'], 'milkglass_recipe_exchange')
+        route('space/Martian', [j('reed_grain')], ['canal_recipe_card'], 'grower_recipe_exchange')
+        found(['polished_martian_eye'], 'space/FaceMesa', 'Visit the eastern socket of a Water Stair mesa.')
+        route('space/SunsetGlass', [j('polished_martian_eye')], ['mesa_afterimage'], 'read_sunset_at_original_eye')
+        route('space/TideArchive', [j('river_inscription'),j('river_dial'),j('tide_seal')],
+              ['memory_of_the_sea']+['lost_shore_'+str(i) for i in range(1,7)], 'read_river_upstream')
+    if j('shore_projector') in items:
+        # Separate alternate routes. Players keep their recordings, and the
+        # diary checks visits to original reels even after copies are lost.
+        found(['madder_sailcloth', 'indigo_sailcloth'], 'space/CanalPlan',
+              'Collect a sailcloth sample in a Martian canal town.')
+        for region in ('water_stair', 'twin_sails', 'wind_harp'):
+            loom = region + '_loom'
+            route('space/SurveyRun', [j('reed_flatbread'), j('canal_sluice')], [loom], 'regional_pilot_trade')
+            for cloth in ('madder_sailcloth', 'indigo_sailcloth'):
+                route('space/CanalLoom', [j(loom), j(cloth)], [region + '_hanging'], 'weave_home_pattern')
+        route('space/Martian', [j('reed_grain')], ['mirror_beetle_basin'], 'grower_trade')
+        route('space/Martian', [j('helix_fig')], ['mirror_beetle_pod'], 'grower_trade')
+        route('space/MirrorBasin', [j(n) for n in ('mirror_beetle_basin', 'mirror_beetle_pod',
+              'helix_fig', 'spiral_cactus', 'singing_reed', 'glazed_watercourse', 'canal_sluice')],
+              ['glass_fig'], 'pollinate_ripe_row_at_ebb')
+        route('space/Martian', [j('reed_flatbread'), j('canal_sluice')], ['memory_of_the_sea'], 'quay_trade')
+        for song in ('choir_cantor', 'lunar_choir_music_box', 'lunar_market_music_box', 'lunar_signal_music_box'):
+            route('space/ShoreReply', [j('memory_of_the_sea'), j(song)], ['shore_projector'], 'pair_at_archive_or_recording')
+            route('space/ShoreReply', [j('shore_projector'), j('memory_of_the_sea'), j(song)],
+                  ['station_zero_chart'], 'listen_to_both_songs')
+        found(['wind_packed_ochre'], 'space/ZeroDepot', 'Mine the special dust at Station Zero before turning the mast.')
+        found('''cabin_quilt expedition_bunk expedition_camera expedition_enamel expedition_grating
+              expedition_ladder expedition_orange expedition_pillow expedition_rib film_case platform_chevron
+              prop_crate prop_saucer saucer_basalt saucer_glass saucer_script saucer_silver stage_aerial
+              stage_capsule stage_foil stage_landing_foot studio_earth studio_floodlight studio_sky
+              studio_strip_light tram_bell tram_guide zero_wind_mast'''.split(), 'space/ZeroDepot',
+              'Recover a block from the surface entrance, studio, tram line or buried harbor on Mars.')
+        # Reels stand for the three discoveries in this reachability graph.
+        # Only the figs or tart change hands at the counter.
+        reels = []
+        for take in ('first_step', 'empty_stage', 'last_arrival'):
+            reel = take + '_reel'
+            reels.append(j(reel))
+            found([reel, take + '_print'], 'space/ZeroWorks',
+                  'Play the original reel at Station Zero for the personal film and print.')
+            route('space/ZeroWorks', [j(reel), 'minecraft:paper'], [take + '_print'], 'reprint_frame')
+        route('space/PortKeepsakes', reels + [j('glass_fig')], ['canal_tide_clock'], 'pilot_after_three_original_films')
+        route('space/PortKeepsakes', reels + [j('sunwheel_tart')], ['harbor_miniature'], 'pilot_after_three_original_films')
+    if j('glazier_date_mat') in items:
+        route('space/DateSquares', [j('glazier_date_mat')], ['glazier_date_square'], 'take_one_serving')
+    if j('cistern_orrery') in items:
+        route('space/TempleCraft',[j('martian_ochre')],
+              ['flood_line','funerary_basalt','sail_selvedge','sun_channel','suspended_sail'],'surveyor_finishes')
+        route('space/TempleCraft',[j('helix_fig')],
+              ['well_of_light','cistern_mirror','dry_chalice','hollow_bier','shadow_clock','harp_bearing',
+               'ibis_carving','barque_carving','lotus_carving'],'surveyor_instruments')
+        route('space/TempleCraft',[j('reed_grain')],['watcher_relief','star_pavement'],'surveyor_tiles')
+        found(['earthrise_camera','groundfall_camera','silk_cave_camera','glass_moth_roost'],
+              'space/SurveyField','Visit the lunar field stops. Bring paper for the cameras and collect a mature roost.')
+        for plate in ('earthrise','groundfall','silk_cave'):
+            route('space/FieldPlates',[j(plate+'_camera'),'minecraft:paper'],[plate+'_print'],'copy_survey_negative')
+        route('space/FieldPlates',[j('glass_moth_roost')],['glass_moth_cocoon'],'collect_glass_moth_brood')
+        route('space/RiverWork',[j('helix_fig')],['salt_pan','ferry_bale','quay_fringe','theatre_horn','ferry_bow','ferry_deck','torn_pennant'],'surveyor_workshop')
+        route('space/RiverWork',[j('salt_pan'),j('flood_line')],['rose_salt'],'harvest_crystals')
+        found(['ferry_silk'],'space/RiverWork','Take a share from a stranded bale in the public Twin Sails boat hall.')
+        route('space/RiverWork',[j('rose_salt')],['cistern_orrery'],'deliver_salt_to_water_stair_grower')
+        route('space/RiverWork',[j('ferry_silk')],['tomb_orrery'],'supply_twin_sails_market_shade')
+        found(['harp_orrery'],'space/RiverWork','Start or join a performance at the public Wind Harp theatre horn.')
+    if j('glassway_chart') in items:
+        route('space/Martian', [j('reed_grain')], ['glassway_chart'], 'surveyor_trade')
+        found(['soundings_1','soundings_2','soundings_3'], 'space/SoundingHall',
+              'Collect a spare numbered tile in the approach to the flooded archive beneath the glass market.')
+        for cost,goods in {
+            'reed_grain':['pressure_glass','wind_date','conch_valve'],
+            'helix_fig':['sunburst_glass','red_broadcast'],
+            'martian_ochre':['honey_kiln_bricks','deep_sea_tile'],
+            'martian_saltstone':['verdigris_faience','pearl_ashlar','ammonite_limestone','tidal_lining'],
+            'reed_flatbread':['glassworks_embers'],
+            'glass_fig':['reed_carillon']
+        }.items():
+            route('space/GlassCut',[j(cost)],goods,'glass_market')
+        route('space/GlassCut',[j('reed_grain')],['whitecap_frieze'],'glass_market')
+        route('space/ShellDen',[j('reed_grain'),j('glassway_chart')],['mirror_beetle_pod'],'feed_wild_parent')
+        fittings=[j(n) for n in ('glassway_chart','conch_valve','tidal_lining','red_broadcast')]
+        route('space/Martian',[j('glass_fig')],['saucer_post'],'surveyors_wet_quay')
+        route('space/RedArchive',fittings,['shore_projector'],'silence_keeper')
+        route('space/ShoreReply',fittings+[j('shore_projector')],['station_zero_chart'],'play_intercept')
+        for cost,reward in [('reed_flatbread','miniature_canal_pump'),('glass_fig','horizon_capstone'),
+                            ('indigo_sailcloth','surveyor_mantle'),('madder_sailcloth','surveyor_wrap')]:
+            route('space/MarketPrize',[j(cost)],[reward],'glass_market')
+        for cost,reward in [('helix_fig','stage_saucer'),('sunwheel_tart','returning_saucer'),('glass_fig','hover_freight_cart')]:
+            route('space/MarketPrize',reels+[j(cost)],[reward],'glazier_after_three_original_films')
+    # The Moon is reached by flight. Keep world-dependent finds in the
+    # evidence pass so ordinary crafting alone cannot bootstrap a lunar farm.
+    if j('wayfarer_lander') in items:
+        route('space/Suit', [j('eva_air_cylinder')], ['eva_full_cylinder'], 'fill_in_overworld_air')
+        found(['lunar_regolith', 'lunar_basalt'], 'space/Lander',
+              'Travel to the Moon with the Wayfarer and mine the surface or underlying rock.')
+        found(['choir_ashlar', 'choir_pavers', 'lunaryan_ivory', 'choir_inlay',
+               'choir_fresco', 'bellmarket_star_glass', 'choir_cantor'], 'space/ChoirField',
+              'Recover masonry from a generated listening court on the Moon.')
+        found(['bellmarket_reliquary'], 'space/LunarChoir',
+              'Repeat the four notes at a listening court. Each player can claim once per site.')
+        for tale in ('choir', 'market', 'signal'):
+            route('space/LunarArchive', [j('lunar_selenite'), j('archive_seal'), j('choir_cantor')],
+                  ['lunar_' + tale + '_music_box'], 'record_matching_lower_archive')
+        route('space/MoonDairy', [j('curd_cap'), j('lunar_regolith')], ['moon_curd'], 'harvest_lit_mature_cap')
+        route('space/MoonDairy', [j('crescent_cream_wheel'), j('bellmarket_star_glass')],
+              ['sunward_gold_wheel'], 'age_uncut_wheel')
+        for cheese in ('crescent_cream', 'sunward_gold'):
+            route('space/MoonDairy', [j(cheese + '_wheel')], [cheese + '_wedge'], 'serve_wedge')
+    if j('bellmarket_lift') in items:
+        # These are actual blocks recoverable from a generated street. Quest
+        # actions below require the original site even if a fixture is moved.
+        towns = ('bellmarket', 'milkglass', 'closed_gate')
+        found([town + '_' + part for town in towns for part in ('crest', 'lift', 'awning', 'rose_glass')]
+              + ['guild_floor', 'split_carillon', 'inspection_east', 'inspection_west',
+                 'inspection_south', 'customs_ledger', 'milkglass_tasting_desk'],
+              'space/LunarPlan', 'Recover one of the fixtures in a generated lunar guild district.')
+        if j('bell_willow_log') in items:
+            for wood,harvest,flower in [('bell_willow','chiming_seed','tide_blossom'),
+                                        ('milkglass_pear','moon_pear','cream_star'),
+                                        ('rift_spire','ember_resin','rift_saffron')]:
+                found([wood+'_sapling',flower], 'space/LunarPlan', 'Gather the local cutting and flower beside a district orchard.')
+                route('space/LunarGrove', [j(wood+'_sapling'),j('lunar_regolith')],
+                      [wood+'_log',wood+'_leaves',harvest], 'grow_and_harvest')
+                for form in ('_log','_wood'):
+                    route('space/LunarTimber', [j(wood+form)], ['stripped_'+wood+form], 'strip_with_axe')
+            found(['silverbee_hollow'], 'space/MilkglassPlan', 'Move an occupied hollow from a pear orchard.')
+            route('space/OrchardApiary', [j('silverbee_hollow'),j('silver_clover_bed')],
+                  ['silver_comb'], 'let_workers_return_then_harvest')
+        if j('canal_mussel_basket') in items:
+            route('space/Lunaryan', [j('bellmarket_lift'), j('lunar_selenite')],
+                  ['canal_mussel_basket', 'bellwater_mussel'], 'bellmarket_dairy_trade')
+            route('space/Lunaryan', [j('bellmarket_lift'),j('lunar_selenite')],
+                  ['bell_willow_market_skiff'], 'shell_keeper_trade')
+            route('space/Bellwater', [j('canal_mussel_basket'),j('bellwater_mussel'),'minecraft:water_bucket'],
+                  ['bellwater_mussel','bellwater_nacre'], 'grow_in_open_water_and_harvest')
+        route('space/Lunaryan', [j('bellmarket_lift'), j('lunar_selenite')],
+              [town + '_chart' for town in towns] + ['porters_cylinder_rack', 'chart_keepers_desk_set',
+              'harbour_air_sign', 'crescent_chime', 'star_chime_door', 'tide_chime_door',
+              'crescent_chime_door'], 'trade_at_bellmarket')
+        route('space/Bellmarket', [j('bellmarket_lift'), j('split_carillon')],
+              ['cracked_bell_fragment'], 'inspect_south_bell')
+        route('space/Bellmarket', [j('bellmarket_lift'), j('cracked_bell_fragment')],
+              ['bell_moth_cocoon'], 'mend_and_answer_backwards')
+        route('space/Lunaryan', [j('milkglass_lift'), j('lunar_selenite')],
+              ['moon_calf_carrier', 'milkglass_culture', 'silver_clover_bed'], 'trade_with_herder')
+        route('space/Milkglass', [j('silver_clover_bed')], ['silver_clover'], 'harvest_lit_clover')
+        route('space/MoonCow', [j('milkglass_lift'), j('moon_milk_can')], ['filled_moon_milk_can'], 'milk_adult')
+        route('space/Creamery', [j('milkglass_vat'), j('filled_moon_milk_can'), j('milkglass_culture')],
+              ['drained_moon_curds'], 'culture_and_drain')
+        route('space/Creamery', [j('milkglass_cheesecloth'), j('drained_moon_curds')],
+              ['milkglass_cloud_cheese'], 'hang_curds')
+        route('space/MoonDairy', [j('rose_rind_wheel')], ['rose_rind_wedge'], 'cut_rose_rind')
+        route('space/Creamery', [j('lunar_cheese_press'), j('drained_moon_curds')],
+              ['crescent_cream_wheel'], 'press')
+        for cheese in ('crater_swiss', 'eclipse_blue'):
+            route('space/Creamery', [j('lunar_aging_rack'), j('crescent_cream_wheel')],
+                  [cheese + '_wheel'], 'age_' + cheese)
+            route('space/MoonDairy', [j(cheese + '_wheel')], [cheese + '_wedge'], 'serve_wedge')
+        route('space/Lunaryan', [j('milkglass_lift'), j('eclipse_blue_wheel')], ['moon_calf_plush'], 'trade_blue')
+        route('space/MoonSupper', [j('crater_swiss_fondue')], ['swiss_fondue_plate'], 'serve_fondue')
+        fair = [j('milkglass_lift'), j('milkglass_tasting_desk')]
+        wedges = [j(x + '_wedge') for x in ('crescent_cream', 'crater_swiss', 'eclipse_blue', 'sunward_gold')]
+        route('space/CheeseFair', fair + wedges, ['four_moons_rosette'], 'enter_all_four')
+        for wedge in wedges:
+            route('space/CheeseFair', fair + [wedge], ['milkglass_prize_cabinet'], 'enter_when_featured')
+        for prize,meal in [('earthrise_clock','silver_clover'), ('orbital_observation_chair','crescent_cream_toast'),
+                           ('guild_orrery','crater_swiss_fondue')]:
+            route('space/MarketOrders', [j('milkglass_lift'), j('lunar_market_cart'), j(meal),
+                  j('crescent_cream_wedge' if prize=='earthrise_clock' else 'crescent_cream_wheel')],
+                  [prize], 'fill_order_on_matching_market_day')
+        seals = [j('closed_gate_lift'), j('inspection_east'), j('inspection_west'), j('inspection_south')]
+        route('space/Quarantine', seals + [j('customs_ledger')], ['eclipse_beacon', 'quarantine_dispatch',
+              'customs_reserve'], 'claim_after_inspection')
+        route('space/GateKeeper', seals, ['gatekeeper_effigy', 'eclipse_vault_door', 'tide_trial_tile',
+              'star_trial_tile', 'crescent_trial_tile'], 'complete_five_signs')
+    # The filled cup comes from using the empty vessel. The dispenser needs a refill.
+    if j('milkglass_water') in items:
+        route('agriculture/CreamKitchen', [j('milkglass_cup'), j('milkglass_sink')],
+              ['milkglass_water'], 'fill_cup_at_sink')
+        route('agriculture/CreamKitchen', [j('milkglass_cup'), j('milkglass_dispenser'), 'minecraft:water_bucket'],
+              ['milkglass_water'], 'fill_cup_at_dispenser')
     # Conditional awards belong in the evidence graph. A brush, desk or
     # basin alone does not guarantee an animal gift, prize or meteor sample.
     for gift, animal in [('winter_velvet', 'reindeer'), ('hearth_fleece', 'hedgehog'),

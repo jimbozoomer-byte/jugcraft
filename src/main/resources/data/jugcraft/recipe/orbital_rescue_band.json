@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "HHH",
+    "DDD",
+    "HHH"
+  ],
+  "key": {
+    "H": "jugcraft:orbital_hull",
+    "D": "minecraft:orange_dye"
+  },
+  "result": {
+    "id": "jugcraft:orbital_rescue_band",
+    "count": 6
+  }
+}

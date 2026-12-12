@@ -1,4 +1,5 @@
 package io.github.jimbozoomer.jugcraft.client;
+import com.mojang.blaze3d.platform.InputConstants;
 import io.github.jimbozoomer.jugcraft.boardgames.*;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
@@ -37,7 +38,7 @@ public final class BoardGameScreen extends Screen {
  }
  private void button(String text,int y,Runnable action,boolean enabled){var b=addRenderableWidget(Button.builder(Component.literal(text),v->action.run()).bounds(side,y,128,20).build());b.active=enabled;}
  private int square(int col,int row){return data.seat()==1?row*8+7-col:(7-row)*8+col;}
- @Override public boolean mouseClicked(MouseButtonEvent e,boolean twice){if(e.button()==0&&e.x()>=left&&e.x()<left+cell*8&&e.y()>=top&&e.y()<top+cell*8){if(showRules||showWager||!mine()||promoteTo>=0)return true;int q=square((int)(e.x()-left)/cell,(int)(e.y()-top)/cell);var candidates=data.moves().stream().filter(m->m.from()==selected&&m.to()==q).toList();if(!candidates.isEmpty()){if(candidates.getFirst().promote()!=0){promoteTo=q;rebuildWidgets();}else send(1,selected,q,0);}else selected=data.position().squares[q]*data.position().turn>0?q:-1;return true;}return super.mouseClicked(e,twice);}
+ @Override public boolean mouseClicked(MouseButtonEvent e,boolean twice){if(e.button()==InputConstants.MOUSE_BUTTON_LEFT&&e.x()>=left&&e.x()<left+cell*8&&e.y()>=top&&e.y()<top+cell*8){if(showRules||showWager||!mine()||promoteTo>=0)return true;int q=square((int)(e.x()-left)/cell,(int)(e.y()-top)/cell);var candidates=data.moves().stream().filter(m->m.from()==selected&&m.to()==q).toList();if(!candidates.isEmpty()){if(candidates.getFirst().promote()!=0){promoteTo=q;rebuildWidgets();}else send(1,selected,q,0);}else selected=data.position().squares[q]*data.position().turn>0?q:-1;return true;}return super.mouseClicked(e,twice);}
  @Override public void extractBackground(GuiGraphicsExtractor g,int mx,int my,float d){super.extractBackground(g,mx,my,d);g.fill(left-10,top-25,side+138,top+panelHeight+28,0xFF2C1B16);g.fill(left-8,top-23,side+136,top+panelHeight+26,0xFFB88A43);g.fill(left-6,top-21,side+134,top+panelHeight+24,0xFF493226);if(showRules||showWager)return;g.fill(left-2,top-2,left+8*cell+2,top+8*cell+2,0xFF211713);
   for(int row=0;row<8;row++)for(int col=0;col<8;col++){int q=square(col,row),x=left+col*cell,y=top+row*cell;int color=(q%8+q/8)%2==(data.position().kind==BoardPosition.Kind.CHESS?1:0)?0xFFE4CDA3:0xFF77583F;g.fill(x,y,x+cell,y+cell,color);
    if(q==data.position().lastFrom||q==data.position().lastTo)g.fill(x+1,y+1,x+cell-1,y+cell-1,0x60409EA0);

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "TTT",
+    "WSW",
+    "T T"
+  ],
+  "key": {
+    "S": "minecraft:stick",
+    "T": "minecraft:dark_oak_slab",
+    "W": "minecraft:dark_oak_planks"
+  },
+  "result": {
+    "id": "jugcraft:folio_table",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

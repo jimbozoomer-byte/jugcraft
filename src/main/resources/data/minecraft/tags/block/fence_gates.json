@@ -99,6 +99,13 @@
     "jugcraft:forbidden_fungyss_fence_gate",
     "jugcraft:forbidden_aurum_fence_gate",
     "jugcraft:forbidden_edelwood_fence_gate",
-    "jugcraft:antler_stall_gate"
+    "jugcraft:antler_stall_gate",
+    "jugcraft:orchard_gate",
+    "jugcraft:bell_willow_fence_gate",
+    "jugcraft:milkglass_pear_fence_gate",
+    "jugcraft:rift_spire_fence_gate",
+    "jugcraft:reed_fence_gate",
+    "jugcraft:glassyard_gate",
+    "jugcraft:cloudwillow_hurdle"
   ]
 }

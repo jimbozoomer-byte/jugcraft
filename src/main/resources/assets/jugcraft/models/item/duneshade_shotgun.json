@@ -1,0 +1,6 @@
+{
+  "parent": "jugcraft:item/impetus_shotgun",
+  "textures": {
+    "particle": "jugcraft:item/guns/duneshade_shotgun"
+  }
+}

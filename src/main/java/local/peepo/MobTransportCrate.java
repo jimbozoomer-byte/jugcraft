@@ -46,6 +46,7 @@ public final class MobTransportCrate extends Item {
     }
     private static void message(Player p,String text){p.sendOverlayMessage(Component.literal(text));}
     public static boolean owned(Player player,Mob mob){
+        if(mob instanceof io.github.jimbozoomer.jugcraft.space.Sailback a)return a.mayTransport(player);
         if(mob instanceof PeepoEntity p && p.orders.tamed())return p.orders.allowed(player);
         var keeper=io.github.jimbozoomer.jugcraft.pets.Pets.owner(mob);
         if(keeper!=null)return keeper.equals(player.getUUID());
@@ -63,7 +64,7 @@ public final class MobTransportCrate extends Item {
     /** Visual-only fields; no inventories, brain memories, owner data or recursive passengers reach clients. */
     public static CompoundTag preview(CompoundTag mob){
         var out=new CompoundTag();
-        for(String key:List.of("Age","Variant","variant","Color","Sheared","CollarColor","PumpkinCostume","Size","Type","RabbitType","CatType","MooshroomType"))
+        for(String key:List.of("Age","Variant","variant","Color","Sheared","CollarColor","PumpkinCostume","Size","Type","RabbitType","CatType","MooshroomType","SaltCoat","Panniers"))
             if(mob.contains(key))out.put(key,mob.get(key).copy());
         return out;
     }

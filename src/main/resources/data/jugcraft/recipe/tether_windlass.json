@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MTM",
+    "DDD"
+  ],
+  "key": {
+    "M": "jugcraft:grazer_molt",
+    "T": "jugcraft:braided_towline",
+    "D": "jugcraft:salvager_walkplate"
+  },
+  "result": {
+    "id": "jugcraft:tether_windlass",
+    "count": 1
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "mended=false": {
+      "model": "jugcraft:block/fringe_torn"
+    },
+    "mended=true": {
+      "model": "jugcraft:block/fringe_whole"
+    }
+  }
+}

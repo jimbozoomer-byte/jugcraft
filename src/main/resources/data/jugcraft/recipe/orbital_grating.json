@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "R R",
+    "III"
+  ],
+  "key": {
+    "R": "jugcraft:orbital_rib",
+    "I": "minecraft:iron_bars"
+  },
+  "result": {
+    "id": "jugcraft:orbital_grating",
+    "count": 8
+  }
+}

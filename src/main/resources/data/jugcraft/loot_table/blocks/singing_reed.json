@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jugcraft:singing_reed"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jugcraft:reed_grain",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "jugcraft:singing_reed",
+            "state": {
+              "growth": "3"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

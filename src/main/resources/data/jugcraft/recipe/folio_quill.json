@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " F",
+    "KI"
+  ],
+  "key": {
+    "F": "minecraft:feather",
+    "I": "minecraft:iron_nugget",
+    "K": "minecraft:ink_sac"
+  },
+  "result": {
+    "id": "jugcraft:folio_quill",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

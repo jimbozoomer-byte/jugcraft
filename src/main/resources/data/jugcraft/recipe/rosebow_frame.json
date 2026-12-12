@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "RWR",
+    "C C",
+    "S S"
+  ],
+  "key": {
+    "R": "minecraft:rose_bush",
+    "W": "minecraft:white_wool",
+    "C": "minecraft:cherry_planks",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "jugcraft:rosebow_frame",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

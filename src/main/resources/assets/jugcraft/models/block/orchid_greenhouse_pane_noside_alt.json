@@ -1,0 +1,13 @@
+{
+  "parent": "minecraft:block/template_glass_pane_noside_alt",
+  "textures": {
+    "edge": {
+      "sprite": "jugcraft:block/orchid_pane_edge",
+      "force_translucent": true
+    },
+    "pane": {
+      "sprite": "jugcraft:block/orchid_greenhouse_glass",
+      "force_translucent": true
+    }
+  }
+}

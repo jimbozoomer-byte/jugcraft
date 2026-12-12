@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " I ",
+    "IGI",
+    " I "
+  ],
+  "key": {
+    "I": "jugcraft:orbital_hull",
+    "G": "jugcraft:orbital_glass"
+  },
+  "result": {
+    "id": "jugcraft:orbital_porthole",
+    "count": 4
+  }
+}

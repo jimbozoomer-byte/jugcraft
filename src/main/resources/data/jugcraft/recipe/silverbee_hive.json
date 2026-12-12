@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP",
+    " C ",
+    "PPP"
+  ],
+  "key": {
+    "C": "jugcraft:silver_comb",
+    "P": "jugcraft:milkglass_pear_planks"
+  },
+  "result": {
+    "id": "jugcraft:silverbee_hive",
+    "count": 1
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "EC"
+  ],
+  "key": {
+    "C": "minecraft:wheat",
+    "E": "minecraft:wheat_seeds"
+  },
+  "result": {
+    "id": "jugcraft:orchard_feed",
+    "count": 4
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

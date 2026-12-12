@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "  F",
+    "PPP",
+    "I I"
+  ],
+  "key": {
+    "F": "minecraft:spruce_fence",
+    "P": "minecraft:spruce_planks",
+    "I": "minecraft:iron_nugget"
+  },
+  "result": {
+    "id": "jugcraft:lunar_market_cart",
+    "count": 1
+  }
+}

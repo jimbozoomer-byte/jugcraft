@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#jugcraft:bell_willow_logs"
+  ],
+  "result": {
+    "id": "jugcraft:bell_willow_planks",
+    "count": 4
+  }
+}

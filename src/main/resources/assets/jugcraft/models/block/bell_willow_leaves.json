@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/leaves",
+  "textures": {
+    "all": "jugcraft:block/bell_willow_leaves"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PP"
+  ],
+  "key": {
+    "P": "jugcraft:bell_willow_planks"
+  },
+  "result": {
+    "id": "jugcraft:bell_willow_pressure_plate",
+    "count": 1
+  }
+}

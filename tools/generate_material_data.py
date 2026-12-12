@@ -598,6 +598,7 @@ def write_alternate_pack(lang):
 
 def machine_assets(lang):
     """Machine models in the default style, plus the other style as a built-in resource pack."""
+    lang[f"machine.{MOD}.room_needed"] = "%s needs more space. Check the highlighted block at %s, %s, %s."
     for machine, info in MACHINES.items():
         lang[f"block.{MOD}.{machine}"] = info["display"]
         lang[f"container.{MOD}.{machine}"] = info["display"]

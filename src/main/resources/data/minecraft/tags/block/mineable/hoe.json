@@ -85,6 +85,18 @@
     "jugcraft:citadel_swan_pennon",
     "jugcraft:citadel_sun_banner",
     "jugcraft:citadel_sun_runner",
-    "jugcraft:citadel_sun_pennon"
+    "jugcraft:citadel_sun_pennon",
+    {
+      "id": "jugcraft:winterberry_mantel_spray",
+      "required": false
+    },
+    "jugcraft:orchard_bale",
+    "jugcraft:orchard_bundle",
+    "jugcraft:orchard_fork_stack",
+    "jugcraft:orchard_nest",
+    "jugcraft:orchard_spade_stack",
+    "jugcraft:orchard_stack",
+    "jugcraft:orchard_stagger",
+    "jugcraft:bellmarket_pennant"
   ]
 }

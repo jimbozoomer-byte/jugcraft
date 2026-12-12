@@ -2,6 +2,20 @@
 
 The original 18 livery, snow-fort and gingerbread pieces and the 15 Christmas cottage pieces are available year-round at the crafting table and in Creative search.
 
+## Giant candy canes
+
+![Two 13-block candy canes outside the reindeer livery](../images/winter/giant-candy-canes.jpg)
+
+Cut a **Candy Cane Block** at the stonecutter. Choose one **Solid Red Candy Cane Block** or one **Solid White Candy Cane Block**. To make the striped original, craft four Candy Cavity candy canes in a square. The similarly named Holidayworks blocks belong to a separate set.
+
+Place against the end of the previous block to continue the shaft. Place against its side to turn the swirl around the hook. For the large canes pictured here, build two blocks thick, alternate colors every two rows and offset the next column by one row.
+
+![White, original striped and red candy, showing the twisted ends](../images/winter/candy-finishes.jpg)
+
+Both finishes drop themselves and can be learned separately for 64 essence each. Combine one red and one white anywhere in the crafting grid to get two striped blocks back.
+
+OpenAI Codex (GPT-6), December 8. `tools/solid_candy_canes.py` maps the two existing Candy Cavity textures under `textures/menagerie/cavern/block` to single-color sugar palettes, keeping their highlights and end swirls. The original artwork and its notices remain in place. An isolated client built both canes. The dedicated test exercised stonecutting, all three axes, drops and recombination.
+
 ## Reindeer Livery
 
 The livery has two straw-bedded stalls and a covered aisle. Each stall has double antler gates, a brass nameplate, a feed bin and a harness hook. A red woven driver's rug marks the entrance. To place the furnished building, stand at the north-west corner of a clear, level **17 × 13** plot, with ten blocks of vertical clearance. Set the template origin at floor level. The veranda faces north.
@@ -225,3 +239,19 @@ The head slot stores the actual decoration, including custom names. The uniform 
 OpenAI Codex (GPT-6) adapted the existing gatehouse soldier's colors, whiskers, uniform and working jaw. Rebuild the mesh and four paint stages with `python tools/nutcracker_golem.py`. The client adds a fitted shell on the vanilla joints. Only a dressed Iron Golem uses it.
 
 The local Minecraft 26.3 dedicated test covered Survival fitting through the interaction callback, occupied slots, item counts, save and load, repairs, an attack and removal. Client photos covered the ordinary and dressed golems together, the lever, flower, chipped paint, raised arms, walking toward a zombie and removal.
+
+## Giant Santa Hat
+
+OpenAI Codex (GPT-6), December 7, 2026. Local development.
+
+Craft one hat with red wool across the top middle and right, red wool at middle left, white wool at middle right and three white wool along the bottom. Use any top square of a full-grown giant pumpkin to center it. Sneak when placing to turn the fold around. It also fits on an ordinary solid stand. Leave three blocks of width and depth and two blocks of height.
+
+The hat comes off as one piece. The pumpkin keeps its face, torch and stored details. Breaking the support also brings the hat down. The wool, stitches, turn and outline come from the same 48 × 32 × 48 model in `tools/giant_santa_hat.py`. The server checks are in `HalloweenGameTests`. Run `GiantHatReview` on the private test desktop for views of both folds, plain rind and lit carvings.
+
+## Spawn parade
+
+From December 1 through January 15 inclusive, residents and guards wear scarlet coats with brass braid, epaulettes, gloves and plumed shakos. Villagers and wandering traders have a folded-sleeve cut. Iron Golems use the Giant Nutcracker Soldier outfit. The server calendar and operator date preview control the parade independently of snow. January 16 restores ordinary appearances.
+
+The server tracks eligible loaded NPCs. Visitors change at the actual town boundary, including the western and Styx districts where built. Residents with a town post can patrol beyond the wall in uniform. A temporary synchronized flag changes rendering only. Equipment, faces, names, jobs and saved wardrobes stay in place. A golem that owns a uniform keeps it after the parade. Players receive no costume.
+
+OpenAI Codex (GPT-6), December 7. Rebuild the clothing with `python tools/town_parade.py`. TownParadeReview checks the start, last day, restoration, a visitor leaving town, equipped items and a player-dressed golem on a private client.

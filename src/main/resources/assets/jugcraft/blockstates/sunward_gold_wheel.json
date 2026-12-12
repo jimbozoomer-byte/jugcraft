@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "quarters=1,rind=0": {
+      "model": "jugcraft:block/moon_wheel_3_1"
+    },
+    "quarters=2,rind=0": {
+      "model": "jugcraft:block/moon_wheel_3_2"
+    },
+    "quarters=3,rind=0": {
+      "model": "jugcraft:block/moon_wheel_3_3"
+    },
+    "quarters=4,rind=0": {
+      "model": "jugcraft:block/moon_wheel_3_4"
+    },
+    "quarters=1,rind=1": {
+      "model": "jugcraft:block/moon_wheel_3_1"
+    },
+    "quarters=2,rind=1": {
+      "model": "jugcraft:block/moon_wheel_3_2"
+    },
+    "quarters=3,rind=1": {
+      "model": "jugcraft:block/moon_wheel_3_3"
+    },
+    "quarters=4,rind=1": {
+      "model": "jugcraft:block/moon_wheel_3_4"
+    },
+    "quarters=1,rind=2": {
+      "model": "jugcraft:block/moon_wheel_3_1"
+    },
+    "quarters=2,rind=2": {
+      "model": "jugcraft:block/moon_wheel_3_2"
+    },
+    "quarters=3,rind=2": {
+      "model": "jugcraft:block/moon_wheel_3_3"
+    },
+    "quarters=4,rind=2": {
+      "model": "jugcraft:block/moon_wheel_3_4"
+    }
+  }
+}

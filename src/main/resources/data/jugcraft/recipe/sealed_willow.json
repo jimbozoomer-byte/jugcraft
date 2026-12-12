@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " W ",
+    "WRW",
+    " W "
+  ],
+  "key": {
+    "R": "jugcraft:ember_resin",
+    "W": "jugcraft:bell_willow_planks"
+  },
+  "result": {
+    "id": "jugcraft:sealed_willow",
+    "count": 4
+  }
+}

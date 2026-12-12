@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "pattern": [
+    "L L",
+    "RGR",
+    "LLL"
+  ],
+  "key": {
+    "G": "minecraft:gold_nugget",
+    "L": "minecraft:spruce_leaves",
+    "R": "minecraft:red_wool"
+  },
+  "result": {
+    "id": "jugcraft:starlight_tree_dress",
+    "count": 1
+  }
+}

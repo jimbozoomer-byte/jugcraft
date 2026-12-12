@@ -1,0 +1,300 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "part": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/tartan_sled_lounger_0",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/tartan_sled_lounger_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/tartan_sled_lounger_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/tartan_sled_lounger_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/tartan_sled_lounger_2",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/tartan_sled_lounger_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/tartan_sled_lounger_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/tartan_sled_lounger_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/tartan_sled_lounger_3",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/tartan_sled_lounger_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/tartan_sled_lounger_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/tartan_sled_lounger_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "0",
+        "serving": "1|2|3|4|5|6|7|8"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/tartan_sled_lounger_board",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "0",
+        "serving": "1|2|3|4|5|6|7|8"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/tartan_sled_lounger_board",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "0",
+        "serving": "1|2|3|4|5|6|7|8"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/tartan_sled_lounger_board",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "0",
+        "serving": "1|2|3|4|5|6|7|8"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/tartan_sled_lounger_board",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "0",
+        "serving": "2|4|6|8"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/tartan_sled_lounger_top0",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "0",
+        "serving": "2|4|6|8"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/tartan_sled_lounger_top0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "0",
+        "serving": "2|4|6|8"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/tartan_sled_lounger_top0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "0",
+        "serving": "2|4|6|8"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/tartan_sled_lounger_top0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "0",
+        "serving": "3|4|7|8"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/tartan_sled_lounger_top1",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "0",
+        "serving": "3|4|7|8"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/tartan_sled_lounger_top1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "0",
+        "serving": "3|4|7|8"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/tartan_sled_lounger_top1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "0",
+        "serving": "3|4|7|8"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/tartan_sled_lounger_top1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "0",
+        "serving": "5|6|7|8"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/tartan_sled_lounger_top2",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "0",
+        "serving": "5|6|7|8"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/tartan_sled_lounger_top2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "0",
+        "serving": "5|6|7|8"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/tartan_sled_lounger_top2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "0",
+        "serving": "5|6|7|8"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/tartan_sled_lounger_top2",
+        "y": 270
+      }
+    }
+  ]
+}

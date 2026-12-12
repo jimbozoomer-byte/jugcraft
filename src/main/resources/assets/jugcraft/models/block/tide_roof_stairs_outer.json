@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "jugcraft:block/tide_roof_tiles",
+    "top": "jugcraft:block/tide_roof_tiles",
+    "side": "jugcraft:block/tide_roof_tiles"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "jugcraft:block/fluted_saltstone",
+    "end": "jugcraft:block/saltstone_ashlar"
+  }
+}

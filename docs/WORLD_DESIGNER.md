@@ -41,6 +41,32 @@ You can choose another seed with the same design. The painted height field and m
 
 For a **new dedicated-server world**, place the ZIP in `<level-name>/datapacks/` before first start, select `level-type=jugcraft:designed`, and include `file/<your-pack>.zip` in `initial-enabled-packs` while preserving the server's other intended packs. Keep structures enabled. Everyone connecting needs the matching Jugcraft build and required mods. This does not change an existing world's preset.
 
+## Martian canal cities
+
+Open **Martian canal cities** when designing a new world. **Use world defaults** leaves the Mars feature out of the export. The bundled default places candidate plazas about 24 chunks (384 blocks) apart. **Canal cities and pyramids** lets you choose 12 to 64 chunks. **Unsettled seabed** keeps the planet and terrain and turns off city generation. The Overworld drawing and the Moon settings are independent.
+
+The same choice governs Station Zero and [the Singing Cut](features/singing-cut.md). Each occupies a different gap between towns. On upgrade, the glass survey skips a crossing if its footprint would overlap previously decorated chunks. Disabling settlements also turns off the search for new crossings. Martian weather runs independently.
+
+An explicit choice writes `data/jugcraft/worldgen/feature/canal_sites.json`. Install it at creation. Changing the grid later leaves existing terrain in place and can send charts to empty ground. A local save check confirmed this. After enabling cities, a previously generated site kept its marker and stayed empty. A newly explored site gained a plaza and sluice. In game, use Martian Ochre toward open sky for the nearest predicted plaza. See [the Mars guide](features/mars.md).
+
+Fresh plazas can have any of the [three regional roofs](features/river-ports.md). When a world upgrades, a partly explored port keeps its earlier plan across the unfinished edge. Sneak and use Martian Ochre in the air to survey for the newer ports. The survey checks at most 16 grid cells in each direction around you and leaves remote chunks unloaded.
+
+## Optional Moon settlements
+
+Open **Moon settlements** when making a new world with a district-capable Jugcraft build. This setting is independent of the Overworld drawing and climate bands.
+
+| Choice | Effect on new Moon terrain |
+| --- | --- |
+| Use the installed pack | Leave the Moon setting out of the export. Existing designs use this choice. The bundled default is 192 blocks. |
+| Choose spacing | Select 192, 288, 384, 480 or 576 blocks. Larger values spread towns farther apart. |
+| Courts only | Keep surface listening courts and their buried song archives. Skip new districts below them. |
+
+The [lunar field stops](features/lunar-fieldwork.md#read-the-field-book) use an independent grid. Their cameras and moth roosts can appear away from districts.
+
+The preview shows which guild occupies each candidate sector around the origin. North is up. The world seed places the courts within sectors and terrain can prevent an entrance. A letter predicts a district type, with no guarantee of an intact lift. In game, use the [district charts](features/lunaryan-districts.md#find-a-lift) for bearings.
+
+An explicit choice writes `data/jugcraft/worldgen/feature/lunar_districts.json`. Use the pack at world creation. Changing the spacing later can send charts to sites that never generated. The setting leaves already generated streets and player builds in place. Test exports in a fresh world before using them for a shared save.
+
 ## Optional climate bands
 
 A design can add **spawn-relative climate bands**: east–west belts measured north and south of the design spawn, never from 0,0. North is −Z.

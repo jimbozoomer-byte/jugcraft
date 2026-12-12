@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/first_step_print"
+    },
+    "facing=east": {
+      "model": "jugcraft:block/first_step_print",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/first_step_print",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/first_step_print",
+      "y": 270
+    }
+  }
+}

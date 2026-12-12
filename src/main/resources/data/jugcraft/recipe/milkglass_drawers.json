@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "KKK",
+    "MCM",
+    "WCW"
+  ],
+  "key": {
+    "C": "minecraft:chest",
+    "K": "minecraft:quartz",
+    "M": "minecraft:iron_nugget",
+    "W": "minecraft:jungle_planks"
+  },
+  "result": {
+    "id": "jugcraft:milkglass_drawers",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

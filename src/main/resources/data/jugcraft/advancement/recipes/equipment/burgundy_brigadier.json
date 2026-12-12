@@ -1,0 +1,31 @@
+{
+  "parent": "minecraft:recipes/root",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "guns"
+    }
+  ],
+  "criteria": {
+    "has_donor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:warden_pistol"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_donor"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "jugcraft:burgundy_brigadier"
+    ]
+  }
+}

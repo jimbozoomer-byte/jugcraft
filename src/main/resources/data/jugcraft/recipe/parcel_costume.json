@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "RGR",
+    "GSG",
+    "RGR"
+  ],
+  "key": {
+    "G": "minecraft:gold_nugget",
+    "R": "minecraft:red_wool",
+    "S": "minecraft:leather"
+  },
+  "result": {
+    "id": "jugcraft:parcel_costume",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

@@ -117,7 +117,7 @@ def painted_box(im, uv, size, paint):
                 color=paint(face,x,y,sw,sh)
                 # Coherent 2px tufts with occasional one-pixel tips.
                 n=((x//2*17+y//2*23+x//3*11)%11)-5
-                im.putpixel((x0+x,y0+y),tuple(max(0,min(255,c+n)) for c in color)+(255,))
+                im.putpixel((x0+x,y0+y),tuple(max(0,min(255,c+n)) for c in color[:3])+(color[3] if len(color)==4 else 255,))
 
 
 def make_atlas(red, russet):

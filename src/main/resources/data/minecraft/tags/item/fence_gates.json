@@ -93,6 +93,11 @@
     "jugcraft:fenceworks_pale_oak_curved_gate",
     "jugcraft:fenceworks_bamboo_curved_gate",
     "jugcraft:ribbits_mossy_oak_planks_fence_gate",
-    "jugcraft:antler_stall_gate"
+    "jugcraft:antler_stall_gate",
+    "jugcraft:bell_willow_fence_gate",
+    "jugcraft:milkglass_pear_fence_gate",
+    "jugcraft:rift_spire_fence_gate",
+    "jugcraft:reed_fence_gate",
+    "jugcraft:glassyard_gate"
   ]
 }

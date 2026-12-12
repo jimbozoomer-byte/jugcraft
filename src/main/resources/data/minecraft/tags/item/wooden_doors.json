@@ -309,6 +309,12 @@
     "jugcraft:divided_light_door",
     "jugcraft:paneled_entry_door",
     "jugcraft:ivory_filigree_door",
-    "jugcraft:brass_lever_door"
+    "jugcraft:brass_lever_door",
+    "jugcraft:tide_chime_door",
+    "jugcraft:star_chime_door",
+    "jugcraft:crescent_chime_door",
+    "jugcraft:bell_willow_door",
+    "jugcraft:milkglass_pear_door",
+    "jugcraft:rift_spire_door"
   ]
 }

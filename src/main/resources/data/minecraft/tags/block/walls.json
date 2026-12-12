@@ -847,6 +847,8 @@
     "jugcraft:diagonal_patternshop_firebrick_wall",
     "jugcraft:patternshop_firebrick_wall",
     "jugcraft:diagonal_patternshop_engineer_wall",
-    "jugcraft:patternshop_engineer_wall"
+    "jugcraft:patternshop_engineer_wall",
+    "jugcraft:lunar_basalt_brick_wall",
+    "jugcraft:diagonal_lunar_basalt_brick_wall"
   ]
 }
