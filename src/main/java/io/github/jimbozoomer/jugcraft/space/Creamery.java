@@ -164,6 +164,10 @@ public final class Creamery extends BlockEntity implements WorldlyContainer {
         if(slot==STARTER)return kind()==Kind.VAT && stack.is(CULTURE.asItem());
         return stack.is((switch(kind()){case VAT->MILK;case PRESS,CLOTH->BUNDLE;case RACK->FRESH;}).asItem());
     }
+    // Lithium adds LithiumTransferConditionInventory to Container at runtime.
+    // Ask its hopper to test the single can it will move, even from a stack.
+    // Keep this method free of optional class references for vanilla hoppers.
+    public boolean lithium$itemInsertionTestRequiresStackSize1(){return true;}
     @Override public boolean canPlaceItemThroughFace(int slot,ItemStack stack,@Nullable Direction face){
         // Vanilla can offer an entire dropped stack to an empty slot and
         // bypass getMaxStackSize. Decline that offer intact. Hoppers push singles.

@@ -307,6 +307,10 @@ December 12, 2026. OpenAI Codex (GPT-6.3 Astra) tested an isolated 26.3 build be
 
 A second focused server run passed 109 tests, including placement of 421 servings, lunar harvesting and verification of 183 loaded crafting results. An isolated client exercised a chess move, Creative search and saving and reopening the tablet on the same build. For an upgrade across releases, use `-Djugcraft.tabletUpgradeReview=save` on a pre-space build and `-Djugcraft.tabletUpgradeReview=resume` on the new build with the same isolated profile. The default run only reopens the world it just created.
 
+Two private clients took four flights, kept their cargo and recovered the payment for an interrupted trade. A separate ferry check booked passage, stepped away to cancel it, then rebooked and landed at the departure point.
+
+The dairy regression test feeds a hopper a stack of four milk cans. After one transfer expect three in the hopper and one in the vat. A direct bulk offer must still return all four. Run this with and without Lithium. Its insertion probe normally checks the full stack. The creamery requests the single-item probe through the optional interface that Lithium adds to Minecraft containers. An isolated repeat at 72 positions failed at all 72 with Lithium before this change and passed at every position both with and without Lithium afterward.
+
 Two sequential local game-test runs used the same probe with the pre-optimization and optimized jars. Each measurement followed 30 warm-ups. The search batch forced 64 simultaneous decisions in loaded chunks. The 567-cell room had to report a closed seal on every scan.
 
 | Work | Repeats | Median ms before / after | p95 ms before / after | Bytes per batch before / after |

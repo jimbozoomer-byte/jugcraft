@@ -96,11 +96,11 @@ public final class WayfarerPairReview extends PairedClients implements FabricCli
             chart(c);
             if (guest) {
                 c.waitFor(mc->mc.player.containerMenu instanceof FlightMenu m && m.target()==next && !m.ready(),600);
-                WayfarerReview.click(c,55,202);
+                WayfarerReview.click(c,64,199);
             } else {
-                WayfarerReview.click(c,48,47+next.ordinal()*32);
+                WayfarerReview.click(c,64,39+next.ordinal()*26);
                 c.waitFor(mc->mc.player.containerMenu instanceof FlightMenu m && m.ready() && m.check()==Lander.Check.OK,600);
-                WayfarerReview.click(c,55,202);
+                WayfarerReview.click(c,64,199);
             }
             seated(c,next);
             c.takeScreenshot((guest ? "passenger_" : "pilot_")+next.name());

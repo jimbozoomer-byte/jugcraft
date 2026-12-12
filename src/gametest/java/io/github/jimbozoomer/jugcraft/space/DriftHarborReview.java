@@ -100,18 +100,26 @@ public final class DriftHarborReview implements FabricClientGameTest {
         var host=world.getServer();
         host.runOnServer(server->{
             var p=server.getPlayerList().getPlayers().getFirst();var w=server.getLevel(BELT);
-            p.teleportTo(w,counter.getX()+.5,counter.getY(),counter.getZ()+2.4,Set.of(),180,24,true);
-            for(int i=0;i<9;i++)if(p.getInventory().getItem(i).isEmpty()){p.getInventory().setSelectedSlot(i);break;}
-            check(p.getMainHandItem().isEmpty(),"A free hand at the ferry desk");
+            p.teleportTo(w,counter.getX()+.5,counter.getY(),counter.getZ()+1.65,Set.of(),180,28,true);
         });
-        ctx.waitTicks(12);
+        // Wait for the return teleport after cancelling the first booking. Aim only once
+        // the passenger has reached the desk and the camera has settled into a crouch.
+        ctx.waitFor(mc->mc.player!=null && mc.level!=null && mc.level.dimension().equals(BELT)
+                && counter.distToCenterSqr(mc.player.position())<3 && mc.level.getBlockState(counter).is(HarborFittings.COUNTER),400);
+        // A server-only slot change can leave the client trying to use the shell
+        // it just bought, so select an empty hotbar slot with real input.
+        int slot=ctx.computeOnClient(mc->{
+            for(int i=0;i<9;i++)if(mc.player.getInventory().getItem(i).isEmpty())return i;
+            throw new AssertionError("A free hotbar slot at the ferry desk");
+        });
+        ctx.getInput().pressKey(options->options.keyHotbarSlots[slot]);
+        ctx.waitFor(mc->mc.player.getMainHandItem().isEmpty(),120);
         ctx.getInput().holdKey(options->options.keyShift);
+        ctx.waitFor(mc->mc.player.isCrouching(),120);
         ctx.waitTicks(6);
         ctx.runOnClient(mc->mc.player.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES,
                 Vec3.atBottomCenterOf(counter).add(0,.69,0)));
-        ctx.waitTicks(4);
-        ctx.runOnClient(mc->check(mc.hitResult instanceof BlockHitResult hit && hit.getBlockPos().equals(counter),
-                "The passenger is looking at the shell counter"));
+        ctx.waitFor(mc->mc.hitResult instanceof BlockHitResult hit && hit.getBlockPos().equals(counter),200);
         ctx.getInput().pressMouse(InputConstants.MOUSE_BUTTON_RIGHT);
         ctx.waitTicks(6);
         ctx.getInput().releaseKey(options->options.keyShift);

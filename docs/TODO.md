@@ -2,6 +2,8 @@
 
 ## December 12 — Venus and station performance
 
+- [x] Fix stacked milk delivery with Lithium. Verify the [orbital dairy](features/lunar-orchards.md#build-a-small-orbital-dairy) with two clients through construction, breeding, unload, reopen and collection.
+
 - [x] Connect the [Orchid Flotillas](features/venus.md) to the flight chart. Add nursery work, apothecary trades, balloon sheep and passenger flights between markets.
 - [x] Skip empty garden sections during pollinator searches, deduplicate port checks and reduce station air scan allocations. See [verification](TESTING.md#wayfarer-winter-verification).
 

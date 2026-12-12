@@ -85,12 +85,15 @@ public final class BuiltOrbitalFarm {
             p.setGameMode(GameType.SURVIVAL);
             p.teleportTo(w,BASE.getX()+9.5,BASE.getY(),BASE.getZ()+.5,Set.of(),180,0,true);
         }
-        var anchor=BASE.offset(-3,-1,-2);
+        // Adult Moon Cows need a two-block path around the processing column.
+        // Give them a shared aisle behind it when the calves grow up.
+        int north=-4;
+        var anchor=BASE.offset(-3,-1,north);
         check(w.isEmptyBlock(anchor),"Need an unused orbit");
         w.setBlockAndUpdate(anchor,HULL.defaultBlockState());
         for(int y=-1;y<=9;y++){
-            for(int z=-2;z<=4;z++)for(int x=-3;x<=3;x++){
-                if(y!=-1 && y!=9 && z!=-2 && z!=4 && Math.abs(x)!=3)continue;
+            for(int z=north;z<=4;z++)for(int x=-3;x<=3;x++){
+                if(y!=-1 && y!=9 && z!=north && z!=4 && Math.abs(x)!=3)continue;
                 var at=BASE.offset(x,y,z);
                 if(at.equals(VENT) || at.equals(INNER) || at.equals(INNER.above()))continue;
                 shell(x<0 ? a : b,at);
@@ -136,7 +139,8 @@ public final class BuiltOrbitalFarm {
             // Light the growing bed from the south wall.
             place(p,BASE.offset(2*s,2,3),LunarChoir.LIGHT,Direction.NORTH,Direction.NORTH);
             hold(p,CARRIER,1);
-            use(p,BASE.offset(s,-1,-1),Direction.UP,false);
+            stand(p,BASE.offset(2*s,0,-1),Direction.NORTH);
+            use(p,BASE.offset(s,-1,-2),Direction.UP,false);
             check(p.getMainHandItem().isEmpty(),"Released a calf from a carrier");
         }
         System.out.println("[built-farm] Two survival builders closed the hull, supplied water, fuel and starter, and released calves");

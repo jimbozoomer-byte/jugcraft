@@ -95,12 +95,12 @@ For a compact Sunward Gold line, build upward from a collection barrel.
 
 ![Moon cow beside the aging rack, with room air on the HUD](../images/wayfarer/orbital-dairy.png)
 
-The test farm fits inside a **7 by 7 hull, 11 blocks tall** including the floor and roof. Leave the center for the eight-block cheese line above. Keep an aisle clear so you can reach the barrel and refill the vat.
+The two-player test farm uses a **7 by 9 hull, 11 blocks tall** including the floor and roof. Leave the center for the eight-block cheese line above. Give the herd a clear aisle at least two blocks wide behind the line. A calf can slip through a single gap and get stuck on the wrong side once it grows up.
 
 1. Extend a short enclosed corridor from one wall. Fit a bulkhead at each end, facing each other with two clear blocks between them. Cycle both ways and check that the other door shuts.
 2. Fit life support in a side wall facing into the cabin. Put a generator against the outside. The test started with four water buckets and 32 charcoal. Watch the air reading and replenish both supplies during longer stays.
 3. Once the room is breathable, light two Silver Clover beds and release two calves from carriers. Save clover for breeding once they mature. Milk each adult into a separate can.
-4. Send both cans through the top hopper and one starter through the side. Leave room for the returned cans and cultures. If you leave while a wheel ages, expect the timer to pause while the station is unloaded.
+4. Put both cans in the same top hopper slot. It feeds one at a time. Add one starter through the side hopper. Leave room for the returned cans and cultures. If you leave while a wheel ages, expect the timer to pause while the station is unloaded.
 
 ## Source and verification
 
@@ -126,7 +126,7 @@ The check requires all nine samples. It follows parent geometry, texture overrid
 
 Run `LunarDairyVoyage` on the private desktop with `JUGCRAFT_DAIRY_VOYAGE=save`. Keep the disposable save, including its hidden marker. Start a fresh test process in the same isolated instance with `JUGCRAFT_DAIRY_VOYAGE=resume`. Keep only one marked save there. The test creates a powered hull in orbit, starts the two-can line, leaves the dimension and checks that the station actually unloads. Resume takes several minutes at normal tick speed.
 
-The private client closed normally after the restart check. The first wheel had 101 seconds left on return. The barrel collected two wheels. The vat retained the starter, the hopper held two spare cultures and two cans, and the adjacent bay stayed empty. A separate server test exercises hand collection and hopper access with simulated players. The orbital test starts with filled cans. A farm built in survival with two connected players still needs a playthrough.
+The private client closed normally after the restart check. The first wheel had 101 seconds left on return. The barrel collected two wheels. The vat retained the starter, the hopper held two spare cultures and two cans, and the adjacent bay stayed empty. A separate server test exercises hand collection and hopper access with simulated players. The orbital test starts with filled cans. In a separate two-client test, two players built the larger pen using supplied materials and survival placement. They grew and bred the herd, harvested clover, cycled the airlock and fed two milk cans through the same hopper slot. After both clients closed and reopened the save, the second player collected exactly two wheels. This test supplied viewpoints and sped up crop growth. Gathering supplies and building by hand still need a playthrough.
 
 Before rollout, visit a mixed old/new chunk boundary and test simultaneous visitors harvesting and trading. The larger settlement review, wild groves outside towns and farming on other worlds remain open.
 
