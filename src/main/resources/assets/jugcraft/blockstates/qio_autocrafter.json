@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,lit=false": {
+      "model": "jugcraft:block/qio_autocrafter"
+    },
+    "facing=east,lit=false": {
+      "model": "jugcraft:block/qio_autocrafter",
+      "y": 90
+    },
+    "facing=south,lit=false": {
+      "model": "jugcraft:block/qio_autocrafter",
+      "y": 180
+    },
+    "facing=west,lit=false": {
+      "model": "jugcraft:block/qio_autocrafter",
+      "y": 270
+    },
+    "facing=north,lit=true": {
+      "model": "jugcraft:block/qio_autocrafter_active"
+    },
+    "facing=east,lit=true": {
+      "model": "jugcraft:block/qio_autocrafter_active",
+      "y": 90
+    },
+    "facing=south,lit=true": {
+      "model": "jugcraft:block/qio_autocrafter_active",
+      "y": 180
+    },
+    "facing=west,lit=true": {
+      "model": "jugcraft:block/qio_autocrafter_active",
+      "y": 270
+    }
+  }
+}

@@ -66,13 +66,12 @@ final class FlightGuide extends Screen {
     private static final int W=292,H=214, GOLD=0xffffbb63, WHITE=0xfffff2d6, TEAL=0xff7be1db;
     private int page;
     private Button back,next;
-    private Section index;
-    private int tab(){return (index==null ? PAGES[page].section() : index).ordinal();}
+    private int tab(){return PAGES[page].section().ordinal();}
     private static Component section(Section s){return ui("section."+s.name().toLowerCase(java.util.Locale.ROOT));}
 
     static void register() {
         ClientCommandRegistrationCallback.EVENT.register((dispatcher,access)->{
-            var guide=ClientCommands.literal("flightguide").executes(ctx->open(0));
+            var guide=ClientCommands.literal("flightguide").executes(ctx->open(-1));
             for (int i=0;i<PAGES.length;i++) {
                 int index=i;
                 guide.then(ClientCommands.literal(PAGES[i].key()).executes(ctx->open(index)));
@@ -109,11 +108,63 @@ final class FlightGuide extends Screen {
 
     private static int open(int page) {
         var mc=Minecraft.getInstance();
-        mc.schedule(()->{ if (mc.player!=null) mc.gui.setScreen(new FlightGuide(page)); });
+        mc.schedule(()->{ if (mc.player==null) return;
+            if(page<0) GuideAtlas.show(null,"space");
+            else mc.gui.setScreen(new FlightGuide(page)); });
         return 1;
     }
 
-    private FlightGuide(int page) { super(ui("title")); this.page=Math.max(0,page); if(page<0)index=Section.FLIGHT; }
+    private GuideAtlas parent;
+
+    @Override public void onClose() { minecraft.gui.setScreen(parent); }
+
+    private static String key(Section section){return "space/"+section.name().toLowerCase(java.util.Locale.ROOT);}
+
+    static void addTrees(GuideAtlas atlas){
+        var chart=atlas.tree("space","Spaceflight","Flight chart",FieldTrees.icon("orbital_fuel"));
+        for(var s:Section.values()){
+            var topics=java.util.Arrays.stream(PAGES).filter(p->p.section()==s).toList();
+            if(topics.isEmpty())continue;
+            var icon=topics.getFirst().examples()[0].asItem().getDefaultInstance();
+            Section parent=switch(s){
+                case FLIGHT -> null;
+                case STATION,MOON,MARS,BELT,VENUS -> Section.FLIGHT;
+                case SHORE,CUT,TEMPLES -> Section.MARS;
+                default -> Section.MOON;
+            };
+            chart.node(key(s),icon,section(s).getString(),ui(topics.getFirst().key()).getString(),null,
+                    ()->atlas.open(key(s),""),parent==null ? new String[0] : new String[]{key(parent)});
+            var tree=atlas.tree(key(s),"Spaceflight",section(s).getString(),icon);
+            for(int i=0;i<topics.size();i++){
+                var topic=topics.get(i);
+                int page=java.util.List.of(PAGES).indexOf(topic);
+                var options=Minecraft.getInstance().options;
+                String hint=topic.key().equals("packing") ? "Count the materials for a launch pad, lander, fuel and suit." :
+                        ui(topic.key()+".body",options.keyInventory.getTranslatedKeyMessage(),options.keyShift.getTranslatedKeyMessage(),
+                                options.keyJump.getTranslatedKeyMessage(),options.keySprint.getTranslatedKeyMessage()).getString();
+                int from=switch(topic.key()){
+                    case "helm" -> 3;
+                    case "berth","home" -> 4;
+                    case "vat","supper","orders","pollen","tarts","post_boat","shore","projection","zero","temple_building","ice_tender" -> i-1;
+                    case "aging","fair" -> 2;
+                    default -> 0;
+                };
+                tree.node(topic.key(),topic.examples()[0].asItem().getDefaultInstance(),ui(topic.key()).getString(),
+                        hint,null,()->{
+                            var guide=new FlightGuide(page);
+                            guide.parent=atlas;
+                            Minecraft.getInstance().gui.setScreen(guide);
+                        },i==0 ? new String[0] : new String[]{topics.get(from).key()});
+            }
+        }
+        chart.place("space/flight",0,0).place("space/station",0,-60).place("space/belt",-44,62)
+                .place("space/venus",44,62).place("space/moon",-87,0).place("space/mars",87,0)
+                .place("space/market",-114,-62).place("space/farm",-155,-18)
+                .place("space/gate",-153,36).place("space/orchard",-98,71)
+                .place("space/shore",142,0).place("space/cut",117,61).place("space/temples",117,-61);
+    }
+
+    private FlightGuide(int page) { super(ui("title")); this.page=Math.max(0,page);  }
     private static Component ui(String key,Object... args) {
         return Component.translatable("screen.jugcraft.flight_guide."+key,args);
     }
@@ -125,7 +176,6 @@ final class FlightGuide extends Screen {
                 o.keySprint.getTranslatedKeyMessage());
     }
     @Override public Component getNarrationMessage() {
-        if(index!=null)return title.copy().append(". ").append(ui("contents")).append(". ").append(section(index));
         var text=title.copy().append(". ").append(ui(PAGES[page].key())).append(". ").append(body());
         if(PAGES[page].key().equals("packing")){
             text.append(". ").append(ui(basket.label));
@@ -155,28 +205,8 @@ final class FlightGuide extends Screen {
             g.text(font,label,x+(center ? (w-font.width(label))/2 : 7),y+(h-8)/2,ink,false);
         }
     }
-    private int pitch(){
-        int rows=0;
-        for(var topic:PAGES)if(topic.section()==index)rows++;
-        return Math.min(22,138/Math.max(1,rows));
-    }
     @Override protected void init(){
         int x=(width-W)/2,y=(height-H)/2,foot=y+H-26;
-        if(index!=null){
-            for(var s:Section.values()){
-                int n=s.ordinal();
-                addRenderableWidget(new Link(x+9,y+48+Math.min(12,138/Section.values().length)*n,91,Math.min(11,138/Section.values().length),section(s),COLORS[n],index==s,false,()->contents(s)));
-            }
-            int row=0;
-            for(int i=0;i<PAGES.length;i++){
-                if(PAGES[i].section()!=index)continue;
-                int n=i;
-                addRenderableWidget(new Link(x+128,y+49+pitch()*row++,W-137,pitch()-1,ui(PAGES[i].key()),WHITE,false,false,()->select(n)));
-            }
-            addRenderableWidget(new Link(x+9,foot,91,18,ui("resume"),TEAL,false,true,()->select(page)));
-            addRenderableWidget(new Link(x+W-75,foot,66,18,Component.translatable("gui.done"),WHITE,false,true,this::onClose));
-            return;
-        }
         if(PAGES[page].key().equals("packing")){
             for(var b:Basket.values()){
                 int left=b==Basket.GATHER ? x+226 : x+120+54*b.ordinal();
@@ -185,7 +215,7 @@ final class FlightGuide extends Screen {
                         basket==b,true,()->selectBasket(b)));
             }
         }
-        if(index==null && PAGES[page].key().equals("packing") && basket==Basket.GATHER){
+        if(PAGES[page].key().equals("packing") && basket==Basket.GATHER){
             addRenderableWidget(new Link(x+195,y+166,87,17,ui("packing.sheet",sheet+1,sheets()),TEAL,false,true,()->{
                 sheet=(sheet+1)%sheets();
                 rebuildWidgets();
@@ -206,23 +236,16 @@ final class FlightGuide extends Screen {
         triggerImmediateNarration(false);
     }
     private void contents(Section s){
-        index=s;
-        rebuildWidgets();
-        triggerImmediateNarration(false);
+        GuideAtlas.show(parent,key(s),PAGES[page].key());
     }
     private void select(int n){
         page=Math.clamp(n,0,PAGES.length-1);
-        contents(null);
+        rebuildWidgets();
+        triggerImmediateNarration(false);
     }
-    private void turn(int delta){
-        if(index!=null){
-            contents(Section.values()[Math.floorMod(index.ordinal()+delta,Section.values().length)]);
-        }else{
-            select(page+delta);
-        }
-    }
+    private void turn(int delta){select(page+delta);}
     @Override public boolean keyPressed(KeyEvent event){
-        if(event.key()==InputConstants.KEY_I){contents(index==null ? PAGES[page].section() : null);return true;}
+        if(event.key()==InputConstants.KEY_I){contents(PAGES[page].section());return true;}
         if(event.key()==InputConstants.KEY_LEFT){turn(-1);return true;}
         if(event.key()==InputConstants.KEY_RIGHT){turn(1);return true;}
         if(event.key()==InputConstants.KEY_HOME){select(0);return true;}
@@ -258,22 +281,19 @@ final class FlightGuide extends Screen {
     }
     @Override public void extractRenderState(GuiGraphicsExtractor g,int mx,int my,float dt){
         var topic=PAGES[page];
+        if(parent!=null) parent.backdrop(g);
         int x=(width-W)/2,y=(height-H)/2,t=tab(),accent=COLORS[t];
         g.fill(x,y,x+W,y+H,0xff42637b);
         g.fill(x+1,y+1,x+W-1,y+H-1,0xff101a2b);
         g.fill(x+6,y+6,x+W-6,y+43,0xff20314a);
         if(t==Section.VENUS.ordinal())g.blit(RenderPipelines.GUI_TEXTURED,VENUS,x+8,y+8,0,0,108,33,108,33);
         else g.blit(RenderPipelines.GUI_TEXTURED,t<3 ? ART : DISTRICTS,x+8,y+8,0,33*(t<3 ? t : t-3),108,33,108,t<3 ? 99 : 297);
-        if(index==null && topic.key().equals("packing"))g.text(font,ui("packing"),x+125,y+12,accent,false);
+        if(topic.key().equals("packing"))g.text(font,ui("packing"),x+125,y+12,accent,false);
         else {
-            g.text(font,index==null ? section(topic.section()) : title,x+125,y+14,accent,false);
-            g.text(font,index==null ? ui(topic.key()) : ui("contents"),x+125,y+28,WHITE,false);
+            g.text(font,section(topic.section()),x+125,y+14,accent,false);
+            g.text(font,ui(topic.key()),x+125,y+28,WHITE,false);
         }
-        if(index!=null){
-            int row=0;
-            for(var p:PAGES)if(p.section()==index)g.item(p.examples()[0].asItem().getDefaultInstance(),x+107,y+50+pitch()*row++);
-            g.text(font,ui("index_keys"),x+110,y+193,0xffadbbcd,false);
-        }else if(topic.key().equals("packing")){
+        if(topic.key().equals("packing")){
             packingList(g,x,y,mx,my);
         }else{
             int yy=y+51;

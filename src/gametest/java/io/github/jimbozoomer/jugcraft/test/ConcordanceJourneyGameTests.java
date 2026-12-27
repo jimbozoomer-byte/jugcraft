@@ -268,7 +268,7 @@ public class ConcordanceJourneyGameTests {
 	 */
 	private static final List<String> WORKSHOP_RECIPES = List.of("mendvetch", "crucible", "formula", "lampwright_bench", "ley_pylon",
 			"circle_anchor", "warding_stone", "thallite_plate_by_hand", "crucible_stand", "courier_post", "clockwork_porter", "porter_key",
-			"verdant_bed", "sunpetal", "dewmoss", "gloamcap", "coal_generator", "copper_cable", "machine_casing", "metal_press",
+			"verdant_bed", "sunpetal", "dewmoss", "gloamcap", "juganism/generator/heat", "copper_cable", "machine_casing", "metal_press",
 			"electric_pump", "bronze_fluid_pipe");
 
 	// The yard (jugcraft-test:drone_depot, 16 by 8 by 16, all air; a stone floor at y 0 is laid first).
@@ -278,7 +278,7 @@ public class ConcordanceJourneyGameTests {
 	/** The Lesser Circle's anchor, and where its one participant stands inside it (no part there). */
 	private static final BlockPos ANCHOR = new BlockPos(4, 1, 10);
 	private static final BlockPos IN_CIRCLE = new BlockPos(5, 1, 11);
-	/** The powered crucible's stand (the crucible above it), its coal generator and cable, the pump's spring and its generator. */
+	/** The powered crucible's stand (the crucible above it), its Heat Generator and cable, the pump's spring and its generator. */
 	private static final BlockPos STAND = new BlockPos(11, 1, 3);
 	private static final BlockPos STAND_GENERATOR = new BlockPos(11, 1, 1);
 	private static final BlockPos CABLE = new BlockPos(11, 1, 2);
@@ -421,7 +421,7 @@ public class ConcordanceJourneyGameTests {
 	 * formula, they craft Mendvetch by the server's own recipe matcher; brew the Kiln Draught over a campfire and the
 	 * Stillroot Poultice over a magma block by hand, recording the poultice's process; fill a Lesser Circle's pylons from a
 	 * lantern and perform Root and Rivet; craft a Crucible Stand from its foundation and set a crafted crucible on it, fed
-	 * JE by a coal generator through a cable and water by an electric pump; set the recorded formula, whose Mendvetch a
+	 * JE by a Heat Generator through a cable and water by an electric pump; set the recorded formula, whose Mendvetch a
 	 * Clockwork Porter (set down, keyed to a crafted Courier Post and fuelled by a lantern-filled pylon) brings by itself
 	 * from a chest at the post; and lay a garden of crafted beds and seeds with a mixed bed and a Dewlit graft. Nothing is
 	 * lost or made twice: every crafted Mendvetch is spent once, the post's chest gives exactly two, the courier ledger
@@ -493,11 +493,11 @@ public class ConcordanceJourneyGameTests {
 				&& ConcordanceProgress.currentFocus(player) == 20 - 6 && plate.isEmpty(), "Root and Rivet begins for six Focus: " + anchor.run());
 
 		// Steps 3 and 4, laid out now: the factory's power and water, the hopper's bowl, the post and its porter.
-		helper.setBlock(STAND_GENERATOR, JugcraftMachines.MACHINES.get(MachineKind.COAL_GENERATOR).defaultBlockState());
+		helper.setBlock(STAND_GENERATOR, io.github.jimbozoomer.jugcraft.juganism.Juganism.Station.HEAT.block.defaultBlockState());
 		helper.setBlock(CABLE, JugcraftMachines.COPPER_CABLE);
-		helper.setBlock(PUMP_GENERATOR, JugcraftMachines.MACHINES.get(MachineKind.COAL_GENERATOR).defaultBlockState());
+		helper.setBlock(PUMP_GENERATOR, io.github.jimbozoomer.jugcraft.juganism.Juganism.Station.HEAT.block.defaultBlockState());
 		for (BlockPos generator : List.of(STAND_GENERATOR, PUMP_GENERATOR)) {
-			helper.getBlockEntity(generator, MachineBlockEntity.class).setItem(0, of(Items.COAL));
+			helper.getBlockEntity(generator, io.github.jimbozoomer.jugcraft.juganism.WorkshopEntity.class).setItem(0, of(Items.COAL));
 		}
 		// A spring walled in stone (loose water would run into the next test), the pump on it and a pipe to the crucible's west.
 		for (BlockPos wall : List.of(SPRING.west(), SPRING.east(), SPRING.north(), SPRING.south())) {

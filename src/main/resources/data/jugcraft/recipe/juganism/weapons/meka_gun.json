@@ -1,0 +1,30 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "uranium"
+    }
+  ],
+  "type": "jugcraft:empty_parts",
+  "pattern": [
+    "flf",
+    "aca",
+    "pbp"
+  ],
+  "key": {
+    "l": "jugcraft:laser",
+    "c": "#c:circuits/ultimate",
+    "p": "jugcraft:plutonium_pellet",
+    "b": "jugcraft:basic_induction_cell",
+    "f": "jugcraft:fiber_optic_glass",
+    "a": "jugcraft:laser_amplifier"
+  },
+  "result": {
+    "id": "jugcraft:meka_gun",
+    "count": 1
+  }
+}

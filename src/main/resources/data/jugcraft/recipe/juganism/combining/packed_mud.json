@@ -1,0 +1,19 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:combining",
+  "ingredient": "minecraft:wheat",
+  "result": {
+    "count": 1,
+    "id": "minecraft:packed_mud"
+  },
+  "time": 200,
+  "extra_input": {
+    "ingredient": "minecraft:mud",
+    "count": 1
+  }
+}

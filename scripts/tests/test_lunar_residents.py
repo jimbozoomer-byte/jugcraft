@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 ART = ROOT / "src/main/resources/assets/jugcraft"
 ROLES = {
     "charter": {"map": "leftArm", "bag": "body"},
+    "shorehand": {"tally": "leftArm", "coil": "body"},
     "shellkeeper": {"sample": "leftArm", "openValve": "sample", "apron": "body"},
     "tuner": {"bell": "leftArm", "plume": "hat"},
     "porter": {"air": "body"},

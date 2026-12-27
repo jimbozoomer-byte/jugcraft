@@ -1,0 +1,240 @@
+[
+  {
+    "kind": "alloy",
+    "target": 1,
+    "input": "minecraft:iron_ingot",
+    "result": "jugcraft:infused_alloy",
+    "count": 1,
+    "costs": [
+      10,
+      0,
+      0,
+      0
+    ],
+    "ticks": 100
+  },
+  {
+    "kind": "alloy",
+    "target": 2,
+    "input": "minecraft:iron_ingot",
+    "result": "jugcraft:reinforced_alloy",
+    "count": 1,
+    "costs": [
+      10,
+      20,
+      0,
+      0
+    ],
+    "ticks": 200
+  },
+  {
+    "kind": "alloy",
+    "target": 3,
+    "input": "minecraft:iron_ingot",
+    "result": "jugcraft:atomic_alloy",
+    "count": 1,
+    "costs": [
+      10,
+      20,
+      40,
+      0
+    ],
+    "ticks": 300
+  },
+  {
+    "kind": "alloy",
+    "target": 1,
+    "input": "minecraft:iron_block",
+    "result": "jugcraft:infused_alloy",
+    "count": 9,
+    "costs": [
+      90,
+      0,
+      0,
+      0
+    ],
+    "ticks": 200
+  },
+  {
+    "kind": "alloy",
+    "target": 2,
+    "input": "minecraft:iron_block",
+    "result": "jugcraft:reinforced_alloy",
+    "count": 9,
+    "costs": [
+      90,
+      180,
+      0,
+      0
+    ],
+    "ticks": 400
+  },
+  {
+    "kind": "alloy",
+    "target": 3,
+    "input": "minecraft:iron_block",
+    "result": "jugcraft:atomic_alloy",
+    "count": 9,
+    "costs": [
+      90,
+      180,
+      360,
+      0
+    ],
+    "ticks": 600
+  },
+  {
+    "kind": "alloy",
+    "target": 2,
+    "input": "jugcraft:infused_alloy",
+    "result": "jugcraft:reinforced_alloy",
+    "count": 1,
+    "costs": [
+      0,
+      20,
+      0,
+      0
+    ],
+    "ticks": 100
+  },
+  {
+    "kind": "alloy",
+    "target": 3,
+    "input": "jugcraft:infused_alloy",
+    "result": "jugcraft:atomic_alloy",
+    "count": 1,
+    "costs": [
+      0,
+      20,
+      40,
+      0
+    ],
+    "ticks": 200
+  },
+  {
+    "kind": "alloy",
+    "target": 3,
+    "input": "jugcraft:reinforced_alloy",
+    "result": "jugcraft:atomic_alloy",
+    "count": 1,
+    "costs": [
+      0,
+      0,
+      40,
+      0
+    ],
+    "ticks": 100
+  },
+  {
+    "kind": "circuit",
+    "target": 1,
+    "input": "jugcraft:osmium_ingot",
+    "result": "jugcraft:basic_circuit",
+    "count": 1,
+    "costs": [
+      20,
+      0,
+      0,
+      0
+    ],
+    "ticks": 200
+  },
+  {
+    "kind": "circuit",
+    "target": 1,
+    "input": "jugcraft:osmium_block",
+    "result": "jugcraft:basic_circuit",
+    "count": 9,
+    "costs": [
+      180,
+      0,
+      0,
+      0
+    ],
+    "ticks": 400
+  },
+  {
+    "kind": "circuit",
+    "target": 2,
+    "input": "jugcraft:osmium_ingot",
+    "result": "jugcraft:advanced_circuit",
+    "count": 1,
+    "costs": [
+      20,
+      2,
+      0,
+      0
+    ],
+    "ticks": 200
+  },
+  {
+    "kind": "circuit",
+    "target": 2,
+    "input": "jugcraft:osmium_block",
+    "result": "jugcraft:advanced_circuit",
+    "count": 9,
+    "costs": [
+      180,
+      18,
+      0,
+      0
+    ],
+    "ticks": 400
+  },
+  {
+    "kind": "circuit",
+    "target": 3,
+    "input": "jugcraft:osmium_ingot",
+    "result": "jugcraft:elite_circuit",
+    "count": 1,
+    "costs": [
+      20,
+      2,
+      2,
+      0
+    ],
+    "ticks": 200
+  },
+  {
+    "kind": "circuit",
+    "target": 3,
+    "input": "jugcraft:osmium_block",
+    "result": "jugcraft:elite_circuit",
+    "count": 9,
+    "costs": [
+      180,
+      18,
+      18,
+      0
+    ],
+    "ticks": 400
+  },
+  {
+    "kind": "circuit",
+    "target": 4,
+    "input": "jugcraft:osmium_ingot",
+    "result": "jugcraft:ultimate_circuit",
+    "count": 1,
+    "costs": [
+      20,
+      2,
+      2,
+      2
+    ],
+    "ticks": 200
+  },
+  {
+    "kind": "circuit",
+    "target": 4,
+    "input": "jugcraft:osmium_block",
+    "result": "jugcraft:ultimate_circuit",
+    "count": 9,
+    "costs": [
+      180,
+      18,
+      18,
+      18
+    ],
+    "ticks": 400
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:enriching",
+  "ingredient": "minecraft:mossy_cobblestone_slab",
+  "result": {
+    "count": 1,
+    "id": "minecraft:cobblestone_slab"
+  },
+  "time": 200
+}

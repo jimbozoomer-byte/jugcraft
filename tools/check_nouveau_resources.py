@@ -7,6 +7,13 @@ ASSETS=ROOT/'src/main/resources/assets'
 def check():
     errors=[]
     def read(p):return json.loads(p.read_text(encoding='utf-8'))
+    content = ASSETS.parent / 'data/jugcraft'
+    for path in (content / 'advancement/nouveau_recipes').rglob('*.json'):
+        advancement = read(path)
+        for ref in advancement['rewards']['recipes']:
+            recipe = content / 'recipe' / (ref.removeprefix('jugcraft:') + '.json')
+            if not recipe.exists() or read(recipe).get('fabric:load_conditions') != advancement.get('fabric:load_conditions'):
+                errors.append(f'{path.name} needs the same load conditions as {ref}')
     def visible(ref,atlas):
         ns,name=ref.split(':',1)
         for s in read(ASSETS/'minecraft/atlases'/f'{atlas}.json')['sources']:

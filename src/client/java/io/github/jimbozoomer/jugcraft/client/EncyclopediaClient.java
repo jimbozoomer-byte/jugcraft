@@ -15,6 +15,7 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
@@ -93,13 +94,24 @@ public final class EncyclopediaClient {
 		inspect = looking.isPresent();
 		request();
 		local(client);
-		client.gui.setScreen(new EncyclopediaScreen(back));
+		var returning = back.inventory() && client.player != null && !client.player.isSpectator()
+                ? new InventoryScreen(client.player) : null;
+        client.gui.setScreen(new GuideAtlas(returning, "start"));
+    }
+
+    /** Other entry points also need the current server's guides and discovery states. */
+    static void prepareAtlas() {
+        pendingLesson = "";
+        inspect = false;
+        looking = Optional.empty();
+        local(Minecraft.getInstance());
+        request();
 	}
 
     public static void openLesson(Minecraft client, String page) {
         looking = Optional.empty(); inspect = false; pendingLesson = page;
         local(client);
-        client.gui.setScreen(new EncyclopediaScreen(EncyclopediaScreen.Back.GAME));
+        client.gui.setScreen(new GuideAtlas(null, "read/" + page));
         request();
     }
 
@@ -153,8 +165,8 @@ public final class EncyclopediaClient {
 			case EncyclopediaPayload.Link.JOURNAL -> JournalClient.open(client);
             case EncyclopediaPayload.Link.ROUTE -> {
                 if (link.target().equals("technology") || link.target().equals("magic")) {
-                    var screen = new EncyclopediaRoutesScreen(from);
-                    client.gui.setScreen(screen); screen.showRoute(link.target().equals("technology") ? 0 : 1);
+                    if (from.returnTo() instanceof GuideAtlas atlas && atlas.open(link.target(), "")) client.gui.setScreen(atlas);
+                    else GuideAtlas.show(from, link.target());
                 }
             }
 			case EncyclopediaPayload.Link.PAGE -> {
@@ -185,12 +197,17 @@ public final class EncyclopediaClient {
 		}
 		server = payload.pages();
 		notices = payload.notices();
-		if (inspect && payload.sequence() == sequence) {
-			inspect = false;
-			if (NAVIGATOR.go(INSPECT) && client.gui.screen() instanceof EncyclopediaScreen screen) screen.showPage(INSPECT);
-		}
-        if (!pendingLesson.isEmpty() && payload.sequence() == sequence && client.gui.screen() instanceof EncyclopediaScreen screen) {
-            String target = pendingLesson; pendingLesson = ""; screen.showPage(target);
+		if (client.gui.screen() instanceof GuideAtlas atlas) {
+            atlas.reloadTrees();
+            if (inspect && payload.sequence() == sequence && "start".equals(atlas.currentTree())
+                    && server.stream().anyMatch(p -> INSPECT.equals(p.id()))) atlas.open("read/" + INSPECT, "");
+        }
+        if (payload.sequence() == sequence) inspect = false;
+        if (!pendingLesson.isEmpty() && payload.sequence() == sequence) {
+            String target = pendingLesson;
+            pendingLesson = "";
+            if (client.gui.screen() instanceof GuideAtlas atlas && "start".equals(atlas.currentTree()))
+                atlas.open("read/" + target, "");
         }
 		changed();
 	}

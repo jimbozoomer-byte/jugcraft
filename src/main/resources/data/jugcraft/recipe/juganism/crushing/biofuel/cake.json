@@ -1,0 +1,15 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:juganism_crushing",
+  "ingredient": "minecraft:cake",
+  "result": {
+    "count": 6,
+    "id": "jugcraft:bio_fuel"
+  },
+  "time": 200
+}

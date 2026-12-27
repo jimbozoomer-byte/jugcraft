@@ -43,6 +43,12 @@ public class SurveyStakeBlockEntity extends BlockEntity {
 	private UseMode mode = UseMode.PERSONAL;
 	private final UUID jobId = UUID.randomUUID();
 	private @Nullable Jobs jobs;
+	private @Nullable BuildSite completed;
+
+	/** Kept on this instance only so an active builder can recognize normal stake removal. */
+	public boolean finished(BuildSite expected) {
+		return completed == expected;
+	}
 	private @Nullable BuildSite site;
 	/** Large builds: the lowest layer that may still have work (every layer under it is done). */
 	private int cursor;
@@ -74,6 +80,22 @@ public class SurveyStakeBlockEntity extends BlockEntity {
 	/** Blocks that need an owner and are placed by hand only (drones never place them). */
 	public static boolean handOnly(BlockState state) {
 		return state.is(io.github.jimbozoomer.jugcraft.tower.JugcraftTower.CORE) || state.is(io.github.jimbozoomer.jugcraft.drone.JugcraftDrones.TERMINAL);
+	}
+
+	/** A short-lived reservation for a player-operated builder. The normal drone checks still apply. */
+	public boolean placeFromBuilder(ServerLevel world, BuildSite expected, int index, UUID actor, BlockState material) {
+		if (world != level || jobs == null || !actor.equals(owner) || expected != site() || index < 0 || index >= expected.size()
+				|| expected.hasFluids() || handOnly(expected.state(index)) || !expected.matches(material, index)) return false;
+		BlockPos pos = expected.blockPos(index);
+		if (!world.isLoaded(pos) || !world.getBlockState(pos).isAir()) return false;
+		var target = new BuildJobs.Target(jobs, jobId, owner, mode, pos, expected.state(index), expected.anyOf(index));
+		if (!jobs.stillWanted(world, target, actor, UseMode.PERSONAL)
+				|| !jobs.reserve(world, target, jobId, world.getGameTime())) return false;
+		try {
+			return jobs.fill(world, target, material) && expected.matches(world.getBlockState(pos), index);
+		} finally {
+			jobs.release(world, target, jobId);
+		}
 	}
 
 	/** Turns the blueprint a quarter turn clockwise about the stake. */
@@ -301,9 +323,10 @@ public class SurveyStakeBlockEntity extends BlockEntity {
 	private void complete(ServerLevel server) {
 		Blueprint blueprint = blueprint();
 		BuildSite done = site();
-		if (done != null) {
+		completed = done;
+		if (done != null && owner != null) {
 			// The pools and basins fill once everything else is in.
-			done.fillFluids(server);
+			done.fillFluids(server, owner);
 		}
 		BlockPos pos = getBlockPos();
 		if (owner != null && server.getServer().getPlayerList().getPlayer(owner) instanceof Player player && blueprint != null) {

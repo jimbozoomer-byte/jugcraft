@@ -1,0 +1,24 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:juganism_planting",
+  "ingredient": "minecraft:beetroot_seeds",
+  "result": {
+    "count": 4,
+    "id": "minecraft:beetroot"
+  },
+  "time": 200,
+  "infusion": "nutrient_solution_gas",
+  "units": 200,
+  "secondary": {
+    "result": {
+      "id": "minecraft:poisonous_potato",
+      "count": 1
+    },
+    "chance": 0.27
+  }
+}

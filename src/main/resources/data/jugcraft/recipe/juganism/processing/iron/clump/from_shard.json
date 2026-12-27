@@ -1,0 +1,17 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:purifying",
+  "ingredient": "#c:shards/iron",
+  "result": {
+    "count": 1,
+    "id": "jugcraft:iron_clump"
+  },
+  "time": 200,
+  "infusion": "oxygen",
+  "units": 200
+}

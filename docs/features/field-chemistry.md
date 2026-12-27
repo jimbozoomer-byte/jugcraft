@@ -41,7 +41,7 @@ Medicine update: [Early pharmacy — Batch 1](pharmacology-early-pharmacy.md) mo
 
 ## Multiplayer and persistence
 - Server-authoritative: only the server spawns clouds and applies damage and effects.
-- **PvP and parties:** other players are affected only where the thrower could hurt them (the server's PvP setting) and are not in the thrower's party. Creative and spectator players are never affected. The thrower is affected by their own grenades.
+- Players can be caught in their own grenades. Other players are protected from the blast, flash, smoke, chlorine and thermite even if the thrower leaves before impact.
 - **Griefing:** none possible. No block is broken, moved or lit; clouds touch living things only (not armor stands, item frames or dropped items).
 - Clouds are not saved with the world: one in an unloading chunk just ends.
 - Recipes follow the `machines` feature switch (and `salt` where chlorine or lye is used).

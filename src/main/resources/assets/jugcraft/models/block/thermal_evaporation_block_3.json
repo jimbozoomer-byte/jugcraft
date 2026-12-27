@@ -1,0 +1,6 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "jugcraft:block/juganism/thermal_evaporation_block_3"
+  }
+}

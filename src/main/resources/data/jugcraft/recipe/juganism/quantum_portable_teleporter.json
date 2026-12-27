@@ -1,0 +1,31 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "uranium"
+    }
+  ],
+  "category": "equipment",
+  "type": "jugcraft:teleporter_upgrade",
+  "pattern": [
+    "HUH",
+    "TPT",
+    "AQA"
+  ],
+  "key": {
+    "A": "jugcraft:atomic_alloy",
+    "H": "#c:pellets/antimatter",
+    "P": "jugcraft:portable_teleporter",
+    "Q": "jugcraft:quantum_entangloporter",
+    "T": "jugcraft:teleportation_core",
+    "U": "#c:circuits/ultimate"
+  },
+  "result": {
+    "id": "jugcraft:quantum_portable_teleporter",
+    "count": 1
+  }
+}

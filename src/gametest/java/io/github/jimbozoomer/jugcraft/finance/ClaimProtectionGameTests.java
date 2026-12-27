@@ -9,7 +9,7 @@ import net.minecraft.nbt.NbtOps;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.piston.PistonBaseBlock;
-import net.minecraft.world.level.material.Fluids;
+import net.minecraft.server.level.ServerLevel;
 
 public final class ClaimProtectionGameTests {
     @GameTest
@@ -61,7 +61,7 @@ public final class ClaimProtectionGameTests {
         h.succeed();
     }
     @GameTest
-    public void claimsBlockExplosionsAndCrossBorderFluidsAndPistons(GameTestHelper h) {
+    public void claimsProtectAgainstFloodsExplosionsAndPistons(GameTestHelper h) {
         var l=h.getLevel();var p=h.makeMockServerPlayerInLevel();var book=Ledger.get(l.getServer()).book();var land=LandRegistry.get(l.getServer());
         var base=h.absolutePos(new BlockPos(6144,3,6144));
         var from=new BlockPos(Math.floorDiv(base.getX(),16)*16+15,base.getY(),Math.floorDiv(base.getZ(),16)*16+8);var to=from.east();
@@ -73,13 +73,31 @@ public final class ClaimProtectionGameTests {
                 var at=from.offset(dx,0,dz);l.setBlockAndUpdate(at.below(),Blocks.STONE.defaultBlockState());
                 l.setBlockAndUpdate(at, dz!=0||dx<0||dx>1?Blocks.STONE.defaultBlockState():Blocks.AIR.defaultBlockState());
             }
-            l.setBlockAndUpdate(from,Blocks.WATER.defaultBlockState());
-            Fluids.WATER.tick(l,from,l.getBlockState(from),l.getFluidState(from));
-            h.assertTrue(l.getFluidState(to).isEmpty(),"Fluid cannot cross the boundary");
+            var neighbor = h.makeMockServerPlayerInLevel();
+            p.snapTo(net.minecraft.world.phys.Vec3.atCenterOf(from));
+            neighbor.snapTo(net.minecraft.world.phys.Vec3.atCenterOf(to));
+            var other = book.account(neighbor.getUUID(), "WaterNeighbor");
+            h.assertTrue(flows(l, from, to, Blocks.WATER), "Water drains into unclaimed land");
+            h.assertFalse(flows(l, from, to, Blocks.LAVA), "Lava stays inside the claim");
+            h.assertFalse(flows(l, to, from, Blocks.WATER), "Existing claims are closed to incoming water");
+            h.assertTrue(land.waterInlet(p, true).ok() && flows(l, to, from, Blocks.WATER), "Owner accepts a wilderness stream");
+            var saved = LandRegistry.CODEC.encodeStart(NbtOps.INSTANCE, land).getOrThrow();
+            h.assertTrue(LandRegistry.CODEC.parse(NbtOps.INSTANCE, saved).getOrThrow().claim(first).allowWaterIn,
+                    "Water inlet survives save and load");
+            land.assign(book, second, other, 0);
+            h.assertTrue(flows(l, to, from, Blocks.WATER), "Opted-in claim accepts the neighbor's stream");
+            h.assertFalse(flows(l, from, to, Blocks.WATER), "Receiver controls the opposite direction");
+            h.assertTrue(land.waterInlet(neighbor, true).ok() && flows(l, from, to, Blocks.WATER), "Both owners can opt in");
+            h.assertFalse(flows(l, to, from, Blocks.LAVA), "Opening the other inlet grants no lava permissions");
+            h.assertTrue(LandRegistry.crossesBoundary(l, from, to), "Fluid machinery and pistons still see the border");
+            neighbor.snapTo(net.minecraft.world.phys.Vec3.atCenterOf(from));
+            h.assertFalse(land.waterInlet(neighbor, false).ok(), "Neighbor cannot change your inlet");
+            h.assertTrue(land.waterInlet(p, false).ok() && !flows(l, to, from, Blocks.WATER), "Revoked inlet stops new water");
             land.assign(book,second,account,0);
+            h.assertFalse(land.claim(second).allowWaterIn, "Transfer resets the previous owner's permission");
             h.assertTrue(PistonBaseBlock.isPushable(Blocks.STONE.defaultBlockState(),l,from,Direction.EAST,false,Direction.EAST),"Same-owner neighbouring claims allow piston movement");
-            Fluids.WATER.tick(l,from,l.getBlockState(from),l.getFluidState(from));
-            h.assertFalse(l.getFluidState(to).isEmpty(),"Same-owner fluid plumbing still works");
+            h.assertTrue(flows(l, from, to, Blocks.WATER) && flows(l, to, from, Blocks.WATER), "Same-owner plumbing works both ways");
+            neighbor.discard();
             var protectedBlock=from.west(5).above(2);l.setBlockAndUpdate(protectedBlock,Blocks.OAK_PLANKS.defaultBlockState());
             l.explode(null,protectedBlock.getX()+.5,protectedBlock.getY()+1,protectedBlock.getZ()+.5,4,Level.ExplosionInteraction.TNT);
             h.assertTrue(l.getBlockState(protectedBlock).is(Blocks.OAK_PLANKS),"Explosion leaves claimed blocks intact");
@@ -88,5 +106,14 @@ public final class ClaimProtectionGameTests {
             h.assertTrue(l.getBlockState(fire).isAir()&&l.getBlockState(protectedBlock).is(Blocks.OAK_PLANKS),"Claim fire extinguishes before burning its support");
         } finally { land.abandon(p,book,first,true,0);land.abandon(p,book,second,true,0); }
         h.succeed();
+    }
+
+    private static boolean flows(ServerLevel level, BlockPos from, BlockPos to, Block source) {
+        int flags = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
+        level.setBlock(to, Blocks.AIR.defaultBlockState(), flags);
+        level.setBlock(from, source.defaultBlockState(), flags);
+        var fluid = level.getFluidState(from);
+        ((net.minecraft.world.level.material.FlowingFluid)fluid.getType()).tick(level, from, level.getBlockState(from), fluid);
+        return !level.getFluidState(to).isEmpty();
     }
 }

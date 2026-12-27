@@ -1,0 +1,14 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "property": "minecraft:broken",
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "jugcraft:item/hdpe_broken_elytra"
+    },
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "jugcraft:item/hdpe_elytra"
+    }
+  }
+}

@@ -79,7 +79,23 @@ public final class Lander extends Entity implements HasCustomInventoryScreen {
     public int seconds() { return Math.max(0, (remaining - ASCENT + 19) / 20); }
     public Port target() { return destination; }
     public boolean approaching() { return approach; }
-    public int fuel() { var stack=hold.getItem(0); return stack.is(FUEL) ? stack.getCount() : 0; }
+    private static int loadedFuel(Container hold) {
+        var stack=hold.getItem(0);
+        return stack.is(FUEL) ? stack.getCount() : 0;
+    }
+    public int fuel() { return loadedFuel(hold); }
+
+    /** One unit per transfer. Cargo is a manual refill, never a substitute for fuel in slot zero. */
+    public record FuelPlan(int loaded,int stored,Port destination) {
+        static FuelPlan read(Container hold,Port destination) {
+            int loaded=loadedFuel(hold);
+            return new FuelPlan(loaded,hold.countItem(FUEL)-loaded,destination);
+        }
+
+        private boolean lastOutbound() { return loaded==1 && destination!=null && destination!=Port.HOME; }
+        public boolean oneWay() { return lastOutbound() && stored==0; }
+        public boolean reloadForReturn() { return lastOutbound() && stored>0; }
+    }
     public Player pilot() {
         for (var e : getPassengers()) if (e instanceof Player p && owns(p)) return p;
         return null;
@@ -304,9 +320,12 @@ public final class Lander extends Entity implements HasCustomInventoryScreen {
         if (status!=Check.OK) { abort(status.message); return; }
         if (remaining>ASCENT) {
             if ((remaining-ASCENT)%20==0) {
-                String line=destination.title+" in "+seconds()+" • Open chart to cancel";
-                for (ServerPlayer p : world.players()) if (p.distanceToSqr(this)<48*48)
-                    p.sendOverlayMessage(Component.literal(line));
+                String line=destination.title+" in "+seconds();
+                boolean oneWay=FuelPlan.read(hold,destination).oneWay();
+                for (ServerPlayer p : world.players()) if (p.distanceToSqr(this)<48*48) {
+                    String warning=oneWay && hasPassenger(p) ? " • No return fuel in hold" : "";
+                    p.sendOverlayMessage(Component.literal(line+warning+" • Open chart to cancel"));
+                }
                 world.playSound(null,blockPosition(),SoundEvents.NOTE_BLOCK_BELL.value(),SoundSource.BLOCKS,1,.85f);
             }
             burn(world,remaining<=ASCENT+20 ? 1 : 0);

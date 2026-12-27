@@ -300,9 +300,8 @@ public final class FactoryScreen extends FactoryPage {
             var m=book.machine(j.station());
             var product=book.first(p);
             String label=product.name();
-            String feed=j.in().isEmpty()?"":book.first(j.in().getFirst()).name();
+            String feed=book.feedLabel(j,false);
             String line=filter.station()==null?feed+"  ·  "+m.name():feed;
-            if(j.in().size()>1)line=feed+" +"+(j.in().size()-1)+(filter.station()==null?"  ·  "+m.name():"");
             row.label(label,line,m.name()+"\n"+feed+" → "+book.label(p),product.icon(),WHITE);
             row.chosen=at==chosen;
         }
@@ -394,6 +393,13 @@ public final class FactoryScreen extends FactoryPage {
                     : "Fit the crucible heat insert. Add fuel, attach bellows and pump air while the charge heats.";
             case PASSIVE -> "Choose the job and load the materials. Leave room for its output.";
             case MACHINE -> switch(j.station().getPath()) {
+                case "energized_smelter" -> "Give the smelter 50 JE per tick. One item takes ten seconds. Use the Sun furnace drawing to build a solar supply.";
+                case "precision_sawmill" -> "Keep both output slots clear. The worksheet counts a side product only when it drops every time.";
+                case "cnc_stamper" -> "Fit one die in the shared socket. Leave it installed while the stamper works through your stack.";
+                case "metallurgic_infuser", "purification_chamber", "chemical_injection_chamber", "osmium_compressor" ->
+                        j.in().stream().anyMatch(Part::fluid)
+                        ? "Pipe the listed amount for each batch. Check stored feed before adding more."
+                        : "Use the extra item in the feed slot. The machine keeps unused feed for later batches.";
                 case "metal_press" -> "Making wire? Put a drawer beside the press. In Item sides, send the press output toward the drawer and allow input on the touching face.";
                 case "wire_drawer" -> "Compare ingots and spare plates. To automate, accept stock on the side facing your press and push finished wire into storage.";
                 case "crusher","pulverizer" -> "Compare both machines before choosing a route. The same feed can yield raw ore in one and dust in the other. Leave room for bonus drops.";

@@ -1,0 +1,1235 @@
+[
+  {
+    "ingredient": "#c:ores/osmium",
+    "levels": [
+      [
+        1,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        3,
+        200,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        4,
+        800,
+        200,
+        0,
+        0
+      ],
+      [
+        1,
+        5,
+        1000,
+        1000,
+        200,
+        5000
+      ]
+    ],
+    "result": "jugcraft:osmium_ingot",
+    "feature": "machines"
+  },
+  {
+    "ingredient": "#c:raw_materials/osmium",
+    "levels": [
+      [
+        3,
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        200,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        8,
+        1600,
+        200,
+        0,
+        0
+      ],
+      [
+        3,
+        10,
+        2000,
+        2000,
+        200,
+        10000
+      ]
+    ],
+    "result": "jugcraft:osmium_ingot",
+    "feature": "machines"
+  },
+  {
+    "ingredient": "#c:storage_blocks/raw_osmium",
+    "levels": [
+      [
+        1,
+        12,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        18,
+        400,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        24,
+        4800,
+        400,
+        0,
+        0
+      ],
+      [
+        1,
+        30,
+        6000,
+        6000,
+        400,
+        30000
+      ]
+    ],
+    "result": "jugcraft:osmium_ingot",
+    "feature": "machines"
+  },
+  {
+    "ingredient": [
+      "minecraft:iron_ore",
+      "minecraft:deepslate_iron_ore"
+    ],
+    "levels": [
+      [
+        1,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        3,
+        200,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        4,
+        800,
+        200,
+        0,
+        0
+      ],
+      [
+        1,
+        5,
+        1000,
+        1000,
+        200,
+        5000
+      ]
+    ],
+    "result": "minecraft:iron_ingot",
+    "feature": "machines"
+  },
+  {
+    "ingredient": "minecraft:raw_iron",
+    "levels": [
+      [
+        3,
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        200,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        8,
+        1600,
+        200,
+        0,
+        0
+      ],
+      [
+        3,
+        10,
+        2000,
+        2000,
+        200,
+        10000
+      ]
+    ],
+    "result": "minecraft:iron_ingot",
+    "feature": "machines"
+  },
+  {
+    "ingredient": "minecraft:raw_iron_block",
+    "levels": [
+      [
+        1,
+        12,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        18,
+        400,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        24,
+        4800,
+        400,
+        0,
+        0
+      ],
+      [
+        1,
+        30,
+        6000,
+        6000,
+        400,
+        30000
+      ]
+    ],
+    "result": "minecraft:iron_ingot",
+    "feature": "machines"
+  },
+  {
+    "ingredient": [
+      "minecraft:gold_ore",
+      "minecraft:deepslate_gold_ore"
+    ],
+    "levels": [
+      [
+        1,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        3,
+        200,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        4,
+        800,
+        200,
+        0,
+        0
+      ],
+      [
+        1,
+        5,
+        1000,
+        1000,
+        200,
+        5000
+      ]
+    ],
+    "result": "minecraft:gold_ingot",
+    "feature": "machines"
+  },
+  {
+    "ingredient": "minecraft:raw_gold",
+    "levels": [
+      [
+        3,
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        200,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        8,
+        1600,
+        200,
+        0,
+        0
+      ],
+      [
+        3,
+        10,
+        2000,
+        2000,
+        200,
+        10000
+      ]
+    ],
+    "result": "minecraft:gold_ingot",
+    "feature": "machines"
+  },
+  {
+    "ingredient": "minecraft:raw_gold_block",
+    "levels": [
+      [
+        1,
+        12,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        18,
+        400,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        24,
+        4800,
+        400,
+        0,
+        0
+      ],
+      [
+        1,
+        30,
+        6000,
+        6000,
+        400,
+        30000
+      ]
+    ],
+    "result": "minecraft:gold_ingot",
+    "feature": "machines"
+  },
+  {
+    "ingredient": [
+      "minecraft:copper_ore",
+      "minecraft:deepslate_copper_ore"
+    ],
+    "levels": [
+      [
+        1,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        3,
+        200,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        4,
+        800,
+        200,
+        0,
+        0
+      ],
+      [
+        1,
+        5,
+        1000,
+        1000,
+        200,
+        5000
+      ]
+    ],
+    "result": "minecraft:copper_ingot",
+    "feature": "machines"
+  },
+  {
+    "ingredient": "minecraft:raw_copper",
+    "levels": [
+      [
+        3,
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        200,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        8,
+        1600,
+        200,
+        0,
+        0
+      ],
+      [
+        3,
+        10,
+        2000,
+        2000,
+        200,
+        10000
+      ]
+    ],
+    "result": "minecraft:copper_ingot",
+    "feature": "machines"
+  },
+  {
+    "ingredient": "minecraft:raw_copper_block",
+    "levels": [
+      [
+        1,
+        12,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        18,
+        400,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        24,
+        4800,
+        400,
+        0,
+        0
+      ],
+      [
+        1,
+        30,
+        6000,
+        6000,
+        400,
+        30000
+      ]
+    ],
+    "result": "minecraft:copper_ingot",
+    "feature": "machines"
+  },
+  {
+    "ingredient": "#c:ores/tin",
+    "levels": [
+      [
+        1,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        3,
+        200,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        4,
+        800,
+        200,
+        0,
+        0
+      ],
+      [
+        1,
+        5,
+        1000,
+        1000,
+        200,
+        5000
+      ]
+    ],
+    "result": "jugcraft:tin_ingot",
+    "feature": "tin"
+  },
+  {
+    "ingredient": "#c:raw_materials/tin",
+    "levels": [
+      [
+        3,
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        200,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        8,
+        1600,
+        200,
+        0,
+        0
+      ],
+      [
+        3,
+        10,
+        2000,
+        2000,
+        200,
+        10000
+      ]
+    ],
+    "result": "jugcraft:tin_ingot",
+    "feature": "tin"
+  },
+  {
+    "ingredient": "#c:storage_blocks/raw_tin",
+    "levels": [
+      [
+        1,
+        12,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        18,
+        400,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        24,
+        4800,
+        400,
+        0,
+        0
+      ],
+      [
+        1,
+        30,
+        6000,
+        6000,
+        400,
+        30000
+      ]
+    ],
+    "result": "jugcraft:tin_ingot",
+    "feature": "tin"
+  },
+  {
+    "ingredient": "#c:ores/lead",
+    "levels": [
+      [
+        1,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        3,
+        200,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        4,
+        800,
+        200,
+        0,
+        0
+      ],
+      [
+        1,
+        5,
+        1000,
+        1000,
+        200,
+        5000
+      ]
+    ],
+    "result": "jugcraft:lead_ingot",
+    "feature": "lead"
+  },
+  {
+    "ingredient": "#c:raw_materials/lead",
+    "levels": [
+      [
+        3,
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        200,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        8,
+        1600,
+        200,
+        0,
+        0
+      ],
+      [
+        3,
+        10,
+        2000,
+        2000,
+        200,
+        10000
+      ]
+    ],
+    "result": "jugcraft:lead_ingot",
+    "feature": "lead"
+  },
+  {
+    "ingredient": "#c:storage_blocks/raw_lead",
+    "levels": [
+      [
+        1,
+        12,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        18,
+        400,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        24,
+        4800,
+        400,
+        0,
+        0
+      ],
+      [
+        1,
+        30,
+        6000,
+        6000,
+        400,
+        30000
+      ]
+    ],
+    "result": "jugcraft:lead_ingot",
+    "feature": "lead"
+  },
+  {
+    "ingredient": "#c:ores/uranium",
+    "levels": [
+      [
+        1,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        3,
+        200,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        4,
+        800,
+        200,
+        0,
+        0
+      ],
+      [
+        1,
+        5,
+        1000,
+        1000,
+        200,
+        5000
+      ]
+    ],
+    "result": "jugcraft:uranium_ingot",
+    "feature": "uranium"
+  },
+  {
+    "ingredient": "#c:raw_materials/uranium",
+    "levels": [
+      [
+        3,
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        200,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        8,
+        1600,
+        200,
+        0,
+        0
+      ],
+      [
+        3,
+        10,
+        2000,
+        2000,
+        200,
+        10000
+      ]
+    ],
+    "result": "jugcraft:uranium_ingot",
+    "feature": "uranium"
+  },
+  {
+    "ingredient": "#c:storage_blocks/raw_uranium",
+    "levels": [
+      [
+        1,
+        12,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        18,
+        400,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        24,
+        4800,
+        400,
+        0,
+        0
+      ],
+      [
+        1,
+        30,
+        6000,
+        6000,
+        400,
+        30000
+      ]
+    ],
+    "result": "jugcraft:uranium_ingot",
+    "feature": "uranium"
+  },
+  {
+    "ingredient": "#c:ores/silver",
+    "levels": [
+      [
+        1,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        3,
+        200,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        4,
+        800,
+        200,
+        0,
+        0
+      ],
+      [
+        1,
+        5,
+        1000,
+        1000,
+        200,
+        5000
+      ]
+    ],
+    "result": "jugcraft:silver_ingot",
+    "feature": "silver"
+  },
+  {
+    "ingredient": "#c:raw_materials/silver",
+    "levels": [
+      [
+        3,
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        200,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        8,
+        1600,
+        200,
+        0,
+        0
+      ],
+      [
+        3,
+        10,
+        2000,
+        2000,
+        200,
+        10000
+      ]
+    ],
+    "result": "jugcraft:silver_ingot",
+    "feature": "silver"
+  },
+  {
+    "ingredient": "#c:storage_blocks/raw_silver",
+    "levels": [
+      [
+        1,
+        12,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        18,
+        400,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        24,
+        4800,
+        400,
+        0,
+        0
+      ],
+      [
+        1,
+        30,
+        6000,
+        6000,
+        400,
+        30000
+      ]
+    ],
+    "result": "jugcraft:silver_ingot",
+    "feature": "silver"
+  },
+  {
+    "ingredient": [
+      "minecraft:diamond_ore",
+      "minecraft:deepslate_diamond_ore"
+    ],
+    "levels": [
+      [
+        1,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        3,
+        400,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        4,
+        1600,
+        400,
+        0,
+        0
+      ],
+      [
+        1,
+        5,
+        2000,
+        2000,
+        400,
+        10000
+      ]
+    ],
+    "result": "minecraft:diamond",
+    "feature": "machines"
+  },
+  {
+    "ingredient": [
+      "minecraft:coal_ore",
+      "minecraft:deepslate_coal_ore"
+    ],
+    "levels": [
+      [
+        1,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        3,
+        200,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        4,
+        800,
+        200,
+        0,
+        0
+      ],
+      [
+        1,
+        5,
+        1000,
+        1000,
+        200,
+        5000
+      ]
+    ],
+    "result": "minecraft:coal",
+    "feature": "machines"
+  },
+  {
+    "ingredient": [
+      "minecraft:emerald_ore",
+      "minecraft:deepslate_emerald_ore"
+    ],
+    "levels": [
+      [
+        1,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        3,
+        400,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        4,
+        1600,
+        400,
+        0,
+        0
+      ],
+      [
+        1,
+        5,
+        2000,
+        2000,
+        400,
+        10000
+      ]
+    ],
+    "result": "minecraft:emerald",
+    "feature": "machines"
+  },
+  {
+    "ingredient": [
+      "minecraft:lapis_ore",
+      "minecraft:deepslate_lapis_ore"
+    ],
+    "levels": [
+      [
+        1,
+        12,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        18,
+        200,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        24,
+        800,
+        200,
+        0,
+        0
+      ],
+      [
+        1,
+        30,
+        1000,
+        1000,
+        200,
+        5000
+      ]
+    ],
+    "result": "minecraft:lapis_lazuli",
+    "feature": "machines"
+  },
+  {
+    "ingredient": "#c:ores/fluorite",
+    "levels": [
+      [
+        1,
+        6,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        9,
+        200,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        12,
+        800,
+        200,
+        0,
+        0
+      ],
+      [
+        1,
+        15,
+        1000,
+        1000,
+        200,
+        5000
+      ]
+    ],
+    "result": "jugcraft:fluorite",
+    "feature": "fluorite"
+  },
+  {
+    "ingredient": "minecraft:nether_quartz_ore",
+    "levels": [
+      [
+        1,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        3,
+        200,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        4,
+        800,
+        200,
+        0,
+        0
+      ],
+      [
+        1,
+        5,
+        1000,
+        1000,
+        200,
+        5000
+      ]
+    ],
+    "result": "minecraft:quartz",
+    "feature": "machines"
+  },
+  {
+    "ingredient": [
+      "minecraft:redstone_ore",
+      "minecraft:deepslate_redstone_ore"
+    ],
+    "levels": [
+      [
+        1,
+        12,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        18,
+        200,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        24,
+        800,
+        200,
+        0,
+        0
+      ],
+      [
+        1,
+        30,
+        1000,
+        1000,
+        200,
+        5000
+      ]
+    ],
+    "result": "minecraft:redstone",
+    "feature": "machines"
+  }
+]

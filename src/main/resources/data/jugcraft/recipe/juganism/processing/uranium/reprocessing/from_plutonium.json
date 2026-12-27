@@ -1,0 +1,21 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "uranium"
+    }
+  ],
+  "type": "jugcraft:injecting",
+  "ingredient": "#c:pellets/plutonium",
+  "result": {
+    "count": 4,
+    "id": "jugcraft:reprocessed_fissile_fragment"
+  },
+  "time": 200,
+  "infusion": "hydrogen_chloride",
+  "units": 200
+}

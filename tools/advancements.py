@@ -1,4 +1,4 @@
-"""The Jugcraft advancement tree: a quest line from the first tin to rocket packs, written to
+"""The Jugcraft advancement tree: a quest line from the first osmium to rocket packs, written to
 data/jugcraft/advancement/ by generate_material_data.py. Each step is earned by having the item;
 the Engineer's Handbook's Milestones page lists them in order.
 
@@ -6,12 +6,20 @@ Each entry: id -> (parent or None, item that earns it, title, description, frame
 """
 
 TREE = {
-    "root": (None, "raw_tin", "Jugcraft", "Dig up tin, the first metal of the workshop", "task"),
+    "root": (None, ["raw_osmium", "raw_tin"], "Jugcraft", "Mine osmium for JUGANISM or tin for bronze", "task"),
+    # Retain earned milestone IDs when switching to the compact workshop.
+    "coal_generator": ("root", "heat_generator", "Spark of Industry", "Build a Heat Generator", "task"),
+    "metallurgic_infuser": ("coal_generator", "metallurgic_infuser", "Side by Side",
+                            "Craft a Metallurgic Infuser to use beside your Heat Generator", "task"),
+    "first_control_circuit": ("metallurgic_infuser", "basic_circuit", "A Little Redstone",
+                              "Infuse osmium with two redstone dust for a Basic Circuit", "task"),
+    "steel": ("metallurgic_infuser", "steel_ingot", "Tempered", "Smelt steel dust or use a foundry", "goal"),
+    "enrichment_chamber": ("steel", "enrichment_chamber", "More from Less",
+                           "Build an Enrichment Chamber to stretch your redstone", "goal"),
+    "crusher": ("steel", "juganism_crusher", "Rock Solid", "Build the JUGANISM Crusher", "task"),
     "bronze": ("root", "bronze_ingot", "Bronze Age", "Alloy tin and copper into bronze", "task"),
     "pixel_shard": ("root", "pixel_shard", "Dead Pixels", "Find the Pixel Hollows and mine a pixel crystal", "task"),
     "prospector": ("bronze", "prospector", "Geo-Resonance", "Build a prospector and listen for ore underground", "task"),
-    "coal_generator": ("bronze", "coal_generator", "Spark of Industry", "Build a coal generator", "task"),
-    "crusher": ("coal_generator", "crusher", "Twice the Ore", "Build a crusher and double your ingots", "task"),
     "pulverizer": ("crusher", "pulverizer", "Down to Dust", "Build a pulverizer for byproducts", "task"),
     "battery_box": ("coal_generator", "battery_box", "Stored Lightning", "Build a battery box", "task"),
     "auto_crafter": ("coal_generator", "auto_crafter", "Hands Off", "Build an auto-crafter", "task"),
@@ -23,7 +31,6 @@ TREE = {
     "belt_pulley": ("hand_crank", "belt_pulley", "Belt Drive", "Carry rotation across a gap with belt pulleys", "task"),
     "conveyor": ("hand_crank", "conveyor", "Assembly Line", "Build a conveyor", "task"),
     "conveyor_splitter": ("conveyor", "conveyor_splitter", "Sorting It Out", "Split a conveyor line three ways", "task"),
-    "steel": ("coal_generator", "steel_ingot", "Forged in Coke", "Make steel", "goal"),
     "steel_foundry": ("steel", "steel_foundry", "Blast Furnace", "Build the steel foundry", "goal"),
     "capacitor_bank": ("steel", "capacitor_bank", "Capacitance", "Build a capacitor bank", "task"),
     "charging_station": ("steel", "charging_station", "Plugged In", "Build a charging station", "task"),
@@ -73,9 +80,9 @@ TREE = {
         "javelin", "francisca", "chakram", "harpoon")],
         "Let Fly", "Forge a javelin, francisca, chakram or harpoon", "task"),
     # Batch 27: gear and plastic blocks.
-    "scuba": ("rubber", ["scuba_mask", "scuba_tank"], "Deep Breath", "Make scuba gear and breathe under water on oxygen",
+    "scuba": ("first_control_circuit", ["scuba_mask", "scuba_tank"], "Deep Breath", "Make scuba gear and breathe under water on oxygen",
               "task"),
-    "free_runners": ("rubber", "free_runners", "Light on Your Feet", "Make free runners and never take fall damage",
+    "free_runners": ("first_control_circuit", "free_runners", "Light on Your Feet", "Make Free Runners and charge them to cushion falls",
                      "task"),
     "power_weapon": ("charging_station", ["power_katana", "power_bow"], "Charged Up", "Make a power katana or power bow",
                      "goal"),

@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:tool_assembly",
+  "category": "equipment",
+  "key": {
+    "A": "jugcraft:refined_obsidian_axe",
+    "P": "jugcraft:refined_obsidian_pickaxe",
+    "R": "minecraft:stick",
+    "S": "jugcraft:refined_obsidian_shovel"
+  },
+  "pattern": [
+    "APS",
+    " R ",
+    " R "
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:refined_obsidian_paxel"
+  }
+}

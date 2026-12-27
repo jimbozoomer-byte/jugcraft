@@ -109,7 +109,14 @@ public final class BellmarketGameTests {
         var p=TestPlayers.survivor(h);
         var outside=c.offset(-3,4,-19);var inner=c.offset(-5,4,-19);
         visit(p,w,outside.east());press(p,outside);complete(w,outside);
-        h.assertTrue(w.getBlockState(outside).getValue(PressureDoor.OPEN),"Outer hatch opens");
+        if(!w.getBlockState(outside).getValue(PressureDoor.OPEN)){
+            var chamber=Atmosphere.survey(w,outside.west());
+            var hall=Atmosphere.survey(w,outside.east());
+            h.assertTrue(false,"Outer hatch at "+outside+" must open. Chamber "+chamber.seal()+"/"+chamber.cells().size()
+                    +", hall "+hall.seal()+"/"+hall.cells().size()+" near "+hall.opening()
+                    +", framed "+Atmosphere.framed(w,outside,Direction.WEST,chamber,hall)
+                    +", exposed crew "+Atmosphere.exposedCrew(w,chamber,outside));
+        }
         visit(p,w,outside.west());press(p,inner);complete(w,inner);
         h.assertTrue(!w.getBlockState(outside).getValue(PressureDoor.OPEN) && w.getBlockState(inner).getValue(PressureDoor.OPEN),"Interlock");
         h.assertTrue(gas.safePressure(w,inside)>=Atmosphere.SAFE,"A cycle preserves pressure");

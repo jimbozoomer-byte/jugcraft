@@ -1,6 +1,6 @@
 # Engineer's Handbook
 
-Status: implemented in source (PR #20); **not yet played**. CI renders it in a real client (screenshots).
+Open [Guide trees](guide-atlas.md) and choose **Technology → Engineering** or **Technology → JUGANISM**. Click a machine to read its detailed entry. The original book layout below is historical.
 Proposal issue: none; the owner selected it directly on 30 September 2026.
 Owner: @jimbozoomer-byte
 Target milestone and tier: available from the start

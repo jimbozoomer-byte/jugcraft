@@ -1,0 +1,22 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "uranium"
+    }
+  ],
+  "type": "jugcraft:compressing",
+  "ingredient": "jugcraft:uu_matter",
+  "input_count": 64,
+  "time": 200,
+  "infusion": "antimatter",
+  "units": 200,
+  "result": {
+    "id": "jugcraft:author_doll",
+    "count": 1
+  }
+}

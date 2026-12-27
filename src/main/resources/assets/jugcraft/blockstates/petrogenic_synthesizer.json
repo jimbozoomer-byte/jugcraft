@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "lit=false,facing=north": {
+      "model": "jugcraft:block/petrogenic_synthesizer",
+      "y": 0
+    },
+    "lit=false,facing=east": {
+      "model": "jugcraft:block/petrogenic_synthesizer",
+      "y": 90
+    },
+    "lit=false,facing=south": {
+      "model": "jugcraft:block/petrogenic_synthesizer",
+      "y": 180
+    },
+    "lit=false,facing=west": {
+      "model": "jugcraft:block/petrogenic_synthesizer",
+      "y": 270
+    },
+    "lit=true,facing=north": {
+      "model": "jugcraft:block/petrogenic_synthesizer_active",
+      "y": 0
+    },
+    "lit=true,facing=east": {
+      "model": "jugcraft:block/petrogenic_synthesizer_active",
+      "y": 90
+    },
+    "lit=true,facing=south": {
+      "model": "jugcraft:block/petrogenic_synthesizer_active",
+      "y": 180
+    },
+    "lit=true,facing=west": {
+      "model": "jugcraft:block/petrogenic_synthesizer_active",
+      "y": 270
+    }
+  }
+}

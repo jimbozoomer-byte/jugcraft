@@ -294,8 +294,14 @@ public class GasBurningGeneratorGameTests {
 		CraftingInput generator = CraftingInput.of(3, 3, List.of(plate, stack("steel_gear"), plate, stack("electric_motor"),
 				stack("basic_circuit"), stack("fluid_tank"), plate, stack("machine_casing"), plate));
 		Optional<RecipeHolder<CraftingRecipe>> built = crafting.getRecipeFor(generator, helper.getLevel());
-		helper.assertTrue(built.isPresent() && built.get().value().assemble(generator).is(IndustrialForms.GAS_BURNING_GENERATOR.asItem()),
-				"The plan's bill makes the Gas Burning Generator");
+		helper.assertTrue(built.isEmpty(), "Obsolete generator recipe stays retired");
+		var alloy = stack("infused_alloy");
+		var osmium = stack("osmium_ingot");
+		var casing = stack("steel_casing");
+		var replacement = CraftingInput.of(3, 3, List.of(osmium, alloy, osmium, casing, stack("electrolytic_core"),
+				casing, osmium, alloy, osmium));
+		var compact = crafting.getRecipeFor(replacement, helper.getLevel()).orElseThrow().value().assemble(replacement);
+		helper.assertTrue(compact.is(stack("juganism_gas_burning_generator").getItem()), "Craft the compact generator");
 		helper.succeed();
 	}
 

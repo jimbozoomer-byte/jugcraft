@@ -62,7 +62,7 @@ final class GraveMarkers {
         label(level, pos, null);
         var store = GraveStore.get(level.getServer());
         var grave = store.markerAt(GlobalPos.of(level.dimension(), pos));
-        if (grave != null) store.put(new GraveStore.Grave(grave.id(), grave.owner(), grave.location(), grave.items(), false));
+        if (grave != null) store.put(grave.marked(false));
     }
 
     // Keep the cleanup receipt until a subsequent chunk load sees the removal on disk.

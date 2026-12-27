@@ -1,0 +1,24 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": "#c:circuits/basic",
+    "O": "#c:ingots/osmium",
+    "S": "#c:ingots/steel"
+  },
+  "pattern": [
+    "  O",
+    "SCS",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:walkie_talkie"
+  }
+}

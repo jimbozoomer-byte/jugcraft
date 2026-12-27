@@ -1,0 +1,36 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    [
+      "jugcraft:black_balloon",
+      "jugcraft:blue_balloon",
+      "jugcraft:green_balloon",
+      "jugcraft:cyan_balloon",
+      "jugcraft:dark_red_balloon",
+      "jugcraft:purple_balloon",
+      "jugcraft:orange_balloon",
+      "jugcraft:light_gray_balloon",
+      "jugcraft:gray_balloon",
+      "jugcraft:light_blue_balloon",
+      "jugcraft:aqua_balloon",
+      "jugcraft:red_balloon",
+      "jugcraft:magenta_balloon",
+      "jugcraft:yellow_balloon",
+      "jugcraft:white_balloon",
+      "jugcraft:brown_balloon",
+      "jugcraft:pink_balloon"
+    ],
+    "minecraft:lime_dye"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:lime_balloon"
+  }
+}

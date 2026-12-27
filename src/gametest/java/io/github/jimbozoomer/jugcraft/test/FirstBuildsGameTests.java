@@ -1,6 +1,7 @@
 package io.github.jimbozoomer.jugcraft.test;
 
 import io.github.jimbozoomer.jugcraft.Jugcraft;
+import io.github.jimbozoomer.jugcraft.juganism.WorkshopEntity;
 import io.github.jimbozoomer.jugcraft.guide.FirstBuilds;
 import io.github.jimbozoomer.jugcraft.guide.FirstBuilds.Path;
 import io.github.jimbozoomer.jugcraft.machine.*;
@@ -23,9 +24,10 @@ public class FirstBuildsGameTests {
         final GameTestHelper h;
         final Map<Item,Integer> stock=new HashMap<>();
         int fired;
-        Bag(GameTestHelper h,Path path) {
+        Bag(GameTestHelper h,Path path) { this(h,path,false); }
+        Bag(GameTestHelper h,Path path,boolean unpowered) {
             this.h=h;
-            var kit=FirstBuilds.price(path,Map.of(),Set.of());
+            var kit=FirstBuilds.price(path,Map.of(),Set.of(),unpowered);
             kit.missing().forEach((id,n)->stock.put(FirstBuilds.item(id),n));
         }
         ItemStack take(Item item,int n) {
@@ -168,7 +170,7 @@ public class FirstBuildsGameTests {
     }
 
     @GameTest(structure=ROOM) public void eightCables(GameTestHelper h) {
-        var b=new Bag(h,Path.CABLE);
+        var b=new Bag(h,Path.CABLE,true);
         b.prepare(1,16,2,2,true);
         var kiln=b.kiln();
         b.make(1,"unfired_insulator","a","minecraft:clay_ball");
@@ -179,7 +181,7 @@ public class FirstBuildsGameTests {
     }
 
     @GameTest(structure=ROOM) public void fourCircuits(GameTestHelper h) {
-        var b=new Bag(h,Path.CIRCUIT);
+        var b=new Bag(h,Path.CIRCUIT,true);
         b.prepare(2,40,4,2,true);
         b.fire(1,FirstBuilds.item("raw_lead"),FirstBuilds.item("lead_ingot"));
         var kiln=b.kiln();
@@ -253,45 +255,83 @@ public class FirstBuildsGameTests {
 
     @GameTest public void specialistTradeShortcuts(GameTestHelper h) {
         var bought=FirstBuilds.price(Path.CIRCUIT,Map.of("silicon",1,"solder_ingot",1,"copper_wire",3),
-                Set.of("workshop_bench","soldering_tool"));
+                Set.of("workshop_bench","soldering_tool"),true);
         h.assertTrue(bought.missing().equals(Map.of("minecraft:coal",1)),"No pottery or metalwork for traded parts");
         var gear=FirstBuilds.price(Path.CAST,Map.of("steel_ingot",4),Set.of("casting_basin","bulk_steel_foundry",
                 "steel_gear_mould","fired_fireclay_lining","crucible_bellows"));
         h.assertTrue(gear.missing().equals(Map.of("minecraft:coal",1)),"No ordinary foundry after upgrading");
         var ready=FirstBuilds.price(Path.PRESS,Map.of("steel_ingot",4),Set.of("batch_metal_press","plate_die","iron_shaft","hand_crank"));
         h.assertTrue(ready.missing().isEmpty(),"A fitted press needs no extra tools");
-        var partial=FirstBuilds.price(Path.CIRCUIT,Map.of("silicon",1),Set.of("small_crucible_furnace","ceramic_crucible","basic_ceramic_lining"));
+        var partial=FirstBuilds.price(Path.CIRCUIT,Map.of("silicon",1),Set.of("small_crucible_furnace","ceramic_crucible","basic_ceramic_lining"),true);
         h.assertTrue(!partial.batches().containsKey("crucible_bellows") && !partial.batches().containsKey("small_ceramic_kiln"),
                 "Bought silicon skips the high heat branch");
         h.succeed();
     }
 
-    @GameTest(structure=ROOM,maxTicks=450)
-    public void firstElectricity(GameTestHelper h) {
-        var b=new Bag(h,Path.POWER);
-        b.furnaces();
-        b.fire(17,Items.RAW_COPPER,Items.COPPER_INGOT);
-        b.fire(6,FirstBuilds.item("raw_tin"),FirstBuilds.item("tin_ingot"));
-        b.fire(8,FirstBuilds.item("raw_zinc"),FirstBuilds.item("zinc_ingot"));
-        b.make(5,"bronze_blend","aa/ab","minecraft:copper_ingot","tin_ingot");
-        b.fire(18,FirstBuilds.item("bronze_blend"),FirstBuilds.item("bronze_ingot"));
-        b.make(2,"machine_casing","aba/b.b/aba","bronze_ingot","zinc_ingot");
-        b.make(1,"copper_cable","aba","minecraft:copper_ingot","tin_ingot");
-        b.make(1,"coal_generator","aba/aca/ada","bronze_ingot","copper_cable","minecraft:furnace","machine_casing");
-        b.make(1,"electric_furnace","aba/cdc/aea","bronze_ingot","minecraft:redstone","copper_cable","minecraft:furnace","machine_casing");
-        var gen=b.machine(P,"coal_generator");
-        var furnace=b.machine(P.east(2),"electric_furnace");
-        b.place(P.east(),"copper_cable");
-        gen.setItem(0,b.take(Items.COAL,1));
-        furnace.setItem(0,b.take(Items.RAW_IRON,1));
-        h.assertTrue(b.fired==49&&b.stock.get(FirstBuilds.item("bronze_blend"))==2,"Keep two blend");
-        h.succeedWhen(()->h.assertTrue(furnace.getItem(MachineKind.ELECTRIC_FURNACE.outputSlot()).is(Items.IRON_INGOT),
-                "The single leftover cable must carry enough power to smelt iron"));
+    /** Spend only the list, starting with an empty bag. All recipe lookups use the server. */
+    private static WorkshopEntity pair(GameTestHelper h,Bag b,int extraIron,int extraOsmium,int fuel) {
+        b.make(extraIron>0?4:3,"minecraft:furnace","aaa/a.a/aaa","minecraft:cobblestone");
+        b.fire(7+extraIron,Items.RAW_IRON,Items.IRON_INGOT);
+        b.fire(2,Items.RAW_COPPER,Items.COPPER_INGOT);
+        b.fire(2+extraOsmium,FirstBuilds.item("raw_osmium"),FirstBuilds.item("osmium_ingot"));
+        b.make(1,"heat_generator","aaa/bcb/ded","minecraft:iron_ingot","minecraft:oak_planks","osmium_ingot",
+                "minecraft:copper_ingot","minecraft:furnace");
+        b.make(1,"metallurgic_infuser","aba/cdc/aba","minecraft:iron_ingot","minecraft:furnace",
+                "minecraft:redstone","osmium_ingot");
+        b.place(P,"heat_generator");
+        b.place(P.east(),"metallurgic_infuser");
+        h.getBlockEntity(P,WorkshopEntity.class).setItem(0,b.take(Items.COAL,fuel));
+        return h.getBlockEntity(P.east(),WorkshopEntity.class);
     }
+
+    private static void circuits(GameTestHelper h,Path path,int n) {
+        var b=new Bag(h,path);
+        var unit=pair(h,b,0,n,n==1?1:3);
+        unit.setItem(WorkshopEntity.FEED,b.take(Items.REDSTONE,n*2));
+        unit.setItem(WorkshopEntity.INPUT,b.take(FirstBuilds.item("osmium_ingot"),n));
+        h.runAfterDelay(200*n+12,()->{
+            b.add(unit.removeItem(WorkshopEntity.OUTPUT,n));
+            b.finish("basic_circuit",n);
+        });
+    }
+
+    @GameTest(structure=ROOM,maxTicks=260)
+    public void firstElectricity(GameTestHelper h) { circuits(h,Path.POWER,1); }
+
+    @GameTest(structure=ROOM,maxTicks=860)
+    public void fourInfusedCircuits(GameTestHelper h) { circuits(h,Path.CIRCUIT,4); }
+
+    private static void steel(GameTestHelper h,Path path,int n) {
+        var b=new Bag(h,path);
+        var unit=pair(h,b,n,0,n==1?2:3);
+        unit.setItem(WorkshopEntity.FEED,b.take(Items.COAL,n*2));
+        unit.setItem(WorkshopEntity.INPUT,b.take(Items.IRON_INGOT,n));
+        h.runAfterDelay(200*n+10,()->{
+            var intermediate=unit.removeItem(WorkshopEntity.OUTPUT,n);
+            h.assertTrue(intermediate.is(FirstBuilds.item("enriched_iron"))&&intermediate.getCount()==n,"First carbon pass");
+            unit.setItem(WorkshopEntity.INPUT,intermediate);
+        });
+        h.runAfterDelay(400*n+20,()->{
+            b.add(unit.removeItem(WorkshopEntity.OUTPUT,n));
+            b.take("minecraft:furnace");
+            b.fired=0;
+            b.fire(n,FirstBuilds.item("steel_dust"),FirstBuilds.item("steel_ingot"));
+            if(path==Path.CABLE) {
+                b.make(1,"basic_universal_cable","aba","steel_ingot","minecraft:redstone");
+                b.finish("basic_universal_cable",8);
+            } else b.finish("steel_ingot",1);
+        });
+    }
+
+    @GameTest(structure=ROOM,maxTicks=460)
+    public void firstInfusedSteel(GameTestHelper h) { steel(h,Path.STEEL,1); }
+
+    @GameTest(structure=ROOM,maxTicks=880)
+    public void universalCable(GameTestHelper h) { steel(h,Path.CABLE,2); }
 
     @GameTest(structure=ROOM,maxTicks=1350)
     public void firstSteel(GameTestHelper h) {
-        var b=new Bag(h,Path.STEEL);
+        var b=new Bag(h,Path.STEEL,true);
         b.furnaces();
         b.fire(44,Items.CLAY_BALL,Items.BRICK);
         b.fire(17,Items.RAW_IRON,Items.IRON_INGOT);
@@ -338,13 +378,15 @@ public class FirstBuildsGameTests {
 
     @GameTest
     public void tradeAndInstallation(GameTestHelper h) {
-        var power=FirstBuilds.price(Path.POWER,Map.of("electric_furnace",1,"copper_cable",1),Set.of("coal_generator"));
-        h.assertTrue(power.missing().equals(Map.of("minecraft:coal",1,"minecraft:raw_iron",1))&&power.smelts()==0,
+        var power=FirstBuilds.price(Path.POWER,Map.of("metallurgic_infuser",1,"osmium_ingot",1),Set.of("heat_generator"));
+        h.assertTrue(power.missing().equals(Map.of("minecraft:coal",1,"minecraft:redstone",2))&&power.smelts()==0,
                 "Count installed equipment and traded machines");
-        var steel=FirstBuilds.price(Path.STEEL,Map.of("iron_plate",2,"coke",1),Set.of());
+        var cable=FirstBuilds.price(Path.CABLE,Map.of("steel_ingot",2),Set.of());
+        h.assertTrue(cable.missing().equals(Map.of("minecraft:redstone",1)), "No power needed when trading for steel");
+        var steel=FirstBuilds.price(Path.STEEL,Map.of("iron_plate",2,"coke",1),Set.of(),true);
         h.assertTrue(Collections.disjoint(steel.batches().keySet(),Set.of("coke_oven","workshop_hammer","workshop_bench")),
                 "Buying plates and coke bypasses those workshops");
-        h.assertTrue(FirstBuilds.price(Path.STEEL,Map.of(),Set.of()).smelts()==67,"Include both smooth stone firings");
+        h.assertTrue(FirstBuilds.price(Path.STEEL,Map.of(),Set.of(),true).smelts()==67,"Include both smooth stone firings");
         h.succeed();
     }
 }

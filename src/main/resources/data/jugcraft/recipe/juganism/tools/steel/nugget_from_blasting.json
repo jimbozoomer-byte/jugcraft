@@ -1,0 +1,28 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.1,
+  "ingredient": [
+    "jugcraft:steel_helmet",
+    "jugcraft:steel_chestplate",
+    "jugcraft:steel_leggings",
+    "jugcraft:steel_boots",
+    "jugcraft:steel_sword",
+    "jugcraft:steel_pickaxe",
+    "jugcraft:steel_axe",
+    "jugcraft:steel_shovel",
+    "jugcraft:steel_hoe",
+    "jugcraft:steel_paxel"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:steel_nugget"
+  }
+}

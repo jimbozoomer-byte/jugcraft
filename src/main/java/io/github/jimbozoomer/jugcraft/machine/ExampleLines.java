@@ -3,6 +3,7 @@ package io.github.jimbozoomer.jugcraft.machine;
 import io.github.jimbozoomer.jugcraft.fluid.JugcraftFluids;
 import io.github.jimbozoomer.jugcraft.jimtafacts.industry.IndustrialHeat;
 import io.github.jimbozoomer.jugcraft.jimtafacts.industry.WorkshopEngines;
+import io.github.jimbozoomer.jugcraft.juganism.Juganism;
 import io.github.jimbozoomer.jugcraft.kinetic.JugcraftKinetics;
 import java.util.List;
 import net.minecraft.core.*;
@@ -53,11 +54,11 @@ public final class ExampleLines {
     private static final String LOW="Point the top arrow away from the dial. Keep Power when low and 3 / 12.";
     public static List<Line> all() {
         return List.of(
-            new Line("Sun furnace","Leave the panel under open sky. Wait for daylight and charge the battery.",
-                    "Put raw iron in the electric furnace. Look for an ingot. It can take time to save enough power.",List.of(
-                p(0,0,0,MachineKind.SOLAR_PANEL,null,"Keep the column above the panel open. Daylight supplies power."),
-                p(1,0,0,MachineKind.BATTERY_BOX,EAST,CELL),
-                p(2,0,0,MachineKind.ELECTRIC_FURNACE,SOUTH,"Put raw iron in the input after the battery has charged."))),
+            new Line("Sun furnace","Leave the generator under open sky. Aim the cube output at the Energized Smelter.",
+                    "Feed one raw iron. One ingot takes 10,000 JE, about ten seconds in clear daylight. Rain halves solar output.",List.of(
+                p(0,0,0,Juganism.solar,null,"Keep the sky clear above the Solar Generator. It supplies 50 JE/t in full daylight."),
+                p(1,0,0,Juganism.CUBES.getFirst(),EAST,"Before placing the smelter, sneak and use an empty hand on the cube face that will touch it."),
+                p(2,0,0,Juganism.Station.SMELTER.block,SOUTH,"Put raw iron in the left slot. Collect the ingot on the right."))),
             new Line("Spring tank","Start the plan in a one-block hole with solid sides. Place source water last if it could spill.",
                     "The pump draws from below. In daylight the tank should fill. A full tank eventually leaves fluid in the pump.",List.of(
                 p(0,0,0,Blocks.WATER,null,"Use a bucket to put still water in a lined hole. The pump keeps the spring."),
@@ -80,18 +81,18 @@ public final class ExampleLines {
                 p(0,0,0,JugcraftFluids.FLUID_TANK,null,"Collect the lower turbine's water. Empty the tank when full."),
                 p(0,1,0,"steam_kinetic_generator",EAST,FEED+" Ordinary steam in, water out."),
                 p(1,1,0,JugcraftKinetics.IRON_SHAFT,EAST,SHAFT),
-                p(2,1,0,MachineKind.ELECTRIC_FURNACE,SOUTH,"Use raw iron as a load. An idle furnace can eventually fill its charge buffer."),
+                p(2,1,0,MachineKind.TREE_FARM,SOUTH,"Feed oak saplings. Clear logs and byproducts so the lower turbine can keep turning."),
                 p(0,2,0,"steam_kinetic_generator",EAST,FEED+" Hot steam in, ordinary steam out."),
                 p(1,2,0,JugcraftKinetics.IRON_SHAFT,EAST,SHAFT),
-                p(2,2,0,MachineKind.ELECTRIC_FURNACE,SOUTH,"Supply this furnace too. Each shaft needs its own load."),
+                p(2,2,0,MachineKind.TREE_FARM,SOUTH,"Give this farm its own supply of oak saplings. Each shaft needs a load."),
                 p(0,3,0,"steam_generator",WEST,"Select Superheated first. "+FEED+" Add water at the side."),
                 p(-1,3,0,"solid_heat_generator",EAST,"Aim the hot front at the boiler front. Add coal after setting the grade."))),
-            new Line("Motor drive","Start with stored charge. Point the motor at the shaft. Give the furnace raw iron.",
+            new Line("Motor drive","Start with stored charge. Point the motor at the shaft. Load the farm with oak saplings.",
                     "Watch Conversion at the motor. A full stroke costs 128 JE for 96 KE. Once the load fills the motor stops spending.",List.of(
                 p(0,0,0,MachineKind.BATTERY_BOX,EAST,"Start charged. "+CELL),
                 p(1,0,0,JugcraftKinetics.ELECTRIC_MOTOR,EAST,"Place while looking along the line. Any face takes JE. The front alone turns a shaft."),
-                p(2,0,0,JugcraftKinetics.IRON_SHAFT,EAST,"Align the shaft between the motor front and furnace."),
-                p(3,0,0,MachineKind.ELECTRIC_FURNACE,SOUTH,"Smelt raw iron. Direct cable is cheaper here. Use the motor to share an existing shaft."))),
+                p(2,0,0,JugcraftKinetics.IRON_SHAFT,EAST,"Align the shaft between the motor front and the Tree Farm."),
+                p(3,0,0,MachineKind.TREE_FARM,SOUTH,"One oak sapling yields six logs. A direct cable is cheaper unless you need a shared shaft."))),
             new Line("Magnet link","Charge the first battery only. Face both batteries along the line. This demonstration spends charge to cross a shaft.",
                     "100 JE through both 95% stages gives about 90 JE before rounding. Check both Conversion panels. Use cable for a straight electrical run.",List.of(
                 p(0,0,0,MachineKind.BATTERY_BOX,EAST,"Source. Start charged. "+CELL),

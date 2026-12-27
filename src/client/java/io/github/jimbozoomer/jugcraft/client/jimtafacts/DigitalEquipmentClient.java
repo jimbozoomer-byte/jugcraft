@@ -16,7 +16,7 @@ import net.minecraft.world.entity.player.Inventory;
 public final class DigitalEquipmentClient {
     private DigitalEquipmentClient() {}
     public static void register() {
-        io.github.jimbozoomer.jugcraft.jimtafacts.network.DigitalGuide.open = () -> io.github.jimbozoomer.jugcraft.client.EncyclopediaClient.open(net.minecraft.client.Minecraft.getInstance(), io.github.jimbozoomer.jugcraft.client.EncyclopediaScreen.Back.GAME);
+        io.github.jimbozoomer.jugcraft.jimtafacts.network.DigitalGuide.open = () -> io.github.jimbozoomer.jugcraft.client.EncyclopediaClient.openLesson(net.minecraft.client.Minecraft.getInstance(), "jimta_network");
         MenuScreens.register(DigitalPressMenu.TYPE, PressScreen::new);
         DigitalUtilityClient.register();
         DigitalFacadeRenderer.register();

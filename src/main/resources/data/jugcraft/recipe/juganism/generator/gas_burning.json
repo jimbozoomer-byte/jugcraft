@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "jugcraft:infused_alloy",
+    "C": "jugcraft:electrolytic_core",
+    "O": "#c:ingots/osmium",
+    "X": "jugcraft:steel_casing"
+  },
+  "pattern": [
+    "OAO",
+    "XCX",
+    "OAO"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:juganism_gas_burning_generator"
+  }
+}

@@ -139,8 +139,9 @@ public final class LongNightClientTests implements FabricClientGameTest {
                 p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Krampus.item("wayfinder")));
             });
             host.runCommand("execute as @p run krampus book");
+            QuestReview.chart(c,"blackpine");
+            QuestReview.node(c,"theatre");
             c.waitForScreen(io.github.jimbozoomer.jugcraft.client.BlackpineAtlasScreen.class);
-            BlackpineAtlasClientTests.click(c,"Sugarplum Theatre");
             BlackpineAtlasClientTests.click(c,"Trail to theatre");
             c.waitForScreen(null);
             host.waitFor(s->{

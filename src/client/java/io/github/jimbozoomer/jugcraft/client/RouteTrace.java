@@ -13,7 +13,7 @@ import net.minecraft.network.chat.Component;
 
 /** One junction, read top to bottom. Never infer a recipe requirement from reading order. */
 final class RouteTrace {
-    private static final int MATERIAL=0xff256252, WAY=0xff674871, TIP=0xff71573c, NOW=0xff8a4a18;
+    private static final int MATERIAL=0xff80e5ec, WAY=0xffdcabf1, TIP=0xffb7c6d8, NOW=0xffffd37a;
     private record Edge(Step step, String reason, int color) {}
 
     private static Edge connection(Step earlier, Step later, boolean upstream) {
@@ -88,21 +88,21 @@ final class RouteTrace {
             var f=Minecraft.getInstance().font;
             int a=getX(),b=getY(),w=getWidth(),color=edge.color();
             int stem=a+5;
-            g.fill(stem,b,stem+1,b+36,0xffb59059);
+            g.fill(stem,b,stem+1,b+36,0xff78869a);
             g.fill(stem,b+16,a+14,b+17,color);
             BookArt.star(g,stem,b+16,current?5:3,color);
             a+=12;w-=12;
-            g.fill(a,b,a+w,b+34,current?0xfff4d594:isHoveredOrFocused()?0xffeedbb5:0x66e4c795);
+            g.fill(a,b,a+w,b+34,current?0xff343e52:isHoveredOrFocused()?0xff2e4252:0xff161e30);
             g.fill(a,b,a+2,b+34,color);
-            if(current||isHoveredOrFocused())g.outline(a,b,w,34,isHoveredOrFocused()?BookArt.INK:color);
+            if(current||isHoveredOrFocused())g.outline(a,b,w,34,isHoveredOrFocused()?EncyclopediaScreen.INK:color);
             if(w<135){
-                g.text(f,BookArt.fit(f,EncyclopediaRouteMap.name(edge.step()).getString(),w-9),a+5,b+4,BookArt.INK,false);
+                g.text(f,BookArt.fit(f,EncyclopediaRouteMap.name(edge.step()).getString(),w-9),a+5,b+4,EncyclopediaScreen.INK,false);
                 BookArt.icon(g,edge.step().item().toString(),a+4,b+15);
                 g.text(f,BookArt.fit(f,edge.reason(),w-26),a+22,b+19,color,false);
                 return;
             }
             BookArt.icon(g,edge.step().item().toString(),a+5,b+9);
-            g.text(f,BookArt.fit(f,EncyclopediaRouteMap.name(edge.step()).getString(),w-29),a+25,b+6,BookArt.INK,false);
+            g.text(f,BookArt.fit(f,EncyclopediaRouteMap.name(edge.step()).getString(),w-29),a+25,b+6,EncyclopediaScreen.INK,false);
             g.text(f,BookArt.fit(f,edge.reason(),w-29),a+25,b+19,color,false);
         }
     }

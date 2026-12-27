@@ -26,10 +26,9 @@ public class JournalScreen extends Screen {
 	private static final int FOOTER = 48;
 	private static final int PAD = 8;
 	private static final int SCROLL_STEP = 10;
-	private static final int PANEL = 0xF0141419;
-	private static final int EDGE = 0xFF6F5BA8;
+	private static final int EDGE = 0xFF83E9E9;
 	private static final int TEXT = 0xFFF2F0F8;
-	private static final int TITLE = 0xFFFFD98A;
+	private static final int TITLE = 0xFF83E9E9;
 	private static final int DIM = 0xFFC9C3D8;
 
 	private int left;
@@ -48,12 +47,26 @@ public class JournalScreen extends Screen {
 	private int wrappedWidth;
 	private boolean wrappedExact;
 
+	private final Screen parent;
+
 	public JournalScreen() {
+		this(null, "");
+	}
+
+	JournalScreen(Screen parent, String section) {
 		super(Component.translatable("screen.jugcraft.journal.title"));
+		this.parent = parent;
+		selected = section;
+	}
+
+	@Override
+	public void onClose() {
+		minecraft.gui.setScreen(parent);
 	}
 
 	@Override
 	protected void init() {
+		AtlasArt.prepare();
 		panelWidth = Math.min(MAX_WIDTH, width - 20);
 		panelHeight = height - 24;
 		left = (width - panelWidth) / 2;
@@ -183,9 +196,7 @@ public class JournalScreen extends Screen {
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-		super.extractBackground(graphics, mouseX, mouseY, delta);
-		graphics.fill(left - 1, top - 1, left + panelWidth + 1, top + panelHeight + 1, EDGE);
-		graphics.fill(left, top, left + panelWidth, top + panelHeight, PANEL);
+		FieldTrees.panel(parent, graphics, width, height, left, top, panelWidth, panelHeight, HEADER, FOOTER);
 		graphics.text(font, title, left + (panelWidth - font.width(title)) / 2, top + 3, TITLE, false);
 	}
 

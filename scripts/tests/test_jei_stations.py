@@ -41,6 +41,40 @@ class StationRecipes(unittest.TestCase):
         types = {g['type'] for g in catalog['machines']}
         self.assertTrue({'enrichment', 'fuel_fabrication'} <= types)
 
+    def test_new_builds_precede_saved_machine_pages(self):
+        catalog = json.loads((stations.RES / 'assets/jugcraft/recipe_view.json').read_text(encoding='utf-8'))
+        retired = catalog['retired_stations']
+        self.assertEqual('Energized Smelter', retired['jugcraft:electric_furnace'])
+        self.assertIn('Infuser', retired['jugcraft:circuit_assembler'])
+        self.assertIn('Pulverizer', retired['jugcraft:crusher'])
+        self.assertEqual([group['block'] for group in catalog['machines'][:3]],
+                         ['jugcraft:metallurgic_infuser', 'jugcraft:enrichment_chamber', 'jugcraft:juganism_crusher'])
+        groups = {}
+        for name in ('machines', 'fluid_machines'):
+            legacy = [group['block'] in retired for group in catalog[name]]
+            self.assertEqual(legacy, sorted(legacy), name)
+            groups.update({group['type']: group for group in catalog[name]})
+        self.assertEqual('jugcraft:jimta_assembly_table', groups['circuit_assembly']['block'])
+        # A direct Crusher swap changes several industrial dust outputs. The Pulverizer covers these.
+        # Preserve the ingredients, returned products and tools while allowing different costs and times.
+        def terms(row):
+            return {key: value for key, value in row.items() if key not in ('ticks', 'energy_per_tick', 'required_features')}
+        for old, current in {
+            'crushing': ('juganism_crushing', 'pulverizing'),
+            'chemical_infuser': ('bulk_chemical_infuser',),
+            'chemical_oxidizer': ('bulk_chemical_oxidizer',),
+            'acid_concentrator': ('brine_concentrator',),
+            'biogas_cleaner': ('gas_cleaning_rack',),
+            'digestate_separator': ('aluminate_filter_press',),
+            'chloride_dryer': ('alumina_calciner',),
+            'ptfe_sintering_oven': ('alumina_calciner',),
+        }.items():
+            self.assertIn(groups[old]['block'], retired)
+            self.assertTrue(groups[old]['recipes'], old)
+            choices = [terms(row) for route in current for row in groups[route]['recipes']]
+            for row in groups[old]['recipes']:
+                self.assertIn(terms(row), choices, old)
+
     def test_imbuement_retains_pedestal_materials(self):
         row = next(r for r in self.view['nouveau_imbuement_chamber']['recipes'] if r['id'].endswith('imbuement_abjuration_essence'))
         self.assertEqual(len(row['inputs']), 1)
@@ -79,9 +113,21 @@ class StationRecipes(unittest.TestCase):
             'botanical_laputa_upgrade', 'botanical_lens_crafting', 'botanical_resolute_ivy', 'botanical_spell_cloth',
             'packworks_tier_upgrade', 'supps_antique_book', 'supps_bubble_fill', 'supps_confetti_dye',
             'supps_flag_patterns', 'supps_hidden_item', 'supps_rope_arrow_charge')}
+        # EnergyCubeRecipe extends ShapedRecipe and carries components across crafting-table upgrades.
+        # UtilityRecipe registers four in-grid operations with input-dependent outputs.
+        shaped = {'jugcraft:' + x for x in (
+            'tool_assembly', 'overclocker_upgrade', 'teleporter_upgrade', 'miner_upgrade', 'quantum_charger',
+            'pump_upgrade', 'forge_upgrade', 'energy_cube', 'bin_upgrade', 'tank_upgrade', 'empty_parts',
+            'workshop_gear', 'meka_equipment', 'wing_upgrade')}
+        dynamic = {'jugcraft:' + x for x in ('bin_insert', 'bin_extract', 'clear_configuration', 'banner_shield')}
         for path in (stations.RES / 'data/jugcraft/recipe').rglob('*.json'):
-            kind = json.loads(path.read_text(encoding='utf-8'))['type']
-            if kind.startswith('jugcraft:'):
+            data = json.loads(path.read_text(encoding='utf-8'))
+            kind = data['type']
+            if kind in shaped:
+                self.assertTrue(data['pattern'] and data['key'] and data['result']['id'], str(path))
+            elif kind in dynamic:
+                self.assertEqual(set(data) - {'fabric:load_conditions'}, {'type'}, str(path))
+            elif kind.startswith('jugcraft:'):
                 self.assertIn(kind, covered, str(path))
 
 

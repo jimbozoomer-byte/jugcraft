@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " T ",
+    "TDT",
+    "TTT"
+  ],
+  "key": {
+    "T": "jugcraft:tether_root",
+    "D": "jugcraft:grip_down"
+  },
+  "result": {
+    "id": "jugcraft:grip_nest",
+    "count": 1
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "category": "misc",
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "COC",
+    "OSO",
+    "AMA"
+  ],
+  "key": {
+    "C": "#c:circuits/basic",
+    "O": "#c:ingots/osmium",
+    "S": "jugcraft:steel_casing",
+    "M": "jugcraft:metallurgic_infuser",
+    "A": "jugcraft:infused_alloy"
+  },
+  "result": {
+    "id": "jugcraft:circuit_forge",
+    "count": 1
+  }
+}

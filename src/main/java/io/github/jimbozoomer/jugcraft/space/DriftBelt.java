@@ -18,6 +18,9 @@ public final class DriftBelt {
     public static final Block SHINGLES=block("harbor_shell_shingles",stone(MapColor.TERRACOTTA_YELLOW),Block::new);
     public static final Block DECK=block("salvager_walkplate",stone(MapColor.TERRACOTTA_BLUE),Block::new);
     public static final Block BEACON=block("amber_mooring_lamp",stone(MapColor.COLOR_ORANGE).lightLevel(s->14),Block::new);
+    public static final Item DOWN=item("grip_down",Item::new);
+    public static final Block LADDER=block("gripfelt_ladder",BlockBehaviour.Properties.ofFullCopy(Blocks.LADDER)
+            .sound(SoundType.WOOL).strength(.5f),GripfeltLadder::new,GripfeltLadder.Roll::new);
     public static final Item PLATE=item("grazer_molt",Item::new);
     public static final Item ROOT=item("tether_root",p->new Item(p.food(new net.minecraft.world.food.FoodProperties.Builder()
             .nutrition(3).saturationModifier(.4f).build())));

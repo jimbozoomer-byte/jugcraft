@@ -17,7 +17,7 @@ These are shared game-machine roles. This checkpoint does not add corrosion/temp
 
 ## Existing factories and saves
 
-All nine old block/item IDs, models, drops and construction recipes remain registered. The five now-optional specialists (Acid Concentrator, Biogas Cleaner, Digestate Separator, Chloride Dryer, PTFE Sintering Oven) continue their original recipes and retain their old layouts. They are omitted from the main creative machinery list, but remain craftable and documented for existing layouts. Nothing is removed from a world or automatically replaced. Consolidation reduces the types needed in a new factory, not the number of registered compatibility IDs.
+**December 13, 2026 update by OpenAI Codex (GPT-6).** Only the four shared machines above can be crafted now. The Acid Concentrator, Biogas Cleaner, Digestate Separator, Chloride Drying Oven and PTFE Sintering Oven keep their original block and item IDs, models, layouts, drops and processing jobs. Their handbook pages point to the shared machines. Existing factories need no conversion.
 
 The four recommended forms retain their dimensions, part ordering, inventories, upgrade slots, existing tank role names and existing port coordinates. The Oven adds one solution input tank and one lower rear inlet at column 1, row 3, layer 0, connected to the chamber by a modeled pipe. Its old `recovered_water` output remains saved under that role; adding an input does not reinterpret old contents. Item slot positions are unchanged. Running batches still reference the same recipe IDs and input/output-relative indices.
 

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "jugcraft:block/ore_refinery/module_smelting",
+      "y": 270
+    },
+    "facing=north": {
+      "model": "jugcraft:block/ore_refinery/module_smelting",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "jugcraft:block/ore_refinery/module_smelting"
+    },
+    "facing=west": {
+      "model": "jugcraft:block/ore_refinery/module_smelting",
+      "y": 90
+    }
+  }
+}

@@ -32,7 +32,7 @@ Primary specialty and supported player role: combat (a heavy ranged weapon besid
 
 ## Multiplayer and persistence
 - Server-authoritative: rockets are server entities; the launcher's cooldown is per player.
-- The burst hurts players as well as mobs, including the one who fired it if they stand too close. The game's PvP setting still applies.
+- Stay clear of your own burst. It hurts you and nearby mobs. Other players are protected.
 - Rockets in flight are saved like any projectile, with what is left of their fuse (since guns slice 10A; one saved before then gets the full lifetime).
 
 ## Dependencies and assets

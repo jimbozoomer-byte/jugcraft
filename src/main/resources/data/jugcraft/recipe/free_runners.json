@@ -5,20 +5,20 @@
       "feature": "machines"
     }
   ],
-  "type": "minecraft:crafting_shaped",
-  "category": "equipment",
-  "pattern": [
-    "L L",
-    "S S",
-    "R R"
-  ],
+  "type": "jugcraft:workshop_gear",
+  "category": "misc",
   "key": {
-    "L": "minecraft:leather",
-    "S": "#c:plates/steel",
-    "R": "jugcraft:rubber"
+    "A": "jugcraft:infused_alloy",
+    "C": "#c:circuits/basic",
+    "E": "jugcraft:energy_tablet"
   },
+  "pattern": [
+    "C C",
+    "A A",
+    "E E"
+  ],
   "result": {
-    "id": "jugcraft:free_runners",
-    "count": 1
+    "count": 1,
+    "id": "jugcraft:free_runners"
   }
 }

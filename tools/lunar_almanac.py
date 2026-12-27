@@ -8,6 +8,10 @@ LABELS=dict(contents="Contents",resume="Back to page",index_keys="I   /   Conten
     "section.flight":"Flight", "section.station":"Station", "section.moon":"Moon",
     "section.market":"Bellmarket", "section.farm":"Milkglass", "section.gate":"Closed Gate"})
 PAGES={
+"convoy":("Home twice",
+"On the deck of Seven Sails, empty both hands. Crouch and use the lift star. Read the invoice under the canopy or visit the east shuttle.\n\nAt the south ramp, offer 4 Moon Curds or crouch empty-handed for a fight. Free the crew at the far end. Return on the dock star."),
+"relief":("Seven Sails",
+"Follow a Bellmarket chart. At a new court, go 32 blocks east and 16 south. Use the star on the ground with an empty hand. Keep your suit on. Use the deck star to return.\n\nTake 4 Lunar Basalt and 2 Silver Clover. Ask the pilot for work or visit the medic for emergency air."),
 "districts":("The second lift",
 "Look for paired crests by a court. Teal marks Bellmarket, gold marks Milkglass and red warns of the Closed Gate. Solve the song to ride down.\n\nEmpty both hands. Hold %2$s and use the Cantor to descend. Do the same on the colored lift by the archive books. If damaged, look for a glowing split on the south rim. Follow the ladders to the books. Check behind the west pillar for a climb down to the street."),
 "charts":("Find a town",
@@ -42,6 +46,8 @@ PAGES={
 "The red lift returns upstairs. Stay within a few blocks of it to avoid the patrol. Beyond it, Pale Wardens challenge visitors because a signal answered their bells.\n\nStamp your papers at the northwest and northeast desks and the south checkpoint, in any order. All three earn safe passage here. Each traveler needs their own stamps."),
 "reserve":("Collect your dispatch",
 "After inspection, use the ledger in the north hall. Make room for a beacon, a dispatch and an empty reserve fitting. Each visitor can collect once here. Read the letter for the source of the signal.\n\nWear your pack and use the fitting. Its limit rises from 12 to 24 minutes. Carry another charged cylinder to fill the extra bank."),
+"inverted_choir":("The Inverted Choir",
+"Look east of the north hall for an ivory path behind a Rift Spire. Older gates may lack this passage. Climb the west tower for a tuning stone. No fight required.\n\nTo join, sneak and use the rostrum empty-handed. Dodge the sparks. Strike the lowered mask or heal a teammate. Leave the rim to withdraw."),
 "keeper":("Walk the eclipse",
 "From the north hall take either side stair down. Speak to the Keeper after inspection. Stand on the named floor as the bar empties. Follow five signs. A miss costs nothing.\n\nPrefer to walk? Sneak and speak for the same prizes without a timer. Earn doors and tiles each time. The first win here also earns a singing effigy.")
 }
@@ -158,15 +164,14 @@ for material,tip in {
     "tin_ingot":"Tin veins lie between Y -32 and 96. A stone pick works. Raw tin and smelted tin both count.",
     "zinc_ingot":"Find zinc between Y -16 and 80. Mine with a stone pick or better and smelt it. Raw zinc also counts.",
     "nickel_ingot":"Find nickel from Y -64 to 16. Bring an iron pick. Blast the raw nickel into ingots. Both forms count.",
-    "silver_ingot":"Find silver from Y -64 to 32. Bring an iron pick and use a blast furnace. Raw silver also counts.",
+    "osmium_ingot":"Mine pale blue osmium with a stone pick or better. Try Y 12 in new terrain. Raw ore and ingots both count. Smelt the ore for the workshop and circuits.",
     "bauxite":"Look for bauxite between Y 50 and 100. Keep it for the Arc Furnace, which yields a full ingot per block.",
-    "redstone":"Take an iron pick into the deeper caves. Keep the dust for the factory and EVA equipment.",
+    "redstone":"Mine below Y 16 with an iron pick. Set aside seven dust for the workshop, 14 for circuits and one for orbital fuel.",
     "coal":"This coal covers the ship, factory recipes and tested generator fuel. Set aside extra fuel for smelting raw metals, glass and bricks.",
-    "quartz":"Bring three Nether Quartz back with the blaze powder. The Arc Furnace turns quartz into silicon for the circuits.",
     "cobblestone":"Set aside the listed cobblestone for the workshop. Your personal furnace, blast furnace and stone tools use extra.",
     "clay_ball":"Bring 108 clay balls for 27 brick blocks. Loose bricks and whole clay or brick blocks count here too. Firing the entire batch takes 14 extra coal or equivalent furnace fuel.",
     "smooth_stone":"Smelt cobblestone to stone, then smelt the stone again. Reserve three extra smooth stone if making a blast furnace.",
-    "oak_planks":"Any crafting planks count, including larch. The factory uses them for a chest and a piston.",
+    "oak_planks":"Any crafting planks count, including larch. Make a chest and piston, and save two planks for the Heat Generator.",
     "rubber_log":"Bring logs from rubber trees. The Extractor turns them into the rubber needed for the suit and cylinders.",
     "glass":"Smelt sand into clear glass. Keep the blocks whole for Orbital Glass, the helmet and cylinders.",
     "white_wool":"Shear white sheep or craft white wool from string. The suit recipes use white wool.",
@@ -180,27 +185,25 @@ LABELS.update({
     "packing.extra":"Bring a crafting table. Hover for recipes.",
     "packing.stock":"Stock",
     "packing.inputs":"Turn Stock into Bench parts. Hover for steps.",
-    "packing.power":"Add Factory for new machines. Allow 422,400 JE.",
+    "packing.power":"Add Factory for new machines. Allow 419,600 JE.",
 })
 for material,tip in {
     "bauxite":"Use the Arc Furnace for 22 aluminum ingots. Press all 22 into plates.",
     "hull":"Reserve this last ingot for the hull. The plates, circuits and motors on this list are already made.",
-    "iron_ingot":"Keep one for the hull. Send ten to the Steel Foundry, press eight for motors, use two for shafts and alloy two with nickel.",
+    "iron_ingot":"Keep one for the hull. Send ten to the Steel Foundry, press eight for motors and use two for shafts.",
     "coal":"Bake ten in the Coke Oven. Use the coke with ten iron in the Steel Foundry. Press all ten steel ingots. Craft two coal blocks from the other 18 coal.",
-    "copper_ingot":"Draw two into six wires. Use five for circuits. Craft four cables from two copper and one tin.",
-    "tin_ingot":"Use five in basic circuits and one between two copper for cables.",
-    "quartz":"The Arc Furnace yields six silicon from three quartz. Combine five silicon with five copper and five tin for five basic circuits.",
-    "silver_ingot":"In a Circuit Assembler, combine silver, invar and two basic circuits. Save three basic circuits for the bench.",
-    "nickel_ingot":"Alloy with two iron to make three invar. One goes into the advanced circuit.",
+    "copper_ingot":"Draw two ingots into six wires. Craft four cables from two copper and one tin.",
+    "tin_ingot":"Put one tin between two copper to make four cables. Each motor uses one cable.",
+    "osmium_ingot":"Put four osmium in the Metallurgic Infuser with eight redstone in Feed. Collect four Basic Circuits. Run one through again with six more redstone for the Advanced Circuit.",
     "rubber_log":"Run nine logs through the Extractor for nine rubber. Three bottles of latex also work.",
     "glass":"Use eight for Orbital Glass, two for the helmet and one for each empty cylinder.",
     "white_wool":"Set aside five white wool for the EVA pack and leggings.",
     "blaze_powder":"One powder, two coal blocks, redstone and one aluminum plate make fuel for four flights.",
-    "redstone":"Save one dust for fuel.",
+    "redstone":"Feed eight dust for four Basic Circuits, then six to upgrade one to Advanced. Keep one dust for the orbital fuel.",
     "aluminum_plate":"Press 22 aluminum ingots. Set four plates around iron for the first 16 hull blocks.",
     "steel_plate":"Press ten steel ingots. Use two plates to make ribs, then four for each Launch Plating.",
-    "basic_circuit":"Combine copper, tin and silicon. Reserve three circuits after making the advanced one.",
-    "advanced_circuit":"Use a Circuit Assembler with two additional basic circuits, one silver ingot and one invar ingot.",
+    "basic_circuit":"In the Metallurgic Infuser, use one osmium and two redstone per Basic Circuit. Make four and keep three.",
+    "advanced_circuit":"Return one Basic Circuit to the Metallurgic Infuser. Put six redstone dust in Feed to upgrade it.",
     "electric_motor":"For each motor, use four iron plates, three copper wires, one iron shaft and one copper cable.",
     "rubber":"The Extractor accepts rubber logs or latex. Reserve nine rubber for the suit and two cylinders.",
     "coal_block":"Use two coal blocks, one blaze powder, one redstone dust and one aluminum plate for four fuel."
@@ -209,17 +212,18 @@ for material,tip in {
 # Additional cost of one starter workshop. Keep these tips in step with
 # FlightManual.workshop() and the fuelled survival recipe test.
 for material,tip in {
-    "copper_ingot":"Smelt 48 Bronze Blend from 36 copper and 12 tin. Use six copper for cable, three for brass and draw one into wire.",
-    "tin_ingot":"Use 12 for bronze and three for cable. Press the last four into plates for the Circuit Assembler.",
-    "zinc_ingot":"Craft seven Machine Casings with 28 zinc and 28 bronze. Alloy the last zinc with three copper for the Wire Drawer.",
-    "iron_ingot":"Reserve 31 for an anvil, ten for blast furnaces, five for a hopper, six for shears and one for a piston. Use two in the Coke Oven, press two for the foundry and make four steel.",
+    "copper_ingot":"Make 28 Bronze Blend from 21 copper and seven tin. Smelt the blend. Use four copper for cables, three for brass and two for the Heat Generator. Draw the last ingot into wire.",
+    "tin_ingot":"Use seven tin for bronze and two for cables. Make two batches of four copper cables.",
+    "zinc_ingot":"Craft five Machine Casings with 20 zinc and 20 bronze. Alloy the last zinc with three copper for the Wire Drawer.",
+    "iron_ingot":"Use seven for the generator and infuser, 31 for an anvil, ten for blast furnaces, five for a hopper, six for shears and one for a piston. Use two in the Coke Oven, press two for the foundry and make four steel.",
     "nickel_ingot":"Use 16 for four batches of Arc Furnace Casings. Spend four on the controller. Build a hollow three by three cube with the controller centered on the front.",
-    "redstone":"One for the piston, two for the arc controller and one each for the Alloy Smelter, Wire Drawer and Circuit Assembler.",
-    "cobblestone":"Make six furnaces. Borrow one to smelt bronze before crafting machines. Save four cobblestone for a piston.",
+    "osmium_ingot":"Use one osmium for a Heat Generator and one for a Metallurgic Infuser. Place them side by side. A shared face carries power.",
+    "redstone":"Use two for the Metallurgic Infuser, two for the arc controller and one each for the piston, Alloy Smelter and Wire Drawer.",
+    "cobblestone":"Make eight furnaces. Smelt the bronze before crafting machines. Save four cobblestone for a piston.",
     "bricks":"Use six brick blocks for the Coke Oven, five for the Steel Foundry and 16 for arc casings. Process coke and iron together in the foundry. Press four steel plates for the Extractor.",
     "smooth_stone":"Upgrade two furnaces to blast furnaces. Use one in the arc controller and one in the Steel Foundry.",
-    "oak_planks":"Use eight planks for a chest and three for a piston. Make a hopper from the chest. Any suitable planks work.",
-    "coal":"Allow space behind the fronts. Coal Generator 2 wide × 2 high × 3 deep. Press 2 × 3 × 2. Alloy Smelter 3 × 6 × 2. Feed its lower right front corner from the side. Allow 6 coal for bronze, 4 for coke and 12 for the generator."
+    "oak_planks":"Use eight planks for a chest, three for a piston and two for the Heat Generator. Make a hopper from the chest.",
+    "coal":"Allow four coal for bronze, four for coke and 38 for the Heat Generator. Leave room for the Press (2 x 3 x 2) and Alloy Smelter (3 x 6 x 2). Feed the lower right front corner of the smelter from the side."
 }.items():
     LABELS["packing.machine_tip."+material]=tip
 LABELS["packing.result"]="1 ship, 1 pad, 1 suit, 1 spare cylinder and 4 fuel"
@@ -243,6 +247,7 @@ LABELS["section.belt"]="Asteroid Belt"
 PAGES.update({
     "belt":("Land at Drift Harbor","Pack air and return fuel. From the Belt landing, follow the amber lamps to the crab salvager. Buy a chart for the wreck, mine and outlying berths.\n\nFor a free ride home, crouch and use either shell counter with empty hands. Stay for five seconds. Your ship stays here."),
     "freight_meals":("Freight yard kitchen","Follow the Closed Gate freight rails to the striped stall beside the crates. Bring Moon Curd and Rift Saffron. Use the curd on the hot stove.\n\nCarry the warm braid, place it on a table, or sell two to a friendly town porter for one selenite. Craft the stove for your own kitchen."),
+    "grip_hares":("Raise Grip Hares","Look by the windlasses on the east side of the glasshouse. Brush the pale tuft from an adult. It grows back in five minutes. Breed a pair with Tether Roots. Pack your kit in a Grip Nest. Sneak and use it on solid ground to let the kit out.\n\nUse a Gripfelt Ladder on a hanging length to lower the next rung."),
     "drift_farms":("The hanging root racks","Hang a root sling beneath Brine Ice or Ice-Seamed Breccia. Pull ripe pink roots by hand. Bake two roots with wheat for a pasty.\n\nUse an empty hand on a loose-shelled adult for two molts. Feed it a root to grow new plates in two minutes. Roots also feed calves and pair ready adults."),
     "mica_beds":("The glasshouse beds","Fly to the glasshouse on the harbor chart. Set beds on brine ice or ice-seamed rock. Plant a Mica Fan. Burrowbees carry spores from ripe fans to bare beds. Roots let a pair breed.\n\nPick full fans by hand. Cook two fans and a tether root on a grazer molt for a griddle. Six fans earn two molts at the quay."),
     "drift_salvage":("Work the haulways","Cross the east bridge for brine ice. The salvager pays two molts for eight ice. Cross west and use the wreck locker empty-handed. Each visitor can claim one tally per wreck.\n\nA tally buys six molts or one fuel. Take an empty cylinder and one molt to the counter for air.")})

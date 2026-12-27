@@ -93,7 +93,7 @@ public final class AlchemyPatternScreen extends AbstractContainerScreen<AlchemyP
         make = key(187,210,119,16,"make",MINT,() -> press(1));
         key(12,211,62,15,"guide",GOLD,() -> {
             if (minecraft.player != null) minecraft.player.closeContainer();
-            minecraft.gui.setScreen(new AlchemyStorageManualScreen());
+            GuideAtlas.show(null,"alchemy");
         });
         addRenderableWidget(new Key(leftPos+78,topPos+211,94,15,Component.translatable("screen.jugcraft.alchemy.gem_controls"),GOLD,() -> {
             if (minecraft.player != null) minecraft.player.closeContainer();

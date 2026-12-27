@@ -6,6 +6,7 @@ import io.github.jimbozoomer.jugcraft.agriculture.TrickOrTreat;
 import io.github.jimbozoomer.jugcraft.client.EncyclopediaClient;
 import io.github.jimbozoomer.jugcraft.client.EncyclopediaInventoryButton;
 import io.github.jimbozoomer.jugcraft.client.EncyclopediaScreen;
+import io.github.jimbozoomer.jugcraft.client.GuideAtlas;
 import io.github.jimbozoomer.jugcraft.compat.jade.ConcordanceDataProvider;
 import io.github.jimbozoomer.jugcraft.concordance.Alchemy;
 import io.github.jimbozoomer.jugcraft.concordance.CircleAnchorBlockEntity;
@@ -151,6 +152,11 @@ public class EncyclopediaClientGameTests implements FabricClientGameTest {
 				server.runCommand("gamerule minecraft:spawn_mobs false");
 				server.runCommand("gamemode survival @a");
 				context.waitTicks(20);
+                context.runOnClient(client -> {
+                    if (client.gui.screen() instanceof io.github.jimbozoomer.jugcraft.client.TownDispatchScreen dispatch)
+                        dispatch.onClose();
+                });
+                context.waitFor(client -> client.gui.screen() == null, WAIT);
 				welcome(server);
 				theKey(context);
 				theInventoryButton(context, server);
@@ -190,26 +196,54 @@ public class EncyclopediaClientGameTests implements FabricClientGameTest {
 		check(!key.isUnbound() && clash.equals("[]"), "The encyclopedia's configured key should be bound and shared with no other key: " + clash);
 
 		context.getInput().pressKey(key);
-		context.waitForScreen(EncyclopediaScreen.class);
+        context.waitForScreen(GuideAtlas.class);
 		context.waitFor(client -> EncyclopediaClient.navigator().received(), WAIT);
 		context.waitTicks(5);
-		String page = context.computeOnClient(client -> ((EncyclopediaScreen) client.gui.screen()).page());
+        String page = context.computeOnClient(client -> ((GuideAtlas)client.gui.screen()).currentTree());
 		EncyclopediaPayload.StepState find = step(context, "find");
 		Jugcraft.LOGGER.info("[encyclopedia-check] opened by its key: page {}, find {}", page, find);
-		check(page.equals("technology_start") && find == EncyclopediaPayload.StepState.NEXT, "A newcomer starts on the unified contents with a technology starter page and First Light next: " + page + " " + find);
+        check(page.equals("start") && find == EncyclopediaPayload.StepState.NEXT, "A newcomer starts on the atlas with First Light next: " + page + " " + find);
 		context.runOnClient(client -> client.gui.toastManager().clear());
                 context.waitTicks(2);
                 context.takeScreenshot("jugcraft_encyclopedia_discover_new");
-        check(context.computeOnClient(client -> ((EncyclopediaScreen) client.gui.screen()).isHome()), "The guide should open on the simple contents spread");
-        context.runOnClient(client -> ((EncyclopediaScreen) client.gui.screen()).pressChapter("discover"));
+        context.runOnClient(client -> {
+            var atlas = (GuideAtlas)client.gui.screen();
+            for (var chapter : EncyclopediaClient.navigator().pages()) {
+                String id = chapter.id();
+                String tree = id.startsWith("route_") ? id.substring(6) : "read/" + id;
+                check(atlas.open(tree, "") && atlas.nodeCount() > 0, "Missing guide tree " + id);
+            }
+            check(atlas.open("read/find_content", "topic0"), "Find content missing");
+        });
+        context.getInput().pressKey(InputConstants.KEY_RETURN);
+        context.waitForScreen(EncyclopediaScreen.class);
+        context.waitTicks(4);
+        var sections = context.computeOnClient(client -> ((EncyclopediaScreen) client.gui.screen()).topics().stream()
+                .map(Component::getString).toList());
+        int bells = java.util.stream.IntStream.range(0, sections.size())
+                .filter(i -> sections.get(i).contains("Mother of Bells")).findFirst().orElse(-1);
+        check(bells >= 0, "Vesper should be listed in Find Content " + sections);
+        context.takeScreenshot("jugcraft_find_content");
+        context.getInput().pressKey(InputConstants.KEY_ESCAPE);
+        context.waitForScreen(GuideAtlas.class);
+        context.runOnClient(client -> {
+            var atlas = (GuideAtlas)client.gui.screen();
+            check(atlas.currentTree().equals("read/find_content") && atlas.activate("topic" + bells), "The Vesper node could not open");
+        });
+        context.waitForScreen(EncyclopediaScreen.class);
+        check(context.computeOnClient(client -> ((EncyclopediaScreen)client.gui.screen()).section() == bells), "Wrong Vesper topic");
+        context.waitTicks(5);
+        context.takeScreenshot("jugcraft_find_vesper");
+        context.runOnClient(client -> ((EncyclopediaScreen) client.gui.screen()).showContents());
+        context.waitTicks(3);
+        context.waitForScreen(GuideAtlas.class);
+        context.runOnClient(client -> {
+            var atlas = (GuideAtlas)client.gui.screen();
+            check(atlas.open("read/discover", "") && atlas.activate("topic0"), "First Light is missing");
+        });
+        context.waitForScreen(EncyclopediaScreen.class);
         context.waitTicks(3);
         check(context.computeOnClient(client -> !((EncyclopediaScreen) client.gui.screen()).isHome()), "First steps should open the topic directory");
-		List<String> unlisted = context.computeOnClient(client -> {
-			List<String> shown = ((EncyclopediaScreen) client.gui.screen()).chapters();
-			return EncyclopediaClient.navigator().pages().stream().map(EncyclopediaPayload.Page::id).filter(id -> !shown.contains(id)).toList();
-		});
-		Jugcraft.LOGGER.info("[encyclopedia-check] pages without a chapter on the contents: {}", unlisted);
-		check(unlisted.isEmpty(), "Every page should have a chapter on the contents spread: missing " + unlisted);
 		List<String> topics = context.computeOnClient(client -> ((EncyclopediaScreen) client.gui.screen()).topics().stream().map(Component::getString).toList());
 		String firstStep = context.computeOnClient(client -> EncyclopediaClient.navigator().current().rows().stream()
 				.filter(row -> row.kindOf() == EncyclopediaPayload.Kind.STEP).findFirst().map(row -> row.text().getString()).orElse(""));
@@ -217,10 +251,12 @@ public class EncyclopediaClientGameTests implements FabricClientGameTest {
 		check(!topics.isEmpty() && topics.getFirst().equals(firstStep), "Discover's first topic should be its first step, not a heading alone: " + topics);
         context.takeScreenshot("jugcraft_field_guide_first_steps");
 
-		context.getInput().pressKey(key);
+        context.getInput().pressKey(InputConstants.KEY_ESCAPE);
+        context.waitForScreen(GuideAtlas.class);
+        context.getInput().pressKey(key);
 		context.waitForScreen(null);
 		context.getInput().pressKey(key);
-		context.waitForScreen(EncyclopediaScreen.class);
+        context.waitForScreen(GuideAtlas.class);
 		context.getInput().pressKey(InputConstants.KEY_ESCAPE);
 		context.waitForScreen(null);
 
@@ -275,7 +311,7 @@ public class EncyclopediaClientGameTests implements FabricClientGameTest {
 		});
 		context.getInput().setCursorPos(at[0], at[1]);
 		context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
-		context.waitForScreen(EncyclopediaScreen.class);
+        context.waitForScreen(GuideAtlas.class);
 		context.waitTicks(10);
 		String returned = server.computeOnServer(minecraft -> {
 			ServerPlayer player = first(minecraft);
@@ -287,7 +323,7 @@ public class EncyclopediaClientGameTests implements FabricClientGameTest {
 		});
 		Jugcraft.LOGGER.info("[encyclopedia-check] after the button: {}", returned);
 		check(returned.equals("0 in the grid, 4 in the inventory"), "The button should close the inventory as Esc does: " + returned);
-		check(context.computeOnClient(client -> ((EncyclopediaScreen) client.gui.screen()).back().inventory()), "Opened from the inventory, it goes back there");
+        check(context.computeOnClient(client -> ((GuideAtlas)client.gui.screen()).currentTree().equals("start")), "Inventory opens the overview");
 		context.getInput().pressKey(InputConstants.KEY_ESCAPE);
 		context.waitForScreen(InventoryScreen.class);
 		context.getInput().pressKey(InputConstants.KEY_ESCAPE);
@@ -374,7 +410,9 @@ public class EncyclopediaClientGameTests implements FabricClientGameTest {
 		context.getInput().pressKey(InputConstants.KEY_ESCAPE);
 		context.waitForScreen(EncyclopediaScreen.class);
 		context.getInput().pressKey(InputConstants.KEY_ESCAPE);
-		context.waitForScreen(null);
+        context.waitForScreen(GuideAtlas.class);
+        context.getInput().pressKey(InputConstants.KEY_ESCAPE);
+        context.waitForScreen(null);
 
 		// Ticket A-07's runtime view of two first-loadout pieces only a working or a ritual makes: each in hand, as the
 		// first loadout's record cites them. The wand goes back in hand after.
@@ -422,7 +460,9 @@ public class EncyclopediaClientGameTests implements FabricClientGameTest {
                 context.waitTicks(2);
                 context.takeScreenshot("jugcraft_encyclopedia_inspect");
 		context.getInput().pressKey(InputConstants.KEY_ESCAPE);
-		context.waitForScreen(null);
+        context.waitForScreen(GuideAtlas.class);
+        context.getInput().pressKey(InputConstants.KEY_ESCAPE);
+        context.waitForScreen(null);
 		context.getInput().lookAt(0.0F, 30.0F);
 		context.waitTicks(5);
 	}
@@ -507,7 +547,9 @@ public class EncyclopediaClientGameTests implements FabricClientGameTest {
 			client.resizeGui();
 		});
 		context.getInput().pressKey(InputConstants.KEY_ESCAPE);
-		context.waitForScreen(null);
+        context.waitForScreen(GuideAtlas.class);
+        context.getInput().pressKey(InputConstants.KEY_ESCAPE);
+        context.waitForScreen(null);
 
 		// C-02 (C-P7): set to a dirty Stillroot Poultice, the formula's preview names what fouled its Verdance.
 		boolean dirty = server.computeOnServer(minecraft -> {
@@ -539,7 +581,9 @@ public class EncyclopediaClientGameTests implements FabricClientGameTest {
 		context.waitTicks(5);
 		context.takeScreenshot("jugcraft_encyclopedia_inspect_poultice");
 		context.getInput().pressKey(InputConstants.KEY_ESCAPE);
-		context.waitForScreen(null);
+        context.waitForScreen(GuideAtlas.class);
+        context.getInput().pressKey(InputConstants.KEY_ESCAPE);
+        context.waitForScreen(null);
 		context.getInput().lookAt(0.0F, 30.0F);
 		// The crucible and its fire taken away again (no bottle went in, so nothing drops) and the Assay Glass put back. The
 		// Alembic Arts stay mastered, so the later Expeditions shots carry the codex links that research opens (the Winter
@@ -621,7 +665,9 @@ public class EncyclopediaClientGameTests implements FabricClientGameTest {
 		check(rows.stream().anyMatch(row -> row.contains(standName)) && rows.stream().noneMatch(row -> row.contains("jugcraft.") || row.contains("jugcraft:")),
 				"The crucible's Inspect page should name the Crucible Stand heating it, with no key or id: " + rows);
 		context.getInput().pressKey(InputConstants.KEY_ESCAPE);
-		context.waitForScreen(null);
+        context.waitForScreen(GuideAtlas.class);
+        context.getInput().pressKey(InputConstants.KEY_ESCAPE);
+        context.waitForScreen(null);
 		context.getInput().lookAt(base);
 		context.waitTicks(20);
 		if (FabricLoader.getInstance().isModLoaded("jade")) {
@@ -714,7 +760,9 @@ public class EncyclopediaClientGameTests implements FabricClientGameTest {
 		context.waitTicks(5);
 		context.takeScreenshot("jugcraft_encyclopedia_inspect_readiness");
 		context.getInput().pressKey(InputConstants.KEY_ESCAPE);
-		context.waitForScreen(null);
+        context.waitForScreen(GuideAtlas.class);
+        context.getInput().pressKey(InputConstants.KEY_ESCAPE);
+        context.waitForScreen(null);
 		// The vigil needs light 7 or less above the anchor: walls and a roof make it dark whatever the sky gives at midnight.
 		server.runOnServer(minecraft -> {
 			ServerLevel level = minecraft.overworld();
@@ -885,7 +933,9 @@ public class EncyclopediaClientGameTests implements FabricClientGameTest {
 		context.waitTicks(5);
 		context.takeScreenshot("jugcraft_encyclopedia_inspect_bed");
 		context.getInput().pressKey(InputConstants.KEY_ESCAPE);
-		context.waitForScreen(null);
+        context.waitForScreen(GuideAtlas.class);
+        context.getInput().pressKey(InputConstants.KEY_ESCAPE);
+        context.waitForScreen(null);
 		context.getInput().lookAt(0.0F, 30.0F);
 		server.runOnServer(minecraft -> {
 			ServerLevel level = minecraft.overworld();
@@ -929,7 +979,9 @@ public class EncyclopediaClientGameTests implements FabricClientGameTest {
 		});
 		context.waitTicks(10);
 		context.getInput().pressKey(InputConstants.KEY_ESCAPE);
-		context.waitForScreen(null);
+        context.waitForScreen(GuideAtlas.class);
+        context.getInput().pressKey(InputConstants.KEY_ESCAPE);
+        context.waitForScreen(null);
 		open(context);
 		context.runOnClient(client -> {
 			((EncyclopediaScreen) client.gui.screen()).showPage("expedition");
@@ -975,7 +1027,9 @@ public class EncyclopediaClientGameTests implements FabricClientGameTest {
 		Jugcraft.LOGGER.info("[encyclopedia-check] Backspace from Keys: {}", backTo);
 		check(backTo.equals("expedition"), "Backspace should go back to the page read before: " + backTo);
 		context.getInput().pressKey(InputConstants.KEY_ESCAPE);
-		context.waitForScreen(null);
+        context.waitForScreen(GuideAtlas.class);
+        context.getInput().pressKey(InputConstants.KEY_ESCAPE);
+        context.waitForScreen(null);
 	}
 
 	/** Scrolls the open encyclopedia's body so the row showing {@code heading} is at its top: "ok" and where it stands, or what is missing. */
@@ -1056,12 +1110,18 @@ public class EncyclopediaClientGameTests implements FabricClientGameTest {
 	}
 
 	/** Opens the encyclopedia with its key and waits for the answer to that opening. */
-	private static void open(ClientGameTestContext context) {
-		context.getInput().pressKey(EncyclopediaClient.key());
-		context.waitForScreen(EncyclopediaScreen.class);
-		answered(context);
-		context.waitTicks(15);
-	}
+    private static void open(ClientGameTestContext context) {
+        context.getInput().pressKey(EncyclopediaClient.key());
+        context.waitForScreen(GuideAtlas.class);
+        answered(context);
+        context.waitTicks(15);
+        context.runOnClient(client -> {
+            var atlas = (GuideAtlas)client.gui.screen();
+            if (!atlas.currentTree().equals("read/inspect")) check(atlas.open("read/discover", ""), "No First Light tree");
+            check(atlas.activate("topic0"), "Missing initial topic on " + atlas.currentTree());
+        });
+        context.waitForScreen(EncyclopediaScreen.class);
+    }
 
 	/**
 	 * Waits for the server's answer to the client's latest request, not the pages it already holds (a page that was

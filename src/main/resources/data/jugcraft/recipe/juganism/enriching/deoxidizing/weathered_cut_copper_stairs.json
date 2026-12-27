@@ -1,0 +1,15 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:enriching",
+  "ingredient": "minecraft:oxidized_cut_copper_stairs",
+  "result": {
+    "count": 1,
+    "id": "minecraft:weathered_cut_copper_stairs"
+  },
+  "time": 200
+}

@@ -16,6 +16,6 @@ public final class AlchemyStorageClient {
         AlchemyPatternScreen.registerKey();
         GemAbilitiesScreen.register();
         AlchemyFeedbackClient.register();
-        AlchemyStorage.openManual=()->Minecraft.getInstance().gui.setScreen(new AlchemyStorageManualScreen());
+        AlchemyStorage.openManual=()->GuideAtlas.show(null,"alchemy");
     }
 }

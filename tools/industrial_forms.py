@@ -273,7 +273,7 @@ FORMS = {
         ],
         # This change's bill (open for review): a Chemical Infuser enlarged with two Steel Tanks, steel plates, steel
         # fluid pipe and a basic circuit.
-        "recipe": (["TIT", "PFP", "PCP"], {"T": f"{MOD}:steel_tank", "I": f"{MOD}:chemical_infuser", "P": "#c:plates/steel",
+        "recipe": (["TIT", "PFP", "PCP"], {"T": f"{MOD}:steel_tank", "I": [f"{MOD}:juganism_chemical_infuser", f"{MOD}:chemical_infuser"], "P": "#c:plates/steel",
                                            "F": f"{MOD}:steel_fluid_pipe", "C": f"{MOD}:basic_circuit"}),
         "features": ["machines"],
     },
@@ -327,7 +327,7 @@ FORMS = {
         ],
         # This change's bill (open for review): a Chemical Oxidizer enlarged with two Steel Tanks, steel plates, an
         # electric motor and a basic circuit.
-        "recipe": (["TOT", "PMP", "PCP"], {"T": f"{MOD}:steel_tank", "O": f"{MOD}:chemical_oxidizer", "P": "#c:plates/steel",
+        "recipe": (["TOT", "PMP", "PCP"], {"T": f"{MOD}:steel_tank", "O": [f"{MOD}:juganism_chemical_oxidizer", f"{MOD}:chemical_oxidizer"], "P": "#c:plates/steel",
                                            "M": f"{MOD}:electric_motor", "C": f"{MOD}:basic_circuit"}),
         "features": ["machines"],
     },
@@ -553,7 +553,7 @@ FORMS = {
         ],
         # This change's bill (open for review): a Gas Burning Generator enlarged with two Steel Tanks, steel plates, a
         # steel gear and a basic circuit.
-        "recipe": (["TBT", "PGP", "PCP"], {"T": f"{MOD}:steel_tank", "B": f"{MOD}:gas_burning_generator", "P": "#c:plates/steel",
+        "recipe": (["TBT", "PGP", "PCP"], {"T": f"{MOD}:steel_tank", "B": [f"{MOD}:juganism_gas_burning_generator", f"{MOD}:gas_burning_generator"], "P": "#c:plates/steel",
                                            "G": f"{MOD}:steel_gear", "C": f"{MOD}:basic_circuit"}),
         "features": ["machines"],
     },
@@ -577,7 +577,7 @@ FORMS = {
         ],
         # This change's bill (open for review): a Bio Generator enlarged with two Steel Tanks, steel plates, a steel gear
         # and a basic circuit.
-        "recipe": (["TBT", "PGP", "PCP"], {"T": f"{MOD}:steel_tank", "B": f"{MOD}:bio_generator", "P": "#c:plates/steel",
+        "recipe": (["TBT", "PGP", "PCP"], {"T": f"{MOD}:steel_tank", "B": [f"{MOD}:juganism_bio_generator", f"{MOD}:bio_generator"], "P": "#c:plates/steel",
                                            "G": f"{MOD}:steel_gear", "C": f"{MOD}:basic_circuit"}),
         "features": ["machines"],
     },
@@ -632,7 +632,7 @@ HANDBOOK = {
         "sends 128 JE/t out of the socket on the terminal cabinet at the back: a bucket lasts 50 seconds. Its coupling "
         "and intake fan spin up as it starts.",
         "It makes only as much as its store has room for, so no fuel is wasted when nothing draws its power, and its "
-        "screen says when the fuel tank is empty or the store is full. It also burns methane from the Chemical Infuser: "
+        "screen says when the fuel tank is empty or the store is full. It also burns methane from the Bulk Chemical Infuser: "
         "448 JE a millibucket at 256 JE/t, a bucket lasting 87.5 seconds.",
     ],
     "chemical_infuser": [
@@ -657,7 +657,7 @@ HANDBOOK = {
         "crown and pipe water into the inlet low at the back left. With a bucket of water they ferment into 375 mB of "
         "bioethanol at the broth outlet low at the front (half again what the Chemical Reactor gets from the same crops), "
         "and 250 mB of carbon dioxide at the flange high at the back, in five seconds at 96 JE/t.",
-        "The carbon dioxide feeds the Chemical Infuser's methane. Collecting it is optional: when its tank is full the "
+        "The carbon dioxide feeds the Bulk Chemical Infuser's methane. Collecting it is optional: when its tank is full the "
         "rest is vented and fermentation goes on.",
     ],
     "chemical_oxidizer": [
@@ -667,7 +667,7 @@ HANDBOOK = {
         "Drop sulfur dust into the hopper on top at the back and pipe oxygen into the capped inlet low on the right. "
         "Each dust burns with 250 mB of oxygen into 250 mB of sulfur dioxide in five seconds, which leaves at the "
         "collar on top of the hood. It draws 96 JE/t through the socket low on the left side at the back.",
-        "Coal or charcoal burns the same way into 250 mB of carbon dioxide, the Chemical Infuser's feed for methane. "
+        "Coal or charcoal burns the same way into 250 mB of carbon dioxide, the Bulk Chemical Infuser's feed for methane. "
         "Its screen says what it is waiting for, and upgrade cards fit its terminal.",
     ],
 }
@@ -701,7 +701,7 @@ HANDBOOK["bulk_chemical_reactor"] = [
     "ammonia give four ammonium nitrate at the chute. It is a strong nitrogen fertilizer, and it packs grenades and "
     "high-explosive rockets in place of guncotton.",
     "Eight washed nickel ores in the hatch, a bucket of hydrochloric acid and 250 mB of chlorine leave one ruthenium "
-    "powder in twenty seconds: the metal of the Chemical Infuser's faster methanation bed.",
+    "powder in twenty seconds: the metal of the Bulk Chemical Infuser's faster methanation bed.",
 ]
 
 HANDBOOK["anaerobic_digester"] = [
@@ -712,7 +712,7 @@ HANDBOOK["anaerobic_digester"] = [
     "Feed it organic waste at the auger: crops, rotten flesh, poisonous potatoes, kelp, pumpkins or seeds. Pipe water "
     "into the inlet low on the left. Sixteen items and a bucket of water digest over twenty seconds into 1,000 mB of raw "
     "biogas (60% methane, 40% carbon dioxide) at the header flange high on the right, and two bone meal at the chute.",
-    "Biogas upgrades into pure methane in the Chemical Infuser with its Nickel Catalyst Bed: 250 mB of biogas and 400 "
+    "Biogas upgrades into pure methane in the Bulk Chemical Infuser with its Nickel Catalyst Bed: 250 mB of biogas and 400 "
     "mB of hydrogen give 250 mB of methane and 400 mB of water.",
 ]
 
@@ -734,7 +734,7 @@ HANDBOOK["gas_cleanup_rack"] = [
     "Pipe raw syngas into the inlet low on its left side. 500 mB of it is cleaned and divided into 250 mB of carbon "
     "monoxide (the tower at the back on the right) and 250 mB of hydrogen (the tower at the back on the left) in five "
     "seconds at 128 JE/t.",
-    "Carbon monoxide becomes methane in the Chemical Infuser with its Nickel Catalyst Bed: 100 mB of it and 300 mB of "
+    "Carbon monoxide becomes methane in the Bulk Chemical Infuser with its Nickel Catalyst Bed: 100 mB of it and 300 mB of "
     "hydrogen give 100 mB of methane and 200 mB of water.",
 ]
 
@@ -774,9 +774,9 @@ HANDBOOK["bulk_electrolytic_separator"] = [
 
 HANDBOOK["bulk_chemical_oxidizer"] = [
     "Four wide, four deep and six tall: the Chemical Oxidizer's reaction throat, collector hood and feed hopper twice as "
-    "large, built from a Chemical Oxidizer, two Steel Tanks, steel plates, an electric motor and a basic circuit. Every "
+    "large, built from either Chemical Oxidizer, two Steel Tanks, steel plates, an electric motor and a basic circuit. Every "
     "block it fills must be free when it is placed.",
-    "It burns everything the Oxidizer does, sulfur into sulfur dioxide and coal into carbon dioxide, but four batches "
+    "It burns sulfur into sulfur dioxide or coal into carbon dioxide with oxygen. It runs four batches "
     "at once from 16,000 mB tanks, at 80% of the draw a batch.",
     "Feed goes in at the hopper's mouth on top at the back; oxygen comes in low on its right side, at the front; the gas "
     "leaves at the collar on top at the front. Power comes in at the junction box low on its left side. Upgrade cards "
@@ -784,36 +784,33 @@ HANDBOOK["bulk_chemical_oxidizer"] = [
 ]
 
 HANDBOOK["bulk_chemical_infuser"] = [
-    "Four wide, six deep and six tall: the Chemical Infuser's chamber, inlets, bed drawer and cooling jacket twice as "
-    "large, built from a Chemical Infuser, two Steel Tanks, steel plates, steel fluid pipe and a basic circuit. Every "
-    "block it fills must be free when it is placed.",
-    "It runs everything the Infuser does, hydrogen chloride, ethylene dichloride, methanation over a nickel bed and "
-    "contact conversion over a vanadium bed, but four batches at once from 16,000 mB tanks, at 80% of the draw a batch. "
-    "Its catalyst bed goes in the same socket on its screen and serves every batch.",
+    "Leave a space four wide, six deep and six tall. Upgrade a Chemical Infuser (JUGANISM) with two Steel Tanks, "
+    "steel plates, steel fluid pipe and a basic circuit. An older Chemical Infuser also fits the grid.",
+    "Use the reusable bed socket for catalyst recipes. Choose nickel for methane, vanadium for contact conversion "
+    "or cobalt for synthetic crude. One bed serves all four lanes. Each lane draws 80% of base power. The tanks "
+    "hold 16,000 mB each.",
     "Hydrogen (or oxygen for contact conversion) comes in on its left shoulder, the other gas on its right; the "
     "product leaves high at the back and the water low at the back. Power comes in at the junction box low on its right "
     "side, near the back. Upgrade cards fit its terminal.",
 ]
 
 HANDBOOK["large_gas_burning_generator"] = [
-    "Five wide, six deep and five tall: the Gas Burning Generator's engine-generator train enlarged on its skid, built "
-    "from a Gas Burning Generator, two Steel Tanks, steel plates, a steel gear and a basic circuit. Every block it fills "
-    "must be free when it is placed.",
-    "It burns the same gases four times as fast: hydrogen at 128 JE a millibucket and 512 JE/t, methane an eighth better "
+    "Leave a space five wide, six deep and five tall. Upgrade a Gas Burner (JUGANISM) or a saved Gas Burning "
+    "Generator with two Steel Tanks, steel plates, a steel gear and a basic circuit.",
+    "Choose hydrogen at 128 JE per millibucket and 512 JE/t, or methane "
     "at 504 JE a millibucket and 1,024 JE/t. Pipe either into the capped inlet low on its right side, near the front; "
     "the power leaves at the socket on the back of the terminal cabinet.",
-    "Its 8,000 mB tank holds four buckets. It makes only as much as its store has room for, and its intake fan and "
+    "Its 8,000 mB tank holds eight buckets. It makes only as much as its store has room for, and its intake fan and "
     "coupling turn while it runs. The Combined Cycle Power Plant still gets more from methane.",
 ]
 
 HANDBOOK["large_bio_generator"] = [
-    "Five wide, six deep and five tall: the Bio Generator's engine-generator enlarged on its skid, built from a Bio "
-    "Generator, two Steel Tanks, steel plates, a steel gear and a basic circuit. Every block it fills must be free when "
-    "it is placed.",
-    "It burns the same fuels a quarter better and four times as fast: bioethanol at 240 JE a millibucket and 384 JE/t, "
+    "Leave a space five wide, six deep and five tall. Upgrade a Bio Generator (JUGANISM) or a saved Bio Generator "
+    "with two Steel Tanks, steel plates, a steel gear and a basic circuit.",
+    "Choose bioethanol at 240 JE per millibucket and 384 JE/t, or biogas and clean "
     "biogas at 335 JE a millibucket and 256 JE/t. Pipe either into the liquid inlet low on its right side, behind the "
     "middle; the power leaves at the socket on the terminal box low on its left side.",
-    "Its 8,000 mB tank holds four buckets. It makes only as much as its store has room for, and its coupling and "
+    "Its 8,000 mB tank holds eight buckets. It makes only as much as its store has room for, and its coupling and "
     "radiator fan turn while it runs.",
 ]
 
@@ -2774,18 +2771,20 @@ def write_all(write, assets, data, lang, condition, self_drop):
                               "elements": model_writer.scaled_elements(item_elements)})
         out.item(form, f"{MOD}:item/{form}")
         write(data / "loot_table" / "blocks" / f"{form}.json", self_drop(form))
+        # Existing specialists still run their jobs and drop themselves when mined.
+        if form in machine_consolidation.LEGACY or form in juganism.REPLACED_FORMS:
+            continue
         pattern, key = info["recipe"]
         write(data / "recipe" / f"{form}.json", {
             "fabric:load_conditions": [c for f in info["features"] for c in condition(f)],
             "type": "minecraft:crafting_shaped", "category": "misc", "pattern": pattern, "key": key,
             "result": {"id": f"{MOD}:{form}", "count": 1}})
-    for name, info in FORMS.items():
         if "alternate_recipe" in info and info["alternate_recipe"] != info["recipe"]:
             pattern, key = info["alternate_recipe"]
-            write(data / "recipe" / f"expanded_{name}.json", {
+            write(data / "recipe" / f"expanded_{form}.json", {
                 "fabric:load_conditions": condition("machines"), "type": "minecraft:crafting_shaped",
                 "category": "misc", "pattern": pattern, "key": key,
-                "result": {"id": f"{MOD}:{name}", "count": 1}})
+                "result": {"id": f"{MOD}:{form}", "count": 1}})
     machine_consolidation.write_labels(lang, FORMS)
     import starter_chemistry
     starter_chemistry.write_extras(write, assets, data, lang, condition)
@@ -2943,12 +2942,16 @@ ITEM_EXTRAS.update(fluorochemistry_models.ITEM_EXTRAS)
 
 # Owner-requested consolidation: retain IDs/recipes and extend shared capabilities.
 import machine_consolidation
+import juganism
 machine_consolidation.apply(FORMS, HANDBOOK)
 
 # Shared IDs keep main's footprint, slots, port positions and tank roles. The expansion
 # adds recipes and explicitly aliased tanks rather than replacing existing factories.
 import machine_expansion_compat
 machine_expansion_compat.apply(_RELEASED, FORMS, FORM_RECIPES, HANDBOOK, MODELS, ROTORS, ITEM_EXTRAS)
+for previous, replacement in juganism.REPLACED_FORMS.items():
+    HANDBOOK[previous].insert(0, f"Existing units still work. For new builds use the {replacement}.")
+
 
 # Owner package 1 extends the shared oven without moving any saved ports or slots.
 import ceramics
@@ -3046,10 +3049,11 @@ BULK_VARIANTS = {
 for bulk, small in BULK_VARIANTS.items():
     FORMS[bulk]['capabilities'] = list(FORMS[small]['capabilities'])
     FORMS[bulk]['aliases'] = list(FORMS[small].get('aliases', []))
-    HANDBOOK[bulk].append('Supports the same current recipes as the ' + small.replace('_', ' ').title() +
+    source = ('original ' if small in juganism.REPLACED_FORMS else '') + small.replace('_', ' ').title()
+    HANDBOOK[bulk].append('Supports the same current recipes as the ' + source +
                          '. Use the recipe picker and lock to switch jobs; empty incompatible stored fluids first.')
 
-HANDBOOK['large_bio_generator'].append('Also accepts Clean Biogas from the Biogas Cleaner at 335 JE/mB and 256 JE/t, keeping the smaller generator compatible.')
+HANDBOOK['large_bio_generator'].append('Also accepts Clean Biogas from the Gas Scrubber at 335 JE/mB and 256 JE/t, keeping the smaller generator compatible.')
 
 # Pharmacy batch 2 uses the existing shared controller, menus, ports and fixed recipe/tool semantics.
 import pharmacy_factory

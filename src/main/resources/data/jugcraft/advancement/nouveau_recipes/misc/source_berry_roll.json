@@ -28,5 +28,11 @@
     "recipes": [
       "jugcraft:nouveau/source_berry_roll"
     ]
-  }
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "concordance"
+    }
+  ]
 }

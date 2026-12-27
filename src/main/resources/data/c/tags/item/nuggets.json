@@ -19,6 +19,9 @@
     "#c:nuggets/ferrochromium",
     "#c:nuggets/stainless_steel",
     "#c:nuggets/aluminum_magnesium",
-    "#c:nuggets/neptunium"
+    "#c:nuggets/neptunium",
+    "#c:nuggets/osmium",
+    "#c:nuggets/refined_glowstone",
+    "#c:nuggets/refined_obsidian"
   ]
 }

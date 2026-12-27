@@ -44,7 +44,17 @@ public final class QuestReview implements FabricClientGameTest {
     static void open(ClientGameTestContext c){
         c.runOnClient(mc->EncyclopediaClient.open(mc,EncyclopediaScreen.Back.GAME));
         c.waitFor(mc->EncyclopediaClient.navigator().received());
-        c.runOnClient(mc->((EncyclopediaScreen)mc.gui.screen()).showContents());
+        chart(c,"start");
+    }
+    static void chart(ClientGameTestContext c,String id) {
+        c.waitFor(mc -> mc.gui.screen() instanceof GuideAtlas a && a.currentTree().equals(id) && a.nodeCount()>0,120);
+    }
+    static void node(ClientGameTestContext c,String id) {
+        c.runOnClient(mc -> {
+            if (!(mc.gui.screen() instanceof GuideAtlas a) || !a.activate(id))
+                throw new AssertionError("Missing guide node " + id + " on " + mc.gui.screen());
+        });
+        c.waitTicks(4);
     }
     static void step(ClientGameTestContext c,String id) {
         c.waitFor(mc->mc.gui.screen() instanceof EncyclopediaRoutesScreen route && id.equals(route.selectedStep()),100);
@@ -57,12 +67,16 @@ public final class QuestReview implements FabricClientGameTest {
             session.getConnection().waitForChunksRender();
             var server=session.getServer();
             server.runCommand("advancement grant @p only jugcraft:long_night/houses theatre");
-            open(c);await(c,"Quests");shot(c,"home");
-            press(c,"Quests");press(c,"Bronze Age ·");
+            open(c);shot(c,"home");
+            node(c,"quests");chart(c,"quests_workshop");shot(c,"tree");
+            node(c,"bronze");await(c,"Bronze Age ·");
             await(c,"Find   Bronze");shot(c,"bronze");
             press(c,"Read guide");back(c);await(c,"Find   Bronze");
-            press(c,"Magic");shot(c,"magic");
-            press(c,"Hollow","Frost");press(c,"The four houses");press(c,"The Four Houses ·");
+            back(c);chart(c,"quests_workshop");
+            c.runOnClient(mc->((GuideAtlas)mc.gui.screen()).open("quests_magic",""));
+            chart(c,"quests_magic");shot(c,"magic");
+            c.runOnClient(mc->((GuideAtlas)mc.gui.screen()).open("quests_hollow",""));
+            chart(c,"quests_hollow");node(c,"long_night/houses");await(c,"The Four Houses ·");
             await(c,"Done   Glass Sugar Rose");press(c,"Pin quest");await(c,"Unpin");shot(c,"houses");
             press(c,"Read guide");c.waitFor(mc->mc.gui.screen() instanceof BlackpineAtlasScreen);back(c);
             server.runCommand("advancement grant @p only jugcraft:long_night/houses");
@@ -75,24 +89,21 @@ public final class QuestReview implements FabricClientGameTest {
             server.runCommand("advancement revoke @p only jugcraft:long_night/houses theatre");
             await(c,"Find   Glass Sugar Rose");press(c,"Find   Glass Sugar Rose");back(c);
             await(c,"Unpin");back(c);back(c);
-            open(c);press(c,"Quests");await(c,"Unpin");await(c,"Find   Glass Sugar Rose");
+            open(c);node(c,"quests");chart(c,"quests_hollow");node(c,"long_night/houses");await(c,"Unpin");await(c,"Find   Glass Sugar Rose");
             press(c,"Unpin");await(c,"Pin quest");back(c);back(c);
             open(c);
-            c.runOnClient(mc->{
-                var route=new EncyclopediaRoutesScreen(mc.gui.screen());
-                mc.gui.setScreen(route);
-                route.showMap(0);
-            });
-            press(c,"Steel Foundry");press(c,"Trace");shot(c,"trace_steel");
+            c.runOnClient(mc->((GuideAtlas)mc.gui.screen()).open("technology","steel_foundry"));
+            chart(c,"technology");node(c,"steel_foundry");step(c,"steel_foundry");shot(c,"trace_steel");
             press(c,"Iron Plate ·");step(c,"iron_plate");shot(c,"trace_iron");
             c.getInput().pressKey(com.mojang.blaze3d.platform.InputConstants.KEY_BACKSPACE);
             step(c,"steel_foundry");
             c.getInput().pressKey(com.mojang.blaze3d.platform.InputConstants.KEY_RIGHT);
             step(c,"iron_plate");
-            press(c,"Full map");step(c,"iron_plate");press(c,"Plan supplies");back(c);step(c,"iron_plate");
-            c.runOnClient(mc->((EncyclopediaRoutesScreen)mc.gui.screen()).showMap(1));
-            press(c,"Transmutation without casting");step(c,"assayers_scale");
-            press(c,"Trace");shot(c,"trace_magic");back(c);back(c);
+            press(c,"Full map");chart(c,"technology");node(c,"iron_plate");step(c,"iron_plate");
+            press(c,"Plan supplies");back(c);step(c,"iron_plate");back(c);
+            c.runOnClient(mc->((GuideAtlas)mc.gui.screen()).open("magic","assayers_scale"));
+            chart(c,"magic");node(c,"assayers_scale");step(c,"assayers_scale");
+            shot(c,"trace_magic");back(c);chart(c,"magic");back(c);
         }
     }
 }

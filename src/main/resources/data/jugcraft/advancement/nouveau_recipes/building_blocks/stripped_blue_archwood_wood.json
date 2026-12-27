@@ -28,5 +28,11 @@
     "recipes": [
       "jugcraft:nouveau/stripped_blue_archwood_wood"
     ]
-  }
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "concordance"
+    }
+  ]
 }

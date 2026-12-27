@@ -1,0 +1,27 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "category": "misc",
+  "type": "jugcraft:empty_parts",
+  "pattern": [
+    "UAU",
+    "LXR",
+    "ANA"
+  ],
+  "key": {
+    "A": "jugcraft:atomic_alloy",
+    "L": "jugcraft:purification_chamber",
+    "N": "jugcraft:ore_refinery_casing",
+    "R": "jugcraft:energized_smelter",
+    "U": "#c:circuits/ultimate",
+    "X": "jugcraft:enrichment_chamber"
+  },
+  "result": {
+    "id": "jugcraft:ore_refinery_module_enrichment",
+    "count": 1
+  }
+}

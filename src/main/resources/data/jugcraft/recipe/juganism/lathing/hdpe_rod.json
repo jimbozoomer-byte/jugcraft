@@ -1,0 +1,16 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:juganism_lathing",
+  "ingredient": "jugcraft:hdpe_pellets",
+  "input_count": 4,
+  "result": {
+    "id": "jugcraft:hdpe_rod",
+    "count": 1
+  },
+  "time": 200
+}

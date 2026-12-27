@@ -21,12 +21,14 @@ public enum Warhead {
 	}
 
 	public void detonate(ServerLevel level, Vec3 center, @Nullable Entity direct, @Nullable Entity owner) {
+		// The thrower can leave in flight. The projectile still carries the player attribution.
+		Entity source = owner != null || PlayerCombat.responsible(direct) == null ? owner : direct;
 		switch (this) {
 			case FRAG -> Blast.detonate(level, center, direct, owner);
-			case FLASHBANG -> Flash.detonate(level, center, owner);
-			case CHLORINE -> ChemicalCloud.spawn(level, center, ChemicalCloud.Kind.CHLORINE, owner);
-			case SMOKE -> ChemicalCloud.spawn(level, center, ChemicalCloud.Kind.SMOKE, owner);
-			case THERMITE -> ChemicalCloud.spawn(level, ground(level, center), ChemicalCloud.Kind.THERMITE, owner);
+			case FLASHBANG -> Flash.detonate(level, center, source);
+			case CHLORINE -> ChemicalCloud.spawn(level, center, ChemicalCloud.Kind.CHLORINE, source);
+			case SMOKE -> ChemicalCloud.spawn(level, center, ChemicalCloud.Kind.SMOKE, source);
+			case THERMITE -> ChemicalCloud.spawn(level, ground(level, center), ChemicalCloud.Kind.THERMITE, source);
 		}
 	}
 

@@ -6,6 +6,7 @@ import io.github.jimbozoomer.jugcraft.gear.JugcraftGear;
 import io.github.jimbozoomer.jugcraft.gear.JugcraftGrapple;
 import io.github.jimbozoomer.jugcraft.gear.PneumaticGrappleItem;
 import io.github.jimbozoomer.jugcraft.gear.ScubaTankItem;
+import io.github.jimbozoomer.jugcraft.juganism.WorkshopGear;
 import java.util.function.Consumer;
 import net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
@@ -37,7 +38,7 @@ import org.jspecify.annotations.Nullable;
  * The gas cylinder (batch 35, docs/features/gas-storage.md): {@link #CAPACITY} mB of any one gas, kept in the
  * {@code jugcraft:stored_fluid} component. It is a Fabric item fluid storage ({@link #storage}), so machines, tanks and
  * the fluid filter take and give gas through it as they do with buckets. Used on a block it fills from it, or empties
- * into it while sneaking; used in the air it tops up a scuba tank (oxygen) or a grapple (nitrogen) in the other hand.
+ * into it while sneaking; used in the air it tops up a scuba tank (oxygen), jetpack (hydrogen) or grapple (nitrogen) in the other hand.
  */
 public class GasCylinderItem extends Item {
 	public static final int CAPACITY = 8_000;
@@ -163,27 +164,28 @@ public class GasCylinderItem extends Item {
 		return InteractionResult.SUCCESS;
 	}
 
-	/** Used in the air: tops up a scuba tank with oxygen, or a pneumatic grapple with nitrogen, in the other hand. */
+	/** Used in the air: tops up a scuba tank, jetpack or pneumatic grapple, in the other hand. */
 	@Override
 	public InteractionResult use(Level level, Player player, InteractionHand hand) {
 		InteractionHand otherHand = hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
 		ItemStack other = player.getItemInHand(otherHand);
 		boolean scuba = other.is(JugcraftGear.SCUBA_TANK);
+		boolean pack = other.getItem() instanceof WorkshopGear.Pack;
 		boolean grapple = other.is(JugcraftGrapple.PNEUMATIC_GRAPPLE);
 		ItemStack cylinder = player.getItemInHand(hand);
 		StoredFluid stored = contents(cylinder);
-		if (!(scuba || grapple) || stored == null) {
+		if (!(scuba || grapple || pack) || stored == null) {
 			return InteractionResult.PASS;
 		}
-		FluidVariant wanted = FluidVariant.of(scuba ? PetroFluids.OXYGEN.fluid() : PetroFluids.NITROGEN.fluid());
+		FluidVariant wanted = FluidVariant.of((scuba ? PetroFluids.OXYGEN : pack ? PetroFluids.HYDROGEN : PetroFluids.NITROGEN).fluid());
 		if (!stored.variant().equals(wanted)) {
 			return InteractionResult.PASS;
 		}
 		if (!(level instanceof ServerLevel server)) {
 			return InteractionResult.SUCCESS;
 		}
-		int held = scuba ? ScubaTankItem.oxygen(other) : PneumaticGrappleItem.nitrogen(other);
-		int room = (scuba ? ScubaTankItem.CAPACITY : JugcraftGrapple.CAPACITY) - held;
+		int held = scuba ? ScubaTankItem.oxygen(other) : pack ? WorkshopGear.Pack.fuel(other) : PneumaticGrappleItem.nitrogen(other);
+		int room = (scuba ? ScubaTankItem.CAPACITY : pack ? WorkshopGear.Pack.CAPACITY : JugcraftGrapple.CAPACITY) - held;
 		// Whole millibuckets only, so nothing is lost in the rounding.
 		long mb = Math.min(room, stored.amount() / FluidNetworks.DROPLETS_PER_MB);
 		if (mb <= 0) {
@@ -192,6 +194,8 @@ public class GasCylinderItem extends Item {
 		player.setItemInHand(hand, filled(cylinder, wanted, stored.amount() - mb * FluidNetworks.DROPLETS_PER_MB));
 		if (scuba) {
 			ScubaTankItem.setOxygen(other, held + (int) mb);
+		} else if (pack) {
+			WorkshopGear.Pack.fill(other, held + (int) mb);
 		} else {
 			PneumaticGrappleItem.setNitrogen(other, held + (int) mb);
 		}

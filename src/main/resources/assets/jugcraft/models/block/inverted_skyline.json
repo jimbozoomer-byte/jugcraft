@@ -1,0 +1,1587 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "choir_copper": "jugcraft:block/choir_copper",
+    "choir_gable": "jugcraft:block/choir_gable",
+    "choir_gilt": "jugcraft:block/choir_gilt",
+    "choir_glint": "jugcraft:block/choir_glint",
+    "choir_pearl": "jugcraft:block/choir_pearl",
+    "choir_shutter": "jugcraft:block/choir_shutter",
+    "choir_slate": "jugcraft:block/choir_slate",
+    "choir_wine": "jugcraft:block/choir_wine",
+    "particle": "jugcraft:block/choir_gilt"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        2,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#choir_slate",
+          "uv": [
+            1,
+            14,
+            15,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#choir_slate",
+          "uv": [
+            1,
+            14,
+            15,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#choir_slate",
+          "uv": [
+            1,
+            14,
+            15,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#choir_slate",
+          "uv": [
+            1,
+            14,
+            15,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#choir_copper",
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ]
+        },
+        "down": {
+          "texture": "#choir_slate",
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        2,
+        2
+      ],
+      "to": [
+        14,
+        3,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#choir_gilt",
+          "uv": [
+            2,
+            13,
+            14,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#choir_gilt",
+          "uv": [
+            2,
+            13,
+            14,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#choir_gilt",
+          "uv": [
+            2,
+            13,
+            14,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#choir_gilt",
+          "uv": [
+            2,
+            13,
+            14,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#choir_pearl",
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#choir_gilt",
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ]
+        }
+      },
+      "light_emission": 4
+    },
+    {
+      "from": [
+        0.9,
+        1.9,
+        7
+      ],
+      "to": [
+        3,
+        13,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#choir_copper",
+          "uv": [
+            13,
+            3,
+            15,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#choir_copper",
+          "uv": [
+            1,
+            3,
+            3,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#choir_copper",
+          "uv": [
+            7,
+            3,
+            9,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#choir_copper",
+          "uv": [
+            7,
+            3,
+            9,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#choir_copper",
+          "uv": [
+            1,
+            7,
+            3,
+            9
+          ]
+        },
+        "down": {
+          "texture": "#choir_copper",
+          "uv": [
+            1,
+            7,
+            3,
+            9
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0.75,
+        11,
+        6.75
+      ],
+      "to": [
+        3.25,
+        12.1,
+        9.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#choir_gilt",
+          "uv": [
+            12.75,
+            4,
+            15.25,
+            5
+          ]
+        },
+        "south": {
+          "texture": "#choir_gilt",
+          "uv": [
+            0.75,
+            4,
+            3.25,
+            5
+          ]
+        },
+        "west": {
+          "texture": "#choir_gilt",
+          "uv": [
+            6.75,
+            4,
+            9.25,
+            5
+          ]
+        },
+        "east": {
+          "texture": "#choir_gilt",
+          "uv": [
+            6.75,
+            4,
+            9.25,
+            5
+          ]
+        },
+        "up": {
+          "texture": "#choir_gilt",
+          "uv": [
+            0.75,
+            6.75,
+            3.25,
+            9.25
+          ]
+        },
+        "down": {
+          "texture": "#choir_gilt",
+          "uv": [
+            0.75,
+            6.75,
+            3.25,
+            9.25
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        13,
+        1.9,
+        7
+      ],
+      "to": [
+        15.1,
+        13,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#choir_copper",
+          "uv": [
+            1,
+            3,
+            3,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#choir_copper",
+          "uv": [
+            13,
+            3,
+            15,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#choir_copper",
+          "uv": [
+            7,
+            3,
+            9,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#choir_copper",
+          "uv": [
+            7,
+            3,
+            9,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#choir_copper",
+          "uv": [
+            13,
+            7,
+            15,
+            9
+          ]
+        },
+        "down": {
+          "texture": "#choir_copper",
+          "uv": [
+            13,
+            7,
+            15,
+            9
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        12.75,
+        11,
+        6.75
+      ],
+      "to": [
+        15.25,
+        12.1,
+        9.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#choir_gilt",
+          "uv": [
+            0.75,
+            4,
+            3.25,
+            5
+          ]
+        },
+        "south": {
+          "texture": "#choir_gilt",
+          "uv": [
+            12.75,
+            4,
+            15.25,
+            5
+          ]
+        },
+        "west": {
+          "texture": "#choir_gilt",
+          "uv": [
+            6.75,
+            4,
+            9.25,
+            5
+          ]
+        },
+        "east": {
+          "texture": "#choir_gilt",
+          "uv": [
+            6.75,
+            4,
+            9.25,
+            5
+          ]
+        },
+        "up": {
+          "texture": "#choir_gilt",
+          "uv": [
+            12.75,
+            6.75,
+            15.25,
+            9.25
+          ]
+        },
+        "down": {
+          "texture": "#choir_gilt",
+          "uv": [
+            12.75,
+            6.75,
+            15.25,
+            9.25
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        13,
+        5
+      ],
+      "to": [
+        15,
+        14,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#choir_gilt",
+          "uv": [
+            1,
+            2,
+            15,
+            3
+          ]
+        },
+        "south": {
+          "texture": "#choir_gilt",
+          "uv": [
+            1,
+            2,
+            15,
+            3
+          ]
+        },
+        "west": {
+          "texture": "#choir_gilt",
+          "uv": [
+            5,
+            2,
+            12,
+            3
+          ]
+        },
+        "east": {
+          "texture": "#choir_gilt",
+          "uv": [
+            4,
+            2,
+            11,
+            3
+          ]
+        },
+        "up": {
+          "texture": "#choir_gilt",
+          "uv": [
+            1,
+            5,
+            15,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#choir_gilt",
+          "uv": [
+            1,
+            4,
+            15,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        14,
+        6
+      ],
+      "to": [
+        14,
+        15,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#choir_slate",
+          "uv": [
+            2,
+            1,
+            14,
+            2
+          ]
+        },
+        "south": {
+          "texture": "#choir_slate",
+          "uv": [
+            2,
+            1,
+            14,
+            2
+          ]
+        },
+        "west": {
+          "texture": "#choir_slate",
+          "uv": [
+            6,
+            1,
+            11,
+            2
+          ]
+        },
+        "east": {
+          "texture": "#choir_slate",
+          "uv": [
+            5,
+            1,
+            10,
+            2
+          ]
+        },
+        "up": {
+          "texture": "#choir_pearl",
+          "uv": [
+            2,
+            6,
+            14,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#choir_slate",
+          "uv": [
+            2,
+            5,
+            14,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3.5,
+        12,
+        8.5
+      ],
+      "to": [
+        4.5,
+        13,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#choir_gilt",
+          "uv": [
+            11.5,
+            3,
+            12.5,
+            4
+          ]
+        },
+        "south": {
+          "texture": "#choir_gilt",
+          "uv": [
+            3.5,
+            3,
+            4.5,
+            4
+          ]
+        },
+        "west": {
+          "texture": "#choir_gilt",
+          "uv": [
+            8.5,
+            3,
+            9.5,
+            4
+          ]
+        },
+        "east": {
+          "texture": "#choir_gilt",
+          "uv": [
+            6.5,
+            3,
+            7.5,
+            4
+          ]
+        },
+        "up": {
+          "texture": "#choir_gilt",
+          "uv": [
+            3.5,
+            8.5,
+            4.5,
+            9.5
+          ]
+        },
+        "down": {
+          "texture": "#choir_gilt",
+          "uv": [
+            3.5,
+            6.5,
+            4.5,
+            7.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2.5,
+        9,
+        7.5
+      ],
+      "to": [
+        5.5,
+        12,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#choir_shutter",
+          "uv": [
+            10.5,
+            4,
+            13.5,
+            7
+          ]
+        },
+        "south": {
+          "texture": "#choir_shutter",
+          "uv": [
+            2.5,
+            4,
+            5.5,
+            7
+          ]
+        },
+        "west": {
+          "texture": "#choir_shutter",
+          "uv": [
+            7.5,
+            4,
+            10.5,
+            7
+          ]
+        },
+        "east": {
+          "texture": "#choir_shutter",
+          "uv": [
+            5.5,
+            4,
+            8.5,
+            7
+          ]
+        },
+        "up": {
+          "texture": "#choir_shutter",
+          "uv": [
+            2.5,
+            7.5,
+            5.5,
+            10.5
+          ]
+        },
+        "down": {
+          "texture": "#choir_shutter",
+          "uv": [
+            2.5,
+            5.5,
+            5.5,
+            8.5
+          ]
+        }
+      },
+      "light_emission": 6
+    },
+    {
+      "from": [
+        2,
+        8,
+        6.9
+      ],
+      "to": [
+        6,
+        9,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#choir_copper",
+          "uv": [
+            10,
+            7,
+            14,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#choir_copper",
+          "uv": [
+            2,
+            7,
+            6,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#choir_copper",
+          "uv": [
+            7,
+            7,
+            11,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#choir_copper",
+          "uv": [
+            5,
+            7,
+            9,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#choir_copper",
+          "uv": [
+            2,
+            7,
+            6,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#choir_copper",
+          "uv": [
+            2,
+            5,
+            6,
+            9
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        7,
+        7
+      ],
+      "to": [
+        5,
+        8,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#choir_copper",
+          "uv": [
+            11,
+            8,
+            13,
+            9
+          ]
+        },
+        "south": {
+          "texture": "#choir_copper",
+          "uv": [
+            3,
+            8,
+            5,
+            9
+          ]
+        },
+        "west": {
+          "texture": "#choir_copper",
+          "uv": [
+            7,
+            8,
+            11,
+            9
+          ]
+        },
+        "east": {
+          "texture": "#choir_copper",
+          "uv": [
+            5,
+            8,
+            9,
+            9
+          ]
+        },
+        "up": {
+          "texture": "#choir_copper",
+          "uv": [
+            3,
+            7,
+            5,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#choir_copper",
+          "uv": [
+            3,
+            5,
+            5,
+            9
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3.5,
+        6,
+        8.5
+      ],
+      "to": [
+        4.5,
+        7,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#choir_glint",
+          "uv": [
+            11.5,
+            9,
+            12.5,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#choir_glint",
+          "uv": [
+            3.5,
+            9,
+            4.5,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#choir_glint",
+          "uv": [
+            8.5,
+            9,
+            9.5,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#choir_glint",
+          "uv": [
+            6.5,
+            9,
+            7.5,
+            10
+          ]
+        },
+        "up": {
+          "texture": "#choir_glint",
+          "uv": [
+            3.5,
+            8.5,
+            4.5,
+            9.5
+          ]
+        },
+        "down": {
+          "texture": "#choir_glint",
+          "uv": [
+            3.5,
+            6.5,
+            4.5,
+            7.5
+          ]
+        }
+      },
+      "light_emission": 12
+    },
+    {
+      "from": [
+        7.5,
+        10,
+        5.5
+      ],
+      "to": [
+        8.5,
+        13,
+        6.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#choir_gilt",
+          "uv": [
+            7.5,
+            3,
+            8.5,
+            6
+          ]
+        },
+        "south": {
+          "texture": "#choir_gilt",
+          "uv": [
+            7.5,
+            3,
+            8.5,
+            6
+          ]
+        },
+        "west": {
+          "texture": "#choir_gilt",
+          "uv": [
+            5.5,
+            3,
+            6.5,
+            6
+          ]
+        },
+        "east": {
+          "texture": "#choir_gilt",
+          "uv": [
+            9.5,
+            3,
+            10.5,
+            6
+          ]
+        },
+        "up": {
+          "texture": "#choir_gilt",
+          "uv": [
+            7.5,
+            5.5,
+            8.5,
+            6.5
+          ]
+        },
+        "down": {
+          "texture": "#choir_gilt",
+          "uv": [
+            7.5,
+            9.5,
+            8.5,
+            10.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.5,
+        7,
+        4.5
+      ],
+      "to": [
+        9.5,
+        10,
+        7.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#choir_gable",
+          "uv": [
+            6.5,
+            6,
+            9.5,
+            9
+          ]
+        },
+        "south": {
+          "texture": "#choir_gable",
+          "uv": [
+            6.5,
+            6,
+            9.5,
+            9
+          ]
+        },
+        "west": {
+          "texture": "#choir_gable",
+          "uv": [
+            4.5,
+            6,
+            7.5,
+            9
+          ]
+        },
+        "east": {
+          "texture": "#choir_gable",
+          "uv": [
+            8.5,
+            6,
+            11.5,
+            9
+          ]
+        },
+        "up": {
+          "texture": "#choir_gable",
+          "uv": [
+            6.5,
+            4.5,
+            9.5,
+            7.5
+          ]
+        },
+        "down": {
+          "texture": "#choir_gable",
+          "uv": [
+            6.5,
+            8.5,
+            9.5,
+            11.5
+          ]
+        }
+      },
+      "light_emission": 6
+    },
+    {
+      "from": [
+        6,
+        6,
+        4
+      ],
+      "to": [
+        10,
+        7,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#choir_gilt",
+          "uv": [
+            6,
+            9,
+            10,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#choir_gilt",
+          "uv": [
+            6,
+            9,
+            10,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#choir_gilt",
+          "uv": [
+            4,
+            9,
+            8,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#choir_gilt",
+          "uv": [
+            8,
+            9,
+            12,
+            10
+          ]
+        },
+        "up": {
+          "texture": "#choir_gilt",
+          "uv": [
+            6,
+            4,
+            10,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#choir_gilt",
+          "uv": [
+            6,
+            8,
+            10,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        5,
+        4
+      ],
+      "to": [
+        9,
+        6,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#choir_gilt",
+          "uv": [
+            7,
+            10,
+            9,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#choir_gilt",
+          "uv": [
+            7,
+            10,
+            9,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#choir_gilt",
+          "uv": [
+            4,
+            10,
+            8,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#choir_gilt",
+          "uv": [
+            8,
+            10,
+            12,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#choir_gilt",
+          "uv": [
+            7,
+            4,
+            9,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#choir_gilt",
+          "uv": [
+            7,
+            8,
+            9,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.5,
+        4,
+        5.5
+      ],
+      "to": [
+        8.5,
+        5,
+        6.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#choir_glint",
+          "uv": [
+            7.5,
+            11,
+            8.5,
+            12
+          ]
+        },
+        "south": {
+          "texture": "#choir_glint",
+          "uv": [
+            7.5,
+            11,
+            8.5,
+            12
+          ]
+        },
+        "west": {
+          "texture": "#choir_glint",
+          "uv": [
+            5.5,
+            11,
+            6.5,
+            12
+          ]
+        },
+        "east": {
+          "texture": "#choir_glint",
+          "uv": [
+            9.5,
+            11,
+            10.5,
+            12
+          ]
+        },
+        "up": {
+          "texture": "#choir_glint",
+          "uv": [
+            7.5,
+            5.5,
+            8.5,
+            6.5
+          ]
+        },
+        "down": {
+          "texture": "#choir_glint",
+          "uv": [
+            7.5,
+            9.5,
+            8.5,
+            10.5
+          ]
+        }
+      },
+      "light_emission": 12
+    },
+    {
+      "from": [
+        11.5,
+        12,
+        8.5
+      ],
+      "to": [
+        12.5,
+        13,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#choir_gilt",
+          "uv": [
+            3.5,
+            3,
+            4.5,
+            4
+          ]
+        },
+        "south": {
+          "texture": "#choir_gilt",
+          "uv": [
+            11.5,
+            3,
+            12.5,
+            4
+          ]
+        },
+        "west": {
+          "texture": "#choir_gilt",
+          "uv": [
+            8.5,
+            3,
+            9.5,
+            4
+          ]
+        },
+        "east": {
+          "texture": "#choir_gilt",
+          "uv": [
+            6.5,
+            3,
+            7.5,
+            4
+          ]
+        },
+        "up": {
+          "texture": "#choir_gilt",
+          "uv": [
+            11.5,
+            8.5,
+            12.5,
+            9.5
+          ]
+        },
+        "down": {
+          "texture": "#choir_gilt",
+          "uv": [
+            11.5,
+            6.5,
+            12.5,
+            7.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        10.5,
+        9,
+        7.5
+      ],
+      "to": [
+        13.5,
+        12,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#choir_shutter",
+          "uv": [
+            2.5,
+            4,
+            5.5,
+            7
+          ]
+        },
+        "south": {
+          "texture": "#choir_shutter",
+          "uv": [
+            10.5,
+            4,
+            13.5,
+            7
+          ]
+        },
+        "west": {
+          "texture": "#choir_shutter",
+          "uv": [
+            7.5,
+            4,
+            10.5,
+            7
+          ]
+        },
+        "east": {
+          "texture": "#choir_shutter",
+          "uv": [
+            5.5,
+            4,
+            8.5,
+            7
+          ]
+        },
+        "up": {
+          "texture": "#choir_shutter",
+          "uv": [
+            10.5,
+            7.5,
+            13.5,
+            10.5
+          ]
+        },
+        "down": {
+          "texture": "#choir_shutter",
+          "uv": [
+            10.5,
+            5.5,
+            13.5,
+            8.5
+          ]
+        }
+      },
+      "light_emission": 6
+    },
+    {
+      "from": [
+        10,
+        8,
+        6.9
+      ],
+      "to": [
+        14,
+        9,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#choir_wine",
+          "uv": [
+            2,
+            7,
+            6,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#choir_wine",
+          "uv": [
+            10,
+            7,
+            14,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#choir_wine",
+          "uv": [
+            7,
+            7,
+            11,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#choir_wine",
+          "uv": [
+            5,
+            7,
+            9,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#choir_wine",
+          "uv": [
+            10,
+            7,
+            14,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#choir_wine",
+          "uv": [
+            10,
+            5,
+            14,
+            9
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        11,
+        7,
+        7
+      ],
+      "to": [
+        13,
+        8,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#choir_wine",
+          "uv": [
+            3,
+            8,
+            5,
+            9
+          ]
+        },
+        "south": {
+          "texture": "#choir_wine",
+          "uv": [
+            11,
+            8,
+            13,
+            9
+          ]
+        },
+        "west": {
+          "texture": "#choir_wine",
+          "uv": [
+            7,
+            8,
+            11,
+            9
+          ]
+        },
+        "east": {
+          "texture": "#choir_wine",
+          "uv": [
+            5,
+            8,
+            9,
+            9
+          ]
+        },
+        "up": {
+          "texture": "#choir_wine",
+          "uv": [
+            11,
+            7,
+            13,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#choir_wine",
+          "uv": [
+            11,
+            5,
+            13,
+            9
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        11.5,
+        6,
+        8.5
+      ],
+      "to": [
+        12.5,
+        7,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#choir_glint",
+          "uv": [
+            3.5,
+            9,
+            4.5,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#choir_glint",
+          "uv": [
+            11.5,
+            9,
+            12.5,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#choir_glint",
+          "uv": [
+            8.5,
+            9,
+            9.5,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#choir_glint",
+          "uv": [
+            6.5,
+            9,
+            7.5,
+            10
+          ]
+        },
+        "up": {
+          "texture": "#choir_glint",
+          "uv": [
+            11.5,
+            8.5,
+            12.5,
+            9.5
+          ]
+        },
+        "down": {
+          "texture": "#choir_glint",
+          "uv": [
+            11.5,
+            6.5,
+            12.5,
+            7.5
+          ]
+        }
+      },
+      "light_emission": 12
+    }
+  ]
+}

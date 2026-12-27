@@ -1,0 +1,15 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:juganism_crushing",
+  "ingredient": "minecraft:breeze_rod",
+  "result": {
+    "count": 6,
+    "id": "minecraft:wind_charge"
+  },
+  "time": 200
+}

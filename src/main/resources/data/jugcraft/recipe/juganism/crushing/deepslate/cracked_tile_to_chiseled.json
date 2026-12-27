@@ -1,0 +1,15 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:juganism_crushing",
+  "ingredient": "minecraft:cracked_deepslate_tiles",
+  "result": {
+    "count": 1,
+    "id": "minecraft:chiseled_deepslate"
+  },
+  "time": 200
+}

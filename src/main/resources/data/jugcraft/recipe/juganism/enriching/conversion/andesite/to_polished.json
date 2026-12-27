@@ -1,0 +1,15 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:enriching",
+  "ingredient": "minecraft:andesite",
+  "result": {
+    "count": 1,
+    "id": "minecraft:polished_andesite"
+  },
+  "time": 200
+}

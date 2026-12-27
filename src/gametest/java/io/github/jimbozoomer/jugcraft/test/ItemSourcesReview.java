@@ -21,7 +21,7 @@ public final class ItemSourcesReview implements FabricClientGameTest {
             session.getConnection().waitForChunksRender();
             session.getServer().runCommand("recipe give @p minecraft:ladder");
             open(c);
-            await(c,"Find items");shot(c,"directory");press(c,"Find items");
+            chart(c,"start");shot(c,"directory");node(c,"items");
             search(c,"raw tin");await(c,"Raw Tin");shot(c,"seam");
             press(c,"Factory");press(c,"Done");await(c,"Raw Tin");
             search(c,"waning crescent");await(c,"Aurora Pines Specimen");shot(c,"moon");

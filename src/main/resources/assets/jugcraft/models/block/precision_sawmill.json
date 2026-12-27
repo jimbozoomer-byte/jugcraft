@@ -1,0 +1,55 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#sides",
+    "down": "jugcraft:block/juganism/precision_sawmill/bottom",
+    "up": "jugcraft:block/juganism/precision_sawmill/top",
+    "north": "#front",
+    "east": "jugcraft:block/juganism/precision_sawmill/left",
+    "south": "jugcraft:block/juganism/precision_sawmill/back",
+    "west": "jugcraft:block/juganism/precision_sawmill/right",
+    "sides": "jugcraft:block/juganism/precision_sawmill/right",
+    "front": "jugcraft:block/juganism/precision_sawmill/front"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#down",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#up",
+          "cullface": "up",
+          "rotation": 180
+        },
+        "north": {
+          "texture": "#north",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#south",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#west",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#east",
+          "cullface": "east"
+        }
+      }
+    }
+  ]
+}

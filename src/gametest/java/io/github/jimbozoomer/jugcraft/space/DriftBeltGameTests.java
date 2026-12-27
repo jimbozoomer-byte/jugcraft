@@ -5,7 +5,9 @@ import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntitySpawnReason;
@@ -34,6 +36,97 @@ public final class DriftBeltGameTests {
                     && !HarborPassage.publicCounter(belt,c.offset(-12,1,-5)),"Only the pair of harbor desks sell passage");
         }
         h.succeed();
+    }
+
+    private static void visit(ServerPlayer p,ServerLevel w,BlockPos at){
+        w.getChunkAt(at); // Mock connections do not tick player view tickets.
+        p.teleportTo(w,at.getX()+.5,at.getY(),at.getZ()+.5,Set.of(),0,0,true);
+        p.hasChangedDimension();
+    }
+    private static void passage(ServerPlayer p){
+        p.level().getServer().getCommands().performPrefixedCommand(p.createCommandSourceStack(),"jugcraft passage");
+    }
+
+    @GameTest(maxTicks=140) public void strandedCrewReturnsWithoutMovingTheShip(GameTestHelper h){
+        var home=h.getLevel();
+        var orbit=home.getServer().getLevel(Spaceflight.ORBIT);
+        if(orbit==null){h.succeed();return;}
+        var pilot=TestPlayers.survivor(h);
+        var crew=TestPlayers.survivor(h);
+        var dock=h.absolutePos(BlockPos.ZERO).atY(185);
+        var old=home.getBlockState(dock.below());
+        home.setBlockAndUpdate(dock.below(),Spaceflight.PAD.defaultBlockState());
+        HarborPassage.sailed(crew,dock);
+        HarborPassage.sailed(pilot,dock.east(20));
+        var at=new BlockPos(235,152,-170);
+        visit(pilot,orbit,at);
+        visit(crew,orbit,at.north(3));
+        var witness=TestPlayers.survivor(h);
+        visit(witness,orbit,at.east(6));
+        var ship=Spaceflight.LANDER.create(orbit,EntitySpawnReason.EVENT);
+        ship.snapTo(Vec3.atBottomCenterOf(at));
+        ship.hold.setItem(0,new ItemStack(Spaceflight.FUEL,2));
+        ship.hold.setItem(1,new ItemStack(Spaceflight.HULL,13));
+        h.assertTrue(orbit.addFreshEntity(ship),"Spawn the stranded lander");
+        ship.interact(pilot,InteractionHand.MAIN_HAND,Vec3.ZERO);
+        ship.interact(crew,InteractionHand.MAIN_HAND,Vec3.ZERO);
+        h.assertTrue(ship.guest()==crew && !HarborPassage.fromExit(crew),"No ferry while mounted");
+        TestPlayers.leave(pilot);
+        h.assertTrue(ship.isAlive() && crew.getVehicle()==ship,"The second rider keeps the ship present");
+        crew.stopRiding();
+        h.assertTrue(at.equals(FlightReading.last(crew)),"Dismount saved the crew member's exit");
+        crew.snapTo(Vec3.atBottomCenterOf(at.north(3)));
+        crew.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Spaceflight.WINDOW,3));
+        passage(crew);
+        h.runAfterDelay(90,()->{
+            h.assertTrue(crew.level()==orbit,"Five seconds are required");
+            passage(crew);
+        });
+        h.runAfterDelay(107,()->{
+            try{
+                h.assertTrue(crew.level()==home && crew.blockPosition().equals(dock),
+                        "A repeated command neither restarts the timer nor uses the pilot's dock");
+                h.assertTrue(crew.getInventory().countItem(Spaceflight.WINDOW.asItem())==3,
+                        "The passenger keeps all three windows: "+crew.getMainHandItem());
+                h.assertTrue(witness.level()==orbit && ship.level()==orbit && ship.isAlive(),
+                        "The unbooked witness and ship remain in orbit: "+ship.getRemovalReason());
+                h.assertTrue(ship.fuel()==2 && ship.hold.getItem(1).getCount()==13
+                        && ship.owns(pilot) && !ship.owns(crew),"The hold, fuel and captain stay with the ship");
+            }finally{
+                ship.discard();
+                home.setBlockAndUpdate(dock.below(),old);
+            }
+            h.succeed();
+        });
+    }
+
+    @GameTest(maxTicks=140) public void exitBookingsCannotFollowAnotherWorldOrTraveler(GameTestHelper h){
+        var server=h.getLevel().getServer();
+        var moon=server.getLevel(Spaceflight.MOON);
+        var mars=server.getLevel(Spaceflight.MARS);
+        if(moon==null || mars==null){h.succeed();return;}
+        var a=TestPlayers.survivor(h);
+        var b=TestPlayers.survivor(h);
+        var at=new BlockPos(233,183,222);
+        visit(a,moon,at);
+        visit(b,moon,at);
+        FlightReading.left(a,moon,at);
+        h.assertTrue(!HarborPassage.fromExit(b),"No boarding on another traveler's exit");
+        a.snapTo(Vec3.atBottomCenterOf(at.above(6)));
+        h.assertTrue(!HarborPassage.fromExit(a),"Range includes height");
+        a.snapTo(Vec3.atBottomCenterOf(at));
+        h.assertTrue(HarborPassage.fromExit(a),"Reserve on the Moon");
+        visit(a,mars,at);
+        FlightReading.left(a,mars,at);
+        visit(b,mars,at);
+        FlightReading.left(b,mars,at);
+        h.assertTrue(HarborPassage.fromExit(b),"Reserve on Mars");
+        b.snapTo(Vec3.atBottomCenterOf(at.south(6)));
+        h.runAfterDelay(6,()->b.snapTo(Vec3.atBottomCenterOf(at)));
+        h.runAfterDelay(107,()->{
+            h.assertTrue(a.level()==mars && b.level()==mars,"Changing world or stepping away cancels boarding");
+            h.succeed();
+        });
     }
 
     @GameTest public void oldChartActionsAndBeltBerth(GameTestHelper h) {

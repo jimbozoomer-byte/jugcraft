@@ -82,6 +82,31 @@ final class FlightScreen extends FittedContainerScreen<FlightMenu> {
         };
     }
 
+    private void fuelLine(GuiGraphicsExtractor g) {
+        var plan=menu.fuelPlan();
+        int loaded=plan.loaded(), stored=plan.stored();
+        String text;
+        int color=CYAN;
+        if (loaded==0) {
+            text=stored==0 ? "No fuel • 1 per flight" : "Load fuel from cargo ("+stored+")";
+            color=RED;
+        } else if (plan.oneWay()) {
+            text="No return fuel in hold";
+            color=RED;
+        } else if (plan.reloadForReturn()) {
+            text="Return fuel in cargo ("+stored+")";
+            color=AMBER;
+        } else if (plan.destination()==null) {
+            text=loaded+" loaded • "+stored+" in cargo";
+            color=FAINT;
+        } else if (loaded==1 && stored==0) {
+            text="Last fuel • Going home";
+        } else {
+            text=stored>0 ? (loaded-1)+" left • "+stored+" in cargo" : (loaded-1)+" fuel left after flight";
+        }
+        label(g,font.plainSubstrByWidth(text,162),132,89,color);
+    }
+
     @Override protected void background(GuiGraphicsExtractor g,int mx,int my,float delta) {
         int hover=action(mx-leftPos,my-topPos);
         g.pose().pushMatrix();
@@ -126,7 +151,8 @@ final class FlightScreen extends FittedContainerScreen<FlightMenu> {
         boolean routed=berth!=null && berth.port()==menu.target();
         String line=routed ? berth.label() : card.is(Spaceflight.CARD) && berth==null ? "Blank card • Use on plating"
                 : berth!=null ? "Card for "+berth.port().title+" only" : "Automatic arrival";
-        label(g,font.plainSubstrByWidth(line,162),132,81,routed ? CYAN : FAINT);
+        label(g,font.plainSubstrByWidth(line,162),132,77,routed ? CYAN : FAINT);
+        fuelLine(g);
         if (menu.current()==Port.ORBIT) {
             box(g,8,215,110,19,hover==ANCHOR ? LINE : PANEL);
             center(g,"Place hull below",221,menu.captain() && !menu.busy() ? CYAN : FAINT);

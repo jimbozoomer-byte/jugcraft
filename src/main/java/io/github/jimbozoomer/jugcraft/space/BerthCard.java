@@ -60,7 +60,7 @@ public final class BerthCard extends Item {
                 t.putLong(POS,at.asLong());
             });
             p.sendSystemMessage(Component.literal("Berth recorded • "+new Address(port,at).label()
-                    +". Put this card in the last cargo slot and select "+port.title+"."));
+                    +". Hold it here for a bearing. To fly back, put it in the last cargo slot and select "+port.title+"."));
         }
         return InteractionResult.SUCCESS;
     }

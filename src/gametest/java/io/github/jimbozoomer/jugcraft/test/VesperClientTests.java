@@ -2,6 +2,7 @@ package io.github.jimbozoomer.jugcraft.test;
 
 import io.github.jimbozoomer.jugcraft.agriculture.ShowcaseBlockEntity;
 import io.github.jimbozoomer.jugcraft.client.EncyclopediaScreen;
+import io.github.jimbozoomer.jugcraft.client.GuideAtlas;
 import io.github.jimbozoomer.jugcraft.client.NightChartScreen;
 import io.github.jimbozoomer.jugcraft.styx.StyxState;
 import io.github.jimbozoomer.jugcraft.styx.Styxhexenhammer;
@@ -21,6 +22,10 @@ public final class VesperClientTests implements FabricClientGameTest {
     }
 
     private static void waitForLesson(ClientGameTestContext c) {
+        c.waitForScreen(GuideAtlas.class);
+        c.waitFor(mc -> mc.gui.screen() instanceof GuideAtlas tree
+                && tree.currentTree().equals("read/night_garden") && tree.nodeCount()==4);
+        c.runOnClient(mc -> ((GuideAtlas)mc.gui.screen()).activate("topic0"));
         c.waitForScreen(EncyclopediaScreen.class);
         c.waitFor(mc->mc.gui.screen() instanceof EncyclopediaScreen e
                 && e.page().equals("night_garden") && e.topics().size()==4);

@@ -3,6 +3,7 @@ package io.github.jimbozoomer.jugcraft.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.jimbozoomer.jugcraft.Jugcraft;
 import io.github.jimbozoomer.jugcraft.space.MoonCow;
+import io.github.jimbozoomer.jugcraft.space.ReliefCrew;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
@@ -15,7 +16,10 @@ import net.minecraft.util.Mth;
 final class MoonCowRenderer extends MobRenderer<MoonCow,MoonCowRenderer.State,MoonCowRenderer.Model> {
     private static final Identifier PALE=Jugcraft.id("textures/entity/moon_cow.png");
     private static final Identifier DARK=Jugcraft.id("textures/entity/moon_cow_basalt.png");
-    static void register(){EntityRendererRegistry.register(MoonCow.TYPE,MoonCowRenderer::new);}
+    static void register(){
+        EntityRendererRegistry.register(MoonCow.TYPE,MoonCowRenderer::new);
+        EntityRendererRegistry.register(ReliefCrew.CALF,MoonCowRenderer::new);
+    }
     private MoonCowRenderer(EntityRendererProvider.Context context){super(context,new Model(),.56f);}
     static final class State extends LivingEntityRenderState {boolean dark;}
     @Override public State createRenderState(){return new State();}

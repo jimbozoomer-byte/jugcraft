@@ -1,0 +1,17 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:injecting",
+  "ingredient": "minecraft:copper_block",
+  "result": {
+    "count": 1,
+    "id": "minecraft:exposed_copper"
+  },
+  "time": 200,
+  "infusion": "oxygen",
+  "units": 200
+}

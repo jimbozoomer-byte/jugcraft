@@ -1,0 +1,26 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "category": "misc",
+  "type": "jugcraft:quantum_charger",
+  "pattern": [
+    "ARA",
+    "CXC",
+    "AMA"
+  ],
+  "key": {
+    "A": "jugcraft:atomic_alloy",
+    "R": "jugcraft:elite_quantum_energy_receiver",
+    "C": "#c:circuits/ultimate",
+    "X": "jugcraft:ultimate_energy_cube",
+    "M": "minecraft:diamond"
+  },
+  "result": {
+    "id": "jugcraft:ultimate_quantum_energy_receiver",
+    "count": 1
+  }
+}

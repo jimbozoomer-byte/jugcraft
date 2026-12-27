@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ACA",
+    "O#O",
+    "ACA"
+  ],
+  "key": {
+    "#": "jugcraft:juganism_crusher",
+    "A": "jugcraft:infused_alloy",
+    "C": "#c:circuits/advanced",
+    "O": "#c:ingots/osmium"
+  },
+  "result": {
+    "id": "jugcraft:recycler",
+    "count": 1
+  }
+}

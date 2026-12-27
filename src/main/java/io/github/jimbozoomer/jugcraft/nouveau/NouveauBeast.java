@@ -37,7 +37,7 @@ public class NouveauBeast extends PathfinderMob implements GeoEntity {
     private int attackClock,attackIndex;
     // Transient: unloading/restarting cancels a windup or leap instead of restoring a delayed hit.
     private @Nullable LivingEntity stalkerWindupTarget,stalkerLeapTarget;
-    private int stalkerLeapTicks;
+    private int stalkerLeapTicks, nextPlayerMelee;
     private boolean converted;
     private Vec3 aimed=Vec3.ZERO;
     public NouveauBeast(EntityType<? extends PathfinderMob> t,Level l,String kind){super(t,l);species=kind;installGoals();if(boss())setPersistenceRequired();}
@@ -47,6 +47,13 @@ public class NouveauBeast extends PathfinderMob implements GeoEntity {
     public String species(){return species;}
     public boolean boss(){return "wilden_chimera".equals(species);}
     private boolean stalker(){return "wilden_stalker".equals(species);}
+    private boolean wildSpineAttack(LivingEntity target) {
+        return owner == null && target instanceof Player && (stalker() || species.equals("wilden_guardian"));
+    }
+    // Reserve the attack on launch, then count recovery from the actual hit after projectile flight.
+    void recoverFromSpine(LivingEntity target) {
+        if (wildSpineAttack(target)) nextPlayerMelee = tickCount + 20;
+    }
     public boolean weald(){return species.contains("weald");}
     public boolean mayCommand(ServerPlayer p){return owner!=null&&(owner.equals(p.getUUID())||io.github.jimbozoomer.jugcraft.party.JugcraftParties.sameParty(owner,p.getUUID()))&&Authority.mayChange(p.level(),p,blockPosition());}
     public boolean waddler(){return species.endsWith("waddler");}
@@ -115,6 +122,7 @@ public class NouveauBeast extends PathfinderMob implements GeoEntity {
             Vec3 toward=aimed.subtract(position());if(toward.lengthSqr()>0)setDeltaMovement(toward.normalize().scale(action==3?1.2:.95).add(0,action==3?1:.15,0));
             for(var e:l.getEntitiesOfClass(LivingEntity.class,new net.minecraft.world.phys.AABB(aimed,aimed).inflate(action==3?3:2),e->e!=this&&e.isAlive()).stream().limit(8).toList())ConcordanceEffects.apply(hit,EffectSpec.of(EffectKind.DAMAGE,Intent.HARMFUL,action==3?12:9,0),e);
         }else if(hasLineOfSight(target)&&distanceToSqr(target)<196){
+            recoverFromSpine(target);
             if(species.equals("wilden_guardian")){NouveauSpine.launch(l,this,target.getEyePosition().subtract(getEyePosition()).normalize().scale(.65));return;}
             if(species.equals("wilden_hunter")&&tickCount%240<100&&l.getEntitiesOfClass(net.minecraft.world.entity.animal.wolf.Wolf.class,getBoundingBox().inflate(16),Entity::isAlive).size()<4)NouveauSummons.enemyWolf(l,this,target);
             if(stalker()){
@@ -123,7 +131,7 @@ public class NouveauBeast extends PathfinderMob implements GeoEntity {
                 NouveauSpine.launch(l,this,target.getEyePosition().subtract(getEyePosition()).normalize().scale(.6));
                 return; // Only projectile impact or physical leap contact may deal this attack's damage.
             }
-            boolean applied=ConcordanceEffects.apply(hit,EffectSpec.of(EffectKind.DAMAGE,Intent.HARMFUL,weald()?5:3,0),target).applied();
+            boolean applied=ConcordanceEffects.apply(hit,EffectSpec.of(EffectKind.DAMAGE,Intent.HARMFUL,againstPlayer(target, weald()?5:3),0),target).applied();
             if(applied&&actor!=null){
                 if(species.startsWith("blazing")){target.igniteForSeconds(4);NouveauStatuses.give(target,"blasting",60,0,actor);}
                 if(species.startsWith("cascading")){NouveauStatuses.give(target,"freezing",100,2,actor);target.setTicksFrozen(300);}
@@ -136,12 +144,24 @@ public class NouveauBeast extends PathfinderMob implements GeoEntity {
         if(player.getItemInHand(hand).is(JugNouveau.WAND))return JugNouveau.WAND.interactLivingEntity(player.getItemInHand(hand),player,this,hand);
         if(player instanceof ServerPlayer p&&waddler()&&mayCommand(p)&&player.getItemInHand(hand).is(NouveauCatalog.item("source_gem"))){var walker=NouveauEncounters.TYPES.get(species.replace("waddler","walker")).create(p.level(),EntitySpawnReason.CONVERSION);if(walker==null)return InteractionResult.FAIL;walker.guard(owner,guard==null?blockPosition():guard);walker.snapTo(getX(),getY(),getZ(),getYRot(),getXRot());if(!p.level().noCollision(walker)||!p.level().addFreshEntity(walker))return InteractionResult.FAIL;player.getItemInHand(hand).consume(1,player);discard();return InteractionResult.SUCCESS;}return super.mobInteract(player,hand);
     }
+    private int againstPlayer(LivingEntity target, int amount) {
+        // Wild Weald retaliation and Wilden melee bypass armor. Their rapid contacts
+        // need a lower player hit than a spine, which travels on its own 80-tick cycle.
+        if (owner != null || !(target instanceof Player)) return amount;
+        boolean wilden = species.equals("wilden_hunter") || species.equals("wilden_guardian")
+                || species.equals("wilden_stalker");
+        return weald() || wilden ? Math.min(3, amount) : amount;
+    }
+
     @Override public boolean doHurtTarget(ServerLevel l,Entity target){
         if(waddler()||!JugNouveau.enabled()||!(target instanceof LivingEntity living))return false;
         if(stalkerLeapTicks>0)return false; // The leap owns contact damage until it lands/expires.
+        // MeleeAttackGoal runs independently. A spine ten ticks after a melee hit used to
+        // land at full strength, followed by another full hit just ten ticks later.
+        if (wildSpineAttack(living) && (attackClock >= 60 || tickCount < nextPlayerMelee)) return false;
         var actor=owner==null?null:Authority.present(l,owner);if(owner!=null&&actor==null)return false;
         var cause=Cause.of(owner==null?getUUID():owner,Cause.Origin.CREATURE,"jugcraft:nouveau_"+species,ConcordanceEffects.nextSerial());
-        return ConcordanceEffects.apply(new ConcordanceEffects.Context(l,cause,actor==null?this:actor,new Ledger(new Ledger.Limits(1,4,0)),"melee",position()),EffectSpec.of(EffectKind.DAMAGE,Intent.HARMFUL,(int)getAttributeValue(Attributes.ATTACK_DAMAGE),0),living).applied();
+        return ConcordanceEffects.apply(new ConcordanceEffects.Context(l,cause,actor==null?this:actor,new Ledger(new Ledger.Limits(1,4,0)),"melee",position()),EffectSpec.of(EffectKind.DAMAGE,Intent.HARMFUL,againstPlayer(living, (int)getAttributeValue(Attributes.ATTACK_DAMAGE)),0),living).applied();
     }
     @Override public boolean hurtServer(ServerLevel l,DamageSource source,float amount){
         if(owner!=null&&source.getEntity() instanceof Player p&&!p.getUUID().equals(owner)&&!Authority.mayStrike((ServerPlayer)p,this))return false;

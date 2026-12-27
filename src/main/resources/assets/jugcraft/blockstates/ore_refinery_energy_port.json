@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "jugcraft:block/ore_refinery/energy_port",
+      "y": 270
+    },
+    "facing=north": {
+      "model": "jugcraft:block/ore_refinery/energy_port",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "jugcraft:block/ore_refinery/energy_port"
+    },
+    "facing=west": {
+      "model": "jugcraft:block/ore_refinery/energy_port",
+      "y": 90
+    }
+  }
+}

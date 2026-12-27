@@ -1,5 +1,6 @@
 package io.github.jimbozoomer.jugcraft.client;
 
+import io.github.jimbozoomer.jugcraft.juganism.WorkshopAliases;
 import io.github.jimbozoomer.jugcraft.machine.FactoryNetwork;
 import io.github.jimbozoomer.jugcraft.machine.FactoryRoutes.*;
 import java.util.*;
@@ -27,6 +28,7 @@ final class FactoryBook {
         var list=new ArrayList<Row>();
         for(var j:index.jobs()) {
             var text=new StringBuilder(machine(j.station()).name()).append(' ').append(j.station()).append(' ').append(j.recipe());
+            for (String alias : WorkshopAliases.of(j.station())) text.append(' ').append(alias);
             for(var p:j.in())index(uses,j,p,text);
             for(var p:j.out())index(sources,j,p,text);
             list.add(new Row(j,normalize(text.toString())));
@@ -78,6 +80,22 @@ final class FactoryBook {
                 .filter(r->matches==null || matches.contains(r.job()))
                 .filter(r->{for(var word:words)if(!r.search().contains(word))return false;return true;})
                 .map(Row::job).toList();
+    }
+
+    // A workshop recipe can appear twice, once with a solid feed and once with a pipe.
+    // Make the difference visible even on narrow rows where the second item is clipped.
+    String feedLabel(Job j, boolean quantity) {
+        if (j.in().isEmpty()) return "";
+        Part first = j.in().getFirst();
+        if (j.in().size() == 2 && switch (j.station().getPath()) {
+            case "metallurgic_infuser", "purification_chamber", "chemical_injection_chamber", "osmium_compressor" -> true;
+            default -> false;
+        }) {
+            Part feed = j.in().getLast();
+            return (feed.fluid() ? "Pipe " : "Feed ") + label(feed) + " + " + label(first);
+        }
+        if (quantity) return label(first);
+        return first(first).name() + (j.in().size() > 1 ? " +" + (j.in().size() - 1) : "");
     }
 
     static String amount(Part p,int batches) {

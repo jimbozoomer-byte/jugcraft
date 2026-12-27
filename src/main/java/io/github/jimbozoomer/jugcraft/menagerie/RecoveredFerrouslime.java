@@ -1,9 +1,12 @@
 package io.github.jimbozoomer.jugcraft.menagerie;
 
+import io.github.jimbozoomer.jugcraft.Jugcraft;
 import net.minecraft.network.syncher.*;
 import net.minecraft.server.level.*;
 import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.storage.*;
@@ -11,6 +14,11 @@ import net.minecraft.world.level.storage.*;
 /** Supplied head-count/merge system, bounded to sixteen heads per native slime. */
 public final class RecoveredFerrouslime extends Caverns.Creature implements Enemy {
     private static final EntityDataAccessor<Integer> HEADS=SynchedEntityData.defineId(RecoveredFerrouslime.class,EntityDataSerializers.INT);
+    private static final AttributeModifier MERGED_PLAYER_HIT = new AttributeModifier(
+            Jugcraft.id("ferrouslime_merged_player_hit"), -1, AttributeModifier.Operation.ADD_VALUE);
+    // The charged attack and MeleeAttackGoal have independent clocks. Never hit a player twice
+    // in the same second after a full merge, even if the two attacks are just outside immunity.
+    private int nextPlayerHit;
     private int mergeCooldown=100;
     public RecoveredFerrouslime(EntityType<? extends MenagerieAnimal> type,Level level,Menagerie.Species s){super(type,level,s);}
     @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(HEADS,1);}
@@ -28,6 +36,24 @@ public final class RecoveredFerrouslime extends Caverns.Creature implements Enem
     }
     @Override public SpawnGroupData finalizeSpawn(ServerLevelAccessor level,net.minecraft.world.DifficultyInstance difficulty,EntitySpawnReason reason,SpawnGroupData group){
         var result=super.finalizeSpawn(level,difficulty,reason,group);heads(1+random.nextInt(2));setHealth(getMaxHealth());return result;
+    }
+    @Override public boolean doHurtTarget(ServerLevel level, Entity target) {
+        // Five or more heads reach the 10 damage cap. Only a wild slime hitting a player
+        // uses 9 instead, including when the charged strike invokes the same attack.
+        if (!(target instanceof Player) || owner() != null || heads() < 5) {
+            return super.doHurtTarget(level, target);
+        }
+        if (tickCount < nextPlayerHit) return false;
+        var attack = getAttribute(Attributes.ATTACK_DAMAGE);
+        if (attack.hasModifier(MERGED_PLAYER_HIT.id())) return super.doHurtTarget(level, target);
+        attack.addTransientModifier(MERGED_PLAYER_HIT);
+        try {
+            boolean landed = super.doHurtTarget(level, target);
+            if (landed) nextPlayerHit = tickCount + 20;
+            return landed;
+        } finally {
+            attack.removeModifier(MERGED_PLAYER_HIT.id());
+        }
     }
     @Override protected void customServerAiStep(ServerLevel level){
         super.customServerAiStep(level);if(mergeCooldown>0)mergeCooldown--;

@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jugcraft:wireless_transmission_station",
+          "modifier": {
+            "type": "minecraft:copy_components",
+            "source": "block_entity",
+            "include": [
+              "jugcraft:energy",
+              "minecraft:custom_name",
+              "jugcraft:stored_fluid",
+              "jugcraft:transmission_gas",
+              "jugcraft:transmission_heat",
+              "jugcraft:transmission_rates"
+            ]
+          }
+        }
+      ],
+      "condition": {
+        "type": "minecraft:all_of",
+        "terms": [
+          {
+            "type": "minecraft:survives_explosion"
+          },
+          {
+            "type": "minecraft:match_block",
+            "blocks": "jugcraft:wireless_transmission_station",
+            "state": {
+              "part": "0"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "random_sequence": "jugcraft:blocks/wireless_transmission_station"
+}

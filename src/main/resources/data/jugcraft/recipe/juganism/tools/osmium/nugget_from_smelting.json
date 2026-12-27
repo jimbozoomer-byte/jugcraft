@@ -1,0 +1,28 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": [
+    "jugcraft:osmium_helmet",
+    "jugcraft:osmium_chestplate",
+    "jugcraft:osmium_leggings",
+    "jugcraft:osmium_boots",
+    "jugcraft:osmium_sword",
+    "jugcraft:osmium_pickaxe",
+    "jugcraft:osmium_axe",
+    "jugcraft:osmium_shovel",
+    "jugcraft:osmium_hoe",
+    "jugcraft:osmium_paxel"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:osmium_nugget"
+  }
+}

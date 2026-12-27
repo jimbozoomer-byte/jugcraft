@@ -30,7 +30,7 @@ Four new kinds of arm in bronze and steel. Each fights in the hand like any arm,
   - Francisca: 2 ingots, a stick.
   - Chakram: 3 ingots, leather.
   - Harpoon: 2 ingots, a stick, string.
-- **Existing output consumer:** the player against mobs and, where PvP is on, players; enchanting (the melee enchantments).
+- **Existing output consumer:** the player against mobs; enchanting (the melee enchantments).
 - **Technology connection:** the batch 25 metal tiers; electroplating plates and repairs them, as the other arms.
 - **Magic connection:** none.
 - **Reachable entry path:** bronze or steel ingots and a crafting table; craftable solo and tradeable. No circular unlock.

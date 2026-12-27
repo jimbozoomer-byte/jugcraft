@@ -2,6 +2,9 @@ package io.github.jimbozoomer.jugcraft.client;
 
 import io.github.jimbozoomer.jugcraft.Jugcraft;
 import io.github.jimbozoomer.jugcraft.nuclear.JugcraftNuclear;
+import io.github.jimbozoomer.jugcraft.juganism.MekaEquipment;
+import io.github.jimbozoomer.jugcraft.juganism.WorkshopProtection;
+import net.minecraft.world.entity.EquipmentSlot;
 import io.github.jimbozoomer.jugcraft.nuclear.Radiation;
 import io.github.jimbozoomer.jugcraft.nuclear.RadiationState;
 import java.util.Locale;
@@ -16,8 +19,8 @@ import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 
 /**
- * The dose readout (top-right corner) and the Geiger counter's clicking (client/GeigerSound.java). Both show only while the player holds the
- * counter or wears the suit's hood or coverall (the suit has a dosimeter badge). Everything here only displays what
+ * The Geiger counter and badge show a full meter. Standalone dosimeters show only the cumulative dose.
+ * Only a handheld or fitted Geiger counter clicks. Everything here only displays what
  * the server worked out and synced in {@link JugcraftNuclear#RADIATION}; nothing is decided on the client.
  */
 public final class RadiationHud {
@@ -39,7 +42,9 @@ public final class RadiationHud {
 	}
 
 	static boolean holdingCounter(LocalPlayer player) {
-		return player.getMainHandItem().is(JugcraftNuclear.GEIGER_COUNTER) || player.getOffhandItem().is(JugcraftNuclear.GEIGER_COUNTER);
+		return player.getMainHandItem().is(JugcraftNuclear.GEIGER_COUNTER)
+				|| player.getOffhandItem().is(JugcraftNuclear.GEIGER_COUNTER)
+				|| MekaEquipment.Upgrade.GEIGER.count(player.getItemBySlot(EquipmentSlot.CHEST)) > 0;
 	}
 
 	static boolean shown(LocalPlayer player) {
@@ -84,7 +89,16 @@ public final class RadiationHud {
 	private static void draw(GuiGraphicsExtractor g, DeltaTracker delta) {
 		Minecraft mc = Minecraft.getInstance();
 		LocalPlayer player = mc.player;
-		if (player == null || !shown(player)) {
+		if (player == null) return;
+		if (!shown(player)) {
+			if (WorkshopProtection.doseDisplay(player)) {
+				String label = "DOSE  " + dose(Radiation.state(player).dose());
+				// Reserve the right edge for recipe notifications and active effects.
+				int x = 6;
+				g.fill(x, 6, x + 12 + mc.font.width(label), 25, 0xDE0A1016);
+				g.fill(x, 6, x + 2, 25, 0xFF70EDB7);
+				g.text(mc.font, label, x + 6, 12, 0xFFBEE2EC, false);
+			}
 			return;
 		}
 		RadiationState state = Radiation.state(player);

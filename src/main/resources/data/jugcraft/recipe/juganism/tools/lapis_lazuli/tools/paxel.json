@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:tool_assembly",
+  "category": "equipment",
+  "key": {
+    "A": "jugcraft:lapis_lazuli_axe",
+    "P": "jugcraft:lapis_lazuli_pickaxe",
+    "R": "minecraft:stick",
+    "S": "jugcraft:lapis_lazuli_shovel"
+  },
+  "pattern": [
+    "APS",
+    " R ",
+    " R "
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:lapis_lazuli_paxel"
+  }
+}

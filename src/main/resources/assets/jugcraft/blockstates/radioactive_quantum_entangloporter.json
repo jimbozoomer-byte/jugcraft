@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/radioactive_quantum_entangloporter"
+    },
+    "facing=south": {
+      "model": "jugcraft:block/radioactive_quantum_entangloporter",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "jugcraft:block/radioactive_quantum_entangloporter",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "jugcraft:block/radioactive_quantum_entangloporter",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "jugcraft:block/radioactive_quantum_entangloporter",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "jugcraft:block/radioactive_quantum_entangloporter",
+      "x": 90
+    }
+  }
+}

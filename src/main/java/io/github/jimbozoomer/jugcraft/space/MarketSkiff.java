@@ -34,9 +34,14 @@ public final class MarketSkiff {
             new Order(Bellwater.NACRE,4), new Order(Bellwater.CHOWDER.asItem(),2));
     static List<Order> orders() { return ORDERS; }
 
+    static ChestBoat pilotedBy(ServerPlayer player) {
+        return player.getVehicle() instanceof ChestBoat boat && boat.getType()==TYPE
+                && boat.getFirstPassenger()==player ? boat : null;
+    }
+
     static boolean landCatch(ServerPlayer player, InteractionHand hand) {
-        if (!(player.getVehicle() instanceof ChestBoat boat) || boat.getType()!=TYPE
-                || boat.getFirstPassenger()!=player) return false;
+        var boat=pilotedBy(player);
+        if (boat==null) return false;
         ItemStack sample = player.getItemInHand(hand);
         for (var order:ORDERS) {
             if (!sample.is(order.goods())) continue;

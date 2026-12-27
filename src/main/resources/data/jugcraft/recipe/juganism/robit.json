@@ -1,0 +1,29 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:energy_cube",
+  "category": "misc",
+  "key": {
+    "A": "jugcraft:atomic_alloy",
+    "E": "jugcraft:energy_tablet",
+    "I": "#c:ingots/refined_obsidian",
+    "P": [
+      "jugcraft:personal_barrel",
+      "jugcraft:personal_chest"
+    ],
+    "S": "#c:ingots/steel"
+  },
+  "pattern": [
+    " S ",
+    "EAE",
+    "IPI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:robit"
+  }
+}

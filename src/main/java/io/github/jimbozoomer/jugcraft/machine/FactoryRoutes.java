@@ -1,6 +1,11 @@
 package io.github.jimbozoomer.jugcraft.machine;
 
+import io.github.jimbozoomer.jugcraft.Jugcraft;
 import io.github.jimbozoomer.jugcraft.chemistry.FluidRecipe;
+import io.github.jimbozoomer.jugcraft.juganism.CombiningRecipe;
+import io.github.jimbozoomer.jugcraft.juganism.Infusion;
+import io.github.jimbozoomer.jugcraft.juganism.Juganism.Station;
+import io.github.jimbozoomer.jugcraft.juganism.WorkshopEntity;
 import io.github.jimbozoomer.jugcraft.machine.form.*;
 import io.github.jimbozoomer.jugcraft.workshop.*;
 import java.util.*;
@@ -88,6 +93,35 @@ public final class FactoryRoutes {
         }
     }
 
+    private static Job workshop(Station station, Identifier id, List<Part> in, List<Part> out, int ticks) {
+        return new Job(Jugcraft.id(station.id), id, List.copyOf(in), List.copyOf(out), ticks, station.usage(), 1, 0, 0);
+    }
+
+    private static void workshop(List<Job> rows, Identifier id,
+                                 io.github.jimbozoomer.jugcraft.juganism.WorkshopRecipe r) {
+        var station = r.station();
+        var input = ingredient(r.input(), r.count, Role.ITEM);
+        var out = new ArrayList<Part>();
+        out.add(product(r.output().create(), r.chance));
+        r.secondary.filter(b -> b.enabled() && b.chance() > 0)
+                .ifPresent(b -> out.add(product(b.result().create(), b.chance())));
+        if (r.material == Infusion.NONE) {
+            rows.add(workshop(station, id, List.of(input), out, r.ticks));
+            return;
+        }
+        // Each row pays for the whole batch by one route. Do not charge both dust and gas,
+        // round a stored balance per operation, or suggest a pipe for solid-only osmium.
+        if (!r.material.fuels.isEmpty() && station.acceptsFeed(new ItemStack(r.material.fuels.getFirst().item()))
+                && (r.units % r.material.fuels.getFirst().units() == 0 || r.material == Infusion.OSMIUM)) {
+            var feed = ingredient(r.feedExample(), r.feedCount(), Role.ITEM);
+            rows.add(workshop(station, id, List.of(input, feed), out, r.ticks));
+        }
+        if (r.material != Infusion.OSMIUM) {
+            var gas = fluid(r.material.pipeFluid(), r.units, -1, false);
+            rows.add(workshop(station, id, List.of(input, gas), out, r.ticks));
+        }
+    }
+
     public static List<Job> collect(MinecraftServer server) {
         var multi=new IdentityHashMap<RecipeType<?>,MachineKind>();
         for(var k:MachineKind.values())if(MachineRecipeTypes.multi(k)!=null)multi.put(MachineRecipeTypes.multi(k),k);
@@ -98,7 +132,16 @@ public final class FactoryRoutes {
         for(var holder:server.getRecipeManager().getRecipes()) {
             var id=holder.id().identifier();
             var recipe=holder.value();
-            if(recipe instanceof WorkshopRecipe r) {
+            if (recipe instanceof io.github.jimbozoomer.jugcraft.juganism.WorkshopRecipe r) {
+                workshop(rows, id, r);
+            } else if (recipe instanceof CombiningRecipe r) {
+                var in = new ArrayList<Part>();
+                in.add(ingredient(r.main(), r.count(), Role.ITEM));
+                in.add(ingredient(r.extra().ingredient(), r.extra().count(),
+                        r.station() == Station.STAMPER ? Role.TOOL : Role.ITEM));
+                r.third().ifPresent(p -> in.add(ingredient(p.ingredient(), p.count(), Role.ITEM)));
+                rows.add(workshop(r.station(), id, in, List.of(product(r.result().create(), 1)), r.ticks()));
+            } else if(recipe instanceof WorkshopRecipe r) {
                 var in=new ArrayList<Part>();
                 for(var part:r.parts())in.add(ingredient(part.ingredient(),part.count(),Role.ITEM));
                 if(!r.toolStack().isEmpty())in.add(ingredient(Ingredient.of(r.toolStack().getItem()),1,Role.TOOL));
@@ -135,13 +178,12 @@ public final class FactoryRoutes {
             } else if(recipe instanceof FluidRecipe r) {
                 liquid(rows,id,r,forms);
             } else if(recipe instanceof SmeltingRecipe r) {
-                // Match the electric furnace's ordinary smelting lookup. Avoid guessing dynamic outputs.
-                var first=r.input().items().findFirst();
-                if(first.isEmpty())continue;
-                var stack=r.assemble(new SingleRecipeInput(new ItemStack(first.get().value())));
-                if(!stack.isEmpty())rows.add(new Job(station(MachineKind.ELECTRIC_FURNACE),id,
-                        List.of(ingredient(r.input(),1,Role.ITEM)),List.of(product(stack,1)),
-                        MachineKind.ELECTRIC_FURNACE_TICKS,MachineKind.ELECTRIC_FURNACE.usePerTick,1,0,0));
+                var first = r.input().items().findFirst();
+                if (first.isEmpty() || Station.SMELTER.block == null) continue;
+                var stack = r.assemble(new SingleRecipeInput(new ItemStack(first.get().value())));
+                if (!stack.isEmpty()) rows.add(workshop(Station.SMELTER, id,
+                        List.of(ingredient(r.input(), 1, Role.ITEM)), List.of(product(stack, 1)),
+                        WorkshopEntity.SMELTING_TICKS));
             }
         }
         rows.removeIf(j->j.in().stream().anyMatch(p->p.choices().isEmpty()) || j.out().isEmpty());

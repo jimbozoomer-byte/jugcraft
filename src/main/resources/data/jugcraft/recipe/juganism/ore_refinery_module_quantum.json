@@ -1,0 +1,32 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "lead"
+    }
+  ],
+  "category": "misc",
+  "type": "jugcraft:empty_parts",
+  "pattern": [
+    "UTU",
+    "IQX",
+    "ANA"
+  ],
+  "key": {
+    "A": "jugcraft:atomic_alloy",
+    "I": "jugcraft:qio_importer",
+    "N": "jugcraft:ore_refinery_casing",
+    "Q": "jugcraft:quantum_entangloporter",
+    "T": "jugcraft:teleportation_core",
+    "U": "#c:circuits/ultimate",
+    "X": "jugcraft:qio_exporter"
+  },
+  "result": {
+    "id": "jugcraft:ore_refinery_module_quantum",
+    "count": 1
+  }
+}

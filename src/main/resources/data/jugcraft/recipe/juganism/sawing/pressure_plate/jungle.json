@@ -1,0 +1,22 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:juganism_sawing",
+  "ingredient": "minecraft:jungle_pressure_plate",
+  "result": {
+    "count": 1,
+    "id": "minecraft:jungle_planks"
+  },
+  "time": 200,
+  "secondary": {
+    "result": {
+      "id": "jugcraft:sawdust",
+      "count": 2
+    },
+    "chance": 0.25
+  }
+}

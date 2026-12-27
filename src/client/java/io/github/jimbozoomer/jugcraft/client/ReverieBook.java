@@ -20,6 +20,7 @@ import net.minecraft.world.phys.HitResult;
 /** A read-only illustrated field index. Turning a page never queries a remote player or chunk. */
 public final class ReverieBook extends Screen implements ScreenKit.Fitted {
     private static final int W=308,H=220,INK=0xff221c35,GOLD=0xffffca79,IVORY=0xfffff1d9,MINT=0xffa9ead5;
+    private GuideAtlas atlas;
     private final int marks;
     private final long[] swatches;
     private final int plays,tides,songs;
@@ -64,7 +65,8 @@ public final class ReverieBook extends Screen implements ScreenKit.Fitted {
                     || !player.getMainHandItem().is(DreamStudies.FOLIO)) return InteractionResult.PASS;
             var mc=Minecraft.getInstance();
             if (mc.gui.screen()!=null || mc.hitResult!=null && mc.hitResult.getType()!=HitResult.Type.MISS) return InteractionResult.PASS;
-            mc.gui.setScreen(new ReverieBook(player.getMainHandItem()));
+            var book=new ReverieBook(player.getMainHandItem());
+            SupplementTrees.contextual("reverie",atlas->SupplementTrees.dream(atlas,book));
             return InteractionResult.SUCCESS;
         });
         ItemTooltipCallback.EVENT.register((stack,context,flags,lines)->{
@@ -73,6 +75,27 @@ public final class ReverieBook extends Screen implements ScreenKit.Fitted {
                     Integer.bitCount(ReverieIndex.songs(stack))));
         });
     }
+    void show(GuideAtlas parent,int study) {
+        atlas=parent;
+        page=study;
+        Minecraft.getInstance().gui.setScreen(this);
+    }
+
+    private int discoveries(int study) {
+        return switch(study) {
+            case 0 -> Integer.bitCount(marks & 63);
+            case 1 -> Integer.bitCount((marks >>> 6) & 1023);
+            case 2 -> swatches.length;
+            case 3 -> Integer.bitCount(plays);
+            case 4 -> Integer.bitCount(tides);
+            default -> Integer.bitCount(songs);
+        };
+    }
+
+    private static final int[] TOTALS={6,10,8,ShadowTheatre.PLAYS,TideBasin.CROWN+1,DreamDuet.SONGS.size()};
+    boolean collected(int study) { return discoveries(study)==TOTALS[study]; }
+    String count(int study) { return discoveries(study)+" / "+TOTALS[study]+(study==2?" swatches saved.":" discovered."); }
+    @Override public void onClose() { minecraft.gui.setScreen(atlas); }
     @Override public boolean isPauseScreen() { return false; }
     @Override public ScreenRectangle panelArea() { return new ScreenRectangle(x,y,W,H); }
     private boolean saved(int n) { return page==2?swatches.length>0:(marks&(1<<(n+(page==0?0:6))))!=0; }

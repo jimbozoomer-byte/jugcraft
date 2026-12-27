@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:energy_cube",
+  "category": "misc",
+  "key": {
+    "A": "jugcraft:reinforced_alloy",
+    "E": "jugcraft:energy_tablet",
+    "I": "minecraft:gold_ingot",
+    "P": "jugcraft:advanced_energy_cube"
+  },
+  "pattern": [
+    "AEA",
+    "IPI",
+    "AEA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:elite_energy_cube"
+  }
+}

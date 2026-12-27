@@ -5,20 +5,21 @@
       "feature": "machines"
     }
   ],
-  "type": "minecraft:crafting_shaped",
+  "type": "jugcraft:workshop_gear",
   "category": "equipment",
-  "pattern": [
-    "R R",
-    "PTP",
-    "PPP"
-  ],
   "key": {
-    "R": "jugcraft:rubber",
-    "P": "#c:plates/steel",
-    "T": "jugcraft:fluid_tank"
+    "A": "jugcraft:infused_alloy",
+    "C": "#c:circuits/basic",
+    "S": "#c:ingots/steel",
+    "T": "jugcraft:basic_chemical_tank"
   },
+  "pattern": [
+    " C ",
+    "ATA",
+    "SSS"
+  ],
   "result": {
-    "id": "jugcraft:scuba_tank",
-    "count": 1
+    "count": 1,
+    "id": "jugcraft:scuba_tank"
   }
 }

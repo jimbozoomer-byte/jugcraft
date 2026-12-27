@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "category": "misc",
+  "type": "jugcraft:empty_parts",
+  "pattern": [
+    "GNG",
+    "ACA",
+    "GNG"
+  ],
+  "key": {
+    "A": "jugcraft:atomic_alloy",
+    "C": "jugcraft:ultimate_chemical_tank",
+    "G": "jugcraft:structural_glass",
+    "N": "jugcraft:ore_refinery_casing"
+  },
+  "result": {
+    "id": "jugcraft:ore_refinery_tank_sulfuric_acid",
+    "count": 1
+  }
+}

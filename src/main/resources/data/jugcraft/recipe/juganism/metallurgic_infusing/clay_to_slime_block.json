@@ -1,0 +1,17 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:metallurgic_infusing",
+  "ingredient": "minecraft:clay",
+  "result": {
+    "count": 4,
+    "id": "minecraft:slime_ball"
+  },
+  "time": 200,
+  "infusion": "bio",
+  "units": 40
+}

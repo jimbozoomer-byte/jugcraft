@@ -40,6 +40,8 @@ public final class CraftingChoices {
     public static State state(ResultContainer result) { return STATES.computeIfAbsent(result, ignored -> new State()); }
     public static boolean supported(AbstractContainerMenu menu) {
         return menu instanceof AbstractCraftingMenu
+                || menu instanceof io.github.jimbozoomer.jugcraft.juganism.QioMenu q
+                    && q.kind == io.github.jimbozoomer.jugcraft.juganism.QioBlock.Kind.DASHBOARD
             || menu instanceof io.github.jimbozoomer.jugcraft.jimtafacts.network.DigitalTerminal.Menu
             || menu instanceof io.github.jimbozoomer.jugcraft.nouveau.NouveauStorageTerminal.Menu;
     }

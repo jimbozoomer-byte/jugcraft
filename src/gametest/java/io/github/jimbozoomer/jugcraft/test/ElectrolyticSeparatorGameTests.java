@@ -8,6 +8,7 @@ import io.github.jimbozoomer.jugcraft.energy.EnergyStorage;
 import io.github.jimbozoomer.jugcraft.energy.SimpleEnergyStorage;
 import io.github.jimbozoomer.jugcraft.machine.MachineBlock;
 import io.github.jimbozoomer.jugcraft.machine.MachineKind;
+import io.github.jimbozoomer.jugcraft.machine.MachineUpgrades;
 import io.github.jimbozoomer.jugcraft.machine.form.FormMachineBlockEntity;
 import io.github.jimbozoomer.jugcraft.machine.form.FormPort;
 import io.github.jimbozoomer.jugcraft.machine.form.FormSide;
@@ -313,6 +314,38 @@ public class ElectrolyticSeparatorGameTests {
 	}
 
 	/** A steady supply: tops the store up every tick and counts what the machine took ({@link #used}). */
+	@GameTest(maxTicks = 900)
+	public void efficientWaterCannotPowerItsOwnGeneratorAtAProfit(GameTestHelper helper) {
+		FormMachineBlockEntity machine = place(helper, new BlockPos(2, 1, 2), Direction.NORTH);
+		long[] supplied = supply(helper, machine);
+		machine.container().setItem(machine.form().firstUpgradeSlot(), new ItemStack(MachineUpgrades.EFFICIENCY, 4));
+		insert(helper, port(helper, machine, "feed_in"), Fluids.WATER, 1000);
+		helper.succeedWhen(() -> {
+			helper.assertTrue(amount(machine.tanks().output(HYDROGEN), PetroFluids.HYDROGEN.fluid()) == 500, "Waiting for hydrogen");
+			helper.assertTrue(used(machine, supplied) == 100_000, "Four cards must pay 100,000 JE for 500 mB, paid " + used(machine, supplied));
+		});
+	}
+
+	@GameTest(maxTicks = 500)
+	public void speedChangeCannotSkipTheRemainingBrineBill(GameTestHelper helper) {
+		FormMachineBlockEntity machine = place(helper, new BlockPos(2, 1, 2), Direction.NORTH);
+		long[] supplied = supply(helper, machine);
+		int slot = machine.form().firstUpgradeSlot();
+		machine.container().setItem(slot, new ItemStack(MachineUpgrades.EFFICIENCY, 4));
+		insert(helper, port(helper, machine, "feed_in"), PetroFluids.BRINE.source(), 1000);
+		helper.runAfterDelay(200, () -> {
+			helper.assertTrue(machine.lane(0) != null && machine.lane(0).progress() >= 180, "Half the job should be paid");
+			machine.container().setItem(slot + 1, new ItemStack(MachineUpgrades.SPEED, 4));
+		});
+		helper.runAfterDelay(205, () -> helper.assertTrue(machine.lane(0) != null && machine.lane(0).progress() < 85,
+				"Changing speed must carry forward only the paid fraction"));
+		helper.succeedWhen(() -> {
+			helper.assertTrue(amount(machine.tanks().output(HYDROGEN), PetroFluids.HYDROGEN.fluid()) == 250, "Waiting for hydrogen");
+			long paid = used(machine, supplied);
+			helper.assertTrue(paid >= 50_000 && paid < 100_000, "Brine must spend at least the 250 mB burn value, paid " + paid);
+		});
+	}
+
 	private static long[] supply(GameTestHelper helper, FormMachineBlockEntity machine) {
 		SimpleEnergyStorage store = (SimpleEnergyStorage) machine.energy();
 		long[] supplied = {0};

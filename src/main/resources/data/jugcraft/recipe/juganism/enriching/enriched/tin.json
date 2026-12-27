@@ -1,0 +1,19 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "tin"
+    }
+  ],
+  "type": "jugcraft:enriching",
+  "ingredient": "jugcraft:tin_dust",
+  "result": {
+    "count": 1,
+    "id": "jugcraft:enriched_tin"
+  },
+  "time": 200
+}

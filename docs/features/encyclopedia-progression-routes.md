@@ -1,6 +1,6 @@
 # Encyclopedia route maps: Technology and Magic progression routes
 
-Status: implemented locally, **unvalidated** (no Minecraft build or game/client test has run; see Verification).
+The [shared guide trees](guide-atlas.md) now present these routes. The original tab design and its test plan below are historical.
 Proposal issue: none; owner-approved batch (worker E, November 12), from [TODO](../TODO.md#unified-encyclopedia-and-npc-mentors--october-29-local)
 "Future expansion: deeper per-item coverage, route graphs and optional quests/rewards" and the
 [Encyclopedia list](../TODO.md#jugcraft-encyclopedia) item "Design route graphs with readable connections, grouped nodes and
@@ -11,7 +11,7 @@ Target milestone and tier: guidance from the first session to the tier after fir
 from a first luminous specimen to the first spell, Source Gem and transmutation.
 Primary specialty and supported player role: every player; engineers and mages each get their own route.
 
-## Player experience
+## Original player experience
 
 Open the Encyclopedia (key or inventory button), choose Technology or Magic, and pick the new **Map** tab beside Topics
 and Milestones. The left page is the route as a graph: groups in order, each under its heading (a star marks a milestone
@@ -174,7 +174,7 @@ selection, Enter to the handbook entry and Esc back, Live recipe at the right to
 back, 320x240 bounds, screenshots). `EncyclopediaGameTests.aNewcomerSeesOnlyTheFirstSteps` now expects the two route
 pages. Compilation, the full suites and rendered review are Codex's to run.
 
-## Rollout and open questions
+## Original rollout notes
 
 - Not a pan/zoom canvas: the map is a scrolling, grouped column of tiles, readable at 320x240 but not a free-form graph.
 - Vanilla recipes (copper, iron, furnace, vanilla loot) are named as vanilla items rather than drawn as route steps.

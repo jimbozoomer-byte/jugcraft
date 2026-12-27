@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "jugcraft:infused_alloy",
+    "B": "minecraft:bucket",
+    "C": "#c:circuits/advanced",
+    "X": "jugcraft:steel_casing"
+  },
+  "pattern": [
+    "ACA",
+    "BXB",
+    "ACA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:osmium_compressor"
+  }
+}

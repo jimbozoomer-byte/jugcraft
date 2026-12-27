@@ -3,6 +3,8 @@ package io.github.jimbozoomer.jugcraft.test;
 import io.github.jimbozoomer.jugcraft.client.*;
 import io.github.jimbozoomer.jugcraft.energy.*;
 import io.github.jimbozoomer.jugcraft.jimtafacts.industry.*;
+import io.github.jimbozoomer.jugcraft.juganism.Juganism;
+import io.github.jimbozoomer.jugcraft.juganism.WorkshopEntity;
 import io.github.jimbozoomer.jugcraft.machine.*;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.*;
@@ -93,6 +95,8 @@ public final class LineReview implements FabricClientGameTest {
                     for(var part:ExampleLines.all().get(page).parts())
                         l.setBlockAndUpdate(part.at(base,Rotation.NONE),part.state(Rotation.NONE));
                 }
+                var smelter=(WorkshopEntity)l.getBlockEntity(P.offset(-4,0,-5));
+                smelter.setItem(WorkshopEntity.INPUT,new ItemStack(Items.RAW_IRON));
             });
             server.runOnServer(s->{
                 var p=s.getPlayerList().getPlayers().getFirst();
@@ -128,7 +132,7 @@ public final class LineReview implements FabricClientGameTest {
             c.runOnClient(mc->check(((LineMeter)mc.player.containerMenu).latest().state().getString().contains("available"),"Live reserve latch released"));
             shot(c,"history");
             server.runOnServer(s->s.overworld().setBlockAndUpdate(P.east(2),
-                    JugcraftMachines.MACHINES.get(MachineKind.ELECTRIC_FURNACE).defaultBlockState()));
+                    Juganism.Station.SMELTER.block.defaultBlockState()));
             c.waitTicks(28);
             press(c,"Sent here");
             c.runOnClient(mc->{
@@ -187,6 +191,9 @@ public final class LineReview implements FabricClientGameTest {
             c.waitTicks(10);
             c.runOnClient(mc->mc.gameMode.useItem(mc.player,InteractionHand.MAIN_HAND));
             c.waitForScreen(LinePlans.class);
+            press(c,"Sun");
+            press(c,"Start + test");
+            shot(c,"sun_smelter");
             press(c,"Steam");
             press(c,"+");
             press(c,"Next");
@@ -217,8 +224,9 @@ public final class LineReview implements FabricClientGameTest {
             c.runOnClient(mc->check(mc.level.getBlockState(P.south(4).east(4)).isAir(),"Pin never places a missing cable"));
             server.runOnServer(s->{
                 var l=s.overworld();
-                var load=(MachineBlockEntity)l.getBlockEntity(P.offset(-4,0,-5));
-                check(load.energyFor(null).getAmount()>0,"Daylight alone powers the furnace through the battery");
+                var load=(WorkshopEntity)l.getBlockEntity(P.offset(-4,0,-5));
+                check(load.countItem(Items.IRON_INGOT)==1 && load.getItem(WorkshopEntity.INPUT).isEmpty(),
+                        "Daylight alone smelts iron through the Basic Energy Cube");
                 var tank=(io.github.jimbozoomer.jugcraft.fluid.FluidTankBlockEntity)l.getBlockEntity(P.offset(6,1,-5));
                 check(tank.storage.getAmount()>0 && l.getFluidState(P.offset(6,-1,-5)).isSource(),
                         "Daylight drives the pump and the spring remains");

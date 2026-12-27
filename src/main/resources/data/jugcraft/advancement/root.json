@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "jugcraft:raw_tin"
+      "id": "jugcraft:raw_osmium"
     },
     "title": {
       "translate": "advancements.jugcraft.root.title"
@@ -21,6 +21,7 @@
         "items": [
           {
             "items": [
+              "jugcraft:raw_osmium",
               "jugcraft:raw_tin"
             ]
           }

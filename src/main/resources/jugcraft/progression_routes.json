@@ -5,22 +5,861 @@
       "id": "technology",
       "page": "route_technology",
       "title": "Technology route map",
-      "icon": "jugcraft:coal_generator",
+      "icon": "jugcraft:heat_generator",
       "accent": "B08A3A",
       "summary": [
-        "From ore to your first power, your first machines and the next tier. Steel and the starter workshop are parallel routes, not a ladder."
+        "JUGANISM starts with two blocks. Make a Basic Circuit, infuse steel, then choose your next machine. The bronze workshop and the foundry are optional branches."
       ],
       "groups": [
         {
+          "id": "power",
+          "title": "JUGANISM \u00b7 First power",
+          "text": "Start with three osmium, seven iron, two copper, four redstone dust, two planks and three furnaces. Put one coal in the generator once both machines are in place.",
+          "milestone": true,
+          "steps": [
+            {
+              "id": "raw_osmium",
+              "kind": "step",
+              "role": "required",
+              "item": "jugcraft:raw_osmium",
+              "method": "gathering",
+              "machine": null,
+              "source": "gathering",
+              "recipe": null,
+              "from": "jugcraft:osmium_ore",
+              "vanilla": false,
+              "inputs": [],
+              "outputs": [
+                {
+                  "item": "jugcraft:raw_osmium",
+                  "count": 1
+                }
+              ],
+              "alternatives": [],
+              "needs": [],
+              "alt_needs": [],
+              "note": "Look around Y 12 or in high mountains in new chunks. Bring a stone pickaxe or better.",
+              "link": {
+                "type": "handbook",
+                "chapter": 3,
+                "page": 1
+              }
+            },
+            {
+              "id": "osmium_ingot",
+              "kind": "step",
+              "role": "required",
+              "item": "jugcraft:osmium_ingot",
+              "method": "smelting",
+              "machine": "minecraft:furnace",
+              "source": "recipe",
+              "recipe": "jugcraft:juganism/processing/osmium/ingot/from_raw_smelting",
+              "inputs": [
+                {
+                  "item": "jugcraft:raw_osmium",
+                  "count": 1,
+                  "accepts": "jugcraft:raw_osmium",
+                  "from_step": "raw_osmium"
+                }
+              ],
+              "outputs": [
+                {
+                  "item": "jugcraft:osmium_ingot",
+                  "count": 1
+                }
+              ],
+              "alternatives": [
+                {
+                  "recipe": "jugcraft:juganism/processing/osmium/ingot/from_raw_blasting",
+                  "method": "smelting",
+                  "machine": "minecraft:blast_furnace"
+                }
+              ],
+              "needs": [
+                "raw_osmium"
+              ],
+              "alt_needs": [],
+              "note": "",
+              "link": {
+                "type": "handbook",
+                "chapter": 3,
+                "page": 1
+              }
+            },
+            {
+              "id": "heat_generator",
+              "kind": "step",
+              "role": "required",
+              "item": "jugcraft:heat_generator",
+              "method": "crafting",
+              "machine": "minecraft:crafting_table",
+              "source": "recipe",
+              "recipe": "jugcraft:juganism/generator/heat",
+              "inputs": [
+                {
+                  "item": "minecraft:iron_ingot",
+                  "count": 3,
+                  "accepts": "minecraft:iron_ingot",
+                  "how": {
+                    "method": "vanilla"
+                  }
+                },
+                {
+                  "item": "minecraft:oak_planks",
+                  "count": 2,
+                  "accepts": "#minecraft:planks",
+                  "how": {
+                    "method": "vanilla"
+                  }
+                },
+                {
+                  "item": "jugcraft:osmium_ingot",
+                  "count": 1,
+                  "accepts": "#c:ingots/osmium",
+                  "from_step": "osmium_ingot"
+                },
+                {
+                  "item": "minecraft:copper_ingot",
+                  "count": 2,
+                  "accepts": "minecraft:copper_ingot",
+                  "how": {
+                    "method": "vanilla"
+                  }
+                },
+                {
+                  "item": "minecraft:furnace",
+                  "count": 1,
+                  "accepts": "minecraft:furnace",
+                  "how": {
+                    "method": "vanilla"
+                  }
+                }
+              ],
+              "outputs": [
+                {
+                  "item": "jugcraft:heat_generator",
+                  "count": 1
+                }
+              ],
+              "alternatives": [],
+              "needs": [
+                "osmium_ingot"
+              ],
+              "alt_needs": [],
+              "note": "One coal yields 16,000 JE. You can also use lava touching the sides.",
+              "link": {
+                "type": "handbook",
+                "chapter": 3,
+                "page": 1
+              }
+            },
+            {
+              "id": "first_power",
+              "kind": "milestone",
+              "role": "required",
+              "title": "First power",
+              "item": "jugcraft:heat_generator",
+              "method": "milestone",
+              "machine": null,
+              "source": "none",
+              "recipe": null,
+              "inputs": [],
+              "outputs": [],
+              "alternatives": [],
+              "needs": [
+                "heat_generator"
+              ],
+              "alt_needs": [],
+              "note": "Set the generator down and keep one side free for the infuser.",
+              "link": {
+                "type": "handbook",
+                "chapter": 3,
+                "page": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "machines",
+          "title": "One ingot, two redstone dust",
+          "text": "Place the infuser next to the generator. The two blocks connect directly.",
+          "milestone": true,
+          "steps": [
+            {
+              "id": "metallurgic_infuser",
+              "kind": "step",
+              "role": "required",
+              "item": "jugcraft:metallurgic_infuser",
+              "method": "crafting",
+              "machine": "minecraft:crafting_table",
+              "source": "recipe",
+              "recipe": "jugcraft:juganism/metallurgic_infuser",
+              "inputs": [
+                {
+                  "item": "minecraft:iron_ingot",
+                  "count": 4,
+                  "accepts": "minecraft:iron_ingot",
+                  "how": {
+                    "method": "vanilla"
+                  }
+                },
+                {
+                  "item": "minecraft:furnace",
+                  "count": 2,
+                  "accepts": "minecraft:furnace",
+                  "how": {
+                    "method": "vanilla"
+                  }
+                },
+                {
+                  "item": "minecraft:redstone",
+                  "count": 2,
+                  "accepts": "minecraft:redstone",
+                  "how": {
+                    "method": "vanilla"
+                  }
+                },
+                {
+                  "item": "jugcraft:osmium_ingot",
+                  "count": 1,
+                  "accepts": "#c:ingots/osmium",
+                  "from_step": "osmium_ingot"
+                }
+              ],
+              "outputs": [
+                {
+                  "item": "jugcraft:metallurgic_infuser",
+                  "count": 1
+                }
+              ],
+              "alternatives": [],
+              "needs": [
+                "osmium_ingot"
+              ],
+              "alt_needs": [],
+              "note": "Use the redstone at the sides of the middle row. Save two more dust for your circuit.",
+              "link": {
+                "type": "handbook",
+                "chapter": 3,
+                "page": 2
+              }
+            },
+            {
+              "id": "first_machine",
+              "kind": "milestone",
+              "role": "required",
+              "title": "A pair of machines",
+              "item": "jugcraft:metallurgic_infuser",
+              "method": "milestone",
+              "machine": null,
+              "source": "none",
+              "recipe": null,
+              "inputs": [],
+              "outputs": [],
+              "alternatives": [],
+              "needs": [
+                "first_power",
+                "metallurgic_infuser"
+              ],
+              "alt_needs": [],
+              "note": "Put fuel in the Heat Generator.",
+              "link": {
+                "type": "handbook",
+                "chapter": 3,
+                "page": 2
+              }
+            },
+            {
+              "id": "basic_circuit",
+              "kind": "step",
+              "role": "required",
+              "item": "jugcraft:basic_circuit",
+              "method": "machine",
+              "machine": "jugcraft:metallurgic_infuser",
+              "source": "recipe",
+              "recipe": "jugcraft:juganism/control_circuit/basic",
+              "inputs": [
+                {
+                  "item": "jugcraft:osmium_ingot",
+                  "count": 1,
+                  "accepts": "#c:ingots/osmium",
+                  "from_step": "osmium_ingot"
+                },
+                {
+                  "item": "minecraft:redstone",
+                  "count": 2,
+                  "accepts": "minecraft:redstone",
+                  "how": {
+                    "method": "vanilla"
+                  }
+                }
+              ],
+              "outputs": [
+                {
+                  "item": "jugcraft:basic_circuit",
+                  "count": 1
+                }
+              ],
+              "alternatives": [],
+              "needs": [
+                "osmium_ingot",
+                "metallurgic_infuser"
+              ],
+              "alt_needs": [],
+              "note": "Feed two redstone dust on the left. Put osmium in Input. It takes 10,000 JE and ten seconds.",
+              "link": {
+                "type": "handbook",
+                "chapter": 3,
+                "page": 2
+              }
+            },
+            {
+              "id": "first_circuit",
+              "kind": "milestone",
+              "role": "required",
+              "title": "Basic Circuit",
+              "item": "jugcraft:basic_circuit",
+              "method": "milestone",
+              "machine": null,
+              "source": "none",
+              "recipe": null,
+              "inputs": [],
+              "outputs": [],
+              "alternatives": [],
+              "needs": [
+                "basic_circuit"
+              ],
+              "alt_needs": [],
+              "note": "Save two of these for your Enrichment Chamber.",
+              "link": {
+                "type": "handbook",
+                "chapter": 3,
+                "page": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "infusion",
+          "title": "Steel in two passes",
+          "text": "The infuser stores each material separately. Put two coal in Feed, or use a single charcoal.",
+          "milestone": true,
+          "steps": [
+            {
+              "id": "enriched_iron",
+              "kind": "step",
+              "role": "required",
+              "item": "jugcraft:enriched_iron",
+              "method": "machine",
+              "machine": "jugcraft:metallurgic_infuser",
+              "source": "recipe",
+              "recipe": "jugcraft:juganism/processing/iron/enriched",
+              "inputs": [
+                {
+                  "item": "minecraft:iron_ingot",
+                  "count": 1,
+                  "accepts": "minecraft:iron_ingot",
+                  "how": {
+                    "method": "vanilla"
+                  }
+                },
+                {
+                  "item": "minecraft:coal",
+                  "count": 1,
+                  "accepts": "minecraft:coal",
+                  "how": {
+                    "method": "vanilla"
+                  }
+                }
+              ],
+              "outputs": [
+                {
+                  "item": "jugcraft:enriched_iron",
+                  "count": 1
+                }
+              ],
+              "alternatives": [],
+              "needs": [
+                "metallurgic_infuser"
+              ],
+              "alt_needs": [],
+              "note": "",
+              "link": {
+                "type": "handbook",
+                "chapter": 3,
+                "page": 4
+              }
+            },
+            {
+              "id": "steel_dust",
+              "kind": "step",
+              "role": "required",
+              "item": "jugcraft:steel_dust",
+              "method": "machine",
+              "machine": "jugcraft:metallurgic_infuser",
+              "source": "recipe",
+              "recipe": "jugcraft:juganism/processing/steel/enriched_iron_to_dust",
+              "inputs": [
+                {
+                  "item": "jugcraft:enriched_iron",
+                  "count": 1,
+                  "accepts": "jugcraft:enriched_iron",
+                  "from_step": "enriched_iron"
+                },
+                {
+                  "item": "minecraft:coal",
+                  "count": 1,
+                  "accepts": "minecraft:coal",
+                  "how": {
+                    "method": "vanilla"
+                  }
+                }
+              ],
+              "outputs": [
+                {
+                  "item": "jugcraft:steel_dust",
+                  "count": 1
+                }
+              ],
+              "alternatives": [],
+              "needs": [
+                "enriched_iron",
+                "metallurgic_infuser"
+              ],
+              "alt_needs": [],
+              "note": "Move the Enriched Iron back to Input and let the second pass finish.",
+              "link": {
+                "type": "handbook",
+                "chapter": 3,
+                "page": 4
+              }
+            },
+            {
+              "id": "infused_steel",
+              "kind": "step",
+              "role": "required",
+              "item": "jugcraft:steel_ingot",
+              "method": "smelting",
+              "machine": "minecraft:furnace",
+              "source": "recipe",
+              "recipe": "jugcraft:juganism/processing/steel/ingot/from_dust_smelting",
+              "inputs": [
+                {
+                  "item": "jugcraft:steel_dust",
+                  "count": 1,
+                  "accepts": "jugcraft:steel_dust",
+                  "from_step": "steel_dust"
+                }
+              ],
+              "outputs": [
+                {
+                  "item": "jugcraft:steel_ingot",
+                  "count": 1
+                }
+              ],
+              "alternatives": [
+                {
+                  "recipe": "jugcraft:juganism/processing/steel/ingot/from_dust_blasting",
+                  "method": "smelting",
+                  "machine": "minecraft:blast_furnace"
+                }
+              ],
+              "needs": [
+                "steel_dust"
+              ],
+              "alt_needs": [],
+              "note": "",
+              "link": {
+                "type": "handbook",
+                "chapter": 3,
+                "page": 4
+              }
+            },
+            {
+              "id": "first_steel",
+              "kind": "milestone",
+              "role": "required",
+              "title": "Steel",
+              "item": "jugcraft:steel_ingot",
+              "method": "milestone",
+              "machine": null,
+              "source": "none",
+              "recipe": null,
+              "inputs": [],
+              "outputs": [],
+              "alternatives": [],
+              "needs": [
+                "infused_steel"
+              ],
+              "alt_needs": [],
+              "note": "Use steel for cables, casings and powered tools.",
+              "link": {
+                "type": "handbook",
+                "chapter": 3,
+                "page": 4
+              }
+            },
+            {
+              "id": "basic_universal_cable",
+              "kind": "step",
+              "role": "recommended",
+              "item": "jugcraft:basic_universal_cable",
+              "method": "crafting",
+              "machine": "minecraft:crafting_table",
+              "source": "recipe",
+              "recipe": "jugcraft:juganism/transmitter/universal_cable/basic",
+              "inputs": [
+                {
+                  "item": "jugcraft:steel_ingot",
+                  "count": 2,
+                  "accepts": "#c:ingots/steel",
+                  "from_step": "infused_steel"
+                },
+                {
+                  "item": "minecraft:redstone",
+                  "count": 1,
+                  "accepts": "minecraft:redstone",
+                  "how": {
+                    "method": "vanilla"
+                  }
+                }
+              ],
+              "outputs": [
+                {
+                  "item": "jugcraft:basic_universal_cable",
+                  "count": 8
+                }
+              ],
+              "alternatives": [],
+              "needs": [
+                "infused_steel"
+              ],
+              "alt_needs": [],
+              "note": "You only need a cable when machines are apart.",
+              "link": {
+                "type": "handbook",
+                "chapter": 3,
+                "page": 5
+              }
+            },
+            {
+              "id": "steel_casing",
+              "kind": "step",
+              "role": "required",
+              "item": "jugcraft:steel_casing",
+              "method": "crafting",
+              "machine": "minecraft:crafting_table",
+              "source": "recipe",
+              "recipe": "jugcraft:juganism/steel_casing",
+              "inputs": [
+                {
+                  "item": "jugcraft:steel_ingot",
+                  "count": 4,
+                  "accepts": "#c:ingots/steel",
+                  "from_step": "infused_steel"
+                },
+                {
+                  "item": "minecraft:glass",
+                  "count": 4,
+                  "accepts": "minecraft:glass",
+                  "how": {
+                    "method": "vanilla"
+                  }
+                },
+                {
+                  "item": "jugcraft:osmium_ingot",
+                  "count": 1,
+                  "accepts": "#c:ingots/osmium",
+                  "from_step": "osmium_ingot"
+                }
+              ],
+              "outputs": [
+                {
+                  "item": "jugcraft:steel_casing",
+                  "count": 1
+                }
+              ],
+              "alternatives": [],
+              "needs": [
+                "infused_steel",
+                "osmium_ingot"
+              ],
+              "alt_needs": [],
+              "note": "",
+              "link": {
+                "type": "handbook",
+                "chapter": 3,
+                "page": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "enrichment",
+          "title": "Stretch your redstone",
+          "text": "Use enriched materials to make more circuits and steel per trip to the mine.",
+          "milestone": false,
+          "steps": [
+            {
+              "id": "enrichment_chamber",
+              "kind": "step",
+              "role": "required",
+              "item": "jugcraft:enrichment_chamber",
+              "method": "crafting",
+              "machine": "minecraft:crafting_table",
+              "source": "recipe",
+              "recipe": "jugcraft:juganism/enrichment_chamber",
+              "inputs": [
+                {
+                  "item": "minecraft:redstone",
+                  "count": 4,
+                  "accepts": "minecraft:redstone",
+                  "how": {
+                    "method": "vanilla"
+                  }
+                },
+                {
+                  "item": "jugcraft:basic_circuit",
+                  "count": 2,
+                  "accepts": "#c:circuits/basic",
+                  "from_step": "basic_circuit"
+                },
+                {
+                  "item": "minecraft:iron_ingot",
+                  "count": 2,
+                  "accepts": "minecraft:iron_ingot",
+                  "how": {
+                    "method": "vanilla"
+                  }
+                },
+                {
+                  "item": "jugcraft:steel_casing",
+                  "count": 1,
+                  "accepts": "jugcraft:steel_casing",
+                  "from_step": "steel_casing"
+                }
+              ],
+              "outputs": [
+                {
+                  "item": "jugcraft:enrichment_chamber",
+                  "count": 1
+                }
+              ],
+              "alternatives": [],
+              "needs": [
+                "basic_circuit",
+                "steel_casing"
+              ],
+              "alt_needs": [],
+              "note": "",
+              "link": {
+                "type": "handbook",
+                "chapter": 3,
+                "page": 6
+              }
+            },
+            {
+              "id": "enriched_redstone",
+              "kind": "step",
+              "role": "required",
+              "item": "jugcraft:enriched_redstone",
+              "method": "machine",
+              "machine": "jugcraft:enrichment_chamber",
+              "source": "recipe",
+              "recipe": "jugcraft:juganism/enriching/enriched/redstone",
+              "inputs": [
+                {
+                  "item": "minecraft:redstone",
+                  "count": 1,
+                  "accepts": "minecraft:redstone",
+                  "how": {
+                    "method": "vanilla"
+                  }
+                }
+              ],
+              "outputs": [
+                {
+                  "item": "jugcraft:enriched_redstone",
+                  "count": 1
+                }
+              ],
+              "alternatives": [],
+              "needs": [
+                "enrichment_chamber"
+              ],
+              "alt_needs": [],
+              "note": "Feed one for four circuits. Supply one osmium per circuit.",
+              "link": {
+                "type": "handbook",
+                "chapter": 3,
+                "page": 6
+              }
+            },
+            {
+              "id": "energized_smelter",
+              "kind": "step",
+              "role": "recommended",
+              "item": "jugcraft:energized_smelter",
+              "method": "crafting",
+              "machine": "minecraft:crafting_table",
+              "source": "recipe",
+              "recipe": "jugcraft:juganism/energized_smelter",
+              "inputs": [
+                {
+                  "item": "minecraft:redstone",
+                  "count": 4,
+                  "accepts": "minecraft:redstone",
+                  "how": {
+                    "method": "vanilla"
+                  }
+                },
+                {
+                  "item": "jugcraft:basic_circuit",
+                  "count": 2,
+                  "accepts": "#c:circuits/basic",
+                  "from_step": "basic_circuit"
+                },
+                {
+                  "item": "minecraft:glass",
+                  "count": 2,
+                  "accepts": "minecraft:glass",
+                  "how": {
+                    "method": "vanilla"
+                  }
+                },
+                {
+                  "item": "jugcraft:steel_casing",
+                  "count": 1,
+                  "accepts": "jugcraft:steel_casing",
+                  "from_step": "steel_casing"
+                }
+              ],
+              "outputs": [
+                {
+                  "item": "jugcraft:energized_smelter",
+                  "count": 1
+                }
+              ],
+              "alternatives": [],
+              "needs": [
+                "basic_circuit",
+                "steel_casing"
+              ],
+              "alt_needs": [],
+              "note": "",
+              "link": {
+                "type": "handbook",
+                "chapter": 3,
+                "page": 7
+              }
+            },
+            {
+              "id": "juganism_crusher",
+              "kind": "step",
+              "role": "recommended",
+              "item": "jugcraft:juganism_crusher",
+              "method": "crafting",
+              "machine": "minecraft:crafting_table",
+              "source": "recipe",
+              "recipe": "jugcraft:juganism/crusher",
+              "inputs": [
+                {
+                  "item": "minecraft:redstone",
+                  "count": 4,
+                  "accepts": "minecraft:redstone",
+                  "how": {
+                    "method": "vanilla"
+                  }
+                },
+                {
+                  "item": "jugcraft:basic_circuit",
+                  "count": 2,
+                  "accepts": "#c:circuits/basic",
+                  "from_step": "basic_circuit"
+                },
+                {
+                  "item": "minecraft:lava_bucket",
+                  "count": 2,
+                  "accepts": "minecraft:lava_bucket",
+                  "how": {
+                    "method": "vanilla"
+                  }
+                },
+                {
+                  "item": "jugcraft:steel_casing",
+                  "count": 1,
+                  "accepts": "jugcraft:steel_casing",
+                  "from_step": "steel_casing"
+                }
+              ],
+              "outputs": [
+                {
+                  "item": "jugcraft:juganism_crusher",
+                  "count": 1
+                }
+              ],
+              "alternatives": [],
+              "needs": [
+                "basic_circuit",
+                "steel_casing"
+              ],
+              "alt_needs": [],
+              "note": "",
+              "link": {
+                "type": "handbook",
+                "chapter": 3,
+                "page": 8
+              }
+            },
+            {
+              "id": "crushed_iron",
+              "kind": "step",
+              "role": "recommended",
+              "item": "minecraft:raw_iron",
+              "method": "machine",
+              "machine": "jugcraft:juganism_crusher",
+              "source": "recipe",
+              "recipe": "jugcraft:crushing/iron_ore",
+              "inputs": [
+                {
+                  "item": "minecraft:iron_ore",
+                  "count": 1,
+                  "accepts": "minecraft:iron_ore",
+                  "how": {
+                    "method": "vanilla"
+                  }
+                }
+              ],
+              "outputs": [
+                {
+                  "item": "minecraft:raw_iron",
+                  "count": 2
+                }
+              ],
+              "alternatives": [],
+              "needs": [
+                "juganism_crusher"
+              ],
+              "alt_needs": [],
+              "note": "The Crusher takes the ore block itself. Mine with Silk Touch or use a drill.",
+              "link": {
+                "type": "handbook",
+                "chapter": 3,
+                "page": 8
+              }
+            }
+          ]
+        },
+        {
           "id": "ores",
-          "title": "Mine and smelt tin and zinc",
-          "text": "Everything below starts with ore you can mine with a stone pickaxe and an ordinary furnace. Copper, iron, coal and redstone are vanilla materials.",
+          "title": "Optional \u00b7 Tin and zinc",
+          "text": "For brass, bronze and industrial machinery, add tin and zinc to the metals you collect.",
           "milestone": false,
           "steps": [
             {
               "id": "raw_tin",
               "kind": "step",
-              "role": "required",
+              "role": "alternative",
               "item": "jugcraft:raw_tin",
               "method": "gathering",
               "machine": null,
@@ -41,14 +880,14 @@
               "note": "Tin ore breaks into raw tin; Fortune gives more. Deepslate tin ore works the same way.",
               "link": {
                 "type": "handbook",
-                "chapter": 4,
+                "chapter": 5,
                 "page": 0
               }
             },
             {
               "id": "tin_ingot",
               "kind": "step",
-              "role": "required",
+              "role": "alternative",
               "item": "jugcraft:tin_ingot",
               "method": "smelting",
               "machine": "minecraft:furnace",
@@ -82,14 +921,14 @@
               "note": "",
               "link": {
                 "type": "handbook",
-                "chapter": 4,
+                "chapter": 5,
                 "page": 0
               }
             },
             {
               "id": "raw_zinc",
               "kind": "step",
-              "role": "required",
+              "role": "alternative",
               "item": "jugcraft:raw_zinc",
               "method": "gathering",
               "machine": null,
@@ -110,14 +949,14 @@
               "note": "Zinc goes into the machine casing and, later, brass.",
               "link": {
                 "type": "handbook",
-                "chapter": 4,
+                "chapter": 5,
                 "page": 0
               }
             },
             {
               "id": "zinc_ingot",
               "kind": "step",
-              "role": "required",
+              "role": "alternative",
               "item": "jugcraft:zinc_ingot",
               "method": "smelting",
               "machine": "minecraft:furnace",
@@ -151,7 +990,7 @@
               "note": "",
               "link": {
                 "type": "handbook",
-                "chapter": 4,
+                "chapter": 5,
                 "page": 0
               }
             }
@@ -160,13 +999,13 @@
         {
           "id": "casing",
           "title": "Bronze and the machine casing",
-          "text": "The first gate: every early machine is built around a Machine Casing, and the casing needs bronze. No powered machine is needed to make it.",
+          "text": "These parts go into larger industrial builds. The compact machines above use Steel Casings.",
           "milestone": true,
           "steps": [
             {
               "id": "bronze_blend",
               "kind": "step",
-              "role": "required",
+              "role": "alternative",
               "item": "jugcraft:bronze_blend",
               "method": "crafting",
               "machine": "minecraft:crafting_table",
@@ -202,14 +1041,14 @@
               "note": "Mix by hand: three copper ingots and one tin ingot make four blend.",
               "link": {
                 "type": "handbook",
-                "chapter": 3,
-                "page": 1
+                "chapter": 0,
+                "page": 2
               }
             },
             {
               "id": "bronze_ingot",
               "kind": "step",
-              "role": "required",
+              "role": "alternative",
               "item": "jugcraft:bronze_ingot",
               "method": "smelting",
               "machine": "minecraft:furnace",
@@ -248,14 +1087,14 @@
               "note": "Smelting the blend is enough. The crucible and the Alloy Smelter are other ways, not requirements.",
               "link": {
                 "type": "handbook",
-                "chapter": 3,
-                "page": 1
+                "chapter": 0,
+                "page": 2
               }
             },
             {
               "id": "machine_casing",
               "kind": "step",
-              "role": "required",
+              "role": "alternative",
               "item": "jugcraft:machine_casing",
               "method": "crafting",
               "machine": "minecraft:crafting_table",
@@ -290,341 +1129,8 @@
               "note": "A casing is a crafting part: placed alone it is not a working machine.",
               "link": {
                 "type": "handbook",
-                "chapter": 3,
-                "page": 1
-              }
-            }
-          ]
-        },
-        {
-          "id": "power",
-          "title": "Your first power",
-          "text": "A generator, cable and one machine are enough to start. JE is electrical energy; JE/t is per game tick.",
-          "milestone": true,
-          "steps": [
-            {
-              "id": "copper_cable",
-              "kind": "step",
-              "role": "required",
-              "item": "jugcraft:copper_cable",
-              "method": "crafting",
-              "machine": "minecraft:crafting_table",
-              "source": "recipe",
-              "recipe": "jugcraft:copper_cable",
-              "inputs": [
-                {
-                  "item": "minecraft:copper_ingot",
-                  "count": 2,
-                  "accepts": "#c:ingots/copper",
-                  "how": {
-                    "method": "vanilla"
-                  }
-                },
-                {
-                  "item": "jugcraft:tin_ingot",
-                  "count": 1,
-                  "accepts": "#c:ingots/tin",
-                  "from_step": "tin_ingot"
-                }
-              ],
-              "outputs": [
-                {
-                  "item": "jugcraft:copper_cable",
-                  "count": 4
-                }
-              ],
-              "alternatives": [],
-              "needs": [
-                "tin_ingot"
-              ],
-              "alt_needs": [],
-              "note": "Cable must touch the generator's power port and the machine's socket, not a decorative panel.",
-              "link": {
-                "type": "handbook",
-                "chapter": 5,
-                "page": 7
-              }
-            },
-            {
-              "id": "coal_generator",
-              "kind": "step",
-              "role": "required",
-              "item": "jugcraft:coal_generator",
-              "method": "crafting",
-              "machine": "minecraft:crafting_table",
-              "source": "recipe",
-              "recipe": "jugcraft:coal_generator",
-              "inputs": [
-                {
-                  "item": "jugcraft:bronze_ingot",
-                  "count": 6,
-                  "accepts": "#c:ingots/bronze",
-                  "from_step": "bronze_ingot"
-                },
-                {
-                  "item": "jugcraft:copper_cable",
-                  "count": 1,
-                  "accepts": "jugcraft:copper_cable",
-                  "from_step": "copper_cable"
-                },
-                {
-                  "item": "minecraft:furnace",
-                  "count": 1,
-                  "accepts": "minecraft:furnace",
-                  "how": {
-                    "method": "vanilla"
-                  }
-                },
-                {
-                  "item": "jugcraft:machine_casing",
-                  "count": 1,
-                  "accepts": "jugcraft:machine_casing",
-                  "from_step": "machine_casing"
-                }
-              ],
-              "outputs": [
-                {
-                  "item": "jugcraft:coal_generator",
-                  "count": 1
-                }
-              ],
-              "alternatives": [],
-              "needs": [
-                "bronze_ingot",
-                "copper_cable",
-                "machine_casing"
-              ],
-              "alt_needs": [],
-              "note": "Burns coal, charcoal or coke. It stops burning when full, so no fuel is wasted.",
-              "link": {
-                "type": "handbook",
-                "chapter": 5,
-                "page": 0
-              }
-            },
-            {
-              "id": "first_power",
-              "kind": "milestone",
-              "role": "required",
-              "title": "Power is flowing",
-              "item": "jugcraft:coal_generator",
-              "method": "milestone",
-              "machine": null,
-              "source": "none",
-              "recipe": null,
-              "inputs": [],
-              "outputs": [],
-              "alternatives": [],
-              "needs": [
-                "copper_cable",
-                "coal_generator"
-              ],
-              "alt_needs": [],
-              "note": "Fuel in the generator and cable to a machine: your first power source.",
-              "link": {
-                "type": "handbook",
-                "chapter": 3,
-                "page": 1
-              }
-            }
-          ]
-        },
-        {
-          "id": "machines",
-          "title": "Your first powered machines",
-          "text": "The Electric Furnace is the first useful output. The Crusher is optional, but it doubles what an ore block gives.",
-          "milestone": true,
-          "steps": [
-            {
-              "id": "electric_furnace",
-              "kind": "step",
-              "role": "required",
-              "item": "jugcraft:electric_furnace",
-              "method": "crafting",
-              "machine": "minecraft:crafting_table",
-              "source": "recipe",
-              "recipe": "jugcraft:electric_furnace",
-              "inputs": [
-                {
-                  "item": "jugcraft:bronze_ingot",
-                  "count": 4,
-                  "accepts": "#c:ingots/bronze",
-                  "from_step": "bronze_ingot"
-                },
-                {
-                  "item": "minecraft:redstone",
-                  "count": 1,
-                  "accepts": "minecraft:redstone",
-                  "how": {
-                    "method": "vanilla"
-                  }
-                },
-                {
-                  "item": "jugcraft:copper_cable",
-                  "count": 2,
-                  "accepts": "jugcraft:copper_cable",
-                  "from_step": "copper_cable"
-                },
-                {
-                  "item": "minecraft:furnace",
-                  "count": 1,
-                  "accepts": "minecraft:furnace",
-                  "how": {
-                    "method": "vanilla"
-                  }
-                },
-                {
-                  "item": "jugcraft:machine_casing",
-                  "count": 1,
-                  "accepts": "jugcraft:machine_casing",
-                  "from_step": "machine_casing"
-                }
-              ],
-              "outputs": [
-                {
-                  "item": "jugcraft:electric_furnace",
-                  "count": 1
-                }
-              ],
-              "alternatives": [],
-              "needs": [
-                "bronze_ingot",
-                "copper_cable",
-                "machine_casing"
-              ],
-              "alt_needs": [],
-              "note": "Smelts anything a vanilla furnace can, twice as fast. Leave its output slot free.",
-              "link": {
-                "type": "handbook",
-                "chapter": 6,
-                "page": 0
-              }
-            },
-            {
-              "id": "crusher",
-              "kind": "step",
-              "role": "recommended",
-              "item": "jugcraft:crusher",
-              "method": "crafting",
-              "machine": "minecraft:crafting_table",
-              "source": "recipe",
-              "recipe": "jugcraft:crusher",
-              "inputs": [
-                {
-                  "item": "minecraft:flint",
-                  "count": 3,
-                  "accepts": "minecraft:flint",
-                  "how": {
-                    "method": "vanilla"
-                  }
-                },
-                {
-                  "item": "jugcraft:copper_cable",
-                  "count": 2,
-                  "accepts": "jugcraft:copper_cable",
-                  "from_step": "copper_cable"
-                },
-                {
-                  "item": "jugcraft:machine_casing",
-                  "count": 1,
-                  "accepts": "jugcraft:machine_casing",
-                  "from_step": "machine_casing"
-                },
-                {
-                  "item": "jugcraft:bronze_ingot",
-                  "count": 2,
-                  "accepts": "#c:ingots/bronze",
-                  "from_step": "bronze_ingot"
-                },
-                {
-                  "item": "minecraft:redstone",
-                  "count": 1,
-                  "accepts": "minecraft:redstone",
-                  "how": {
-                    "method": "vanilla"
-                  }
-                }
-              ],
-              "outputs": [
-                {
-                  "item": "jugcraft:crusher",
-                  "count": 1
-                }
-              ],
-              "alternatives": [],
-              "needs": [
-                "copper_cable",
-                "machine_casing",
-                "bronze_ingot"
-              ],
-              "alt_needs": [],
-              "note": "",
-              "link": {
-                "type": "handbook",
-                "chapter": 6,
-                "page": 1
-              }
-            },
-            {
-              "id": "crushed_iron",
-              "kind": "step",
-              "role": "recommended",
-              "item": "minecraft:raw_iron",
-              "method": "machine",
-              "machine": "jugcraft:crusher",
-              "source": "recipe",
-              "recipe": "jugcraft:crushing/iron_ore",
-              "inputs": [
-                {
-                  "item": "minecraft:iron_ore",
-                  "count": 1,
-                  "accepts": "minecraft:iron_ore",
-                  "how": {
-                    "method": "vanilla"
-                  }
-                }
-              ],
-              "outputs": [
-                {
-                  "item": "minecraft:raw_iron",
-                  "count": 2
-                }
-              ],
-              "alternatives": [],
-              "needs": [
-                "crusher"
-              ],
-              "alt_needs": [],
-              "note": "The crusher takes the ore block itself: mine it with Silk Touch, or use a drill.",
-              "link": {
-                "type": "handbook",
-                "chapter": 6,
-                "page": 1
-              }
-            },
-            {
-              "id": "first_machine",
-              "kind": "milestone",
-              "role": "required",
-              "title": "A working production line",
-              "item": "jugcraft:electric_furnace",
-              "method": "milestone",
-              "machine": null,
-              "source": "none",
-              "recipe": null,
-              "inputs": [],
-              "outputs": [],
-              "alternatives": [],
-              "needs": [
-                "first_power",
-                "electric_furnace"
-              ],
-              "alt_needs": [],
-              "note": "Generator, cable and a powered machine working together. Expand only where it helps.",
-              "link": {
-                "type": "handbook",
                 "chapter": 0,
-                "page": 1
+                "page": 2
               }
             }
           ]
@@ -638,7 +1144,7 @@
             {
               "id": "workshop_bench",
               "kind": "step",
-              "role": "required",
+              "role": "alternative",
               "item": "jugcraft:workshop_bench",
               "method": "crafting",
               "machine": "minecraft:crafting_table",
@@ -689,7 +1195,7 @@
             {
               "id": "workshop_hammer",
               "kind": "step",
-              "role": "required",
+              "role": "alternative",
               "item": "jugcraft:workshop_hammer",
               "method": "crafting",
               "machine": "minecraft:crafting_table",
@@ -732,7 +1238,7 @@
             {
               "id": "iron_plate",
               "kind": "step",
-              "role": "required",
+              "role": "alternative",
               "item": "jugcraft:iron_plate",
               "method": "workshop",
               "machine": "jugcraft:workshop_bench",
@@ -779,13 +1285,56 @@
         {
           "id": "circuits",
           "title": "Plates, wire and circuits",
-          "text": "The gate to the next tier: later machines need plates, wire and basic circuits.",
-          "milestone": true,
+          "text": "Add presses and wire drawing when you need them for another build.",
+          "milestone": false,
           "steps": [
+            {
+              "id": "copper_cable",
+              "kind": "step",
+              "role": "alternative",
+              "item": "jugcraft:copper_cable",
+              "method": "crafting",
+              "machine": "minecraft:crafting_table",
+              "source": "recipe",
+              "recipe": "jugcraft:copper_cable",
+              "inputs": [
+                {
+                  "item": "minecraft:copper_ingot",
+                  "count": 2,
+                  "accepts": "#c:ingots/copper",
+                  "how": {
+                    "method": "vanilla"
+                  }
+                },
+                {
+                  "item": "jugcraft:tin_ingot",
+                  "count": 1,
+                  "accepts": "#c:ingots/tin",
+                  "from_step": "tin_ingot"
+                }
+              ],
+              "outputs": [
+                {
+                  "item": "jugcraft:copper_cable",
+                  "count": 4
+                }
+              ],
+              "alternatives": [],
+              "needs": [
+                "tin_ingot"
+              ],
+              "alt_needs": [],
+              "note": "Another cable option for JE networks. Use sockets on larger machines.",
+              "link": {
+                "type": "handbook",
+                "chapter": 6,
+                "page": 7
+              }
+            },
             {
               "id": "alloy_smelter",
               "kind": "step",
-              "role": "required",
+              "role": "alternative",
               "item": "jugcraft:alloy_smelter",
               "method": "crafting",
               "machine": "minecraft:crafting_table",
@@ -843,7 +1392,7 @@
               "note": "",
               "link": {
                 "type": "handbook",
-                "chapter": 6,
+                "chapter": 7,
                 "page": 2
               }
             },
@@ -893,7 +1442,7 @@
             {
               "id": "brass_ingot",
               "kind": "step",
-              "role": "required",
+              "role": "alternative",
               "item": "jugcraft:brass_ingot",
               "method": "machine",
               "machine": "jugcraft:alloy_smelter",
@@ -938,14 +1487,14 @@
               "note": "The wire drawer is built from brass. The small crucible furnace makes brass without power.",
               "link": {
                 "type": "handbook",
-                "chapter": 6,
+                "chapter": 7,
                 "page": 2
               }
             },
             {
               "id": "metal_press",
               "kind": "step",
-              "role": "required",
+              "role": "alternative",
               "item": "jugcraft:metal_press",
               "method": "crafting",
               "machine": "minecraft:crafting_table",
@@ -1003,14 +1552,14 @@
               "note": "",
               "link": {
                 "type": "handbook",
-                "chapter": 6,
+                "chapter": 7,
                 "page": 3
               }
             },
             {
               "id": "wire_drawer",
               "kind": "step",
-              "role": "required",
+              "role": "alternative",
               "item": "jugcraft:wire_drawer",
               "method": "crafting",
               "machine": "minecraft:crafting_table",
@@ -1068,166 +1617,69 @@
               "note": "",
               "link": {
                 "type": "handbook",
-                "chapter": 6,
+                "chapter": 7,
                 "page": 4
               }
             },
             {
-              "id": "circuit_assembler",
+              "id": "jimta_assembly_table",
               "kind": "step",
-              "role": "required",
-              "item": "jugcraft:circuit_assembler",
+              "role": "alternative",
+              "item": "jugcraft:jimta_assembly_table",
               "method": "crafting",
               "machine": "minecraft:crafting_table",
               "source": "recipe",
-              "recipe": "jugcraft:circuit_assembler",
+              "recipe": "jugcraft:jimta_assembly_table",
               "inputs": [
                 {
-                  "item": "jugcraft:tin_plate",
-                  "count": 4,
-                  "accepts": "#c:plates/tin",
+                  "item": "jugcraft:infused_alloy",
+                  "count": 2,
+                  "accepts": "jugcraft:infused_alloy",
                   "how": {
                     "method": "machine",
-                    "machine": "jugcraft:metal_press",
-                    "recipe": "jugcraft:pressing/tin_ingot"
+                    "machine": "jugcraft:metallurgic_infuser",
+                    "recipe": "jugcraft:juganism/metallurgic_infusing/alloy/infused"
                   }
                 },
                 {
-                  "item": "jugcraft:bronze_gear",
+                  "item": "minecraft:crafting_table",
                   "count": 1,
-                  "accepts": "#c:gears/bronze",
-                  "how": {
-                    "method": "crafting",
-                    "machine": "minecraft:crafting_table",
-                    "recipe": "jugcraft:bronze_gear"
-                  }
-                },
-                {
-                  "item": "jugcraft:copper_cable",
-                  "count": 2,
-                  "accepts": "jugcraft:copper_cable",
-                  "from_step": "copper_cable"
-                },
-                {
-                  "item": "jugcraft:machine_casing",
-                  "count": 1,
-                  "accepts": "jugcraft:machine_casing",
-                  "from_step": "machine_casing"
-                },
-                {
-                  "item": "minecraft:redstone",
-                  "count": 1,
-                  "accepts": "minecraft:redstone",
+                  "accepts": "minecraft:crafting_table",
                   "how": {
                     "method": "vanilla"
                   }
+                },
+                {
+                  "item": "jugcraft:basic_circuit",
+                  "count": 2,
+                  "accepts": "jugcraft:basic_circuit",
+                  "from_step": "basic_circuit"
+                },
+                {
+                  "item": "jugcraft:steel_casing",
+                  "count": 1,
+                  "accepts": "jugcraft:steel_casing",
+                  "from_step": "steel_casing"
                 }
               ],
               "outputs": [
                 {
-                  "item": "jugcraft:circuit_assembler",
+                  "item": "jugcraft:jimta_assembly_table",
                   "count": 1
                 }
               ],
               "alternatives": [],
               "needs": [
-                "tin_ingot",
-                "metal_press",
-                "copper_cable",
-                "machine_casing"
+                "metallurgic_infuser",
+                "basic_circuit",
+                "steel_casing"
               ],
               "alt_needs": [],
-              "note": "",
+              "note": "Use the Metallurgic Infuser for the first circuit. The Assembly Table adds electronics and batch jobs.",
               "link": {
                 "type": "handbook",
-                "chapter": 6,
-                "page": 5
-              }
-            },
-            {
-              "id": "basic_circuit",
-              "kind": "step",
-              "role": "required",
-              "item": "jugcraft:basic_circuit",
-              "method": "machine",
-              "machine": "jugcraft:circuit_assembler",
-              "source": "recipe",
-              "recipe": "jugcraft:circuit_assembly/basic_circuit",
-              "inputs": [
-                {
-                  "item": "jugcraft:silicon",
-                  "count": 1,
-                  "accepts": "jugcraft:silicon",
-                  "how": {
-                    "method": "smelting",
-                    "machine": "minecraft:blast_furnace",
-                    "recipe": "jugcraft:silicon_from_blasting_quartz"
-                  }
-                },
-                {
-                  "item": "jugcraft:copper_wire",
-                  "count": 3,
-                  "accepts": "jugcraft:copper_wire",
-                  "how": {
-                    "method": "machine",
-                    "machine": "jugcraft:wire_drawer",
-                    "recipe": "jugcraft:wire_drawing/copper_ingot"
-                  }
-                },
-                {
-                  "item": "jugcraft:solder_ingot",
-                  "count": 1,
-                  "accepts": "jugcraft:solder_ingot",
-                  "how": {
-                    "method": "machine",
-                    "machine": "jugcraft:alloy_smelter",
-                    "recipe": "jugcraft:alloying/solder_ingot"
-                  }
-                }
-              ],
-              "outputs": [
-                {
-                  "item": "jugcraft:basic_circuit",
-                  "count": 4
-                }
-              ],
-              "alternatives": [],
-              "needs": [
-                "wire_drawer",
-                "tin_ingot",
-                "alloy_smelter",
-                "circuit_assembler"
-              ],
-              "alt_needs": [],
-              "note": "Silicon comes from quartz; solder from tin and lead.",
-              "link": {
-                "type": "handbook",
-                "chapter": 6,
-                "page": 5
-              }
-            },
-            {
-              "id": "first_circuit",
-              "kind": "milestone",
-              "role": "required",
-              "title": "Basic circuits",
-              "item": "jugcraft:basic_circuit",
-              "method": "milestone",
-              "machine": null,
-              "source": "none",
-              "recipe": null,
-              "inputs": [],
-              "outputs": [],
-              "alternatives": [],
-              "needs": [
-                "basic_circuit"
-              ],
-              "alt_needs": [],
-              "note": "Plates, wire and circuits: the parts every later machine needs.",
-              "link": {
-                "type": "handbook",
-                "chapter": 0,
-                "page": 2
+                "chapter": 4,
+                "page": 78
               }
             }
           ]
@@ -1236,12 +1688,12 @@
           "id": "steel",
           "title": "Steel, a parallel capability",
           "text": "Steel needs no electricity: the coke oven and the steel foundry run on heat. It opens the heavy machines.",
-          "milestone": true,
+          "milestone": false,
           "steps": [
             {
               "id": "coke_oven",
               "kind": "step",
-              "role": "required",
+              "role": "alternative",
               "item": "jugcraft:coke_oven",
               "method": "crafting",
               "machine": "minecraft:crafting_table",
@@ -1285,14 +1737,14 @@
               "note": "",
               "link": {
                 "type": "handbook",
-                "chapter": 9,
+                "chapter": 10,
                 "page": 0
               }
             },
             {
               "id": "coke",
               "kind": "step",
-              "role": "required",
+              "role": "alternative",
               "item": "jugcraft:coke",
               "method": "machine",
               "machine": "jugcraft:coke_oven",
@@ -1322,14 +1774,14 @@
               "note": "Coke is a hotter fuel and the carbon for steel.",
               "link": {
                 "type": "handbook",
-                "chapter": 9,
+                "chapter": 10,
                 "page": 0
               }
             },
             {
               "id": "steel_foundry",
               "kind": "step",
-              "role": "required",
+              "role": "alternative",
               "item": "jugcraft:steel_foundry",
               "method": "crafting",
               "machine": "minecraft:crafting_table",
@@ -1381,14 +1833,14 @@
               "note": "Iron plates come from the workshop bench or the metal press.",
               "link": {
                 "type": "handbook",
-                "chapter": 9,
+                "chapter": 10,
                 "page": 1
               }
             },
             {
               "id": "steel_ingot",
               "kind": "step",
-              "role": "required",
+              "role": "alternative",
               "item": "jugcraft:steel_ingot",
               "method": "machine",
               "machine": "jugcraft:steel_foundry",
@@ -1425,32 +1877,8 @@
               "note": "Piping in oxygen doubles the foundry's speed; it is optional.",
               "link": {
                 "type": "handbook",
-                "chapter": 9,
+                "chapter": 10,
                 "page": 1
-              }
-            },
-            {
-              "id": "first_steel",
-              "kind": "milestone",
-              "role": "required",
-              "title": "Steel",
-              "item": "jugcraft:steel_ingot",
-              "method": "milestone",
-              "machine": null,
-              "source": "none",
-              "recipe": null,
-              "inputs": [],
-              "outputs": [],
-              "alternatives": [],
-              "needs": [
-                "steel_ingot"
-              ],
-              "alt_needs": [],
-              "note": "Steel opens the arc furnace, advanced circuits and powered tools.",
-              "link": {
-                "type": "handbook",
-                "chapter": 0,
-                "page": 4
               }
             }
           ]

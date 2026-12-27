@@ -1,0 +1,26 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "category": "misc",
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ISI",
+    "CMC",
+    "IAI"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "S": "jugcraft:steel_casing",
+    "C": "#c:circuits/basic",
+    "M": "jugcraft:metallurgic_infuser",
+    "A": "jugcraft:infused_alloy"
+  },
+  "result": {
+    "id": "jugcraft:alloy_forge",
+    "count": 1
+  }
+}

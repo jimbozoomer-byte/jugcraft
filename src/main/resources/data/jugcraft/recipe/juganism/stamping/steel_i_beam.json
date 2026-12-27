@@ -1,0 +1,20 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:juganism_stamping",
+  "ingredient": "#c:ingots/steel",
+  "input_count": 7,
+  "result": {
+    "id": "jugcraft:steel_i_beam",
+    "count": 6
+  },
+  "time": 200,
+  "extra_input": {
+    "ingredient": "jugcraft:beam_die",
+    "count": 1
+  }
+}

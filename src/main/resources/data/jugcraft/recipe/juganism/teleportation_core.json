@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "minecraft:ender_pearl",
+    "A": "jugcraft:atomic_alloy",
+    "D": "minecraft:diamond",
+    "I": "minecraft:gold_ingot"
+  },
+  "pattern": [
+    "#A#",
+    "IDI",
+    "#A#"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:teleportation_core"
+  }
+}

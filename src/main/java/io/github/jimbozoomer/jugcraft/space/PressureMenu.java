@@ -9,7 +9,7 @@ import net.minecraft.world.item.ItemStack;
 /** Read-only telemetry. The marker button has a separate permission check on the server. */
 public final class PressureMenu extends AbstractContainerMenu {
     public static final int WIDTH=256, HEIGHT=196;
-    private static final int FIELDS=15;
+    private static final int FIELDS=18;
     private final LifeSupport.Unit unit;
     private final ContainerData data;
 
@@ -33,12 +33,16 @@ public final class PressureMenu extends AbstractContainerMenu {
                     case 6 -> (int)unit.power.getAmount();
                     case 7 -> unit.water.millibuckets();
                     case 8 -> unit.draw;
-                    case 9 -> unit.opening==null ? 0 : 1;
+                    case 9 -> unit.seal==Atmosphere.Seal.BREACH && unit.opening!=null ? 1 : 0;
                     case 10 -> hole.getX() & 65535;
                     case 11 -> hole.getX() >> 16;
                     case 12 -> hole.getY();
                     case 13 -> hole.getZ() & 65535;
                     case 14 -> hole.getZ() >> 16;
+                    // The survey already charged the crew. Use its decision, even on the last safe breath.
+                    case 15 -> unit.forecast==null ? 0 : unit.forecast.shortage()==Atmosphere.Shortage.NONE ? 1 : 2;
+                    case 16 -> unit.forecast==null ? 0 : unit.forecast.seconds();
+                    case 17 -> unit.oxygen.millibuckets();
                     default -> 0;
                 };
             }
@@ -55,18 +59,21 @@ public final class PressureMenu extends AbstractContainerMenu {
     public int made() { return data.get(5); }
     public int power() { return data.get(6); }
     public int water() { return data.get(7); }
+    public int oxygen() { return data.get(17); }
     public int draw() { return data.get(8); }
     public BlockPos opening() { return data.get(9)==0 ? null : new BlockPos(pair(10),data.get(12),pair(13)); }
     public int pressure() { return volume()>0 ? air()/volume() : 0; }
     public int spare() { return Math.max(0,air()-volume()*Atmosphere.SAFE); }
-    public boolean safe() { return seal()==Atmosphere.Seal.CLOSED && volume()>0 && air()>=volume()*Atmosphere.SAFE+demand(); }
+    public boolean safe() { return seal()==Atmosphere.Seal.CLOSED && volume()>0 && data.get(15)!=0; }
+    public boolean onReserve() { return safe() && data.get(15)==2; }
+    public int offlineSeconds() { return data.get(16)&65535; }
 
     @Override public boolean stillValid(Player p) {
         return unit==null || !unit.isRemoved() && p.isAlive() && unit.getLevel()==p.level()
                 && p.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(unit.getBlockPos()))<=64;
     }
     @Override public boolean clickMenuButton(Player p,int id) {
-        if (id!=0 || !(p instanceof ServerPlayer sp) || unit==null || !stillValid(p) || p.containerMenu!=this) return false;
+        if (id!=0 || !(p instanceof ServerPlayer sp) || unit==null || !stillValid(p) || p.containerMenu!=this || opening()==null) return false;
         unit.locate(sp);
         return true;
     }

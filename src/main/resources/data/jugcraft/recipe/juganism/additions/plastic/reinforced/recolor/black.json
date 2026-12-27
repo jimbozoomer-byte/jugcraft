@@ -1,0 +1,41 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": [
+      "jugcraft:blue_reinforced_hdpe_block",
+      "jugcraft:green_reinforced_hdpe_block",
+      "jugcraft:cyan_reinforced_hdpe_block",
+      "jugcraft:dark_red_reinforced_hdpe_block",
+      "jugcraft:purple_reinforced_hdpe_block",
+      "jugcraft:orange_reinforced_hdpe_block",
+      "jugcraft:light_gray_reinforced_hdpe_block",
+      "jugcraft:gray_reinforced_hdpe_block",
+      "jugcraft:light_blue_reinforced_hdpe_block",
+      "jugcraft:lime_reinforced_hdpe_block",
+      "jugcraft:aqua_reinforced_hdpe_block",
+      "jugcraft:red_reinforced_hdpe_block",
+      "jugcraft:magenta_reinforced_hdpe_block",
+      "jugcraft:yellow_reinforced_hdpe_block",
+      "jugcraft:white_reinforced_hdpe_block",
+      "jugcraft:brown_reinforced_hdpe_block",
+      "jugcraft:pink_reinforced_hdpe_block"
+    ],
+    "D": "minecraft:black_dye"
+  },
+  "pattern": [
+    " # ",
+    "#D#",
+    " # "
+  ],
+  "result": {
+    "count": 4,
+    "id": "jugcraft:black_reinforced_hdpe_block"
+  }
+}

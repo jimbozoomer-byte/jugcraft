@@ -1,0 +1,41 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": [
+      "jugcraft:black_glow_panel",
+      "jugcraft:blue_glow_panel",
+      "jugcraft:green_glow_panel",
+      "jugcraft:cyan_glow_panel",
+      "jugcraft:dark_red_glow_panel",
+      "jugcraft:purple_glow_panel",
+      "jugcraft:orange_glow_panel",
+      "jugcraft:light_gray_glow_panel",
+      "jugcraft:gray_glow_panel",
+      "jugcraft:lime_glow_panel",
+      "jugcraft:aqua_glow_panel",
+      "jugcraft:red_glow_panel",
+      "jugcraft:magenta_glow_panel",
+      "jugcraft:yellow_glow_panel",
+      "jugcraft:white_glow_panel",
+      "jugcraft:brown_glow_panel",
+      "jugcraft:pink_glow_panel"
+    ],
+    "D": "minecraft:light_blue_dye"
+  },
+  "pattern": [
+    " # ",
+    "#D#",
+    " # "
+  ],
+  "result": {
+    "count": 4,
+    "id": "jugcraft:light_blue_glow_panel"
+  }
+}

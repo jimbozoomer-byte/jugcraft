@@ -1,0 +1,55 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#sides",
+    "down": "jugcraft:block/juganism/osmium_compressor/bottom",
+    "up": "jugcraft:block/juganism/osmium_compressor/top",
+    "north": "#front",
+    "east": "jugcraft:block/juganism/osmium_compressor/left",
+    "south": "jugcraft:block/juganism/osmium_compressor/back",
+    "west": "jugcraft:block/juganism/osmium_compressor/right",
+    "sides": "jugcraft:block/juganism/osmium_compressor/right",
+    "front": "jugcraft:block/juganism/osmium_compressor/front"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#down",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#up",
+          "cullface": "up",
+          "rotation": 180
+        },
+        "north": {
+          "texture": "#north",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#south",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#west",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#east",
+          "cullface": "east"
+        }
+      }
+    }
+  ]
+}

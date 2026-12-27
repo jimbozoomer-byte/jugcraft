@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "storage=false": {
+      "model": "jugcraft:block/cardboard_box"
+    },
+    "storage=true": {
+      "model": "jugcraft:block/cardboard_box_storage"
+    }
+  }
+}

@@ -250,7 +250,7 @@ public final class FactoryPlanScreen extends FactoryPage {
             var j=option.job();
             long runs=Math.ceilDiv(plan.previewNeed(r,option),option.yield());
             String name=runs==0?"Covered   ·   "+station(j):n(runs)+" × "+station(j);
-            String feed=j.in().isEmpty()?FactoryScreen.requirement(j):book.label(j.in().getFirst());
+            String feed=j.in().isEmpty()?FactoryScreen.requirement(j):book.feedLabel(j,true);
             String tip=name+"\nUse "+book.names(FactoryPlan.one(new FactoryBook.Key(r.part().fluid(),option.product()),r.part().role()))+"\nPer batch   "+description(j)+"\n"+FactoryScreen.runningCost(j,1)+"\n"+j.recipe();
             button.label(name,feed,tip,book.machine(j.station()).icon(),GOLD);
         }

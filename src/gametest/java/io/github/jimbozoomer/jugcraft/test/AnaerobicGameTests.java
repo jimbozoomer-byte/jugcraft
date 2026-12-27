@@ -6,6 +6,7 @@ import io.github.jimbozoomer.jugcraft.chemistry.PetroFluids;
 import io.github.jimbozoomer.jugcraft.chemistry.PetroItems;
 import io.github.jimbozoomer.jugcraft.energy.EnergyStorage;
 import io.github.jimbozoomer.jugcraft.energy.SimpleEnergyStorage;
+import io.github.jimbozoomer.jugcraft.juganism.Juganism;
 import io.github.jimbozoomer.jugcraft.machine.MachineBlock;
 import io.github.jimbozoomer.jugcraft.machine.MachineKind;
 import io.github.jimbozoomer.jugcraft.machine.MachineUpgrades;
@@ -21,6 +22,10 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeManager;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluids;
@@ -94,7 +99,7 @@ public class AnaerobicGameTests {
     public void twoDigesterLanesSurviveReloadAndKeepBothProducts(GameTestHelper h){
         var m=place(h,IndustrialForms.ANAEROBIC_DIGESTER);
         m.selectRecipe(m.recipes(h.getLevel().getServer()).stream().filter(e -> e.id().getPath().endsWith("digest_farm_material")).findFirst().orElseThrow().id());
-        m.container().setItem(0,new ItemStack(net.minecraft.world.item.Items.WHEAT,32));
+        m.container().setItem(0,new ItemStack(Items.WHEAT,32));
         m.tanks().input(0).fill(Fluids.WATER,2000);
         long initial=m.energy().getAmount();ticks(h,m,173);
         h.assertTrue(m.lane(0)!=null && m.lane(1)!=null,"Two independently paid lanes");
@@ -146,7 +151,7 @@ public class AnaerobicGameTests {
         h.assertTrue(m.lane(0)==null && m.lane(1)==null,"Water alone cannot start digestion");h.succeed();
     }
     @GameTest
-    public void eachConstructionBillCraftsItsOwnMachine(GameTestHelper h){
+    public void onlyCurrentMachinesCanBeCrafted(GameTestHelper h){
         String[][] bills={
             {"steel_plate","steel_tank","steel_plate","steel_tank","electric_motor","steel_tank","steel_plate","basic_circuit","steel_plate"},
             {"steel_plate","fluid_tank","steel_plate","electric_motor","basic_circuit","machine_casing","steel_plate","steel_fluid_pipe","steel_plate"},
@@ -155,12 +160,48 @@ public class AnaerobicGameTests {
         var expected=List.of(IndustrialForms.ANAEROBIC_DIGESTER,IndustrialForms.BIOGAS_CLEANER,IndustrialForms.DIGESTATE_SEPARATOR,IndustrialForms.BIO_GENERATOR);
         for(int i=0;i<bills.length;i++){
             var stacks=java.util.Arrays.stream(bills[i]).map(id->new ItemStack(BuiltInRegistries.ITEM.getValue(Jugcraft.id(id)))).toList();
-            var input=net.minecraft.world.item.crafting.CraftingInput.of(3,3,stacks);
-            var check=net.minecraft.world.item.crafting.RecipeManager.createCheck(net.minecraft.world.item.crafting.RecipeType.CRAFTING);
+            var input=CraftingInput.of(3,3,stacks);
+            var check=RecipeManager.createCheck(RecipeType.CRAFTING);
             var result=check.getRecipeFor(input,h.getLevel());
-            h.assertTrue(result.isPresent() && result.get().value().assemble(input).is(expected.get(i).asItem()),"Distinct reachable recipe for "+expected.get(i).form().id());
-        }h.succeed();
+            var block = expected.get(i);
+            if (block == IndustrialForms.BIOGAS_CLEANER || block == IndustrialForms.DIGESTATE_SEPARATOR
+                    || block == IndustrialForms.BIO_GENERATOR) {
+                h.assertTrue(result.isEmpty(), "Retired crafting grid for " + block.form().id());
+            } else {
+                h.assertTrue(result.isPresent() && result.get().value().assemble(input).is(block.asItem()),
+                    "Expected construction recipe for " + block.form().id());
+            }
+        }
+        h.succeed();
     }
+
+    @GameTest
+    public void newAndSavedBioGeneratorsUpgrade(GameTestHelper h) {
+        var active = Juganism.Station.BIO.block;
+        var grid = CraftingInput.of(3, 3, List.of(
+                new ItemStack(Items.REDSTONE), part("infused_alloy"), new ItemStack(Items.REDSTONE),
+                part("bio_fuel"), part("basic_circuit"), part("bio_fuel"),
+                new ItemStack(Items.IRON_INGOT), part("infused_alloy"), new ItemStack(Items.IRON_INGOT)));
+        var recipes = RecipeManager.createCheck(RecipeType.CRAFTING);
+        var built = recipes.getRecipeFor(grid, h.getLevel());
+        h.assertTrue(built.isPresent() && built.get().value().assemble(grid).is(active.asItem()),
+                "Craft the current JUGANISM Bio Generator from basic parts");
+        for (Block base : List.of(active, IndustrialForms.BIO_GENERATOR)) {
+            var upgrade = CraftingInput.of(3, 3, List.of(
+                    part("steel_tank"), new ItemStack(base), part("steel_tank"),
+                    part("steel_plate"), part("steel_gear"), part("steel_plate"),
+                    part("steel_plate"), part("basic_circuit"), part("steel_plate")));
+            var result = recipes.getRecipeFor(upgrade, h.getLevel());
+            h.assertTrue(result.isPresent() && result.get().value().assemble(upgrade).is(IndustrialForms.LARGE_BIO_GENERATOR.asItem()),
+                    "Can upgrade " + base + " to the Large Bio Generator");
+        }
+        h.succeed();
+    }
+
+    private static ItemStack part(String path) {
+        return new ItemStack(BuiltInRegistries.ITEM.getValue(Jugcraft.id(path)));
+    }
+
     @GameTest(structure = ARENA)
     public void portsStayAttachedToTheRightPartInAllOrientations(GameTestHelper h) {
         for (FormMachineBlock block : List.of(IndustrialForms.ANAEROBIC_DIGESTER, IndustrialForms.BIOGAS_CLEANER, IndustrialForms.DIGESTATE_SEPARATOR, IndustrialForms.BIO_GENERATOR)) {

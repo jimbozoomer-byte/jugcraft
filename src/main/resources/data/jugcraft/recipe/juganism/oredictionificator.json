@@ -1,0 +1,26 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "minecraft:chest",
+    "C": "#c:circuits/basic",
+    "G": "minecraft:glass_pane",
+    "P": "jugcraft:dictionary",
+    "S": "#c:ingots/steel"
+  },
+  "pattern": [
+    "SGS",
+    "CPC",
+    "S#S"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:oredictionificator"
+  }
+}

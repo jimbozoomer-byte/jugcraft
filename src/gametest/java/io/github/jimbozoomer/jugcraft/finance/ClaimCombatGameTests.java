@@ -165,7 +165,7 @@ public final class ClaimCombatGameTests {
             h.assertTrue(UseEntityCallback.EVENT.invoker().interact(f.visitor, h.getLevel(), InteractionHand.MAIN_HAND, hostile, null)
                     == InteractionResult.FAIL, "Combat permission does not grant entity interaction");
             h.assertFalse(LandRegistry.mayBuild(f.visitor, h.getLevel(), f.target), "Combat does not grant building permission");
-            h.assertTrue(attack(f.visitor, f.owner) == InteractionResult.PASS, "Claim does not replace existing PvP policy");
+            h.assertTrue(attack(f.visitor, f.owner) == InteractionResult.FAIL, "No player attacks even when the claim permits interaction");
           }
         }
         h.succeed();

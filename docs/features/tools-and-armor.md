@@ -1,14 +1,16 @@
 # Bronze and steel tools and armor, and paxels
 
-Status: implemented on `feature/tools-25` (batch 25), stacked on `feature/chemistry-24`, awaiting review. Compiles and tests in CI only; **not yet played**.
+The [JUGANISM equipment update](juganism.md#workshop-equipment) changes tool art, steel handles and paxel assembly. The bronze and steel knight designs below remain in use.
+
+Batch 25 originally introduced the bronze and steel sets on `feature/tools-25`.
 Proposal issue: the owner, 2 October 2026, shared Mekanism jars ("lets integrate a bunch of this") and picked "Tools & armor" from the list Claude offered.
 Owner: jimbozoomer-byte
 Target milestone and tier: bronze (workshop) and steel tiers
 Primary specialty and supported player role: everyone: mining, building and fighting gear.
-Design inspiration: Mekanism: Tools by aidancbrady and team (MIT). Only the ideas are taken: metal tool sets and the paxel. No code, data or art was copied. Their jars are NeoForge builds for an older Minecraft, and Jugcraft only ships original art.
+The original design drew on Mekanism Tools by aidancbrady and team. The current handhelds use the owner's supplied TOOLS pack and local 26.3 behavior.
 
 ## Player experience
-- **Bronze and steel tool sets:** sword, pickaxe, axe, shovel and hoe, crafted like iron tools from bronze or steel ingots.
+- **Bronze and steel tool sets:** sword, pickaxe, axe, shovel and hoe, crafted from bronze or steel ingots. Steel tools use iron ingots for handles.
   - Bronze is iron-tier: same drops, a little more durable (320 uses) and quicker.
   - Steel reaches diamond-tier drops (obsidian, ancient debris) and lasts 900 uses: between iron and diamond.
 - **Bronze and steel armor:** helmet, chestplate, leggings and boots.
@@ -25,7 +27,7 @@ Design inspiration: Mekanism: Tools by aidancbrady and team (MIT). Only the idea
   - **Restyling:** at a smithing table, a Steampunk Pattern and a copper ingot turn a bronze piece into Steampunk Armor, and a Kaiser Pattern and a gold ingot turn a steel piece into Kaiser Armor. The same pattern and the metal's ingot turn it back. The protection is the same either way.
 - **Paxels for every tier** (wood, stone, iron, gold, diamond, netherite, bronze, steel).
   - One tool that mines like a pickaxe, an axe and a shovel.
-  - Crafted from the tier's pickaxe, axe and shovel; lasts as long as all three together.
+  - For these tiers, assemble the axe, pickaxe and shovel across the top with two sticks underneath (iron ingots for steel). Upgrade diamond to netherite at a smithing table. Wear carries over.
   - The netherite paxel does not burn.
 - Enchantable and repairable like vanilla gear (bronze or steel ingots repair their own gear), through the vanilla `pickaxes`, `swords`, `head_armor`… tags.
 - Two advancements (Suited Up, Jack of All Trades) and two handbook pages in the Steel chapter. Suited Up also counts the Kaiser pieces, which are steel armor in another look.
@@ -60,7 +62,8 @@ Steampunk and Kaiser Armor take every number from bronze and steel armor (`Jugcr
 Plain items; nothing new is saved. Recipes follow the `tin` (bronze) and `machines` (steel, paxels) feature switches.
 
 ## Dependencies and assets
-No new dependencies. Tool icons are drawn by `tools/gear_textures.py` from hand-made masks and the mod's own metal palettes. No vanilla or Mekanism texture is traced or recoloured.
+No new dependencies. The TOOLS import supplies bronze and steel hand tools and the eight original paxel sprites. Older icon masks remain in `tools/gear_textures.py`.
+
 - **Armor icons** are hand-drawn 16×16 maps, `tools/armor_icons/<piece>.txt`, coloured by `tools/armor_icons.py`.
 - **The worn armor** is the 3D knight armor: `tools/knight_armor.py`, on the toolkit described in [knight-armor.md](knight-armor.md).
 - **The old flat worn layers** are still generated for bronze and steel (`tools/gear_textures.py` `METAL_ARMOR_LOOK`, in the looks Steampunk and Kaiser Armor keep), but nothing names them: bronze and steel have no equipment asset files now ([knight-armor.md](knight-armor.md)). Steampunk and Kaiser Armor's icons and worn layers are the hand-drawn pixel maps in `tools/armor_styles.py`.

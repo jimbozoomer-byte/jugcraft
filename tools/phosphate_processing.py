@@ -98,7 +98,7 @@ GUIDE_PAGES = [
     dict(title='Food-grade acid and cola',icon='jugcraft:cola',text=[
         'Purify the acid before it goes near food. The compact Chemical Reactor dilutes 250 mB Industrial Phosphoric Acid with 250 mB water and passes it over one charcoal into one glass bottle: a vial of Food-grade Phosphoric Acid, in 200 ticks at base 48 JE/t. These are game batches, not real food-processing instructions.',
         'Craft the vial with one Caramel, two sugar (or glucose syrup made into sugar), one Cinnamon, one Vanilla Pods and one Lemon into a bottle of Cola Syrup. The syrup is mixed in the vial, so no bottle is left over.',
-        'The Chemical Reactor carbonates one Cola Syrup with 500 mB water and 250 mB carbon dioxide into three bottles of Cola, filling the syrup bottle and two more glass bottles, in 120 ticks at base 32 JE/t. Carbon dioxide comes from calcite dissolved in hydrochloric acid in the same reactor, cement burnt with its CO2 captured, or the Biogas Cleaner.',
+        'The Chemical Reactor carbonates one Cola Syrup with 500 mB water and 250 mB carbon dioxide into three bottles of Cola, filling the syrup bottle and two more glass bottles, in 120 ticks at base 32 JE/t. Carbon dioxide comes from calcite dissolved in hydrochloric acid in the same reactor, cement burnt with its CO2 captured, or the Gas Scrubber.',
         'Cola gives 3 hunger, a little saturation and Speed for 45 seconds, and leaves its glass bottle. Industrial acid itself is never an ingredient: only the purified vial.']),
 ]
 

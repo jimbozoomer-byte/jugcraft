@@ -22,8 +22,8 @@ import net.minecraft.world.item.ItemStack;
 final class EncyclopediaWidgets {
 	/** One item slot, with its frame. */
 	static final int SLOT = 18;
-	private static final int FRAME = 0xFFB6A078;
-	private static final int WELL = 0xFFDFCFAD;
+	private static final int FRAME = 0xFF68788B;
+	private static final int WELL = 0xFF161E30;
 	private static final int DONE = 0xFF55C46A;
 	private static final int NEXT = 0xFFFFC23D;
 	private static final int OPEN = 0xFF6FC8F0;
@@ -242,12 +242,12 @@ final class EncyclopediaWidgets {
 			}
 			int arrowX = getX() + 3 * SLOT + 2;
 			int middle = getY() + (rows * SLOT - font.lineHeight) / 2;
-			graphics.text(font, "→", arrowX, middle, BookArt.MUTED, false);
+			graphics.text(font, "→", arrowX, middle, EncyclopediaScreen.MUTED, false);
 			int resultX = arrowX + 12;
 			int resultY = getY() + (rows * SLOT - SLOT) / 2;
 			ItemStack result = new ItemStack(grid.result(), Math.max(1, grid.count()));
 			slot(graphics, font, result, resultX, resultY, mouseX, mouseY);
-			graphics.text(font, station(grid), getX(), getY() + rows * SLOT + 3, BookArt.MUTED, false);
+			graphics.text(font, station(grid), getX(), getY() + rows * SLOT + 3, EncyclopediaScreen.MUTED, false);
 		}
 
 		@Override

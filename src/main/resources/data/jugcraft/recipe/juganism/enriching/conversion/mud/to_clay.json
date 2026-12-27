@@ -1,0 +1,15 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:enriching",
+  "ingredient": "minecraft:mud",
+  "result": {
+    "count": 1,
+    "id": "minecraft:clay"
+  },
+  "time": 200
+}

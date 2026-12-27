@@ -28,22 +28,22 @@ public final class FlightManual {
     /** Extra materials for building and running the machines used by stock().
      * Assumes a crafting table and ready ingots. Fuel includes the generator
      * allowance tested by MarsWorkshopGameTests.fuelledWorkshop. */
-    public static final int GENERATOR_COAL=12;
+    public static final int GENERATOR_COAL=38;
+    public static final long STOCK_ENERGY=419_600L;
     public static List<Supply> workshop(){
-        return List.of(new Supply(Items.COPPER_INGOT,46),part("tin_ingot",19),part("zinc_ingot",29),
-                new Supply(Items.IRON_INGOT,61),part("nickel_ingot",20),new Supply(Items.REDSTONE,6),
-                new Supply(Items.COBBLESTONE,52),new Supply(Items.BRICKS,27),
-                new Supply(Items.SMOOTH_STONE,6),new Supply(Items.OAK_PLANKS,11),
-                new Supply(Items.COAL,10+GENERATOR_COAL));
+        return List.of(new Supply(Items.COPPER_INGOT,31),part("tin_ingot",9),part("zinc_ingot",21),
+                new Supply(Items.IRON_INGOT,68),part("nickel_ingot",20),part("osmium_ingot",2),
+                new Supply(Items.REDSTONE,7),new Supply(Items.COBBLESTONE,68),new Supply(Items.BRICKS,27),
+                new Supply(Items.SMOOTH_STONE,6),new Supply(Items.OAK_PLANKS,13),
+                new Supply(Items.COAL,8+GENERATOR_COAL));
     }
 
     /** Inputs for an equipped workshop. Process these into supplies(). */
     public static List<Supply> stock(){
-        return List.of(part("bauxite",22),new Supply(Items.IRON_INGOT,23),new Supply(Items.COAL,28),
-                new Supply(Items.COPPER_INGOT,9),part("tin_ingot",6),new Supply(Items.QUARTZ,3),
-                part("silver_ingot",1),part("nickel_ingot",1),part("rubber_log",9),
+        return List.of(part("bauxite",22),new Supply(Items.IRON_INGOT,21),new Supply(Items.COAL,28),
+                new Supply(Items.COPPER_INGOT,4),part("tin_ingot",1),part("osmium_ingot",4),part("rubber_log",9),
                 new Supply(Items.GLASS,12),new Supply(Items.WOOL.white(),5),
-                new Supply(Items.BLAZE_POWDER,1),new Supply(Items.REDSTONE,1));
+                new Supply(Items.BLAZE_POWDER,1),new Supply(Items.REDSTONE,15));
     }
 
     private static Item material(String name){
@@ -54,7 +54,7 @@ public final class FlightManual {
         static final Map<Item,Item> RAW = Map.of(
                 Items.IRON_INGOT,Items.RAW_IRON, Items.COPPER_INGOT,Items.RAW_COPPER,
                 material("tin_ingot"),material("raw_tin"), material("zinc_ingot"),material("raw_zinc"),
-                material("nickel_ingot"),material("raw_nickel"), material("silver_ingot"),material("raw_silver"));
+                material("nickel_ingot"),material("raw_nickel"), material("osmium_ingot"),material("raw_osmium"));
     }
 
     /** The workshop and ship draw on the same stockpile. The first sheet lists
@@ -64,7 +64,7 @@ public final class FlightManual {
         for(var list:List.of(workshop(),stock()))for(var s:list)totals.merge(s.item(),s.needed(),Integer::sum);
         var ordered=new ArrayList<Supply>();
         for(var item:List.of(Items.IRON_INGOT,Items.COPPER_INGOT,material("tin_ingot"),material("zinc_ingot"),
-                material("nickel_ingot"),material("silver_ingot"),material("bauxite"),Items.COAL,Items.REDSTONE,Items.QUARTZ)){
+                material("nickel_ingot"),material("osmium_ingot"),material("bauxite"),Items.COAL,Items.REDSTONE)){
             var n=totals.remove(item);
             if(n!=null)ordered.add(new Supply(item,n));
         }
@@ -118,6 +118,8 @@ public final class FlightManual {
             new Topic(Section.MARKET,"shellfish",Bellwater.TRAY,Bellwater.MUSSEL,Bellwater.NACRE,Bellwater.TILE,Bellwater.CHOWDER),
             new Topic(Section.MARKET,"bells",Bellmarket.BELL,Bellmarket.FRAGMENT,CHIME,Bellmarket.DOORS[0],Bellmarket.DOORS[1],Bellmarket.DOORS[2]),
             new Topic(Section.MARKET,"moth",Bellmarket.COCOON,Milkglass.CLOVER),
+            new Topic(Section.MARKET,"relief",Relief.LAMP,Relief.FRUIT,Relief.POT,Relief.KEEPSAKE),
+            new Topic(Section.MARKET,"convoy",Convoy.MEMORY,Convoy.ECHO,Convoy.GRATE,Convoy.BRONZE),
             new Topic(Section.FARM,"dairy",MoonDairy.CAP,MoonDairy.CURD,MoonDairy.FRESH,LunarChoir.LIGHT,MoonDairy.AGED),
             new Topic(Section.FARM,"herd",Milkglass.BED,Milkglass.CLOVER,Milkglass.CARRIER,Milkglass.TIN,Milkglass.MILK),
             new Topic(Section.FARM,"vat",Milkglass.VAT,Milkglass.CULTURE,Milkglass.BUNDLE,Milkglass.PRESS),
@@ -130,6 +132,7 @@ public final class FlightManual {
             new Topic(Section.GATE,"freight_meals",FreightCanteen.STOVE,MoonDairy.CURD,LunarTimber.SPIRE.flower,FreightCanteen.BRAID),
             new Topic(Section.GATE,"reserve",RESERVE,PRIZE,PACK,AIR),
             new Topic(Section.GATE,"keeper",GateKeeper.MASK,GateKeeper.TILES[0],GateKeeper.TILES[1],GateKeeper.TILES[2],GateKeeper.DOOR),
+            new Topic(Section.GATE,"inverted_choir",InvertedChoir.TONE,InvertedChoir.SKYLINE),
             new Topic(Section.ORCHARD,"groves",LunarTimber.WILLOW.sapling,LunarTimber.PEAR.sapling,LunarTimber.SPIRE.sapling,
                     LunarGrove.MOSS,LunarGrove.TURF,LunarMaterials.POT),
             new Topic(Section.ORCHARD,"harvest",LunarTimber.WILLOW.harvest,LunarTimber.PEAR.harvest,LunarTimber.SPIRE.harvest),
@@ -174,6 +177,7 @@ public final class FlightManual {
             new Topic(Section.TEMPLES,"orreries",TempleOrrery.GIFTS[0],TempleOrrery.GIFTS[1],TempleOrrery.GIFTS[2]),
             new Topic(Section.TEMPLES,"temple_building",BridgeSail.CLOTH,TempleCraft.HEM,TempleCraft.BRINE,TempleCraft.PLINTH),
             new Topic(Section.BELT,"belt",KIT,DriftBelt.CHART,DriftBelt.BEACON),
+            new Topic(Section.BELT,"grip_hares",DriftBelt.ROOT,DriftBelt.DOWN,DriftCrew.NEST,DriftBelt.LADDER),
             new Topic(Section.BELT,"drift_farms",DriftBelt.GARDEN,DriftBelt.ROOT,DriftBelt.PLATE,DriftBelt.PIE),
             new Topic(Section.BELT,"mica_beds",MineralBeds.BED,MineralBeds.FAN,MineralBeds.GRIDDLE),
             new Topic(Section.BELT,"drift_salvage",DriftBelt.LOCKER,DriftBelt.TALLY,DriftBelt.BRINE,DriftBelt.DECK),

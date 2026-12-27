@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "jugcraft:thermal_evaporation_block",
+    "B": "minecraft:bucket",
+    "C": "#c:circuits/advanced",
+    "G": "minecraft:glass_pane"
+  },
+  "pattern": [
+    "CGC",
+    "#B#",
+    "###"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:thermal_evaporation_controller"
+  }
+}

@@ -208,7 +208,7 @@ WORKSHOP = {"mendvetch": "recipe", "crucible": "recipe", "formula": "recipe", "l
             "rooted_thallite_foundation": "ritual:root_and_rivet", "crucible_stand": "recipe", "courier_post": "recipe",
             "clockwork_porter": "recipe", "porter_key": "recipe", "verdant_bed": "recipe", "sunpetal": "recipe",
             "dewmoss": "recipe", "gloamcap": "recipe"}
-FACTORY = {"coal_generator": "recipe", "copper_cable": "recipe", "machine_casing": "recipe", "metal_press": "recipe",
+FACTORY = {"heat_generator": "recipe:juganism/generator/heat", "copper_cable": "recipe", "machine_casing": "recipe", "metal_press": "recipe",
            "electric_pump": "recipe", "bronze_fluid_pipe": "recipe"}
 CHUNK_C_ITEMS = ["rooted_thallite_foundation", "crucible_stand"]
 # Concordance Chunk D (D-09): the pact hall's route (tools/concordance_journey.py PACT). PACT_HALL: every Concordance thing

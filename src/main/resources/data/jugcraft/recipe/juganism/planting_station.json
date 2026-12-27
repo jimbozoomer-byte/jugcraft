@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ACA",
+    "#X#",
+    "ACA"
+  ],
+  "key": {
+    "#": "jugcraft:bio_fuel",
+    "A": "jugcraft:reinforced_alloy",
+    "C": "#c:circuits/elite",
+    "X": "jugcraft:steel_casing"
+  },
+  "result": {
+    "id": "jugcraft:planting_station",
+    "count": 1
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:empty_parts",
+  "category": "misc",
+  "key": {
+    "#": "minecraft:polished_blackstone_pressure_plate",
+    "E": "jugcraft:energy_tablet",
+    "S": "#c:ingots/steel"
+  },
+  "pattern": [
+    "###",
+    "SES"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:chargepad"
+  }
+}

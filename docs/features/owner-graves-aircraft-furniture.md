@@ -53,7 +53,15 @@ The supplied workstation model and material icon are retained. A native Fabric e
 
 Build pays the server-computed material cost. Recycle returns 75% of the cost. Server checks workstation proximity, claim permissions, inventory space and request rate before changing items. Designs retain their name and parts on placement, breaking, creative picking, saving and grave recovery. Optional features are a seat, 27-slot storage, toggleable light, three bounded particle effects and three interaction sounds. Storage takes priority over seating; sneak-use toggles lights.
 
-This is a bounded native adaptation, not full source-editor parity: one-block designs, at most 32 parts, 64 saved designs and eight material presets. Oversized/rotated individual parts, arbitrary textures and the source online marketplace are not included. Custom furniture currently uses a common inventory icon; the placed design renders its actual geometry. Native validation rejects oversized, malformed and deeply nested input.
+Each design fits one block and can have up to 32 parts. The library holds 64 saved designs. The editor supports eight material presets. Oversized or rotated individual parts, arbitrary textures and an online marketplace remain outside the current editor.
+
+### Recognizing a design in the inventory
+
+The hotbar, inventory and held item show the furniture's actual shape and materials. Two cabinets with the same name can look different. Renaming a piece leaves its appearance alone. Existing stacks work with their saved design. A missing or invalid design uses the same oak stool fallback as placement.
+
+The client uses Minecraft's special item model with the same drawing code as the placed furniture. The immutable list of parts identifies each preview, including glass and flat panels. The renderer caches up to 64 parsed designs and releases them on resource reload. It never opens the local library to draw a stack. Costs, storage, recycling and server checks are unchanged.
+
+OpenAI Codex (GPT-6) extended `ArtisanClientGameTests` to show a cabinet, stool, lamp, glass case and flat panel together in `artisan_storage_menu`. The test also compares 72 variants through Minecraft's inventory model resolver and checks the fallback and rename behavior.
 
 Recipes: the artisan workstation uses iron, planks and a crafting table; two planks and a stick make eight furniture materials. `tools/artisan_furniture.py` reproduces wrappers and copies supplied workstation art without changing the originals.
 

@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:tool_assembly",
+  "category": "equipment",
+  "key": {
+    "A": "jugcraft:refined_glowstone_axe",
+    "P": "jugcraft:refined_glowstone_pickaxe",
+    "R": "minecraft:stick",
+    "S": "jugcraft:refined_glowstone_shovel"
+  },
+  "pattern": [
+    "APS",
+    " R ",
+    " R "
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:refined_glowstone_paxel"
+  }
+}

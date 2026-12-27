@@ -66,6 +66,8 @@ public record WorkshopRecipe(Recipe.CommonInfo commonInfo, int station, List<Mul
     public String group() { return ""; }
     public RecipeSerializer<WorkshopRecipe> getSerializer() { return JugcraftWorkshop.SERIALIZER; }
     public RecipeType<WorkshopRecipe> getType() { return JugcraftWorkshop.RECIPES; }
+    /** The workshop uses its own recipe selector and tool slot. */
+    @Override public boolean isSpecial() { return true; }
     public PlacementInfo placementInfo() { return PlacementInfo.NOT_PLACEABLE; }
     public RecipeBookCategory recipeBookCategory() { return RecipeBookCategories.CRAFTING_MISC; }
 }

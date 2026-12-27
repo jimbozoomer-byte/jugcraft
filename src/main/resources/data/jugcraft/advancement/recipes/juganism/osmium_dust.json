@@ -1,0 +1,36 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "unlocked": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "jugcraft:osmium_dust"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlocked"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "jugcraft:juganism/processing/osmium/ingot/from_dust_smelting",
+      "jugcraft:juganism/processing/osmium/ingot/from_dust_blasting",
+      "jugcraft:juganism/upgrade/speed",
+      "jugcraft:juganism/electrolytic_core"
+    ]
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ]
+}

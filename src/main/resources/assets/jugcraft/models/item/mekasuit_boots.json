@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "jugcraft:item/juganism/mekasuit_boots",
+    "layer1": "jugcraft:item/juganism/mekasuit_boots_tint_layer"
+  }
+}

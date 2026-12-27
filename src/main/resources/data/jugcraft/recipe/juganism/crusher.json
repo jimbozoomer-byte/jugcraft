@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "minecraft:lava_bucket",
+    "C": "#c:circuits/basic",
+    "R": "minecraft:redstone",
+    "X": "jugcraft:steel_casing"
+  },
+  "pattern": [
+    "RCR",
+    "BXB",
+    "RCR"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:juganism_crusher"
+  }
+}

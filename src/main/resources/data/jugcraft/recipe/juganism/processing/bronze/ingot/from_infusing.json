@@ -1,0 +1,22 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "tin"
+    }
+  ],
+  "type": "jugcraft:metallurgic_infusing",
+  "ingredient": "minecraft:copper_ingot",
+  "result": {
+    "count": 4,
+    "id": "jugcraft:bronze_ingot"
+  },
+  "time": 200,
+  "input_count": 3,
+  "infusion": "tin",
+  "units": 10
+}

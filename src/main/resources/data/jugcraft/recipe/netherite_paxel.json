@@ -5,15 +5,12 @@
       "feature": "machines"
     }
   ],
-  "type": "minecraft:crafting_shapeless",
-  "category": "equipment",
-  "ingredients": [
-    "minecraft:netherite_pickaxe",
-    "minecraft:netherite_axe",
-    "minecraft:netherite_shovel"
-  ],
+  "type": "minecraft:smithing_transform",
+  "addition": "minecraft:netherite_ingot",
+  "base": "jugcraft:diamond_paxel",
   "result": {
-    "id": "jugcraft:netherite_paxel",
-    "count": 1
-  }
+    "count": 1,
+    "id": "jugcraft:netherite_paxel"
+  },
+  "template": "minecraft:netherite_upgrade_smithing_template"
 }

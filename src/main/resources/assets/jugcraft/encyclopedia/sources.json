@@ -143,6 +143,51 @@
   },
   {
     "category": "Mining",
+    "title": "Osmium Middle",
+    "note": "Start near Y 12, the middle of the placement range. Search underground in the Overworld. Bring a stone pickaxe or better. Use Silk Touch for the intact block. Leave it off to gather the material.",
+    "items": [
+      "jugcraft:deepslate_osmium_ore",
+      "jugcraft:osmium_ore",
+      "jugcraft:raw_osmium"
+    ],
+    "icon": "jugcraft:osmium_ore",
+    "band": [
+      -32,
+      56
+    ]
+  },
+  {
+    "category": "Mining",
+    "title": "Osmium Small",
+    "note": "Search underground in the Overworld. Bring a stone pickaxe or better. Use Silk Touch for the intact block. Leave it off to gather the material.",
+    "items": [
+      "jugcraft:deepslate_osmium_ore",
+      "jugcraft:osmium_ore",
+      "jugcraft:raw_osmium"
+    ],
+    "icon": "jugcraft:osmium_ore",
+    "band": [
+      -64,
+      64
+    ]
+  },
+  {
+    "category": "Mining",
+    "title": "Osmium Upper",
+    "note": "Check high mountains for pale blue flecks in stone. Bring a stone pickaxe or better. Use Silk Touch for the intact block. Leave it off to gather the material.",
+    "items": [
+      "jugcraft:deepslate_osmium_ore",
+      "jugcraft:osmium_ore",
+      "jugcraft:raw_osmium"
+    ],
+    "icon": "jugcraft:osmium_ore",
+    "band": [
+      72,
+      343
+    ]
+  },
+  {
+    "category": "Mining",
     "title": "Phosphate",
     "note": "Start near Y 16, the middle of the placement range. Search underground in the Overworld. Bring a stone pickaxe or better. Use Silk Touch for the intact block. Leave it off to gather the material.",
     "items": [

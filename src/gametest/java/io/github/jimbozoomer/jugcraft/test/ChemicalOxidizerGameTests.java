@@ -228,8 +228,10 @@ public class ChemicalOxidizerGameTests {
 		CraftingInput oxidizer = CraftingInput.of(3, 3, List.of(plate, new ItemStack(Items.FURNACE), plate, stack("electric_motor"),
 				stack("basic_circuit"), new ItemStack(Items.GLASS), plate, stack("machine_casing"), plate));
 		Optional<RecipeHolder<CraftingRecipe>> built = crafting.getRecipeFor(oxidizer, level);
-		helper.assertTrue(built.isPresent() && built.get().value().assemble(oxidizer).is(IndustrialForms.CHEMICAL_OXIDIZER.asItem()),
-				"Four plates, a furnace, a motor, a basic circuit, glass and a casing make the Oxidizer");
+		helper.assertTrue(built.isEmpty(), "The old starter bill is retired");
+		CraftingInput expanded = CraftingInput.of(3, 3, List.of(plate, stack("oxidizer_burner"), plate, stack("electric_motor"),
+				stack("basic_circuit"), stack("machine_casing"), plate, ItemStack.EMPTY, plate));
+		helper.assertTrue(crafting.getRecipeFor(expanded, level).isEmpty(), "The alternate bill is retired");
 		helper.succeed();
 	}
 

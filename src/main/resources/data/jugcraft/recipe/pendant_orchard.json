@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DDD",
+    " C "
+  ],
+  "key": {
+    "D": "jugcraft:dawn_drop",
+    "C": "jugcraft:moon_chalk"
+  },
+  "result": {
+    "id": "jugcraft:pendant_orchard",
+    "count": 1
+  }
+}

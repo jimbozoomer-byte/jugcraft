@@ -1,0 +1,22 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:juganism_sawing",
+  "ingredient": "minecraft:chiseled_bookshelf",
+  "result": {
+    "count": 6,
+    "id": "minecraft:oak_planks"
+  },
+  "time": 200,
+  "secondary": {
+    "result": {
+      "id": "minecraft:oak_slab",
+      "count": 3
+    },
+    "chance": 1.0
+  }
+}

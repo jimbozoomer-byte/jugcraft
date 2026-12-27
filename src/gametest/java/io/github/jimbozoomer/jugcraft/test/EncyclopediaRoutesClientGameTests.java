@@ -6,6 +6,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import io.github.jimbozoomer.jugcraft.Jugcraft;
 import io.github.jimbozoomer.jugcraft.client.EncyclopediaClient;
 import io.github.jimbozoomer.jugcraft.client.EncyclopediaScreen;
+import io.github.jimbozoomer.jugcraft.client.GuideAtlas;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.input.MouseButtonInfo;
 import net.minecraft.network.chat.Component;
@@ -37,25 +38,22 @@ public class EncyclopediaRoutesClientGameTests implements FabricClientGameTest {
 
 			// The key, from the game.
 			context.getInput().pressKey(EncyclopediaClient.key());
-			context.waitForScreen(EncyclopediaScreen.class);
-			context.runOnClient(client -> ((EncyclopediaScreen) client.gui.screen()).pressChapter("technology"));
-			context.waitForScreen(EncyclopediaRoutesScreen.class);
+            context.waitForScreen(GuideAtlas.class);
 			context.waitTicks(2);
 			context.runOnClient(client -> client.gui.toastManager().clear());
                 context.waitTicks(2);
                 context.takeScreenshot("jugcraft_encyclopedia_home");
 
 			// Technology: a milestone opens the handbook at its stage, which closes back to the route.
-			context.runOnClient(client -> ((EncyclopediaRoutesScreen) client.gui.screen()).showRoute(0));
+            context.runOnClient(client -> ((GuideAtlas)client.gui.screen()).open("technology", "osmium_ingot"));
 			context.waitTicks(2);
 			context.runOnClient(client -> client.gui.toastManager().clear());
                 context.waitTicks(2);
                 context.takeScreenshot("jugcraft_encyclopedia_technology");
-			context.clickScreenButton("ui.jugcraft.book.progression");
-            context.waitTicks(2);
-            context.getInput().pressKey(InputConstants.KEY_DOWN);
-            context.getInput().pressKey(InputConstants.KEY_DOWN);
-			context.getInput().pressKey(InputConstants.KEY_RETURN);
+
+            context.getInput().pressKey(InputConstants.KEY_RETURN);
+            context.waitForScreen(EncyclopediaRoutesScreen.class);
+            context.clickScreenButton("ui.jugcraft.book.open_entry");
 			context.waitForScreen(HandbookScreen.class);
 			context.waitTicks(2);
 			context.runOnClient(client -> client.gui.toastManager().clear());
@@ -70,19 +68,16 @@ public class EncyclopediaRoutesClientGameTests implements FabricClientGameTest {
 
 			// Magic: the codex is loaded, and a milestone opens it at its category.
 			context.getInput().pressKey(InputConstants.KEY_BACKSPACE);
-			context.waitFor(client -> client.gui.screen() instanceof EncyclopediaRoutesScreen screen && screen.route() < 0);
+            context.waitForScreen(GuideAtlas.class);
 			boolean codex = context.computeOnClient(client -> BookDataManager.get().getBook(Jugcraft.id("arcane_concordance")) != null);
 			if (!codex) {
 				throw new AssertionError("The Arcane Concordance codex is not loaded on the client");
 			}
-			context.runOnClient(client -> ((EncyclopediaRoutesScreen) client.gui.screen()).showRoute(1));
+            context.runOnClient(client -> ((GuideAtlas)client.gui.screen()).open("concordance", "radiance"));
 			context.waitTicks(2);
 			context.runOnClient(client -> client.gui.toastManager().clear());
                 context.waitTicks(2);
                 context.takeScreenshot("jugcraft_encyclopedia_magic");
-			context.clickScreenButton("ui.jugcraft.book.progression");
-            context.waitTicks(2);
-            for (int i = 0; i < 6; i++) context.getInput().pressKey(InputConstants.KEY_DOWN);
 			context.getInput().pressKey(InputConstants.KEY_RETURN);
 			context.waitForScreen(BookParentNodeScreen.class);
 			context.waitTicks(5);
@@ -93,9 +88,10 @@ public class EncyclopediaRoutesClientGameTests implements FabricClientGameTest {
 
 			// The guide directory is a child of the live encyclopedia; closing returns there.
 			context.getInput().pressKey(EncyclopediaClient.key());
-			context.waitForScreen(EncyclopediaScreen.class);
-			context.runOnClient(client -> ((EncyclopediaScreen) client.gui.screen()).pressChapter("technology"));
-			context.waitForScreen(EncyclopediaRoutesScreen.class);
+            context.waitForScreen(GuideAtlas.class);
+            context.runOnClient(client -> ((GuideAtlas)client.gui.screen()).open("technology", "osmium_ingot"));
+            context.getInput().pressKey(InputConstants.KEY_RETURN);
+            context.waitForScreen(EncyclopediaRoutesScreen.class);
             context.getInput().pressKey(InputConstants.KEY_DOWN);
             // Enter must activate the focused Contents button, not reopen the selected topic.
             context.runOnClient(client -> {
@@ -105,15 +101,14 @@ public class EncyclopediaRoutesClientGameTests implements FabricClientGameTest {
                 screen.setFocused(contents);
             });
             context.getInput().pressKey(InputConstants.KEY_RETURN);
-			context.waitForScreen(EncyclopediaScreen.class);
+            context.waitForScreen(GuideAtlas.class);
 			context.getInput().pressKey(ESCAPE);
 			context.waitForScreen(null);
 
 			// The encyclopedia's key closes the guides too, as it closes the encyclopedia.
 			context.getInput().pressKey(EncyclopediaClient.key());
-			context.waitForScreen(EncyclopediaScreen.class);
-			context.runOnClient(client -> ((EncyclopediaScreen) client.gui.screen()).pressChapter("technology"));
-			context.waitForScreen(EncyclopediaRoutesScreen.class);
+            context.waitForScreen(GuideAtlas.class);
+            context.runOnClient(client -> ((GuideAtlas)client.gui.screen()).open("technology", "osmium_ingot"));
 			context.getInput().pressKey(EncyclopediaClient.key());
 			context.waitForScreen(null);
 		}

@@ -1,7 +1,7 @@
 package io.github.jimbozoomer.jugcraft.energy;
 
 import io.github.jimbozoomer.jugcraft.machine.LineDispatch;
-
+import io.github.jimbozoomer.jugcraft.logistics.RouteChunks;
 import io.github.jimbozoomer.jugcraft.finance.ClaimTransfers;
 import io.github.jimbozoomer.jugcraft.finance.LandRegistry;
 import java.util.ArrayDeque;
@@ -43,7 +43,10 @@ public final class EnergyNetworks {
 	 */
 	public static long pushToNeighbors(Level level, BlockPos pos, EnergyStorage source, long maxAmount, Iterable<Direction> sides) {
 		long moved = 0;
-		for (Direction side : sides) {
+		List<Network> visited = null;
+		sidesLoop:
+		for (var iterator = sides.iterator(); iterator.hasNext();) {
+			Direction side = iterator.next();
 			long before=moved;
 			long budget = Math.min(maxAmount - moved, source.getAmount());
 			if (budget <= 0) {
@@ -52,8 +55,16 @@ public final class EnergyNetworks {
 			BlockPos neighbor = pos.relative(side);
             if (!level.hasChunkAt(neighbor)) continue;
             if (!ClaimTransfers.allowed(level, pos, neighbor) || !io.github.jimbozoomer.jugcraft.jimtafacts.industry.TransportAttachments.openEnergyEdge(level, pos, side)) continue;
-			if (level.getBlockState(neighbor).getBlock() instanceof CableBlock cable) {
+			if (level.getBlockState(neighbor).getBlock() instanceof CableBlock) {
+				// A loop can touch several output faces. Count it once per push, even at a chunk boundary.
+				if (visited != null) {
+					for (Network prior : visited) if (prior.cables.contains(neighbor)) continue sidesLoop;
+				}
 				Network network = network(level, neighbor);
+				if (iterator.hasNext()) {
+					if (visited == null) visited = new ArrayList<>(2);
+					visited.add(network);
+				}
 				moved += network.distribute(level, pos, source, Math.min(budget, network.rate));
 			} else {
 				EnergyStorage target = EnergyStorage.SIDED.find(level, neighbor, side.getOpposite());
@@ -71,10 +82,17 @@ public final class EnergyNetworks {
 		if (from.transferIdentity() == to.transferIdentity() || !from.supportsExtraction() || !to.supportsInsertion() || maxAmount <= 0) {
 			return 0;
 		}
-		// Simulate both sides (transactions are aborted when not committed), then move the exact amount.
+		// Commit immediately when the receiver accepts the entire debit. A partial
+		// acceptance rolls both ends back before retrying the smaller amount.
 		long amount;
-		try (Transaction simulation = Transaction.openOuter()) {
-			amount = to.insert(from.extract(maxAmount, simulation), simulation);
+		try (Transaction transaction = Transaction.openOuter()) {
+			long extracted = from.extract(maxAmount, transaction);
+			if (extracted <= 0) return 0;
+			amount = to.insert(extracted, transaction);
+			if (amount == extracted) {
+				transaction.commit();
+				return amount;
+			}
 		}
 		if (amount <= 0) {
 			return 0;
@@ -105,13 +123,12 @@ public final class EnergyNetworks {
 	private static Network network(Level level, BlockPos cablePos) {
 		Map<BlockPos, Network> networks = CACHE.computeIfAbsent(level, l -> new HashMap<>());
 		Network cached = networks.get(cablePos);
-		if (cached != null && cached.revision == LandRegistry.revision(level) && cached.cables.stream().allMatch(level::hasChunkAt)
-                && cached.endpoints.stream().allMatch(e -> level.hasChunkAt(e.pos))) {
+		if (cached != null && cached.revision == LandRegistry.revision(level) && cached.chunks.matches(level)) {
 			return cached;
 		}
 		Network network = Network.discover(level, cablePos);
         network.revision = LandRegistry.revision(level);
-		for (BlockPos cable : network.cacheable ? network.cables : Set.<BlockPos>of()) {
+		for (BlockPos cable : network.cables) {
 			networks.put(cable, network);
 		}
 		return network;
@@ -122,14 +139,16 @@ public final class EnergyNetworks {
 		private final Set<BlockPos> cables = new HashSet<>();
 		private final List<Endpoint> endpoints = new ArrayList<>();
         private final List<BlockPos> observers = new ArrayList<>();
-        private boolean cacheable = true;
+		// Every cable and endpoint plus missing neighbors. An edge can reopen
+		// without a block update when the other half of a line loads.
+		private final RouteChunks chunks = new RouteChunks();
 		/** JE per push: the slowest cable tier in the network sets it. */
 		private long rate = Long.MAX_VALUE;
         private long revision;
 
 		static Network discover(Level level, BlockPos start) {
 			Network network = new Network();
-            if (!level.hasChunkAt(start) || !(level.getBlockState(start).getBlock() instanceof CableBlock first)
+            if (!network.chunks.loaded(level, start) || !(level.getBlockState(start).getBlock() instanceof CableBlock first)
                     || !first.conducts(level.getBlockState(start))) { network.rate = 0; return network; }
 			ArrayDeque<BlockPos> queue = new ArrayDeque<>();
 			queue.add(start.immutable());
@@ -143,7 +162,7 @@ public final class EnergyNetworks {
 				}
 				for (Direction direction : Direction.values()) {
 					BlockPos next = cable.relative(direction).immutable();
-                    if (!level.hasChunkAt(next)) { network.cacheable = false; continue; }
+					if (!network.chunks.loaded(level, next)) continue;
                     if (!ClaimTransfers.allowed(level, cable, next) || !io.github.jimbozoomer.jugcraft.jimtafacts.industry.TransportAttachments.openEnergyEdge(level, cable, direction)) continue;
 					if (level.getBlockState(next).getBlock() instanceof CableBlock candidate) {
                         if (!candidate.conducts(level.getBlockState(next))) continue;
@@ -163,34 +182,48 @@ public final class EnergyNetworks {
 
 		/** Splits energy evenly across every storage that can accept it (each counted once), except the source. */
 		long distribute(Level level, BlockPos sourcePos, EnergyStorage source, long budget) {
-			List<EnergyStorage> receivers = new ArrayList<>();
-			Set<Object> identities = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+			if (budget <= 0 || endpoints.isEmpty()) return 0;
+			List<EnergyStorage> receivers = null;
+			Set<Object> identities = null;
+			Object sourceIdentity = source.transferIdentity();
 			for (Endpoint endpoint : endpoints) {
-                if (!level.hasChunkAt(endpoint.pos)) continue;
-                if (!ClaimTransfers.allowed(level, sourcePos, endpoint.pos)) continue;
-				if (endpoint.pos.equals(sourcePos)) {
-					continue;
-				}
+				if (endpoint.pos.equals(sourcePos) || !ClaimTransfers.allowed(level, sourcePos, endpoint.pos)) continue;
 				EnergyStorage storage = EnergyStorage.SIDED.find(level, endpoint.pos, endpoint.side);
-				if (storage != null && storage.supportsInsertion() && storage.transferIdentity() != source.transferIdentity()
-						&& identities.add(storage.transferIdentity())) {
-					receivers.add(storage);
+				if (storage == null || !storage.supportsInsertion() || storage.getAmount() >= storage.getCapacity()) continue;
+				Object identity = storage.transferIdentity();
+				if (identity == sourceIdentity) continue;
+				// Full networks are common at idle. Only allocate bookkeeping if there is work.
+				if (receivers == null) {
+					receivers = new ArrayList<>();
+					identities = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
 				}
+				if (identities.add(identity)) receivers.add(storage);
 			}
+			if (receivers == null) return 0;
 
 			long moved = 0;
-			// Stable priority groups, each retaining the existing fair-share then spill pass.
+			// Stable priority groups, each with one fair share and one bounded spill pass.
+			List<EnergyStorage> group = new ArrayList<>();
 			for (int priority = 1; priority >= -1 && moved < budget; priority--) {
-				List<EnergyStorage> group = new ArrayList<>();
+				group.clear();
 				for (EnergyStorage receiver : receivers) {
 					if (Math.clamp(receiver.chargePriority(), -1, 1) == priority) group.add(receiver);
 				}
-				for (int pass = 0; pass < 2 && moved < budget && !group.isEmpty(); pass++) {
-					long share = Math.max(1, (budget - moved) / group.size());
-					for (EnergyStorage receiver : group) {
-						if (moved >= budget) break;
-						moved += move(source, receiver, Math.min(share, budget - moved));
+				if (group.isEmpty()) continue;
+				long share = Math.max(1, (budget - moved) / group.size());
+				int ready = 0;
+				for (int i = 0; i < group.size() && moved < budget; i++) {
+					EnergyStorage receiver = group.get(i);
+					long offer = Math.min(share, budget - moved);
+					long accepted = move(source, receiver, offer);
+					moved += accepted;
+					// Compact in place. Full or throttled receivers cannot use another share.
+					if (accepted == offer && moved < budget && receiver.getAmount() < receiver.getCapacity()) {
+						group.set(ready++, receiver);
 					}
+				}
+				for (int i = 0; i < ready && moved < budget; i++) {
+					moved += move(source, group.get(i), Math.ceilDiv(budget - moved, ready - i));
 				}
 			}
 			if (moved > 0) for (BlockPos pos : observers) {

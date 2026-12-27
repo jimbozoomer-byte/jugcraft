@@ -1,0 +1,41 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": [
+      "jugcraft:black_glowing_hdpe_stairs",
+      "jugcraft:blue_glowing_hdpe_stairs",
+      "jugcraft:green_glowing_hdpe_stairs",
+      "jugcraft:cyan_glowing_hdpe_stairs",
+      "jugcraft:dark_red_glowing_hdpe_stairs",
+      "jugcraft:purple_glowing_hdpe_stairs",
+      "jugcraft:orange_glowing_hdpe_stairs",
+      "jugcraft:light_gray_glowing_hdpe_stairs",
+      "jugcraft:gray_glowing_hdpe_stairs",
+      "jugcraft:lime_glowing_hdpe_stairs",
+      "jugcraft:aqua_glowing_hdpe_stairs",
+      "jugcraft:red_glowing_hdpe_stairs",
+      "jugcraft:magenta_glowing_hdpe_stairs",
+      "jugcraft:yellow_glowing_hdpe_stairs",
+      "jugcraft:white_glowing_hdpe_stairs",
+      "jugcraft:brown_glowing_hdpe_stairs",
+      "jugcraft:pink_glowing_hdpe_stairs"
+    ],
+    "D": "minecraft:light_blue_dye"
+  },
+  "pattern": [
+    " # ",
+    "#D#",
+    " # "
+  ],
+  "result": {
+    "count": 4,
+    "id": "jugcraft:light_blue_glowing_hdpe_stairs"
+  }
+}

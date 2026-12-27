@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "jugcraft:block/induction_port"
+    },
+    "lit=true": {
+      "model": "jugcraft:block/induction_port_output"
+    }
+  }
+}

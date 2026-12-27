@@ -94,7 +94,8 @@ public final class PoweredNightVision {
     public static void tick(ServerPlayer player) {
         ItemStack head = player.getItemBySlot(EquipmentSlot.HEAD);
         boolean exo = Exosuit.worn(head, ArmorType.HELMET);
-        boolean enabled = exo ? EquipmentSettings.enabled(head, "night_vision") : IndustrialGear.providesNightVision(head);
+        boolean meka = io.github.jimbozoomer.jugcraft.juganism.MekaEquipment.vision(head);
+        boolean enabled = meka || (exo ? EquipmentSettings.enabled(head, "night_vision") : IndustrialGear.providesNightVision(head));
         State state = STATES.get(player);
         // A different helmet hands over: the old one's effect goes and the new one gives its own. A copy of the same
         // helmet (charging and inventory sync replace worn stacks) is not a different helmet.
@@ -116,8 +117,8 @@ public final class PoweredNightVision {
             state = new State(head.getItem());
             STATES.put(player, state);
         }
-        if (exo) {
-            if (!Chargeable.drain(head, Exosuit.NIGHT_VISION_PER_TICK)) {
+        if (exo || meka) {
+            if (!Chargeable.drain(head, meka ? 500 : Exosuit.NIGHT_VISION_PER_TICK)) {
                 release(player, state);
                 return;
             }

@@ -1,0 +1,41 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": [
+      "jugcraft:black_glowing_hdpe_slab",
+      "jugcraft:blue_glowing_hdpe_slab",
+      "jugcraft:green_glowing_hdpe_slab",
+      "jugcraft:cyan_glowing_hdpe_slab",
+      "jugcraft:dark_red_glowing_hdpe_slab",
+      "jugcraft:purple_glowing_hdpe_slab",
+      "jugcraft:orange_glowing_hdpe_slab",
+      "jugcraft:light_gray_glowing_hdpe_slab",
+      "jugcraft:gray_glowing_hdpe_slab",
+      "jugcraft:light_blue_glowing_hdpe_slab",
+      "jugcraft:lime_glowing_hdpe_slab",
+      "jugcraft:aqua_glowing_hdpe_slab",
+      "jugcraft:red_glowing_hdpe_slab",
+      "jugcraft:magenta_glowing_hdpe_slab",
+      "jugcraft:yellow_glowing_hdpe_slab",
+      "jugcraft:white_glowing_hdpe_slab",
+      "jugcraft:brown_glowing_hdpe_slab"
+    ],
+    "D": "minecraft:pink_dye"
+  },
+  "pattern": [
+    " # ",
+    "#D#",
+    " # "
+  ],
+  "result": {
+    "count": 4,
+    "id": "jugcraft:pink_glowing_hdpe_slab"
+  }
+}

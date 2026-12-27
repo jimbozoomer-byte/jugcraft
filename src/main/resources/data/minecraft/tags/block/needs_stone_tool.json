@@ -450,6 +450,10 @@
     "jugcraft:homeworks_gold_bathtub",
     "jugcraft:homeworks_iron_chimney",
     "jugcraft:homeworks_gold_chimney",
-    "jugcraft:aquatic_tackle_box"
+    "jugcraft:aquatic_tackle_box",
+    "jugcraft:osmium_ore",
+    "jugcraft:deepslate_osmium_ore",
+    "jugcraft:osmium_block",
+    "jugcraft:raw_osmium_block"
   ]
 }

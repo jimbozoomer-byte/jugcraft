@@ -1,0 +1,135 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "jugcraft:block/juganism/ore_refinery/casing_top-827128",
+    "t0": "jugcraft:block/juganism/ore_refinery/casing_top-827128",
+    "t1": "jugcraft:block/juganism/ore_refinery/controller_pz-b04f84",
+    "t2": "jugcraft:block/juganism/ore_refinery/casing_pz-10057d",
+    "t3": "jugcraft:block/juganism/ore_refinery/casing_px-f76225",
+    "t4": "jugcraft:block/juganism/ore_refinery/controller_pz-b04f84_led",
+    "t5": "jugcraft:block/juganism/ore_refinery/casing_pz-10057d_led",
+    "t6": "jugcraft:block/juganism/ore_refinery/casing_px-f76225_led"
+  },
+  "elements": [
+    {
+      "from": [
+        -0.1,
+        0,
+        0
+      ],
+      "to": [
+        16.1,
+        16,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#t0"
+        },
+        "down": {
+          "uv": [
+            0,
+            16,
+            16,
+            0
+          ],
+          "texture": "#t0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#t1"
+        },
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#t2"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#t3"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#t3"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        -0.1
+      ],
+      "to": [
+        16,
+        16,
+        16.1
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#t4"
+        },
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#t5"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#t6"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#t6"
+        }
+      },
+      "shade": false,
+      "light_emission": 15
+    }
+  ]
+}

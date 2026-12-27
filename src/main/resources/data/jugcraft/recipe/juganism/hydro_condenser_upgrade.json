@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "category": "misc",
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IEI",
+    "RCR",
+    "IEI"
+  ],
+  "key": {
+    "I": "#c:ingots/steel",
+    "E": "#c:circuits/elite",
+    "R": "jugcraft:reinforced_alloy",
+    "C": "jugcraft:rotary_condensentrator"
+  },
+  "result": {
+    "id": "jugcraft:hydro_condenser_upgrade",
+    "count": 1
+  }
+}

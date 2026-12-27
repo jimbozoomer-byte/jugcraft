@@ -1,0 +1,6 @@
+{
+  "parent": "block/fence_post",
+  "textures": {
+    "texture": "jugcraft:block/juganism/turbine_rotor"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:empty_parts",
+  "category": "misc",
+  "key": {
+    "E": "jugcraft:energy_tablet",
+    "I": "minecraft:gold_ingot",
+    "S": "#c:ingots/steel"
+  },
+  "pattern": [
+    "SIS",
+    "IEI",
+    "SIS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:electromagnetic_coil"
+  }
+}

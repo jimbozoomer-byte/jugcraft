@@ -1,0 +1,40 @@
+[
+  {
+    "id": "brine",
+    "items": [],
+    "results": [],
+    "fluids": [
+      [
+        "minecraft:water",
+        10
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:brine",
+        1
+      ]
+    ],
+    "feature": "salt",
+    "ticks": 1
+  },
+  {
+    "id": "lithium",
+    "items": [],
+    "results": [],
+    "fluids": [
+      [
+        "jugcraft:brine",
+        10
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:lithium",
+        1
+      ]
+    ],
+    "feature": "lithium",
+    "ticks": 1
+  }
+]

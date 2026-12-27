@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "minecraft:furnace",
+    "I": "minecraft:iron_ingot",
+    "O": "#c:ingots/osmium",
+    "R": "minecraft:redstone"
+  },
+  "pattern": [
+    "I#I",
+    "ROR",
+    "I#I"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:metallurgic_infuser"
+  }
+}

@@ -4,7 +4,6 @@ import io.github.jimbozoomer.jugcraft.Jugcraft;
 import io.github.jimbozoomer.jugcraft.gear.JugcraftGear;
 import io.github.jimbozoomer.jugcraft.gear.ScubaTankItem;
 import io.github.jimbozoomer.jugcraft.materials.JugcraftRegistry;
-import io.github.jimbozoomer.jugcraft.party.JugcraftParties;
 import io.github.jimbozoomer.jugcraft.pharmacology.DrugDrinkItem;
 import io.github.jimbozoomer.jugcraft.pharmacology.Pharmacology;
 import java.util.LinkedHashMap;
@@ -169,19 +168,10 @@ public final class FieldChemistry {
 		return new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(type), direct, owner);
 	}
 
-	/**
-	 * Whether a grenade from {@code owner} may touch {@code target}: always its owner and non-players, and another player
-	 * only where the owner may hurt them (the server's PvP setting) and they are not in the owner's party.
-	 */
+	/** A player can be caught in their own blast. Other players are always protected. */
 	static boolean mayAffect(@Nullable Entity owner, LivingEntity target) {
-		if (!(target instanceof Player victim) || victim == owner) {
-			return true;
-		}
-		if (victim.isCreative() || victim.isSpectator()) {
-			return false;
-		}
-		return !(owner instanceof Player thrower)
-				|| thrower.canHarmPlayer(victim) && !JugcraftParties.sameParty(thrower.getUUID(), victim.getUUID());
+		return !(target instanceof Player victim) || victim == owner
+				|| (!victim.isCreative() && !victim.isSpectator() && !PlayerCombat.fromOtherPlayer(victim, owner));
 	}
 
 	/**

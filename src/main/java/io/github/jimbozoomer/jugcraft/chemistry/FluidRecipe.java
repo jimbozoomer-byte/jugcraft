@@ -287,6 +287,12 @@ public class FluidRecipe implements Recipe<MachineInput> {
 		return FluidRecipes.type(machine);
 	}
 
+	/** Tanks and item sockets are matched by the machine, outside vanilla recipe placement. */
+	@Override
+	public boolean isSpecial() {
+		return true;
+	}
+
 	@Override
 	public PlacementInfo placementInfo() {
 		return PlacementInfo.NOT_PLACEABLE;

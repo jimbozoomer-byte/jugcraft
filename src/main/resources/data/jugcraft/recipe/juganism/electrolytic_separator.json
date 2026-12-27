@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "jugcraft:electrolytic_core",
+    "A": "jugcraft:infused_alloy",
+    "I": "minecraft:iron_ingot",
+    "R": "minecraft:redstone"
+  },
+  "pattern": [
+    "IRI",
+    "A#A",
+    "IRI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:juganism_electrolytic_separator"
+  }
+}

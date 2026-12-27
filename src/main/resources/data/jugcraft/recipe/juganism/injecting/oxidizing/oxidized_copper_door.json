@@ -1,0 +1,17 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:injecting",
+  "ingredient": "minecraft:weathered_copper_door",
+  "result": {
+    "count": 1,
+    "id": "minecraft:oxidized_copper_door"
+  },
+  "time": 200,
+  "infusion": "oxygen",
+  "units": 200
+}

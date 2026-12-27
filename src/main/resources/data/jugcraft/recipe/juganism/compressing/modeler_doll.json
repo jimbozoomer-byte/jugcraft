@@ -1,0 +1,18 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:compressing",
+  "ingredient": "jugcraft:uu_matter",
+  "input_count": 64,
+  "time": 200,
+  "infusion": "uu_matter_gas",
+  "units": 200,
+  "result": {
+    "id": "jugcraft:modeler_doll",
+    "count": 1
+  }
+}

@@ -42,7 +42,7 @@ public final class FinanceClient {
 		net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry.register(
 				io.github.jimbozoomer.jugcraft.finance.ExchangeBlocks.CASINO_ENTITY, DerbyRenderer::new);
 		io.github.jimbozoomer.jugcraft.finance.ExchangeGuide.openScreen =
-				() -> Minecraft.getInstance().gui.setScreen(new ExchangeGuideScreen(null));
+				() -> GuideAtlas.show(null,"exchange");
 		openExchange = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.jugcraft.exchange", InputConstants.KEY_SEMICOLON,
 				ExchangeKeys.CATEGORY));
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {

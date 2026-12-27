@@ -1,0 +1,15 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:enriching",
+  "ingredient": "minecraft:pitcher_plant",
+  "result": {
+    "count": 4,
+    "id": "minecraft:cyan_dye"
+  },
+  "time": 200
+}

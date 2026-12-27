@@ -1,0 +1,18 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:metallurgic_infusing",
+  "ingredient": "minecraft:netherite_scrap",
+  "result": {
+    "count": 1,
+    "id": "jugcraft:netherite_dust"
+  },
+  "time": 200,
+  "input_count": 4,
+  "infusion": "gold",
+  "units": 40
+}

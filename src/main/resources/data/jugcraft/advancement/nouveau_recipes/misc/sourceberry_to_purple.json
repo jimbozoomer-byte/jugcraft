@@ -28,5 +28,11 @@
     "recipes": [
       "jugcraft:nouveau/sourceberry_to_purple"
     ]
-  }
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "concordance"
+    }
+  ]
 }

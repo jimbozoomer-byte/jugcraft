@@ -1,0 +1,7 @@
+{
+  "parent": "jugcraft:item/robit/allay",
+  "textures": {
+    "robit": "jugcraft:item/juganism/robit/allay2",
+    "particle": "#robit"
+  }
+}

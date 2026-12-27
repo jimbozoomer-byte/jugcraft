@@ -80,6 +80,13 @@ public final class LunarBellwaterGameTests {
             boat.setItem(8,new ItemStack(MUSSEL,6));
             boat.setItem(9,new ItemStack(NACRE,4));
             var bystander=TestPlayers.survivor(h);
+            var tally=JettyRounds.tally(pilot);
+            h.assertTrue(tally!=null && tally.loads()==2 && tally.contents().getString().contains("9/8")
+                    && tally.contents().getString().contains("4/4") && tally.contents().getString().contains("0/2"),
+                    "Combine split stacks and count each full order against the keeper's prices");
+            h.assertTrue(JettyRounds.tally(bystander)==null && boat.countItem(MUSSEL)==9
+                    && boat.countItem(NACRE)==4 && pilot.getInventory().countItem(Spaceflight.SELENITE.asItem())==0,
+                    "Only the pilot gets a tally. No sale or transfer during inspection");
             bystander.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(MUSSEL));
             h.assertTrue(!MarketSkiff.landCatch(bystander,InteractionHand.MAIN_HAND)
                     && boat.countItem(MUSSEL)==9,"A bystander cannot sell the pilot's catch");
@@ -90,6 +97,7 @@ public final class LunarBellwaterGameTests {
             keeper.interact(pilot,InteractionHand.MAIN_HAND,Vec3.ZERO);
             h.assertTrue(boat.countItem(MUSSEL)==1 && pilot.getInventory().countItem(Spaceflight.SELENITE.asItem())==1,
                     "Leave an incomplete second load on board");
+            h.assertTrue(JettyRounds.tally(pilot).loads()==1,"Recount the remaining nacre order immediately");
             pilot.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
             keeper.interact(pilot,InteractionHand.MAIN_HAND,Vec3.ZERO);
             h.assertTrue(pilot.containerMenu instanceof net.minecraft.world.inventory.MerchantMenu,"Ordinary trade from the skiff");
@@ -98,6 +106,33 @@ public final class LunarBellwaterGameTests {
             pilot.stopRiding();
             boat.discard();
             keeper.discard();
+        }
+        h.succeed();
+    }
+
+    @GameTest public void shorehandReadsTheBedsWithoutPickingThem(GameTestHelper h) {
+        var w=h.getLevel();
+        var p=TestPlayers.survivor(h);
+        var pos=h.absolutePos(new BlockPos(1,2,1));
+        var c=pos.offset(-12,1,-14);
+        try {
+            w.setBlockAndUpdate(pos,stocked(2));
+            h.assertTrue(JettyRounds.inspect(w,c,p).dry()==1,"An isolated brood still needs open water");
+            w.setBlockAndUpdate(pos.north(),Blocks.WATER.defaultBlockState());
+            h.assertTrue(JettyRounds.inspect(w,c,p).growing()==1,"The adjacent water lane feeds the bed");
+            grow(w,pos);
+            var ripe=JettyRounds.inspect(w,c,p);
+            h.assertTrue(ripe.ready()==1 && pos.equals(ripe.nearest()) && w.getBlockState(pos).getValue(COLONY)==3
+                    && p.getInventory().countItem(MUSSEL)==0,"Mark a ripe basket and leave its contents alone");
+            ChoirGameTests.use(p,pos);
+            var picked=JettyRounds.inspect(w,c,p);
+            h.assertTrue(picked.ready()==0 && picked.nearest()==null && picked.growing()==1
+                    && p.getInventory().countItem(MUSSEL)==2,"Actual harvesting immediately changes the next report");
+            w.setBlockAndUpdate(pos,stocked(0));
+            h.assertTrue(JettyRounds.inspect(w,c,p).empty()==1,"Call out a vacant basket");
+        } finally {
+            w.removeBlock(pos,false);
+            w.removeBlock(pos.north(),false);
         }
         h.succeed();
     }
@@ -135,6 +170,13 @@ public final class LunarBellwaterGameTests {
                         && w.noCollision(skiff,skiff.getBoundingBox()),"Clear water for a loaded hull at "+keel);
             }
             var post=center.offset(23,1,15);
+            w.getChunkAt(post);
+            h.assertTrue(JettyRounds.staffedPier(w,center),"A real Shell Keeper counter and jetty admit the shorehand");
+            var p=TestPlayers.survivor(h);
+            var beds=JettyRounds.inspect(w,center,p);
+            h.assertTrue(beds.ready()>=2 && beds.growing()+beds.ready()==6,
+                    "Both rows of three are wet and at least the western pair have matured");
+            h.assertTrue(!JettyRounds.staffedPier(w,center.north(4)),"Unmarked streets cannot gain a shorehand");
             h.assertTrue(w.getBlockState(post.below()).is(MoonTown.COUNTER) && w.isEmptyBlock(post)
                     && w.isEmptyBlock(post.above()),"The keeper fits behind the sorting table");
             h.assertTrue(w.getBlockState(center.offset(22,2,14)).is(CHOWDER), "Chowder on the sorting counter");

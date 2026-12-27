@@ -21,6 +21,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * says which chunk or block an ore is in; players still have to dig.
  */
 public final class OreSurvey {
+	static final Family OSMIUM = family("osmium", "jugcraft:osmium_ore");
 	/** Ore families surveyed, by c:ores/&lt;name&gt; block tag, with the item shown for each (its ore block). */
 	public static final List<Family> FAMILIES = List.of(
 			family("coal", "minecraft:coal_ore"), family("iron", "minecraft:iron_ore"), family("copper", "minecraft:copper_ore"),
@@ -35,7 +36,8 @@ public final class OreSurvey {
 			family("quartz", "jugcraft:quartz_ore"), family("chromite", "jugcraft:chromite_ore"), family("cobaltite", "jugcraft:cobaltite_ore"),
 			sand("titanium_sand"), sand("zircon_sand"), sand("rare_earth_sand"), sand("garnet_sand"),
 			family("vanadium_iron", "jugcraft:vanadium_iron_ore"),
-			bulk("coal"), bulk("iron"), bulk("copper"), bulk("tin"));
+			bulk("coal"), bulk("iron"), bulk("copper"), bulk("tin"),
+			OSMIUM);
 	/** Surveyed chunks in each direction from the player's chunk: 1 means 3x3. */
 	public static final int RADIUS = 1;
 	/** Only every STRIDE-th column in x and z is sampled. */

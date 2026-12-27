@@ -144,7 +144,7 @@ public final class SurfaceHostileGameTests {
 
             advance(target, Identifier.withDefaultNamespace("nether/obtain_blaze_rod"));
             expectHealthLost(h, target, 2.8F, bite, "Experienced player at the same place");
-            expectHealthLost(h, target, 8, () -> shoot(level, other, target), "Player-fired arrow");
+            expectHealthLost(h, target, 0, () -> shoot(level, other, target), "Player-fired arrow even with PvP enabled");
             expectHealthLost(h, target, 8, () -> target.hurtServer(level, level.damageSources().fall(), 8), "Fall damage");
             var escort = Objects.requireNonNull(RottenStorage.HUNTER_WOLF.create(level, EntitySpawnReason.MOB_SUMMONED));
             escort.snapTo(target.position());
@@ -153,7 +153,7 @@ public final class SurfaceHostileGameTests {
             expectHealthLost(h, target, 2.8F, wolfHit, "Hostile hunter wolf escort");
             escort.tame(other);
             escort.setTarget(target);
-            expectHealthLost(h, target, 8, wolfHit, "Tamed hunter wolf");
+            expectHealthLost(h, target, 0, wolfHit, "Another player’s tamed hunter wolf");
             var warden = Objects.requireNonNull(EntityTypes.WARDEN.create(level, EntitySpawnReason.COMMAND));
             warden.snapTo(target.position());
             expectHealthLost(h, target, 8, () -> target.hurtServer(level, level.damageSources().mobAttack(warden), 8), "Warden encounter");

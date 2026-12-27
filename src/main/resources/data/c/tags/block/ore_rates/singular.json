@@ -32,6 +32,8 @@
     "jugcraft:cobaltite_ore",
     "jugcraft:deepslate_cobaltite_ore",
     "jugcraft:quartz_ore",
-    "jugcraft:deepslate_quartz_ore"
+    "jugcraft:deepslate_quartz_ore",
+    "jugcraft:osmium_ore",
+    "jugcraft:deepslate_osmium_ore"
   ]
 }

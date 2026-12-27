@@ -59,10 +59,14 @@ public final class JugcraftClient implements ClientModInitializer {
         LanderRenderer.register();
         StudioTramRenderer.register();
 		LunaryanRenderer.register();
+		BellBelowRenderer.register();
 		MarketSkiffRenderer.register();
 		MartianRenderer.register();
 		CanalChickenRenderer.register();
 		MoonCowRenderer.register();
+		PleiadianRenderer.register();
+		ConvoyRenderer.register();
+		JailerRenderer.register();
 		DriftCrewRenderer.register();
         OrchidCrewRenderer.register();
 		BellMothRenderer.register();
@@ -88,7 +92,6 @@ public final class JugcraftClient implements ClientModInitializer {
         TideAlmanacScreen.register();
         StationBoardScreen.register();
         StarfallScreen.register();
-        BuildListScreen.register();
         FirstBuildsScreen.register();
         FactoryScreen.register();
         MagicRecipeScreen.register();
@@ -125,6 +128,183 @@ public final class JugcraftClient implements ClientModInitializer {
 				io.github.jimbozoomer.jugcraft.client.chima.ChimaModel::createLayer);
 		EntityRendererRegistry.register(io.github.jimbozoomer.jugcraft.creatures.chima.ChimaMod.CHIMA,
 				io.github.jimbozoomer.jugcraft.client.chima.ChimaRenderer::new);
+        BlockEntityRendererRegistry.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.distributorType,
+                io.github.jimbozoomer.jugcraft.client.juganism.ClientDistributorRenderer::new);
+        BlockEntityRendererRegistry.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.minerType,
+                io.github.jimbozoomer.jugcraft.client.juganism.ClientMinerStatusRenderer::new);
+        BlockEntityRendererRegistry.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.binType,
+                io.github.jimbozoomer.jugcraft.client.juganism.ClientBinRenderer::new);
+        BlockEntityRendererRegistry.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.qioType,
+                io.github.jimbozoomer.jugcraft.client.juganism.ClientQioRenderer::new);
+        BlockEntityRendererRegistry.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.tankType,
+                context -> new GlassTankRenderer.Workshop());
+        GlassTankRenderer.Workshop.registerColors();
+        io.github.jimbozoomer.jugcraft.client.juganism.ConnectedGlassModel.register();
+        io.github.jimbozoomer.jugcraft.client.juganism.WorkshopSounds.register();
+        io.github.jimbozoomer.jugcraft.client.juganism.ClientWindRenderer.register();
+        io.github.jimbozoomer.jugcraft.client.juganism.ClientWindTowerRenderer.register();
+        io.github.jimbozoomer.jugcraft.client.juganism.ClientSolarHeatRenderer.register();
+        io.github.jimbozoomer.jugcraft.juganism.Hdpe.forEachColor((block, tint) ->
+                net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry.register(java.util.List.of(
+                        net.minecraft.client.color.block.BlockTintSources.constant(tint)), block));
+        io.github.jimbozoomer.jugcraft.client.juganism.ClientTurbineRenderer.register();
+        io.github.jimbozoomer.jugcraft.client.juganism.ClientPhaseEffects.register();
+        io.github.jimbozoomer.jugcraft.client.juganism.ClientProcessorRenderer.register();
+        for (var factory : io.github.jimbozoomer.jugcraft.juganism.Juganism.PROCESS_FACTORIES)
+            MenuScreens.register(factory.menu, io.github.jimbozoomer.jugcraft.client.juganism.ProcessFactoryScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.dissolution.menu,
+                io.github.jimbozoomer.jugcraft.client.juganism.SlurryScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.reactionChamber.menu,
+                io.github.jimbozoomer.jugcraft.client.juganism.SlurryScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.pigmentExtractor.menu,
+                io.github.jimbozoomer.jugcraft.client.juganism.SlurryScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.paintingMachine.menu,
+                io.github.jimbozoomer.jugcraft.client.juganism.SlurryScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.largeSynthesizer.menu,
+                io.github.jimbozoomer.jugcraft.client.juganism.SlurryScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.synthesizer.menu,
+                io.github.jimbozoomer.jugcraft.client.juganism.SlurryScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.fluidReplicator.menu,
+                io.github.jimbozoomer.jugcraft.client.juganism.SlurryScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.chemicalReplicator.menu,
+                io.github.jimbozoomer.jugcraft.client.juganism.SlurryScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.oxidizer.menu,
+                io.github.jimbozoomer.jugcraft.client.juganism.SlurryScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.washer.menu,
+                io.github.jimbozoomer.jugcraft.client.juganism.SlurryScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.crystallizer.menu,
+                io.github.jimbozoomer.jugcraft.client.juganism.SlurryScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.steamMenu,
+                io.github.jimbozoomer.jugcraft.client.juganism.SteamScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.fissionMenu,
+                io.github.jimbozoomer.jugcraft.client.juganism.FissionScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.fusionMenu,
+                io.github.jimbozoomer.jugcraft.client.juganism.FusionScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.spsMenu,
+                io.github.jimbozoomer.jugcraft.client.juganism.SpsScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.evaporationMenu,
+                io.github.jimbozoomer.jugcraft.client.juganism.EvaporationScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.resistiveMenu,
+                io.github.jimbozoomer.jugcraft.client.juganism.HeaterScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.fuelwoodMenu,
+                io.github.jimbozoomer.jugcraft.client.juganism.HeaterScreen::new);
+        for (var machine : io.github.jimbozoomer.jugcraft.juganism.Juganism.LIQUIFIERS)
+            MenuScreens.register(machine.menu, io.github.jimbozoomer.jugcraft.client.juganism.LiquifierScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.plenisherMenu,
+                io.github.jimbozoomer.jugcraft.client.juganism.PlenisherScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.pumpMenu,
+                io.github.jimbozoomer.jugcraft.client.juganism.PumpScreen::new);
+        BlockEntityRendererRegistry.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.teleporterType,
+                io.github.jimbozoomer.jugcraft.client.juganism.ClientTeleporterRenderer::new);
+        BlockEntityRendererRegistry.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.seismicType,
+                io.github.jimbozoomer.jugcraft.client.juganism.ClientSeismicRenderer::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.entangloporterMenu,
+                io.github.jimbozoomer.jugcraft.client.juganism.QuantumScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.teleporterMenu,
+                io.github.jimbozoomer.jugcraft.client.juganism.TeleporterScreen::new);
+        EntityRendererRegistry.register(io.github.jimbozoomer.jugcraft.juganism.WorkshopBalloon.TYPE,
+                io.github.jimbozoomer.jugcraft.client.juganism.ClientBalloonRenderer::new);
+        EntityRendererRegistry.register(io.github.jimbozoomer.jugcraft.juganism.RobitEntity.TYPE,
+                io.github.jimbozoomer.jugcraft.client.juganism.ClientRobitRenderer::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.RobitEntity.MENU,
+                io.github.jimbozoomer.jugcraft.client.juganism.RobitScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.radioactiveMenu,
+                io.github.jimbozoomer.jugcraft.client.juganism.RadioactiveScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.networkMenu,
+                io.github.jimbozoomer.jugcraft.client.juganism.NetworkScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.transmissionMenu,
+                io.github.jimbozoomer.jugcraft.client.juganism.TransmissionScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.solarHeatMenu,
+                io.github.jimbozoomer.jugcraft.client.juganism.SolarHeatScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.largeGeneratorMenu,
+                io.github.jimbozoomer.jugcraft.client.juganism.LargeGeneratorScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.wirelessMenu,
+                io.github.jimbozoomer.jugcraft.client.juganism.WirelessScreen::new);
+        for (var charger : io.github.jimbozoomer.jugcraft.juganism.Juganism.CHARGERS)
+            MenuScreens.register(charger.menu, io.github.jimbozoomer.jugcraft.client.juganism.ChargerScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.industrialPump.menu,
+                io.github.jimbozoomer.jugcraft.client.juganism.IndustrialPumpScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.digitalPump.menu,
+                io.github.jimbozoomer.jugcraft.client.juganism.IndustrialPumpScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.rockSynthesizer.menu,
+                io.github.jimbozoomer.jugcraft.client.juganism.PetrogenicScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.synthesisPlant.menu,
+                io.github.jimbozoomer.jugcraft.client.juganism.PetrogenicScreen::new);
+        for (var forge : io.github.jimbozoomer.jugcraft.juganism.Juganism.FORGES)
+            MenuScreens.register(forge.menu, io.github.jimbozoomer.jugcraft.client.juganism.ForgeScreen::new);
+        io.github.jimbozoomer.jugcraft.client.juganism.ClientEngineeringPreview.register();
+        io.github.jimbozoomer.jugcraft.client.juganism.BuilderRenderer.register();
+        io.github.jimbozoomer.jugcraft.client.juganism.ConstructorRenderer.register();
+        io.github.jimbozoomer.jugcraft.client.juganism.ClientRefineryPreview.register();
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.jumpMenu,
+                io.github.jimbozoomer.jugcraft.client.juganism.JumpScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.clockMenu,
+                io.github.jimbozoomer.jugcraft.client.juganism.OverclockScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.refineryMenu,
+                io.github.jimbozoomer.jugcraft.client.juganism.RefineryScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.blueprintBuilderMenu,
+                io.github.jimbozoomer.jugcraft.client.juganism.BlueprintBuilderScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.constructorMenu,
+                io.github.jimbozoomer.jugcraft.client.juganism.ConstructorScreen::new);
+        BlockEntityRendererRegistry.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.blueprintBuilderType,
+                io.github.jimbozoomer.jugcraft.client.juganism.BuilderRenderer::new);
+        BlockEntityRendererRegistry.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.constructorType,
+                io.github.jimbozoomer.jugcraft.client.juganism.ConstructorRenderer::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.crafterMenu,
+                io.github.jimbozoomer.jugcraft.client.juganism.CrafterScreen::new);
+        io.github.jimbozoomer.jugcraft.client.juganism.CrafterScreen.register();
+        io.github.jimbozoomer.jugcraft.client.juganism.ClientMekaBeam.register();
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.ReactorLogicMenu.TYPE,
+                io.github.jimbozoomer.jugcraft.client.juganism.ReactorLogicScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.EnergyCubeMenu.TYPE,
+                io.github.jimbozoomer.jugcraft.client.juganism.EnergyCubeScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.ConfiguratorMenu.TYPE,
+                io.github.jimbozoomer.jugcraft.client.juganism.ConfiguratorScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.MagnetizerMenu.TYPE,
+                io.github.jimbozoomer.jugcraft.client.juganism.MagnetizerScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.upgradeControllerMenu,
+                io.github.jimbozoomer.jugcraft.client.juganism.UpgradeControllerScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.distributorMenu,
+                io.github.jimbozoomer.jugcraft.client.juganism.DistributorScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.oreMenu,
+                io.github.jimbozoomer.jugcraft.client.juganism.OredictionificatorScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.securityMenu,
+                io.github.jimbozoomer.jugcraft.client.juganism.SecurityScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.stabilizerMenu,
+                io.github.jimbozoomer.jugcraft.client.juganism.StabilizerScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.quantumMinerMenu,
+                io.github.jimbozoomer.jugcraft.client.juganism.DigitalMinerScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.companionMenu,
+                io.github.jimbozoomer.jugcraft.client.juganism.CompanionScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.minerMenu,
+                io.github.jimbozoomer.jugcraft.client.juganism.DigitalMinerScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.modificationMenu,
+                io.github.jimbozoomer.jugcraft.client.juganism.ModificationScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.seismicMenu,
+                io.github.jimbozoomer.jugcraft.client.juganism.SeismicScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.qioMenu,
+                io.github.jimbozoomer.jugcraft.client.juganism.QioScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.sorterMenu,
+                io.github.jimbozoomer.jugcraft.client.juganism.SorterScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.formulaMenu,
+                io.github.jimbozoomer.jugcraft.client.juganism.FormulaScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.separatorMenu,
+                io.github.jimbozoomer.jugcraft.client.juganism.SeparatorScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.chemicalInfuser.menu,
+                io.github.jimbozoomer.jugcraft.client.juganism.GasProcessScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.pigmentMixer.menu,
+                io.github.jimbozoomer.jugcraft.client.juganism.GasProcessScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.rotary.menu,
+                io.github.jimbozoomer.jugcraft.client.juganism.GasProcessScreen::new);
+        for (var machine : io.github.jimbozoomer.jugcraft.juganism.Juganism.CENTRIFUGES)
+            MenuScreens.register(machine.menu, io.github.jimbozoomer.jugcraft.client.juganism.GasProcessScreen::new);
+        for (var machine : io.github.jimbozoomer.jugcraft.juganism.Juganism.LARGE_PROCESSORS)
+            MenuScreens.register(machine.menu, io.github.jimbozoomer.jugcraft.client.juganism.GasProcessScreen::new);
+        MenuScreens.register(io.github.jimbozoomer.jugcraft.juganism.Juganism.activator.menu,
+                io.github.jimbozoomer.jugcraft.client.juganism.GasProcessScreen::new);
+        for (var workshop : io.github.jimbozoomer.jugcraft.juganism.Juganism.WORKSHOPS) {
+            MenuScreens.register(workshop.menu, io.github.jimbozoomer.jugcraft.client.juganism.WorkshopScreen::new);
+        }
 		for (MachineKind kind : MachineKind.values()) {
 			MenuScreens.register(JugcraftMachines.menuType(kind), MachineScreen::new);
 		}
@@ -209,6 +389,7 @@ public final class JugcraftClient implements ClientModInitializer {
 		AircraftClient.register();
         io.github.jimbozoomer.jugcraft.furniture.ArtisanFurniture.openEditor = pos -> net.minecraft.client.Minecraft.getInstance().gui.setScreen(new ArtisanScreen(pos));
         net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry.register(io.github.jimbozoomer.jugcraft.furniture.ArtisanFurniture.ENTITY, DesignedFurnitureRenderer::new);
+        ArtisanItemRenderer.register();
 		EntityRendererRegistry.register(io.github.jimbozoomer.jugcraft.walker.JugcraftWalkers.DIESEL_WALKER, DieselWalkerRenderer::new);
 		EntityRendererRegistry.register(io.github.jimbozoomer.jugcraft.walker.JugcraftWalkers.ARMOURED_WALKER, ArmouredWalkerRenderer::new);
 		EntityRendererRegistry.register(io.github.jimbozoomer.jugcraft.walker.JugcraftWalkers.HOWITZER_WALKER, HowitzerWalkerRenderer::new);
@@ -300,6 +481,9 @@ public final class JugcraftClient implements ClientModInitializer {
 		UniformLayer.register();
 		RadiationHud.register();
 		RadiationNeedle.register();
+        io.github.jimbozoomer.jugcraft.client.juganism.ClientMekaDraw.register();
+        EntityRendererRegistry.register(io.github.jimbozoomer.jugcraft.juganism.MekaArrow.TYPE,
+                io.github.jimbozoomer.jugcraft.client.juganism.ClientMekaArrowRenderer::new);
 		GhostSheetLayer.register();
 		CostumeLayer.register();
         HarvestCostumeLayer.register();
@@ -365,7 +549,11 @@ public final class JugcraftClient implements ClientModInitializer {
 						.withStyle(net.minecraft.ChatFormatting.GRAY));
 			}
 		});
-		EngineersHandbookItem.openScreen = () -> Minecraft.getInstance().gui.setScreen(new HandbookScreen());
+        io.github.jimbozoomer.jugcraft.juganism.WalkieTalkie.open = hand ->
+                Minecraft.getInstance().gui.setScreen(new io.github.jimbozoomer.jugcraft.client.juganism.WalkieTalkieScreen(hand));
+        io.github.jimbozoomer.jugcraft.juganism.EngineeringGuide.open = () ->
+                GuideAtlas.show(null,"juganism");
+		EngineersHandbookItem.openScreen = () -> GuideAtlas.show(null,"engineering");
 		// Gear traits' descriptions show while Shift is held (gear/TraitTooltips.java, docs/features/trait-details.md).
 		io.github.jimbozoomer.jugcraft.gear.TraitTooltips.details = () -> Minecraft.getInstance().hasShiftDown();
 		SeasonColors.register();
@@ -382,6 +570,7 @@ public final class JugcraftClient implements ClientModInitializer {
 		JugcraftKeyBindings.register();
 		// The Jugcraft Encyclopedia: its key, its inventory button and its screen (Concordance Chunk A, A-04).
 		EncyclopediaClient.register();
+        BuildListScreen.register();
         CraftingChoicesClient.register();
 		ClientPlayNetworking.registerGlobalReceiver(SurveyPayload.TYPE, (payload, context) -> {
 			// Surveys finish seconds after the click: never replace a screen opened since (a chest, chat). The result is saved
@@ -633,7 +822,7 @@ public final class JugcraftClient implements ClientModInitializer {
         MenuScreens.register(io.github.jimbozoomer.jugcraft.jimtafacts.industry.FactoryPlanning.MENU, FactoryPlannerScreen::new);
 		MenuScreens.register(io.github.jimbozoomer.jugcraft.jimtafacts.industry.CivilWorkshops.MENU, CivilWorkshopScreen::new);
 		BlockEntityRenderers.register(io.github.jimbozoomer.jugcraft.control.JugcraftControl.MONITOR_ENTITY, ControlMonitorRenderer::new);
-		io.github.jimbozoomer.jugcraft.drone.GuideBooks.openScreen = book -> Minecraft.getInstance().gui.setScreen(new GuideBookScreen(book));
+		io.github.jimbozoomer.jugcraft.drone.GuideBooks.openScreen = book -> GuideAtlas.show(null,book);
 		DroneTerminalBlock.openScreen = pos -> Minecraft.getInstance().gui.setScreen(new DroneTerminalScreen(pos));
 		io.github.jimbozoomer.jugcraft.tower.TowerCoreBlock.openScreen = pos -> Minecraft.getInstance().gui.setScreen(new TowerScreen(pos));
 		BlockEntityRendererRegistry.register(io.github.jimbozoomer.jugcraft.nuclear.JugcraftNuclear.EQUIPMENT_ENTITY, NuclearRenderer::new);

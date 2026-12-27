@@ -1,4 +1,121 @@
 {
+  "juganism.industrial_alarm": {
+    "sounds": [
+      {
+        "attenuation_distance": 128,
+        "name": "jugcraft:juganism/industrial_alarm"
+      }
+    ],
+    "subtitle": "subtitles.jugcraft.juganism.industrial_alarm"
+  },
+  "juganism.heat_generator": {
+    "sounds": [
+      {
+        "attenuation_distance": 10,
+        "name": "jugcraft:juganism/heat_generator"
+      }
+    ],
+    "subtitle": "subtitles.jugcraft.juganism.heat_generator"
+  },
+  "juganism.juganism_bio_generator": {
+    "sounds": [
+      {
+        "attenuation_distance": 10,
+        "name": "jugcraft:juganism/juganism_bio_generator"
+      }
+    ],
+    "subtitle": "subtitles.jugcraft.juganism.juganism_bio_generator"
+  },
+  "juganism.juganism_gas_burning_generator": {
+    "sounds": [
+      {
+        "attenuation_distance": 10,
+        "name": "jugcraft:juganism/juganism_gas_burning_generator"
+      }
+    ],
+    "subtitle": "subtitles.jugcraft.juganism.juganism_gas_burning_generator"
+  },
+  "juganism.metallurgic_infuser": {
+    "sounds": [
+      {
+        "attenuation_distance": 10,
+        "name": "jugcraft:juganism/metallurgic_infuser"
+      }
+    ],
+    "subtitle": "subtitles.jugcraft.juganism.metallurgic_infuser"
+  },
+  "juganism.enrichment_chamber": {
+    "sounds": [
+      {
+        "attenuation_distance": 10,
+        "name": "jugcraft:juganism/enrichment_chamber"
+      }
+    ],
+    "subtitle": "subtitles.jugcraft.juganism.enrichment_chamber"
+  },
+  "juganism.energized_smelter": {
+    "sounds": [
+      {
+        "attenuation_distance": 10,
+        "name": "jugcraft:juganism/energized_smelter"
+      }
+    ],
+    "subtitle": "subtitles.jugcraft.juganism.energized_smelter"
+  },
+  "juganism.juganism_crusher": {
+    "sounds": [
+      {
+        "attenuation_distance": 10,
+        "name": "jugcraft:juganism/juganism_crusher"
+      }
+    ],
+    "subtitle": "subtitles.jugcraft.juganism.juganism_crusher"
+  },
+  "juganism.purification_chamber": {
+    "sounds": [
+      {
+        "attenuation_distance": 10,
+        "name": "jugcraft:juganism/purification_chamber"
+      }
+    ],
+    "subtitle": "subtitles.jugcraft.juganism.purification_chamber"
+  },
+  "juganism.osmium_compressor": {
+    "sounds": [
+      {
+        "attenuation_distance": 10,
+        "name": "jugcraft:juganism/osmium_compressor"
+      }
+    ],
+    "subtitle": "subtitles.jugcraft.juganism.osmium_compressor"
+  },
+  "juganism.chemical_injection_chamber": {
+    "sounds": [
+      {
+        "attenuation_distance": 10,
+        "name": "jugcraft:juganism/chemical_injection_chamber"
+      }
+    ],
+    "subtitle": "subtitles.jugcraft.juganism.chemical_injection_chamber"
+  },
+  "juganism.combiner": {
+    "sounds": [
+      {
+        "attenuation_distance": 10,
+        "name": "jugcraft:juganism/combiner"
+      }
+    ],
+    "subtitle": "subtitles.jugcraft.juganism.combiner"
+  },
+  "juganism.precision_sawmill": {
+    "sounds": [
+      {
+        "attenuation_distance": 10,
+        "name": "jugcraft:juganism/precision_sawmill"
+      }
+    ],
+    "subtitle": "subtitles.jugcraft.juganism.precision_sawmill"
+  },
   "santa.bells": {
     "subtitle": "subtitles.jugcraft.santa.bells",
     "sounds": [

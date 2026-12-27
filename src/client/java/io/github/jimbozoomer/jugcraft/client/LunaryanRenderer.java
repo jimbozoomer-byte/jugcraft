@@ -27,9 +27,11 @@ final class LunaryanRenderer extends MobRenderer<Lunaryan,LivingEntityRenderStat
 
     static final class Model extends EntityModel<LivingEntityRenderState>{
         private final ModelPart head,hat,l,r,left,right;
-        private final boolean guard,rancher;
-        Model(Lunaryan.Role role){
+        private final boolean guard,rancher,echo;
+        Model(Lunaryan.Role role){this(role,false);}
+        Model(Lunaryan.Role role,boolean echo){
             super(RecoveredWildlifeModel.bake(RecoveredWildlifeModel.read(role.id())));
+            this.echo=echo;
             var body=root.getChild("body");
             head=body.getChild("head");
             hat=head.getChild("hat");
@@ -40,6 +42,15 @@ final class LunaryanRenderer extends MobRenderer<Lunaryan,LivingEntityRenderStat
         }
         @Override public void setupAnim(LivingEntityRenderState s){
             super.setupAnim(s);
+            if(echo){
+                float pulse=Math.max(0,Mth.sin(s.ageInTicks*.07854f));
+                float toast=pulse*pulse*pulse;
+                head.xRot=.12f-.23f*toast;
+                l.xRot=-.89f-.35f*toast;
+                r.xRot=-.24f-toast*1.27f;
+                r.zRot=.17f+.18f*toast;
+                return;
+            }
             float t=s.ageInTicks+(float)((s.x*7+s.z*11)%240);
             float swing=Mth.cos(s.walkAnimationPos*.65f)*s.walkAnimationSpeed;
             float breath=.035f*Mth.sin(t*.09f);

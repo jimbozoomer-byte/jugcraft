@@ -1,0 +1,22 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:juganism_sawing",
+  "ingredient": "minecraft:spruce_chest_boat",
+  "result": {
+    "count": 1,
+    "id": "minecraft:spruce_boat"
+  },
+  "time": 200,
+  "secondary": {
+    "result": {
+      "id": "minecraft:chest",
+      "count": 1
+    },
+    "chance": 1.0
+  }
+}

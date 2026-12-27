@@ -5,7 +5,7 @@ from pathlib import Path
 import nouveau_nbt
 
 
-def write_all(write, assets, data, lang):
+def write_all(write, assets, data, lang, condition):
     from nouveau_content import DATA, ASSET, CATALOG, LANG, resource_id, asset_id, id_of, walk, ROOT
     def read(path): return json.loads(path.read_text(encoding='utf-8'))
     def registry(value):
@@ -62,6 +62,9 @@ def write_all(write, assets, data, lang):
                 if isinstance(value.get('supported_items'), dict): value['supported_items'] = '#jugcraft:nouveau/reactive_compatible'
             if folder == 'banner_pattern': value['asset_id'] = asset_id(read(path)['asset_id'])
             if folder == 'advancement':
+                # Recipe unlocks must disappear with the recipes they reference.
+                if path.relative_to(DATA / folder).parts[0] == 'recipes':
+                    value['fabric:load_conditions'] = condition('concordance')
                 original=read(path)
                 recipe_key=lambda ref: 'jugcraft:nouveau/'+ref.split(':',1)[1] if ref.startswith('ars_jimbaux:') else ref
                 if 'recipes' in original.get('rewards',{}): value['rewards']['recipes']=[recipe_key(ref) for ref in original['rewards']['recipes']]

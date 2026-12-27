@@ -1,0 +1,281 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "gilded_sail_pearl": "jugcraft:block/gilded_sail_pearl",
+    "gilt_stem": "jugcraft:block/gilt_stem",
+    "skiff_enamel": "jugcraft:block/skiff_enamel",
+    "sounder_tile": "jugcraft:block/sounder_tile",
+    "star_leaves_0": "jugcraft:block/star_leaves_0",
+    "particle": "jugcraft:block/skiff_enamel"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        0,
+        4
+      ],
+      "to": [
+        12,
+        5,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#skiff_enamel",
+          "uv": [
+            4,
+            11,
+            12,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#skiff_enamel",
+          "uv": [
+            4,
+            11,
+            12,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#skiff_enamel",
+          "uv": [
+            4,
+            11,
+            12,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#skiff_enamel",
+          "uv": [
+            4,
+            11,
+            12,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#sounder_tile",
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#skiff_enamel",
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        5,
+        3
+      ],
+      "to": [
+        13,
+        6,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gilded_sail_pearl",
+          "uv": [
+            3,
+            10,
+            13,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#gilded_sail_pearl",
+          "uv": [
+            3,
+            10,
+            13,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#gilded_sail_pearl",
+          "uv": [
+            3,
+            10,
+            13,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#gilded_sail_pearl",
+          "uv": [
+            3,
+            10,
+            13,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#sounder_tile",
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ]
+        },
+        "down": {
+          "texture": "#gilded_sail_pearl",
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        6,
+        7
+      ],
+      "to": [
+        9,
+        8,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gilt_stem",
+          "uv": [
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#gilt_stem",
+          "uv": [
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#gilt_stem",
+          "uv": [
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#gilt_stem",
+          "uv": [
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        "up": {
+          "texture": "#gilt_stem",
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ]
+        },
+        "down": {
+          "texture": "#gilt_stem",
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        8
+      ],
+      "to": [
+        16,
+        16,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#star_leaves_0",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#star_leaves_0",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        8,
+        0,
+        0
+      ],
+      "to": [
+        8,
+        16,
+        16
+      ],
+      "faces": {
+        "west": {
+          "texture": "#star_leaves_0",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#star_leaves_0",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -2,6 +2,7 @@ package io.github.jimbozoomer.jugcraft.client;
 
 import io.github.jimbozoomer.jugcraft.chemistry.FluidRecipe;
 import io.github.jimbozoomer.jugcraft.chemistry.FluidRecipes;
+import io.github.jimbozoomer.jugcraft.chemistry.PetroFluids;
 import io.github.jimbozoomer.jugcraft.machine.form.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -202,7 +203,11 @@ public final class MachineRecipeScreen extends Screen implements ScreenKit.Fitte
             : tr("automation_missing"), dim);
         var effect = menu.upgrades();
         int ticks = effect.ticks(r.time());
-        long rate = menu.form().profile().lanePerTick(effect.use(r.energyPerTick() > 0 ? r.energyPerTick() : menu.form().family().usePerTick));
+        int hydrogenMb = 0;
+        for (var product : r.fluidResults()) {
+            if (product.fluid() == PetroFluids.HYDROGEN.fluid()) hydrogenMb += product.amount();
+        }
+        long rate = menu.form().laneCost(effect, r.energyPerTick(), ticks, hydrogenMb);
         text(lines, tr("recipe_cost", ticks, String.format(Locale.ROOT,"%.1f",ticks/20.0), rate, rate*ticks), text);
         text(lines, tr("recipe_cost_hint", menu.form().profile().lanes()), dim);
         text(lines, tr("next_batch_hint"), dim);

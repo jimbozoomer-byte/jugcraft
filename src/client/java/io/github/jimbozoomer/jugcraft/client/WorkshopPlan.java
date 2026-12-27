@@ -3,6 +3,8 @@ package io.github.jimbozoomer.jugcraft.client;
 import java.util.*;
 import java.util.function.Function;
 import java.util.function.ToLongFunction;
+import io.github.jimbozoomer.jugcraft.Jugcraft;
+import io.github.jimbozoomer.jugcraft.juganism.WorkshopAliases;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.context.ContextMap;
@@ -11,11 +13,25 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.display.*;
 
 /** Read-only planning from a player's synchronized recipe book. Quantities are counts of items, never stacks. */
-final class WorkshopPlan {
+public final class WorkshopPlan {
+    private WorkshopPlan() {}
     static final int MAX_DEPTH=6, MAX_NODES=48, MAX_GOAL=4096;
     static String name(Item item) { return item.getDefaultInstance().getHoverName().getString(); }
     static String key(Item item) { return BuiltInRegistries.ITEM.getKey(item).toString(); }
     static String clean(String text) { return text.toLowerCase(Locale.ROOT).replace('_',' ').trim(); }
+
+    // Existing machines and their reversible housing variants can still appear in learned recipes.
+    private static boolean legacy(Item item) {
+        var id=BuiltInRegistries.ITEM.getKey(item);
+        if(id==null || !id.getNamespace().equals(Jugcraft.MOD_ID))return false;
+        return switch(id.getPath()) {
+            case "coal_generator", "electric_furnace", "crusher", "circuit_assembler", "bio_generator",
+                 "gas_burning_generator", "chemical_infuser", "chemical_oxidizer", "jimta_generator",
+                 "jimta_macerator", "jimta_electric_furnace", "jimta_induction_furnace" -> true;
+            default -> false;
+        };
+    }
+    private static final Comparator<Item> CHOICE_ORDER=Comparator.comparing(WorkshopPlan::legacy).thenComparing(WorkshopPlan::key);
 
     record Choice(List<Item> items) {
         boolean accepts(Item i) { return items.contains(i); }
@@ -26,7 +42,8 @@ final class WorkshopPlan {
             return items.size()>9?names+" and "+(items.size()-9)+" more":names;
         }
     }
-    record Recipe(ItemStack result,Item station,String method,Map<Integer,Choice> grid,Map<Choice,Integer> counts) {
+    record Recipe(ItemStack result,Item station,String method,Map<Integer,Choice> grid,Map<Choice,Integer> counts,
+                  boolean needsLegacy) {
         Item item() { return result.getItem(); }
         String title() { return result.getHoverName().getString(); }
         String label() { return result.getCount()+" × "+title(); }
@@ -79,16 +96,19 @@ final class WorkshopPlan {
             if(result.isEmpty() || station.isEmpty() || slotsInGrid.size()>9)return null;
             var grid=new LinkedHashMap<Integer,Choice>();
             var counts=new LinkedHashMap<Choice,Integer>();
+            boolean needsLegacy=false;
             for(int i=0;i<slotsInGrid.size();i++) {
                 var slot=slotsInGrid.get(i);
                 if(slot instanceof SlotDisplay.Empty)continue;
                 var choice=slots.computeIfAbsent(slot,s->new Choice(s.resolveForStacks(context).stream()
-                        .filter(v->!v.isEmpty()).map(ItemStack::getItem).distinct().sorted(Comparator.comparing(WorkshopPlan::key)).toList()));
+                        .filter(v->!v.isEmpty()).map(ItemStack::getItem).distinct().sorted(CHOICE_ORDER).toList()));
                 if(choice.items.isEmpty())return null;
+                // A mixed slot lists current alternatives first. Only a wholly retired slot needs a saved unit.
+                if(legacy(choice.icon()))needsLegacy=true;
                 grid.put(i/width*3+i%width,choice);
                 counts.merge(choice,1,Integer::sum);
             }
-            return grid.isEmpty()?null:new Recipe(result.copy(),station.getItem(),method,grid,counts);
+            return grid.isEmpty()?null:new Recipe(result.copy(),station.getItem(),needsLegacy?"Legacy swap":method,grid,counts,needsLegacy);
         }
         List<Recipe> search(String raw,boolean uses,Item held,Choice only,Node parent) {
             String q=clean(raw);
@@ -96,26 +116,35 @@ final class WorkshopPlan {
             boolean all=held==null && tokens.isEmpty();
             var result=new ArrayList<Recipe>();
             var exact=new ArrayList<Recipe>();
+            var swaps=new ArrayList<Recipe>();
             for(var r:recipes) {
                 if(only!=null && (!only.accepts(r.item()) || !parent.canAdd(r)))continue;
                 if(!all) {
                     if(uses) {
-                        if(held!=null?!r.needs(held):r.counts.keySet().stream().noneMatch(c->c.items.stream().anyMatch(i->matches(i,tokens))))continue;
-                    } else if(held!=null?r.item()!=held:!matches(r.item(),tokens))continue;
+                        if(held!=null?!r.needs(held):r.counts.keySet().stream().noneMatch(c->c.items.stream().anyMatch(i->matches(i,tokens,false))))continue;
+                    } else if(held!=null?r.item()!=held:!matches(r.item(),tokens,true))continue;
                 }
-                if(!uses&&!q.isEmpty()&&clean(r.title()).equals(q))exact.add(r);
+                if(r.needsLegacy())swaps.add(r);
+                else if(!uses&&!q.isEmpty()&&clean(r.title()).equals(q))exact.add(r);
                 else result.add(r);
             }
             exact.addAll(result);
+            exact.addAll(swaps);
             return exact;
         }
         boolean canMake(Node n,Choice c) {
             for(var item:c.items)for(var r:outputs.getOrDefault(item,List.of()))if(n.canAdd(r))return true;
             return false;
         }
-        private boolean matches(Item i,List<String> tokens) {
+        private boolean matches(Item i,List<String> tokens,boolean output) {
             String s=terms(i);
-            for(String t:tokens)if(!s.contains(t))return false;
+            var aliases=output ? WorkshopAliases.of(BuiltInRegistries.ITEM.getKey(i)) : List.<String>of();
+            for(String t:tokens) {
+                if(s.contains(t))continue;
+                boolean found=false;
+                for(String alias:aliases)if(alias.contains(t)){found=true;break;}
+                if(!found)return false;
+            }
             return true;
         }
     }
@@ -151,6 +180,14 @@ final class WorkshopPlan {
     }
     private record Job(Node node,long target,long covered,long batches) {}
     private record Demand(Job job,Choice choice,long amount) {}
+
+    // Starter lists display oak as the example for recipes accepting mixed planks.
+    static long countForKit(Map<Item,Long> bag, Item item) {
+        if (item != net.minecraft.world.item.Items.OAK_PLANKS) return bag.getOrDefault(item, 0L);
+        return bag.entrySet().stream()
+                .filter(e -> e.getKey().getDefaultInstance().is(net.minecraft.tags.ItemTags.PLANKS))
+                .mapToLong(Map.Entry::getValue).sum();
+    }
 
     static Map<Item,Long> inventory(LocalPlayer p) {
         Map<Item,Long> stock=new HashMap<>();

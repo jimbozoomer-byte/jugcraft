@@ -1,0 +1,26 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "category": "misc",
+  "type": "jugcraft:empty_parts",
+  "pattern": [
+    "AEA",
+    "BDC",
+    "AEA"
+  ],
+  "key": {
+    "A": "jugcraft:atomic_alloy",
+    "B": "#c:dusts/lapis",
+    "C": "#c:dusts/diamond",
+    "D": "#c:dusts/netherite",
+    "E": "jugcraft:electrolytic_core"
+  },
+  "result": {
+    "id": "jugcraft:advanced_electrolysis_core",
+    "count": 1
+  }
+}

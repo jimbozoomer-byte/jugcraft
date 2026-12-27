@@ -1,0 +1,16 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:enriching",
+  "ingredient": "#c:raw_materials/osmium",
+  "result": {
+    "count": 4,
+    "id": "jugcraft:osmium_dust"
+  },
+  "time": 200,
+  "input_count": 3
+}

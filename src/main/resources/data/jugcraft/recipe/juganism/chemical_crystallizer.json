@@ -1,0 +1,29 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "fluorite"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "jugcraft:fluorite",
+    "C": "#c:circuits/ultimate",
+    "I": "#c:ingots/refined_obsidian",
+    "X": "jugcraft:steel_casing"
+  },
+  "pattern": [
+    "IAI",
+    "CXC",
+    "IAI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:chemical_crystallizer"
+  }
+}

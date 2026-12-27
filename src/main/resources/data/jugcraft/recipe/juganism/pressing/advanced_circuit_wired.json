@@ -1,0 +1,32 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "silver"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "nickel"
+    }
+  ],
+  "type": "jugcraft:juganism_pressing",
+  "ingredient": "jugcraft:basic_circuit",
+  "input_count": 2,
+  "result": {
+    "id": "jugcraft:advanced_circuit",
+    "count": 2
+  },
+  "time": 200,
+  "extra_input": {
+    "ingredient": "jugcraft:silver_wire",
+    "count": 3
+  },
+  "third_input": {
+    "ingredient": "#c:ingots/invar",
+    "count": 1
+  }
+}

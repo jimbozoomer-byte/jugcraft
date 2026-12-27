@@ -1,0 +1,29 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "tin"
+    }
+  ],
+  "type": "jugcraft:workshop_gear",
+  "category": "misc",
+  "key": {
+    "#": "#c:dusts/diamond",
+    "I": "#c:ingots/bronze",
+    "P": "jugcraft:free_runners",
+    "S": "#c:storage_blocks/steel"
+  },
+  "pattern": [
+    " S ",
+    "#P#",
+    "I I"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:free_runners_armored"
+  }
+}

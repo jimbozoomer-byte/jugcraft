@@ -14,6 +14,9 @@ import net.minecraft.world.entity.EquipmentSlot;
 
 public final class GemAbilitiesScreen extends Screen {
     private final TransmutationScreen.ActionButton[] actions=new TransmutationScreen.ActionButton[4];
+    private Screen parent;
+    GemAbilitiesScreen(Screen parent){this();this.parent=parent;}
+    @Override public void onClose(){minecraft.gui.setScreen(parent);}
     public GemAbilitiesScreen(){super(Component.translatable("screen.jugcraft.gem.title"));}
     public static void register(){
         var key=KeyMappingHelper.registerKeyMapping(new KeyMapping("key.jugcraft.gem_abilities",InputConstants.UNKNOWN.getValue(),PartyClient.CATEGORY));

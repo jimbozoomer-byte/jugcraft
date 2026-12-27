@@ -36,7 +36,7 @@ For comparison: the bronze sword hits 6 at 1.6 a second, the steel sword 6.5; th
 
 ## Connections
 - Existing input producer: bronze ingots (tin, batch 4) and steel ingots (the steel foundry); sticks and leather.
-- Existing output consumer: the player, against mobs and (where PvP is on) players; the scythe also harvests the farming branch's crops (any `CropBlock`).
+- Existing output consumer: the player, against mobs; the scythe also harvests the farming branch's crops (any `CropBlock`).
 - Technology connection: the metal tiers of batch 25; electroplating (batch 34) plates and repairs them like any weapon. Magic connection: none.
 - Reachable entry path: the same as batch 42. Bronze arms need only tin and copper (early); steel arms need the steel foundry. No arm unlocks anything, so there is no cycle.
 - Required vs optional: optional. Every kind can be crafted solo, and arms trade like any item.

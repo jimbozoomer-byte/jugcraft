@@ -1,0 +1,17 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:metallurgic_infusing",
+  "ingredient": "#c:circuits/elite",
+  "result": {
+    "count": 1,
+    "id": "jugcraft:ultimate_circuit"
+  },
+  "time": 200,
+  "infusion": "refined_obsidian",
+  "units": 240
+}

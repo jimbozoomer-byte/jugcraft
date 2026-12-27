@@ -108,12 +108,13 @@
     "jugcraft:cloudwillow_riggers_bench"
   ],
   "minecraft/tags/block/climbable.json": [
+    "jugcraft:bell_willow_ladder",
+    "jugcraft:expedition_ladder",
     "jugcraft:folio_ladder",
     "jugcraft:folio_steps",
-    "jugcraft:bell_willow_ladder",
+    "jugcraft:gripfelt_ladder",
     "jugcraft:milkglass_pear_ladder",
-    "jugcraft:rift_spire_ladder",
-    "jugcraft:expedition_ladder"
+    "jugcraft:rift_spire_ladder"
   ],
   "minecraft/tags/block/doors.json": [
     "jugcraft:eclipse_vault_door"
@@ -533,6 +534,8 @@
     "jugcraft:crescent_trial_tile",
     "jugcraft:gatekeeper_effigy",
     "jugcraft:eclipse_vault_door",
+    "jugcraft:inverted_skyline",
+    "jugcraft:undertone_stone",
     "jugcraft:cut_lunar_basalt",
     "jugcraft:lunar_basalt_bricks",
     "jugcraft:fired_regolith_bricks",
@@ -667,7 +670,20 @@
     "jugcraft:hauler_builders_plate",
     "jugcraft:venus_scoria",
     "jugcraft:orchid_greenhouse_glass",
-    "jugcraft:orchid_greenhouse_pane"
+    "jugcraft:orchid_greenhouse_pane",
+    "jugcraft:sail_pearl",
+    "jugcraft:gilded_sail_pearl",
+    "jugcraft:starlit_canvas",
+    "jugcraft:sounder_tile",
+    "jugcraft:deep_sky_glass",
+    "jugcraft:sisters_lamp",
+    "jugcraft:sail_pearl_slab",
+    "jugcraft:sail_pearl_stairs",
+    "jugcraft:draco_scales",
+    "jugcraft:amber_deck",
+    "jugcraft:rift_basalt",
+    "jugcraft:memory_glass",
+    "jugcraft:signal_opal"
   ],
   "minecraft/tags/block/mineable/shovel.json": [
     "jugcraft:lunar_regolith",

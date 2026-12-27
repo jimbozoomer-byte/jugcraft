@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BBB"
+  ],
+  "key": {
+    "B": "jugcraft:sail_pearl"
+  },
+  "result": {
+    "id": "jugcraft:sail_pearl_slab",
+    "count": 6
+  }
+}

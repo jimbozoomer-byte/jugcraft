@@ -63,6 +63,8 @@ Open **Moon settlements** when making a new world with a district-capable Jugcra
 
 The [lunar field stops](features/lunar-fieldwork.md#read-the-field-book) use an independent grid. Their cameras and moth roosts can appear away from districts.
 
+Two checkboxes let you choose whether **B+** includes a Pleiadian relief ship above Bellmarket and whether **G+** includes the Inverted Choir behind the Closed Gate. Clear either box to keep the original district alone. Both default to on for new terrain. Neither option edits visited chunks.
+
 The preview shows which guild occupies each candidate sector around the origin. North is up. The world seed places the courts within sectors and terrain can prevent an entrance. A letter predicts a district type, with no guarantee of an intact lift. In game, use the [district charts](features/lunaryan-districts.md#find-a-lift) for bearings.
 
 An explicit choice writes `data/jugcraft/worldgen/feature/lunar_districts.json`. Use the pack at world creation. Changing the spacing later can send charts to sites that never generated. The setting leaves already generated streets and player builds in place. Test exports in a fresh world before using them for a shared save.

@@ -1,0 +1,19 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:combining",
+  "ingredient": "minecraft:ink_sac",
+  "result": {
+    "count": 1,
+    "id": "minecraft:glow_ink_sac"
+  },
+  "time": 200,
+  "extra_input": {
+    "ingredient": "minecraft:glowstone_dust",
+    "count": 1
+  }
+}

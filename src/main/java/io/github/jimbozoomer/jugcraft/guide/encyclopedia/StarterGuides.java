@@ -1,6 +1,8 @@
 package io.github.jimbozoomer.jugcraft.guide.encyclopedia;
 
 import com.google.gson.*;
+import io.github.jimbozoomer.jugcraft.config.JugcraftConfig;
+import io.github.jimbozoomer.jugcraft.guide.ContentFamily;
 import io.github.jimbozoomer.jugcraft.Jugcraft;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
@@ -12,7 +14,7 @@ import net.minecraft.server.level.ServerPlayer;
 
 /** Shared, read-only lessons used by the Encyclopedia and town mentors. No rewards or research gates. */
 public final class StarterGuides {
-    public static final List<String> IDS = List.of("technology_start", "magic_start", "alchemy_start", "mentors", "night_garden");
+    public static final List<String> IDS = List.of("technology_start", "magic_start", "alchemy_start", "mentors", "night_garden", "find_content");
     private static JsonObject lessons;
     private StarterGuides() {}
     private static JsonObject data() {
@@ -25,7 +27,14 @@ public final class StarterGuides {
     public static void write(String id, ServerPlayer player, PageWriter out) {
         for (var value : data().getAsJsonArray(id)) {
             var topic = value.getAsJsonObject();
+            if (topic.has("feature") && !JugcraftConfig.isFeatureEnabled(topic.get("feature").getAsString())) continue;
             out.heading(Component.literal(topic.get("title").getAsString()));
+            if (topic.has("inspect") && topic.get("inspect").getAsBoolean()) {
+                var held = player.getMainHandItem();
+                var family = ContentFamily.of(held.getItem());
+                if (family != null) out.fact(held.getHoverName().copy().append("  /  " + String.join(", ", family.aliases())),
+                        null, List.of(held.getItem()));
+            }
             for (var text : topic.getAsJsonArray("text")) out.fact(Component.literal(text.getAsString()));
             if (topic.has("items")) for (var entry : topic.getAsJsonArray("items")) {
                 var item = BuiltInRegistries.ITEM.getValue(Identifier.parse(entry.getAsString()));

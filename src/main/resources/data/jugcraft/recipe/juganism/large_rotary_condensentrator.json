@@ -1,0 +1,26 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "category": "misc",
+  "type": "jugcraft:empty_parts",
+  "pattern": [
+    "BCB",
+    "TRW",
+    "BCB"
+  ],
+  "key": {
+    "B": "#c:storage_blocks/steel",
+    "C": "#c:circuits/ultimate",
+    "R": "jugcraft:robit",
+    "T": "jugcraft:ultimate_max_chemical_tank",
+    "W": "jugcraft:ultimate_fluid_tank"
+  },
+  "result": {
+    "id": "jugcraft:large_rotary_condensentrator",
+    "count": 1
+  }
+}

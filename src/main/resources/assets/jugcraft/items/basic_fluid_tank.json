@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "jugcraft:item/basic_fluid_tank",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 7063658
+      }
+    ]
+  }
+}

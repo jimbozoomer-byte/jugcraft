@@ -32,7 +32,7 @@ public final class ToolUpgrades {
 	public enum Kind {
 		OVERCLOCK("overclock", 2, stack -> stack.getItem() instanceof PoweredToolItem, null),
 		RANGE("range", 1, stack -> stack.getItem() instanceof MiningDrillItem, null),
-		CAPACITY("capacity", 2, stack -> stack.getItem() instanceof Chargeable c && c.baseCapacity() > 0, null),
+		CAPACITY("capacity", 2, stack -> stack.getItem() instanceof Chargeable c && c.baseCapacity() > 0 && c.acceptsCapacityModules(), null),
 		SILK_TOUCH("silk_touch", 1, stack -> stack.getItem() instanceof PoweredToolItem, Enchantments.SILK_TOUCH),
 		FORTUNE("fortune", 3, stack -> stack.getItem() instanceof MiningDrillItem, Enchantments.FORTUNE),
         EFFICIENCY("efficiency", 2, stack -> stack.getItem() instanceof PoweredToolItem, null);

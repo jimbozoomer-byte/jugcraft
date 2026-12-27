@@ -1,0 +1,16 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:juganism_lathing",
+  "ingredient": "#c:ingots/steel",
+  "input_count": 1,
+  "result": {
+    "id": "jugcraft:rebar",
+    "count": 2
+  },
+  "time": 200
+}

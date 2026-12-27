@@ -1,0 +1,22 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:juganism_sawing",
+  "ingredient": "#minecraft:wooden_stairs",
+  "result": {
+    "count": 9,
+    "id": "minecraft:stick"
+  },
+  "time": 200,
+  "secondary": {
+    "result": {
+      "id": "jugcraft:sawdust",
+      "count": 1
+    },
+    "chance": 0.375
+  }
+}

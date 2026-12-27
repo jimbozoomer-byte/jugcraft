@@ -1,0 +1,150 @@
+{
+  "textures": {
+    "6": "jugcraft:block/juganism/qio_drive_array/drive_led",
+    "7": "jugcraft:block/juganism/qio_drive_array/side",
+    "particle": "#7"
+  },
+  "elements": [
+    {
+      "name": "drive",
+      "from": [
+        13,
+        3,
+        2
+      ],
+      "to": [
+        14,
+        5,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            11,
+            2,
+            13
+          ],
+          "texture": "#7"
+        },
+        "east": {
+          "uv": [
+            9,
+            11,
+            2,
+            13
+          ],
+          "texture": "#7"
+        },
+        "west": {
+          "uv": [
+            2,
+            11,
+            9,
+            13
+          ],
+          "texture": "#7"
+        },
+        "up": {
+          "uv": [
+            2,
+            10,
+            9,
+            11
+          ],
+          "rotation": 90,
+          "texture": "#7"
+        },
+        "south": {
+          "uv": [
+            1,
+            11,
+            2,
+            13
+          ],
+          "texture": "#7"
+        },
+        "down": {
+          "uv": [
+            2,
+            10,
+            9,
+            11
+          ],
+          "rotation": 90,
+          "texture": "#7"
+        }
+      }
+    },
+    {
+      "name": "drive_led",
+      "from": [
+        12.9,
+        2.9,
+        1.9
+      ],
+      "to": [
+        14.1,
+        4,
+        3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            1,
+            5,
+            2
+          ],
+          "texture": "#6"
+        },
+        "east": {
+          "uv": [
+            4,
+            1,
+            5,
+            2
+          ],
+          "texture": "#6"
+        },
+        "south": {
+          "uv": [
+            4,
+            1,
+            5,
+            2
+          ],
+          "texture": "#6"
+        },
+        "west": {
+          "uv": [
+            4,
+            1,
+            5,
+            2
+          ],
+          "texture": "#6"
+        },
+        "up": {
+          "uv": [
+            4,
+            1,
+            5,
+            2
+          ],
+          "texture": "#6"
+        },
+        "down": {
+          "uv": [
+            4,
+            1,
+            5,
+            2
+          ],
+          "texture": "#6"
+        }
+      },
+      "light_emission": 15
+    }
+  ]
+}

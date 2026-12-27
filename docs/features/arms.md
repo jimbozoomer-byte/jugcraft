@@ -29,7 +29,7 @@ For comparison: the bronze sword hits 6 at 1.6 a second, the steel sword 6.5, th
 
 ## Connections
 - Existing input producer: bronze ingots (tin, batch 4) and steel ingots (the steel foundry); sticks and leather.
-- Output consumer: the player, against mobs and (where PvP is on) players.
+- Output consumer: the player, against mobs.
 - Recipes (shaped, `#` the metal's ingot, `S` stick, `L` leather): longsword ` # / # /#L#`, greatsword ` # /###/#L#`, rapier `  #/ # /L  `, flanged mace ` ##/ ##/S  `, war hammer `###/#S#/ S `, glaive ` ##/ S#/S  `, halberd `###/ S#/S  `, spear `  #/ S /S  `, lance `  #/#S#/S  `. None repeats another arm's or a tool's.
 - Repair: as the metal's tools (`#jugcraft:repairs_bronze_gear`, `#jugcraft:repairs_steel_gear`). Durability and enchantability: the metal's (bronze 320 and 14, steel 900 and 12).
 - Technology connection: the metal tiers of batch 25; electroplating (batch 34) plates and repairs them like any weapon. Magic connection: none. Required vs optional: optional.

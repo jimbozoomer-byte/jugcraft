@@ -33,7 +33,7 @@ def apply(forms, handbook):
             'Open Recipes to search and preview jobs. Lock recipe limits new batches; Automatic restores input-based selection. Locks persist across saves; current batches finish unchanged. Drain incompatible input AND output fluids and remove other feed items before changing jobs. Empty outputs for sustained automation. You can use one machine for different jobs or dedicate identical copies to separate factory lines.'
         ]
     for old, primary in LEGACY.items():
-        handbook[old].insert(0, f"Optional specialist model: existing machines, recipes, inventories and production remain supported. For a new factory, build the {PRIMARY[primary][0]}, which also runs this machine's processes. This specialist stays craftable for existing layouts but is omitted from the main creative machinery list.")
+        handbook[old].insert(0, f"This machine is retired. Existing units still work. For a new build, craft the {PRIMARY[primary][0]} to run the same jobs.")
 
 def write_labels(lang, forms):
     lang.update({'container.jugcraft.form.' + key: text for key, text in UI_LABELS.items()})

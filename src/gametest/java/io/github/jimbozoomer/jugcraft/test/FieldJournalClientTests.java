@@ -38,10 +38,9 @@ public final class FieldJournalClientTests implements FabricClientGameTest {
             host.runCommand("advancement grant @p only jugcraft:long_night/houses theatre");
             c.runOnClient(mc -> EncyclopediaClient.open(mc, EncyclopediaScreen.Back.GAME));
             c.waitFor(mc -> EncyclopediaClient.navigator().received());
-            c.runOnClient(mc -> ((EncyclopediaScreen) mc.gui.screen()).showContents());
-            await(c, "Goals");
+            QuestReview.chart(c,"start");
             shot(c, "contents");
-            press(c, "Goals");
+            QuestReview.node(c,"goals");
             await(c, "Pin goal");
             shot(c, "workshop");
             find(c, "four houses");
@@ -64,7 +63,7 @@ public final class FieldJournalClientTests implements FabricClientGameTest {
             await(c, "3. Plan a night outside");
             find(c, "technology map");
             press(c, "Open page");
-            c.waitFor(mc -> mc.gui.screen() instanceof EncyclopediaRoutesScreen map && map.mapShown());
+            QuestReview.chart(c,"technology");
             close(c);
             find(c, "the road ahead");
             press(c, "Open page");
@@ -82,13 +81,12 @@ public final class FieldJournalClientTests implements FabricClientGameTest {
             c.runOnClient(mc -> { mc.options.guiScale().set(2); mc.resizeGui(); });
             shot(c, "large");
             c.runOnClient(mc -> { mc.options.guiScale().set(scale); mc.resizeGui(); });
-            press(c, "Back to book");
+            press(c, "Back to map");
             close(c);
             shot(c, "tracked");
             c.runOnClient(mc -> EncyclopediaClient.open(mc, EncyclopediaScreen.Back.GAME));
-            c.runOnClient(mc -> ((EncyclopediaScreen) mc.gui.screen()).showContents());
-            await(c, "Goals");
-            press(c, "Goals");
+            QuestReview.chart(c,"start");
+            QuestReview.node(c,"goals");
             await(c, "Unpin");
             press(c, "Unpin");
             await(c, "Pin goal");

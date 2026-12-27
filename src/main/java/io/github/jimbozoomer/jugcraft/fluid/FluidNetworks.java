@@ -4,6 +4,7 @@ import io.github.jimbozoomer.jugcraft.machine.LineDispatch;
 
 import io.github.jimbozoomer.jugcraft.finance.ClaimTransfers;
 import io.github.jimbozoomer.jugcraft.finance.LandRegistry;
+import io.github.jimbozoomer.jugcraft.logistics.RouteChunks;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -81,14 +82,23 @@ public final class FluidNetworks {
 		return moved;
 	}
 
+    /** The same bounded, claim-aware network used by output routing. A pump must reject incomplete runs. */
+    public record PipeRun(Set<BlockPos> pipes, long rate, boolean truncated) {}
+    public static PipeRun trace(Level level, BlockPos pipePos) {
+        var layout = network(level, pipePos);
+        if (layout.trace == null) layout.trace = new PipeRun(java.util.Collections.unmodifiableSet(layout.pipes),
+                layout.rate, layout.truncated);
+        return layout.trace;
+    }
+
 	private static Network network(Level level, BlockPos pipePos) {
 		Map<BlockPos, Network> networks = CACHE.computeIfAbsent(level, l -> new HashMap<>());
 		Network cached = networks.get(pipePos);
-		if (cached != null && cached.revision == LandRegistry.revision(level)
-                && cached.pipes.stream().allMatch(level::hasChunkAt)) {
+		if (cached != null && cached.revision == LandRegistry.revision(level) && cached.chunks.matches(level)) {
 			return cached;
 		}
 		Network network = Network.discover(level, pipePos);
+		if (network.pipes.isEmpty()) return network;
         network.revision = LandRegistry.revision(level);
 		networks.put(pipePos.immutable(), network);
 		if(!network.directed)for(var pipe:network.pipes)networks.put(pipe,network);
@@ -97,7 +107,9 @@ public final class FluidNetworks {
 
 	/** A connected set of pipes and the fluid storages touching them. */
 	private static final class Network {
-		private final Set<BlockPos> pipes = new HashSet<>();
+		private final RouteChunks chunks = new RouteChunks();
+		private PipeRun trace;
+		private final Set<BlockPos> pipes = new java.util.LinkedHashSet<>();
 		private final List<Endpoint> endpoints = new ArrayList<>();
 		/** Droplets one push may send: the slowest pipe's rate, so bronze pipes limit a steel line like cables do. */
 		private long rate = Long.MAX_VALUE;
@@ -107,23 +119,30 @@ public final class FluidNetworks {
 
 		static Network discover(Level level, BlockPos start) {
 			Network network = new Network();
-			BlockState startState = level.getBlockState(start);
-			if (startState.getBlock() instanceof FluidPipeBlock first && first.carries(startState)) {
-				network.rate = first.transferRate();
+			if (!network.chunks.loaded(level, start)) {
+				network.rate = 0;
+				return network;
 			}
+			BlockState startState = level.getBlockState(start);
+			if (!(startState.getBlock() instanceof FluidPipeBlock first) || !first.carries(startState)) {
+				network.rate = 0;
+				return network;
+			}
+			network.rate = first.transferRate();
 			ArrayDeque<BlockPos> queue = new ArrayDeque<>();
 			queue.add(start.immutable());
 			network.pipes.add(start.immutable());
 
 			while (!queue.isEmpty()) {
 				BlockPos pipe = queue.poll();
-				if (!level.hasChunkAt(pipe)) continue;
+				if (!network.chunks.loaded(level, pipe)) continue;
 				var own = level.getBlockState(pipe);
 				if (!(own.getBlock() instanceof FluidPipeBlock current)) continue;
 				network.directed |= current.directionalRouting();
 				for (Direction direction : Direction.values()) {
 					BlockPos next = pipe.relative(direction).immutable();
-                    if (!level.hasChunkAt(next) || !ClaimTransfers.allowed(level, pipe, next) || !io.github.jimbozoomer.jugcraft.jimtafacts.industry.TransportAttachments.openEdge(level, pipe, direction)) continue;
+                    if (!network.chunks.loaded(level, next) || !ClaimTransfers.allowed(level, pipe, next)
+                            || !io.github.jimbozoomer.jugcraft.jimtafacts.industry.TransportAttachments.openEdge(level, pipe, direction)) continue;
 					BlockState nextState = level.getBlockState(next);
 					if (!current.routesTo(own, direction, nextState)) continue;
 					if (nextState.getBlock() instanceof FluidPipeBlock nextPipe) {
@@ -185,8 +204,9 @@ public final class FluidNetworks {
 
 		/** What may leave the network through this pipe: anything, or only a fluid filter's fluid (nothing if unset). */
 		private static Predicate<FluidVariant> allowedThrough(Level level, BlockPos pipe) {
-			if (!(level.getBlockState(pipe).getBlock() instanceof FluidFilterBlock)) {
-				return variant -> true;
+			var block = level.getBlockState(pipe).getBlock();
+			if (!(block instanceof FluidFilterBlock)) {
+				return block instanceof FluidPipeBlock line ? line::acceptsFluid : variant -> false;
 			}
 			FluidVariant filter = FluidFilterBlock.filter(level, pipe);
 			return variant -> !filter.isBlank() && variant.equals(filter);

@@ -1,0 +1,23 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:tank_upgrade",
+  "category": "misc",
+  "pattern": [
+    "AAA",
+    "ACA",
+    "ACA"
+  ],
+  "key": {
+    "A": "jugcraft:dynamic_tank",
+    "C": "jugcraft:advanced_mid_chemical_tank"
+  },
+  "result": {
+    "id": "jugcraft:advanced_max_chemical_tank",
+    "count": 1
+  }
+}

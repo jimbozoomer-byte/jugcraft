@@ -28,5 +28,11 @@
     "recipes": [
       "jugcraft:nouveau/sky_block"
     ]
-  }
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "concordance"
+    }
+  ]
 }

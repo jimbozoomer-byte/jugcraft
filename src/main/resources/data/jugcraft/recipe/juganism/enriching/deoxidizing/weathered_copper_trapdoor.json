@@ -1,0 +1,15 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:enriching",
+  "ingredient": "minecraft:oxidized_copper_trapdoor",
+  "result": {
+    "count": 1,
+    "id": "minecraft:weathered_copper_trapdoor"
+  },
+  "time": 200
+}

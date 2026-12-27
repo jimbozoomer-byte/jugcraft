@@ -28,5 +28,11 @@
     "recipes": [
       "jugcraft:nouveau/clear_alakarkinos_charm"
     ]
-  }
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "concordance"
+    }
+  ]
 }

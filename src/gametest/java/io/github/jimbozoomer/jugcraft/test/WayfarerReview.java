@@ -21,6 +21,9 @@ public final class WayfarerReview implements FabricClientGameTest {
         if (!condition) throw new AssertionError(why);
     }
     static void click(ClientGameTestContext ctx,int x,int y) {
+        click(ctx,x,y,InputConstants.MOUSE_BUTTON_LEFT);
+    }
+    private static void click(ClientGameTestContext ctx,int x,int y,int button) {
         var delta=ctx.computeOnClient(mc->{
             var screen=mc.gui.screen();
             float f=Math.min(1,Math.min((screen.width-8f)/FlightMenu.WIDTH,(screen.height-8f)/FlightMenu.HEIGHT));
@@ -29,7 +32,32 @@ public final class WayfarerReview implements FabricClientGameTest {
                 (Math.round((screen.height/f-FlightMenu.HEIGHT)/2)+y)*k-mc.mouseHandler.ypos()};
         });
         ctx.getInput().moveCursor(delta[0],delta[1]);ctx.waitTicks(2);
-        ctx.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);ctx.waitTicks(6);
+        ctx.getInput().pressMouse(button);ctx.waitTicks(6);
+    }
+
+    private static void reservePhotos(ClientGameTestContext ctx) {
+        int[] empty=ctx.computeOnClient(mc -> {
+            var chart=(FlightMenu)mc.player.containerMenu;
+            check(chart.fuelPlan().loaded()==3 && !chart.getSlot(5).hasItem(),"Initial three-leg fuel load");
+            var free=chart.slots.stream().filter(slot -> slot.index>=9 && !slot.hasItem()).findFirst().orElseThrow();
+            return new int[]{free.x+8,free.y+8};
+        });
+        // Split the real drive stack. Two units in freight can cover the return.
+        click(ctx,140,121,InputConstants.MOUSE_BUTTON_RIGHT);
+        click(ctx,230,121);
+        ctx.waitFor(mc -> mc.player.containerMenu instanceof FlightMenu m && m.fuelPlan().reloadForReturn(),80);
+        click(ctx,200,96);
+        ctx.takeScreenshot("wayfarer_return_cargo");
+        // Personal supplies are outside the shared hold. Both riders should see a one-way trip.
+        click(ctx,230,121);
+        click(ctx,empty[0],empty[1]);
+        ctx.waitFor(mc -> mc.player.containerMenu instanceof FlightMenu m && m.fuelPlan().oneWay(),80);
+        click(ctx,200,96);
+        ctx.takeScreenshot("wayfarer_no_return_fuel");
+        click(ctx,empty[0],empty[1]);
+        click(ctx,140,121);
+        ctx.waitFor(mc -> mc.player.containerMenu instanceof FlightMenu m && m.fuelPlan().loaded()==3,80);
+        click(ctx,200,96);
     }
     private void photo(ClientGameTestContext ctx,TestSingleplayerContext world,String name) {
         ctx.waitTicks(16);
@@ -41,6 +69,7 @@ public final class WayfarerReview implements FabricClientGameTest {
         ctx.waitTicks(15);
         click(ctx,64,39+port.ordinal()*26);
         ctx.waitFor(mc->mc.player.containerMenu instanceof FlightMenu menu && menu.target()==port,100);
+        if (port==Port.ORBIT) reservePhotos(ctx);
         ctx.takeScreenshot("wayfarer_chart_"+port.name());
         click(ctx,64,199);
         ctx.waitFor(mc->mc.level!=null && mc.player!=null && Port.at(mc.level)==port && mc.player.getVehicle() instanceof Lander,800);
@@ -70,25 +99,16 @@ public final class WayfarerReview implements FabricClientGameTest {
             ctx.waitTicks(4);
             ctx.runOnClient(mc -> mc.player.connection.sendCommand("flightguide"));
             ctx.waitTicks(8);
-            ctx.getInput().pressKey(InputConstants.KEY_I);
-            ctx.waitTicks(3);
-            for(int i=0;i<4;i++)ctx.getInput().pressKey(InputConstants.KEY_RIGHT);
+            ctx.runOnClient(mc -> {
+                var atlas=(io.github.jimbozoomer.jugcraft.client.GuideAtlas)mc.gui.screen();
+                check(atlas.open("space/farm",""),"Milkglass branch");
+            });
             ctx.waitTicks(4);
             ctx.takeScreenshot("manual_contents");
-            var delta=ctx.computeOnClient(mc->{
-                var screen=mc.gui.screen();
-                check(screen.getNarrationMessage().getString().contains("Milkglass"),"Farm tab");
-                double scale=mc.getWindow().getGuiScale();
-                return new double[]{((screen.width-292)/2+150)*scale-mc.mouseHandler.xpos(),
-                    ((screen.height-214)/2+58+3*19)*scale-mc.mouseHandler.ypos()};
-            });
-            ctx.getInput().moveCursor(delta[0],delta[1]);
-            ctx.waitTicks(3);
-            ctx.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
+            ctx.runOnClient(mc->check(((io.github.jimbozoomer.jugcraft.client.GuideAtlas)mc.gui.screen()).activate("aging"),"Cheese aging"));
             ctx.waitTicks(4);
             ctx.takeScreenshot("manual_direct");
             boolean opened=ctx.computeOnClient(mc->mc.gui.screen().getNarrationMessage().getString().contains("Three ways to age"));
-            ctx.getInput().moveCursor(-delta[0],-delta[1]);
             ctx.getInput().pressKey(InputConstants.KEY_HOME);
             ctx.waitTicks(3);
             var pages=io.github.jimbozoomer.jugcraft.space.FlightManual.pages();
@@ -122,14 +142,14 @@ public final class WayfarerReview implements FabricClientGameTest {
                     ctx.waitTicks(4);
                     ctx.runOnClient(mc->{
                         String list=mc.gui.screen().getNarrationMessage().getString();
-                        check(list.contains("Zinc") && list.contains("Coal Generator") && list.contains("/61")
+                        check(list.contains("Zinc") && list.contains("Heat Generator") && list.contains("Metallurgic Infuser") && list.contains("/68")
                                 && !list.contains("flight_guide."),"Factory counts and instructions "+list);
                     });
                     ctx.takeScreenshot("factory_list");
                     clickPacking(ctx,252,14);
                     ctx.runOnClient(mc->{
                         String sheet=mc.gui.screen().getNarrationMessage().getString();
-                        check(sheet.contains("/84") && sheet.contains("blast furnace") && !sheet.contains("packing.field_tip."),
+                        check(sheet.contains("/89") && sheet.contains("Osmium") && sheet.contains("blast furnace") && !sheet.contains("packing.field_tip."),
                                 "Combined ore list "+sheet);
                     });
                     ctx.takeScreenshot("gather_ore");
@@ -152,7 +172,7 @@ public final class WayfarerReview implements FabricClientGameTest {
                     ctx.waitTicks(4);
                     ctx.runOnClient(mc->{
                         String list=mc.gui.screen().getNarrationMessage().getString();
-                        check(list.contains("Bauxite") && list.contains("Arc Furnace") && !list.contains("packing.tip."),
+                        check(list.contains("Bauxite") && list.contains("Arc Furnace") && list.contains("Metallurgic Infuser") && !list.contains("packing.tip."),
                                 "Workshop counts and instructions "+list);
                     });
                     ctx.takeScreenshot("workshop_list");
@@ -175,15 +195,11 @@ public final class WayfarerReview implements FabricClientGameTest {
             ctx.getInput().pressKey(InputConstants.KEY_I);
             ctx.waitTicks(4);
             ctx.takeScreenshot("pyramids_index");
-            ctx.getInput().pressKey(InputConstants.KEY_LEFT);
-            ctx.waitTicks(4);
-            ctx.takeScreenshot("singing_cut_index");
-            ctx.getInput().pressKey(InputConstants.KEY_LEFT);
-            ctx.waitTicks(4);
-            ctx.takeScreenshot("lost_shore_index");
-            ctx.getInput().pressKey(InputConstants.KEY_LEFT);
-            ctx.waitTicks(4);
-            ctx.takeScreenshot("mars_index");
+            for(String id:new String[]{"cut","shore","mars"}) {
+                ctx.runOnClient(mc->check(((io.github.jimbozoomer.jugcraft.client.GuideAtlas)mc.gui.screen()).open("space/"+id,""),id));
+                ctx.waitTicks(4);
+                ctx.takeScreenshot(id+"_index");
+            }
             ctx.getInput().pressKey(InputConstants.KEY_ESCAPE);
             ctx.waitTicks(4);
             host.runCommand("gamemode creative @p");

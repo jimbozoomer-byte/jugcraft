@@ -46,11 +46,11 @@ TECHNOLOGY = {
     "icon": f"{MOD}:steel_ingot",
     "accent": "B08A3A",
     "summary": [
-        "Machines build in stages, each needing parts from the ones before: bronze and your first power, the "
-        "workshop's plates, wires and circuits, shafts and logistics, then steel, oil, chemistry and electronics.",
+        "Start JUGANISM with a Heat Generator and a Metallurgic Infuser. Make your first Basic Circuit "
+        "with one osmium ingot and two redstone dust. Infuse iron twice and smelt the dust for steel.",
         "Beside that road are specialties to take up when you like: ore processing, fluids, storage, farming, "
         "renewables and rocketry.",
-        "Each milestone opens the Engineer's Handbook at that stage; the chapters hold every machine's recipe and use.",
+        "Open a milestone for its steps. The handbook chapters cover machine recipes, controls and older equipment.",
     ],
 }
 
@@ -101,16 +101,21 @@ def technology(book):
         assert page["title"] == f"{index + 1}. {step['label']}", f"handbook stage page {page['title']} != {step['label']}"
         milestones.append({"title": step["label"], "icon": step["item"],
                            "link": {"type": "handbook", "chapter": 0, "page": index + 1}})
+    # Keep old handbook pages and their indices for existing factories. Open the
+    # chapter at its first current page, using the same retirement list as JEI.
+    from recipe_view import retired_stations
+    retired = retired_stations()
     entries = []
     for index, chapter in enumerate(chapters):
-        titles = [page["title"] for page in chapter["pages"]]
-        text = ", ".join(titles[:CHAPTER_PREVIEW]) + (" and more" if len(titles) > CHAPTER_PREVIEW else "")
+        pages = [(i, page["title"]) for i, page in enumerate(chapter["pages"]) if page.get("icon") not in retired]
+        assert pages, f"No current handbook page in {chapter['title']}"
+        text = ", ".join(title for _, title in pages[:CHAPTER_PREVIEW]) + (" and more" if len(pages) > CHAPTER_PREVIEW else "")
         entries.append({"title": chapter["title"], "icon": chapter["icon"], "text": text,
-                        "link": {"type": "handbook", "chapter": index, "page": 0}})
+                        "link": {"type": "handbook", "chapter": index, "page": pages[0][0]}})
     for index, entry in enumerate(milestones):
         entry["text"] = " ".join(progression["pages"][index + 1]["text"])
-    starter = page_entry("Start here: your first machine", "jugcraft:coal_generator", "technology_start",
-                         "A short practical route from raw materials to a powered furnace, with live recipe grids and troubleshooting.")
+    starter = page_entry("Start here: your first machine", "jugcraft:heat_generator", "technology_start",
+                         "Make a Basic Circuit from osmium and redstone, then use your infuser to make steel.")
     entries = [starter, page_entry("Digital workshops", "minecraft:redstone", "jimta_network", "Storage networks, terminals and automation."),
                page_entry("Imported workshop manuals", "minecraft:book", "jimta_guides", "Reference for the supplied workshop systems.")] + entries
     return {**TECHNOLOGY, "milestones": [starter] + milestones, "chapters": entries}

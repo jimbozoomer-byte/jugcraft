@@ -36,6 +36,11 @@ public final class FactoryPlanChecks {
 
     public static void verify() {
         checkPower();
+        Job smelt = new Job(Jugcraft.id("energized_smelter"), Jugcraft.id("iron_from_ore"),
+                List.of(item("iron_ore", 1)), List.of(item("iron_ingot", 1)), 200, 50, 1, 0, 0);
+        var catalog = new FactoryBook(new FactoryNetwork.Index(List.of(smelt), false));
+        if (!catalog.search(new FactoryBook.Filter(null, null, false, "electric furnace")).equals(List.of(smelt)))
+            throw new AssertionError("A familiar name should find the active smelter");
         Part stock=item("iron_ingot",1), feed=item("iron_nugget",2);
         Part water=new Part(Role.RETAINED,List.of(Identifier.withDefaultNamespace("water")),250,1,0,false);
         Part tool=new Part(Role.TOOL,List.of(Identifier.withDefaultNamespace("bucket")),1,1,-1,false);

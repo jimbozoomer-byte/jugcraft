@@ -58,7 +58,7 @@ import org.jspecify.annotations.Nullable;
  */
 public final class PageWriter {
 	/** The most crafting grids a page shows (the route maps draw one for each made step and its other ways). */
-	public static final int MAX_GRIDS = 32;
+	public static final int MAX_GRIDS = 48;
 
 	/** Finds a recipe on this server (game tests pass one that pretends some are missing). */
 	@FunctionalInterface
@@ -226,6 +226,11 @@ public final class PageWriter {
 			station = EncyclopediaPayload.Grid.MACHINE;
 			slots(machine.input(), machine.inputCount(), slots);
 			result = machine.output().create();
+		} else if (recipe instanceof io.github.jimbozoomer.jugcraft.juganism.WorkshopRecipe compact) {
+			station = EncyclopediaPayload.Grid.MACHINE;
+			slots(compact.input(), compact.count, slots);
+			if (compact.feedCount() > 0) slots(compact.feedExample(), compact.feedCount(), slots);
+			result = compact.output().create();
 		} else if (recipe instanceof AbstractCookingRecipe cooking) {
 			station = EncyclopediaPayload.Grid.SMELTING;
 			slots(cooking.input(), 1, slots);

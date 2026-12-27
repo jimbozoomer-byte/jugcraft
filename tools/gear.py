@@ -1,5 +1,5 @@
-"""Tools, armor and paxels (batch 25, docs/features/tools-and-armor.md), inspired by Mekanism: Tools (MIT; no code or
-art taken). Keep GEAR_TIERS, PIECES, PAXEL_TIERS, ARMOR_STYLES and ARMOR_TIERS in sync with gear/JugcraftGear.java
+"""Tools, armor and paxels (batch 25, docs/features/tools-and-armor.md), with shared
+handhelds and recipes supplied by JUGANISM TOOLS via juganism_tools.py. Keep GEAR_TIERS, PIECES, PAXEL_TIERS, ARMOR_STYLES and ARMOR_TIERS in sync with gear/JugcraftGear.java
 (ARMOR_STYLES also with STYLE_TEMPLATES); tools/check_mod_data.py checks it.
 """
 
@@ -255,12 +255,9 @@ TIER_PATTERNS = {
 # Batch 27 gear (docs/features/gear-and-plastic.md), after Mekanism's scuba gear, free runners, Meka-Tana and
 # Meka-Bow (MIT; no code or art taken): display name, crafting pattern and key, and the item model it uses.
 EXTRAS = {
-    "scuba_mask": {"display": "Scuba Mask", "pattern": ["SRS", "RGR"], "model": "generated",
-                   "key": {"S": "#c:plates/steel", "R": "jugcraft:rubber", "G": "minecraft:glass_pane"}},
-    "scuba_tank": {"display": "Scuba Tank", "pattern": ["R R", "PTP", "PPP"], "model": "generated",
-                   "key": {"R": "jugcraft:rubber", "P": "#c:plates/steel", "T": "jugcraft:fluid_tank"}},
-    "free_runners": {"display": "Free Runners", "pattern": ["L L", "S S", "R R"], "model": "generated",
-                     "key": {"L": "minecraft:leather", "S": "#c:plates/steel", "R": "jugcraft:rubber"}},
+    "scuba_mask": {"display": "Scuba Mask", "model": "juganism"},
+    "scuba_tank": {"display": "Scuba Tank", "model": "juganism"},
+    "free_runners": {"display": "Free Runners", "model": "juganism"},
     "power_katana": {"display": "Power Katana", "pattern": ["  T", "LT ", "AS "], "model": "handheld",
                      "key": {"T": "#c:plates/tungsten", "L": "jugcraft:lithium_cell", "A": "jugcraft:advanced_circuit",
                              "S": "#c:ingots/steel"}},
@@ -269,7 +266,7 @@ EXTRAS = {
                           "A": "jugcraft:advanced_circuit"}},
 }
 # What the scuba tank holds and uses (Java: ScubaTankItem).
-SCUBA_OXYGEN = 8_000
+SCUBA_OXYGEN = 24_000
 SCUBA_OXYGEN_PER_TICK = 1
 
 
@@ -363,12 +360,17 @@ def tool_ingredient(tier, tool):
 
 def write_all(write, assets, data, lang, condition):
     """Item models and definitions, names, worn-armor equipment assets, recipes and tags."""
+    import juganism_tools
     for item in items():
         lang[f"item.{MOD}.{item}"] = display(item)
+        if item in juganism_tools.SHARED_MODELS:
+            continue
         piece = item.rsplit("_", 1)[1]
         # Armor, styled armor and the styled armor's templates are flat icons; tools and paxels are held.
         if item in EXTRAS:
             kind = EXTRAS[item]["model"]
+            if kind == "juganism":
+                continue
         else:
             kind = "generated" if piece in ARMOR or item in style_templates() or tier_of_pattern(item) else "handheld"
         model = {"parent": f"minecraft:item/{kind}", "textures": {"layer0": f"{MOD}:item/{item}"}}
@@ -415,6 +417,8 @@ def write_all(write, assets, data, lang, condition):
     recipes = data / "recipe"
     for tier, info in GEAR_TIERS.items():
         for piece in PIECES:
+            if f"{tier}_{piece}" in juganism_tools.SHARED_GRIDS:
+                continue
             key = {"#": info["ingot"]}
             if any("S" in row for row in PATTERNS[piece]):
                 key["S"] = "minecraft:stick"
@@ -459,11 +463,15 @@ def write_all(write, assets, data, lang, condition):
                 "template": f"{MOD}:{tier}_pattern", "base": f"minecraft:{info['base']}_{piece}",
                 "addition": ARMOR_TIERS[tier]["repair"], "result": {"id": f"{MOD}:{tier}_{piece}"}})
     for item, info in EXTRAS.items():
+        if info["model"] == "juganism":
+            continue
         write(recipes / f"{item}.json", {
             "fabric:load_conditions": condition("machines"), "type": "minecraft:crafting_shaped",
             "category": "equipment", "pattern": info["pattern"], "key": info["key"],
             "result": {"id": f"{MOD}:{item}", "count": 1}})
     for tier in PAXEL_TIERS:
+        if f"{tier}_paxel" in juganism_tools.SHARED_GRIDS:
+            continue
         write(recipes / f"{tier}_paxel.json", {
             "fabric:load_conditions": condition(feature(f"{tier}_paxel")), "type": "minecraft:crafting_shapeless",
             "category": "equipment",
@@ -487,7 +495,8 @@ def write_all(write, assets, data, lang, condition):
     by_tag["head_armor"].append(f"{MOD}:scuba_mask")
     by_tag["head_armor"].append(f"{MOD}:gas_mask")  # batch 31, tools/field_chemistry.py
     by_tag["chest_armor"].append(f"{MOD}:scuba_tank")
-    by_tag["foot_armor"].append(f"{MOD}:free_runners")
+    by_tag["foot_armor"].extend([f"{MOD}:free_runners", f"{MOD}:free_runners_armored"])
+    by_tag["chest_armor"].extend([f"{MOD}:jetpack", f"{MOD}:jetpack_armored"])
     import nuclear  # the hazmat suit (tools/nuclear.py)
     for tag, item in nuclear.HAZMAT_TAGS.items():
         by_tag[tag].append(f"{MOD}:{item}")
@@ -504,7 +513,7 @@ def write_all(write, assets, data, lang, condition):
     # the shared tag writer replaces a whole file and would drop every sword above.
     from agriculture import WEREWOLF
     by_tag["swords"].append(f"{MOD}:{WEREWOLF['dagger']}")
-    by_tag.setdefault("enchantable/bow", []).append(f"{MOD}:power_bow")
+    by_tag.setdefault("enchantable/bow", []).extend([f"{MOD}:power_bow", f"{MOD}:electric_bow"])
     import exosuit
     for tag, values in exosuit.item_tags().items():
         by_tag.setdefault(tag, []).extend(values)
@@ -530,6 +539,11 @@ def write_all(write, assets, data, lang, condition):
     import thanksgiving_weapons  # Thanksgiving weapons (docs/features/thanksgiving-weapons.md): the Naval Cutlass is a sword
     for tag, values in thanksgiving_weapons.item_tags().items():
         by_tag.setdefault(tag, []).extend(values)
+    for tag, entries in juganism_tools.item_tags().items():
+        by_tag[tag].extend(entries)
+    # Reinforced wings follow the same equipment enchantment rules as vanilla wings.
+    for tag in ("enchantable/durability", "enchantable/equippable"):
+        by_tag.setdefault(tag, []).append(f"{MOD}:hdpe_elytra")
     for tag, values in by_tag.items():
         write(tags / f"{tag}.json", {"replace": False, "values": values})
     for tier, info in GEAR_TIERS.items():

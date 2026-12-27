@@ -1,0 +1,1455 @@
+{
+  "textures": {
+    "layer0": "jugcraft:item/juganism/mekatool",
+    "layer1": "jugcraft:item/juganism/leds",
+    "layer2": "jugcraft:item/juganism/mekasuit_armor_body",
+    "layer3": "jugcraft:item/juganism/mekasuit_armor_exoskeleton",
+    "particle": "#layer0"
+  },
+  "elements": [
+    {
+      "name": "override_mekatool_chest_right_arm_lower_plate",
+      "from": [
+        6.47238,
+        10.22216,
+        2.9952
+      ],
+      "to": [
+        9.8607,
+        14.73991,
+        7.51296
+      ],
+      "faces": {
+        "north": {
+          "texture": "#layer0",
+          "uv": [
+            2.5,
+            14.0,
+            4.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#layer0",
+          "uv": [
+            0.0,
+            14.0,
+            2.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#layer0",
+          "uv": [
+            1.5,
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "west": {
+          "texture": "#layer0",
+          "uv": [
+            4.0,
+            14.0,
+            2.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#layer0",
+          "uv": [
+            5.0,
+            14.0,
+            6.5,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#layer0",
+          "uv": [
+            4.0,
+            14.5,
+            2.5,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "mekatool_right_arm_cartridge1",
+      "from": [
+        6.1393,
+        8.13482,
+        6.75921
+      ],
+      "to": [
+        8.39818,
+        10.3937,
+        11.27697
+      ],
+      "faces": {
+        "north": {
+          "texture": "#layer0",
+          "uv": [
+            4.0,
+            0.0,
+            3.5,
+            0.5
+          ]
+        },
+        "east": {
+          "texture": "#layer0",
+          "uv": [
+            4.0,
+            0.0,
+            3.5,
+            0.5
+          ]
+        },
+        "south": {
+          "texture": "#layer0",
+          "uv": [
+            4.0,
+            0.0,
+            3.5,
+            0.5
+          ]
+        },
+        "west": {
+          "texture": "#layer0",
+          "uv": [
+            4.0,
+            0.0,
+            3.5,
+            0.5
+          ]
+        },
+        "up": {
+          "texture": "#layer0",
+          "uv": [
+            4.0,
+            0.0,
+            3.0,
+            1.0
+          ]
+        },
+        "down": {
+          "texture": "#layer0",
+          "uv": [
+            4.0,
+            0.0,
+            3.5,
+            0.5
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          7.26874,
+          9.26426,
+          9.01809
+        ],
+        "x": 40.0,
+        "y": -0.0,
+        "z": 0.0
+      }
+    },
+    {
+      "name": "mekatool_right_arm_barrel1",
+      "from": [
+        5.34294,
+        7.96892,
+        4.12464
+      ],
+      "to": [
+        9.9607,
+        10.2278,
+        8.6424
+      ],
+      "faces": {
+        "north": {
+          "texture": "#layer0",
+          "uv": [
+            13.0,
+            13.5,
+            13.5,
+            14.5
+          ]
+        },
+        "east": {
+          "texture": "#layer0",
+          "rotation": 90,
+          "uv": [
+            5.0,
+            14.0,
+            4.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#layer0",
+          "uv": [
+            2.0,
+            0.0,
+            1.5,
+            1.0
+          ]
+        },
+        "west": {
+          "texture": "#layer0",
+          "uv": [
+            12.5,
+            14.5,
+            14.5,
+            15.5
+          ]
+        },
+        "up": {
+          "texture": "#layer0",
+          "uv": [
+            15.0,
+            11.0,
+            13.0,
+            13.0
+          ]
+        },
+        "down": {
+          "texture": "#layer0",
+          "uv": [
+            15.0,
+            11.0,
+            13.0,
+            13.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "mekatool_right_arm_chamber",
+      "from": [
+        7.60182,
+        11.35724,
+        4.12464
+      ],
+      "to": [
+        10.99014,
+        15.875,
+        6.38352
+      ],
+      "faces": {
+        "north": {
+          "texture": "#layer0",
+          "uv": [
+            1.5,
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "east": {
+          "texture": "#layer0",
+          "uv": [
+            1.0,
+            10.5,
+            0.0,
+            12.5
+          ]
+        },
+        "south": {
+          "texture": "#layer0",
+          "uv": [
+            5.5,
+            14.0,
+            7.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#layer0",
+          "uv": [
+            1.5,
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "up": {
+          "texture": "#layer0",
+          "uv": [
+            1.5,
+            14.0,
+            0.0,
+            15.0
+          ]
+        },
+        "down": {
+          "texture": "#layer0",
+          "uv": [
+            1.5,
+            0.0,
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "mekatool_right_arm_rod",
+      "from": [
+        7.04285,
+        2.32173,
+        5.8188
+      ],
+      "to": [
+        8.17229,
+        7.96892,
+        6.94824
+      ],
+      "faces": {
+        "north": {
+          "texture": "#layer1",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ]
+        },
+        "east": {
+          "texture": "#layer1",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ]
+        },
+        "south": {
+          "texture": "#layer1",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ]
+        },
+        "west": {
+          "texture": "#layer1",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ]
+        },
+        "up": {
+          "texture": "#layer1",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ]
+        },
+        "down": {
+          "texture": "#layer1",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ]
+        }
+      },
+      "light_emission": 12
+    },
+    {
+      "name": "override_mekatool_chest_right_arm_finger1",
+      "from": [
+        8.45465,
+        12.48668,
+        7.51296
+      ],
+      "to": [
+        10.71353,
+        13.61612,
+        8.6424
+      ],
+      "faces": {
+        "north": {
+          "texture": "#layer2",
+          "uv": [
+            6.5,
+            14.0,
+            7.5,
+            13.0
+          ]
+        },
+        "east": {
+          "texture": "#layer2",
+          "uv": [
+            6.5,
+            14.0,
+            7.5,
+            13.0
+          ]
+        },
+        "south": {
+          "texture": "#layer2",
+          "uv": [
+            6.5,
+            14.0,
+            7.5,
+            13.0
+          ]
+        },
+        "west": {
+          "texture": "#layer2",
+          "uv": [
+            6.5,
+            14.0,
+            7.5,
+            13.0
+          ]
+        },
+        "up": {
+          "texture": "#layer2",
+          "uv": [
+            6.5,
+            14.0,
+            7.5,
+            13.0
+          ]
+        },
+        "down": {
+          "texture": "#layer2",
+          "uv": [
+            6.5,
+            14.0,
+            7.5,
+            13.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "override_mekatool_chest_right_arm_finger2",
+      "from": [
+        8.3547,
+        10.2278,
+        7.51296
+      ],
+      "to": [
+        10.8135,
+        11.35724,
+        9.8718
+      ],
+      "faces": {
+        "north": {
+          "texture": "#layer2",
+          "uv": [
+            6.5,
+            14.0,
+            7.5,
+            13.0
+          ]
+        },
+        "east": {
+          "texture": "#layer2",
+          "uv": [
+            6.5,
+            14.0,
+            7.5,
+            13.0
+          ]
+        },
+        "south": {
+          "texture": "#layer2",
+          "uv": [
+            6.5,
+            14.0,
+            7.5,
+            13.0
+          ]
+        },
+        "west": {
+          "texture": "#layer2",
+          "uv": [
+            6.5,
+            14.0,
+            7.5,
+            13.0
+          ]
+        },
+        "up": {
+          "texture": "#layer2",
+          "uv": [
+            6.5,
+            14.0,
+            7.5,
+            13.0
+          ]
+        },
+        "down": {
+          "texture": "#layer2",
+          "uv": [
+            6.5,
+            14.0,
+            7.5,
+            13.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "override_mekatool_chest_right_arm_finger3",
+      "from": [
+        8.45465,
+        11.35724,
+        7.51296
+      ],
+      "to": [
+        10.71353,
+        12.48668,
+        8.6424
+      ],
+      "faces": {
+        "north": {
+          "texture": "#layer2",
+          "uv": [
+            6.5,
+            13.0,
+            7.5,
+            12.0
+          ]
+        },
+        "east": {
+          "texture": "#layer2",
+          "uv": [
+            6.5,
+            13.0,
+            7.5,
+            12.0
+          ]
+        },
+        "south": {
+          "texture": "#layer2",
+          "uv": [
+            6.5,
+            13.0,
+            7.5,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#layer2",
+          "uv": [
+            6.5,
+            13.0,
+            7.5,
+            12.0
+          ]
+        },
+        "up": {
+          "texture": "#layer2",
+          "uv": [
+            6.5,
+            13.0,
+            7.5,
+            12.0
+          ]
+        },
+        "down": {
+          "texture": "#layer2",
+          "uv": [
+            6.5,
+            13.0,
+            7.5,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "mekatool_right_arm_barrel2",
+      "from": [
+        6.1393,
+        1.2544,
+        4.4178
+      ],
+      "to": [
+        8.9629,
+        8.03104,
+        5.54724
+      ],
+      "faces": {
+        "north": {
+          "texture": "#layer0",
+          "uv": [
+            16.0,
+            9.0,
+            15.5,
+            12.5
+          ]
+        },
+        "east": {
+          "texture": "#layer0",
+          "uv": [
+            16.0,
+            9.0,
+            15.5,
+            12.5
+          ]
+        },
+        "south": {
+          "texture": "#layer0",
+          "uv": [
+            16.0,
+            9.0,
+            15.5,
+            12.5
+          ]
+        },
+        "west": {
+          "texture": "#layer0",
+          "uv": [
+            16.0,
+            9.0,
+            15.5,
+            12.5
+          ]
+        },
+        "down": {
+          "texture": "#layer0",
+          "uv": [
+            15.0,
+            14.5,
+            13.5,
+            15.0
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          7.5511,
+          4.64272,
+          4.98252
+        ],
+        "x": -5.0,
+        "y": -0.0,
+        "z": 0.0
+      }
+    },
+    {
+      "name": "mekatool_right_arm_barrel3",
+      "from": [
+        8.36329,
+        0.19386,
+        7.19084
+      ],
+      "to": [
+        9.49273,
+        8.09993,
+        8.32028
+      ],
+      "faces": {
+        "north": {
+          "texture": "#layer0",
+          "uv": [
+            16.0,
+            9.0,
+            15.5,
+            12.5
+          ]
+        },
+        "east": {
+          "texture": "#layer0",
+          "uv": [
+            16.0,
+            9.0,
+            15.5,
+            12.5
+          ]
+        },
+        "south": {
+          "texture": "#layer0",
+          "uv": [
+            16.0,
+            9.0,
+            15.5,
+            12.5
+          ]
+        },
+        "west": {
+          "texture": "#layer0",
+          "uv": [
+            16.0,
+            9.0,
+            15.5,
+            12.5
+          ]
+        },
+        "down": {
+          "texture": "#layer0",
+          "uv": [
+            16.0,
+            12.0,
+            15.5,
+            12.5
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.92801,
+          4.14689,
+          7.75556
+        ],
+        "x": 5.0,
+        "y": 2.0,
+        "z": -5.0
+      }
+    },
+    {
+      "name": "mekatool_right_arm_barrel4",
+      "from": [
+        5.71092,
+        0.19386,
+        7.19084
+      ],
+      "to": [
+        6.84036,
+        8.09993,
+        8.32028
+      ],
+      "faces": {
+        "north": {
+          "texture": "#layer0",
+          "uv": [
+            16.0,
+            9.0,
+            15.5,
+            12.5
+          ]
+        },
+        "east": {
+          "texture": "#layer0",
+          "uv": [
+            16.0,
+            9.0,
+            15.5,
+            12.5
+          ]
+        },
+        "south": {
+          "texture": "#layer0",
+          "uv": [
+            16.0,
+            9.0,
+            15.5,
+            12.5
+          ]
+        },
+        "west": {
+          "texture": "#layer0",
+          "uv": [
+            16.0,
+            9.0,
+            15.5,
+            12.5
+          ]
+        },
+        "down": {
+          "texture": "#layer0",
+          "uv": [
+            16.0,
+            12.0,
+            15.5,
+            12.5
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          6.27564,
+          4.14689,
+          7.75556
+        ],
+        "x": 5.0,
+        "y": -2.0,
+        "z": 5.0
+      }
+    },
+    {
+      "name": "mekatool_right_arm_rod_ring1",
+      "from": [
+        6.76049,
+        5.71005,
+        5.53644
+      ],
+      "to": [
+        8.45465,
+        7.96892,
+        7.2306
+      ],
+      "faces": {
+        "north": {
+          "texture": "#layer0",
+          "uv": [
+            1.0,
+            7.5,
+            0.5,
+            8.5
+          ]
+        },
+        "east": {
+          "texture": "#layer0",
+          "uv": [
+            1.0,
+            7.5,
+            0.5,
+            8.5
+          ]
+        },
+        "south": {
+          "texture": "#layer0",
+          "uv": [
+            1.0,
+            7.5,
+            0.5,
+            8.5
+          ]
+        },
+        "west": {
+          "texture": "#layer0",
+          "uv": [
+            1.0,
+            7.5,
+            0.5,
+            8.5
+          ]
+        },
+        "down": {
+          "texture": "#layer0",
+          "uv": [
+            1.0,
+            7.5,
+            0.5,
+            8.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "mekatool_right_arm_barrel_heatsink",
+      "from": [
+        6.98638,
+        6.48864,
+        0.91934
+      ],
+      "to": [
+        8.11582,
+        7.61808,
+        7.69597
+      ],
+      "faces": {
+        "down": {
+          "texture": "#layer0",
+          "uv": [
+            16.0,
+            15.5,
+            15.5,
+            12.5
+          ]
+        },
+        "east": {
+          "texture": "#layer0",
+          "rotation": 90,
+          "uv": [
+            16.0,
+            12.5,
+            15.5,
+            15.5
+          ]
+        },
+        "west": {
+          "texture": "#layer0",
+          "rotation": 90,
+          "uv": [
+            15.5,
+            15.5,
+            16.0,
+            12.5
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          7.5511,
+          7.05336,
+          4.30765
+        ],
+        "x": 77.0,
+        "y": -0.0,
+        "z": 0.0
+      }
+    },
+    {
+      "name": "mekatool_right_arm_barrel_scope",
+      "from": [
+        6.70402,
+        2.61663,
+        3.60768
+      ],
+      "to": [
+        8.39818,
+        3.74607,
+        5.30184
+      ],
+      "faces": {
+        "north": {
+          "texture": "#layer0",
+          "uv": [
+            3.5,
+            0.0,
+            3.0,
+            0.5
+          ]
+        },
+        "east": {
+          "texture": "#layer0",
+          "uv": [
+            3.5,
+            0.0,
+            3.0,
+            0.5
+          ]
+        },
+        "south": {
+          "texture": "#layer0",
+          "uv": [
+            3.5,
+            0.0,
+            3.0,
+            0.5
+          ]
+        },
+        "west": {
+          "texture": "#layer0",
+          "uv": [
+            3.5,
+            0.0,
+            3.0,
+            0.5
+          ]
+        },
+        "up": {
+          "texture": "#layer0",
+          "uv": [
+            16.0,
+            0.0,
+            14.5,
+            1.5
+          ]
+        },
+        "down": {
+          "texture": "#layer0",
+          "uv": [
+            14.5,
+            1.5,
+            16.0,
+            0.0
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          7.5511,
+          3.18135,
+          4.45476
+        ],
+        "x": -10.0,
+        "y": -0.0,
+        "z": 0.0
+      }
+    },
+    {
+      "name": "mekatool_right_arm_rod_ring2",
+      "from": [
+        6.76049,
+        3.45117,
+        5.53644
+      ],
+      "to": [
+        8.45465,
+        4.58061,
+        7.2306
+      ],
+      "faces": {
+        "north": {
+          "texture": "#layer0",
+          "uv": [
+            1.0,
+            8.0,
+            0.5,
+            8.5
+          ]
+        },
+        "east": {
+          "texture": "#layer0",
+          "uv": [
+            1.0,
+            8.0,
+            0.5,
+            8.5
+          ]
+        },
+        "south": {
+          "texture": "#layer0",
+          "uv": [
+            1.0,
+            8.0,
+            0.5,
+            8.5
+          ]
+        },
+        "west": {
+          "texture": "#layer0",
+          "uv": [
+            1.0,
+            8.0,
+            0.5,
+            8.5
+          ]
+        },
+        "up": {
+          "texture": "#layer0",
+          "uv": [
+            1.0,
+            8.0,
+            0.5,
+            8.5
+          ]
+        },
+        "down": {
+          "texture": "#layer0",
+          "uv": [
+            1.0,
+            8.0,
+            0.5,
+            8.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "mekatool_right_arm_cartridge2",
+      "from": [
+        5.00986,
+        6.03125,
+        9.92117
+      ],
+      "to": [
+        9.52762,
+        9.41957,
+        12.18005
+      ],
+      "faces": {
+        "north": {
+          "texture": "#layer0",
+          "uv": [
+            15.0,
+            15.5,
+            13.0,
+            14.0
+          ]
+        },
+        "east": {
+          "texture": "#layer0",
+          "rotation": 90,
+          "uv": [
+            14.0,
+            15.0,
+            12.5,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#layer0",
+          "uv": [
+            13.0,
+            13.0,
+            11.0,
+            14.5
+          ]
+        },
+        "west": {
+          "texture": "#layer0",
+          "rotation": 90,
+          "uv": [
+            12.0,
+            16.0,
+            14.0,
+            15.0
+          ]
+        },
+        "up": {
+          "texture": "#layer0",
+          "uv": [
+            13.0,
+            15.0,
+            15.0,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#layer0",
+          "uv": [
+            11.5,
+            16.0,
+            13.5,
+            15.0
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          7.26874,
+          7.72541,
+          11.05061
+        ],
+        "x": 40.0,
+        "y": -0.0,
+        "z": 0.0
+      }
+    },
+    {
+      "name": "override_mekatool_chest_right_arm_exo_brace3",
+      "from": [
+        7.25744,
+        10.00345,
+        7.10608
+      ],
+      "to": [
+        9.51632,
+        15.65064,
+        9.36496
+      ],
+      "faces": {
+        "north": {
+          "texture": "#layer3",
+          "uv": [
+            12.5,
+            2.0,
+            13.5,
+            4.5
+          ]
+        },
+        "east": {
+          "texture": "#layer3",
+          "uv": [
+            13.0,
+            2.0,
+            12.0,
+            4.5
+          ]
+        },
+        "south": {
+          "texture": "#layer3",
+          "uv": [
+            13.0,
+            2.0,
+            12.5,
+            4.5
+          ]
+        },
+        "west": {
+          "texture": "#layer3",
+          "uv": [
+            13.0,
+            2.0,
+            14.0,
+            4.5
+          ]
+        },
+        "up": {
+          "texture": "#layer3",
+          "uv": [
+            13.5,
+            4.5,
+            12.5,
+            5.5
+          ]
+        },
+        "down": {
+          "texture": "#layer3",
+          "uv": [
+            13.5,
+            3.5,
+            12.5,
+            4.5
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.38688,
+          12.82705,
+          8.23552
+        ],
+        "x": 15.0,
+        "y": -0.0,
+        "z": 0.0
+      }
+    },
+    {
+      "name": "mekatool_right_arm_barrel_sight_led",
+      "from": [
+        7.26874,
+        2.509,
+        4.12939
+      ],
+      "to": [
+        7.83346,
+        3.8384,
+        4.69411
+      ],
+      "faces": {
+        "north": {
+          "texture": "#layer1",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ]
+        },
+        "east": {
+          "texture": "#layer1",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ]
+        },
+        "south": {
+          "texture": "#layer1",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ]
+        },
+        "west": {
+          "texture": "#layer1",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ]
+        },
+        "up": {
+          "texture": "#layer1",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ]
+        },
+        "down": {
+          "texture": "#layer1",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          7.5511,
+          3.16977,
+          4.41175
+        ],
+        "x": -10.0,
+        "y": -0.0,
+        "z": 0.0
+      },
+      "light_emission": 12
+    },
+    {
+      "name": "override_mekatool_chest_right_arm_finger4",
+      "from": [
+        8.45465,
+        9.09836,
+        6.38352
+      ],
+      "to": [
+        10.71353,
+        10.3278,
+        9.77184
+      ],
+      "faces": {
+        "north": {
+          "texture": "#layer2",
+          "uv": [
+            6.5,
+            13.0,
+            7.5,
+            12.0
+          ]
+        },
+        "east": {
+          "texture": "#layer2",
+          "uv": [
+            6.5,
+            13.0,
+            7.5,
+            12.0
+          ]
+        },
+        "south": {
+          "texture": "#layer2",
+          "uv": [
+            6.5,
+            13.0,
+            7.5,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#layer2",
+          "uv": [
+            6.5,
+            13.0,
+            7.5,
+            12.0
+          ]
+        },
+        "up": {
+          "texture": "#layer2",
+          "uv": [
+            6.5,
+            13.0,
+            7.5,
+            12.0
+          ]
+        },
+        "down": {
+          "texture": "#layer2",
+          "uv": [
+            6.5,
+            13.0,
+            7.5,
+            12.0
+          ]
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        28,
+        53,
+        -48
+      ],
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ]
+    },
+    "ground": {
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.45,
+        0.45,
+        0.45
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        102,
+        8,
+        -10
+      ],
+      "translation": [
+        -2.0,
+        2.35,
+        0
+      ],
+      "scale": [
+        0.94,
+        0.94,
+        0.94
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        1,
+        0
+      ],
+      "scale": [
+        1.05,
+        1.05,
+        1.05
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        102,
+        8,
+        -10
+      ],
+      "translation": [
+        -2.0,
+        2.35,
+        0
+      ],
+      "scale": [
+        0.94,
+        0.94,
+        0.94
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        1,
+        0
+      ],
+      "scale": [
+        1.05,
+        1.05,
+        1.05
+      ]
+    }
+  }
+}

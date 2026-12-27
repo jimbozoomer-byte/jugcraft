@@ -1,0 +1,23 @@
+{
+  "variants": {
+    "part=1": {
+      "model": "minecraft:block/air"
+    },
+    "part=0,facing=north": {
+      "model": "jugcraft:block/advanced_mid_chemical_tank",
+      "y": 0
+    },
+    "part=0,facing=south": {
+      "model": "jugcraft:block/advanced_mid_chemical_tank",
+      "y": 180
+    },
+    "part=0,facing=east": {
+      "model": "jugcraft:block/advanced_mid_chemical_tank",
+      "y": 90
+    },
+    "part=0,facing=west": {
+      "model": "jugcraft:block/advanced_mid_chemical_tank",
+      "y": 270
+    }
+  }
+}

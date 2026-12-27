@@ -3,12 +3,45 @@ import io.github.jimbozoomer.jugcraft.furniture.*;
 import io.github.jimbozoomer.jugcraft.client.*;
 import net.fabricmc.fabric.api.client.gametest.v1.*;
 import net.fabricmc.fabric.api.client.gametest.v1.context.*;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.worldselection.WorldCreationUiState;
+import net.minecraft.client.renderer.item.TrackingItemStackRenderState;
 import net.minecraft.core.*;
 import net.minecraft.world.item.*;
 import java.util.*;
 
 public final class ArtisanClientGameTests implements FabricClientGameTest {
+    private static Object icon(Minecraft mc,ItemStack stack){
+        var state=new TrackingItemStackRenderState();
+        mc.getItemModelResolver().updateForLiving(state,stack,ItemDisplayContext.GUI,mc.player);
+        if(state.isEmpty())throw new AssertionError("Missing furniture item model");
+        return state.getModelIdentity();
+    }
+
+    private static void checkIcons(Minecraft mc){
+        var inv=mc.player.getInventory();
+        var keys=new HashSet<>();
+        for(int i=0;i<5;i++)if(!keys.add(icon(mc,inv.getItem(i))))
+            throw new AssertionError("Different furniture shares a GUI sprite at slot "+i);
+        var stool=icon(mc,inv.getItem(1));
+        var sample=new ItemStack(ArtisanFurniture.FURNITURE);
+        if(!stool.equals(icon(mc,sample)))throw new AssertionError("Missing design should match the fallback stool");
+        sample.set(ArtisanFurniture.DESIGN,"{");
+        if(!stool.equals(icon(mc,sample)))throw new AssertionError("Malformed preview should match the fallback stool");
+
+        // Reuse a single stack across more designs than the renderer keeps. Geometry, including
+        // changes to just a material or panel flag, must determine the sprite independently of names.
+        var panels=new HashSet<>();
+        for(int i=0;i<72;i++){
+            var part=new FurnitureDesign.Part(i/16,0,8,10,12,1,i%8,(i&8)!=0);
+            var design=new FurnitureDesign("Sample",List.of(part),0,false,0,0,0);
+            sample.set(ArtisanFurniture.DESIGN,design.json());
+            if(!panels.add(icon(mc,sample)))throw new AssertionError("Stale preview at design "+i);
+        }
+        sample.set(ArtisanFurniture.DESIGN,new FurnitureDesign("New name",FurnitureDesign.stool().parts(),0,false,0,0,0).json());
+        if(!stool.equals(icon(mc,sample)))throw new AssertionError("Identical geometry changed after eviction");
+    }
+
     private static void click(ClientGameTestContext c,int x,int y){
         double[] point=c.computeOnClient(mc->{var s=mc.gui.screen();float scale=Math.min(1F,Math.min((s.width-8F)/440,(s.height-8F)/284));int left=Math.round((s.width/scale-440)/2),top=Math.round((s.height/scale-284)/2);return new double[]{(left+x)*scale/net.minecraft.client.MouseHandler.getScaledXPos(mc.getWindow(),1),(top+y)*scale/net.minecraft.client.MouseHandler.getScaledYPos(mc.getWindow(),1)};});
         c.getInput().setCursorPos(point[0],point[1]);c.waitTicks(1);c.getInput().pressMouse(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT);c.waitTicks(6);
@@ -34,7 +67,27 @@ public final class ArtisanClientGameTests implements FabricClientGameTest {
                 p.teleportTo(bench.getX()+7,bench.getY()+2,bench.getZ()+10);p.setYRot(145);p.setXRot(15);
             });server.runCommand("tp @p %f %f %f 145 15".formatted(bench.getX()+7.0,bench.getY()+2.0,bench.getZ()+10.0));c.getInput().pressKey(o->o.keyToggleGui);c.waitTicks(20);c.takeScreenshot("artisan_custom_furniture_rendered");c.getInput().pressKey(o->o.keyToggleGui);
             c.runOnClient(mc->{if(!(mc.level.getBlockEntity(bench.offset(2,0,3)) instanceof DesignedFurnitureEntity e)||!e.design().storage())throw new AssertionError("Custom design did not sync to client");});
-            server.runOnServer(s->{var p=s.getPlayerList().getPlayers().getFirst();var at=bench.offset(2,0,3);p.teleportTo(at.getX()+1,at.getY(),at.getZ()+1);p.openMenu((DesignedFurnitureEntity)p.level().getBlockEntity(at));});c.waitTicks(8);c.takeScreenshot("artisan_storage_menu");c.runOnClient(mc->mc.player.closeContainer());
+            server.runOnServer(s->{
+                var p=s.getPlayerList().getPlayers().getFirst();
+                var at=bench.offset(2,0,3);
+                var cabinet=(DesignedFurnitureEntity)p.level().getBlockEntity(at);
+                var lamp=(DesignedFurnitureEntity)p.level().getBlockEntity(at.east(2));
+                var glass=new FurnitureDesign("Glass case",List.of(
+                        new FurnitureDesign.Part(0,0,0,16,2,16,1,false),
+                        new FurnitureDesign.Part(1,2,1,14,12,14,5,false),
+                        new FurnitureDesign.Part(0,14,0,16,2,16,1,false)),0,false,0,0,0);
+                var panel=new FurnitureDesign("Purple panel",List.of(
+                        new FurnitureDesign.Part(1,0,7,14,14,1,7,true)),0,false,0,0,0);
+                var designs=List.of(cabinet.design(),FurnitureDesign.stool(),lamp.design(),glass,panel);
+                for(int i=0;i<designs.size();i++)p.getInventory().setItem(i,ArtisanFurniture.stack(designs.get(i)));
+                p.teleportTo(at.getX()+1,at.getY(),at.getZ()+1);
+                p.openMenu(cabinet);
+            });
+            c.waitFor(mc->mc.player.getInventory().getItem(4).has(ArtisanFurniture.DESIGN),120);
+            c.waitTicks(8);
+            c.runOnClient(ArtisanClientGameTests::checkIcons);
+            c.takeScreenshot("artisan_storage_menu");
+            c.runOnClient(mc->mc.player.closeContainer());
         }
     }
 }

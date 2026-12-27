@@ -1,0 +1,28 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "tin"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "jugcraft:hdpe_sheet",
+    "I": "#c:ingots/tin",
+    "N": "#c:nuggets/bronze"
+  },
+  "pattern": [
+    "NIN",
+    "I#I",
+    "NIN"
+  ],
+  "result": {
+    "count": 2,
+    "id": "jugcraft:module_base"
+  }
+}

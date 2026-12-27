@@ -23,10 +23,10 @@
     "next": "routing",
     "intro": "Run one load from a small supply. Steel production can wait. Open the map for exact ingredients and alternative sources.",
     "steps": [
-      {"title": "Save a casing", "item": "jugcraft:machine_casing", "read": "map/machine_casing", "text": "Budget bronze for both ends of the line. Check the casing drawing before making spare tools. Trade for a missing part if someone already runs a press."},
-      {"title": "Choose a supply", "item": "jugcraft:coal_generator", "read": "map/coal_generator", "text": "Start with a fuel generator. If the workshop already turns a shaft, a dynamo is another way to get JE. One working supply is enough."},
-      {"title": "Bridge the gap", "item": "jugcraft:copper_cable", "read": "map/copper_cable", "text": "Link the supply to one load with copper cable. Leave a face free to reach each machine. Check the generator buffer before adding a branch."},
-      {"title": "Prove delivery", "item": "jugcraft:electric_furnace", "read": "map/electric_furnace", "text": "Give the furnace one smeltable stack and clear its output. Look for progress under load. A charged generator by itself proves only production."}
+      {"title": "Smelt three osmium", "item": "jugcraft:osmium_ingot", "read": "map/osmium_ingot", "text": "Mine around Y 12 with a stone pickaxe. Keep one ingot for the circuit and put the other two into your machines."},
+      {"title": "Make power", "item": "jugcraft:heat_generator", "read": "map/heat_generator", "text": "Craft the Heat Generator. A single coal gives enough energy to finish your first circuit."},
+      {"title": "Place the infuser", "item": "jugcraft:metallurgic_infuser", "read": "map/metallurgic_infuser", "text": "Place it directly beside the generator. Watch the green gauge as the generator sends it energy."},
+      {"title": "Take your circuit", "item": "jugcraft:basic_circuit", "read": "map/basic_circuit", "text": "Place two redstone dust in Feed and one osmium ingot in Input. Take the circuit after ten seconds."}
     ]
   },
   {
@@ -143,7 +143,7 @@
     "next": "water",
     "intro": "Separate the job from its transport. First finish one batch by hand, then move the output to the next store.",
     "steps": [
-      {"title": "Identify both faces", "item": "jugcraft:crusher", "read": "book/Logistics/Machine Sides", "text": "Use the side controls or probe to find an output and an accepting input. Check the selected recipe and leave a free destination slot."},
+      {"title": "Identify both faces", "item": "jugcraft:juganism_crusher", "read": "book/JUGANISM/Machine sides", "text": "Use a Configurator on the Crusher (JUGANISM). Under Items, set one face to Input and another to Output. Leave room in the receiving inventory."},
       {"title": "Pull one stack", "item": "jugcraft:pneumatic_extractor", "read": "book/Logistics/Pneumatic Extractor", "text": "Face an extractor into the route and connect item pipe. Use one item type until it reaches the store. Check access rules on both ends."},
       {"title": "Split by cargo", "item": "jugcraft:item_sorter", "read": "book/Logistics/Item Sorter", "text": "Add sorting after the single route works. Test a named cargo and an unmatched stack. Give overflow a safe place to wait."},
       {"title": "Show the line", "item": "jugcraft:conveyor_splitter", "read": "book/Logistics/Conveyor Splitter", "text": "For a visible floor line try conveyors and a splitter. Follow one delivery all the way to storage before raising the input rate."}
@@ -190,7 +190,7 @@
     "steps": [
       {"title": "Scout the district", "item": "jugcraft:prospector", "read": "book/Materials/Geo-Resonance Prospector", "text": "Take a prospector to promising ground. Compare results as you move. Check an exposed sample before choosing a place to dig."},
       {"title": "Make room for output", "item": "jugcraft:deposit_drill", "read": "book/Materials/Deposit Drill", "text": "Read the drill footprint and deposit rules. Clear the pad and connect storage. One working test is worth more than an empty bank of drills."},
-      {"title": "Check yield", "item": "jugcraft:crusher", "read": "map/crusher", "text": "Process one accepted ore. Keep a sample of the raw input and compare what you actually collect. Choose washing or further milling only when its products help."},
+      {"title": "Check yield", "item": "jugcraft:juganism_crusher", "read": "map/juganism_crusher", "text": "Process one accepted ore. Keep a sample of the raw input and compare what you actually collect. Choose washing or further milling only when its products help."},
       {"title": "Take a wider reading", "item": "jugcraft:jimta_ore_scanner", "read": "book/Powered Ore Surveys/Ore Scanner", "text": "Charge a scanner before leaving the workshop. Its distance band is a search area. Repeat from another position to narrow it down."}
     ]
   },

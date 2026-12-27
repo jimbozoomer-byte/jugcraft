@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "jugcraft:item/lime_clear_hdpe_block",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 7733129
+      }
+    ]
+  }
+}

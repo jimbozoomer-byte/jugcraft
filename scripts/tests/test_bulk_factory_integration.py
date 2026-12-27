@@ -30,6 +30,7 @@ class BulkFactoryIntegrationTests(unittest.TestCase):
         with patch.dict(forms.FORMS, {'test': info}, clear=True), \
              patch.dict(forms.FORM_RECIPES, {'test': [recipe]}, clear=True), \
              patch.dict(machines.STATS, {'test': {'use_per_tick': 100}}, clear=True), \
+             patch.dict(audit.juganism.SEPARATION, {}, clear=True), \
              patch.dict(petro.FLUID_RECIPES, {}, clear=True):
             self.assertEqual(audit.cheapest_electrolysis('jugcraft:hydrogen'), 320)
             self.assertEqual(audit.electrolysis_floor_breaches(), [])
@@ -37,7 +38,34 @@ class BulkFactoryIntegrationTests(unittest.TestCase):
             self.assertEqual(audit.cheapest_electrolysis('jugcraft:hydrogen'), 160)
             self.assertEqual(audit.electrolysis_floor_breaches(), [('test', 'test', 160)])
 
+    def test_separator_charges_the_actual_feed_and_split(self):
+        # Keep the real separators. Supply only one upstream fluid at a known price.
+        feed = dict(ticks=1, fluids=[('minecraft:water', 1)], fluid_results=[('jugcraft:heavy_water', 1)])
+        with patch.dict(forms.FORMS, {}, clear=True), \
+             patch.dict(machines.STATS, {'pump': {'use_per_tick': 5}}, clear=True), \
+             patch.dict(petro.FLUID_RECIPES, {'pump': [feed]}, clear=True):
+            self.assertEqual(audit.cheapest_electrolysis('jugcraft:hydrogen'), 200)
+            self.assertEqual(audit.cheapest_electrolysis('jugcraft:oxygen'), 400)
+            self.assertEqual(audit.cheapest_electrolysis('jugcraft:deuterium'), (800 + 2 * 5) / 2)
+            self.assertIsNone(audit.cheapest_electrolysis('jugcraft:sodium'))
+            feed['fluid_results'] = [('jugcraft:brine', 1)]
+            self.assertIsNone(audit.cheapest_electrolysis('jugcraft:deuterium'))
+            self.assertEqual(audit.cheapest_electrolysis('jugcraft:sodium'), 400 + 10 * 5)
+            self.assertEqual(audit.cheapest_electrolysis('jugcraft:chlorine'), 400 + 10 * 5)
+
+    def test_hydrogen_cost_of_each_older_separator_on_its_own(self):
+        # A combined minimum of 200 could hide a change to a more expensive producer.
+        for key, expected in (('electrolytic_separator', 200), ('bulk_electrolytic_separator', 328)):
+            with self.subTest(form=key), \
+                 patch.dict(forms.FORM_RECIPES, {key: forms.recipes_for_form(key)}, clear=True), \
+                 patch.dict(forms.FORMS, {key: forms.FORMS[key]}, clear=True), \
+                 patch.dict(audit.juganism.SEPARATION, {}, clear=True), \
+                 patch.dict(petro.FLUID_RECIPES, {}, clear=True):
+                self.assertEqual(audit.cheapest_electrolysis('jugcraft:hydrogen'), expected)
+
     def test_combined_graph_has_no_bulk_hydrogen_floor_breach(self):
+        # The entry JUGANISM separator spends 400 JE for 2 mB. Only larger forms have a 256 JE/mB floor.
+        self.assertEqual(audit.cheapest_electrolysis('jugcraft:hydrogen'), 200)
         self.assertEqual(audit.electrolysis_floor_breaches(), [])
 
     def test_large_bio_generator_accepts_every_existing_bio_fuel(self):

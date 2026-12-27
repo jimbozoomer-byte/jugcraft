@@ -7,7 +7,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 REVIEWS = ("OfficePairReview", "SnowPairReview", "TabletPairReview", "WorkshopPairReview",
            "WayfarerPairReview", "DairyPairReview", "PilotPairReview", "StudioPairReview", "CrossingPairReview",
-           "TemplePairReview", "DioramaPairReview")
+           "TemplePairReview", "DioramaPairReview", "InvertedPairReview")
 PACKAGE = "io.github.jimbozoomer.jugcraft.test."
 
 

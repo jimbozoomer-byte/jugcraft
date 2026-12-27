@@ -75,7 +75,7 @@ final class Bellwater extends Block implements SimpleWaterloggedBlock {
         return state.getValue(WET) && colony > 0 && colony < 3;
     }
 
-    private static boolean hasOpenWater(LevelReader level, BlockPos pos) {
+    static boolean hasOpenWater(LevelReader level, BlockPos pos) {
         for (Direction side : Direction.Plane.HORIZONTAL) {
             BlockPos adjacent = pos.relative(side);
             if (level.hasChunkAt(adjacent) && level.getBlockState(adjacent).is(Blocks.WATER)) return true;

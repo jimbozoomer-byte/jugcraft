@@ -193,6 +193,11 @@ public class LargeGasBurningGeneratorGameTests {
 		Optional<RecipeHolder<CraftingRecipe>> built = crafting.getRecipeFor(bill, helper.getLevel());
 		helper.assertTrue(built.isPresent() && built.get().value().assemble(bill).is(IndustrialForms.LARGE_GAS_BURNING_GENERATOR.asItem()),
 				"Its bill makes the Large Gas Burning Generator");
+		var upgrade = new java.util.ArrayList<>(bill.items());
+		upgrade.set(1, stack("juganism_gas_burning_generator"));
+		var next = CraftingInput.of(3, 3, upgrade);
+		var result = crafting.getRecipeFor(next, helper.getLevel()).orElseThrow().value().assemble(next);
+		helper.assertTrue(result.is(IndustrialForms.LARGE_GAS_BURNING_GENERATOR.asItem()), "Also accept the new compact generator");
 		helper.succeed();
 	}
 

@@ -46,7 +46,7 @@ Every burst is the grenades' and rockets' `Blast`. It hurts living things only, 
 
 ## Balance and automation
 - Shells and fuel are only used up, never made by the guns.
-- All damage is to living things and counts as an explosion caused by the gunner, so PvP settings apply.
+- Explosions count as the gunner's attacks. They cannot hurt other players.
 - The guns need a gunner; nothing fires by itself.
 
 ## Multiplayer and persistence

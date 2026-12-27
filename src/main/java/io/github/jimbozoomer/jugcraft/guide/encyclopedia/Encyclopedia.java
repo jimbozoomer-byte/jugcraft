@@ -67,6 +67,7 @@ public final class Encyclopedia {
         page("alchemy_start", (p, r, out) -> StarterGuides.write("alchemy_start", p, out));
         page("mentors", (p, r, out) -> StarterGuides.write("mentors", p, out));
         page("night_garden", (p, r, out) -> StarterGuides.write("night_garden", p, out));
+        page("find_content", (p, r, out) -> StarterGuides.write("find_content", p, out));
         page("discover", FirstLightRoute::write);
 		page("spellcraft", SpellcraftPage::write);
 		// The Expeditions page: the lair dossiers, then the bestiary's field notes on the creatures this player has fought.

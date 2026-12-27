@@ -41,7 +41,8 @@ Owner: Narvisius
   - **blue:** a block is still missing;
   - **amber:** place this by hand (the Tower Core and the depot terminal);
   - **red shell:** a wrong block is in the way.
-- **Building:** build it by hand, or let a drone depot build it from the bottom up, a few layers at once, each column bottom first.
+- **Building.** Build by hand, use a [Blueprint Builder](juganism.md#blueprint-builder) for dry plans or let a drone depot build a few layers at once, each column bottom first. The Builder uses the same stake reservations as the drones and only fills empty cells.
+- **Basins.** When an ordinary stake completes a plan, its liquid pass checks the owner’s build rights and site boundaries. A waterlogged chest stays intact.
 - **The stake screen** (right-click the stake) shows:
   - progress and what is still needed, with icons;
   - blocks in the way;

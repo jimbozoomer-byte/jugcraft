@@ -1,0 +1,24 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:juganism_planting",
+  "ingredient": "minecraft:wheat_seeds",
+  "result": {
+    "count": 5,
+    "id": "minecraft:wheat"
+  },
+  "time": 200,
+  "infusion": "nutrient_solution_gas",
+  "units": 200,
+  "secondary": {
+    "result": {
+      "count": 1,
+      "id": "minecraft:wheat_seeds"
+    },
+    "chance": 0.8
+  }
+}

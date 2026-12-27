@@ -1,6 +1,18 @@
 {
   "replace": false,
   "values": [
-    "jugcraft:nouveau_enchanters_gauntlet"
+    "jugcraft:nouveau_enchanters_gauntlet",
+    "jugcraft:bronze_paxel",
+    "jugcraft:diamond_paxel",
+    "jugcraft:gold_paxel",
+    "jugcraft:iron_paxel",
+    "jugcraft:lapis_lazuli_paxel",
+    "jugcraft:netherite_paxel",
+    "jugcraft:osmium_paxel",
+    "jugcraft:refined_glowstone_paxel",
+    "jugcraft:refined_obsidian_paxel",
+    "jugcraft:steel_paxel",
+    "jugcraft:stone_paxel",
+    "jugcraft:wood_paxel"
   ]
 }

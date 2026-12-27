@@ -35,7 +35,7 @@ public final class MagicRecipeReview implements FabricClientGameTest {
                 server.runCommand("setblock "+p+" minecraft:lapis_block");
             server.runCommand("tp @a 0.5 101 0.5 0 90");
             c.waitTicks(20);
-            open(c);press(c,"Magic recipes");await(c,"Find ");
+            open(c);node(c,"rites");await(c,"Find ");
             search(c,"terrasteel ingot");
             press(c,"Terrasteel Ingot");
             await(c,"Layout");shot(c,"plate_recipe");
@@ -54,7 +54,7 @@ public final class MagicRecipeReview implements FabricClientGameTest {
             search(c,"scribe");
             shot(c,"scribes");
             press(c,"Clear");press(c,"All arts");await(c,"Nouveau");
-            back(c);await(c,"Magic recipes");
+            back(c);chart(c,"start");
             c.runOnClient(mc->mc.gui.setScreen(null));
             server.runCommand("fill -2 102 -7 2 102 -5 minecraft:spruce_planks");
             server.runCommand("gamemode survival @a");
@@ -65,7 +65,7 @@ public final class MagicRecipeReview implements FabricClientGameTest {
             c.waitTicks(9);shot(c,"matched");
             server.runCommand("tp @a 0.5 102 0.5 0 90");
             c.waitTicks(6);
-            open(c);press(c,"Magic recipes");search(c,"terrasteel ingot");
+            open(c);node(c,"rites");search(c,"terrasteel ingot");
             press(c,"Layout");press(c,"Check");
             c.waitFor(mc->contains(mc.gui.screen(),"Pattern matches"),60);
             c.waitTicks(90);

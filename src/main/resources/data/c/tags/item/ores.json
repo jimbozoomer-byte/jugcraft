@@ -20,6 +20,7 @@
     "#c:ores/chromite",
     "#c:ores/cobaltite",
     "#c:ores/quartz",
-    "#c:ores/mithril"
+    "#c:ores/mithril",
+    "#c:ores/osmium"
   ]
 }

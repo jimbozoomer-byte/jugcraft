@@ -1,0 +1,37 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "uranium"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "tin"
+    }
+  ],
+  "type": "jugcraft:meka_equipment",
+  "category": "misc",
+  "key": {
+    "#": [
+      "jugcraft:free_runners",
+      "jugcraft:free_runners_armored"
+    ],
+    "A": "jugcraft:reinforced_alloy",
+    "B": "#minecraft:soul_fire_base_blocks",
+    "H": "#c:pellets/polonium",
+    "P": "jugcraft:module_base"
+  },
+  "pattern": [
+    "ABA",
+    "APA",
+    "H#H"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:module_soul_surfer_unit"
+  }
+}

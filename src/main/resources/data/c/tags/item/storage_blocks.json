@@ -43,6 +43,10 @@
     "jugcraft:supps_flint_block",
     "jugcraft:supps_feather_block",
     "jugcraft:supps_sugar_cube",
-    "jugcraft:supps_soap_block"
+    "jugcraft:supps_soap_block",
+    "#c:storage_blocks/osmium",
+    "#c:storage_blocks/raw_osmium",
+    "#c:storage_blocks/refined_glowstone",
+    "#c:storage_blocks/refined_obsidian"
   ]
 }

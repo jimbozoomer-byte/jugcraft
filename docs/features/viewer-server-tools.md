@@ -52,6 +52,8 @@ second ownership database is added.
 /claim abandon                # release current chunk; return its free slot if applicable
 /claim party true             # share this personally owned claim with your current party
 /claim party false            # remove this claim's party sharing
+/claim water true             # allow incoming water in this chunk
+/claim water false            # block incoming water again
 /claim trust PlayerName       # existing owner-wide trusted-player access
 /claim untrust PlayerName
 ```
@@ -72,10 +74,18 @@ it. Selling, assigning, auctioning or zoning ownership clears old party sharing.
 Corporation land continues to use its controlling shareholder's existing rules.
 
 Native explosions cannot break claimed blocks. Fire is extinguished before its
-tick and cannot consume a claimed neighbouring block. Pistons and water/lava/native
-fluid spread cannot cross ownership boundaries; movement within the same owner's
-adjacent claims remains allowed. These changes apply to existing claims after
-upgrading. They do not undo prior damage.
+tick and cannot consume a claimed neighbouring block. Pistons, lava and custom
+fluids stay inside an ownership boundary. Water moves between adjacent claims
+of one owner and drains into unclaimed land. Incoming water from wilderness
+or another owner is off by default.
+
+Stand in the receiving chunk and use `/claim water true` to let streams in
+from any side. You must own the claim or control its corporation. Update
+a stopped stream at the edge to start it flowing again. Use `/claim` to check
+the inlet and `/claim water false` to stop new inflow. Closing the inlet leaves
+existing water in place. Changing ownership closes the inlet. Apartment,
+operator-region and automation protections still apply. The December 14
+change is covered by `ClaimProtectionGameTests` (OpenAI Codex, GPT-6).
 
 ### Remaining server-policy and protection work
 

@@ -11,8 +11,8 @@ import net.minecraft.world.item.Item;
 public final class FirstBuilds {
     private FirstBuilds() {}
     public enum Path {
-        POWER("Power","First electricity"), STEEL("Steel","First steel"),
-        CABLE("Cable","Eight insulated cables"), CIRCUIT("Circuits","Four basic circuits"),
+        POWER("Power","Your first circuit"), STEEL("Steel","First steel"),
+        CABLE("Cable","Eight universal cables"), CIRCUIT("Circuits","Four basic circuits"),
         CAST("Casting","Cast a steel gear"), PRESS("Press","Press four plates");
         public final String label,title;
         Path(String label,String title){this.label=label;this.title=title;}
@@ -21,11 +21,12 @@ public final class FirstBuilds {
                          Map<String,Integer> fuel,Set<String> equipment) {}
     private record Operation(int yield,boolean heat,Map<String,Integer> inputs) {}
     private static final String MC="minecraft:";
-    private static final Set<String> HOT=Set.of("tin_ingot","zinc_ingot","bronze_ingot");
+    private static final Set<String> HOT=Set.of("tin_ingot","zinc_ingot","bronze_ingot","osmium_ingot","infused_steel");
     private static final Set<String> ROUTE=Set.of("tin_ingot","zinc_ingot","bronze_blend","bronze_ingot",
-            "machine_casing","coal_generator","electric_furnace","copper_cable","workshop_bench","workshop_hammer",
+            "machine_casing","heat_generator","metallurgic_infuser","osmium_ingot","basic_circuit",
+            "enriched_iron","steel_dust","infused_steel","basic_universal_cable","copper_cable","workshop_bench","workshop_hammer",
             "iron_plate","coke_oven","coke","steel_foundry","steel_ingot");
-    public static final Set<String> CREDIT=Set.of("coal_generator","electric_furnace","copper_cable","workshop_bench",
+    public static final Set<String> CREDIT=Set.of("heat_generator","metallurgic_infuser","workshop_bench",
             "workshop_hammer","steel_foundry","coke_oven","small_ceramic_kiln","wire_cutters","small_crucible_furnace",
             "basic_ceramic_lining","ceramic_crucible","crucible_heat_insert","crucible_bellows","soldering_tool",
             "casting_basin","fired_fireclay_lining","steel_gear_mould","bulk_steel_foundry","batch_metal_press",
@@ -40,7 +41,8 @@ public final class FirstBuilds {
         for(var s:route.steps())if(ROUTE.contains(s.id())) {
             Map<String,Integer> inputs=new LinkedHashMap<>();
             for(var p:s.inputs())inputs.merge(shortId(p.item()),p.count(),Integer::sum);
-            out.put(shortId(s.item()),new Operation(s.outputs().getFirst().count(),HOT.contains(s.id()),inputs));
+            // Both routes produce steel. Keep the foundry operation for the unpowered paths.
+            out.put(s.id(),new Operation(s.outputs().getFirst().count(),HOT.contains(s.id()),inputs));
         }
         if(!out.keySet().containsAll(ROUTE))throw new IllegalStateException("First builds need the early technology steps");
         // Match the ordinary furnace route, including both firings for smooth stone.
@@ -64,6 +66,7 @@ public final class FirstBuilds {
     }
     public static Set<String> tracked() {
         Set<String> ids=new HashSet<>(Data.OPS.keySet());
+        ids.remove("infused_steel");
         for(var op:Data.OPS.values())ids.addAll(op.inputs.keySet());
         ids.addAll(CREDIT);
         ids.addAll(Data.PARTS.keySet());
@@ -77,11 +80,12 @@ public final class FirstBuilds {
     private static final class Order {
         final Map<String,Integer> stock,missing=new TreeMap<>(),batches=new LinkedHashMap<>(),heat=new TreeMap<>();
         final Set<String> equipment=new LinkedHashSet<>();
-        final boolean bulk;
+        final boolean bulk,compact;
         boolean furnace;
-        int smelts;
+        int smelts,finalSmelts,infusions;
 
-        Order(Map<String,Integer> stock,Set<String> installed) {
+        Order(Map<String,Integer> stock,Set<String> installed,boolean compact) {
+            this.compact=compact;
             this.stock=new HashMap<>(stock);
             for(String id:installed)if(CREDIT.contains(id))this.stock.merge(id,1,Integer::sum);
             bulk=this.stock.getOrDefault("bulk_steel_foundry",0)>0;
@@ -116,7 +120,8 @@ public final class FirstBuilds {
                 stock.merge(id,n*job.yield()-count,Integer::sum);
                 return;
             }
-            Operation op=Data.OPS.get(id);
+            boolean smeltSteel=compact && id.equals("steel_ingot");
+            Operation op=Data.OPS.get(smeltSteel?"infused_steel":id);
             if(op==null) {
                 missing.merge(id,count,Integer::sum);
                 return;
@@ -124,19 +129,28 @@ public final class FirstBuilds {
             int n=Math.ceilDiv(count,op.yield);
             stock.merge(id,n*op.yield-count,Integer::sum);
             if(op.heat)smelts+=n;
+            if(smeltSteel)finalSmelts+=n;
+            if(compact && (id.equals("basic_circuit") || id.equals("enriched_iron") || id.equals("steel_dust"))) {
+                use("heat_generator");
+                use("metallurgic_infuser");
+                infusions+=n;
+            }
             if(id.equals(MC+"furnace"))furnace=true;
             if(id.equals("iron_plate")) {use("workshop_bench");use("workshop_hammer");}
             if(id.equals("coke"))use("coke_oven");
-            if(id.equals("steel_ingot"))steel(n);
+            if(!compact && id.equals("steel_ingot"))steel(n);
             else for(var input:op.inputs.entrySet())need(input.getKey(),n*input.getValue());
             batches.merge(id,n,Integer::sum);
         }
         Basket finish() {
             // Use a furnace before consuming it in a machine. If trades removed all
             // furnace crafts, still budget one when there is raw ore or clay to fire.
-            if(smelts>0 && !furnace)use(MC+"furnace");
-            if(smelts>0)heat.put(MC+"furnace",smelts*200);
+            // Smelting steel dust happens after the three furnace ingredients have been consumed.
+            if(finalSmelts>0 || (smelts>0 && !furnace))use(MC+"furnace");
+            if(smelts>0)heat.put(MC+"furnace",Math.ceilDiv(smelts-finalSmelts,8)*1600 + finalSmelts*200);
             heat.replaceAll((station,ticks)->Math.ceilDiv(ticks,1600));
+            // Stock workshop jobs cost 10,000 JE. One ordinary coal supplies 16,000 JE.
+            if(infusions>0)heat.put("heat_generator",Math.ceilDiv(infusions*10_000,16_000));
             for(int coal:heat.values())need(MC+"coal",coal);
             return new Basket(Collections.unmodifiableMap(missing),Collections.unmodifiableMap(batches),smelts,
                     Collections.unmodifiableMap(heat),Collections.unmodifiableSet(equipment));
@@ -144,21 +158,29 @@ public final class FirstBuilds {
     }
 
     public static Basket price(Path path,Map<String,Integer> stock,Set<String> installed) {
-        Order o=new Order(stock,installed);
-        switch(path) {
-            case POWER -> {
-                o.use("coal_generator");
-                o.use("electric_furnace");
-                o.use("copper_cable");
-                o.need(MC+"coal",1);
-                o.need(MC+"raw_iron",1);
-            }
+        return price(path,stock,installed,false);
+    }
+
+    public static Basket price(Path path,Map<String,Integer> stock,Set<String> installed,boolean unpowered) {
+        boolean compact=path==Path.POWER || (!unpowered && path!=Path.CAST && path!=Path.PRESS);
+        Order o=new Order(stock,installed,compact);
+        // Demonstrate a fresh batch, crediting components but never the finished product.
+        if(compact) {
+            String target=switch(path) {
+                case POWER,CIRCUIT -> "basic_circuit";
+                case STEEL -> "steel_ingot";
+                case CABLE -> "basic_universal_cable";
+                default -> throw new IllegalArgumentException(path.name());
+            };
+            o.stock.remove(target);
+            o.need(target,path==Path.CIRCUIT?4:1);
+        } else switch(path) {
             case STEEL -> {o.steel(1);o.batches.merge("steel_ingot",1,Integer::sum);}
-            // Always make a fresh demonstration batch. Owned parts can skip prerequisites.
             case CABLE -> o.run(StockRecipes.CABLE,1);
             case CIRCUIT -> o.run(StockRecipes.BOARD,1);
             case CAST -> o.run(StockRecipes.GEAR,1);
             case PRESS -> o.run(StockRecipes.PLATE,1);
+            case POWER -> throw new IllegalArgumentException(path.name());
         }
         return o.finish();
     }

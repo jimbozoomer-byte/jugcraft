@@ -18,8 +18,8 @@ import net.minecraft.util.FormattedCharSequence;
 
 /** A searchable two-page insert. The original book, query and exact selection survive a trip into another guide. */
 public final class FieldIndexScreen extends Screen {
-    private static final int NIGHT = 0xff20283b, GOLD = 0xffefc369, MINT = 0xff97dbbb, IVORY = 0xffffefd0;
-    private final EncyclopediaScreen parent;
+    private static final int NIGHT = 0xff161e30, ACCENT = 0xff83e9e9, MINT = 0xffb1f383, IVORY = 0xfff4f6fa, MUTED = 0xffbac6d7;
+    private final Screen parent;
     private final String origin;
     private final int originalSection;
     private final Runnable changed = () -> stale = true;
@@ -37,18 +37,18 @@ public final class FieldIndexScreen extends Screen {
     private String query = "";
     private boolean firstVisit = true;
 
-    FieldIndexScreen(EncyclopediaScreen parent, int mode) {
+    FieldIndexScreen(Screen parent, int mode) {
         super(Component.literal("Field index"));
         this.parent = parent;
         this.mode = mode;
-        origin = parent.isHome() ? "" : parent.page();
-        originalSection = parent.section();
+        origin = parent instanceof EncyclopediaScreen page && !page.isHome() ? page.page() : "";
+        originalSection = parent instanceof EncyclopediaScreen page ? page.section() : 0;
     }
 
     @Override public boolean isPauseScreen() { return false; }
     @Override public void removed() { EncyclopediaClient.unlisten(changed); }
     @Override public void onClose() {
-        if (!origin.isEmpty()) parent.showTopic(origin, originalSection);
+        if (!origin.isEmpty() && parent instanceof EncyclopediaScreen page) page.showTopic(origin, originalSection);
         minecraft.gui.setScreen(parent);
     }
 
@@ -62,7 +62,8 @@ public final class FieldIndexScreen extends Screen {
         notes = FieldJournalClient.notes();
         FieldJournalClient.send("read", "");
         if (index == null || stale || edition != EncyclopediaClient.navigator().applied()) refreshIndex();
-        w = Math.min(700, width - 8); h = Math.min(410, height - 8);
+        AtlasArt.prepare();
+        w = Math.min(658, width - Math.clamp(width - 400, 8, 52)); h = Math.min(410, height - 12);
         x = (width - w) / 2; y = (height - h) / 2;
         left = x + 18; right = x + w / 2 + 14; span = w / 2 - 33; foot = y + h - 37;
         banner = Math.clamp((h - 175) / 2, 32, 82);
@@ -89,7 +90,7 @@ public final class FieldIndexScreen extends Screen {
         }
         prev = key(left, foot - 20, 22, 17, "<", () -> turn(-1));
         next = key(left + span - 22, foot - 20, 22, 17, ">", () -> turn(1));
-        key(left, foot, span, 18, "Back to book", this::onClose);
+        key(left, foot, span, 18, parent instanceof GuideAtlas ? "Back to map" : "Back to book", this::onClose);
         stars.clear();
         int max = FieldJournal.paths().stream().mapToInt(p -> p.goals().size()).max().orElse(1);
         for (int i = 0; i < max; i++) {
@@ -254,7 +255,7 @@ public final class FieldIndexScreen extends Screen {
     }
 
     private void open() {
-        openReading(this, parent.back(), destination);
+        openReading(this, parent instanceof EncyclopediaScreen page ? page.back() : EncyclopediaScreen.Back.GAME, destination);
     }
 
     static void openAtlas(Screen caller, BlackpineAtlas.Page page) {
@@ -277,11 +278,7 @@ public final class FieldIndexScreen extends Screen {
             }
             case Handbook b -> minecraft.gui.setScreen(new HandbookScreen(b.chapter(), b.page(), caller));
             case ProjectPage p -> minecraft.gui.setScreen(new ProjectScreen(caller,p.route(),p.id()));
-            case MapPage m -> {
-                var reader = new EncyclopediaRoutesScreen(caller);
-                minecraft.gui.setScreen(reader);
-                reader.showMap(m.route());
-            }
+            case MapPage m -> GuideAtlas.show(caller, m.route() == 0 ? "technology" : "magic");
             case Atlas a -> openAtlas(caller, a.page());
             default -> { }
         }
@@ -335,8 +332,7 @@ public final class FieldIndexScreen extends Screen {
     }
 
     @Override public void extractBackground(GuiGraphicsExtractor g, int mx, int my, float delta) {
-        g.fill(0, 0, width, height, 0xb20c1118);
-        BookArt.book(g, x, y, w, h);
+        FieldTrees.panel(parent, g, width, height, x, y, w, h, 34, 41);
     }
 
     private void text(GuiGraphicsExtractor g, String text, int a, int b, int limit, int color) {
@@ -350,11 +346,11 @@ public final class FieldIndexScreen extends Screen {
     private void sky(GuiGraphicsExtractor g) {
         int top = y + 46, mid = top + banner / 2;
         g.fill(right, top, right + span, top + banner, NIGHT);
-        g.outline(right, top, span, banner, BookArt.GOLD);
+        g.outline(right, top, span, banner, ACCENT);
         for (int i = 0; i < span / 5; i++) {
             int a = right + 4 + (i * 83 % (span - 8));
             int b = top + 4 + ((i * i * 17 + i * 7) % (banner - 8));
-            BookArt.star(g, a, b, i % 8 == 0 ? 1 : 0, i % 5 == 0 ? 0xffb9ac8a : 0xff68768a);
+            BookArt.star(g, a, b, i % 8 == 0 ? 1 : 0, i % 5 == 0 ? 0xff90a5c0 : 0xff38455b);
         }
         if (goal != null) {
             if (banner >= 68) {
@@ -365,43 +361,34 @@ public final class FieldIndexScreen extends Screen {
             }
             for (int i = 1; i < path().goals().size(); i++) {
                 Key a = stars.get(i - 1), b = stars.get(i);
-                BookArt.line(g, a.getX() + 9, a.getY() + 9, b.getX() + 9, b.getY() + 9,
-                        a.complete ? MINT : 0xffad9464);
+                AtlasArt.link(g, a.getX() + 9, a.getY() + 9, b.getX() + 9, b.getY() + 9,
+                        a.complete && b.complete ? AtlasArt.DONE : AtlasArt.NORMAL, 0.75f, 0);
             }
         } else {
             int cx = right + span / 2;
-            BookArt.line(g, right + 10, mid, right + span - 10, mid, 0xff786448);
-            BookArt.star(g, cx - span / 3, mid, 3, GOLD);
-            BookArt.star(g, cx + span / 3, mid, 3, GOLD);
             int radius = Math.min(25, banner / 2 - 3);
-            g.fill(cx - radius, mid - 4, cx + radius + 1, mid + 5, NIGHT);
-            BookArt.circle(g, cx, mid, radius, GOLD);
-            int scale = radius > 21 ? 2 : 1;
-            g.pose().pushMatrix();
-            g.pose().translate(cx - 8 * scale, mid - 8 * scale);
-            g.pose().scale(scale, scale);
-            BookArt.icon(g, selected == null ? "minecraft:book" : selected.icon(), 0, 0);
-            g.pose().popMatrix();
+            AtlasArt.node(g, FieldTrees.icon(selected == null ? "minecraft:book" : selected.icon()),
+                    cx, mid, radius, 2, AtlasArt.FOCUS, false);
         }
     }
 
     @Override public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float delta) {
-        text(g, mode == 1 ? "Goal paths" : mode == 2 ? "Saved pages" : "Field index", left, y + 20, span, BookArt.INK);
+        text(g, mode == 1 ? "Goal paths" : mode == 2 ? "Saved pages" : "Field index", left, y + 20, span, IVORY);
         String range = matches.isEmpty() ? "0" : (first + 1) + "–" + Math.min(matches.size(), first + capacity) + " / " + matches.size();
-        center(g, range, left + span / 2, foot - 15, span - 46, BookArt.MUTED);
-        text(g, selected == null ? "No pages" : selected.title(), right, y + 20, span, BookArt.INK);
+        center(g, range, left + span / 2, foot - 15, span - 46, MUTED);
+        text(g, selected == null ? "No pages" : selected.title(), right, y + 20, span, IVORY);
         if (selected != null) {
             String sub = selected.group();
             if (path() != null) sub += "   /   " + (path().goals().indexOf(goal) + 1) + " of " + path().goals().size();
-            text(g, sub, right, y + 32, span, BookArt.MUTED);
+            text(g, sub, right, y + 32, span, MUTED);
         }
         sky(g);
         for (int i = 0; i < lineCount && paragraph + i < lines.size(); i++)
             g.text(font, lines.get(paragraph + i), right + 2, textY() + i * (font.lineHeight + 1),
-                    i + paragraph == 0 && goal != null ? BookArt.GREEN : BookArt.INK, false);
+                    i + paragraph == 0 && goal != null ? MINT : IVORY, false);
         if (more.visible) center(g, (paragraph / lineCount + 1) + " / " + ((lines.size() - 1) / lineCount + 1),
-                right + span / 2, foot - 37, span - 48, BookArt.MUTED);
-        else BookArt.rule(g, right + 3, foot - 31, span - 6);
+                right + span / 2, foot - 37, span - 48, MUTED);
+
         super.extractRenderState(g, mx, my, delta);
     }
 
@@ -421,25 +408,20 @@ public final class FieldIndexScreen extends Screen {
             int a = getX(), b = getY();
             boolean lit = isHovered() || isFocused();
             if (medallion) {
-                int accent = complete ? MINT : chosen || lit ? GOLD : 0xff928a78;
-                g.fill(a, b, a + width, b + height, chosen ? 0xff51422e : NIGHT);
-                g.outline(a, b, width, height, accent);
-                if (chosen || lit) g.outline(a - 1, b - 1, width + 2, height + 2, GOLD);
-                BookArt.icon(g, icon, a + 1, b + 1);
-                if (complete) BookArt.star(g, a + width - 1, b + height - 2, 2, MINT);
-                if (chosen) BookArt.star(g, a + 9, b + height + 3, 2, GOLD);
+                int state = chosen || lit ? AtlasArt.FOCUS : complete ? AtlasArt.DONE : AtlasArt.NORMAL;
+                AtlasArt.node(g, FieldTrees.icon(icon), a + 9, b + 9, chosen || lit ? 11 : 9, chosen ? 2 : 0, state, complete);
                 return;
             }
-            int ink = !active ? BookArt.MUTED : chosen ? IVORY : BookArt.INK;
-            g.fill(a, b, a + width, b + height, chosen ? NIGHT : lit ? 0xffdfc699 : 0x45c09e60);
-            g.fill(a, b + height - 1, a + width, b + height, chosen ? GOLD : 0x64876842);
-            if (lit) g.outline(a, b, width, height, isFocused() && !chosen ? 0xff125c59 : BookArt.GOLD);
+            int ink = !active ? MUTED : IVORY;
+            g.fill(a, b, a + width, b + height, chosen || lit ? 0xff343e52 : NIGHT);
+            g.fill(a, b + height - 1, a + width, b + height, chosen ? ACCENT : 0xff435066);
+            if (lit) g.outline(a, b, width, height, isFocused() ? IVORY : ACCENT);
             if (icon.isEmpty()) {
                 center(g, getMessage().getString(), a + width / 2, b + (height - 8) / 2, width - 4, ink);
             } else {
                 BookArt.icon(g, icon, a + 4, b + (height - 16) / 2);
                 text(g, getMessage().getString(), a + 24, b + (height >= 29 ? 5 : (height - 8) / 2), width - 27, ink);
-                if (height >= 29) text(g, detail, a + 24, b + 17, width - 27, chosen ? GOLD : BookArt.MUTED);
+                if (height >= 29) text(g, detail, a + 24, b + 17, width - 27, chosen ? ACCENT : MUTED);
             }
         }
     }

@@ -5,15 +5,21 @@
       "feature": "machines"
     }
   ],
-  "type": "minecraft:crafting_shapeless",
+  "type": "jugcraft:tool_assembly",
   "category": "equipment",
-  "ingredients": [
-    "minecraft:golden_pickaxe",
-    "minecraft:golden_axe",
-    "minecraft:golden_shovel"
+  "key": {
+    "A": "minecraft:golden_axe",
+    "P": "minecraft:golden_pickaxe",
+    "R": "minecraft:stick",
+    "S": "minecraft:golden_shovel"
+  },
+  "pattern": [
+    "APS",
+    " R ",
+    " R "
   ],
   "result": {
-    "id": "jugcraft:gold_paxel",
-    "count": 1
+    "count": 1,
+    "id": "jugcraft:gold_paxel"
   }
 }

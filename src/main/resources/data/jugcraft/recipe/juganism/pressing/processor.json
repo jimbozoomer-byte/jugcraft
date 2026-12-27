@@ -1,0 +1,40 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "silicon"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "sulfur"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "silver"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "nickel"
+    }
+  ],
+  "type": "jugcraft:juganism_pressing",
+  "ingredient": "jugcraft:microchip",
+  "input_count": 4,
+  "result": {
+    "id": "jugcraft:processor",
+    "count": 1
+  },
+  "time": 200,
+  "extra_input": {
+    "ingredient": "jugcraft:advanced_circuit",
+    "count": 1
+  },
+  "third_input": {
+    "ingredient": "minecraft:gold_ingot",
+    "count": 1
+  }
+}

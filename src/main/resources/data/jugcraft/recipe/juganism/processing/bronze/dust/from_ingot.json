@@ -1,0 +1,19 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "tin"
+    }
+  ],
+  "type": "jugcraft:juganism_crushing",
+  "ingredient": "#c:ingots/bronze",
+  "result": {
+    "count": 1,
+    "id": "jugcraft:bronze_blend"
+  },
+  "time": 200
+}

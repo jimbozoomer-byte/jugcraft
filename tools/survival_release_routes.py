@@ -33,6 +33,41 @@ def extend(root, edge, evidence, items):
     if j('mica_fan') in items:
         found(['mica_fan_bed'], 'space/DriftGlasshouse', 'Planted mineral beds occur in the harbor glasshouse.')
         route('space/MineralBeds', [j('mica_fan_bed')], ['mica_fan'], 'harvest_ripe_fans')
+    relief = any(j(n) in items for n in ('dawn_drop', 'pendant_orchard', 'seven_sails'))
+    convoy = j('breakfast_projection') in items
+    if relief or convoy or any(j(n) in items for n in ('grip_down', 'undertone_stone', 'inverted_skyline')):
+        # Lander.check requires the complete suit, air, fuel and a launch pad
+        # when leaving the Overworld. The air can be filled there before launch.
+        flight = 'travel:jugcraft:wayfarer'
+        route('space/Lander', [j(n) for n in ('wayfarer_lander', 'launch_plating', 'orbital_fuel',
+              'eva_helmet', 'eva_life_pack', 'eva_trousers', 'eva_boots', 'eva_full_cylinder')],
+              [flight], 'launch_wayfarer')
+    if j('grip_down') in items:
+        found(['encounter:jugcraft:grip_hare'], 'space/DriftCrew',
+              'Find the pair of Grip Hares on the eastern glasshouse apron at Drift Harbor in the Asteroid Belt.')
+        route('space/GripHare', [flight, 'encounter:jugcraft:grip_hare', 'minecraft:brush'],
+              ['grip_down'], 'brush_fleeced_adult_hare')
+    if relief:
+        # ship_orchard and relief_hatch are immovable fixtures, never item inputs.
+        ship = 'encounter:jugcraft:relief_ship'
+        found([ship], 'space/ReliefPlan',
+              'Visit a Pleiadian ship above a newly generated lunar Bellmarket. An empty hand picks three '
+              'Dawn Drops from a ripe orchard. Give the gardener one drop for a rooted cutting, bring the '
+              'medic two Silver Clover and seal the hatch with four Lunar Basalt. Return to the pilot for '
+              'one keepsake per visitor at that ship.')
+        route('space/Relief', [flight, ship], ['dawn_drop'], 'harvest_ripe_ship_orchard')
+        route('space/ReliefJobs', [flight, ship, j('dawn_drop')], ['pendant_orchard'], 'supply_relief_gardener')
+        route('space/Relief', [j('pendant_orchard')], ['dawn_drop'], 'harvest_ripe_pendant_orchard')
+        route('space/ReliefJobs', [flight, ship, j('dawn_drop'), j('silver_clover'), j('lunar_basalt')],
+              ['seven_sails'], 'complete_three_relief_jobs_at_one_ship')
+    if convoy:
+        port = 'encounter:jugcraft:dairy_berth'
+        found([port], 'space/ConvoyPlan',
+              'At Seven Sails, crouch and use the landing star with empty hands for the public berth.')
+        route('space/ConvoyPlan', [flight, port],
+              ['draco_scales', 'amber_deck', 'rift_basalt', 'memory_glass', 'signal_opal'], 'convoy_salvage')
+        route('space/Convoy', [flight, port, j('moon_curd')], ['breakfast_projection'], 'ransom_and_release_crew')
+        route('space/DracoJailer', [flight, port], ['breakfast_projection'], 'defeat_jailer_and_release_crew')
     if j('saffron_curd_braid') in items:
         route('space/FreightCanteen', [j('freight_yard_stove'), j('moon_curd'), j('rift_saffron')],
               ['saffron_curd_braid'], 'cook_curd_with_saffron')
@@ -243,6 +278,18 @@ def extend(root, edge, evidence, items):
               'customs_reserve'], 'claim_after_inspection')
         route('space/GateKeeper', seals, ['gatekeeper_effigy', 'eclipse_vault_door', 'tide_trial_tile',
               'star_trial_tile', 'crescent_trial_tile'], 'complete_five_signs')
+        if j('undertone_stone') in items:
+            found(['encounter:jugcraft:choir_foundry'], 'space/InvertedChoir',
+                  'At a lunar Closed Gate with an Inverted Choir, use the Undertone Foundry in the west '
+                  'belfry loft with an empty hand, once per visitor per site.')
+            route('space/InvertedChoir', [flight, 'encounter:jugcraft:choir_foundry'],
+                  ['undertone_stone'], 'salvage_undertone_foundry')
+        if j('inverted_skyline') in items:
+            found(['encounter:jugcraft:bell_below'], 'space/InvertedChoir',
+                  'At a lunar Closed Gate with an Inverted Choir, challenge The Bell Below at the rostrum. '
+                  'The first win per visitor per hall grants a display. Collect it at the rostrum if inventory was full.')
+            route('space/InvertedChoir', [flight, 'encounter:jugcraft:bell_below'],
+                  ['inverted_skyline'], 'defeat_bell_below')
     # The filled cup comes from using the empty vessel. The dispenser needs a refill.
     if j('milkglass_water') in items:
         route('agriculture/CreamKitchen', [j('milkglass_cup'), j('milkglass_sink')],

@@ -5,15 +5,21 @@
       "feature": "machines"
     }
   ],
-  "type": "minecraft:crafting_shapeless",
+  "type": "jugcraft:tool_assembly",
   "category": "equipment",
-  "ingredients": [
-    "minecraft:iron_pickaxe",
-    "minecraft:iron_axe",
-    "minecraft:iron_shovel"
+  "key": {
+    "A": "minecraft:iron_axe",
+    "P": "minecraft:iron_pickaxe",
+    "R": "minecraft:stick",
+    "S": "minecraft:iron_shovel"
+  },
+  "pattern": [
+    "APS",
+    " R ",
+    " R "
   ],
   "result": {
-    "id": "jugcraft:iron_paxel",
-    "count": 1
+    "count": 1,
+    "id": "jugcraft:iron_paxel"
   }
 }

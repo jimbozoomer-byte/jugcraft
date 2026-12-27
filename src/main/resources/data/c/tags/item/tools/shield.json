@@ -1,6 +1,12 @@
 {
   "replace": false,
   "values": [
-    "jugcraft:nouveau_enchanters_shield"
+    "jugcraft:nouveau_enchanters_shield",
+    "jugcraft:bronze_shield",
+    "jugcraft:lapis_lazuli_shield",
+    "jugcraft:osmium_shield",
+    "jugcraft:refined_glowstone_shield",
+    "jugcraft:refined_obsidian_shield",
+    "jugcraft:steel_shield"
   ]
 }

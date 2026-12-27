@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "jugcraft:item/pink_reinforced_hdpe_block",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 16760004
+      }
+    ]
+  }
+}

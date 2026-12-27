@@ -29,6 +29,14 @@
     "jugcraft:jugtania_elementium_pickaxe",
     "jugcraft:jugtania_glass_pickaxe",
     "jugcraft:jugtania_manasteel_pick",
-    "jugcraft:jugtania_terra_pick"
+    "jugcraft:jugtania_terra_pick",
+    "jugcraft:lapis_lazuli_pickaxe",
+    "jugcraft:lapis_lazuli_paxel",
+    "jugcraft:osmium_pickaxe",
+    "jugcraft:osmium_paxel",
+    "jugcraft:refined_glowstone_pickaxe",
+    "jugcraft:refined_glowstone_paxel",
+    "jugcraft:refined_obsidian_pickaxe",
+    "jugcraft:refined_obsidian_paxel"
   ]
 }

@@ -1,0 +1,29 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "uranium"
+    }
+  ],
+  "category": "misc",
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PHP",
+    "AQA",
+    "PHP"
+  ],
+  "key": {
+    "P": "jugcraft:plutonium_pellet",
+    "A": "jugcraft:polonium_pellet",
+    "H": "jugcraft:hdpe_sheet",
+    "Q": "jugcraft:quantum_entangloporter"
+  },
+  "result": {
+    "id": "jugcraft:radioactive_quantum_entangloporter",
+    "count": 1
+  }
+}

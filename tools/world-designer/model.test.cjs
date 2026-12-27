@@ -167,6 +167,36 @@ test('lunar spacing is optional, round trips, and only overrides the Moon featur
     assert.throws(()=>M.packFiles(d,catalog),/Moon districts/);
   }
 });
+test('the Inverted Choir is implicit in old Moon designs and only an explicit opt-out changes exports',()=>{
+  const d=M.createDesign(), path='data/jugcraft/worldgen/feature/lunar_districts.json';
+  d.martianCanals={schema:1,enabled:true,spacing:24};
+  d.lunarDistricts={schema:1,enabled:true,spacing:3};
+  const legacy=M.packFiles(d,catalog);
+  assert.deepEqual(M.validateShape(JSON.parse(legacy['jugcraft-design.json'])),[]);
+  d.lunarDistricts.choir=true;
+  assert.deepEqual(M.packFiles(d,catalog),legacy);
+  assert.equal(d.lunarDistricts.choir,true);
+  d.lunarDistricts.choir=false;
+  const saved=M.exportDesign(d), files=M.packFiles(saved,catalog);
+  assert.deepEqual(JSON.parse(files[path]),{type:'jugcraft:lunar_districts',schema:1,enabled:true,spacing:3,choir:false});
+  const reopened=JSON.parse(files['jugcraft-design.json']);
+  assert.deepEqual(reopened,d);
+  assert.deepEqual(M.validateShape(reopened),[]);
+  assert.deepEqual(M.packFiles(reopened,catalog),files);
+  assert.deepEqual(Object.keys(files).filter(k=>files[k]!==legacy[k]).sort(),[path,'jugcraft-design.json']);
+  d.lunarDistricts.enabled=false;
+  const courts=M.packFiles(d,catalog);
+  assert.deepEqual(JSON.parse(courts[path]),{type:'jugcraft:lunar_districts',schema:1,enabled:false,spacing:3});
+  assert.equal('choir' in JSON.parse(courts['jugcraft-design.json']).lunarDistricts,false);
+});
+test('Moon draft import and pack export reject non-boolean Choir settings',()=>{
+  const d=M.createDesign();
+  for(const choir of [null,0,1,'false',{},[]]){
+    d.lunarDistricts={schema:1,enabled:true,spacing:2,choir};
+    assert.match(M.validateShape(d).join(),/Inverted Choir/);
+    assert.throws(()=>M.packFiles(d,catalog),/Inverted Choir/);
+  }
+});
 test('Martian canal rules round trip independently of Moon placement and Overworld terrain',()=>{
   const d=M.createDesign(), path='data/jugcraft/worldgen/feature/canal_sites.json';
   d.lunarDistricts={schema:1,enabled:true,spacing:3};
@@ -190,4 +220,25 @@ test('district preview wraps west and north like the Moon generator',()=>{
   assert.equal(M.lunarGuild(1,0),'Milkglass');
   assert.equal(M.lunarGuild(0,-1),'Milkglass');
   assert.equal(M.lunarGuild(1,-1),'Closed Gate');
+});
+
+test('Bellmarket ship and Closed Gate choices round-trip independently in schema 1',()=>{
+  const d=M.createDesign(), path='data/jugcraft/worldgen/feature/lunar_districts.json';
+  const base={schema:1,enabled:true,spacing:2};
+  for (const relief of [true,false]) for (const choir of [true,false]) {
+    d.lunarDistricts={...base,relief,choir};
+    const files=M.packFiles(d,catalog);
+    const expected={...base};
+    if(!relief)expected.relief=false;
+    if(!choir)expected.choir=false;
+    assert.deepEqual(JSON.parse(files[path]),{type:'jugcraft:lunar_districts',...expected});
+    assert.deepEqual(JSON.parse(files['jugcraft-design.json']).lunarDistricts,expected);
+    assert.deepEqual(M.packFiles(JSON.parse(files['jugcraft-design.json']),catalog),files);
+  }
+  d.lunarDistricts={...base,enabled:false,relief:false};
+  assert.ok(!('relief' in JSON.parse(M.packFiles(d,catalog)[path])));
+  for (const relief of [0,'false',null,{}]) {
+    d.lunarDistricts={...base,relief};
+    assert.throws(()=>M.packFiles(d,catalog),/Pleiadian/);
+  }
 });

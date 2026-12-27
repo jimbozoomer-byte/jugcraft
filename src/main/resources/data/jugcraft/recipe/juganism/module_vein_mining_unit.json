@@ -1,0 +1,35 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "uranium"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "tin"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "minecraft:diamond_pickaxe",
+    "A": "jugcraft:reinforced_alloy",
+    "H": "#c:pellets/polonium",
+    "P": "jugcraft:module_base",
+    "s": "minecraft:diamond_shovel",
+    "x": "minecraft:diamond_axe"
+  },
+  "pattern": [
+    "A#A",
+    "xPs",
+    "HHH"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:module_vein_mining_unit"
+  }
+}

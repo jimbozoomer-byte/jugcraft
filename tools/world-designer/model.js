@@ -71,8 +71,12 @@
     const moon=d?.lunarDistricts;
     if(moon!==undefined && (!moon || moon.schema!==1 || typeof moon.enabled!=='boolean'
       || !Number.isInteger(moon.spacing) || moon.spacing<2 || moon.spacing>6
-      || Object.keys(moon).some(k=>!['schema','enabled','spacing'].includes(k))))
+      || Object.keys(moon).some(k=>!['schema','enabled','spacing','choir','relief'].includes(k))))
       return ['Moon districts need version 1, an enabled switch and spacing from 2 through 6 sectors.'];
+    if(moon && 'choir' in moon && typeof moon.choir!=='boolean')
+      return ['Moon districts need a true or false value for the Inverted Choir.'];
+    if(moon && 'relief' in moon && typeof moon.relief!=='boolean')
+      return ['Moon districts need a true or false value for Pleiadian relief ships.'];
     return [];
   }
   function validateShape(d) {
@@ -261,9 +265,16 @@
   function lunarGuild(column,row) {
     return ['Bellmarket','Milkglass','Milkglass','Closed Gate'][((column+2*row)%4+4)%4];
   }
+  // Existing schema 1 designs include both sites by default. Keep exports stable unless the author opts out.
+  function exportDesign(design) {
+    const d=copy(design), moon=d.lunarDistricts;
+    if(moon && (!moon.enabled || moon.choir===true)) delete moon.choir;
+    if(moon && (!moon.enabled || moon.relief===true)) delete moon.relief;
+    return d;
+  }
   function packFiles(design,catalog) {
     const errors=validate(design,catalog,true); if(errors.length) throw new Error(errors.join('\n'));
-    const d=copy(design), palette=[...new Set(d.biomes.filter(Boolean))];
+    const d=exportDesign(design), palette=[...new Set(d.biomes.filter(Boolean))];
     if(!palette.length) palette.push(catalog.biomes.includes('minecraft:plains')?'minecraft:plains':catalog.biomes[0]);
     const cells=d.biomes.map(b=>b?palette.indexOf(b)+1:0), settings=copy(catalog.noiseSettings), router=settings.noise_router;
     const files={}, put=(path,obj)=>{files[path]=JSON.stringify(obj,null,2)+'\n';};
@@ -313,7 +324,7 @@
     const end=new Uint8Array(22),v=new DataView(end.buffer);v.setUint32(0,0x06054b50,true);v.setUint16(8,entries.length,true);v.setUint16(10,entries.length,true);v.setUint32(12,offset-start,true);v.setUint32(16,start,true);parts.push(end);
     const result=new Uint8Array(offset+22);let cursor=0;for(const p of parts){result.set(p,cursor);cursor+=p.length;}return result;
   }
-  const api={lunarGuild,createDesign,copy,index,height,weight,paint,snapTown,validate,validateShape,validateCatalog,packFiles,zip,
+  const api={lunarGuild,createDesign,copy,index,height,weight,paint,snapTown,validate,validateShape,validateCatalog,exportDesign,packFiles,zip,
     createClimate,climateIssues,climateProfile,validateClimateProfile,catalogSupportsClimate,climateZoneAt,climateSegments,climateOverview,overviewWorld,overviewRadius,climateLabels,formatBlocks:fmt};
   if(typeof module!=='undefined') module.exports=api;
   root.JugcraftDesign=api;

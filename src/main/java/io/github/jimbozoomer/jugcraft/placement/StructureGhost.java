@@ -31,5 +31,8 @@ public record StructureGhost(List<Cell> cells, List<BlockPos> blocked) {
 		 * (its getStateForPlacement and setPlacedBy), whether it fits or not; null when it would place nothing there.
 		 */
 		@Nullable StructureGhost ghost(BlockPlaceContext context);
+
+		/** Longest side for structures that supply their own placement dimensions. */
+		default int placementSpan() { return 0; }
 	}
 }

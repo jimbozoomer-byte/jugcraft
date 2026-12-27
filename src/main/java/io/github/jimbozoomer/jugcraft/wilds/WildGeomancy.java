@@ -67,7 +67,19 @@ public final class WildGeomancy {
             if(tickCount==1)playSound(OwnerWilds.sound("bluff.spike_emerge"),1,1);
             if(tickCount>=3&&!struck){struck=true;if(getOwner() instanceof LivingEntity caster&&caster.isAlive()){
                 var victims=new ArrayList<LivingEntity>();l.getEntities(net.minecraft.world.level.entity.EntityTypeTest.forClass(LivingEntity.class),getBoundingBox().inflate(.4),e->allowed(caster,e),victims,32);
-                for(var e:victims){if(l.clip(new ClipContext(position().add(0,.2,0),e.getBoundingBox().getCenter(),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,this)).getType()!=HitResult.Type.MISS)continue;if(e.hurtServer(l,damageSources().indirectMagic(this,caster),caster instanceof WildBluff?18:10)){if(e.onGround()){double resistance=e.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE);e.setDeltaMovement(e.getDeltaMovement().add(0,.15*(1-resistance),0));e.needsSync=true;}}}
+                // A Bluff throws stone. Let armor and projectile protection absorb it. Other casters keep magic damage.
+                var source = caster instanceof WildBluff ? damageSources().mobProjectile(this, caster)
+                        : damageSources().indirectMagic(this, caster);
+                float damage = caster instanceof WildBluff bluff ? bluff.stoneDamage() : 10;
+                for (var e : victims) {
+                    if (l.clip(new ClipContext(position().add(0,.2,0), e.getBoundingBox().getCenter(),
+                            ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this)).getType() != HitResult.Type.MISS) continue;
+                    if (e.hurtServer(l, source, damage) && e.onGround()) {
+                        double resistance = e.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE);
+                        e.setDeltaMovement(e.getDeltaMovement().add(0, .15 * (1 - resistance), 0));
+                        e.needsSync = true;
+                    }
+                }
             }}
             if(tickCount>=180){l.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK,material()),getX(),getY()+1,getZ(),20,.6,.8,.6,.08);playSound(OwnerWilds.sound("bluff.spike_explode"),1,1);discard();}
         }

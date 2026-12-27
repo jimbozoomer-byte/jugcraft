@@ -1,0 +1,7 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "jugcraft:item/flamethrower"
+  },
+  "hand_animation_on_swap": false
+}

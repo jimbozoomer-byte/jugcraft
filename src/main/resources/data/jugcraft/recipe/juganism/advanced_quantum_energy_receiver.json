@@ -1,0 +1,26 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "category": "misc",
+  "type": "jugcraft:quantum_charger",
+  "pattern": [
+    "ARA",
+    "CXC",
+    "AMA"
+  ],
+  "key": {
+    "A": "jugcraft:infused_alloy",
+    "R": "jugcraft:basic_quantum_energy_receiver",
+    "C": "#c:circuits/advanced",
+    "X": "jugcraft:advanced_energy_cube",
+    "M": "#c:ingots/osmium"
+  },
+  "result": {
+    "id": "jugcraft:advanced_quantum_energy_receiver",
+    "count": 1
+  }
+}

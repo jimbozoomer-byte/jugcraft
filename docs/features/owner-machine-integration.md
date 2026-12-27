@@ -10,7 +10,7 @@ Owner-authorized integration by OpenAI Codex (GPT-6), combining the local
 - Staged aluminum, coastal magnesium and titanium processing.
 - Polymer molding, extrusion, reclamation, and the fluorine/PTFE chain.
 - Shared concentrator, scrubber, filter press and industrial oven capabilities;
-  the earlier specialist IDs stay registered and craftable.
+  the earlier specialist IDs stay registered. The [December 13 update](machine-consolidation-playtest.md#existing-factories-and-saves) removed their crafting recipes.
 - Searchable recipe picker, ingredient/product previews and persistent recipe
   locks. Selection and automation filtering are server-authoritative.
 - The existing encyclopedia and handbook include the combined factory routes;

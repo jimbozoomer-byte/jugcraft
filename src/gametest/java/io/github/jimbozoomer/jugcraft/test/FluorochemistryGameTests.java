@@ -211,7 +211,13 @@ public class FluorochemistryGameTests {
             var input=net.minecraft.world.item.crafting.CraftingInput.of(3,3,stacks);
             var check=net.minecraft.world.item.crafting.RecipeManager.createCheck(net.minecraft.world.item.crafting.RecipeType.CRAFTING);
             var result=check.getRecipeFor(input,h.getLevel());
-            h.assertTrue(result.isPresent() && result.get().value().assemble(input).is(blocks().get(i).asItem()),"Unique construction for "+blocks().get(i).form().id());
+            var block = blocks().get(i);
+            if (block == IndustrialForms.ACID_CONCENTRATOR || block == IndustrialForms.PTFE_SINTERING_OVEN) {
+                h.assertTrue(result.isEmpty(), "Retired crafting grid for " + block.form().id());
+            } else {
+                h.assertTrue(result.isPresent() && result.get().value().assemble(input).is(block.asItem()),
+                    "Expected construction recipe for " + block.form().id());
+            }
         }
         h.succeed();
     }

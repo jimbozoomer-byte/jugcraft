@@ -1,0 +1,15 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:enriching",
+  "ingredient": "#c:dusts/refined_obsidian",
+  "result": {
+    "count": 1,
+    "id": "jugcraft:enriched_refined_obsidian"
+  },
+  "time": 200
+}

@@ -1,0 +1,26 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "category": "misc",
+  "type": "jugcraft:empty_parts",
+  "pattern": [
+    "TCT",
+    "ASA",
+    "CPC"
+  ],
+  "key": {
+    "T": "jugcraft:basic_fluid_tank",
+    "C": "#c:circuits/advanced",
+    "A": "jugcraft:infused_alloy",
+    "S": "jugcraft:steel_casing",
+    "P": "jugcraft:juganism_electric_pump"
+  },
+  "result": {
+    "id": "jugcraft:petrogenic_synthesizer",
+    "count": 1
+  }
+}

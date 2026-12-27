@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "jugcraft:block/juganism/dimensional_stabilizer/bottom",
+    "side": "jugcraft:block/juganism/dimensional_stabilizer/side_active",
+    "top": "jugcraft:block/juganism/dimensional_stabilizer/top_active"
+  }
+}

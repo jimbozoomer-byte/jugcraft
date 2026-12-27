@@ -70,6 +70,10 @@ public class MultiblockClaimGameTests {
 		BlockPos master = new BlockPos(Math.floorDiv(far.getX(), 16) * 16 + 16, far.getY(), Math.floorDiv(far.getZ(), 16) * 16 + 8);
 		int cx = Math.floorDiv(master.getX(), 16), cz = Math.floorDiv(master.getZ(), 16);
 		for (int dx = -1; dx <= 1; dx++) level.setChunkForced(cx + dx, cz, true);
+		// The headless test runner can advance hundreds of ticks in under a second.
+		// Request both chunks synchronously before waiting for their entity ticking tickets.
+		level.getChunk(master);
+		level.getChunk(master.west());
 		awaitClaimChunks(helper, master, 240);
 	}
 

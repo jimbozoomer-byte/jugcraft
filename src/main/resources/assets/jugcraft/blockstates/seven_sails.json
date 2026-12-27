@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "jugcraft:block/seven_sails_dim"
+    },
+    "lit=true": {
+      "model": "jugcraft:block/seven_sails"
+    }
+  }
+}

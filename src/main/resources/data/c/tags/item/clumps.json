@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "#c:clumps/osmium",
+    "#c:clumps/iron",
+    "#c:clumps/gold",
+    "#c:clumps/copper",
+    "#c:clumps/tin",
+    "#c:clumps/lead",
+    "#c:clumps/uranium",
+    "#c:clumps/silver"
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/handheld",
   "textures": {
-    "layer0": "jugcraft:item/steel_paxel"
+    "layer0": "jugcraft:item/juganism/steel/paxel"
   }
 }

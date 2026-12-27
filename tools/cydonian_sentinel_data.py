@@ -68,8 +68,8 @@ def assets(root, write, lang):
             "fallback": {"type": "minecraft:model", "model": rid(f"item/{item}_worn")}}})
     for item, display in {**cs.ITEMS, **cs.COSTUMES}.items():
         lang[f"item.{MOD}.{item}"] = display
-    lang[f"tooltip.{MOD}.cydonian_shard"] = ("Red crystal from the Cydonian Sentinel's shell: makes a cheaper Altar "
-                                             "Keystone, or the Crusher grinds it to rare earth oxide")
+    lang[f"tooltip.{MOD}.cydonian_shard"] = ("Makes a cheaper Altar Keystone. Grind in the Crusher (JUGANISM) "
+                                             "or Pulverizer for Rare Earth Oxide.")
     lang[f"tooltip.{MOD}.lowfall_core"] = "In the offhand, you fall as on Mars: slowly, and with no fall damage"
     lang[f"tooltip.{MOD}.sentinels_visor"] = "A costume: counts for trick-or-treating and the costume contest"
 

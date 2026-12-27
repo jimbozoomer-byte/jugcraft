@@ -1,0 +1,41 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": [
+      "jugcraft:black_clear_hdpe_slab",
+      "jugcraft:blue_clear_hdpe_slab",
+      "jugcraft:green_clear_hdpe_slab",
+      "jugcraft:cyan_clear_hdpe_slab",
+      "jugcraft:dark_red_clear_hdpe_slab",
+      "jugcraft:purple_clear_hdpe_slab",
+      "jugcraft:orange_clear_hdpe_slab",
+      "jugcraft:light_gray_clear_hdpe_slab",
+      "jugcraft:gray_clear_hdpe_slab",
+      "jugcraft:lime_clear_hdpe_slab",
+      "jugcraft:aqua_clear_hdpe_slab",
+      "jugcraft:red_clear_hdpe_slab",
+      "jugcraft:magenta_clear_hdpe_slab",
+      "jugcraft:yellow_clear_hdpe_slab",
+      "jugcraft:white_clear_hdpe_slab",
+      "jugcraft:brown_clear_hdpe_slab",
+      "jugcraft:pink_clear_hdpe_slab"
+    ],
+    "D": "minecraft:light_blue_dye"
+  },
+  "pattern": [
+    "###",
+    "#D#",
+    "###"
+  ],
+  "result": {
+    "count": 8,
+    "id": "jugcraft:light_blue_clear_hdpe_slab"
+  }
+}

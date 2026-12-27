@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "jugcraft:item/wind_generator",
+    "model": {
+      "type": "jugcraft:wind_generator"
+    }
+  }
+}

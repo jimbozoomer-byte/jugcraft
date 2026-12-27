@@ -53,6 +53,7 @@ public final class LandRegistry extends SavedData {
 		public String bidderName;
         public UUID sharedParty;
         public boolean starter;
+        public boolean allowWaterIn;
 
 		public Claim(long key, UUID owner, String ownerName, long price) {
 			this(key, owner, ownerName, price, -1, 0, 0, java.util.Optional.empty(), "");
@@ -68,6 +69,12 @@ public final class LandRegistry extends SavedData {
         }
         public Claim(long key, UUID owner, String ownerName, long price, long auctionEnd, long opening, long bid,
                 java.util.Optional<UUID> bidder, String bidderName, java.util.Optional<UUID> sharedParty, boolean starter) {
+            this(key, owner, ownerName, price, auctionEnd, opening, bid, bidder, bidderName, sharedParty, starter, false);
+        }
+        private Claim(long key, UUID owner, String ownerName, long price, long auctionEnd, long opening, long bid,
+                java.util.Optional<UUID> bidder, String bidderName, java.util.Optional<UUID> sharedParty, boolean starter,
+                boolean allowWaterIn) {
+            this.allowWaterIn = allowWaterIn;
             this.starter = starter;
             this.sharedParty = sharedParty.orElse(null);
             this.key = key;
@@ -106,7 +113,8 @@ public final class LandRegistry extends SavedData {
 			UUIDUtil.CODEC.optionalFieldOf("bidder").forGetter(c -> java.util.Optional.ofNullable(c.bidder)),
 			Codec.STRING.optionalFieldOf("bidder_name", "").forGetter(c -> c.bidderName == null ? "" : c.bidderName),
             UUIDUtil.CODEC.optionalFieldOf("shared_party").forGetter(c -> java.util.Optional.ofNullable(c.sharedParty)),
-            Codec.BOOL.optionalFieldOf("starter", false).forGetter(c -> c.starter)
+            Codec.BOOL.optionalFieldOf("starter", false).forGetter(c -> c.starter),
+            Codec.BOOL.optionalFieldOf("allow_water_in", false).forGetter(c -> c.allowWaterIn)
 	).apply(i, Claim::new));
 	static final Codec<LandRegistry> CODEC = RecordCodecBuilder.create(i -> i.group(
 			Codec.LONG.optionalFieldOf("base_price", DEFAULT_BASE_PRICE).forGetter(l -> l.basePrice),
@@ -287,16 +295,39 @@ public final class LandRegistry extends SavedData {
         setDirty();
         return new FinanceBook.Result(true, enabled ? "Your current party can build here. Only you can sell or release the claim." : "Party access removed from this claim.");
     }
+    public FinanceBook.Result waterInlet(ServerPlayer player, boolean enabled) {
+        if (player.level().dimension() != Level.OVERWORLD) return FinanceBook.Result.fail("Claims are in the Overworld.");
+        Claim claim = claims.get(keyOf(player.blockPosition()));
+        if (claim == null || !actsFor(player.level().getServer(), player.getUUID(), claim.owner)) {
+            return FinanceBook.Result.fail("Stand on land you own or control to change incoming water.");
+        }
+        claim.allowWaterIn = enabled;
+        setDirty();
+        return new FinanceBook.Result(true, enabled
+                ? "Water can enter this chunk from all sides. Update the stream at the border to restart a stopped flow."
+                : "New outside water is blocked. Water already in the claim stays in place.");
+    }
+
     public static boolean isClaimed(Level level, BlockPos pos) {
         return !level.isClientSide() && level.dimension() == Level.OVERWORLD && level.getServer() != null
                 && get(level.getServer()).claims.containsKey(keyOf(pos));
     }
     /** Environmental movement may stay within one owner's claims, but cannot cross an ownership boundary. */
     public static boolean crossesBoundary(Level level, BlockPos from, BlockPos to) {
+        return blocksFlow(level, from, to, false);
+    }
+
+    /** Only ordinary flowing water can use a receiving owner's inlet. Protected rooms stay sealed. */
+    public static boolean blocksFlow(Level level, BlockPos from, BlockPos to, boolean water) {
         if (io.github.jimbozoomer.jugcraft.town.ApartmentRentals.crossesBoundary(level,from,to)) return true;
         if (io.github.jimbozoomer.jugcraft.server.OperatorRegions.crossesBoundary(level, from, to)) return true;
         if (level.isClientSide() || level.dimension() != Level.OVERWORLD || level.getServer() == null) return false;
-        var land = get(level.getServer()); var a = land.claims.get(keyOf(from)); var b = land.claims.get(keyOf(to));
+        long source = keyOf(from), destination = keyOf(to);
+        if (source == destination) return false;
+        var land = get(level.getServer());
+        var b = land.claims.get(destination);
+        if (water && (b == null || b.allowWaterIn)) return false;
+        var a = land.claims.get(source);
         return !java.util.Objects.equals(a == null ? null : a.owner, b == null ? null : b.owner);
     }
 
@@ -381,6 +412,7 @@ public final class LandRegistry extends SavedData {
 		}
 		claim.owner = player.getUUID();
             claim.sharedParty = null;
+            claim.allowWaterIn = false;
             claim.starter = false;
 		claim.ownerName = name;
 		claim.price = 0;
@@ -465,6 +497,7 @@ public final class LandRegistry extends SavedData {
 		if (corpId == 0) {
 			claim.owner = player.getUUID();
             claim.sharedParty = null;
+            claim.allowWaterIn = false;
             claim.starter = false;
 			claim.ownerName = player.getName().getString();
 		} else {
@@ -474,6 +507,7 @@ public final class LandRegistry extends SavedData {
 			}
 			claim.owner = corp.treasury;
             claim.sharedParty = null;
+            claim.allowWaterIn = false;
             claim.starter = false;
 			claim.ownerName = corp.ticker;
 		}
@@ -563,6 +597,7 @@ public final class LandRegistry extends SavedData {
 						+ claim.ownerName + " for " + book.format(claim.bid) + ".");
 				claim.owner = claim.bidder;
             claim.sharedParty = null;
+            claim.allowWaterIn = false;
             claim.starter = false;
 				claim.ownerName = claim.bidderName;
 			} else {
@@ -623,6 +658,7 @@ public final class LandRegistry extends SavedData {
 		} else {
 			claim.owner = to.id;
             claim.sharedParty = null;
+            claim.allowWaterIn = false;
             claim.starter = false;
 			claim.ownerName = to.name;
 			claim.price = 0;

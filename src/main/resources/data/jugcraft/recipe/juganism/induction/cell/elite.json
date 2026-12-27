@@ -1,0 +1,28 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "lithium"
+    }
+  ],
+  "type": "jugcraft:energy_cube",
+  "category": "misc",
+  "key": {
+    "#": "jugcraft:elite_energy_cube",
+    "E": "jugcraft:energy_tablet",
+    "P": "jugcraft:advanced_induction_cell"
+  },
+  "pattern": [
+    "EPE",
+    "P#P",
+    "EPE"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:elite_induction_cell"
+  }
+}

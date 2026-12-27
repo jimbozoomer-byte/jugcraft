@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "minecraft:flint",
+    "C": "#c:circuits/basic",
+    "R": "minecraft:redstone",
+    "X": "jugcraft:steel_casing"
+  },
+  "pattern": [
+    "RCR",
+    "#X#",
+    "RCR"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:pigment_extractor"
+  }
+}

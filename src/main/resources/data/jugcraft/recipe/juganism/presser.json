@@ -1,0 +1,28 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:empty_parts",
+  "category": "misc",
+  "pattern": [
+    "A#A",
+    "CMC",
+    "A#A"
+  ],
+  "key": {
+    "#": [
+      "minecraft:piston",
+      "minecraft:sticky_piston"
+    ],
+    "A": "jugcraft:reinforced_alloy",
+    "C": "#c:circuits/elite",
+    "M": "jugcraft:cnc_stamper"
+  },
+  "result": {
+    "id": "jugcraft:presser",
+    "count": 1
+  }
+}

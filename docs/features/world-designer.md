@@ -47,3 +47,7 @@ No two-player server playtest, arbitrary third-party worldgen compatibility, max
 Run `./gradlew build --no-daemon`, then `./gradlew runClientGameTest --no-daemon -PclientTestShard=80 -PclientTestShards=999` to select the current editor test class alone. If the test entrypoint order changes, update the shard index; normal CI still includes every class in its three shards. Run the Node tests and `python scripts/check_repository.py` / `python tools/check_mod_data.py` too.
 
 To review the actual downloaded format, export a fresh catalog and a design ZIP, start a new world with that pack and preset, generate its pinned chunks, then save and reopen. Validate structure starts, not just map markers or `/locate` output. Keep original worlds untouched. Roll back a designed world by restoring its world backup **with the matching Jugcraft build and datapack**, not by removing its required codecs.
+
+### Moon extensions
+
+OpenAI Codex (GPT-6) added two independent, optional schema 1 fields on `lunarDistricts`. When districts are enabled, `choir` adds the Inverted Choir north of the Closed Gate and `relief` adds a Pleiadian relief ship at Bellmarket. Both default to true. A disabled site writes an explicit false. Default choices leave earlier files unchanged. The editor rejects non-boolean values and drops both choices when exporting a courts-only pack. Use [Moon settlements](../WORLD_DESIGNER.md#optional-moon-settlements) to preview the candidate grid. Actual generation needs fresh chunks with clearance.

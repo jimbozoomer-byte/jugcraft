@@ -10,29 +10,29 @@
       "icon": "jugcraft:steel_ingot",
       "accent": "B08A3A",
       "summary": [
-        "Machines build in stages, each needing parts from the ones before: bronze and your first power, the workshop's plates, wires and circuits, shafts and logistics, then steel, oil, chemistry and electronics.",
+        "Start JUGANISM with a Heat Generator and a Metallurgic Infuser. Make your first Basic Circuit with one osmium ingot and two redstone dust. Infuse iron twice and smelt the dust for steel.",
         "Beside that road are specialties to take up when you like: ore processing, fluids, storage, farming, renewables and rocketry.",
-        "Each milestone opens the Engineer's Handbook at that stage; the chapters hold every machine's recipe and use."
+        "Open a milestone for its steps. The handbook chapters cover machine recipes, controls and older equipment."
       ],
       "milestones": [
         {
           "title": "Start here: your first machine",
-          "icon": "jugcraft:coal_generator",
-          "text": "A short practical route from raw materials to a powered furnace, with live recipe grids and troubleshooting.",
+          "icon": "jugcraft:heat_generator",
+          "text": "Make a Basic Circuit from osmium and redstone, then use your infuser to make steel.",
           "link": {
             "type": "page",
             "target": "technology_start"
           }
         },
         {
-          "title": "Bronze Age",
-          "icon": "jugcraft:bronze_ingot",
+          "title": "JUGANISM",
+          "icon": "jugcraft:metallurgic_infuser",
           "link": {
             "type": "handbook",
             "chapter": 0,
             "page": 1
           },
-          "text": "Get power running and double every ore. Mine copper and tin and smelt bronze. Build a machine casing, a coal generator and copper cable. Put the crusher first: every ore through it gives two raw ores, twice the ingots. Bronze armor protects like iron; a Steampunk Pattern at a smithing table makes it Steampunk armor (see Steampunk and Kaiser Armor)."
+          "text": "Make your first circuit with just two machines. Smelt three raw osmium. Spend one ingot on a Heat Generator and one on a Metallurgic Infuser. Place them side by side and burn one coal in the generator. Put two redstone dust in Feed and your last osmium ingot in Input. Take your Basic Circuit after ten seconds. Next, infuse iron twice with carbon and smelt the dust into steel. See Getting Started for the grids."
         },
         {
           "title": "Workshop",
@@ -42,7 +42,7 @@
             "chapter": 0,
             "page": 2
           },
-          "text": "Plates, wires and circuits: the parts every later machine needs. Craft one silicon, one copper ingot and one tin ingot into one basic circuit, even in your inventory. In the workshop bench or circuit assembler, three copper wire replace copper and solder replaces tin: either upgrade makes two circuits, both make four. Prepare plates and wire for better yields. Store power in a battery box. The pulverizer and ore washer take ore to three ingots each. Find surface deposits with the prospector and put a deposit drill on them."
+          "text": "Optional equipment for larger batches. For bronze, mix three copper ingots with one tin ingot and smelt the blend. Add zinc for a Machine Casing. Use the workshop bench for plates and wire. For four Basic Circuits, put one Silicon, three Copper Wire and one Solder Ingot in a powered Assembly Table. Store power in a Battery Box. Wash one iron ore block in the Ore Washer, pulverize the three washed ores and smelt the dust for three ingots. Find surface deposits with the prospector and put a deposit drill on them."
         },
         {
           "title": "Rotation and Logistics",
@@ -62,7 +62,7 @@
             "chapter": 0,
             "page": 4
           },
-          "text": "Steel opens every heavy machine and the powered tools. Bake coal into coke, then refine iron with coke into steel in the steel foundry. The arc furnace melts what furnaces cannot. Advanced circuits need steel. Charge a mining drill at the charging station."
+          "text": "Steel opens every heavy machine and the powered tools. Infuse iron twice with carbon and smelt the dust. For an unpowered route, refine iron and coke in the foundry. The arc furnace melts what furnaces cannot. Advanced circuits need steel. Charge a mining drill at the charging station."
         },
         {
           "title": "Oil",
@@ -92,7 +92,7 @@
             "chapter": 0,
             "page": 7
           },
-          "text": "Silicon becomes chips and processors. Pull silicon boules in the arc furnace, saw them into wafers and etch microchips in the lithography station. Four microchips and an advanced circuit make a processor, for the top machines."
+          "text": "Silicon becomes chips and processors. Pull silicon boules in the arc furnace, saw them into wafers and etch microchips in the lithography station. Make a Processor in an Assembly Table or Presser. Combine four Microchips and one Advanced Circuit with a gold ingot, two Optical Fibre or one Finished Alumina Plate."
         },
         {
           "title": "Late Game",
@@ -118,8 +118,8 @@
       "chapters": [
         {
           "title": "Start here: your first machine",
-          "icon": "jugcraft:coal_generator",
-          "text": "A short practical route from raw materials to a powered furnace, with live recipe grids and troubleshooting.",
+          "icon": "jugcraft:heat_generator",
+          "text": "Make a Basic Circuit from osmium and redstone, then use your infuser to make steel.",
           "link": {
             "type": "page",
             "target": "technology_start"
@@ -146,7 +146,7 @@
         {
           "title": "Progression",
           "icon": "jugcraft:engineers_handbook",
-          "text": "The Road Ahead, 1. Bronze Age, 2. Workshop and more",
+          "text": "The Road Ahead, 1. JUGANISM, 2. Workshop and more",
           "link": {
             "type": "handbook",
             "chapter": 0,
@@ -176,10 +176,20 @@
         {
           "title": "Getting Started",
           "icon": "jugcraft:engineers_handbook",
-          "text": "Welcome, Engineer, Your First Power, Milestones and more",
+          "text": "Welcome, Engineer, Your First Power, Your First Circuit and more",
           "link": {
             "type": "handbook",
             "chapter": 3,
+            "page": 0
+          }
+        },
+        {
+          "title": "JUGANISM",
+          "icon": "jugcraft:purification_chamber",
+          "text": "Which machine first?, Wind Generator, Large Heat Generator and more",
+          "link": {
+            "type": "handbook",
+            "chapter": 4,
             "page": 0
           }
         },
@@ -189,28 +199,28 @@
           "text": "Ores, Geo-Resonance Prospector, Deposit Drill and more",
           "link": {
             "type": "handbook",
-            "chapter": 4,
-            "page": 0
-          }
-        },
-        {
-          "title": "Power",
-          "icon": "jugcraft:coal_generator",
-          "text": "Coal Generator, Solar Panel, Steam Generator and more",
-          "link": {
-            "type": "handbook",
             "chapter": 5,
             "page": 0
           }
         },
         {
-          "title": "Processing",
-          "icon": "jugcraft:crusher",
-          "text": "Electric Furnace, Crusher, Alloy Smelter and more",
+          "title": "Power",
+          "icon": "jugcraft:heat_generator",
+          "text": "Solar Panel, Steam Generator, Geothermal Generator and more",
           "link": {
             "type": "handbook",
             "chapter": 6,
-            "page": 0
+            "page": 1
+          }
+        },
+        {
+          "title": "Processing",
+          "icon": "jugcraft:juganism_crusher",
+          "text": "Alloy Smelter, Metal Press, Wire Drawer and more",
+          "link": {
+            "type": "handbook",
+            "chapter": 7,
+            "page": 2
           }
         },
         {
@@ -219,7 +229,7 @@
           "text": "Pulverizer, Ore Washer, Sieve and more",
           "link": {
             "type": "handbook",
-            "chapter": 7,
+            "chapter": 8,
             "page": 0
           }
         },
@@ -229,7 +239,7 @@
           "text": "Coffee and Caffeine, Early Pharmacy, Dosing and Side Effects and more",
           "link": {
             "type": "handbook",
-            "chapter": 8,
+            "chapter": 9,
             "page": 0
           }
         },
@@ -239,7 +249,7 @@
           "text": "Coke Oven, Steel Foundry, Charging Station and more",
           "link": {
             "type": "handbook",
-            "chapter": 9,
+            "chapter": 10,
             "page": 0
           }
         },
@@ -249,7 +259,7 @@
           "text": "Bronze Fluid Pipe, Steel Fluid Pipe, Fluid Valve and more",
           "link": {
             "type": "handbook",
-            "chapter": 10,
+            "chapter": 11,
             "page": 0
           }
         },
@@ -259,7 +269,7 @@
           "text": "Crude Oil, Pumpjack, Distillation Tower and more",
           "link": {
             "type": "handbook",
-            "chapter": 11,
+            "chapter": 12,
             "page": 0
           }
         },
@@ -269,7 +279,7 @@
           "text": "Industrial Chemistry, Electrolytic Cell, Electrolytic Separator and more",
           "link": {
             "type": "handbook",
-            "chapter": 12,
+            "chapter": 13,
             "page": 0
           }
         },
@@ -279,7 +289,7 @@
           "text": "From Sand to Silicon, Lithography Station, Processors and more",
           "link": {
             "type": "handbook",
-            "chapter": 13,
+            "chapter": 14,
             "page": 0
           }
         },
@@ -289,7 +299,7 @@
           "text": "Rocket Fuel, Rocket Workshop, Rockets and more",
           "link": {
             "type": "handbook",
-            "chapter": 14,
+            "chapter": 15,
             "page": 0
           }
         },
@@ -299,7 +309,7 @@
           "text": "Factory lines, Your first line, When a line stops and more",
           "link": {
             "type": "handbook",
-            "chapter": 15,
+            "chapter": 16,
             "page": 0
           }
         },
@@ -309,7 +319,7 @@
           "text": "Item Crate, Capacitor Bank, Steel Tank and more",
           "link": {
             "type": "handbook",
-            "chapter": 16,
+            "chapter": 17,
             "page": 0
           }
         },
@@ -319,7 +329,7 @@
           "text": "Water Wheel, Cobblestone Generator, Tree Farm",
           "link": {
             "type": "handbook",
-            "chapter": 17,
+            "chapter": 18,
             "page": 0
           }
         },
@@ -329,7 +339,7 @@
           "text": "Crop Harvester, Hydroponic Bay, Sprinkler and more",
           "link": {
             "type": "handbook",
-            "chapter": 18,
+            "chapter": 19,
             "page": 0
           }
         },
@@ -339,7 +349,7 @@
           "text": "Speed Upgrade, Efficiency Upgrade, Automation Upgrade and more",
           "link": {
             "type": "handbook",
-            "chapter": 19,
+            "chapter": 20,
             "page": 0
           }
         },
@@ -349,7 +359,7 @@
           "text": "Ceramics: powder to finished part, Precision parts and their uses, Specialist zirconia tooling and more",
           "link": {
             "type": "handbook",
-            "chapter": 20,
+            "chapter": 21,
             "page": 0
           }
         },
@@ -359,7 +369,7 @@
           "text": "Start here: find and choose a sand, Four sands, familiar machines, Short zirconia tooling and more",
           "link": {
             "type": "handbook",
-            "chapter": 21,
+            "chapter": 22,
             "page": 0
           }
         },
@@ -369,7 +379,7 @@
           "text": "Regional chromite to stainless steel, Chemical vessels and precision valves, Lightweight structural alloy and more",
           "link": {
             "type": "handbook",
-            "chapter": 22,
+            "chapter": 23,
             "page": 0
           }
         },
@@ -379,7 +389,7 @@
           "text": "Lead-acid workshop storage, Expanded lithium cells, Paired flow modules and mineral electrolyte and more",
           "link": {
             "type": "handbook",
-            "chapter": 23,
+            "chapter": 24,
             "page": 0
           }
         },
@@ -389,7 +399,7 @@
           "text": "One liquefier, three cooling stages, Insulated storage and gas recovery, Storable propellants and residue and more",
           "link": {
             "type": "handbook",
-            "chapter": 24,
+            "chapter": 25,
             "page": 0
           }
         },
@@ -399,7 +409,7 @@
           "text": "Independent cobalt supply, Clean gases to synthetic crude, One refinery, standard finished fuels and more",
           "link": {
             "type": "handbook",
-            "chapter": 25,
+            "chapter": 26,
             "page": 0
           }
         },
@@ -409,7 +419,7 @@
           "text": "Phosphate into useful supplies, Choose a fertilizer for your farm, Sprinklers and hydroponics and more",
           "link": {
             "type": "handbook",
-            "chapter": 26,
+            "chapter": 27,
             "page": 0
           }
         },
@@ -419,7 +429,7 @@
           "text": "From silicon to a polished wafer, Wafer reagents and waste, Exposure and useful chips and more",
           "link": {
             "type": "handbook",
-            "chapter": 27,
+            "chapter": 28,
             "page": 0
           }
         },
@@ -429,7 +439,7 @@
           "text": "Trains, Coupling and fuel",
           "link": {
             "type": "handbook",
-            "chapter": 28,
+            "chapter": 29,
             "page": 0
           }
         },
@@ -439,7 +449,7 @@
           "text": "Ore Scanner, Advanced Ore Scanner",
           "link": {
             "type": "handbook",
-            "chapter": 29,
+            "chapter": 30,
             "page": 0
           }
         },
@@ -449,7 +459,7 @@
           "text": "Hold a county fair, Read a family, Northern Hart sewing and more",
           "link": {
             "type": "handbook",
-            "chapter": 30,
+            "chapter": 31,
             "page": 0
           }
         },
@@ -459,7 +469,7 @@
           "text": "Read the tide, Build an intake, Wire a harbor and more",
           "link": {
             "type": "handbook",
-            "chapter": 31,
+            "chapter": 32,
             "page": 0
           }
         },
@@ -469,7 +479,7 @@
           "text": "Make a stop, Set departures, Read the platform and more",
           "link": {
             "type": "handbook",
-            "chapter": 32,
+            "chapter": 33,
             "page": 0
           }
         },
@@ -479,7 +489,7 @@
           "text": "Catch a falling star, Keep a collection, Use spare stones and more",
           "link": {
             "type": "handbook",
-            "chapter": 33,
+            "chapter": 34,
             "page": 0
           }
         },
@@ -489,7 +499,7 @@
           "text": "Lay the curtain wall, Build the gatehouse, Roof and upper rooms and more",
           "link": {
             "type": "handbook",
-            "chapter": 34,
+            "chapter": 35,
             "page": 0
           }
         },
@@ -499,7 +509,7 @@
           "text": "Set out a mill, Cast the foundations, Raise the steel frame and more",
           "link": {
             "type": "handbook",
-            "chapter": 35,
+            "chapter": 36,
             "page": 0
           }
         },
@@ -509,7 +519,7 @@
           "text": "Fit a casting floor, Keep the tools to hand, Hang the hoist and more",
           "link": {
             "type": "handbook",
-            "chapter": 36,
+            "chapter": 37,
             "page": 0
           }
         },
@@ -519,7 +529,7 @@
           "text": "Build a daylight hall, Let in light, Round the street corner and more",
           "link": {
             "type": "handbook",
-            "chapter": 37,
+            "chapter": 38,
             "page": 0
           }
         }

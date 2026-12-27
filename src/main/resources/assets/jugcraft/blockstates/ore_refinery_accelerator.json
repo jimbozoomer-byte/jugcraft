@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "jugcraft:block/ore_refinery/accelerator"
+    }
+  }
+}

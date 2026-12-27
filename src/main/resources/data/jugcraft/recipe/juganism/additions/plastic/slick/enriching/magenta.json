@@ -1,0 +1,16 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:enriching",
+  "ingredient": "jugcraft:magenta_hdpe_block",
+  "input_count": 1,
+  "time": 200,
+  "result": {
+    "id": "jugcraft:magenta_slick_hdpe_block",
+    "count": 1
+  }
+}

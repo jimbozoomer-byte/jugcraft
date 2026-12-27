@@ -3,6 +3,7 @@ package io.github.jimbozoomer.jugcraft.machine.form;
 import io.github.jimbozoomer.jugcraft.chemistry.FluidMachineSpec;
 import io.github.jimbozoomer.jugcraft.chemistry.FluidRecipe;
 import io.github.jimbozoomer.jugcraft.chemistry.FluidRecipes;
+import io.github.jimbozoomer.jugcraft.chemistry.PetroFluids;
 import io.github.jimbozoomer.jugcraft.chemistry.FluidTank;
 import io.github.jimbozoomer.jugcraft.chemistry.FluidTanks;
 import io.github.jimbozoomer.jugcraft.energy.EnergyNetworks;
@@ -11,6 +12,7 @@ import io.github.jimbozoomer.jugcraft.energy.SimpleEnergyStorage;
 import io.github.jimbozoomer.jugcraft.fluid.FluidNetworks;
 import io.github.jimbozoomer.jugcraft.logistics.ItemNetworks;
 import io.github.jimbozoomer.jugcraft.machine.MachineBlock;
+import io.github.jimbozoomer.jugcraft.machine.MachineKind;
 import io.github.jimbozoomer.jugcraft.machine.MachineUpgrades;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -677,11 +679,17 @@ public class FormMachineBlockEntity extends BlockEntity implements ExtendedMenuP
 			if (lane == null) {
 				continue;
 			}
-			lanePrice = form.profile().lanePerTick(upgrades.use(lane.energyPerTick() > 0
-					? lane.energyPerTick() : form.family().usePerTick));
+			int required = upgrades.ticks(lane.duration());
+			int hydrogenMb = 0;
+			if (form.family() == MachineKind.ELECTROLYTIC_CELL) {
+				if (lane.rescaleProgress(required)) setChanged();
+				for (var product : lane.fluidResults()) {
+					if (product.fluid().isOf(PetroFluids.HYDROGEN.fluid())) hydrogenMb += product.mb();
+				}
+			}
+			lanePrice = form.laneCost(upgrades, lane.energyPerTick(), required, hydrogenMb);
 			if (form.ambient()) lanePrice = 0;
 			else if (form.fuelled()) lanePrice = 1;
-			int required = upgrades.ticks(lane.duration());
 			if (lane.progress() < required) {
 				if (lane.tool() >= 0 && !processToolPresent(lane.tool())) {
 					stuck = MachineStatus.at(MachineLifecycle.WAITING_TOOL, MachineStatus.Reason.TOOL_REQUIRED, lane.tool());

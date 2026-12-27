@@ -7,7 +7,14 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.network.chat.Component;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
@@ -33,7 +40,7 @@ public final class OrchidFlotilla implements Feature {
     static final Block PANE=block("orchid_greenhouse_pane",BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS_PANE)
             .strength(1.2f,9).noOcclusion(),IronBarsBlock::new);
     static final Block LAMP=block("nectar_harbor_light",BlockBehaviour.Properties.ofFullCopy(Blocks.SHROOMLIGHT)
-            .mapColor(MapColor.COLOR_YELLOW).lightLevel(s->14),Block::new);
+            .mapColor(MapColor.COLOR_YELLOW).lightLevel(s->14),HarborLight::new);
     static final Block BED=block("perfume_orchid_basket",BlockBehaviour.Properties.ofFullCopy(Blocks.BAMBOO_PLANKS)
             .noOcclusion().randomTicks().strength(.65f),OrchidBasket::new);
     static final Block CUSHION=block("floating_fleece_cushion",BlockBehaviour.Properties.of().strength(.4f)
@@ -48,6 +55,20 @@ public final class OrchidFlotilla implements Feature {
     static final Item NECTAR=item("orchid_nectar",p->new Item(p.food(new net.minecraft.world.food.FoodProperties.Builder()
             .nutrition(3).saturationModifier(.45f).build())));
     static final Item POLLEN=item("lantern_pollen",Item::new);
+
+    private static final class HarborLight extends Block {
+        HarborLight(Properties properties){super(properties);}
+        @Override protected InteractionResult useWithoutItem(BlockState state,Level world,BlockPos at,Player player,BlockHitResult hit){
+            if(!world.dimension().equals(Spaceflight.VENUS) || !player.getMainHandItem().isEmpty()
+                    || !player.getOffhandItem().isEmpty())return InteractionResult.PASS;
+            if(world instanceof ServerLevel w && player instanceof ServerPlayer p){
+                if(!HarborPassage.publicLight(w,at))return InteractionResult.PASS;
+                if(p.isSecondaryUseActive())HarborPassage.reserve(p,at);
+                else p.sendSystemMessage(Component.translatable("drift.jugcraft.passage.lights"));
+            }
+            return InteractionResult.SUCCESS;
+        }
+    }
 
     @Override public MapCodec<OrchidFlotilla> codec(){return CODEC;}
     static void register(){

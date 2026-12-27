@@ -7,18 +7,41 @@ import java.util.*;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.saveddata.*;
 
 /** Contents live in world saved data, never in a breakable marker or an entity that can despawn. */
 public final class GraveStore extends SavedData {
-    public record Grave(UUID id, UUID owner, GlobalPos location, List<ItemStack> items, boolean marked) {
+    static final List<EquipmentSlot> ARMOR = List.of(EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET);
+
+    /** Slot indices refer to captured drops. Older records have no evidence that any armor was worn. */
+    public record Grave(UUID id, UUID owner, GlobalPos location, List<ItemStack> items, boolean marked,
+                        Map<EquipmentSlot, Integer> worn) {
+        public Grave(UUID id, UUID owner, GlobalPos location, List<ItemStack> items, boolean marked) {
+            this(id, owner, location, items, marked, Map.of());
+        }
+
+        public Grave {
+            worn = Map.copyOf(worn);
+        }
+
+        Grave marked(boolean value) { return new Grave(id, owner, location, items, value, worn); }
+
+        EquipmentSlot slotAt(int index) {
+            for (var slot : ARMOR) if (worn.getOrDefault(slot, -1) == index) return slot;
+            return null;
+        }
+
+
         public static final Codec<Grave> CODEC = RecordCodecBuilder.create(i -> i.group(
             UUIDUtil.CODEC.fieldOf("id").forGetter(Grave::id),
             UUIDUtil.CODEC.fieldOf("owner").forGetter(Grave::owner),
             GlobalPos.CODEC.fieldOf("location").forGetter(Grave::location),
             ItemStack.CODEC.listOf().fieldOf("items").forGetter(Grave::items),
-            Codec.BOOL.optionalFieldOf("marked", false).forGetter(Grave::marked)).apply(i, Grave::new));
+            Codec.BOOL.optionalFieldOf("marked", false).forGetter(Grave::marked),
+            Codec.unboundedMap(EquipmentSlot.CODEC, Codec.INT).optionalFieldOf("worn", Map.of()).forGetter(Grave::worn)
+        ).apply(i, Grave::new));
         public int count() { return items.stream().mapToInt(ItemStack::getCount).sum(); }
     }
     /** Counts align with the original stacks. The grave remains the sole source of item data until settlement. */

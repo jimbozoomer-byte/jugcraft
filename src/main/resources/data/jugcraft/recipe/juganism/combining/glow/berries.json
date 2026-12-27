@@ -1,0 +1,19 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:combining",
+  "ingredient": "minecraft:sweet_berries",
+  "result": {
+    "count": 1,
+    "id": "minecraft:glow_berries"
+  },
+  "time": 200,
+  "extra_input": {
+    "ingredient": "minecraft:glowstone_dust",
+    "count": 1
+  }
+}

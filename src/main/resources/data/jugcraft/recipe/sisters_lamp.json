@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    "BCB",
+    " B "
+  ],
+  "key": {
+    "B": "jugcraft:sounder_tile",
+    "C": "jugcraft:lunar_selenite"
+  },
+  "result": {
+    "id": "jugcraft:sisters_lamp",
+    "count": 4
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:tool_assembly",
+  "category": "equipment",
+  "key": {
+    "A": "jugcraft:osmium_axe",
+    "P": "jugcraft:osmium_pickaxe",
+    "R": "minecraft:stick",
+    "S": "jugcraft:osmium_shovel"
+  },
+  "pattern": [
+    "APS",
+    " R ",
+    " R "
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:osmium_paxel"
+  }
+}

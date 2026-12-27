@@ -1,0 +1,17 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:juganism_planting",
+  "ingredient": "minecraft:kelp",
+  "result": {
+    "count": 6,
+    "id": "minecraft:kelp"
+  },
+  "time": 200,
+  "infusion": "nutrient_solution_gas",
+  "units": 200
+}

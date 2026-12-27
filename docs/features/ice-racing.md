@@ -15,6 +15,12 @@ A course is a set of invisible, directional gates in one dimension. The ice, bri
 7. Press **Publish** and **Confirm**. Ride a practice lap in both a regular boat and the fastest allowed skiff. To adjust the route later, use `/icerace edit harbor`. Racers keep the last published layout until the new draft is published.
 8. Write a sign with any wording you like, look directly at it within six blocks and run `/icerace bind harbor`. Players can use that sign with an empty hand to open the standings. You can bind several signs. Use `/icerace unbind` while looking at a sign to unlink it.
 
+## Tall water elevators
+
+Keep the boat centered over a continuous rising bubble column. Take the water outlet onto the ice at the top. Each tick in an upward column clears the submersion timer for a player steering a boat. Ordinary water and downward columns still eject submerged riders after 60 ticks. A prolonged gap in the bubbles can still cause a dismount.
+
+In the December 14 server check, `WaterElevatorGameTests` advanced a player and an oak boat through 72 blocks at 0.5 and 0.25 blocks per tick. Before the change both runs ended on tick 60. Afterward the rider reached the top on both runs. This controls the boat position on a test server. The course itself still needs a test lap. OpenAI Codex (GPT-6).
+
 ## Bridges, tunnels and figure eights
 
 Survey the lower road when you first drive through it. Mark the approach, the crossing and the exit **on the lower surface**. Continue around the route and repeat on the upper deck when you reach it. The two gates may share X and Z. Point each arrow in its own direction. Keep the lower gate's top below the upper driving surface. For a close crossing, select that lower gate in the editor and lower its ceiling.

@@ -34,6 +34,9 @@ CODEX_CATEGORIES = DATA / MOD / "modonomicon" / "books" / "arcane_concordance" /
 # Vanilla and Fabric convention tags the routes' recipes accept; they are defined outside this repository (pinned 26.3
 # vanilla and Fabric API conventions), so the member each route names is listed here. Repository tags are read.
 EXTERNAL_TAGS = {
+    "minecraft:wool": [f"minecraft:{color}_wool" for color in (
+        "white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray",
+        "light_gray", "cyan", "purple", "blue", "brown", "green", "red", "black")],
     "c:ingots/copper": ["minecraft:copper_ingot"],
     "c:ingots/iron": ["minecraft:iron_ingot"],
     "c:ingots/gold": ["minecraft:gold_ingot"],
@@ -41,20 +44,34 @@ EXTERNAL_TAGS = {
     "c:gems/lapis": ["minecraft:lapis_lazuli"],
     "c:glass_blocks": ["minecraft:glass"],
     "minecraft:planks": ["minecraft:oak_planks"],
+    "minecraft:sand": ["minecraft:sand", "minecraft:red_sand", "minecraft:suspicious_sand"],
+    "minecraft:soul_fire_base_blocks": ["minecraft:soul_sand", "minecraft:soul_soil"],
+    "minecraft:stone_crafting_materials": ["minecraft:cobblestone", "minecraft:blackstone", "minecraft:cobbled_deepslate"],
 }
 
 # Recipe type -> (method, station item). The starter workshop's station is its recipe's "station" index; a machine's
 # item is its MachineKind id (MachineKind.recipeType() names the type; the data test reads MachineKind.java).
 TYPES = {
     "minecraft:crafting_shaped": ("crafting", "minecraft:crafting_table"),
+    "jugcraft:tool_assembly": ("crafting", "minecraft:crafting_table"),
     "minecraft:crafting_shapeless": ("crafting", "minecraft:crafting_table"),
     "minecraft:smelting": ("smelting", "minecraft:furnace"),
     "minecraft:blasting": ("smelting", "minecraft:blast_furnace"),
-    "jugcraft:crushing": ("machine", "jugcraft:crusher"),
+    "jugcraft:crushing": ("machine", "jugcraft:juganism_crusher"),
+    "jugcraft:compressing": ("machine", "jugcraft:osmium_compressor"),
+    "jugcraft:injecting": ("machine", "jugcraft:chemical_injection_chamber"),
+    "jugcraft:purifying": ("machine", "jugcraft:purification_chamber"),
+    "jugcraft:combining": ("machine", "jugcraft:combiner"),
+    "jugcraft:juganism_sawing": ("machine", "jugcraft:precision_sawmill"),
+    "jugcraft:juganism_planting": ("machine", "jugcraft:planting_station"),
+    "jugcraft:juganism_recycling": ("machine", "jugcraft:recycler"),
+    "jugcraft:juganism_crushing": ("machine", "jugcraft:juganism_crusher"),
+    "jugcraft:metallurgic_infusing": ("machine", "jugcraft:metallurgic_infuser"),
+    "jugcraft:enriching": ("machine", "jugcraft:enrichment_chamber"),
     "jugcraft:alloying": ("machine", "jugcraft:alloy_smelter"),
     "jugcraft:pressing": ("machine", "jugcraft:metal_press"),
     "jugcraft:wire_drawing": ("machine", "jugcraft:wire_drawer"),
-    "jugcraft:circuit_assembly": ("machine", "jugcraft:circuit_assembler"),
+    "jugcraft:circuit_assembly": ("machine", "jugcraft:jimta_assembly_table"),
     "jugcraft:coking": ("machine", "jugcraft:coke_oven"),
     "jugcraft:steelmaking": ("machine", "jugcraft:steel_foundry"),
     "jugcraft:arc_smelting": ("machine", "jugcraft:arc_furnace_controller"),
@@ -113,10 +130,60 @@ def codex(category):
     return {"type": "codex", "category": f"{MOD}:{category}"}
 
 
+def starter(page):
+    return handbook("Getting Started", page)
+
+
 TECHNOLOGY_GROUPS = [
-    group("ores", "Mine and smelt tin and zinc",
-          "Everything below starts with ore you can mine with a stone pickaxe and an ordinary furnace. Copper, iron, "
-          "coal and redstone are vanilla materials.", [
+    group("power", "JUGANISM · First power",
+          "Start with three osmium, seven iron, two copper, four redstone dust, two planks and three furnaces. "
+          "Put one coal in the generator once both machines are in place.", [
+              gather("raw_osmium", "jugcraft:raw_osmium", "jugcraft:osmium_ore", entry=starter("Your First Power"),
+                     note="Look around Y 12 or in high mountains in new chunks. Bring a stone pickaxe or better."),
+              make("osmium_ingot", "jugcraft:juganism/processing/osmium/ingot/from_raw_smelting",
+                   alts=["jugcraft:juganism/processing/osmium/ingot/from_raw_blasting"], entry=starter("Your First Power")),
+              make("heat_generator", "jugcraft:juganism/generator/heat",
+                   note="One coal yields 16,000 JE. You can also use lava touching the sides."),
+              milestone("first_power", "First power", "jugcraft:heat_generator", ["heat_generator"],
+                        "Set the generator down and keep one side free for the infuser.", starter("Your First Power")),
+          ], milestone_group=True),
+    group("machines", "One ingot, two redstone dust",
+          "Place the infuser next to the generator. The two blocks connect directly.", [
+              make("metallurgic_infuser", "jugcraft:juganism/metallurgic_infuser",
+                   note="Use the redstone at the sides of the middle row. Save two more dust for your circuit."),
+              milestone("first_machine", "A pair of machines", "jugcraft:metallurgic_infuser",
+                        ["first_power", "metallurgic_infuser"], "Put fuel in the Heat Generator.", starter("Your First Circuit")),
+              make("basic_circuit", "jugcraft:juganism/control_circuit/basic", entry=starter("Your First Circuit"),
+                   note="Feed two redstone dust on the left. Put osmium in Input. It takes 10,000 JE and ten seconds."),
+              milestone("first_circuit", "Basic Circuit", "jugcraft:basic_circuit", ["basic_circuit"],
+                        "Save two of these for your Enrichment Chamber.", starter("Your First Circuit")),
+          ], milestone_group=True),
+    group("infusion", "Steel in two passes",
+          "The infuser stores each material separately. Put two coal in Feed, or use a single charcoal.", [
+              make("enriched_iron", "jugcraft:juganism/processing/iron/enriched", entry=starter("Infusing Steel")),
+              make("steel_dust", "jugcraft:juganism/processing/steel/enriched_iron_to_dust", entry=starter("Infusing Steel"),
+                   note="Move the Enriched Iron back to Input and let the second pass finish."),
+              make("infused_steel", "jugcraft:juganism/processing/steel/ingot/from_dust_smelting",
+                   alts=["jugcraft:juganism/processing/steel/ingot/from_dust_blasting"], entry=starter("Infusing Steel")),
+              milestone("first_steel", "Steel", "jugcraft:steel_ingot", ["infused_steel"],
+                        "Use steel for cables, casings and powered tools.", starter("Infusing Steel")),
+              make("basic_universal_cable", "jugcraft:juganism/transmitter/universal_cable/basic", role="recommended",
+                   note="You only need a cable when machines are apart."),
+              make("steel_casing", "jugcraft:juganism/steel_casing"),
+          ], milestone_group=True),
+    group("enrichment", "Stretch your redstone",
+          "Use enriched materials to make more circuits and steel per trip to the mine.", [
+              make("enrichment_chamber", "jugcraft:juganism/enrichment_chamber"),
+              make("enriched_redstone", "jugcraft:juganism/enriching/enriched/redstone",
+                   entry=starter("Enrichment Chamber"), note="Feed one for four circuits. Supply one osmium per circuit."),
+              make("energized_smelter", "jugcraft:juganism/energized_smelter", role="recommended"),
+              make("juganism_crusher", "jugcraft:juganism/crusher", role="recommended"),
+              make("crushed_iron", "jugcraft:crushing/iron_ore", role="recommended", entry=starter("JUGANISM Crusher"),
+                   note="The Crusher takes the ore block itself. Mine with Silk Touch or use a drill."),
+          ]),
+
+    group("ores", "Optional · Tin and zinc",
+          "For brass, bronze and industrial machinery, add tin and zinc to the metals you collect.", [
               gather("raw_tin", "jugcraft:raw_tin", "jugcraft:tin_ore", entry=handbook("Materials", "Ores"),
                      note="Tin ore breaks into raw tin; Fortune gives more. Deepslate tin ore works the same way."),
               make("tin_ingot", "jugcraft:tin_ingot_from_smelting_raw_tin",
@@ -127,40 +194,15 @@ TECHNOLOGY_GROUPS = [
                    alts=["jugcraft:zinc_ingot_from_blasting_raw_zinc"], entry=handbook("Materials", "Ores")),
           ]),
     group("casing", "Bronze and the machine casing",
-          "The first gate: every early machine is built around a Machine Casing, and the casing needs bronze. No "
-          "powered machine is needed to make it.", [
-              make("bronze_blend", "jugcraft:bronze_blend", entry=handbook("Getting Started", "Your First Power"),
+          "These parts go into larger industrial builds. The compact machines above use Steel Casings.", [
+              make("bronze_blend", "jugcraft:bronze_blend", entry=handbook("Progression", "2. Workshop"),
                    note="Mix by hand: three copper ingots and one tin ingot make four blend."),
               make("bronze_ingot", "jugcraft:bronze_ingot_from_smelting_bronze_blend",
                    alts=["jugcraft:starter_workshop/bronze_ingot", "jugcraft:alloying/bronze_ingot"],
-                   entry=handbook("Getting Started", "Your First Power"),
+                   entry=handbook("Progression", "2. Workshop"),
                    note="Smelting the blend is enough. The crucible and the Alloy Smelter are other ways, not requirements."),
-              make("machine_casing", "jugcraft:machine_casing", entry=handbook("Getting Started", "Your First Power"),
+              make("machine_casing", "jugcraft:machine_casing", entry=handbook("Progression", "2. Workshop"),
                    note="A casing is a crafting part: placed alone it is not a working machine."),
-          ], milestone_group=True),
-    group("power", "Your first power",
-          "A generator, cable and one machine are enough to start. JE is electrical energy; JE/t is per game tick.", [
-              make("copper_cable", "jugcraft:copper_cable",
-                   note="Cable must touch the generator's power port and the machine's socket, not a decorative panel."),
-              make("coal_generator", "jugcraft:coal_generator",
-                   note="Burns coal, charcoal or coke. It stops burning when full, so no fuel is wasted."),
-              milestone("first_power", "Power is flowing", "jugcraft:coal_generator", ["copper_cable", "coal_generator"],
-                        "Fuel in the generator and cable to a machine: your first power source.",
-                        handbook("Getting Started", "Your First Power")),
-          ], milestone_group=True),
-    group("machines", "Your first powered machines",
-          "The Electric Furnace is the first useful output. The Crusher is optional, but it doubles what an ore block "
-          "gives.", [
-              make("electric_furnace", "jugcraft:electric_furnace",
-                   note="Smelts anything a vanilla furnace can, twice as fast. Leave its output slot free."),
-              make("crusher", "jugcraft:crusher", role="recommended"),
-              make("crushed_iron", "jugcraft:crushing/iron_ore", role="recommended",
-                   entry=handbook("Processing", "Crusher"),
-                   note="The crusher takes the ore block itself: mine it with Silk Touch, or use a drill."),
-              milestone("first_machine", "A working production line", "jugcraft:electric_furnace",
-                        ["first_power", "electric_furnace"],
-                        "Generator, cable and a powered machine working together. Expand only where it helps.",
-                        handbook("Progression", "1. Bronze Age")),
           ], milestone_group=True),
     group("workshop", "The pre-electric workshop (parallel)",
           "The starter workshop makes plates, wire and alloys without power. It is a sideways route beside "
@@ -174,7 +216,9 @@ TECHNOLOGY_GROUPS = [
                    note="The hammer stays on the bench; each use wears it a little."),
           ]),
     group("circuits", "Plates, wire and circuits",
-          "The gate to the next tier: later machines need plates, wire and basic circuits.", [
+          "Add presses and wire drawing when you need them for another build.", [
+              make("copper_cable", "jugcraft:copper_cable",
+                   note="Another cable option for JE networks. Use sockets on larger machines."),
               make("alloy_smelter", "jugcraft:alloy_smelter"),
               make("crucible_furnace", "jugcraft:starter_workshop/small_crucible_furnace", role="alternative",
                    entry=handbook("Starter workshop", "From clay to alloys"),
@@ -184,17 +228,11 @@ TECHNOLOGY_GROUPS = [
                    note="The wire drawer is built from brass. The small crucible furnace makes brass without power."),
               make("metal_press", "jugcraft:metal_press"),
               make("wire_drawer", "jugcraft:wire_drawer"),
-              make("circuit_assembler", "jugcraft:circuit_assembler",
-                   how={"jugcraft:tin_plate": "jugcraft:pressing/tin_ingot", "jugcraft:bronze_gear": "jugcraft:bronze_gear"}),
-              make("basic_circuit", "jugcraft:circuit_assembly/basic_circuit", entry=handbook("Processing", "Circuit Assembler"),
-                   how={"jugcraft:silicon": "jugcraft:silicon_from_blasting_quartz",
-                        "jugcraft:copper_wire": "jugcraft:wire_drawing/copper_ingot",
-                        "jugcraft:solder_ingot": "jugcraft:alloying/solder_ingot"},
-                   note="Silicon comes from quartz; solder from tin and lead."),
-              milestone("first_circuit", "Basic circuits", "jugcraft:basic_circuit", ["basic_circuit"],
-                        "Plates, wire and circuits: the parts every later machine needs.",
-                        handbook("Progression", "2. Workshop")),
-          ], milestone_group=True),
+              make("jimta_assembly_table", "jugcraft:jimta_assembly_table", role="alternative",
+                   entry=handbook("JUGANISM", "Assembly Table"),
+                   how={"jugcraft:infused_alloy": "jugcraft:juganism/metallurgic_infusing/alloy/infused"},
+                   note="Use the Metallurgic Infuser for the first circuit. The Assembly Table adds electronics and batch jobs."),
+          ]),
     group("steel", "Steel, a parallel capability",
           "Steel needs no electricity: the coke oven and the steel foundry run on heat. It opens the heavy machines.", [
               make("coke_oven", "jugcraft:coke_oven"),
@@ -203,11 +241,14 @@ TECHNOLOGY_GROUPS = [
                    note="Iron plates come from the workshop bench or the metal press."),
               make("steel_ingot", "jugcraft:steelmaking/steel_ingot", entry=handbook("Steel", "Steel Foundry"),
                    note="Piping in oxygen doubles the foundry's speed; it is optional."),
-              milestone("first_steel", "Steel", "jugcraft:steel_ingot", ["steel_ingot"],
-                        "Steel opens the arc furnace, advanced circuits and powered tools.",
-                        handbook("Progression", "4. Steel")),
-          ], milestone_group=True),
+          ]),
 ]
+
+# These parallel branches still supply larger factory builds and unpowered workshops.
+for branch in TECHNOLOGY_GROUPS:
+    if branch["id"] in {"ores", "casing", "workshop", "circuits", "steel"}:
+        for step in branch["steps"]:
+            step["role"] = "alternative"
 
 MAGIC_GROUPS = [
     group("glow", "Find something that glows",
@@ -273,10 +314,10 @@ MAGIC_GROUPS = [
 ]
 
 ROUTES = [
-    {"id": "technology", "page": "route_technology", "title": "Technology route map", "icon": "jugcraft:coal_generator",
+    {"id": "technology", "page": "route_technology", "title": "Technology route map", "icon": "jugcraft:heat_generator",
      "accent": "B08A3A",
-     "summary": ["From ore to your first power, your first machines and the next tier. Steel and the starter workshop "
-                 "are parallel routes, not a ladder."],
+     "summary": ["JUGANISM starts with two blocks. Make a Basic Circuit, infuse steel, then choose your next machine. "
+                 "The bronze workshop and the foundry are optional branches."],
      "groups": TECHNOLOGY_GROUPS},
     {"id": "magic", "page": "route_magic", "title": "Magic route map", "icon": "jugcraft:initiate_wand",
      "accent": "8A6FD0",
@@ -421,7 +462,7 @@ def read_recipe(rid, source="recipe"):
         raise ValueError(f"{rid}: recipe type {kind} is not one the route maps describe")
     method, station = TYPES[kind]
     tool = None
-    if kind == "minecraft:crafting_shaped":
+    if kind in ("minecraft:crafting_shaped", "jugcraft:tool_assembly"):
         symbols = [symbol for row in data["pattern"] for symbol in row if symbol != " "]
         inputs = parts([data["key"][symbol] for symbol in symbols])
     elif kind == "minecraft:crafting_shapeless":
@@ -432,6 +473,12 @@ def read_recipe(rid, source="recipe"):
         inputs = [(plain(data["input"]), 1)]
     else:
         inputs = [(plain(data["ingredient"]), data.get("input_count", 1))]
+    if kind in ("jugcraft:metallurgic_infusing", "jugcraft:purifying", "jugcraft:compressing", "jugcraft:injecting"):
+        from juganism import feed_example
+        inputs.append(feed_example(data["infusion"], data["units"]))
+    if kind == "jugcraft:combining":
+        extra = data["extra_input"]
+        inputs.append((plain(extra["ingredient"]), extra["count"]))
     if kind == "jugcraft:starter_working":
         station = WORKSHOP_STATIONS[data["station"]]
         tool = data.get("tool", {}).get("id")

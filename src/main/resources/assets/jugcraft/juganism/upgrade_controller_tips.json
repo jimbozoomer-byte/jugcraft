@@ -1,0 +1,58 @@
+[
+  {
+    "title": "A new kind starts left alone",
+    "icon": "jugcraft:precision_upgrade_controller",
+    "text": [
+      "After a Scan, no kind of machine is managed until you click its light. The Controller touches nothing by default."
+    ]
+  },
+  {
+    "title": "Managed at 0 means take out",
+    "icon": "jugcraft:precision_upgrade_controller",
+    "text": [
+      "Switch a kind on with its number at 0 and Apply strips that upgrade from its machines. Set the number first, and watch for the red Apply."
+    ]
+  },
+  {
+    "title": "Speed Upgrades in the Controller",
+    "icon": "jugcraft:precision_upgrade_controller",
+    "text": [
+      "The Controller takes Speed Upgrades itself. Each one lets it move one more upgrade and scan one more chunk per tick."
+    ]
+  },
+  {
+    "title": "Any vault line takes your hand",
+    "icon": "jugcraft:precision_upgrade_controller",
+    "text": [
+      "With upgrades on the mouse, click any line of the vault: they are filed under their own kind, whatever line you clicked."
+    ]
+  },
+  {
+    "title": "Set all to max: one upgrade only",
+    "icon": "jugcraft:precision_upgrade_controller",
+    "text": [
+      "Set all machines to max changes the upgrade shown, on managed kinds only. Other upgrades and excluded kinds keep their numbers."
+    ]
+  },
+  {
+    "title": "Numbers are remembered",
+    "icon": "jugcraft:precision_upgrade_controller",
+    "text": [
+      "The numbers of a kind stay saved when you exclude it, and when no machine of it is in range. Switch it on again and they are back."
+    ]
+  },
+  {
+    "title": "Hover a row: who is reachable",
+    "icon": "jugcraft:precision_upgrade_controller",
+    "text": [
+      "Hover the icon of a row: it says how many machines of that kind the Controller can reach now. Locked machines do not count."
+    ]
+  },
+  {
+    "title": "Stop is safe",
+    "icon": "jugcraft:precision_upgrade_controller",
+    "text": [
+      "Stop never leaves an upgrade half-moved. But a scan stopped halfway does not count: scan again before you Apply."
+    ]
+  }
+]

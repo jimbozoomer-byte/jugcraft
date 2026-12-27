@@ -1,0 +1,97 @@
+{
+  "textures": {
+    "particle": "jugcraft:block/juganism/base/base_bottom",
+    "Screen_cmd": "jugcraft:block/juganism/large_machine/screen_off",
+    "Screen_logo": "jugcraft:block/juganism/large_machine/screen_off",
+    "Screen_hello": "jugcraft:block/juganism/large_machine/screen_off"
+  },
+  "elements": [
+    {
+      "from": [
+        16.434119569685418,
+        2.0,
+        4.227787472732485
+      ],
+      "to": [
+        28.434119569685418,
+        10.0,
+        4.227787472732485
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            12,
+            8
+          ],
+          "texture": "#Screen_cmd"
+        }
+      },
+      "rotation": {
+        "angle": 22.5,
+        "axis": "y",
+        "origin": [
+          22.434119569685418,
+          6.0,
+          4.227787472732485
+        ]
+      }
+    },
+    {
+      "from": [
+        2.0,
+        2.0,
+        7.149999999999996
+      ],
+      "to": [
+        14.0,
+        10.0,
+        7.149999999999996
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            12,
+            8
+          ],
+          "texture": "#Screen_logo"
+        }
+      }
+    },
+    {
+      "from": [
+        -12.434119569685418,
+        2.0,
+        4.227787472732485
+      ],
+      "to": [
+        -0.43411956968541787,
+        10.0,
+        4.227787472732485
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            12,
+            8
+          ],
+          "texture": "#Screen_hello"
+        }
+      },
+      "rotation": {
+        "angle": -22.5,
+        "axis": "y",
+        "origin": [
+          -6.434119569685418,
+          6.0,
+          4.227787472732485
+        ]
+      }
+    }
+  ]
+}

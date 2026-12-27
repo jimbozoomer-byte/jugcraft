@@ -102,11 +102,12 @@ class RecoveredWildlifeTests(unittest.TestCase):
             # These bespoke rigs animate in Java. Keep the list explicit so a
             # missing animation table on an imported animal still fails here.
             if path.stem in {
-                'balloon_sheep', 'bell_moth', 'burrowbee', 'canal_chicken',
+                'balloon_sheep', 'bell_below', 'bell_moth', 'burrowbee', 'canal_chicken',
                 'canal_chicken_iris', 'crew_snowcat', 'expedition_snowcoach', 'festive_wardrobe',
-                'grim_reaper', 'harbor_salvager', 'hover_freight_cart', 'keeper_of_tides',
+                'grim_reaper', 'grip_hare', 'harbor_salvager', 'hover_freight_cart', 'keeper_of_tides',
                 'lantern_moth', 'lunaryan_charter', 'lunaryan_dairy', 'lunaryan_keeper',
-                'lunaryan_porter', 'lunaryan_rancher', 'lunaryan_shellkeeper', 'lunaryan_tuner',
+                'lunaryan_porter', 'lunaryan_rancher', 'lunaryan_shellkeeper',
+                'lunaryan_shorehand', 'lunaryan_tuner',
                 'lunaryan_warden', 'martian_glazier', 'martian_grower', 'martian_pilot',
                 'martian_surveyor', 'mirror_beetle', 'moon_cow', 'nutcracker_golem',
                 'orchid_apothecary', 'parade_resident', 'parade_villager', 'post_saucer',

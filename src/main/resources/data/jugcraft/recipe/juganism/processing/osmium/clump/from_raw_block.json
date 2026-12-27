@@ -1,0 +1,17 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:purifying",
+  "ingredient": "#c:storage_blocks/raw_osmium",
+  "result": {
+    "count": 18,
+    "id": "jugcraft:osmium_clump"
+  },
+  "time": 200,
+  "infusion": "oxygen",
+  "units": 400
+}

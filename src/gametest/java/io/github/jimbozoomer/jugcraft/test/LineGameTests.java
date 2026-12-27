@@ -4,6 +4,8 @@ import io.github.jimbozoomer.jugcraft.Jugcraft;
 import io.github.jimbozoomer.jugcraft.energy.*;
 import io.github.jimbozoomer.jugcraft.fluid.*;
 import io.github.jimbozoomer.jugcraft.jimtafacts.industry.*;
+import io.github.jimbozoomer.jugcraft.juganism.Juganism;
+import io.github.jimbozoomer.jugcraft.juganism.WorkshopEntity;
 import io.github.jimbozoomer.jugcraft.machine.*;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.*;
@@ -99,9 +101,9 @@ public final class LineGameTests {
         var p=operator(h);
         var pos=h.absolutePos(P);
         var cell=machine(h,P,MachineKind.BATTERY_BOX,Direction.EAST);
-        var load=machine(h,P.east(),MachineKind.ELECTRIC_FURNACE,Direction.SOUTH);
+        h.setBlock(P.east(),Juganism.Station.SMELTER.block);
         var supply=(SimpleEnergyStorage)cell.energyFor(null);
-        var sink=(SimpleEnergyStorage)load.energyFor(null);
+        var sink=h.getBlockEntity(P.east(),WorkshopEntity.class).energy();
         supply.setAmount(4096);
         ((BatteryEnergyStorage)supply).tickPolicy();
         sink.setAmount(sink.getCapacity()-5);
@@ -118,14 +120,28 @@ public final class LineGameTests {
         h.succeed();
     }
 
-    @GameTest(structure=ROOM,maxTicks=90)
+    @GameTest(structure=ROOM,maxTicks=260)
     public void solarLayout(GameTestHelper h) {
         var p=operator(h);
         assemble(h,p,0,P,Rotation.CLOCKWISE_180);
-        var cell=h.getBlockEntity(P.west(),MachineBlockEntity.class);
-        ((SimpleEnergyStorage)cell.energyFor(null)).setAmount(512);
-        var load=h.getBlockEntity(P.west(2),MachineBlockEntity.class);
-        h.succeedWhen(()->h.assertTrue(load.energyFor(null).getAmount()>0,"Stored solar charge can reach the furnace after a half turn"));
+        var cell=h.getBlockEntity(P.west(),io.github.jimbozoomer.jugcraft.juganism.EnergyCubeEntity.class);
+        var load=h.getBlockEntity(P.west(2),WorkshopEntity.class);
+        h.assertTrue(load.workshop==Juganism.Station.SMELTER.block,"The guide uses the craftable Energized Smelter");
+        var trace=LineSurvey.read(p,cell.getBlockPos(),Direction.WEST,0);
+        h.assertTrue(trace.faces().get(Direction.EAST.ordinal()).tip().contains("Receive JE")
+                && trace.faces().get(Direction.WEST.ordinal()).tip().contains("Send JE"),"Rotated generator, cube and smelter agree on power flow");
+        var ports=LineSurvey.read(p,load.getBlockPos(),Direction.EAST,0);
+        h.assertTrue(ports.faces().get(Direction.EAST.ordinal()).tip().contains("Receive JE")
+                && ports.faces().get(Direction.UP.ordinal()).here().contains("Items in")
+                && ports.faces().get(Direction.DOWN.ordinal()).here().contains("Items out"),"Probe reads the live smelter ports");
+        // Cover the generator so exactly one base batch must come from storage, even in daylight.
+        h.setBlock(P.above(),Blocks.STONE);
+        cell.energy().setAmount(10000);
+        load.setItem(WorkshopEntity.INPUT,new ItemStack(Items.RAW_IRON));
+        h.succeedWhen(()->{
+            h.assertTrue(load.countItem(Items.IRON_INGOT)==1 && load.getItem(WorkshopEntity.INPUT).isEmpty(),"One raw iron smelted");
+            h.assertTrue(cell.energy().getAmount()==0 && load.energy().getAmount()==0,"One ingot consumes exactly 10,000 JE");
+        });
     }
 
     @GameTest(structure=ROOM,maxTicks=1400)

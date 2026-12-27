@@ -1,0 +1,31 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "uranium"
+    }
+  ],
+  "type": "jugcraft:meka_equipment",
+  "category": "equipment",
+  "key": {
+    "#": "jugcraft:atomic_disassembler",
+    "A": "#c:pellets/polonium",
+    "C": "#c:circuits/ultimate",
+    "E": "jugcraft:basic_induction_cell",
+    "P": "jugcraft:hdpe_sheet",
+    "o": "jugcraft:configurator"
+  },
+  "pattern": [
+    "CoC",
+    "P#P",
+    "AEA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:meka_tool"
+  }
+}

@@ -48,7 +48,7 @@ Each barrel of a salvo uses one shell. A gunner with fewer shells fires as many 
 ## Balance and automation
 - Shells are only used up, never made by a gun. A Great Shell costs two Heavy Shells.
 - The bigger guns trade reach or burst for a slower reload and a slower turn, so a close or fast target is better left to a Bastion Autocannon or a Flak Gun.
-- All damage goes to living things and counts as an explosion caused by the gunner, so PvP settings apply.
+- Explosions count as the gunner's attacks. They cannot hurt other players.
 - A gun needs a gunner; nothing fires by itself.
 
 ## Multiplayer and persistence

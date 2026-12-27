@@ -4,6 +4,8 @@ import io.github.jimbozoomer.jugcraft.space.*;
 import static io.github.jimbozoomer.jugcraft.space.Spaceflight.*;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.*;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
 import io.github.jimbozoomer.jugcraft.Jugcraft;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -15,6 +17,7 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.*;
 
@@ -116,6 +119,10 @@ public class SpaceflightGameTests {
         var pilot=chart(p,ship);
         pilot.clickMenuButton(p,port.ordinal());
         var guest=chart(friend,ship);
+        if (port==Port.HOME) {
+            h.assertTrue(before==1 && !pilot.fuelPlan().oneWay() && !guest.fuelPlan().oneWay(),
+                    "The last fuel is enough for the trip home");
+        }
         if (!ship.ready()) guest.clickMenuButton(friend,guest.confirmAction());
         h.assertTrue(pilot.clickMenuButton(p,pilot.confirmAction()),"Departure for "+port+" • "+ship.check(port));
         for (int i=0;i<160 && ship.isAlive();i++) ship.tick();
@@ -139,6 +146,43 @@ public class SpaceflightGameTests {
         CARD.useOn(new UseOnContext(p,InteractionHand.MAIN_HAND,
                 new BlockHitResult(Vec3.atCenterOf(pad),Direction.UP,pad,false)));
         return p.getMainHandItem().copy();
+    }
+
+    @GameTest
+    public void handheldBerthsStayLocalAndGuideToDeckHeight(GameTestHelper h) {
+        var p=TestPlayers.survivor(h);
+        var w=p.level();
+        var pad=h.absolutePos(BlockPos.ZERO).atY(188);
+        var lower=pad.north(3).below(4);
+        var before=w.getBlockState(pad);
+        var below=w.getBlockState(lower);
+        try {
+            w.setBlockAndUpdate(pad,PAD.defaultBlockState());
+            w.setBlockAndUpdate(lower,PAD.defaultBlockState());
+            var card=mark(p,pad);
+            card.set(DataComponents.CUSTOM_NAME,Component.literal("Bluebell Ranch"));
+            var saved=card.copy();
+            var second=mark(p,lower);
+            var blank=new ItemStack(CARD);
+            double x=pad.getX()+.5,z=pad.getZ()+.5;
+            h.assertTrue(ChartBearing.local(Port.HOME,blank,ItemStack.EMPTY,x,z)==null
+                    && ChartBearing.local(Port.ORBIT,card,second,x,z)==null,"Ignore empty and other-world cards");
+            var east=ChartBearing.local(Port.HOME,blank,card,x-12,z);
+            h.assertTrue(east!=null && east.name().equals("Bluebell Ranch") && east.metres()==12
+                    && east.turn(260)==10 && east.deckY()==189,"An offhand bearing points to the named deck");
+            var above=ChartBearing.local(Port.HOME,card,second,x,z);
+            h.assertTrue(above.metres()==0 && above.riseFrom(182)==7 && above.riseFrom(189.02)==0
+                    && above.riseFrom(199)==-10,"Main hand wins, with vertical guidance even directly above a pad");
+            var north=ChartBearing.local(Port.HOME,second,card,x,z);
+            h.assertTrue(north.metres()==3 && north.turn(180)==0 && north.deckY()==185,"Swapping cards updates immediately");
+            w.setBlockAndUpdate(pad,Blocks.GLASS.defaultBlockState());
+            h.assertTrue(above.equals(ChartBearing.local(Port.HOME,card,second,x,z)) && ItemStack.matches(saved,card),
+                    "A bearing is the recorded location, not a pad inspection or a card rewrite");
+        } finally {
+            w.setBlockAndUpdate(pad,before);
+            w.setBlockAndUpdate(lower,below);
+        }
+        h.succeed();
     }
 
     @GameTest
@@ -197,6 +241,72 @@ public class SpaceflightGameTests {
         h.succeed();
     }
 
+    @GameTest
+    public void bothSeatsSeeReturnFuel(GameTestHelper h) {
+        var p=TestPlayers.survivor(h);
+        var friend=TestPlayers.survivor(h);
+        var pad=h.absolutePos(BlockPos.ZERO).atY(213);
+        var home=p.level();
+        var before=home.getBlockState(pad);
+        var ship=place(h,p,pad);
+        try {
+            suit(p); suit(friend);
+            friend.snapTo(ship.position().add(3,0,0),0,0);
+            ship.interact(friend,InteractionHand.MAIN_HAND,Vec3.ZERO);
+            var pilot=chart(p,ship);
+            var guest=chart(friend,ship);
+            pilot.clickMenuButton(p,Port.MOON.chartButton());
+            p.getInventory().setItem(1,new ItemStack(FUEL,6));
+            pilot.getSlot(BerthCard.SLOT).set(new ItemStack(FUEL,2));
+            pilot.getSlot(3).set(new ItemStack(FUEL));
+            h.assertTrue(pilot.fuelPlan().equals(new Lander.FuelPlan(0,3,Port.MOON))
+                    && pilot.fuelPlan().equals(guest.fuelPlan()),"Only ship cargo counts, including the last slot");
+            boolean route=home.getServer().getLevel(MOON)!=null;
+            if (route) h.assertTrue(ship.check(Port.MOON)==Lander.Check.FUEL,"Cargo cannot power a launch");
+
+            pilot.getSlot(0).set(pilot.getSlot(3).remove(1));
+            h.assertTrue(pilot.fuelPlan().reloadForReturn() && guest.fuelPlan().reloadForReturn()
+                    && !guest.getSlot(BerthCard.SLOT).mayPickup(friend),"Spare in cargo requires a pilot refill");
+            var spare=pilot.getSlot(BerthCard.SLOT).remove(2);
+            h.assertTrue(pilot.fuelPlan().oneWay() && guest.fuelPlan().oneWay(),
+                    "Both riders see the missing return reserve before agreeing");
+            h.assertTrue(!pilot.clickMenuButton(p,pilot.confirmAction()),"Passenger must still consent");
+            if (route) {
+                guest.clickMenuButton(friend,guest.confirmAction());
+                h.assertTrue(pilot.clickMenuButton(p,pilot.confirmAction()),"Intentional one-way travel remains possible");
+                ship.tick();
+                chart(friend,ship).clickMenuButton(friend,FlightMenu.CANCEL);
+                h.assertTrue(!ship.underway() && ship.fuel()==1,"Cancel keeps the last unit");
+                pilot=chart(p,ship);
+                guest=chart(friend,ship);
+            }
+            pilot.getSlot(0).set(spare);
+            h.assertTrue(!pilot.fuelPlan().oneWay() && !guest.fuelPlan().reloadForReturn()
+                    && guest.fuelPlan().loaded()==2,"Reloading the drive clears the warning on both charts");
+        } finally {
+            p.closeContainer(); friend.closeContainer();
+            p.stopRiding(); friend.stopRiding();
+            ship.discard();
+            home.setBlockAndUpdate(pad,before);
+        }
+        h.succeed();
+    }
+
+    // The test grid moves between runs. A landing can straddle a paved canal quay or a
+    // district roof. Try the center first, then the nearest real deposit within a short walk.
+    private static BlockPos landingSample(Level world, BlockPos feet, Block sample) {
+        var probe=new BlockPos.MutableBlockPos();
+        for (var column:BlockPos.withinManhattan(feet,24)) {
+            if (column.getY()!=feet.getY()) continue;
+            var chunk=world.getChunkAt(column);
+            for (int y=feet.getY()-1;y>=4;y--) {
+                probe.set(column.getX(),y,column.getZ());
+                if (chunk.getBlockState(probe).is(sample)) return probe.immutable();
+            }
+        }
+        return null;
+    }
+
     @GameTest(maxTicks=100)
     public void twoTravelersReturnWithMoonRock(GameTestHelper h) {
         var p=TestPlayers.survivor(h);
@@ -250,18 +360,16 @@ public class SpaceflightGameTests {
             ship=travel(h,ship,p,friend,Port.MOON);
             for (int i=0;i<150 && !ship.onGround();i++) ship.tick();
             h.assertTrue(ship.onGround(),"Assisted lunar touchdown");
-            BlockPos rock=ship.blockPosition().below();
-            while (rock.getY()>4 && !p.level().getBlockState(rock).is(ROCK)) rock=rock.below();
-            h.assertTrue(p.level().getBlockState(rock).is(ROCK),"Actual lunar basalt under the landing site");
+            var rock=landingSample(p.level(),ship.blockPosition(),ROCK);
+            h.assertTrue(rock!=null && p.level().getBlockState(rock).is(ROCK),"Actual lunar basalt at the landing site");
             var marker=new ItemStack(p.level().getBlockState(rock).getBlock());
             chart(p,ship).getSlot(3).set(marker);
             if(home.getServer().getLevel(MARS)!=null){
                 ship=travel(h,ship,p,friend,Port.MARS);
                 for(int i=0;i<180 && !ship.onGround();i++)ship.tick();
                 h.assertTrue(ship.onGround() && ship.fuel()==1 && Spaceflight.vacuum(p.level()),"Assisted Martian touchdown");
-                var soil=ship.blockPosition().below();
-                while(soil.getY()>4 && !p.level().getBlockState(soil).is(Mars.OCHRE))soil=soil.below();
-                h.assertTrue(p.level().getBlockState(soil).is(Mars.OCHRE),"Ochre under the landing site");
+                var soil=landingSample(p.level(),ship.blockPosition(),Mars.OCHRE);
+                h.assertTrue(soil!=null && p.level().getBlockState(soil).is(Mars.OCHRE),"Actual ochre at the landing site");
                 chart(p,ship).getSlot(4).set(new ItemStack(p.level().getBlockState(soil).getBlock()));
             }
             ship=travel(h,ship,p,friend,Port.HOME);

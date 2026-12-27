@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "category": "misc",
+  "type": "jugcraft:empty_parts",
+  "pattern": [
+    "GNG",
+    "AFA",
+    "GNG"
+  ],
+  "key": {
+    "A": "jugcraft:atomic_alloy",
+    "F": "jugcraft:ultimate_fluid_tank",
+    "G": "jugcraft:structural_glass",
+    "N": "jugcraft:ore_refinery_casing"
+  },
+  "result": {
+    "id": "jugcraft:ore_refinery_tank_water",
+    "count": 1
+  }
+}

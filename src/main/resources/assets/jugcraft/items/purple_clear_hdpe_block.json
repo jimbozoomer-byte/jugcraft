@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "jugcraft:item/purple_clear_hdpe_block",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 10772697
+      }
+    ]
+  }
+}

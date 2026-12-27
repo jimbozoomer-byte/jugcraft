@@ -18,6 +18,17 @@ def record(value):return dict(numerator=value,denominator=1,source='test fixture
 
 
 class AlchemyValueRecalculationTests(unittest.TestCase):
+    def test_juganism_shaped_grid_counts_paid_slots(self):
+        # A charged tablet contributes exactly once, even when its energy transfers.
+        path = builder.ROOT/'src/main/resources/data/jugcraft/recipe/juganism/blueprint_builder.json'
+        recipe = json.loads(path.read_text(encoding='utf-8'))
+        edges, _ = builder.recipe_edges({'builder': recipe}, lambda key: {key})
+        (rid, slots, item, count), = edges
+        self.assertEqual((rid, item, count), ('builder', 'jugcraft:blueprint_builder', 1))
+        self.assertCountEqual(slots, [{'jugcraft:reinforced_alloy'}]*2 + [{'#c:circuits/advanced'}]*2
+                              + [{'#c:ingots/steel'}]*2 + [{'jugcraft:energy_tablet'},
+                              {'jugcraft:steel_casing'}, {'jugcraft:blueprint_table'}])
+
     def test_reduces_transitive_consumers_without_adding_items_or_changing_unrelated_prices(self):
         existing={name:record(n) for name,n in [('circuit',100),('machine',200),('upgrade',300),('unrelated',50)]}
         computed={name:record(n) for name,n in [('circuit',25),('machine',125),('upgrade',225),('unrelated',1),('new_item',1)]}

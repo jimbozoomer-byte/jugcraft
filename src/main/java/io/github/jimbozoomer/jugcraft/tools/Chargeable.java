@@ -10,12 +10,22 @@ public interface Chargeable {
 	/** Most JE the item holds without capacity modules. */
 	long baseCapacity();
 
+    /** Maximum accepted in a single charging transfer. */
+    default long chargeLimit() { return Long.MAX_VALUE; }
+
+	/** Portable fixed-size storage must still fit a placed block or a crafting result. */
+	default boolean acceptsCapacityModules() { return true; }
+
 	/** Each fitted capacity module doubles storage; malformed component levels never overflow. */
+    default long capacityFor(ItemStack stack) {
+        return baseCapacity() * (1L << ToolUpgrades.level(stack, ToolUpgrades.Kind.CAPACITY));
+    }
+
 	static long capacity(ItemStack stack) {
 		if (!(stack.getItem() instanceof Chargeable chargeable)) {
 			return 0;
 		}
-		return chargeable.baseCapacity() * (1L << ToolUpgrades.level(stack, ToolUpgrades.Kind.CAPACITY));
+		return chargeable.capacityFor(stack);
 	}
 
 	static long energy(ItemStack stack) {
@@ -41,11 +51,11 @@ public interface Chargeable {
 
 	/** Adds up to {@code amount} JE and returns how much went in. */
 	static long charge(ItemStack stack, long amount) {
-		if (!(stack.getItem() instanceof Chargeable)) {
+		if (!(stack.getItem() instanceof Chargeable target)) {
 			return 0;
 		}
 		long energy = energy(stack);
-		long added = Math.max(0, Math.min(amount, capacity(stack) - energy));
+		long added = Math.max(0, Math.min(Math.min(amount, target.chargeLimit()), capacity(stack) - energy));
 		if (added > 0) {
 			setEnergy(stack, energy + added);
 		}

@@ -5,15 +5,21 @@
       "feature": "machines"
     }
   ],
-  "type": "minecraft:crafting_shapeless",
+  "type": "jugcraft:tool_assembly",
   "category": "equipment",
-  "ingredients": [
-    "minecraft:wooden_pickaxe",
-    "minecraft:wooden_axe",
-    "minecraft:wooden_shovel"
+  "key": {
+    "A": "minecraft:wooden_axe",
+    "P": "minecraft:wooden_pickaxe",
+    "R": "minecraft:stick",
+    "S": "minecraft:wooden_shovel"
+  },
+  "pattern": [
+    "APS",
+    " R ",
+    " R "
   ],
   "result": {
-    "id": "jugcraft:wood_paxel",
-    "count": 1
+    "count": 1,
+    "id": "jugcraft:wood_paxel"
   }
 }

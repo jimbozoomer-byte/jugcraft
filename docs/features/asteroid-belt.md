@@ -34,6 +34,16 @@ A burrowbee brushes spores from a ripe clump, then digs them into a bare bed. It
 
 Six fans earn two molts at the quay. Combine two fans, one tether root and one grazer molt to make a Mica Fan Griddle. Eat the serving, set it on your own table, or trade two finished griddles for four molts.
 
+## Bring Grip Hares home
+
+Bring a brush and eight Tether Roots for your first trip. Look for a pair of Grip Hares beside the windlasses on the east side of the glasshouse. They climb ledges up to two blocks high and tuck their feet under them to rest. Brush an adult with a pale tuft for one Grip Down. The tuft grows back after five minutes of world time. Each glasshouse gets one pair. Leave the adults there so the next visitor can raise a kit too.
+
+Use six roots to make a **Grip Nest**. Put one Grip Down in the center of a crafting table and fill every remaining slot except the top two corners with roots. Feed one of the last two roots to each adult. Only the breeder can pack and release the kit. Wait until it settles on the ground, remove any lead and use the empty nest on it while it’s still young.
+
+Carry the **Grip Nest with Kit** in your inventory for the trip home. Growth pauses inside the nest. In your pen, crouch and use the nest on top of a solid block with clear space above it where you can build. The kit keeps its name, health and remaining growth time. You can reuse the empty nest for another trip.
+
+For eight **Gripfelt Ladders**, put Grip Down in all four corners and three Tether Roots across the middle row. Mount one on a wall or hang it under a solid block. Use another length on the ladder to lower it one block at a time into open air. You can extend a run up to 24 blocks below the rung you click. Climb down and click a lower rung to keep going. Crouch to place a length by hand.
+
 ## Bring a shipwright's patterns home
 
 Four molts buy the crab cutter pattern at the sorting table. To find the ice hauler pattern, take your Wayfarer across the gap to the stranded tender. Land on its deck, disembark and use paper on the original builder's plate by the wheelhouse. Keep the rubbing for your own builds.

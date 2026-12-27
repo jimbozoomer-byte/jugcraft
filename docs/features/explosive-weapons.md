@@ -32,7 +32,7 @@ Primary specialty and supported player role: combat
 
 ## Multiplayer and persistence
 - Server-authoritative: only the server spawns grenades and applies damage.
-- **PvP:** grenades hurt players only where the server allows players to hurt each other; the damage is the owner's, through vanilla's normal player-damage checks.
+- Player-thrown grenades can hurt the thrower and creatures. Other players are protected.
 - **Griefing:** none possible; blocks and decoration entities are never touched. Grenades are not saved in flight (projectiles save as vanilla snowballs do).
 - **Switch:** `explosives.enabled=false` in `config/jugcraft.properties` removes the guncotton, grenade and launcher recipes. Items already made still work.
 

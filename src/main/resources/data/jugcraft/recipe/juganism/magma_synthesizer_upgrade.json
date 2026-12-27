@@ -1,0 +1,30 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "uranium"
+    }
+  ],
+  "category": "misc",
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "UPU",
+    "HSH",
+    "A A"
+  ],
+  "key": {
+    "U": "#c:circuits/ultimate",
+    "P": "jugcraft:polonium_pellet",
+    "H": "jugcraft:superheating_element",
+    "S": "jugcraft:source_stabilizer_upgrade",
+    "A": "jugcraft:atomic_alloy"
+  },
+  "result": {
+    "id": "jugcraft:magma_synthesizer_upgrade",
+    "count": 1
+  }
+}

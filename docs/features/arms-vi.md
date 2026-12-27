@@ -82,7 +82,7 @@ The katana's art, used with the use key, as Arms V's arts are ([arms-v.md](arms-
 
 ## Connections
 - Existing input producer: bronze ingots (tin), steel ingots (the steel foundry), sticks, leather, iron nuggets, coal or charcoal, string, tripwire hooks and planks.
-- Existing output consumer: the player against mobs and, where PvP is on, players; arrows and fireworks from vanilla.
+- Existing output consumer: the player against mobs; arrows and fireworks from vanilla.
 - Recipes (shaped, `#` the metal's ingot):
 
   | Item | Pattern | Cost |

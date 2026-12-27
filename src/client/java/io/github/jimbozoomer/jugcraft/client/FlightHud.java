@@ -12,7 +12,7 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EquipmentSlot;
 
-/** Suit gauge and a last-exit bearing. Only shown on a flight or beyond the atmosphere. */
+/** Local berth guidance and, aboard or beyond the atmosphere, suit and exit instruments. */
 final class FlightHud {
     private static final int WHITE=0xfffff2d6,TEAL=0xff7be1db,AMBER=0xffffbb63,RED=0xffff8069,FAINT=0xffb1c2cf;
     private static final String[] POINTS={"S","SW","W","NW","N","NE","E","SE"};
@@ -20,6 +20,9 @@ final class FlightHud {
     private static FlightReading reading;
     private static java.lang.ref.WeakReference<ClientLevel> world=new java.lang.ref.WeakReference<>(null);
     private static long tick;
+    // The journal and shopping list follow this element in the same HUD extraction pass.
+    private static int guideTop = 27;
+    static int guideTop() { return guideTop; }
 
     static void register() {
         DustWeather.register();
@@ -42,19 +45,27 @@ final class FlightHud {
     private static String direction(double yaw) {
         return POINTS[Math.floorMod((int)Math.floor((yaw+22.5)/45),8)];
     }
-    private static void drawBearing(GuiGraphicsExtractor g,Minecraft mc,ChartBearing chart,float yaw,int w,int top){
+    private static void drawBearing(GuiGraphicsExtractor g,Minecraft mc,ChartBearing chart,float yaw,double feetY,int w,int top){
         // Fold the horizon onto a strip. The diamond sits between the two white
         // ticks when facing the pin. The written bearing also works without color.
-        boolean here=chart.metres()<=2;
-        String range=here ? "here" : direction(chart.yaw())+" "+chart.metres()+"m";
+        int rise=chart.riseFrom(feetY);
+        boolean aligned=chart.metres()<=(chart.deckY()==null ? 2 : 0);
+        String range=aligned ? (rise==0 ? "here" : "0m") : direction(chart.yaw())+" "+chart.metres()+"m";
         int right=w-mc.font.width(range);
-        String title=mc.font.plainSubstrByWidth(chart.name(),right-20);
+        String title=ScreenKit.fit(mc.font,chart.name(),right-20);
         g.text(mc.font,title,14,top,TEAL,false);
         g.text(mc.font,range,right,top,WHITE,false);
+        if(chart.deckY()!=null){
+            String climb=rise==0 ? "level" : rise>0 ? "up "+rise+"m" : "down "+(-rise)+"m";
+            String deck="Y "+chart.deckY()+"  "+climb;
+            int left=w-mc.font.width(deck);
+            g.text(mc.font,deck,left,top+10,rise==0 ? TEAL : AMBER,false);
+            w=left-8;
+        }
         int mid=(14+w)/2,y=top+13;
         g.fill(14,y,w,y+1,0xff506883);
         for(int i=-1;i<=1;i+=2)g.fill(mid+4*i,y-2,mid+4*i+1,y+3,WHITE);
-        double turn=here ? 0 : chart.turn(yaw);
+        double turn=aligned ? 0 : chart.turn(yaw);
         int x=mid+(int)Math.round((mid-18)*turn/180);
         int ink=Math.abs(turn)<=5 ? TEAL : AMBER;
         g.fill(x-1,y-1,x+2,y+2,ink);
@@ -62,12 +73,17 @@ final class FlightHud {
         g.fill(x-2,y,x+3,y+1,ink);
     }
     private static void draw(GuiGraphicsExtractor g,DeltaTracker dt) {
+        guideTop = 27;
         Minecraft mc=Minecraft.getInstance();
         var p=mc.player;
         if (!visible || p==null || mc.level==null || p.isSpectator() || mc.gui.screen()!=null) return;
         var ship=p.getVehicle() instanceof Lander lander ? lander : null;
         var port=Port.at(mc.level);
-        if (port==null || (ship==null && port==Port.HOME)) return;
+        if (port==null) return;
+        var observer=ship==null ? p : ship;
+        var chart=ChartBearing.local(port,p.getMainHandItem(),p.getOffhandItem(),observer.getX(),observer.getZ());
+        boolean bearingOnly=ship==null && port==Port.HOME;
+        if (bearingOnly && chart==null) return;
         long age=mc.level.getGameTime()-tick;
         var sample=world.get()==mc.level && age>=0 && age<50 ? reading : null;
         boolean room=sample!=null && sample.breathable();
@@ -79,7 +95,7 @@ final class FlightHud {
         String state=ship!=null ? "Cabin" : room ? "Room air" : p.isCreative() ? "Creative"
                 : !sealed ? "Suit open" : air==0 ? "No air" : "On suit";
         String supply=pack.is(Spaceflight.PACK) ? Suit.clock(air)+(Suit.capacity(pack)>Suit.CAPACITY ? " / 24:00" : "") : "No pack";
-        float yaw=ship==null ? p.getYRot() : ship.getYRot();
+        float yaw=observer.getYRot();
         String heading=direction(yaw)+" "+Math.floorMod(Math.round(yaw),360)+"°";
         String line=null;
         if (ship!=null) line="Y "+ship.getBlockY()+"    "+Math.round(Math.sqrt(ship.distanceToSqr(ship.xo,ship.yo,ship.zo))*20)+" m/s";
@@ -92,13 +108,15 @@ final class FlightHud {
         var forecast=DustWeather.forecast(mc.level);
         int w=Math.max(122,line==null ? 0 : mc.font.width(line)+16);
         if(forecast!=null)w=Math.max(w,mc.font.width(forecast)+16);
-        var chart=port==Port.MARS ? ChartBearing.held(p.getMainHandItem(),p.getOffhandItem(),p.getX(),p.getZ()) : null;
-        int chartTop=line==null ? 43 : 56;
+        int chartTop=bearingOnly ? 11 : line==null ? 43 : 56;
+        if(chart!=null && chart.deckY()!=null)w=Math.max(w,178);
         if(chart!=null)w=Math.max(w,Math.min(196,mc.font.width(chart.name()+" NW "+chart.metres()+"m")+24));
         int bottom=chartTop+(chart==null ? 0 : 22)+(forecast==null ? 0 : 13);
+        guideTop = bottom + 4;
         g.fill(6,6,6+w,bottom,0xc5101a2b);
-        g.fill(6,6,8,bottom,color);
-        if(chart!=null)drawBearing(g,mc,chart,yaw,w,chartTop);
+        g.fill(6,6,8,bottom,bearingOnly ? TEAL : color);
+        if(chart!=null)drawBearing(g,mc,chart,yaw,observer.getY(),w,chartTop);
+        if(bearingOnly)return;
         if(forecast!=null)g.text(mc.font,forecast,14,bottom-13,AMBER,false);
         g.text(mc.font,port.title,14,11,WHITE,false);
         g.text(mc.font,heading,w-mc.font.width(heading),11,FAINT,false);

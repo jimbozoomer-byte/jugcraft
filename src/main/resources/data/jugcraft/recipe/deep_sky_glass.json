@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    "BCB",
+    " B "
+  ],
+  "key": {
+    "B": "jugcraft:lagoon_star_glass",
+    "C": "jugcraft:dawn_drop"
+  },
+  "result": {
+    "id": "jugcraft:deep_sky_glass",
+    "count": 4
+  }
+}

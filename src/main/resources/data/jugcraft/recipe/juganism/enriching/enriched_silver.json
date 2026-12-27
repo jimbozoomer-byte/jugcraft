@@ -1,0 +1,19 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "silver"
+    }
+  ],
+  "type": "jugcraft:enriching",
+  "ingredient": "#c:dusts/silver",
+  "result": {
+    "id": "jugcraft:enriched_silver",
+    "count": 1
+  },
+  "time": 200
+}

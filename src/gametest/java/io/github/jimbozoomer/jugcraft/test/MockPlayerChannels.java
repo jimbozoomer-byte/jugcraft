@@ -146,6 +146,12 @@ public final class MockPlayerChannels implements ModInitializer {
 		}
 	}
 
+	/** Snapshot this tick's packets before the fixture drains them. */
+	public static java.util.List<Object> pendingPackets(ServerPlayer player) {
+		return channel(player) instanceof EmbeddedChannel embedded
+				? java.util.List.copyOf(embedded.outboundMessages()) : java.util.List.of();
+	}
+
 	private static Channel channel(ServerPlayer player) {
 		if (player.connection == null) {
 			return null;

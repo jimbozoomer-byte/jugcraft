@@ -34,11 +34,11 @@ public final class GuideKeyboardReview implements FabricClientGameTest {
         }).create()) {
             session.getConnection().waitForChunksRender();
             open(c);
-            press(c,"?");
+            node(c,"keys");
             key(c,KEY_RIGHT,0);
             shot(c,"shortcuts");
             key(c,KEY_BACKSPACE,0);
-            press(c,"Find items");
+            node(c,"items");
             key(c,KEY_F,MOD_CONTROL);
             c.runOnClient(mc->((EditBox)mc.gui.screen().getFocused()).setValue("tin"));
             c.waitTicks(3);
@@ -47,7 +47,13 @@ public final class GuideKeyboardReview implements FabricClientGameTest {
             key(c,KEY_END,0);
             key(c,KEY_F6,0);
             back(c);
-            c.runOnClient(mc->((EncyclopediaScreen)mc.gui.screen()).showTopic("route_technology",1));
+            chart(c,"start");
+            c.runOnClient(mc->{
+                var page=new EncyclopediaScreen(EncyclopediaScreen.Back.GAME);
+                page.returnTo(mc.gui.screen());
+                page.showTopic("route_technology",1);
+                mc.gui.setScreen(page);
+            });
             c.waitTicks(5);
             page(c,"route_technology",1);
             c.runOnClient(mc->((EncyclopediaScreen)mc.gui.screen()).showPage("discover"));
@@ -57,8 +63,9 @@ public final class GuideKeyboardReview implements FabricClientGameTest {
             shot(c,"history");
             key(c,KEY_RIGHT,MOD_ALT);
             page(c,"discover",0);
-            c.runOnClient(mc->((EncyclopediaScreen)mc.gui.screen()).showContents());
-            press(c,"Quests");press(c,"Stamps");
+            back(c);chart(c,"start");
+            node(c,"quests");chart(c,"quests_workshop");
+            key(c,KEY_RIGHT,0);key(c,KEY_RETURN,0);press(c,"Stamps");
             key(c,KEY_END,0);key(c,KEY_HOME,0);key(c,KEY_BACKSPACE,0);
             await(c,"Stamps");
         }

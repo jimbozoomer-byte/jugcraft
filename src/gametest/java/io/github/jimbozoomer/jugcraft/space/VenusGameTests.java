@@ -47,6 +47,56 @@ public final class VenusGameTests {
         h.succeed();
     }
 
+    @GameTest(maxTicks=140) public void onlyWorkingLandingLightsBoardTheFerry(GameTestHelper h){
+        var home=h.getLevel();
+        var venus=home.getServer().getLevel(Spaceflight.VENUS);
+        if(venus==null){h.succeed();return;}
+        var c=center(venus.getSeed(),new BlockPos(1490,65,-747));
+        for(int x:new int[]{-9,9})for(int z:new int[]{21,28}){
+            var post=c.offset(x,1,z);
+            h.assertTrue(venus.getBlockState(post).is(LAMP) && HarborPassage.publicLight(venus,post),
+                    "The four existing apron lights mark ferry stops");
+        }
+        var light=c.offset(9,1,28);
+        var broken=c.offset(-9,1,28);
+        var a=TestPlayers.survivor(h);
+        var b=TestPlayers.survivor(h);
+        var dock=h.absolutePos(BlockPos.ZERO).atY(183);
+        var old=home.getBlockState(dock.below());
+        home.setBlockAndUpdate(dock.below(),Spaceflight.PAD.defaultBlockState());
+        HarborPassage.sailed(a,dock);
+        a.teleportTo(venus,light.getX()-.5,light.getY(),light.getZ()+.5,java.util.Set.of(),0,0,true);
+        b.teleportTo(venus,broken.getX()+1.5,broken.getY(),broken.getZ()+.5,java.util.Set.of(),0,0,true);
+        a.hasChangedDimension();b.hasChangedDimension();
+        h.assertTrue(!HarborPassage.fromExit(a),"A first visitor has no personal exit");
+        var copy=light.north();
+        var previous=venus.getBlockState(copy);
+        venus.setBlockAndUpdate(copy,LAMP.defaultBlockState());
+        h.assertTrue(!HarborPassage.reserve(a,copy),"A nearby copy cannot board");
+        venus.setBlockAndUpdate(copy,previous);
+        // Clear new-player guide items so this is a real empty-hand use.
+        for(var p:java.util.List.of(a,b)){
+            p.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
+            p.setItemInHand(InteractionHand.OFF_HAND,ItemStack.EMPTY);
+            p.setShiftKeyDown(true);
+        }
+        ChoirGameTests.press(a,light);
+        ChoirGameTests.press(b,broken);
+        a.setShiftKeyDown(false);b.setShiftKeyDown(false);
+        venus.removeBlock(broken,false);
+        h.runAfterDelay(5,()->venus.setBlockAndUpdate(broken,LAMP.defaultBlockState()));
+        h.runAfterDelay(107,()->{
+            try{
+                h.assertTrue(a.level()==home && a.blockPosition().equals(dock),
+                        "Public ferry expected at "+dock+" but traveler was in "+a.level().dimension()+" at "+a.blockPosition());
+                h.assertTrue(b.level()==venus,"Replacing a broken beacon cannot revive a canceled booking");
+            }finally{
+                home.setBlockAndUpdate(dock.below(),old);
+            }
+            h.succeed();
+        });
+    }
+
     @GameTest public void gardenerCanKeepAndHarvestBothColors(GameTestHelper h){
         var w=h.getLevel();var at=h.absolutePos(new BlockPos(1,2,1));
         var first=TestPlayers.survivor(h);var second=TestPlayers.survivor(h);

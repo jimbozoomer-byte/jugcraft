@@ -1,0 +1,19 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "uranium"
+    }
+  ],
+  "type": "jugcraft:enriching",
+  "ingredient": "#c:ingots/uranium",
+  "result": {
+    "count": 2,
+    "id": "jugcraft:yellow_cake_uranium"
+  },
+  "time": 200
+}

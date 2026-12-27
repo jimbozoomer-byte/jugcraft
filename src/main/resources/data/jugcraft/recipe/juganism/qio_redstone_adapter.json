@@ -1,0 +1,26 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": "#c:circuits/ultimate",
+    "I": "minecraft:ender_pearl",
+    "R": "minecraft:redstone",
+    "T": "jugcraft:teleportation_core",
+    "W": "minecraft:redstone_torch"
+  },
+  "pattern": [
+    "IWI",
+    "CRC",
+    "ITI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:qio_redstone_adapter"
+  }
+}

@@ -26,7 +26,7 @@ public final class Station {
     static void register() {
         StationFittings.register();
         EnergyStorage.SIDED.registerForBlockEntity((unit,side)->unit.power,UNIT);
-        FluidStorage.SIDED.registerForBlockEntity((unit,side)->unit.water,UNIT);
+        FluidStorage.SIDED.registerForBlockEntity((unit,side)->unit.inputs,UNIT);
     }
     private Station() {}
 }

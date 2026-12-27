@@ -1,0 +1,16 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:juganism_recycling",
+  "ingredient": "jugcraft:substrate",
+  "result": {
+    "id": "jugcraft:scrap",
+    "count": 1
+  },
+  "time": 200,
+  "chance": 0.43
+}

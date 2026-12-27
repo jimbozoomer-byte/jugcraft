@@ -27,6 +27,8 @@ public final class FragileFluidShard extends Item {
     }
     private static ItemStack filled(ItemStack stack,FluidVariant fluid,long amount){
         var result=stack.copyWithCount(1);
+        // A recipe yields a pair of empty shells. Sealed or partly drained shells stay individual.
+        result.set(DataComponents.MAX_STACK_SIZE, 1);
         result.set(JugcraftFluids.STORED_FLUID,new StoredFluid(fluid,amount));
         result.set(DataComponents.CUSTOM_MODEL_DATA,new CustomModelData(List.of(1F),List.of(),List.of(),List.of()));
         return result;

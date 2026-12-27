@@ -276,7 +276,9 @@ public final class Radiation {
 	public static int hazmatPieces(Player player) {
 		int n = 0;
 		for (EquipmentSlot slot : new EquipmentSlot[] {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
-			if (player.getItemBySlot(slot).getItem() instanceof HazmatItem) {
+			var piece = player.getItemBySlot(slot);
+			if (piece.getItem() instanceof HazmatItem
+					|| io.github.jimbozoomer.jugcraft.juganism.MekaEquipment.Upgrade.SHIELDING.count(piece) > 0) {
 				n++;
 			}
 		}

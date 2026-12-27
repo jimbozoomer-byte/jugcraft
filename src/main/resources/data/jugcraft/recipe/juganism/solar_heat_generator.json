@@ -1,0 +1,64 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "silver"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "salt"
+    }
+  ],
+  "type": "jugcraft:energy_cube",
+  "category": "misc",
+  "pattern": [
+    "RPR",
+    "PHP",
+    "RPR"
+  ],
+  "key": {
+    "R": "jugcraft:reflector",
+    "P": "jugcraft:advanced_solar_generator",
+    "H": "jugcraft:large_heat_generator"
+  },
+  "result": {
+    "id": "jugcraft:solar_heat_generator",
+    "count": 1,
+    "components": {
+      "minecraft:container": [
+        {
+          "slot": 0,
+          "item": {
+            "id": "jugcraft:reflector",
+            "count": 1
+          }
+        },
+        {
+          "slot": 1,
+          "item": {
+            "id": "jugcraft:reflector",
+            "count": 1
+          }
+        },
+        {
+          "slot": 2,
+          "item": {
+            "id": "jugcraft:reflector",
+            "count": 1
+          }
+        },
+        {
+          "slot": 3,
+          "item": {
+            "id": "jugcraft:reflector",
+            "count": 1
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1062 @@
+{
+  "variants": {
+    "part=0": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=1": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=2": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=3": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=4": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=5": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=6": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=7": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=8": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=9": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=10": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=11": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=12": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=13": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=14": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=15": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=16": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=17": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=18": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=19": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=20": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=21": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=22": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=23": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=24": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=25": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=26": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=27": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=28": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=29": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=30": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=31": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=32": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=33": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=34": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=35": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=36": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=37": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=38": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=39": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=40": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=41": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=42": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=43": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=44": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=45": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=46": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=47": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=48": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=49": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=50": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=51": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=53": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=54": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=55": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=56": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=57": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=58": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=59": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=60": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=61": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=62": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=63": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=64": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=65": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=66": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=67": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=68": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=69": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=70": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=71": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=72": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=73": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=74": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=75": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=76": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=77": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=78": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=79": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=80": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=81": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=82": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=83": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=84": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=85": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=86": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=87": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=88": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=89": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=90": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=91": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=92": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=93": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=94": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=95": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=96": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=97": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=98": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=99": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=100": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=101": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=102": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=103": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=104": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=105": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=106": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=107": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=108": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=109": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=110": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=111": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=112": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=113": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=114": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=115": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=116": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=117": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=118": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=119": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=120": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=121": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=122": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=123": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=124": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=125": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=126": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=127": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=128": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=129": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=130": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=131": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=132": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=133": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=134": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=135": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=136": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=137": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=138": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=139": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=140": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=141": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=142": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=143": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=144": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=145": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=146": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=147": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=148": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=149": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=150": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=151": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=152": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=153": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=154": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=155": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=156": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=157": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=158": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=159": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=160": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=161": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=162": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=163": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=164": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=165": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=166": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=167": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=168": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=169": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=170": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=171": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=172": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=173": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=174": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=175": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=176": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=177": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=178": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=179": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=180": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=181": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=182": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=183": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=184": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=185": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=186": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=187": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=188": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=189": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=190": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=191": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=192": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=193": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=194": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=195": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=196": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=197": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=198": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=199": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=200": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=201": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=202": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=203": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=204": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=205": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=206": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=207": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=208": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=209": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=210": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=211": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=212": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=213": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=214": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=215": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=216": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=217": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=218": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=219": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=220": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=221": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=222": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=223": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=224": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=225": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=226": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=227": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=228": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=229": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=230": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=231": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=232": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=233": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=234": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=235": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=236": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=237": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=238": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=239": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=240": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=241": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=242": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=243": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=244": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=245": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=246": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=247": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=248": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=249": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=250": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=251": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=252": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=253": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=254": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=255": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=256": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=257": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=258": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=259": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=260": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=261": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=262": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=263": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=264": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=265": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=266": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=267": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=268": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=269": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=270": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=271": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=272": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=273": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=274": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=275": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=276": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=277": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=278": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=279": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=280": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=281": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=282": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=283": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=284": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=285": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=286": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=287": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=288": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=289": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=290": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=291": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=292": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=293": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=294": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=295": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=296": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=297": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=298": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=299": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=300": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=301": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=302": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=303": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=304": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=305": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=306": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=307": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=308": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=309": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=310": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=311": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=312": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=313": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=314": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=315": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=316": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=317": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=318": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=319": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=320": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=321": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=322": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=323": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=324": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=325": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=326": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=327": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=328": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=329": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=330": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=331": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=332": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=333": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=334": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=335": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=336": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=337": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=338": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=339": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=340": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=341": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "part=342": {
+      "model": "jugcraft:block/solar_heat_generator"
+    },
+    "facing=north,part=52,lit=true": {
+      "model": "jugcraft:block/solar_heat_generator_console_active",
+      "y": 0
+    },
+    "facing=east,part=52,lit=true": {
+      "model": "jugcraft:block/solar_heat_generator_console_active",
+      "y": 90
+    },
+    "facing=south,part=52,lit=true": {
+      "model": "jugcraft:block/solar_heat_generator_console_active",
+      "y": 180
+    },
+    "facing=west,part=52,lit=true": {
+      "model": "jugcraft:block/solar_heat_generator_console_active",
+      "y": 270
+    },
+    "facing=north,part=52,lit=false": {
+      "model": "jugcraft:block/solar_heat_generator_console",
+      "y": 0
+    },
+    "facing=east,part=52,lit=false": {
+      "model": "jugcraft:block/solar_heat_generator_console",
+      "y": 90
+    },
+    "facing=south,part=52,lit=false": {
+      "model": "jugcraft:block/solar_heat_generator_console",
+      "y": 180
+    },
+    "facing=west,part=52,lit=false": {
+      "model": "jugcraft:block/solar_heat_generator_console",
+      "y": 270
+    }
+  }
+}

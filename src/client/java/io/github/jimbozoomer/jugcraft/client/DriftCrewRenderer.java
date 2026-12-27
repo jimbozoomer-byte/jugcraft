@@ -17,6 +17,7 @@ final class DriftCrewRenderer<T extends Mob> extends MobRenderer<T,DriftCrewRend
     private final boolean captain;
     private static Identifier skin(String name){return Jugcraft.id("textures/entity/"+name+".png");}
     static void register(){
+        EntityRendererRegistry.register(DriftCrew.HARE,GripHareRenderer::new);
         EntityRendererRegistry.register(DriftCrew.BEE,BurrowbeeRenderer::new);
         EntityRendererRegistry.register(DriftCrew.GRAZER,c->new DriftCrewRenderer<>(c,false));
         EntityRendererRegistry.register(DriftCrew.SALVAGER,c->new DriftCrewRenderer<>(c,true));

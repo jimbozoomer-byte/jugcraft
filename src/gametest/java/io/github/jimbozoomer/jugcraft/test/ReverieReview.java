@@ -1,5 +1,7 @@
 package io.github.jimbozoomer.jugcraft.test;
 
+import io.github.jimbozoomer.jugcraft.client.GuideAtlas;
+
 import io.github.jimbozoomer.jugcraft.agriculture.FacingDecorationBlock;
 import io.github.jimbozoomer.jugcraft.pharmacology.*;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
@@ -150,6 +152,12 @@ public final class ReverieReview implements FabricClientGameTest {
         w.getServer().runCommand("tp @p 0.5 101 -4 180 -80");
         c.waitTicks(10);
         c.runOnClient(mc->mc.gameMode.useItem(mc.player,InteractionHand.MAIN_HAND));
+        c.waitForScreen(GuideAtlas.class);
+        c.runOnClient(mc->{
+            var map=(GuideAtlas)mc.gui.screen();
+            if (!map.currentTree().equals("reverie") || !map.activate("study_0"))
+                throw new AssertionError("Held Dream Folio should open the player's study tree");
+        });
         c.waitForScreen(io.github.jimbozoomer.jugcraft.client.ReverieBook.class);
         for (String tab:new String[]{"Choir","Sky atlas","Weaves"}) {
             c.runOnClient(mc->{
@@ -163,6 +171,8 @@ public final class ReverieReview implements FabricClientGameTest {
             c.waitTicks(2);
             c.takeScreenshot("folio_"+tab.replace(' ','_'));
         }
+        c.runOnClient(mc->mc.gui.screen().onClose());
+        c.waitForScreen(GuideAtlas.class);
         c.runOnClient(mc->mc.gui.screen().onClose());
     }
 

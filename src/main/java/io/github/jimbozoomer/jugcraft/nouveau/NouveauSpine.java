@@ -37,7 +37,11 @@ public final class NouveauSpine extends Entity implements GeoEntity {
         var targets=level.getEntitiesOfClass(LivingEntity.class,new AABB(position(),stop).inflate(.3),e->e!=source&&e.isAlive()&&!(e instanceof NouveauBeast));
         targets.sort(java.util.Comparator.comparingDouble(e->e.distanceToSqr(position())));
         for(var target:targets){if(target.getBoundingBox().inflate(.15).clip(position(),stop).isEmpty()&&!target.getBoundingBox().inflate(.15).contains(position()))continue;
-            var cause=Cause.of(shooter,Cause.Origin.CREATURE,"jugcraft:nouveau_wilden_spine",ConcordanceEffects.nextSerial());ConcordanceEffects.apply(new ConcordanceEffects.Context(level,cause,source,new Ledger(new Ledger.Limits(1,4,0)),"spine",position()),EffectSpec.of(EffectKind.DAMAGE,Intent.HARMFUL,damage,0),target);discard();return;
+            var cause=Cause.of(shooter,Cause.Origin.CREATURE,"jugcraft:nouveau_wilden_spine",ConcordanceEffects.nextSerial());
+            var result=ConcordanceEffects.apply(new ConcordanceEffects.Context(level,cause,source,new Ledger(new Ledger.Limits(1,4,0)),"spine",position()),
+                    EffectSpec.of(EffectKind.DAMAGE,Intent.HARMFUL,damage,0),target);
+            if (result.applied() && source instanceof NouveauBeast beast) beast.recoverFromSpine(target);
+            discard();return;
         }
         if(block.getType()==HitResult.Type.BLOCK){discard();return;}setPos(next);
     }

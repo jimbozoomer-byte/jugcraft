@@ -64,6 +64,39 @@ public final class DeathOfficeGameTests {
         h.succeed();
     }
 
+    @GameTest public void officeAccountsForEmptyArmorSlotsBeforeCharging(GameTestHelper h) {
+        var p = player(h);
+        var server = h.getLevel().getServer();
+        var grave = bury(p, p.blockPosition().east(), new ItemStack(Items.DIAMOND_BOOTS), new ItemStack(Items.IRON_HELMET));
+        var equipped = new GraveStore.Grave(grave.id(), grave.owner(), grave.location(), grave.items(), true,
+                Map.of(EquipmentSlot.FEET, 0, EquipmentSlot.HEAD, 1));
+        var store = GraveStore.get(server);
+        store.put(equipped);
+        var quote = GraveClaims.Quote.of(equipped);
+        Jugs.add(server, p.getUUID(), quote.fee());
+        for (int i = 0; i < 36; i++) p.getInventory().setItem(i, new ItemStack(Items.STONE,64));
+        p.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.LEATHER_HELMET));
+        h.assertTrue(GraveClaims.missingSlots(p, equipped) == 1 && GraveClaims.purchase(p, quote).count() == 0
+                && Jugs.balance(server, p.getUUID()) == quote.fee() && p.getItemBySlot(EquipmentSlot.FEET).isEmpty(),
+                "Full inventory and replacement block the entire purchase, including the boots");
+        p.getInventory().setItem(7, ItemStack.EMPTY);
+        h.assertTrue(GraveClaims.missingSlots(p, equipped) == 0 && GraveClaims.purchase(p, quote).count() == 2,
+                "One inventory slot and one worn slot are an exact fit");
+        h.assertTrue(p.getItemBySlot(EquipmentSlot.FEET).is(Items.DIAMOND_BOOTS)
+                && p.getItemBySlot(EquipmentSlot.HEAD).is(Items.LEATHER_HELMET)
+                && p.getInventory().getItem(7).is(Items.IRON_HELMET)
+                && Jugs.balance(server, p.getUUID()) == 0 && store.get(grave.id()) == null
+                && GraveClaims.purchase(p, quote).count() == 0, "One payment, one pair of boots, existing helmet retained");
+        var next = bury(p, p.blockPosition().south(), new ItemStack(Items.DIAMOND_LEGGINGS));
+        var legs = new GraveStore.Grave(next.id(), next.owner(), next.location(), next.items(), true,
+                Map.of(EquipmentSlot.LEGS, 0));
+        store.put(legs);
+        Jugs.add(server, p.getUUID(), GraveClaims.fee(legs));
+        h.assertTrue(GraveClaims.purchase(p, GraveClaims.Quote.of(legs)).count() == 1
+                && p.getItemBySlot(EquipmentSlot.LEGS).is(Items.DIAMOND_LEGGINGS), "No pack space needed for worn gear alone");
+        h.succeed();
+    }
+
     @GameTest public void insufficientCashAndExactSpace(GameTestHelper h) {
         var p=player(h);
         var server=h.getLevel().getServer();

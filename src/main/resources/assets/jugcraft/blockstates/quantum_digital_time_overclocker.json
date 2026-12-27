@@ -1,0 +1,87 @@
+{
+  "variants": {
+    "part=1": {
+      "model": "minecraft:block/air"
+    },
+    "part=2": {
+      "model": "minecraft:block/air"
+    },
+    "part=3": {
+      "model": "minecraft:block/air"
+    },
+    "part=4": {
+      "model": "minecraft:block/air"
+    },
+    "part=5": {
+      "model": "minecraft:block/air"
+    },
+    "part=6": {
+      "model": "minecraft:block/air"
+    },
+    "part=7": {
+      "model": "minecraft:block/air"
+    },
+    "part=8": {
+      "model": "minecraft:block/air"
+    },
+    "part=9": {
+      "model": "minecraft:block/air"
+    },
+    "part=10": {
+      "model": "minecraft:block/air"
+    },
+    "part=11": {
+      "model": "minecraft:block/air"
+    },
+    "part=12": {
+      "model": "minecraft:block/air"
+    },
+    "part=13": {
+      "model": "minecraft:block/air"
+    },
+    "part=14": {
+      "model": "minecraft:block/air"
+    },
+    "part=15": {
+      "model": "minecraft:block/air"
+    },
+    "part=16": {
+      "model": "minecraft:block/air"
+    },
+    "part=17": {
+      "model": "minecraft:block/air"
+    },
+    "facing=north,lit=false,part=0": {
+      "model": "jugcraft:block/quantum_digital_time_overclocker",
+      "y": 0
+    },
+    "facing=east,lit=false,part=0": {
+      "model": "jugcraft:block/quantum_digital_time_overclocker",
+      "y": 90
+    },
+    "facing=south,lit=false,part=0": {
+      "model": "jugcraft:block/quantum_digital_time_overclocker",
+      "y": 180
+    },
+    "facing=west,lit=false,part=0": {
+      "model": "jugcraft:block/quantum_digital_time_overclocker",
+      "y": 270
+    },
+    "facing=north,lit=true,part=0": {
+      "model": "jugcraft:block/quantum_digital_time_overclocker_active",
+      "y": 0
+    },
+    "facing=east,lit=true,part=0": {
+      "model": "jugcraft:block/quantum_digital_time_overclocker_active",
+      "y": 90
+    },
+    "facing=south,lit=true,part=0": {
+      "model": "jugcraft:block/quantum_digital_time_overclocker_active",
+      "y": 180
+    },
+    "facing=west,lit=true,part=0": {
+      "model": "jugcraft:block/quantum_digital_time_overclocker_active",
+      "y": 270
+    }
+  }
+}

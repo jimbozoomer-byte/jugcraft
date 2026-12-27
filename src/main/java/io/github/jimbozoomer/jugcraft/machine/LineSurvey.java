@@ -5,6 +5,10 @@ import io.github.jimbozoomer.jugcraft.energy.*;
 import io.github.jimbozoomer.jugcraft.finance.ClaimTransfers;
 import io.github.jimbozoomer.jugcraft.fluid.*;
 import io.github.jimbozoomer.jugcraft.jimtafacts.industry.IndustrialHeat;
+import io.github.jimbozoomer.jugcraft.juganism.EnergyCubeEntity;
+import io.github.jimbozoomer.jugcraft.juganism.Juganism;
+import io.github.jimbozoomer.jugcraft.juganism.SolarGeneratorEntity;
+import io.github.jimbozoomer.jugcraft.juganism.WorkshopEntity;
 import io.github.jimbozoomer.jugcraft.kinetic.*;
 import io.github.jimbozoomer.jugcraft.jimtafacts.industry.WorkshopEngines;
 import io.github.jimbozoomer.jugcraft.machine.LineMeter.*;
@@ -36,6 +40,7 @@ public final class LineSurvey {
         if (b instanceof FlywheelBlock || b instanceof SteamEngineBlock || b instanceof HandCrankBlock) return true;
         if (ItemWalk.supports(b) || b instanceof MachineBlock || b instanceof CableBlock || b instanceof FluidPipeBlock || b instanceof ShaftBlock || b instanceof GearboxBlock) return true;
         var node=l.getBlockEntity(p);
+        if (node instanceof WorkshopEntity || node instanceof EnergyCubeEntity || node instanceof SolarGeneratorEntity) return true;
         return node instanceof io.github.jimbozoomer.jugcraft.workshop.BatchPressEntity || Conversion.of(node)!=null || node instanceof IndustrialHeat.Node || node instanceof ElectricPumpBlockEntity || node instanceof FluidTankBlockEntity;
     }
     private static BlockPos origin(Level l,BlockPos p) {
@@ -57,6 +62,7 @@ public final class LineSurvey {
         if (!master.equals(p) && (!access(viewer,master) || !ClaimTransfers.allowed(l,p,master))) return false;
         var node=controller(l,p);
         if(node instanceof WorkshopEngines.Node e)return e.permitted(viewer);
+        if(node instanceof WorkshopEntity shop)return shop.canOpen(viewer);
         return !(node instanceof MachineBlockEntity m && m.companionLocked());
     }
     public static Sample read(ServerPlayer viewer,BlockPos p,Direction side,int menu) {
@@ -110,7 +116,29 @@ public final class LineSurvey {
             power(m.energy());
             tanks(m.tanks());
         } else if (node instanceof MachineBlockEntity m) machine(m);
-        else if (node instanceof IndustrialHeat.Node m) heat(viewer,p,m);
+        else if (node instanceof WorkshopEntity shop) {
+            power(shop.energy());
+            var station=shop.workshop.station;
+            String advice=switch(shop.status()) {
+                case DISABLED -> "Machines are disabled on this server.";
+                case PAUSED, NEED_PULSE -> "Check the redstone mode and signal.";
+                case NO_POWER -> "Check the cube output direction and the power switch on the receiving face.";
+                case OUTPUT_FULL, FULL -> "Make room for the output or connect a receiver with space.";
+                case NEED_CHARGE, WRONG_FEED -> "Check the secondary ingredient and the feed side for this recipe.";
+                case RUNNING -> "Watch stored charge and the output. Open the machine for progress on each lane.";
+                default -> station==Juganism.Station.SMELTER ? "Try one raw iron in the input. A base smelt needs 10,000 JE."
+                        : "Check the recipe, quantities and the input face.";
+            };
+            advise(word(shop.status().name()),advice);
+        } else if (node instanceof EnergyCubeEntity cube) {
+            power(cube.energy());
+            String front=s.getValue(DirectionalBlock.FACING).getName();
+            advise("Output "+front,"The other faces take charge. Sneak and use an empty hand on the desired output face.");
+        } else if (node instanceof SolarGeneratorEntity generator) {
+            power(generator.energy());
+            advise("Generator output",s.is(Juganism.solar) ? "Keep the sky above clear. Expect 50 JE/t in clear daylight or 25 in rain."
+                    : "Check exposure and connect a receiver to the generator base.");
+        } else if (node instanceof IndustrialHeat.Node m) heat(viewer,p,m);
         else if(node instanceof ElectricMotorBlockEntity m) {
             power(m.energy());
             String front=word(s.getValue(ElectricMotorBlock.FACING).name());
@@ -354,6 +382,20 @@ public final class LineSurvey {
                 var store=m.fluidFor(d);
                 v.channel(LIQUID,store.supportsInsertion(),store.supportsExtraction());
             }
+        } else if (node instanceof WorkshopEntity shop) {
+            // Use the live sided lookup so a disabled JE face stays closed on the instrument.
+            if (shop.getLevel()!=null) v.energy(EnergyStorage.SIDED.find(shop.getLevel(),shop.getBlockPos(),d));
+            int[] slots=shop.getSlotsForFace(d);
+            if (slots.length>0) {
+                // Each role exposes only inputs or only outputs. No inventory read is needed.
+                boolean output=shop.canTakeItemThroughFace(slots[0],net.minecraft.world.item.ItemStack.EMPTY,d);
+                v.channel(ITEMS,!output,output);
+            }
+        } else if (node instanceof EnergyCubeEntity) {
+            boolean output=d==s.getValue(DirectionalBlock.FACING);
+            v.channel(JE,!output,output);
+        } else if (node instanceof SolarGeneratorEntity generator) {
+            v.energy(generator.energy());
         } else if(node instanceof ElectricMotorBlockEntity m) {
             v.energy(m.energy());
             v.channel(SHAFT,false,d==s.getValue(ElectricMotorBlock.FACING));

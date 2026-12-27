@@ -1,5 +1,6 @@
 package io.github.jimbozoomer.jugcraft.test;
 
+import io.github.jimbozoomer.jugcraft.guide.ContentFamily;
 import io.github.jimbozoomer.jugcraft.Jugcraft;
 import io.github.jimbozoomer.jugcraft.agriculture.HalloweenSeason;
 import io.github.jimbozoomer.jugcraft.agriculture.TrickOrTreat;
@@ -328,12 +329,44 @@ public class EncyclopediaGameTests {
 	}
 
 	/** A newcomer: only Discover; finding something that glows is next, the wand can be made now, the rest waits; nothing unmet is named. */
+    @GameTest(maxTicks = 20)
+    public void searchCategoriesCoverTheRegistry(GameTestHelper h) {
+        var counts = new java.util.EnumMap<ContentFamily, Integer>(ContentFamily.class);
+        var audit = Boolean.getBoolean("jugcraft.familyAudit") ? new java.util.TreeMap<String, List<String>>() : null;
+        var items = net.minecraft.core.registries.BuiltInRegistries.ITEM;
+        var fluids = net.minecraft.core.registries.BuiltInRegistries.FLUID;
+        for (var item : items) {
+            var id = items.getKey(item);
+            if (!id.getNamespace().equals("jugcraft")) continue;
+            var family = ContentFamily.of(item);
+            h.assertTrue(family != null, "Missing category " + id);
+            if (id.getPath().startsWith("aircraft_")) h.assertTrue(family == ContentFamily.AIRCRAFT, "Aeronautic " + id);
+            counts.merge(family, 1, Integer::sum);
+            if (audit != null) audit.put(id.getPath(), family.aliases());
+        }
+        for (var fluid : fluids) {
+            var id = fluids.getKey(fluid);
+            if (id.getNamespace().equals("jugcraft")) h.assertTrue(ContentFamily.of(fluid) != null, "Missing category " + id);
+        }
+        h.assertTrue(ContentFamily.of(Items.DIAMOND) == null && counts.containsKey(ContentFamily.JUGANISM),
+                "Do not relabel other mods or vanilla items");
+        io.github.jimbozoomer.jugcraft.Jugcraft.LOGGER.info("Indexed Jugcraft items by family {}", counts);
+        if (audit != null) {
+            try {
+                java.nio.file.Files.writeString(java.nio.file.Path.of("jugcraft-families.json"), new com.google.gson.Gson().toJson(audit));
+            } catch (java.io.IOException failure) {
+                throw new java.io.UncheckedIOException(failure);
+            }
+        }
+        h.succeed();
+    }
+
 	@GameTest(maxTicks = 20)
 	public void aNewcomerSeesOnlyTheFirstSteps(GameTestHelper helper) {
 		ServerPlayer player = player(helper);
 		EncyclopediaPayload payload = build(player);
 		helper.assertValueEqual(payload.pages().stream().map(EncyclopediaPayload.Page::id).toList(),
-				List.of("technology_start", "magic_start", "alchemy_start", "mentors", "night_garden", "discover", "nouveau", "botanical", "botanical_flowers", "menagerie", "woodland", "household", "habitats", "beasts", "caverns", "jimta_network", "jimta_guides", "route_technology", "route_magic"),
+				List.of("technology_start", "magic_start", "alchemy_start", "mentors", "night_garden", "find_content", "discover", "nouveau", "botanical", "botanical_flowers", "menagerie", "woodland", "household", "habitats", "beasts", "caverns", "jimta_network", "jimta_guides", "route_technology", "route_magic"),
 				"a newcomer's first steps, ungated owner-collection references and both route maps");
 		Map<String, EncyclopediaPayload.Row> steps = steps(payload);
 		helper.assertValueEqual(List.copyOf(steps.keySet()), expectedSteps(), "the route's steps, in order");
@@ -937,9 +970,20 @@ public class EncyclopediaGameTests {
 		List<EncyclopediaPayload.Row> recipes = page.rows().stream().filter(row -> row.kindOf() == EncyclopediaPayload.Kind.EDGE
 				&& (row.edgeOf() == EncyclopediaPayload.EdgeKind.REQUIRED || row.edgeOf() == EncyclopediaPayload.EdgeKind.OPTIONAL_BOSS)).toList();
 		List<Identifier> drawn = recipes.stream().flatMap(row -> row.grid().stream()).map(EncyclopediaPayload.Grid::recipe).toList();
-		helper.assertTrue(recipes.size() == wanted.size() && wanted.size() > PageWriter.MAX_GRIDS
-				&& drawn.equals(wanted.subList(0, PageWriter.MAX_GRIDS)), "every recipe named, in order, the first " + PageWriter.MAX_GRIDS
+		helper.assertTrue(recipes.size() == wanted.size() && !wanted.isEmpty()
+				&& drawn.equals(wanted.subList(0, Math.min(wanted.size(), PageWriter.MAX_GRIDS))), "every recipe named, in order, the first " + PageWriter.MAX_GRIDS
 				+ " drawn as grids: " + drawn + " of " + wanted);
+        // The keeper list can fit below the cap. Exercise the overflow route independently of its size.
+        PageWriter overflow = PageWriter.of(player);
+        for (int i = 0; i <= PageWriter.MAX_GRIDS; i++) {
+            overflow.recipe(EncyclopediaPayload.EdgeKind.REQUIRED, wanted.getFirst(),
+                    net.minecraft.network.chat.Component.literal("Keeper " + i));
+        }
+        helper.assertTrue(overflow.rows().size() == PageWriter.MAX_GRIDS + 1
+                && overflow.rows().get(PageWriter.MAX_GRIDS - 1).grid().isPresent()
+                && overflow.rows().getLast().grid().isEmpty()
+                && overflow.rows().getLast().icons().equals(PageWriter.items(alone.get(wanted.getFirst()))),
+                "First recipe past the grid limit falls back to its result and ingredients");
 		for (int i = PageWriter.MAX_GRIDS; i < wanted.size(); i++) {
 			EncyclopediaPayload.Grid grid = alone.get(wanted.get(i));
 			helper.assertTrue(grid != null && recipes.get(i).grid().isEmpty() && recipes.get(i).icons().equals(PageWriter.items(grid))

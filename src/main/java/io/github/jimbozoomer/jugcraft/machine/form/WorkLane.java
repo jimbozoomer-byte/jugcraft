@@ -46,9 +46,13 @@ public final class WorkLane {
 			Codec.INT.optionalFieldOf("progress", 0).forGetter(WorkLane::progress),
 			Codec.intRange(0, 65_535).optionalFieldOf("energy_per_tick", 0).forGetter(WorkLane::energyPerTick),
 			Codec.BOOL.optionalFieldOf("drain_water", false).forGetter(WorkLane::drainWater),
-			Codec.intRange(0, 65_535).optionalFieldOf("emissions", 0).forGetter(WorkLane::emissions)
-	).apply(i, (recipe, inputs, fluids, itemResults, fluidResults, duration, tool, cold, progress, energy, drain, emissions) ->
-			new WorkLane(recipe.orElse(null), inputs, fluids, itemResults, fluidResults, duration, tool, cold, progress, energy, drain, emissions)));
+			Codec.intRange(0, 65_535).optionalFieldOf("emissions", 0).forGetter(WorkLane::emissions),
+			Codec.INT.optionalFieldOf("progress_ticks", 0).forGetter(lane -> lane.progressTicks)
+	).apply(i, (recipe, inputs, fluids, itemResults, fluidResults, duration, tool, cold, progress, energy, drain, emissions, ticks) -> {
+		WorkLane lane = new WorkLane(recipe.orElse(null), inputs, fluids, itemResults, fluidResults, duration, tool, cold, progress, energy, drain, emissions);
+		lane.progressTicks = ticks;
+		return lane;
+	}));
 
 	private final @Nullable Identifier recipe;
 	private final List<ItemPart> inputs;
@@ -59,6 +63,17 @@ public final class WorkLane {
 	private final int tool;
 	private final boolean cold;
 	private int progress;
+	private int progressTicks;
+
+	/** Keep the paid fraction when the speed changes. Old saves retain their existing tick count. */
+	boolean rescaleProgress(int required) {
+		if (progressTicks == required) return false;
+		if (progressTicks > 0) {
+			progress = (int) (Math.min(progress, progressTicks) * (long) required / progressTicks);
+		}
+		progressTicks = required;
+		return true;
+	}
 	private final int energyPerTick;
 	private final boolean drainWater;
 	private final int emissions;

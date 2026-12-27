@@ -63,7 +63,7 @@ HANDBOOK = {
   'The upper rear right collar gives raw gas; the lower rear left gives digestate. Both must have room. Two independent lanes, 8000 mB tanks, 400 ticks per lane at 29 JE/t before upgrades. Feedstock is consumed once and saved work survives a reload. Finished products are not vented.'],
  'biogas_cleaner':[
   'Two wide, three deep and three tall. The sealed wash tower and demister clean biogas without splitting its 60/40 composition. Raw gas enters upper rear right; wash water enters lower rear left. Cleaned gas leaves upper front right; dirty wash leaves lower front right. Power enters front left.',
-  '1000 mB raw biogas + 250 mB water -> 1000 mB cleaned biogas + 250 mB wash digestate, 100 ticks at 24 JE/t. Route that wash to the Digestate Separator with the digester residue. No disposable filter is needed. Full product tanks stop processing without wasting inputs.'],
+  '1000 mB raw biogas + 250 mB water -> 1000 mB cleaned biogas + 250 mB wash digestate, 100 ticks at 24 JE/t. Route that wash to the Filter Press with the digester residue. No disposable filter is needed. Full product tanks stop processing without wasting inputs.'],
  'digestate_separator':[
   'Two wide, three deep and three tall. A closed screw press with guarded drive and collection drawer. Feed digestate at the rear left; recovered water leaves the rear right; fiber leaves the lower front right drawer. Power enters the front left.',
   '1000 mB digestate -> 750 mB reusable water + one Digestate Fiber in 100 ticks at 16 JE/t. Eight fibers craft one existing Fertilizer, usable in the farming and hydroponics systems. Fertilizer and recovered water are never accepted as biomass feed, and water alone cannot produce fuel.'],

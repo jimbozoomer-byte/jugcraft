@@ -1,0 +1,23 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "csc",
+    "oao"
+  ],
+  "key": {
+    "o": "#c:ingots/refined_obsidian",
+    "s": "#c:ingots/steel",
+    "a": "jugcraft:atomic_alloy",
+    "c": "#c:circuits/ultimate"
+  },
+  "result": {
+    "id": "jugcraft:bow_riser",
+    "count": 1
+  }
+}

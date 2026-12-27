@@ -3,6 +3,7 @@ package io.github.jimbozoomer.jugcraft.gear;
 import com.mojang.serialization.Codec;
 import io.github.jimbozoomer.jugcraft.Jugcraft;
 import io.github.jimbozoomer.jugcraft.tools.Chargeable;
+import io.github.jimbozoomer.jugcraft.juganism.WorkshopGear;
 import io.github.jimbozoomer.jugcraft.tools.JugcraftTools;
 import io.github.jimbozoomer.jugcraft.weapons.DescribedItem;
 import java.util.LinkedHashMap;
@@ -22,9 +23,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.Unit;
-import net.minecraft.world.entity.EquipmentSlotGroup;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -38,11 +36,11 @@ import net.minecraft.world.item.equipment.EquipmentAssets;
 import net.minecraft.world.level.block.Block;
 
 /**
- * Bronze and steel tools and armor, and paxels for every tier (batch 25, docs/features/tools-and-armor.md), after
- * Mekanism: Tools (MIT); none of its code or art is used. Plain vanilla-style items: the 26.3 item properties do the
+ * Bronze and steel tools and armor, and paxels for every tier (batch 25, docs/features/tools-and-armor.md), using
+ * the supplied JUGANISM TOOLS recipes and sprites for shared items. The 26.3 item properties do the
  * work. Keep the lists in sync with tools/gear.py; tools/check_mod_data.py checks them.
  * <p>Batch 27 (docs/features/gear-and-plastic.md) adds the scuba mask and tank, free runners, and the JE-powered
- * katana and bow, after Mekanism's scuba gear, free runners, Meka-Tana and Meka-Bow (MIT; none of its code or art).
+ * katana and bow, with current scuba and runner assets from the supplied CORE pack (see docs/features/juganism.md).
  * <p>Steampunk and Kaiser Armor (docs/features/steampunk-and-kaiser-armor.md) are bronze and steel armor in another
  * look: their materials are the metal's with only the equipment asset changed ({@link #restyle}), and a smithing
  * template ({@link #STYLE_TEMPLATES}) turns a plain piece into a styled one and back (data-driven recipes).
@@ -180,12 +178,14 @@ public final class JugcraftGear {
 
 	/** Scuba gear: leather-like protection, repaired with rubber. */
 	public static final ArmorMaterial SCUBA_ARMOR = new ArmorMaterial(10, defense(1, 1, 2, 1), 10,
-			SoundEvents.ARMOR_EQUIP_LEATHER, 0.0F, 0.0F, repairs("rubber"), asset("scuba"));
-	/** Free runners: iron boots' defense; the attributes below are the point of them. */
+			SoundEvents.ARMOR_EQUIP_LEATHER, 0.0F, 0.0F, repairs("rubber"), asset("juganism/scuba"));
+	/** Free runners: iron protection, passive steps and powered landing assistance. */
 	public static final ArmorMaterial RUNNERS_ARMOR = new ArmorMaterial(12, defense(2, 2, 2, 2), 12,
-			SoundEvents.ARMOR_EQUIP_LEATHER, 0.0F, 0.0F, repairs("rubber"), asset("free_runners"));
-	/** Free runners take this much off fall damage (-1: all of it) and add this much step height (half a block). */
-	public static final double RUNNERS_FALL_DAMAGE = -1.0;
+			SoundEvents.ARMOR_EQUIP_LEATHER, 0.0F, 0.0F, repairs("rubber"), asset("juganism/free_runners"));
+    public static final ArmorMaterial MEKASUIT = restyle(net.minecraft.world.item.equipment.ArmorMaterials.NETHERITE,
+            "juganism/mekasuit");
+	public static final ArmorMaterial WORKSHOP_STEEL = restyle(STEEL_ARMOR, "juganism/armored");
+	/** Walking assistance is passive. Exosuit.cushion pays for the fall damage actually prevented. */
 	public static final double RUNNERS_STEP_HEIGHT = 0.5;
 	/**
 	 * The katana's blade: 4 + 6 = 10 attack damage plus the hand's 1, against the netherite sword's 8, and quick
@@ -246,7 +246,8 @@ public final class JugcraftGear {
 					base.speed(), base.attackDamageBonus(), base.enchantmentValue(), base.repairItems());
 			item(tier + "_paxel", properties -> {
 				Item.Properties tool = properties.tool(paxel, MINEABLE_WITH_PAXEL, 5.0F, -3.0F, 0.0F);
-				return new Item(tier.equals("netherite") ? tool.fireResistant() : tool);
+				return new io.github.jimbozoomer.jugcraft.juganism.WorkshopTools.Paxel(
+						tier.equals("netherite") ? tool.fireResistant() : tool);
 			});
 		}
 		extras();
@@ -275,12 +276,7 @@ public final class JugcraftGear {
 		SCUBA_MASK = item("scuba_mask", properties -> new Item(properties.humanoidArmor(SCUBA_ARMOR, ArmorType.HELMET)));
 		SCUBA_TANK = item("scuba_tank", properties -> new ScubaTankItem(properties.humanoidArmor(SCUBA_ARMOR,
 				ArmorType.CHESTPLATE).component(OXYGEN, 0)));
-		FREE_RUNNERS = item("free_runners", properties -> new Item(properties.humanoidArmor(RUNNERS_ARMOR, ArmorType.BOOTS)
-				.attributes(RUNNERS_ARMOR.createAttributes(ArmorType.BOOTS)
-						.withModifierAdded(Attributes.FALL_DAMAGE_MULTIPLIER, new AttributeModifier(Jugcraft.id("free_runners_fall"),
-								RUNNERS_FALL_DAMAGE, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.FEET)
-						.withModifierAdded(Attributes.STEP_HEIGHT, new AttributeModifier(Jugcraft.id("free_runners_step"),
-								RUNNERS_STEP_HEIGHT, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.FEET))));
+		FREE_RUNNERS = item("free_runners", properties -> new WorkshopGear.Runners(properties, RUNNERS_ARMOR));
 		POWER_KATANA = item("power_katana", properties -> new PowerKatanaItem(powered(properties.sword(KATANA, 6.0F, -2.2F))));
 		POWER_BOW = item("power_bow", properties -> new PowerBowItem(powered(properties.enchantable(1))));
 	}

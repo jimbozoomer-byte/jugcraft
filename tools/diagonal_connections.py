@@ -91,13 +91,15 @@ def jugcraft_fences():
 
 def blocks():
     """Every block in #jugcraft:connects_diagonally, as IDs."""
+    import juganism_additions
     return ([f"minecraft:{name}" for name in VANILLA_FENCES + VANILLA_PANES + list(VANILLA_BARS) + VANILLA_WALLS]
             + [f"{MOD}:{name}" for name in jugcraft_fences() + JUGCRAFT_WALLS + JUGCRAFT_PANES]
             # The lunar generator writes these after creating the straight sides.
             + [f"{MOD}:{k}" for k in ("bell_willow_fence", "milkglass_pear_fence", "rift_spire_fence", "sunmetal_grille")]
             # Home interiors emits its own arms after the main diagonal pass.
             + [f"{MOD}:college_balustrade", f"{MOD}:college_ivory_rail", f"{MOD}:orchard_pickets"]
-            + [f"{MOD}:starfall_glass_{k}_pane" for k in ("glacier", "rose", "violet", "honey", "aurora", "pearl")])
+            + [f"{MOD}:starfall_glass_{k}_pane" for k in ("glacier", "rose", "violet", "honey", "aurora", "pearl")]
+            + [f"{MOD}:{color}_hdpe_fence" for color in juganism_additions.COLORS])
 
 
 # ---------------------------------------------------------------- arm geometry (the north-east arm)
@@ -394,6 +396,8 @@ def arm_models(block):
     namespace, name = block.split(":")
     if (namespace, name) in all_walls():
         return wall_arm_models(name)
+    if namespace == MOD and name.endswith("_hdpe_fence"):
+        return (f"{MOD}:block/diagonal/hdpe_fence",)
     return (f"{MOD}:block/diagonal/{name}",)
 
 

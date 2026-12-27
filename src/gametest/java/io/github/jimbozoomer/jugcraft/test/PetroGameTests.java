@@ -164,14 +164,18 @@ public class PetroGameTests {
 		helper.succeed();
 	}
 
+	// These tests replace the reservoir for a whole chunk. Center each override in
+	// its own arena so neighboring fixtures cannot change its oil type mid-cycle.
+	private static final String OIL_ROOM = "jugcraft-test:tatterlace_arena";
+
 	/** The prospector reports oil under the surveyed chunks. */
-	@GameTest
+	@GameTest(structure = OIL_ROOM)
 	public void surveyFindsOil(GameTestHelper helper) {
 		if (TestFocus.skip("petro")) {
 			helper.succeed();
 			return;
 		}
-		BlockPos center = helper.absolutePos(new BlockPos(2, 2, 2));
+		BlockPos center = helper.absolutePos(new BlockPos(24, 2, 24));
 		OilReservoirs.overrideForTest(ChunkPos.containing(center), OilReservoirs.Kind.CONVENTIONAL, 120_000);
 		List<OreSurvey.Reading> readings = OreSurvey.survey(helper.getLevel(), center, helper.getLevel().getRandom());
 		helper.assertTrue(readings.stream().anyMatch(reading -> reading.label().equals("prospector.jugcraft.oil")),
@@ -181,15 +185,15 @@ public class PetroGameTests {
 
 	/**
 	 * A powered pumpjack over pumpable oil fills its tank with crude oil, and the reservoir under it goes down by what
-	 * it pumped. (Tests share chunks, so this one only checks that oil flows and is taken from the reservoir.)
+	 * it pumped.
 	 */
-	@GameTest(maxTicks = 200)
+	@GameTest(structure = OIL_ROOM, maxTicks = 200)
 	public void pumpjackPumpsOil(GameTestHelper helper) {
 		if (TestFocus.skip("petro")) {
 			helper.succeed();
 			return;
 		}
-		BlockPos master = new BlockPos(2, 1, 1);
+		BlockPos master = new BlockPos(24, 1, 24);
 		ChunkPos chunk = ChunkPos.containing(helper.absolutePos(master));
 		OilReservoirs.overrideForTest(chunk, OilReservoirs.Kind.CONVENTIONAL, 200_000);
 		MachineBlockEntity pumpjack = place(helper, MachineKind.PUMPJACK, master);
@@ -437,15 +441,15 @@ public class PetroGameTests {
 
 	/**
 	 * A powered fracking rig over shale pumps fracking fluid down and brings up crude oil, refinery gas and flowback
-	 * water, taking the oil from the shale reservoir. (Tests share chunks, so this only checks that it flows.)
+	 * water, taking the oil from the shale reservoir.
 	 */
-	@GameTest(maxTicks = 200)
+	@GameTest(structure = OIL_ROOM, maxTicks = 200)
 	public void frackingRigFreesShaleOil(GameTestHelper helper) {
 		if (TestFocus.skip("petro")) {
 			helper.succeed();
 			return;
 		}
-		BlockPos master = new BlockPos(4, 1, 1);
+		BlockPos master = new BlockPos(24, 1, 24);
 		ChunkPos chunk = ChunkPos.containing(helper.absolutePos(master));
 		OilReservoirs.overrideForTest(chunk, OilReservoirs.Kind.SHALE, 400_000);
 		MachineBlockEntity rig = place(helper, MachineKind.FRACKING_RIG, master);
@@ -1460,7 +1464,7 @@ public class PetroGameTests {
 	}
 
 	/**
-	 * Batch 27: a scuba tank used on a gas holder of oxygen fills to its 8,000 mB and leaves the rest in the holder.
+	 * A scuba tank used on a gas holder of oxygen fills to its 24,000 mB and leaves the rest in the holder.
 	 */
 	@GameTest
 	public void scubaTankFillsFromAGasHolder(GameTestHelper helper) {
@@ -1473,7 +1477,7 @@ public class PetroGameTests {
 		BlockPos at = helper.absolutePos(master);
 		Storage<FluidVariant> holder = FluidStorage.SIDED.find(helper.getLevel(), at, Direction.UP);
 		try (Transaction transaction = Transaction.openOuter()) {
-			holder.insert(FluidVariant.of(PetroFluids.OXYGEN.fluid()), 10 * FluidConstants.BUCKET, transaction);
+			holder.insert(FluidVariant.of(PetroFluids.OXYGEN.fluid()), (ScubaTankItem.CAPACITY + 2000L) * FluidNetworks.DROPLETS_PER_MB, transaction);
 			transaction.commit();
 		}
 		ServerPlayer player = helper.makeMockServerPlayerInLevel();

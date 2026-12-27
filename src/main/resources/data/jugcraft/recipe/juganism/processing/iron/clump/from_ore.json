@@ -1,0 +1,20 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:purifying",
+  "ingredient": [
+    "minecraft:iron_ore",
+    "minecraft:deepslate_iron_ore"
+  ],
+  "result": {
+    "count": 3,
+    "id": "jugcraft:iron_clump"
+  },
+  "time": 200,
+  "infusion": "oxygen",
+  "units": 200
+}

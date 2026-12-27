@@ -80,6 +80,41 @@ public final class FactoryGameTests {
     }
 
     @GameTest
+    public void workshopRoutesKeepFeedCostsDiesAndOdds(GameTestHelper h) {
+        var jobs = FactoryNetwork.decode(FactoryNetwork.encode(FactoryRoutes.collect(h.getLevel().getServer()))).jobs();
+        h.assertTrue(jobs.stream().noneMatch(j -> j.station().equals(Jugcraft.id("electric_furnace"))),
+                "Retired electric furnace should not be a supplier");
+        h.assertTrue(jobs.stream().anyMatch(j -> j.station().equals(Jugcraft.id("energized_smelter"))
+                && j.ticks() == 200 && j.draw() == 50 && j.lanes() == 1
+                && j.in().getFirst().choices().contains(BuiltInRegistries.ITEM.getKey(Items.RAW_IRON))
+                && j.out().getFirst().choices().contains(BuiltInRegistries.ITEM.getKey(Items.IRON_INGOT))),
+                "Plan 10,000 JE for raw iron");
+        h.assertTrue(jobs.stream().anyMatch(j -> j.station().equals(Jugcraft.id("precision_sawmill"))
+                && j.out().size() == 2 && j.out().getFirst().amount() == 6
+                && j.out().getLast().choices().contains(Jugcraft.id("sawdust")) && j.out().getLast().chance() == .25f),
+                "Sawdust is a bonus");
+        h.assertTrue(jobs.stream().anyMatch(j -> j.station().equals(Jugcraft.id("recycler"))
+                && j.out().getFirst().chance() == .17f), "Recycling cannot guarantee scrap");
+        h.assertTrue(jobs.stream().anyMatch(j -> j.station().equals(Jugcraft.id("cnc_stamper"))
+                && j.in().getLast().role() == FactoryRoutes.Role.TOOL
+                && j.in().getLast().choices().contains(Jugcraft.id("plate_die"))), "Keep the die");
+        h.assertTrue(jobs.stream().anyMatch(j -> j.station().equals(Jugcraft.id("presser"))
+                && j.in().size() == 3 && j.in().stream().allMatch(p -> p.role() == FactoryRoutes.Role.ITEM)),
+                "Account for all three consumed parts");
+        var solid = jobs.stream().filter(j -> j.station().equals(Jugcraft.id("metallurgic_infuser"))
+                && j.in().size() == 2 && j.in().getLast().amount() == 2
+                && j.in().getLast().choices().contains(BuiltInRegistries.ITEM.getKey(Items.REDSTONE))).findFirst().orElseThrow();
+        h.assertTrue(jobs.stream().anyMatch(j -> j.recipe().equals(solid.recipe()) && j.in().size() == 2
+                && j.in().getLast().fluid() && j.in().getLast().amount() == 20
+                && j.in().getLast().choices().contains(Jugcraft.id("infusion_redstone"))),
+                "Use two dust or 20 mB of redstone, never both");
+        h.assertTrue(jobs.stream().anyMatch(j -> j.station().equals(Jugcraft.id("osmium_compressor"))
+                && j.in().size() == 2 && j.in().getLast().amount() == 1
+                && j.in().getLast().choices().contains(Jugcraft.id("osmium_ingot"))), "One solid osmium feed");
+        h.succeed();
+    }
+
+    @GameTest
     public void layoutsRotateAndRespectExistingRedstone(GameTestHelper h) {
         var custom=new SideConfig();
         custom.click(SideConfig.REDSTONE_BUTTON);

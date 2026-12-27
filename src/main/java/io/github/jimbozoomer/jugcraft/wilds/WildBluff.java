@@ -45,7 +45,7 @@ public final class WildBluff extends Monster implements GeoEntity {
     static void register(){
         var key=ResourceKey.create(Registries.ENTITY_TYPE,Jugcraft.id("wilds_bluff"));
         TYPE=Registry.register(BuiltInRegistries.ENTITY_TYPE,key,EntityType.Builder.<WildBluff>of(WildBluff::new,MobCategory.MONSTER).sized(.6F,1.8F).clientTrackingRange(8).updateInterval(1).build(key));
-        FabricDefaultAttributeRegistry.register(TYPE,Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,45).add(Attributes.ATTACK_DAMAGE,18).add(Attributes.MOVEMENT_SPEED,.23).add(Attributes.FLYING_SPEED,.23).add(Attributes.KNOCKBACK_RESISTANCE,1).add(Attributes.FOLLOW_RANGE,32));
+        FabricDefaultAttributeRegistry.register(TYPE,Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,45).add(Attributes.ATTACK_DAMAGE,9).add(Attributes.MOVEMENT_SPEED,.23).add(Attributes.FLYING_SPEED,.23).add(Attributes.KNOCKBACK_RESISTANCE,1).add(Attributes.FOLLOW_RANGE,32));
         SpawnPlacements.register(TYPE,SpawnPlacementTypes.ON_GROUND,Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,(t,l,reason,p,r)->!l.canSeeSky(p)&&Monster.checkMonsterSpawnRules(t,l,reason,p,r));
         BiomeModifications.addSpawn(BiomeSelectors.foundInOverworld(),MobCategory.MONSTER,TYPE,10,2,3);
         WildGeomancy.register();
@@ -78,8 +78,12 @@ public final class WildBluff extends Monster implements GeoEntity {
             var away=position().subtract(target.position()).multiply(1,0,1).normalize();var strafe=new Vec3(-away.z,0,away.x).scale((tickCount/60%2==0?1:-1)*2);var at=position().add(strafe).add(away.scale(distance<36?3:distance>100?-2:0));if(tickCount%10==0&&l.hasChunkAt(BlockPos.containing(at)))navigation.moveTo(at.x,at.y,at.z,.8);}
         if(!airborne&&!onGround()&&getDeltaMovement().y<0)setDeltaMovement(getDeltaMovement().multiply(1,.6,1));
     }
+    float stoneDamage() {
+        return (float)getAttributeValue(Attributes.ATTACK_DAMAGE);
+    }
+
     private void impact(ServerLevel l,LivingEntity target){
-        var victims=new ArrayList<LivingEntity>();l.getEntities(net.minecraft.world.level.entity.EntityTypeTest.forClass(LivingEntity.class),getBoundingBox().inflate(.4),this::enemy,victims,16);for(var e:victims)if(hasLineOfSight(e))e.hurtServer(l,damageSources().mobAttack(this),18);
+        var victims=new ArrayList<LivingEntity>();l.getEntities(net.minecraft.world.level.entity.EntityTypeTest.forClass(LivingEntity.class),getBoundingBox().inflate(.4),this::enemy,victims,16);for(var e:victims)if(hasLineOfSight(e))e.hurtServer(l,damageSources().mobAttack(this),stoneDamage());
         Vec3 aim=target==null?getLookAngle():target.position().add(target.position().subtract(previousTarget==null?target.position():previousTarget).multiply(.25,0,.25).scale(distanceTo(target)/.4)).subtract(position());WildGeomancy.fire(this,aim);
         l.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK,l.getBlockState(blockPosition().below())),getX(),getY()+.1,getZ(),30,.7,.1,.7,.15);
     }

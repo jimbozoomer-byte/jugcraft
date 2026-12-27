@@ -1,0 +1,130 @@
+{
+  "credit": "Mekanism: Engineering, Petrogenic Synthesis Plant (design V8): the water tower's fluid, a static part joined when baked (ClientSetup, PlantBakedModel)",
+  "ambientocclusion": false,
+  "textures": {
+    "fluid": "jugcraft:block/distilled_water_still",
+    "particle": "jugcraft:block/juganism/petrogenic/casing"
+  },
+  "elements": [
+    {
+      "name": "water_lo",
+      "from": [
+        3.1,
+        -6.0,
+        1.1000000000000014
+      ],
+      "to": [
+        12.9,
+        10.0,
+        10.899999999999999
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0.0,
+            9.8,
+            16
+          ],
+          "texture": "#fluid"
+        },
+        "south": {
+          "uv": [
+            0,
+            0.0,
+            9.8,
+            16
+          ],
+          "texture": "#fluid"
+        },
+        "east": {
+          "uv": [
+            0,
+            0.0,
+            9.8,
+            16
+          ],
+          "texture": "#fluid"
+        },
+        "west": {
+          "uv": [
+            0,
+            0.0,
+            9.8,
+            16
+          ],
+          "texture": "#fluid"
+        },
+        "down": {
+          "texture": "#fluid",
+          "uv": [
+            0.0,
+            3.1,
+            9.8,
+            12.9
+          ]
+        }
+      }
+    },
+    {
+      "name": "water_hi",
+      "from": [
+        3.1,
+        10.0,
+        1.1000000000000014
+      ],
+      "to": [
+        12.9,
+        13.5,
+        10.899999999999999
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            6.0,
+            9.8,
+            16
+          ],
+          "texture": "#fluid"
+        },
+        "south": {
+          "uv": [
+            0,
+            6.0,
+            9.8,
+            16
+          ],
+          "texture": "#fluid"
+        },
+        "east": {
+          "uv": [
+            0,
+            6.0,
+            9.8,
+            16
+          ],
+          "texture": "#fluid"
+        },
+        "west": {
+          "uv": [
+            0,
+            6.0,
+            9.8,
+            16
+          ],
+          "texture": "#fluid"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            9.8,
+            9.8
+          ],
+          "texture": "#fluid"
+        }
+      }
+    }
+  ]
+}

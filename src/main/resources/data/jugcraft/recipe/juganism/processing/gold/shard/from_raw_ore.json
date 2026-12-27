@@ -1,0 +1,18 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:injecting",
+  "ingredient": "minecraft:raw_gold",
+  "result": {
+    "count": 8,
+    "id": "jugcraft:gold_shard"
+  },
+  "time": 200,
+  "input_count": 3,
+  "infusion": "hydrogen_chloride",
+  "units": 200
+}

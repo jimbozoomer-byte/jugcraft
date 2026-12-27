@@ -1,0 +1,17 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:injecting",
+  "ingredient": "minecraft:dead_fire_coral",
+  "result": {
+    "count": 1,
+    "id": "minecraft:fire_coral"
+  },
+  "time": 200,
+  "infusion": "water_vapor",
+  "units": 600
+}

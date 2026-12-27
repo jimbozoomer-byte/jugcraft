@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "jugcraft:item/brown_glowing_hdpe_stairs",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 10581577
+      }
+    ]
+  }
+}

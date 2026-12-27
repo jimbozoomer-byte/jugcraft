@@ -108,7 +108,7 @@ HANDBOOK = {
     "gas_cleaning_rack": [
         "Three wide, five deep and four tall. A stepped wash tower, collection pot, separator, closed pipe loops and service bridge share one machine. Dirty gas enters high at the rear; wash water enters low on the left. The two front upper outlets give carbon monoxide on the left, hydrogen on the right. Residue leaves the low front drawer.",
         "500 mB dirty synthesis gas + 125 mB wash water gives 250 mB carbon monoxide, 250 mB hydrogen and one wet mixed residue in 100 ticks at 48 JE/t. Both gases and the residue must fit before work starts. There are no disposable filters.",
-        "Stabilize one residue with clay and two gravel into two cobblestone road-fill blocks. That consumes the residue once; it gives no second fuel or recovered metals. Existing gas cylinders, tanks and pipes carry every new gas. Feed the cleaned hydrogen and carbon monoxide to an Infuser; methane drives the Gas Burning Generator at 256 JE/t, 448 JE/mB."],
+        "Stabilize one residue with clay and two gravel into two cobblestone road-fill blocks. That consumes the residue once; it gives no second fuel or recovered metals. Existing gas cylinders, tanks and pipes carry every new gas. Fit a Nickel Catalyst Bed in the Bulk Chemical Infuser. Feed in clean hydrogen and carbon monoxide, then pipe the methane to a Gas Burner (JUGANISM) for 256 JE/t and 448 JE/mB."],
 }
 
 def write_extras(write, assets, data, lang, condition):

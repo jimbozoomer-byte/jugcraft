@@ -141,10 +141,19 @@ def build(registry_path=None):
 
     # Every custom serializer must declare the equipment that actually performs it.
     from recipe_view import LISTS
+    from build_alchemy_values import JUGANISM_SHAPED
+    import survival_juganism_routes as workshop
     import petro
+    conversions = read(RES / 'jugcraft/juganism_conversions.json')
+    # WorkshopEntity prefers a matching compact job over a legacy Crusher job.
+    overrides = set()
+    for _, recipe in recipes.values():
+        if recipe['type'] == 'jugcraft:juganism_crushing':
+            overrides.update(expand(recipe['ingredient'], tags, known_items=known_items))
     stations = defaultdict(list)
     for block, (_, kind) in LISTS.items():
         stations['jugcraft:' + kind].append('jugcraft:' + block)
+    stations['jugcraft:circuit_assembly'].extend(['jugcraft:jimta_assembly_table', 'jugcraft:jimta_integration_table'])
     for block, spec in petro.FLUID_MACHINES.items():
         if spec['recipe_type']:
             stations['jugcraft:' + spec['recipe_type']].append('jugcraft:' + block)
@@ -180,7 +189,12 @@ def build(registry_path=None):
     for rid, (p, d) in recipes.items():
         typ = d['type']; types[typ] += 1
         ins = []
-        if typ in ('minecraft:crafting_shaped', 'jugcraft:packworks_tier_upgrade', 'jugcraft:botanical_armor_upgrade', 'jugcraft:botanical_water_crafting', 'jugcraft:botanical_water_shaped'):
+        if typ in workshop.WORKSHOPS:
+            workshop.add_job(p.relative_to(ROOT).as_posix(), d, conversions, edge)
+            continue
+        if typ in JUGANISM_SHAPED or typ in (
+                'minecraft:crafting_shaped', 'jugcraft:packworks_tier_upgrade', 'jugcraft:botanical_armor_upgrade',
+                'jugcraft:botanical_water_crafting', 'jugcraft:botanical_water_shaped'):
             ins = [d['key'][s] for s in ''.join(d['pattern']) if s != ' ']
         elif typ == 'minecraft:crafting_shapeless':
             ins = d['ingredients']
@@ -216,7 +230,15 @@ def build(registry_path=None):
         if d.get('form'): extra.append([d['form']])
         for fluid in d.get('fluids', []): extra.append(['fluid:' + fluid['fluid']])
         out += ['fluid:' + f['fluid'] for f in d.get('fluid_results', [])]
-        edge(p.relative_to(ROOT).as_posix(), typ, ins, out, extra)
+        source = p.relative_to(ROOT).as_posix()
+        edge(source, typ, ins, out, extra)
+        if typ == 'jugcraft:crushing' and not d.get('minimum_heat') and not d.get('byproducts'):
+            shared = expand(d['ingredient'], tags, known_items=known_items) - overrides
+            if shared:
+                edge(source, typ, [sorted(shared), 'jugcraft:juganism_crusher'], out)
+
+    workshop.extend(ROOT, edge)
+    retired = workshop.retired_machines()
 
     # The existing native workshop catalogue already records its real stations,
     # source-production bootstrap, and dynamic book/ritual transformations.
@@ -327,6 +349,11 @@ def build(registry_path=None):
         rs = producers[item]
         excluded = rules.get('exclusions', {}).get(item)
         if not rs: excluded = excluded or native_exclusions.get(item)
+        # A saved machine can still change housing. Keep its conversion edges,
+        # but never let these cycles count as a fresh source or hide a new craft.
+        if item in retired and item not in connected and all(
+                any(slot and set(slot) <= retired.keys() for slot in e['inputs']) for e in rs):
+            excluded = 'Retired machine or saved housing. For new builds use ' + retired[item] + '.'
         if item.startswith('jugcraft:creative_') or item in {'jugcraft:nouveau_creative_source_jar', 'jugcraft:nouveau_creative_spell_book', 'jugcraft:nouveau_debug'}:
             excluded = 'Creative/debug entry; any internal transformation is not a survival unlock.'
         if 'spawn_egg' in item or item.endswith('_se') and item.startswith('jugcraft:nouveau_'):
@@ -362,7 +389,7 @@ def build(registry_path=None):
             'unsupported_dynamic_recipes': unsupported, 'invalid_ingredients': invalid,
             'unbound_chest_tables': sorted(unbound_chests),
             'invalid_template_loot_links': invalid_template_loot_links,
-            'non_item_source_evidence': {k:v for k,v in sorted(evidence.items()) if k.startswith('fluid:') and v},
+            'non_item_source_evidence': {k:v for k,v in sorted(evidence.items()) if k.startswith(('fluid:', 'encounter:')) and v},
             'items': rows, 'edges': edges}
 
 
@@ -407,10 +434,12 @@ def main():
             for item in sorted(consumers):
                 if item.startswith('minecraft:') or item in ('fluid:minecraft:water','fluid:minecraft:lava'):
                     w.writerow([item, 'vanilla survival prerequisite', 'Vanilla survival acquisition (assumed, not audited)', '', len(consumers[item]), ' | '.join(sorted(consumers[item]))])
-                elif item.startswith('fluid:'):
+                elif item.startswith(('fluid:', 'travel:', 'encounter:')):
                     refs = report['non_item_source_evidence'].get(item, [])
                     routes = [e['source'] for e in report['edges'] if item in e['outputs']]
-                    w.writerow([item, 'fluid process/source', ' | '.join(sorted(set(routes + [e['source'] for e in refs]))),
+                    kind = {'fluid': 'fluid process/source', 'travel': 'travel prerequisites',
+                            'encounter': 'encounter evidence'}[item.split(':', 1)[0]]
+                    w.writerow([item, kind, ' | '.join(sorted(set(routes + [e['source'] for e in refs]))),
                                 ' | '.join(sorted(set(e.get('note','') for e in refs if e.get('note')))),
                                 len(consumers[item]), ' | '.join(sorted(consumers[item]))])
 

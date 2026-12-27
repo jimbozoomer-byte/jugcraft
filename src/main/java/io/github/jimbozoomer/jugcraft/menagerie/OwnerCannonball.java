@@ -3,6 +3,7 @@ package io.github.jimbozoomer.jugcraft.menagerie;
 import io.github.jimbozoomer.jugcraft.concordance.Authority;
 import io.github.jimbozoomer.jugcraft.concordance.ConcordanceEffects;
 import io.github.jimbozoomer.jugcraft.weapons.TwoHanded;
+import java.util.UUID;
 import net.minecraft.core.*;
 import net.minecraft.server.level.*;
 import net.minecraft.world.entity.*;
@@ -16,13 +17,23 @@ import net.minecraft.world.phys.*;
 /** Original gravity and glancing ricochets, with bounded, individually permission-checked impact work. */
 public final class OwnerCannonball extends ThrowableItemProjectile {
     private int bounces,life;
+    private UUID firingShip;
     public OwnerCannonball(EntityType<? extends OwnerCannonball> type,Level level){super(type,level);}
+    @Override public void setOwner(Entity owner){
+        super.setOwner(owner);
+        if(firingShip==null && owner instanceof OwnerPlunderer crew)firingShip=crew.shipLink();
+    }
     @Override protected Item getDefaultItem(){return OwnerSupplementaries.ITEMS.get("cannonball");}
     @Override protected double getDefaultGravity(){return .035;}
     @Override protected float getAirDrag(){return .99F;}
     @Override public void tick(){
         if(!level().isClientSide()){
             if(++life>300||getDeltaMovement().lengthSqr()>100){discard();return;}
+            // A sinking ship releases its crew. Never let a broadside already in flight
+            // switch to the looser rules of an independent pirate on its way to impact.
+            if(firingShip!=null && (!(getOwner() instanceof OwnerPlunderer crew) || !firingShip.equals(crew.shipLink()))){
+                discard();return;
+            }
             var end=position().add(getDeltaMovement());
             for(int i=0;i<=8;i++){var p=BlockPos.containing(position().lerp(end,i/8D));if(!level().hasChunkAt(p)||!level().getWorldBorder().isWithinBounds(p)){discard();return;}}
         }super.tick();
@@ -53,7 +64,10 @@ public final class OwnerCannonball extends ThrowableItemProjectile {
         if(getOwner() instanceof ServerPlayer actor&&hit.getEntity() instanceof LivingEntity target&&ConcordanceEffects.mayHarm(actor,target)&&TwoHanded.allowed(actor,level,target)){
             target.hurtServer(level,damageSources().thrown(this,actor),(float)Math.min(40,6*getDeltaMovement().lengthSqr()));
         }else if(getOwner() instanceof OwnerPlunderer crew&&hit.getEntity() instanceof LivingEntity target&&crew.canAttack(target)){
-            target.hurtServer(level,damageSources().thrown(this,crew),(float)Math.min(24,6*getDeltaMovement().lengthSqr()));
+            // At full speed an NPC cannon used to defeat a diamond player in two hits on Hard.
+            // Keep the original force against other mobs and the existing falloff for slow ricochets.
+            int limit = target instanceof ServerPlayer ? 11 : 24;
+            target.hurtServer(level,damageSources().thrown(this,crew),(float)Math.min(limit,6*getDeltaMovement().lengthSqr()));
         }discard();
     }
     @Override protected void onHitBlock(BlockHitResult hit){
@@ -74,6 +88,16 @@ public final class OwnerCannonball extends ThrowableItemProjectile {
         }
         if(broken==0||budget<1){discard();return;}setDeltaMovement(velocity.scale(Math.min(.85,budget/(velocity.lengthSqr()*5))));setPos(hit.getLocation().add(velocity.normalize().scale(.3)));needsSync=true;
     }
-    @Override protected void addAdditionalSaveData(ValueOutput out){super.addAdditionalSaveData(out);out.putInt("Bounces",bounces);out.putInt("FlightAge",life);}
-    @Override protected void readAdditionalSaveData(ValueInput in){super.readAdditionalSaveData(in);bounces=Math.clamp(in.getIntOr("Bounces",0),0,3);life=Math.clamp(in.getIntOr("FlightAge",0),0,301);}
+    @Override protected void addAdditionalSaveData(ValueOutput out){
+        super.addAdditionalSaveData(out);
+        out.putInt("Bounces",bounces);
+        out.putInt("FlightAge",life);
+        if(firingShip!=null)out.store("FiringShip",UUIDUtil.CODEC,firingShip);
+    }
+    @Override protected void readAdditionalSaveData(ValueInput in){
+        super.readAdditionalSaveData(in);
+        bounces=Math.clamp(in.getIntOr("Bounces",0),0,3);
+        life=Math.clamp(in.getIntOr("FlightAge",0),0,301);
+        firingShip=in.read("FiringShip",UUIDUtil.CODEC).orElse(null);
+    }
 }

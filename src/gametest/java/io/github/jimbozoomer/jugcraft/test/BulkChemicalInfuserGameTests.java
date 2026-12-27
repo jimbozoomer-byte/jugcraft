@@ -195,7 +195,11 @@ public class BulkChemicalInfuserGameTests {
 				stack("steel_fluid_pipe"), plate, plate, stack("basic_circuit"), plate));
 		Optional<RecipeHolder<CraftingRecipe>> built = crafting.getRecipeFor(bill, level);
 		helper.assertTrue(built.isPresent() && built.get().value().assemble(bill).is(IndustrialForms.BULK_CHEMICAL_INFUSER.asItem()),
-				"Its bill makes the Bulk Chemical Infuser");
+				"A saved Chemical Infuser still upgrades to the Bulk Chemical Infuser");
+		CraftingInput current = CraftingInput.of(3, 3, List.of(tank, stack("juganism_chemical_infuser"), tank, plate,
+				stack("steel_fluid_pipe"), plate, plate, stack("basic_circuit"), plate));
+		helper.assertTrue(crafting.getRecipeFor(current, level).orElseThrow().value().assemble(current)
+				.is(IndustrialForms.BULK_CHEMICAL_INFUSER.asItem()), "The new Infuser unlocks all bulk jobs");
 		helper.succeed();
 	}
 

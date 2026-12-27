@@ -19,11 +19,15 @@ import static io.github.jimbozoomer.jugcraft.space.LunarChoir.*;
 
 /** A per-world feature in the lunar biome. Spacing is measured in listening court
  * sectors. Only decorate the current chunk, never load a town or repair old terrain. */
-public record LunarDistricts(int schema,boolean enabled,int spacing) implements Feature {
+public record LunarDistricts(int schema,boolean enabled,int spacing,boolean choir,boolean relief) implements Feature {
+    public LunarDistricts(int schema,boolean enabled,int spacing,boolean choir) { this(schema,enabled,spacing,choir,true); }
+    public LunarDistricts(int schema,boolean enabled,int spacing) { this(schema,enabled,spacing,true); }
     static final MapCodec<LunarDistricts> CODEC=RecordCodecBuilder.mapCodec(i->i.group(
         Codec.intRange(1,1).fieldOf("schema").forGetter(LunarDistricts::schema),
         Codec.BOOL.fieldOf("enabled").forGetter(LunarDistricts::enabled),
-        Codec.intRange(2,6).fieldOf("spacing").forGetter(LunarDistricts::spacing)
+        Codec.intRange(2,6).fieldOf("spacing").forGetter(LunarDistricts::spacing),
+        Codec.BOOL.optionalFieldOf("choir",true).forGetter(LunarDistricts::choir),
+        Codec.BOOL.optionalFieldOf("relief",true).forGetter(LunarDistricts::relief)
     ).apply(i,LunarDistricts::new));
     @Override public MapCodec<LunarDistricts> codec(){return CODEC;}
     static final int STREET=10, RADIUS=31;
@@ -70,11 +74,19 @@ public record LunarDistricts(int schema,boolean enabled,int spacing) implements 
     @Override public boolean place(WorldGenLevel world,ChunkGenerator generator,RandomSource random,BlockPos origin) {
         if(!enabled || !world.getLevel().dimension().equals(Spaceflight.MOON)) return false;
         var chunk=ChunkPos.containing(origin);
+        // The north hall can cross a district lookup boundary. Locate its parent
+        // independently, translating the lookup rather than scanning adjacent sectors.
+        boolean extended=choir && InvertedPlan.place(this,world,chunk,origin);
+        if(relief){
+            extended |= ReliefPlan.place(this,world,chunk,origin);
+            extended |= ConvoyPlan.place(this,world,chunk,origin);
+            extended |= ReliefBoarding.ground(this,world,chunk,origin);
+        }
         Site site=nearby(world.getSeed(),origin);
         BlockPos center=site.center();
         int x0=chunk.x()<<4,z0=chunk.z()<<4;
         if(x0>center.getX()+RADIUS || x0+15<center.getX()-RADIUS ||
-           z0>center.getZ()+RADIUS || z0+15<center.getZ()-RADIUS) return false;
+           z0>center.getZ()+RADIUS || z0+15<center.getZ()-RADIUS) return extended;
 
         LunarPlan plan=LunarPlan.forKind(site.kind());
         // Do a full local preflight before excavation. A missing or obstructed
@@ -92,13 +104,15 @@ public record LunarDistricts(int schema,boolean enabled,int spacing) implements 
                     break;
                 }
         });
-        if(!usable[0] || !touched[0]) return false;
+        if(!usable[0] || !touched[0]) return extended;
         TownBuilder.eachColumn(chunk,center,(wx,wz,x,z)->{
             var column=plan.column(x,z);
             if(column==null) return;
             for(int i=0;i<column.length;i++){
                 var pos=new BlockPos(wx,STREET+LunarPlan.BASE+i,wz);
-                if(!world.setBlock(pos,column[i],Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE))continue;
+                var state=choir && site.kind()==Kind.GATE && z<=-20 && x>=11 && x<=15
+                        ? InvertedPlan.threshold(x,i+LunarPlan.BASE,z,column[i]) : column[i];
+                if(!world.setBlock(pos,state,Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE))continue;
                 // WorldGenRegion queues a block entity for every machine part.
                 // Only the controller can load one. Drop the other pending tags
                 // while this is still our generating chunk, keeping the blocks.

@@ -317,7 +317,7 @@ public class ExchangeScreen extends Screen {
 			plate.active = i != tab;
 		}
 		plate(left + panelWidth - FRAME - 46, top + panelHeight - FRAME - 13, 42, 12, "Guide", Plate.Kind.WOOD,
-				b -> Minecraft.getInstance().gui.setScreen(new ExchangeGuideScreen(this)));
+				b -> GuideAtlas.show(this,"exchange"));
 		borrowButton = null;
 		starterButton = null;
 		slider = null;

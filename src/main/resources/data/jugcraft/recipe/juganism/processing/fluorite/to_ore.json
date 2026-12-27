@@ -1,0 +1,24 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "fluorite"
+    }
+  ],
+  "type": "jugcraft:combining",
+  "ingredient": "#c:dusts/fluorite",
+  "result": {
+    "count": 1,
+    "id": "jugcraft:fluorite_ore"
+  },
+  "time": 200,
+  "extra_input": {
+    "ingredient": "minecraft:cobblestone",
+    "count": 1
+  },
+  "input_count": 14
+}

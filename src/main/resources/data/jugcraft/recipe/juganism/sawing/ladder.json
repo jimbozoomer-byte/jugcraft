@@ -1,0 +1,16 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:juganism_sawing",
+  "ingredient": "minecraft:ladder",
+  "result": {
+    "count": 7,
+    "id": "minecraft:stick"
+  },
+  "time": 200,
+  "input_count": 3
+}

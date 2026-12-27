@@ -1554,7 +1554,7 @@ other dirty edits. Run combined validation only after the implementation pass.
 Local implementation, not compiled or tested. No Git publication, launcher/profile,
 client update or live-server changes. The entire collection is still unfinished.
 
-- Bluff now has native 45-health/18-damage combat, original 11-tick windup,
+- Bluff originally had 45 health and 18 attack damage. See the [December 14 balance pass](overworld-combat.md). It keeps the original 11-tick windup,
   downward slam, 34-tick recovery, ranged strafing and a ground-navigation/flight
   fallback. Source spawn weight 10/group 2–3 applies to dark, covered Overworld
   locations. Original model, idle/hurt/attack/death clips, orbit equations, sound

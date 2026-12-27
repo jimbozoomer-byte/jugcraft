@@ -1,11 +1,11 @@
 # Finding a project in the Jugcraft Field Guide
 
-Open the inventory scroll or press **B** by default. If the book opened on a block, choose **Contents**. You do not need to carry a book. Use the contents pages to pick a task.
+Open the inventory scroll or press **B** by default. Choose a group on the left, then a tree. See [Guide trees](guide-atlas.md) for the chapter list, item icons and keyboard controls. **Getting started → First steps** links to these tools.
 
 * **Find items** connects materials to their sources, recipe ingredients and workshop jobs. See [Find items](#find-items).
 * **Magic recipes** shows the server’s station recipes and checks selected ritual layouts. See [Magic recipes](#magic-recipes).
 * **Angler’s log** shows your catches and the waters to try next. See [Angler’s log](#anglers-log).
-* **Quests** shows the illustrated paths and the individual things you still need to find. See [following a quest](#following-a-quest).
+* **Quests** shows the paths and the individual things you still need to find. See [following a quest](#following-a-quest).
 
 * **Search all guides** finds a topic, an item and the ingredients shown on recipe pages. Try `aurora concert globe`, `plan a night outside` or `technology map`. The list ranks exact titles first. A match in the body can also find a page. Select the result and press **Open page**. Escape returns from the reader. A chapter also has a **Find** shortcut.
 * **Goals** groups existing accomplishments into 20 suggested paths. Choose any medallion to see what counts, your progress, and a related reading. The order is a suggestion. For instance steel and electric power are separate projects. Choose **Pin goal** for a small reminder during play. Open Goals again to resume, choose a different medal, or unpin. A completed pin stays until you change it.
@@ -43,9 +43,9 @@ Finish one path on the first account and open **Stamps**. Equip the title while 
 
 ## Following a quest
 
-Choose **Quests**, then **Workshop**, **Magic** or **Hollow**. On small screens Workshop reads **Work**. Wheel over the left page or use Page Up and Page Down to turn through paths. Pick an icon on the right. Left and Right move between objectives when an icon has focus. Scroll the notes independently. The count beside the path is finished objectives. The count inside a collection is the number of finds.
+Expand **Quests** and choose **Workshop**, **Magic** or **Blackpine Hollow**. Pick an item on the map for the objective, its progress and any finds that still count. Use arrows and Enter to do this from the keyboard.
 
-For example, open **Hollow → The four houses** and choose the last icon. You can visit the houses in any order. Finding a keeper's prize marks that row. Choose its name to check recipes you have learned, or **Read guide** to find the place. A prize can come entirely from exploring. Some objectives also have a four-step project or a factory job lookup. The old **Goals** search still works. Choose **Quest details** there to open the same spread.
+For example, open **Blackpine Hollow** and choose **The four houses**. You can visit the houses in any order. Finding a keeper's prize marks that row. Choose its name to check recipes you have learned, or **Read guide** to find the place. A prize can come entirely from exploring. Some objectives also have a four-step project or a factory job lookup. The old **Goals** search still works. Choose **Quest details** there to open the same spread.
 
 **Pin quest** follows one objective. When the server can name each part of a collection, the display suggests the first missing item. You can still collect any other part first. **Pinned** takes you back from another path. **Unpin** hides the display and keeps progress. The journal reads personal advancements, including existing saves and server revocations. It consumes no items and adds no payout or claim button. Any original advancement rewards still apply.
 
@@ -53,9 +53,9 @@ The server checks the open objective roughly every two seconds while the page is
 
 ## Tracing a recipe
 
-Choose **Technology** or **Magic**, then **Map**. Jump to a chapter on the right or choose a tile. **Trace** draws just that junction. Read down from sources through the selected step to later uses. Each card says whether it represents a quantity, a station, a tool, another route or a related step. Choose a neighbor to follow it. Choose the highlighted step or **Full map** to return to the overview. The two small arrows beside Trace revisit up to 64 views with both scroll positions. Left and Right also travel through that history. Backspace steps back in a trace and returns to the route chooser on the overview.
+Choose **Technology → Power & metallurgy** or **Magic → Magical materials**. Click an item to see that junction in detail. Read down from sources through the selected step to later uses. Each card says whether it represents a quantity, a station, a tool, another route or a related step. Choose a neighbor to follow it. Choose the highlighted step or **Full map** to return to the overview. The two small arrows beside Trace revisit up to 64 views with both scroll positions. Left and Right also travel through that history. Backspace steps back in a trace and returns to the route chooser on the overview.
 
-Try **Steel Foundry → Trace → Iron Plate**. The recipe example needs two plates. You can see the workshop bench, its tool and the alternative metal press together. Clicking a listed input traces its source or checks your learned recipes. **Plan supplies** opens the build list. **Live recipe** shows the server page. The diagrams cover selected examples and the server can change recipes. A line alone imposes no unlock requirement.
+Try **Steel Foundry → Iron Plate**. The recipe example needs two plates. You can see the workshop bench, its tool and the alternative metal press together. Clicking a listed input traces its source or checks your learned recipes. **Plan supplies** opens the build list. **Live recipe** shows the server page. The diagrams cover selected examples and the server can change recipes. A line alone imposes no unlock requirement.
 
 OpenAI Codex (GPT-6) implemented the local quest and trace pages. Regenerate the three original landscape strips with `python tools/quest_landscapes.py`. Run QuestReview, FieldJournalClientTests, EncyclopediaProgressionClientGameTests and ProjectReview in the isolated client suite. FieldJournalGameTests covers the server checklist.
 
@@ -87,7 +87,7 @@ The local development fixture passed 41 required dedicated checks including the 
 
 ## Guided projects
 
-Open **B → Contents**, choose the technology or magic route and select **Projects**. Try **Keep a tank topped up** in search. Bookmark a project to find it again. Page Up and Page Down turn the list. The four numbered stops are suggestions you can visit in any order. Back retraces a related project and returns to your previous reading.
+Press **B**, expand **Field projects** and choose **Workshop projects** or **Magic projects**. Try **Keep a tank topped up** in search. Bookmark a project to find it again. The four numbered stops are suggestions you can visit in any order.
 
 * The workshop offers 22 starts, including [Bulk furnaces](bulk-furnaces.md). A hand bench can lead to fired building pieces or a mechanical line. Steel and electrical power have independent entries. Pick a problem first, such as sorting a shipment or keeping a buffer full.
 * In a workshop step, **Factory jobs** looks up that station in the connected server's index. For a material it tries **Makes**, then **Uses**. Switch direction or choose **All jobs** to explore. A gathering, wiring or hand craft step can have no indexed job. **Recipes** looks up the example in the existing learned crafting browser. Your building worksheet stays available.
@@ -102,7 +102,7 @@ OpenAI Codex (GPT-6), December local implementation. Further specialty writing, 
 
 ## Keyboard and reading history
 
-Choose **?** on Contents for controls. Tab through controls and use Enter or Space on a button. The highlighted border shows keyboard focus on book tabs. Search guides, Find items and the Build list browser support Ctrl + F. In Find items use the arrows to choose a result, Enter to read it and F6 to switch sides. In Stamps use arrows or Home and End to inspect prints without changing your title.
+Choose **?** on the map for controls. Tab through controls and use Enter or Space on a button. The highlighted border shows keyboard focus on book tabs. Search guides, Find items and the Build list browser support Ctrl + F. In Find items use the arrows to choose a result, Enter to read it and F6 to switch sides. In Stamps use arrows or Home and End to inspect prints without changing your title.
 
 In chapter readings use Alt + Left and Alt + Right to retrace links, or use the arrows in the footer. The last sixteen visits keep the topic and scroll offset for this connection. A fresh branch clears the forward trail. Pages removed on refresh fall out of the trail. Child screens retain their own Back controls.
 

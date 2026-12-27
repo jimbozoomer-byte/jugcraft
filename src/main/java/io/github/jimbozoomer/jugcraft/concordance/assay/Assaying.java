@@ -260,11 +260,17 @@ public final class Assaying {
 			dissolve(player, stack, material);
 			return;
 		}
+		long payout = material.dissolvable() ? Assay.dissolve(material, stack.getCount()) : 0;
 		player.sendSystemMessage(Component.translatable("message.jugcraft.concordance.assay.value", stack.getHoverName(), material.exact().toString(),
-				stack.getCount(), material.dissolvable() ? Assay.dissolve(material, stack.getCount()) : 0,
+				stack.getCount(), payout,
 				material.formable() ? Assay.form(material, 1) : "-"));
 		if (!material.dissolvable()) {
 			refuse(player, stack, "not_dissolvable");
+			return;
+		}
+		if (payout == 0 && !material.formable()) {
+			PENDING.remove(player.getUUID());
+			player.sendOverlayMessage(Component.translatable("screen.jugcraft.pattern.input_4"));
 			return;
 		}
 		PENDING.put(player.getUUID(), new Pending(item, stack.getCount(), now + CONFIRM_TICKS));
@@ -291,6 +297,13 @@ public final class Assaying {
 			return 0;
 		}
 		long grains = Assay.dissolve(material, count);
+		// Clipping a paying batch to the remaining ledger space can leave only a
+		// fraction. A salvage-only input cannot even teach a pattern in exchange.
+		if (grains == 0 && !material.formable()) {
+			if (room == 0) refuse(player, stack, "full");
+			else player.sendOverlayMessage(Component.translatable("screen.jugcraft.pattern.input_4"));
+			return 0;
+		}
 		Reservoir.Insertion insertion = new Reservoir(PRIMA, balance(player), Assay.MAX_BALANCE).insert(PRIMA, grains, Overflow.REJECT);
 		if (grains > 0 && insertion.outcome() != Reservoir.Outcome.DONE) {
 			refuse(player, stack, "full");

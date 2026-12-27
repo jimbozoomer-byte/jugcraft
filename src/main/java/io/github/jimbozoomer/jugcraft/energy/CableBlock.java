@@ -104,7 +104,10 @@ public class CableBlock extends PipeBlock implements EnergyConnectable {
 	private static BlockState connections(BlockGetter level, BlockPos pos, BlockState state) {
 		for (Map.Entry<Direction, BooleanProperty> entry : PROPERTY_BY_DIRECTION.entrySet()) {
 			Direction direction = entry.getKey();
-			BlockState neighbor = level.getBlockState(pos.relative(direction));
+			BlockPos next = pos.relative(direction);
+			// Keep an existing arm until its neighbor is loaded and can be checked.
+			if (level instanceof LevelReader reader && !reader.hasChunkAt(next)) continue;
+			BlockState neighbor = level.getBlockState(next);
 			state = state.setValue(entry.getValue(), connectsTo(level, pos, direction, neighbor));
 		}
 		return state;
@@ -121,8 +124,8 @@ public class CableBlock extends PipeBlock implements EnergyConnectable {
 			// Only faces that really take power: a machine's power socket, never an unpowered machine.
 			return machine.acceptsPower(neighbor, direction.getOpposite());
 		}
-		if (neighbor.getBlock() instanceof EnergyConnectable) {
-			return true;
+		if (neighbor.getBlock() instanceof EnergyConnectable socket) {
+			return socket.connectsEnergy(neighbor, direction.getOpposite());
 		}
 		return level instanceof Level realLevel && !neighbor.isAir()
 				&& EnergyStorage.SIDED.find(realLevel, pos.relative(direction), direction.getOpposite()) != null;

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "jugcraft:block/ore_refinery/module_enrichment",
+      "y": 270
+    },
+    "facing=north": {
+      "model": "jugcraft:block/ore_refinery/module_enrichment",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "jugcraft:block/ore_refinery/module_enrichment"
+    },
+    "facing=west": {
+      "model": "jugcraft:block/ore_refinery/module_enrichment",
+      "y": 90
+    }
+  }
+}

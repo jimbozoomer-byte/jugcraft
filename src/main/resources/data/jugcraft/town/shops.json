@@ -576,11 +576,6 @@
           "price": 1
         },
         {
-          "item": "minecraft:string",
-          "count": 64,
-          "price": 1
-        },
-        {
           "item": "minecraft:bone",
           "count": 64,
           "price": 1

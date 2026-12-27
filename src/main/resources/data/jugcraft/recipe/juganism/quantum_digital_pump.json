@@ -1,0 +1,26 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "category": "misc",
+  "type": "jugcraft:pump_upgrade",
+  "pattern": [
+    "UTU",
+    "QPQ",
+    "ETE"
+  ],
+  "key": {
+    "U": "#c:circuits/ultimate",
+    "T": "jugcraft:teleportation_core",
+    "Q": "jugcraft:quantum_entangloporter",
+    "P": "jugcraft:quantum_fluid_pump",
+    "E": "jugcraft:juganism_electric_pump"
+  },
+  "result": {
+    "id": "jugcraft:quantum_digital_pump",
+    "count": 1
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:juganism_crushing",
+  "ingredient": "jugcraft:jimta_quartz_slab",
+  "result": {
+    "count": 1,
+    "id": "jugcraft:jimta_chiseled_quartz_slab"
+  },
+  "time": 200
+}

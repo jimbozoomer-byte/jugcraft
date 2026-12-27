@@ -1,0 +1,15 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:juganism_sawing",
+  "ingredient": "minecraft:cherry_trapdoor",
+  "result": {
+    "count": 3,
+    "id": "minecraft:cherry_planks"
+  },
+  "time": 200
+}

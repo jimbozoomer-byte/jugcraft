@@ -28,5 +28,11 @@
     "recipes": [
       "jugcraft:nouveau/ritual_conjure_island_plains"
     ]
-  }
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "concordance"
+    }
+  ]
 }

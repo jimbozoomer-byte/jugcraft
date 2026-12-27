@@ -19,6 +19,9 @@ public final class StarterGuidanceGameTests {
         var ids = sent.pages().stream().map(EncyclopediaPayload.Page::id).toList();
         h.assertTrue(ids.containsAll(StarterGuides.IDS), "Every starter route is available to a newcomer");
         h.assertTrue(ids.containsAll(List.of("nouveau", "jimta_network", "jimta_guides", "caverns")), "Late registered guides are not truncated");
+        var discovery = sent.pages().stream().filter(p -> p.id().equals("find_content")).findFirst().orElseThrow();
+        h.assertTrue(discovery.rows().stream().anyMatch(row -> row.text().getString().contains("JugFactory")),
+                "Find Content includes subject searches, even when no item is held");
         var tech = sent.pages().stream().filter(p -> p.id().equals("technology_start")).findFirst().orElseThrow();
         h.assertTrue(tech.rows().stream().filter(r -> r.grid().isPresent()).count() >= 5, "Starter recipes are read from the actual server");
         var buf = new RegistryFriendlyByteBuf(io.netty.buffer.Unpooled.buffer(), h.getLevel().registryAccess());
@@ -31,7 +34,7 @@ public final class StarterGuidanceGameTests {
     }
     @GameTest public void removedRecipeIsUnavailableAndCountsArePersonal(GameTestHelper h) {
         var player = TestPlayers.mock(h);
-        player.getInventory().add(new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(io.github.jimbozoomer.jugcraft.Jugcraft.id("bronze_ingot")), 2));
+        player.getInventory().add(new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(io.github.jimbozoomer.jugcraft.Jugcraft.id("osmium_ingot")), 2));
         var out = new PageWriter(player, id -> Optional.empty());
         StarterGuides.write("technology_start", player, out);
         h.assertTrue(out.rows().stream().noneMatch(r -> r.grid().isPresent()), "No stale baked crafting grids");
@@ -39,12 +42,12 @@ public final class StarterGuidanceGameTests {
         var other = TestPlayers.mock(h);
         var otherOut = new PageWriter(other, id -> Optional.empty());
         StarterGuides.write("technology_start", other, otherOut);
-        java.util.function.Function<PageWriter, Object> bronzeCount = writer -> writer.rows().stream()
+        java.util.function.Function<PageWriter, Object> osmiumCount = writer -> writer.rows().stream()
             .filter(r -> r.text().getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents t
                 && t.getKey().equals("encyclopedia.jugcraft.have_now"))
             .map(r -> ((net.minecraft.network.chat.contents.TranslatableContents)r.text().getContents()).getArgs()[1]).findFirst().orElseThrow();
-        h.assertValueEqual(bronzeCount.apply(out), 2, "Reader sees their carried bronze");
-        h.assertValueEqual(bronzeCount.apply(otherOut), 0, "Other player does not inherit the inventory checklist");
+        h.assertValueEqual(osmiumCount.apply(out), 2, "Reader sees their carried osmium");
+        h.assertValueEqual(osmiumCount.apply(otherOut), 0, "Other player does not inherit the inventory checklist");
         h.succeed();
     }
     @GameTest public void mentorIsFreeAndRejectsRemoteAndRepeatedRequests(GameTestHelper h) {

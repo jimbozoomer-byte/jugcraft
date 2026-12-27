@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jugcraft:obsidian_tnt",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "jugcraft:obsidian_tnt",
+            "state": {
+              "unstable": "false"
+            }
+          }
+        }
+      ],
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
+    }
+  ],
+  "random_sequence": "jugcraft:blocks/obsidian_tnt"
+}

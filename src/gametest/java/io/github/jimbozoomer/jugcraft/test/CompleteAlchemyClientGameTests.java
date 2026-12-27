@@ -158,10 +158,12 @@ public class CompleteAlchemyClientGameTests implements FabricClientGameTest {
             c.getInput().pressMouse(InputConstants.MOUSE_BUTTON_RIGHT);c.waitForScreen(AlchemyStorageCatalogueScreen.class);c.waitTicks(8);shot(c,"alchemy_material_catalogue");
             c.clickScreenButton("screen.jugcraft.alchemy_storage.next");c.waitTicks(5);c.clickScreenButton("screen.jugcraft.alchemy_storage.previous");c.waitTicks(5);close(c);
             server.runOnServer(s->hold(s.getPlayerList().getPlayers().getFirst(),"alchemy_manual"));c.waitTicks(15);
-            c.getInput().pressMouse(InputConstants.MOUSE_BUTTON_RIGHT);c.waitForScreen(AlchemyStorageManualScreen.class);c.waitTicks(6);
-            c.clickScreenButton("screen.jugcraft.alchemy_storage.manual.title_3");shot(c,"alchemy_manual_storage");
+            c.getInput().pressMouse(InputConstants.MOUSE_BUTTON_RIGHT);c.waitForScreen(GuideAtlas.class);c.waitTicks(6);
+            c.runOnClient(mc->{if(!((GuideAtlas)mc.gui.screen()).activate("3"))throw new AssertionError("Missing storage topic");});
+            c.waitTicks(4);shot(c,"alchemy_manual_storage");
             int scale=c.computeOnClient(mc->mc.options.guiScale().get());c.runOnClient(mc->{mc.options.guiScale().set(1);mc.resizeGui();});c.waitTicks(5);shot(c,"alchemy_manual_scale1");
-            c.runOnClient(mc->{mc.options.guiScale().set(scale);mc.resizeGui();});close(c);
+            c.runOnClient(mc->{mc.options.guiScale().set(scale);mc.resizeGui();mc.gui.screen().onClose();});
+            c.waitForScreen(GuideAtlas.class);close(c);
             server.runOnServer(s->hold(s.getPlayerList().getPlayers().getFirst(),"transmutation_tablet"));c.waitTicks(15);
             c.getInput().pressMouse(InputConstants.MOUSE_BUTTON_RIGHT);c.waitForScreen(AlchemyPatternScreen.class);c.waitTicks(8);shot(c,"portable_transmutation_tablet");close(c);
             server.runCommand("tp @p %.1f %d %.1f 180 9".formatted(x-11.5,y,z+4.5));c.waitTicks(40);shot(c,"alchemy_armor_sets");

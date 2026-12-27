@@ -1,0 +1,19 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "sulfur"
+    }
+  ],
+  "type": "jugcraft:enriching",
+  "ingredient": "#c:dusts/sulfur",
+  "result": {
+    "count": 1,
+    "id": "minecraft:gunpowder"
+  },
+  "time": 200
+}

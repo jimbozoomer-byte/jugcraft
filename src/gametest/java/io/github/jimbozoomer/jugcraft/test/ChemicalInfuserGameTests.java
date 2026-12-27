@@ -357,13 +357,9 @@ public class ChemicalInfuserGameTests {
 		});
 	}
 
-	/**
-	 * The Infuser runs exactly its one capability recipe; the Synthesis Converter keeps its own three and never sees
-	 * the Infuser's. And its construction: 4 steel plates, 2 steel fluid pipes, a Tinplate Tank, copper cable and a
-	 * basic circuit.
-	 */
+	/** Existing Infusers keep their recipes and catalyst bed after both station crafts retire. */
 	@GameTest
-	public void itRunsItsOwnRecipeAndIsBuiltFromTheStarterBill(GameTestHelper helper) {
+	public void existingInfusersKeepTheirJobsAfterRetirement(GameTestHelper helper) {
 		ServerLevel level = helper.getLevel();
 		FormMachineBlockEntity machine = place(helper, new BlockPos(2, 1, 2), Direction.NORTH);
 		List<FluidRecipes.Entry> own = machine.recipes(level.getServer()).stream()
@@ -397,8 +393,10 @@ public class ChemicalInfuserGameTests {
 		CraftingInput infuser = CraftingInput.of(3, 3, List.of(plate, pipe, plate, stack("copper_cable"), stack("fluid_tank"),
 				stack("basic_circuit"), plate, pipe, plate));
 		Optional<RecipeHolder<CraftingRecipe>> built = crafting.getRecipeFor(infuser, level);
-		helper.assertTrue(built.isPresent() && built.get().value().assemble(infuser).is(IndustrialForms.CHEMICAL_INFUSER.asItem()),
-				"Four plates, two steel fluid pipes, copper cable, a Tinplate Tank and a basic circuit make the Infuser");
+		helper.assertTrue(built.isEmpty(), "The old starter bill is retired");
+		CraftingInput expanded = CraftingInput.of(3, 3, List.of(plate, stack("fluid_tank"), plate, pipe,
+				stack("basic_circuit"), pipe, plate, stack("copper_cable"), plate));
+		helper.assertTrue(crafting.getRecipeFor(expanded, level).isEmpty(), "The alternate bill is retired");
 		// Its catalyst bed: a nickel ingot between two fired bricks.
 		ItemStack brick = new ItemStack(Items.BRICK);
 		CraftingInput bed = CraftingInput.of(3, 1, List.of(brick, stack("nickel_ingot"), brick));

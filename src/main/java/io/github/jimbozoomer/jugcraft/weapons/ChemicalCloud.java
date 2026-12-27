@@ -73,7 +73,8 @@ public class ChemicalCloud extends Entity {
 	public static ChemicalCloud spawn(ServerLevel level, Vec3 center, Kind kind, @Nullable Entity owner) {
 		ChemicalCloud cloud = new ChemicalCloud(FieldChemistry.CHEMICAL_CLOUD, level);
 		cloud.kind = kind;
-		cloud.ownerId = owner == null ? null : owner.getUUID();
+		UUID player = PlayerCombat.responsible(owner);
+		cloud.ownerId = player != null ? player : owner == null ? null : owner.getUUID();
 		cloud.snapTo(center.x, center.y, center.z, 0.0F, 0.0F);
 		level.addFreshEntity(cloud);
 		level.playSound(null, center.x, center.y, center.z, kind == Kind.THERMITE ? SoundEvents.FIRECHARGE_USE
@@ -127,7 +128,8 @@ public class ChemicalCloud extends Entity {
 		for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(kind.radius + 1.0),
 				target -> target.isAlive() && !target.isSpectator() && target.getType() != EntityTypes.ARMOR_STAND
 						&& contains(target))) {
-			if (!FieldChemistry.mayAffect(owner, target)) {
+			if ((owner == null && ownerId != null && target instanceof Player && !ownerId.equals(target.getUUID()))
+					|| !FieldChemistry.mayAffect(owner, target)) {
 				continue;
 			}
 			// A hanging gas curtain between the cloud and the target keeps chlorine and smoke out (not thermite's fire).

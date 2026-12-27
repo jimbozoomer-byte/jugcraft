@@ -7,17 +7,17 @@
   ],
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
-  "pattern": [
-    "#",
-    "#",
-    "S"
-  ],
   "key": {
-    "#": "#c:ingots/steel",
-    "S": "minecraft:stick"
+    "I": "#c:ingots/steel",
+    "R": "minecraft:iron_ingot"
   },
+  "pattern": [
+    "I",
+    "I",
+    "R"
+  ],
   "result": {
-    "id": "jugcraft:steel_sword",
-    "count": 1
+    "count": 1,
+    "id": "jugcraft:steel_sword"
   }
 }

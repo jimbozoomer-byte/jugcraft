@@ -1,13 +1,6 @@
 # Electrolysis energy floor
 
-Status: implemented on the contributor's fork (a data check, no gameplay change); CI green; pending review.
-Stacked on the [Large Gas Burning Generator](industrial-large-gas-burning-generator.md) and the branches below it.
-
-Proposal issue: none. TODO item: "Enforce the electrolysis energy floor before any expanded or bulk Separator."
-
-**From the owner's plan:** the floor of 256 JE per mB of hydrogen (a proposal in the [Electrolytic Separator](industrial-electrolytic-separator.md#balance-and-automation) and the [starter gas factory](industrial-starter-gas-and-acid-factory.md)), to be enforced before a larger Separator.
-
-**This change's choice:** how the floor is applied, below.
+Implemented in the local checkout. The December 25 [JUGANISM power check](juganism.md#hydrogen-across-machine-families) covers the interaction between both generations of separators and gas burners.
 
 Owner: jimbozoomer-byte
 Target milestone and tier: steel era, the starter gas factory
@@ -15,39 +8,28 @@ Primary specialty and supported player role: none (a balance guard)
 
 ## Player experience
 
-Nothing changes in play today. The check exists so a later bigger Separator cannot quietly make hydrogen cheaper than the plan allows.
-
-Without it, a bulk Separator with four efficiency cards would make hydrogen for 134.4 JE/mB. Every generator burns hydrogen at 128 JE/mB, so hydrogen would become a nearly lossless battery, one small bonus away from a power loop.
-
-## Connections
-
-- **Input producer / output consumer:** none; it reads `tools/industrial_forms.py`, `tools/machines.py` and `OperatingProfile.java`.
-- **Technology connection:** the shared form foundation's operating profiles and upgrade cards.
-- **Magic connection:** none.
+Both JUGANISM gas burners return **200 JE per mB of hydrogen**. Splitting water and burning all the hydrogen can recover the cost of the split. It cannot power the rest of the line. The older Fuel Cell, [Gas Burning Generator](industrial-gas-burning-generator.md), [Large Gas Burning Generator](industrial-large-gas-burning-generator.md) and Combined Cycle Power Plant return 128 JE per mB.
 
 ## Balance and automation
 
-Two changes to `tools/check_mod_data.py`:
+| Machine | Water per batch | Hydrogen | Cheapest batch | JE per mB of hydrogen |
+| --- | ---: | ---: | ---: | ---: |
+| JUGANISM Electrolytic Separator, either size | 2 mB | 2 mB | 400 JE | 200 |
+| [Entry Electrolytic Separator](industrial-electrolytic-separator.md), four efficiency cards | 1,000 mB | 500 mB | 100,000 JE | 200 |
+| [Bulk Electrolytic Separator](industrial-bulk-electrolytic-separator.md), no cards | 1,000 mB | 500 mB | 164,000 JE | 328 |
 
-1. **The loop audit counts profile savings.** `cheapest_electrolysis` already counted four efficiency cards. It now also counts the share an expanded (90%) or bulk (80%) form's lanes pay, rounded up as `OperatingProfile.lanePerTick` does. So no generator can burn a fuel for as much as its cheapest electric making costs on any form, large ones included.
-2. **The floor.** `check_electrolysis_floor` fails any expanded or bulk form whose recipe makes hydrogen from electricity alone for less than 256 JE/mB. That cost includes:
-   - every card it takes;
-   - its profile saving;
-   - the electric cost of any non-water inputs.
+JUGANISM Speed Upgrades raise throughput and Energy Upgrades increase storage. Each split retains its price. With brine the machine spends 400 JE for 1 mB each of sodium and chlorine. With heavy water it spends 800 JE for 2 mB of deuterium and 1 mB of oxygen.
 
-   Recipes that use items (coal, crops) are not electricity routes and are not held to it.
+The older entry machine makes 250 mB of hydrogen per 1,000 mB of brine. Four efficiency cards bring that batch down to 50,000 JE. On each paid tick, `MachineForm.laneCost` charges at least the hydrogen burn value divided by the required tick count, rounded up. The recipe screen uses the same calculation.
 
-**The entry Separator is not held to the floor.** It has no profile saving, and its doc already records 168 JE/mB with four cards (the Fuel Cell returns 128, at most 76%). Lifting it to 256 would change today's play and needs the owner's decision.
+## Connections
 
-**Results today:**
-- No form breaches the floor.
-- The audit's cheapest hydrogen is still 168 JE/mB.
-
-**Probe:** the same forms with the Separator set to bulk and then expanded are caught at 134.4 and 152.0 JE/mB.
+- `tools/check_mod_data.py` uses the actual inlet fluid, batch size and split cost from the JUGANISM recipes. `cheapest_electrolysis` includes the cost of producing upstream fluids when that route is available in the audit. A missing feed route contributes no candidate. Recipes that consume solid feed fall outside this electricity-only check.
+- The [starter gas factory](industrial-starter-gas-and-acid-factory.md) calls for a separate **256 JE/mB minimum** on expanded and bulk industrial forms. `check_electrolysis_floor` accounts for efficiency cards and the 90% expanded or 80% bulk draw, rounded up per tick. The JUGANISM Large Electrolytic Separator uses the JUGANISM split price.
 
 ## Multiplayer and persistence
 
-Not applicable: nothing in game changes.
+The server stores the duration that an industrial separator's paid ticks represent. Changing speed converts the paid fraction to the new duration, rounding down. Older saves keep their existing progress on first load.
 
 ## Dependencies and assets
 
@@ -55,15 +37,8 @@ None.
 
 ## Verification
 
-Locally:
-- `python tools/check_mod_data.py`: passed.
-- The probe above was run by setting the Separator's profile in memory: both larger profiles were caught.
+The December 25 server run passed both `ElectrolyticSeparatorGameTests` regressions. One measures 100,000 JE for the water batch with four efficiency cards. The other adds four speed cards halfway through a brine batch and checks the paid fraction and final bill.
 
-### Results
+Run `python -m unittest scripts.tests.test_bulk_factory_integration -v` to check each industrial separator independently, the combined minimum and the bulk limit. A controlled upstream supply tests the JUGANISM water, brine and heavy-water branches separately.
 
-**Run [38498552563](https://github.com/mmme123-spec/jugcraftfork/actions/runs/38498552563) (commit 447f9797) passed:** the data checks with the new floor check, the build, every server game test with and without optional integrations, and all five client test shards.
-
-## Rollout and open questions
-
-- **Owner decision:** whether the entry Separator should also be held to 256 JE/mB. This would mean weaker efficiency cards on it.
-- **Next step:** a 4×4×6 bulk Separator, the brief's larger variant, needs a recipe priced at or above the floor. Taking no efficiency cards would do it: its 800-tick water batch at 80% of 256 JE/t makes 500 mB of hydrogen for about 328 JE/mB. Allowing cards but capping them is another option. Since built without cards: the [Bulk Electrolytic Separator](industrial-bulk-electrolytic-separator.md), which also extends both checks to larger forms that run a smaller form's recipes.
+The [original CI run](https://github.com/mmme123-spec/jugcraftfork/actions/runs/38498552563) at `447f9797` covered the earlier industrial floor. OpenAI Codex (GPT-6) updated the local audit and tests for the JUGANISM integration.

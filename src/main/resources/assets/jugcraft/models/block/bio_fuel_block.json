@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "jugcraft:block/juganism/bio_fuel_block_side",
+    "top": "jugcraft:block/juganism/bio_fuel_block_top",
+    "bottom": "jugcraft:block/juganism/bio_fuel_block_bottom"
+  }
+}
