@@ -1,0 +1,284 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "jugcraft:block/funerary_basalt",
+    "patina": "jugcraft:block/sunwell_patina",
+    "patina_cap": "jugcraft:block/sunwell_patina_cap",
+    "silk": "jugcraft:block/sunwell_silk",
+    "spool": "jugcraft:block/sunwell_spool"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        1
+      ],
+      "to": [
+        16,
+        2,
+        15
+      ],
+      "faces": {
+        "up": {
+          "texture": "#patina_cap",
+          "uv": [
+            0,
+            0,
+            16,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#patina_cap",
+          "uv": [
+            0,
+            0,
+            16,
+            14
+          ]
+        },
+        "north": {
+          "texture": "#patina",
+          "uv": [
+            0,
+            0,
+            16,
+            2
+          ]
+        },
+        "south": {
+          "texture": "#patina",
+          "uv": [
+            0,
+            0,
+            16,
+            2
+          ]
+        },
+        "east": {
+          "texture": "#patina",
+          "uv": [
+            0,
+            0,
+            14,
+            2
+          ]
+        },
+        "west": {
+          "texture": "#patina",
+          "uv": [
+            0,
+            0,
+            14,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        2,
+        2
+      ],
+      "to": [
+        15,
+        7,
+        7
+      ],
+      "faces": {
+        "up": {
+          "texture": "#silk",
+          "uv": [
+            0,
+            0,
+            14,
+            5
+          ]
+        },
+        "down": {
+          "texture": "#silk",
+          "uv": [
+            0,
+            0,
+            14,
+            5
+          ]
+        },
+        "north": {
+          "texture": "#silk",
+          "uv": [
+            0,
+            0,
+            14,
+            5
+          ]
+        },
+        "south": {
+          "texture": "#silk",
+          "uv": [
+            0,
+            0,
+            14,
+            5
+          ]
+        },
+        "east": {
+          "texture": "#spool",
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ]
+        },
+        "west": {
+          "texture": "#spool",
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        2,
+        9
+      ],
+      "to": [
+        15,
+        7,
+        14
+      ],
+      "faces": {
+        "up": {
+          "texture": "#silk",
+          "uv": [
+            0,
+            0,
+            14,
+            5
+          ]
+        },
+        "down": {
+          "texture": "#silk",
+          "uv": [
+            0,
+            0,
+            14,
+            5
+          ]
+        },
+        "north": {
+          "texture": "#silk",
+          "uv": [
+            0,
+            0,
+            14,
+            5
+          ]
+        },
+        "south": {
+          "texture": "#silk",
+          "uv": [
+            0,
+            0,
+            14,
+            5
+          ]
+        },
+        "east": {
+          "texture": "#spool",
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ]
+        },
+        "west": {
+          "texture": "#spool",
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        7,
+        5.5
+      ],
+      "to": [
+        15,
+        12,
+        10.5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#silk",
+          "uv": [
+            0,
+            0,
+            14,
+            5.0
+          ]
+        },
+        "down": {
+          "texture": "#silk",
+          "uv": [
+            0,
+            0,
+            14,
+            5.0
+          ]
+        },
+        "north": {
+          "texture": "#silk",
+          "uv": [
+            0,
+            0,
+            14,
+            5
+          ]
+        },
+        "south": {
+          "texture": "#silk",
+          "uv": [
+            0,
+            0,
+            14,
+            5
+          ]
+        },
+        "east": {
+          "texture": "#spool",
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ]
+        },
+        "west": {
+          "texture": "#spool",
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ]
+        }
+      }
+    }
+  ]
+}

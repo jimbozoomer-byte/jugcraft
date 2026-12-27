@@ -1,0 +1,79 @@
+{
+  "variants": {
+    "panel=0": {
+      "model": "jugcraft:block/bellmarket_rose_glass_0"
+    },
+    "panel=1": {
+      "model": "jugcraft:block/bellmarket_rose_glass_1"
+    },
+    "panel=2": {
+      "model": "jugcraft:block/bellmarket_rose_glass_2"
+    },
+    "panel=3": {
+      "model": "jugcraft:block/bellmarket_rose_glass_3"
+    },
+    "panel=4": {
+      "model": "jugcraft:block/bellmarket_rose_glass_4"
+    },
+    "panel=5": {
+      "model": "jugcraft:block/bellmarket_rose_glass_5"
+    },
+    "panel=6": {
+      "model": "jugcraft:block/bellmarket_rose_glass_6"
+    },
+    "panel=7": {
+      "model": "jugcraft:block/bellmarket_rose_glass_7"
+    },
+    "panel=8": {
+      "model": "jugcraft:block/bellmarket_rose_glass_8"
+    },
+    "panel=9": {
+      "model": "jugcraft:block/bellmarket_rose_glass_9"
+    },
+    "panel=10": {
+      "model": "jugcraft:block/bellmarket_rose_glass_10"
+    },
+    "panel=11": {
+      "model": "jugcraft:block/bellmarket_rose_glass_11"
+    },
+    "panel=12": {
+      "model": "jugcraft:block/bellmarket_rose_glass_12"
+    },
+    "panel=13": {
+      "model": "jugcraft:block/bellmarket_rose_glass_13"
+    },
+    "panel=14": {
+      "model": "jugcraft:block/bellmarket_rose_glass_14"
+    },
+    "panel=15": {
+      "model": "jugcraft:block/bellmarket_rose_glass_15"
+    },
+    "panel=16": {
+      "model": "jugcraft:block/bellmarket_rose_glass_16"
+    },
+    "panel=17": {
+      "model": "jugcraft:block/bellmarket_rose_glass_17"
+    },
+    "panel=18": {
+      "model": "jugcraft:block/bellmarket_rose_glass_18"
+    },
+    "panel=19": {
+      "model": "jugcraft:block/bellmarket_rose_glass_19"
+    },
+    "panel=20": {
+      "model": "jugcraft:block/bellmarket_rose_glass_20"
+    },
+    "panel=21": {
+      "model": "jugcraft:block/bellmarket_rose_glass_21"
+    },
+    "panel=22": {
+      "model": "jugcraft:block/bellmarket_rose_glass_22"
+    },
+    "panel=23": {
+      "model": "jugcraft:block/bellmarket_rose_glass_23"
+    },
+    "panel=24": {
+      "model": "jugcraft:block/bellmarket_rose_glass_24"
+    }
+  }
+}

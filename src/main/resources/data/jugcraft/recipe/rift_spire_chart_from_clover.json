@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "CC",
+    "PP",
+    "PS"
+  ],
+  "key": {
+    "P": "jugcraft:rift_spire_planks",
+    "C": "jugcraft:silver_clover",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "jugcraft:rift_spire_chart_table",
+    "count": 1
+  }
+}

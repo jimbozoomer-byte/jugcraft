@@ -29,6 +29,8 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 public final class SnowVehicles {
     public static final String BIKE_ID="tracked_snowbike", SLED_ID="twin_ski_snowmobile";
     public static EntityType<SnowVehicle> BIKE,SLED;
+    public static EntityType<Snowcat> CREW,COACH;
+    public static Item CREW_KIT,COACH_KIT;
     public static Item BIKE_KIT,SLED_KIT;
 
     private SnowVehicles() {}
@@ -39,11 +41,24 @@ public final class SnowVehicles {
         SLED_KIT=kit(SLED_ID+"_kit",SLED,SnowVehicle::assign);
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
                 .register(out->{out.accept(BIKE_KIT);out.accept(SLED_KIT);});
+        CREW=cat("crew_snowcat",3.5F,3.81F);
+        COACH=cat("expedition_snowcoach",3.625F,3.875F);
+        CREW_KIT=kit("crew_snowcat_kit",CREW,Snowcat::assign);
+        COACH_KIT=kit("expedition_snowcoach_kit",COACH,Snowcat::assign);
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
+                .register(out->{out.accept(CREW_KIT);out.accept(COACH_KIT);});
         HillSleds.register();
         IceSkiff.register();
         LanternHillBoard.register();
         GoblinRopeTow.register();
         LanternHillRaces.register();
+    }
+
+    private static EntityType<Snowcat> cat(String name,float width,float height) {
+        var key=ResourceKey.create(Registries.ENTITY_TYPE,Jugcraft.id(name));
+        return Registry.register(BuiltInRegistries.ENTITY_TYPE,key,
+                EntityType.Builder.of(Snowcat::new,MobCategory.MISC)
+                        .sized(width,height).clientTrackingRange(12).updateInterval(1).noLootTable().build(key));
     }
 
     private static EntityType<SnowVehicle> vehicle(String name,float width,float height) {
@@ -101,13 +116,27 @@ public final class SnowVehicles {
             if(height==0 && (!(state.getBlock() instanceof SnowLayerBlock)
                     || level.getBlockState(ground.below()).getCollisionShape(level,ground.below()).isEmpty())) return InteractionResult.FAIL;
             machine.snapTo(ground.getX()+.5,ground.getY()+height,ground.getZ()+.5,owner.getYRot(),0);
+            // A long coach centered on the click would overlap a player standing at normal reach.
+            // Keep the clicked support under the rear half and move the center forward only as needed.
+            if(machine instanceof Snowcat cat && machine.getBoundingBox().intersects(owner.getBoundingBox())){
+                double yaw=Math.toRadians(owner.getYRot());
+                double dx=-Math.sin(yaw),dz=Math.cos(yaw);
+                double x=machine.getX(),z=machine.getZ(),y=machine.getY();
+                for(double offset=.25;offset<=(cat.coach()?3:2);offset+=.25){
+                    machine.snapTo(x+offset*dx,y,z+offset*dz,owner.getYRot(),0);
+                    if(!machine.getBoundingBox().intersects(owner.getBoundingBox()))break;
+                }
+            }
             assign.accept(machine,owner.getUUID());
             var area=machine.getBoundingBox();
             boolean publicLaunch = machine instanceof HillSled && LanternHillRaces.isLaunchPad(level, ground)
                     && clearToTravel(level, owner.getUUID(), area);
             if(!(publicLaunch || mayHandle(owner,area)) || level.containsAnyLiquid(area) || !level.noCollision(machine,area)
                     || !level.getEntities(machine,area,e->!e.isSpectator() && e.isPickable()).isEmpty()
-                    || !level.addFreshEntity(machine)) return InteractionResult.FAIL;
+                    || !level.addFreshEntity(machine)) {
+                if(machine instanceof Snowcat)owner.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("hint.jugcraft.snowcat_clear"));
+                return InteractionResult.FAIL;
+            }
             use.getItemInHand().consume(1,owner);
             return InteractionResult.SUCCESS;
         }

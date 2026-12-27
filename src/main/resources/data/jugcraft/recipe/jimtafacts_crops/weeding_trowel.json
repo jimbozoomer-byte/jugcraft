@@ -1,11 +1,13 @@
 {
-  "type": "minecraft:crafting_shapeless",
+  "type": "minecraft:crafting_shaped",
   "category": "misc",
-  "ingredients": [
-    "minecraft:iron_ingot",
-    "minecraft:stick",
-    "minecraft:stick"
+  "pattern": [
+    "ISS"
   ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "S": "minecraft:stick"
+  },
   "result": {
     "id": "jugcraft:jimta_weeding_trowel",
     "count": 1

@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=north,mail=0": {
+      "model": "jugcraft:block/saucer_post"
+    },
+    "facing=east,mail=0": {
+      "model": "jugcraft:block/saucer_post",
+      "y": 90
+    },
+    "facing=south,mail=0": {
+      "model": "jugcraft:block/saucer_post",
+      "y": 180
+    },
+    "facing=west,mail=0": {
+      "model": "jugcraft:block/saucer_post",
+      "y": 270
+    },
+    "facing=north,mail=1": {
+      "model": "jugcraft:block/saucer_post_packed"
+    },
+    "facing=east,mail=1": {
+      "model": "jugcraft:block/saucer_post_packed",
+      "y": 90
+    },
+    "facing=south,mail=1": {
+      "model": "jugcraft:block/saucer_post_packed",
+      "y": 180
+    },
+    "facing=west,mail=1": {
+      "model": "jugcraft:block/saucer_post_packed",
+      "y": 270
+    },
+    "facing=north,mail=2": {
+      "model": "jugcraft:block/saucer_post_delivered"
+    },
+    "facing=east,mail=2": {
+      "model": "jugcraft:block/saucer_post_delivered",
+      "y": 90
+    },
+    "facing=south,mail=2": {
+      "model": "jugcraft:block/saucer_post_delivered",
+      "y": 180
+    },
+    "facing=west,mail=2": {
+      "model": "jugcraft:block/saucer_post_delivered",
+      "y": 270
+    }
+  }
+}

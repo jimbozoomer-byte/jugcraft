@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " V ",
+    "GRG",
+    " G "
+  ],
+  "key": {
+    "G": "minecraft:gold_nugget",
+    "R": "minecraft:flower_pot",
+    "V": "minecraft:warped_roots"
+  },
+  "result": {
+    "id": "jugcraft:folio_vase",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

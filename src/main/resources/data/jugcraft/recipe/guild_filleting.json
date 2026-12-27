@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SS",
+    "II"
+  ],
+  "key": {
+    "S": "jugcraft:tide_slate",
+    "I": "jugcraft:choir_inlay"
+  },
+  "result": {
+    "id": "jugcraft:guild_filleting",
+    "count": 4
+  }
+}

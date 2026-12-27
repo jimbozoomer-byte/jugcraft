@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/pageant/gold_ribbon_parcel",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "jugcraft:block/pageant/gold_ribbon_parcel",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/pageant/gold_ribbon_parcel",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/pageant/gold_ribbon_parcel",
+      "y": 270
+    }
+  }
+}

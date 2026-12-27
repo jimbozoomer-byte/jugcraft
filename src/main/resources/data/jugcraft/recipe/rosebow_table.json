@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP",
+    "GCW",
+    "S S"
+  ],
+  "key": {
+    "P": "minecraft:pink_wool",
+    "G": "minecraft:gold_nugget",
+    "C": "minecraft:cherry_planks",
+    "W": "minecraft:white_wool",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "jugcraft:rosebow_table",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

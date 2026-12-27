@@ -25,10 +25,11 @@ public final class SeasonCalendar {
 	public static final int DAYS = 365;
 	/** Half a year, for the southern hemisphere. */
 	public static final int SOUTH_OFFSET = 182;
-	/** Winter snow falls and lies from season day 335 (1 December) to day 59 (28 February); it melts after. */
+	/** Winter snow falls and lies from season day 335 (1 December) to day 73 (14 March); it melts after. */
 	public static final int SNOW_FROM = 335;
-	public static final int SNOW_UNTIL = 59;
+	public static final int SNOW_UNTIL = 73;
 	public static final int MAX_SNOW_DEPTH = 8;
+	private static final Window WINTER_STORMS = new Window(MonthDay.of(11, 25), MonthDay.of(3, 10));
 
 	/** How the season is chosen: from the date, fixed to one season (for testing and off-season worlds) or off. */
 	public enum Mode {
@@ -94,7 +95,7 @@ public final class SeasonCalendar {
 	 */
 	public record Settings(Mode mode, boolean southern, ZoneId zone, boolean snow, int snowDepth, Feast feast, int feastDays,
 			Window december, MonthDay fixedDate) {
-		public static final Settings DEFAULT = new Settings(Mode.AUTO, false, ZoneId.of("UTC"), false, 2, Feast.US, 4,
+		public static final Settings DEFAULT = new Settings(Mode.AUTO, false, ZoneId.of("UTC"), true, 2, Feast.US, 4,
 				new Window(MonthDay.of(Month.DECEMBER, 1), MonthDay.of(Month.JANUARY, 6)), null);
 
 		/** The settings in config/jugcraft.properties; an unreadable value keeps its default and logs a warning. */
@@ -148,23 +149,29 @@ public final class SeasonCalendar {
 		}
 
 		/**
-		 * Whether winter snow falls and lies on {@code today}: the option is on and it is winter, by the calendar month
-		 * when following the date (December to February in the north, June to August in the south) or the fixed mode.
+		 * Whether winter snow falls and lies on {@code today}: the option is on and it is winter, by date
+		 * when following the date (global winter plus June to August in the south) or the fixed mode.
 		 */
 		public boolean snowOn(LocalDate today) {
 			if (!snow) {
 				return false;
 			}
 			if (mode == Mode.AUTO || fixedDate != null) {
-				return globalWinterOn(today) || isSnowMonth(effectiveDate(today).getMonth(), southern);
+				return globalWinterOn(today) || southern && isSnowMonth(effectiveDate(today).getMonth(), true);
 			}
 			return isSnowSeason(mode.day);
 		}
 
-		/** December through February follow the server's calendar date in both hemispheres. */
+		/** Storm timing follows the global calendar, independently of snow accumulation. */
+		public boolean winterStormsOn(LocalDate today) {
+			return mode == Mode.AUTO || fixedDate != null
+					? WINTER_STORMS.contains(effectiveDate(today)) : mode == Mode.WINTER;
+		}
+
+		/** December 1 through March 14 follow the server's calendar date in both hemispheres. */
 		public boolean globalWinterOn(LocalDate today) {
 			return mode == Mode.AUTO || fixedDate != null
-					? isSnowMonth(effectiveDate(today).getMonth(), false) : mode == Mode.WINTER;
+					? isSnowSeason(seasonDay(effectiveDate(today), false)) : mode == Mode.WINTER;
 		}
 
 		/** The events running on {@code today}, in {@link Event} order. */
@@ -225,7 +232,7 @@ public final class SeasonCalendar {
 				: month == Month.DECEMBER || month == Month.JANUARY || month == Month.FEBRUARY;
 	}
 
-	/** Whether a season day is in the snow season (1 December to 28 February in the north). */
+	/** Whether a season day is in the snow season (1 December to 14 March). */
 	public static boolean isSnowSeason(int day) {
 		return day >= SNOW_FROM || day >= 1 && day <= SNOW_UNTIL;
 	}

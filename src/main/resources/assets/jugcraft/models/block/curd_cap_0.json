@@ -1,0 +1,425 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "blue": "jugcraft:block/luna_blue",
+    "cream": "jugcraft:block/luna_cream",
+    "curd_gills": "jugcraft:block/curd_gills",
+    "curd_spots": "jugcraft:block/curd_spots",
+    "particle": "jugcraft:block/curd_spots"
+  },
+  "elements": [
+    {
+      "from": [
+        7,
+        0,
+        7
+      ],
+      "to": [
+        9,
+        1,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cream",
+          "uv": [
+            7,
+            15,
+            9,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#cream",
+          "uv": [
+            7,
+            15,
+            9,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#cream",
+          "uv": [
+            7,
+            15,
+            9,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#cream",
+          "uv": [
+            7,
+            15,
+            9,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#cream",
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ]
+        },
+        "down": {
+          "texture": "#cream",
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        1,
+        7
+      ],
+      "to": [
+        9,
+        2,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#curd_gills",
+          "uv": [
+            7,
+            14,
+            9,
+            15
+          ]
+        },
+        "south": {
+          "texture": "#curd_gills",
+          "uv": [
+            7,
+            14,
+            9,
+            15
+          ]
+        },
+        "west": {
+          "texture": "#curd_gills",
+          "uv": [
+            7,
+            14,
+            9,
+            15
+          ]
+        },
+        "east": {
+          "texture": "#curd_gills",
+          "uv": [
+            7,
+            14,
+            9,
+            15
+          ]
+        },
+        "up": {
+          "texture": "#curd_gills",
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ]
+        },
+        "down": {
+          "texture": "#curd_gills",
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ]
+        }
+      },
+      "light_emission": 2
+    },
+    {
+      "from": [
+        6,
+        2,
+        7
+      ],
+      "to": [
+        10,
+        3,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#blue",
+          "uv": [
+            6,
+            13,
+            10,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#blue",
+          "uv": [
+            6,
+            13,
+            10,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#blue",
+          "uv": [
+            7,
+            13,
+            9,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#blue",
+          "uv": [
+            7,
+            13,
+            9,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#curd_spots",
+          "uv": [
+            6,
+            7,
+            10,
+            9
+          ]
+        },
+        "down": {
+          "texture": "#blue",
+          "uv": [
+            6,
+            7,
+            10,
+            9
+          ]
+        }
+      },
+      "light_emission": 2
+    },
+    {
+      "from": [
+        7,
+        2,
+        6
+      ],
+      "to": [
+        9,
+        3,
+        7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#blue",
+          "uv": [
+            7,
+            13,
+            9,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#blue",
+          "uv": [
+            7,
+            13,
+            9,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#blue",
+          "uv": [
+            6,
+            13,
+            7,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#blue",
+          "uv": [
+            9,
+            13,
+            10,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#curd_spots",
+          "uv": [
+            7,
+            6,
+            9,
+            7
+          ]
+        },
+        "down": {
+          "texture": "#blue",
+          "uv": [
+            7,
+            9,
+            9,
+            10
+          ]
+        }
+      },
+      "light_emission": 2
+    },
+    {
+      "from": [
+        7,
+        2,
+        9
+      ],
+      "to": [
+        9,
+        3,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#blue",
+          "uv": [
+            7,
+            13,
+            9,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#blue",
+          "uv": [
+            7,
+            13,
+            9,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#blue",
+          "uv": [
+            9,
+            13,
+            10,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#blue",
+          "uv": [
+            6,
+            13,
+            7,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#curd_spots",
+          "uv": [
+            7,
+            9,
+            9,
+            10
+          ]
+        },
+        "down": {
+          "texture": "#blue",
+          "uv": [
+            7,
+            6,
+            9,
+            7
+          ]
+        }
+      },
+      "light_emission": 2
+    },
+    {
+      "from": [
+        7,
+        3,
+        7
+      ],
+      "to": [
+        9,
+        4,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#curd_spots",
+          "uv": [
+            7,
+            12,
+            9,
+            13
+          ]
+        },
+        "south": {
+          "texture": "#curd_spots",
+          "uv": [
+            7,
+            12,
+            9,
+            13
+          ]
+        },
+        "west": {
+          "texture": "#curd_spots",
+          "uv": [
+            7,
+            12,
+            9,
+            13
+          ]
+        },
+        "east": {
+          "texture": "#curd_spots",
+          "uv": [
+            7,
+            12,
+            9,
+            13
+          ]
+        },
+        "up": {
+          "texture": "#curd_spots",
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ]
+        },
+        "down": {
+          "texture": "#curd_spots",
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ]
+        }
+      },
+      "light_emission": 4
+    }
+  ]
+}

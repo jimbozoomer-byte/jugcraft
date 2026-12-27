@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "jugcraft:block/milkglass_pear_sapling_0"
+  }
+}

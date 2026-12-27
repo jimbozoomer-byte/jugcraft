@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "note=0": {
+      "model": "jugcraft:block/harbor_miniature"
+    },
+    "note=1": {
+      "model": "jugcraft:block/harbor_miniature_6"
+    },
+    "note=2": {
+      "model": "jugcraft:block/harbor_miniature_7"
+    },
+    "note=3": {
+      "model": "jugcraft:block/harbor_miniature_8"
+    },
+    "note=4": {
+      "model": "jugcraft:block/harbor_miniature_8"
+    },
+    "note=5": {
+      "model": "jugcraft:block/harbor_miniature_7"
+    },
+    "note=6": {
+      "model": "jugcraft:block/harbor_miniature_8"
+    },
+    "note=7": {
+      "model": "jugcraft:block/harbor_miniature_7"
+    },
+    "note=8": {
+      "model": "jugcraft:block/harbor_miniature_6"
+    },
+    "note=9": {
+      "model": "jugcraft:block/harbor_miniature"
+    }
+  }
+}

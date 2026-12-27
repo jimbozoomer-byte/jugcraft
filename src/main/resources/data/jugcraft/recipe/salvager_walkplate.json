@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MM",
+    "BB"
+  ],
+  "key": {
+    "M": "jugcraft:grazer_molt",
+    "B": "jugcraft:drift_breccia"
+  },
+  "result": {
+    "id": "jugcraft:salvager_walkplate",
+    "count": 8
+  }
+}

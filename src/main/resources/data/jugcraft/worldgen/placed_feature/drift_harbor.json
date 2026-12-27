@@ -1,0 +1,8 @@
+{
+  "feature": "jugcraft:drift_harbor",
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

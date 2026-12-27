@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/expedition_ladder"
+    },
+    "facing=east": {
+      "model": "jugcraft:block/expedition_ladder",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/expedition_ladder",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/expedition_ladder",
+      "y": 270
+    }
+  }
+}

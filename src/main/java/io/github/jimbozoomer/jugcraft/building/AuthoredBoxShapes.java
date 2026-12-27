@@ -3,6 +3,7 @@ package io.github.jimbozoomer.jugcraft.building;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import java.util.HashMap;
+import java.util.IdentityHashMap;
 import java.util.Map;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.shapes.BooleanOp;
@@ -13,6 +14,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public final class AuthoredBoxShapes {
     private static final ScopedValue<AuthoredBoxShapes> REGISTRATION = ScopedValue.newInstance();
     private final Map<JsonArray, VoxelShape> meshes = new HashMap<>();
+
+    private final Map<VoxelShape, VoxelShape> outlines = new IdentityHashMap<>();
 
     private AuthoredBoxShapes() {}
 
@@ -28,6 +31,11 @@ public final class AuthoredBoxShapes {
     /** Supplied coordinate arrays are immutable after parsing. Their contents, including box order, form the key. */
     public VoxelShape get(JsonArray boxes) {
         return meshes.computeIfAbsent(boxes, AuthoredBoxShapes::compile);
+    }
+
+    /** Share the precomputed traces across identical coloured sections during registration. */
+    public VoxelShape withCachedOutline(JsonArray boxes) {
+        return outlines.computeIfAbsent(get(boxes), CachedOutlineShape::new);
     }
 
     private static VoxelShape compile(JsonArray boxes) {

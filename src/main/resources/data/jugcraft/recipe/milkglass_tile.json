@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IC",
+    "CI"
+  ],
+  "key": {
+    "I": "jugcraft:lunaryan_ivory",
+    "C": "jugcraft:silver_clover"
+  },
+  "result": {
+    "id": "jugcraft:milkglass_tile",
+    "count": 8
+  }
+}

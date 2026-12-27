@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "S"
+  ],
+  "key": {
+    "S": "jugcraft:ashcombe_loose_stone"
+  },
+  "result": {
+    "id": "jugcraft:ashcombe_rubble",
+    "count": 2
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

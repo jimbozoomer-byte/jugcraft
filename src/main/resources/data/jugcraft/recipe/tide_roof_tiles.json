@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "DDD",
+    "DWD",
+    "DDD"
+  ],
+  "key": {
+    "D": "jugcraft:cut_lunar_basalt",
+    "W": "jugcraft:tide_blossom"
+  },
+  "result": {
+    "id": "jugcraft:tide_roof_tiles",
+    "count": 8
+  }
+}

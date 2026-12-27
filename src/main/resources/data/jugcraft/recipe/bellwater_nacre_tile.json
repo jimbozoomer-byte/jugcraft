@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NN",
+    "CC"
+  ],
+  "key": {
+    "N": "jugcraft:bellwater_nacre",
+    "C": "jugcraft:moon_chalk"
+  },
+  "result": {
+    "id": "jugcraft:bellwater_nacre_tile",
+    "count": 4
+  }
+}

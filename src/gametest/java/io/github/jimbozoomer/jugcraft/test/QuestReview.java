@@ -33,7 +33,7 @@ public final class QuestReview implements FabricClientGameTest {
     }
     static void press(ClientGameTestContext c,String... labels) {
         await(c,labels);
-        c.runOnClient(mc->find(mc,labels).onPress(new MouseButtonInfo(0,0)));
+        c.runOnClient(mc->find(mc,labels).onPress(new MouseButtonInfo(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT,0)));
         c.waitTicks(6);
     }
     static void shot(ClientGameTestContext c,String name) {

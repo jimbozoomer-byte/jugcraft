@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_transmute",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "guns"
+    }
+  ],
+  "category": "equipment",
+  "input": "jugcraft:marshal_revolver",
+  "material": "minecraft:brown_dye",
+  "result": {
+    "id": "jugcraft:satinwood_revolver"
+  }
+}

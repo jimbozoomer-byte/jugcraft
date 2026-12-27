@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ACA",
+    "GHG",
+    "MEM"
+  ],
+  "key": {
+    "A": "jugcraft:aluminum_plate",
+    "C": "jugcraft:advanced_circuit",
+    "G": "jugcraft:orbital_glass",
+    "H": "jugcraft:orbital_hull",
+    "M": "jugcraft:electric_motor",
+    "E": "jugcraft:launch_plating"
+  },
+  "result": {
+    "id": "jugcraft:wayfarer_lander",
+    "count": 1
+  }
+}

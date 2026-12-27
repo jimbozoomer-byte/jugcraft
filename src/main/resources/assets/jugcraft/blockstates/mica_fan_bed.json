@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "crop=0": {
+      "model": "jugcraft:block/mica_fan_bed_0"
+    },
+    "crop=1": {
+      "model": "jugcraft:block/mica_fan_bed_1"
+    },
+    "crop=2": {
+      "model": "jugcraft:block/mica_fan_bed_2"
+    },
+    "crop=3": {
+      "model": "jugcraft:block/mica_fan_bed_3"
+    }
+  }
+}

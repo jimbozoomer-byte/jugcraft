@@ -84,7 +84,7 @@ public class WinterFairClientTests implements FabricClientGameTest {
             c.takeScreenshot("fair_entry");
             c.runOnClient(mc->mc.gui.screen().children().stream().filter(Button.class::isInstance).map(Button.class::cast)
                     .filter(b->b.active && b.getMessage().getString().equals("Enter all four classes"))
-                    .findFirst().orElseThrow().onPress(new MouseButtonInfo(0,0)));
+                    .findFirst().orElseThrow().onPress(new MouseButtonInfo(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT,0)));
             c.waitFor(mc->mc.player.getInventory().countItem(BuiltInRegistries.ITEM.getValue(Jugcraft.id("fair_champion")))==1);
             c.waitTicks(6);
             c.takeScreenshot("fair_results");

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FF",
+    "WW"
+  ],
+  "key": {
+    "F": "jugcraft:buoyant_fleece",
+    "W": "jugcraft:cloudwillow_wicker"
+  },
+  "result": {
+    "id": "jugcraft:floating_fleece_cushion",
+    "count": 1
+  }
+}

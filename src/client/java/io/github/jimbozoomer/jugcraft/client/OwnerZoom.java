@@ -68,9 +68,9 @@ public final class OwnerZoom {
     public static float fov(float original,boolean hand){
         var client=Minecraft.getInstance();if(client.player==null)return original;
         if(hand&&!flag("hand_fov",true))return original;
-        return (float)Math.max(.5,original/sample());
+        return (float)Math.max(.5,original/Math.max(sample(),hand?1:WoodlandMechanisms.magnification()));
     }
-    public static double sensitivity(){return Math.pow(1/sample(),number("sensitivity_percent",100,0,100)/100);}
+    public static double sensitivity(){return Math.pow(1/Math.max(sample(),WoodlandMechanisms.magnification()),number("sensitivity_percent",100,0,100)/100);}
     public static boolean scroll(double amount){
         var client=Minecraft.getInstance();if(!active||!flag("scroll",true)||client.gui.screen()!=null||client.player==null||amount==0||!Double.isFinite(amount))return false;
         steps=Math.clamp(steps+Math.clamp(amount,-4,4),-7,number("max_steps",20,1,64));

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "jugcraft:block/moon_chalk",
+    "top": "jugcraft:block/moon_chalk",
+    "side": "jugcraft:block/moon_chalk"
+  }
+}

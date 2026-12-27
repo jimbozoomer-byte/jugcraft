@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP",
+    "BBB",
+    "PPP"
+  ],
+  "key": {
+    "P": "jugcraft:rift_spire_planks",
+    "B": "minecraft:book"
+  },
+  "result": {
+    "id": "jugcraft:rift_spire_bookshelf",
+    "count": 1
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "TBT",
+    "IMI",
+    " R "
+  ],
+  "key": {
+    "B": "minecraft:blue_dye",
+    "I": "minecraft:iron_ingot",
+    "M": "minecraft:iron_nugget",
+    "R": "minecraft:redstone",
+    "T": "minecraft:jungle_slab"
+  },
+  "result": {
+    "id": "jugcraft:milkglass_press",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

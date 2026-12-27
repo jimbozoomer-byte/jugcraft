@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_lightning_rod",
+  "textures": {
+    "texture": "jugcraft:block/sunmetal_finial_on"
+  }
+}

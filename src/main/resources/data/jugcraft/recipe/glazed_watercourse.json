@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "W W",
+    "AAA"
+  ],
+  "key": {
+    "W": "jugcraft:canal_wave_tile",
+    "A": "jugcraft:canal_adobe"
+  },
+  "result": {
+    "id": "jugcraft:glazed_watercourse",
+    "count": 5
+  }
+}

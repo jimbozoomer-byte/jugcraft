@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PF",
+    "FP"
+  ],
+  "key": {
+    "F": "jugcraft:buoyant_fleece",
+    "P": "jugcraft:lantern_pollen"
+  },
+  "result": {
+    "id": "jugcraft:orchid_market_canvas",
+    "count": 4
+  }
+}

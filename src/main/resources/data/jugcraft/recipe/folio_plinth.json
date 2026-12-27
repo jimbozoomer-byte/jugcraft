@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " T ",
+    " W ",
+    " G "
+  ],
+  "key": {
+    "G": "minecraft:gold_nugget",
+    "T": "minecraft:dark_oak_slab",
+    "W": "minecraft:dark_oak_planks"
+  },
+  "result": {
+    "id": "jugcraft:folio_plinth",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

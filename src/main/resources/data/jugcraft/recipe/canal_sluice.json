@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "CWC"
+  ],
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "C": "minecraft:copper_ingot",
+    "W": "jugcraft:glazed_watercourse"
+  },
+  "result": {
+    "id": "jugcraft:canal_sluice",
+    "count": 1
+  }
+}

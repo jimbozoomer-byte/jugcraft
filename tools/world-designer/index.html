@@ -45,6 +45,43 @@
       <label class="field-label" for="structure">Village / structure</label><select id="structure" aria-label="Selected structure"></select><p id="structure-detail" class="quiet"></p>
       <h2>Landmarks <span id="landmark-count">1</span></h2><div id="landmarks" class="landmarks"></div>
       <details class="precision"><summary>Place by coordinates</summary><label>Landmark <select id="coordinate-kind"><option value="spawn">Spawn</option><option value="town">Walled city</option><option value="structure">Selected structure</option></select></label><div class="xy"><label>X<input id="coordinate-x" type="number" value="0" step="1"></label><label>Z<input id="coordinate-z" type="number" value="0" step="1"></label></div><button id="place-coordinates" class="full">Place landmark</button></details>
+      <details class="precision moon-settings">
+        <summary>Moon settlements</summary>
+        <p>Choose how far explorers travel between underground districts. Listening courts and their song archives remain available with any setting.</p>
+        <label>Districts in new Moon terrain
+          <select id="moon-mode">
+            <option value="inherit">Use the installed pack</option>
+            <option value="on">Choose spacing</option>
+            <option value="off">Courts only</option>
+          </select>
+        </label>
+        <label id="moon-spacing-label" hidden>Approximate spacing
+          <select id="moon-spacing">
+            <option value="2">192 blocks (default)</option><option value="3">288 blocks</option>
+            <option value="4">384 blocks</option><option value="5">480 blocks</option>
+            <option value="6">576 blocks</option>
+          </select>
+        </label>
+        <div id="moon-preview" hidden>
+          <div id="moon-grid" aria-label="District pattern around the origin, north at the top" role="img"></div>
+          <p><b>B</b> Bellmarket · <b>M</b> Milkglass · <b>G</b> Closed Gate (hostile)</p>
+        </div>
+        <p id="moon-note" role="status"></p>
+      </details>
+      <details class="climate">
+        <summary>Martian canal cities</summary>
+        <label>New Mars terrain
+          <select id="mars-mode">
+            <option value="inherit">Use world defaults</option>
+            <option value="on">Canal cities and pyramids</option>
+            <option value="off">Unsettled seabed</option>
+          </select>
+        </label>
+        <label id="mars-spacing-label" hidden>Average spacing in chunks
+          <input id="mars-spacing" type="range" min="12" max="64" step="1" value="24">
+        </label>
+        <p id="mars-note" role="status"></p>
+      </details>
       <section class="climate" aria-labelledby="climate-title">
         <h2 id="climate-title">Climate bands <span id="climate-state">Off</span></h2>
         <label class="check"><input id="climate-enabled" type="checkbox"> Enable spawn-relative climate bands</label>

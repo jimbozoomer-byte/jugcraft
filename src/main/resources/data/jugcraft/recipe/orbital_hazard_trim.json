@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "HYH",
+    "HBH"
+  ],
+  "key": {
+    "H": "jugcraft:orbital_hull",
+    "Y": "minecraft:yellow_dye",
+    "B": "minecraft:black_dye"
+  },
+  "result": {
+    "id": "jugcraft:orbital_hazard_trim",
+    "count": 4
+  }
+}

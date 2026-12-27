@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "pattern": [
+    " B ",
+    "FLF"
+  ],
+  "key": {
+    "B": "minecraft:sweet_berries",
+    "F": "minecraft:fern",
+    "L": "minecraft:spruce_leaves"
+  },
+  "result": {
+    "id": "jugcraft:winterberry_mantel_spray",
+    "count": 1
+  }
+}

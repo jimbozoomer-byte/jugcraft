@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AAA"
+  ],
+  "key": {
+    "A": "jugcraft:saltstone_ashlar"
+  },
+  "result": {
+    "id": "jugcraft:saltstone_slab",
+    "count": 6
+  }
+}

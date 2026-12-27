@@ -61,6 +61,7 @@ public final class Household {
             if(HouseholdCooking.KINDS.contains(kind))appliances.add(block);
             if(id.endsWith("ceiling_fan"))fans.add(block);
         }
+        appliances.add(BuiltInRegistries.BLOCK.getValue(Jugcraft.id("cider_oven")));
         APPLIANCE=Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,Jugcraft.id("household_appliance"),FabricBlockEntityTypeBuilder.create(HouseholdAppliance::new,appliances.toArray(Block[]::new)).build());
         FAN=Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,Jugcraft.id("household_fan"),FabricBlockEntityTypeBuilder.create(HouseholdFan::new,fans.toArray(Block[]::new)).build());
         for(var entry:catalog.getAsJsonObject("items").entrySet()){

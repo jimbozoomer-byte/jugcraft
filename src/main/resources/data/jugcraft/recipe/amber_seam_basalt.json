@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " B ",
+    "BRB",
+    " B "
+  ],
+  "key": {
+    "R": "jugcraft:ember_resin",
+    "B": "jugcraft:lunar_basalt"
+  },
+  "result": {
+    "id": "jugcraft:amber_seam_basalt",
+    "count": 4
+  }
+}

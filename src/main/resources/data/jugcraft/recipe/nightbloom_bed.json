@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " W ",
+    "VBP",
+    "WWW"
+  ],
+  "key": {
+    "B": "minecraft:purple_bed",
+    "V": "minecraft:purple_wool",
+    "W": "minecraft:dark_oak_planks",
+    "P": "minecraft:pink_wool"
+  },
+  "result": {
+    "id": "jugcraft:nightbloom_bed",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

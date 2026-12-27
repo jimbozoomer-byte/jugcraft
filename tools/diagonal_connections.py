@@ -66,13 +66,14 @@ JUGCRAFT_WALLS += sorted(OWNER_WALLS | NEWEST_CONNECTIONS["wall"])
 from jimtafacts_network_decor import FAMILIES as JIMTA_WALL_FAMILIES
 JUGCRAFT_WALLS += ['jimta_' + stem + '_wall' for stem, _ in JIMTA_WALL_FAMILIES]
 JUGCRAFT_PANES = [f"wildlife_{color}_froglass_pane" for color in ["azure", "crimson", "verdant"]]
-JUGCRAFT_PANES += ["rime_glass_pane", "rime_oak_window_pane", "rime_abbey_glass_pane"]
+JUGCRAFT_PANES += ["rime_glass_pane", "rime_oak_window_pane", "rime_abbey_glass_pane", "orchid_greenhouse_pane"]
 JUGCRAFT_PANES += sorted(NEWEST_CONNECTIONS["pane"] | NEWEST_CONNECTIONS["bars"])
 # The block each wall becomes while it joins diagonally.
 DIAGONAL_WALL = "diagonal_{}"
 
 
 import builders_yard
+JUGCRAFT_WALLS.append("lunar_basalt_brick_wall")
 JUGCRAFT_WALLS += sorted(k for k in builders_yard.names() if k.endswith("_wall"))
 JUGCRAFT_WALLS += ["bluebell_porcelain_wall", "chocolate_shop_milk_wall", "chocolate_shop_dark_wall", "chocolate_shop_white_wall"]
 
@@ -85,15 +86,17 @@ def all_walls():
 def jugcraft_fences():
     """Jugcraft's own fences: every wood set's and the wrought-iron cemetery fence."""
     import agriculture
-    return [f"{wood}_fence" for wood in agriculture.WOOD_SETS] + [agriculture.CEMETERY_FENCE["fence"], "nouveau_archwood_fence", "jimta_iron_fence", "cottage_bow_railing"] + sorted(OWNER_FENCES | NEWEST_CONNECTIONS["fence"])
+    return [f"{wood}_fence" for wood in agriculture.WOOD_SETS] + [agriculture.CEMETERY_FENCE["fence"], "nouveau_archwood_fence", "jimta_iron_fence", "cottage_bow_railing", "cloudwillow_rail"] + sorted(OWNER_FENCES | NEWEST_CONNECTIONS["fence"])
 
 
 def blocks():
     """Every block in #jugcraft:connects_diagonally, as IDs."""
     return ([f"minecraft:{name}" for name in VANILLA_FENCES + VANILLA_PANES + list(VANILLA_BARS) + VANILLA_WALLS]
             + [f"{MOD}:{name}" for name in jugcraft_fences() + JUGCRAFT_WALLS + JUGCRAFT_PANES]
+            # The lunar generator writes these after creating the straight sides.
+            + [f"{MOD}:{k}" for k in ("bell_willow_fence", "milkglass_pear_fence", "rift_spire_fence", "sunmetal_grille")]
             # Home interiors emits its own arms after the main diagonal pass.
-            + [f"{MOD}:college_balustrade", f"{MOD}:college_ivory_rail"]
+            + [f"{MOD}:college_balustrade", f"{MOD}:college_ivory_rail", f"{MOD}:orchard_pickets"]
             + [f"{MOD}:starfall_glass_{k}_pane" for k in ("glacier", "rose", "violet", "honey", "aurora", "pearl")])
 
 
@@ -305,7 +308,36 @@ def _load(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def orchard_pickets(write, assets_dir):
+    """The yard uses sixteen full models. Take only the extra picket and rails from the north variant."""
+    path = assets_dir / "blockstates/orchard_pickets.json"
+    parts = [part for part in _load(path)["multipart"]
+             if not set(part.get("when", {})).intersection(name for name, _ in DIAGONALS)]
+    def variant(north):
+        condition = dict(north=north, east="false", south="false", west="false")
+        ref = next(part["apply"]["model"] for part in parts if part["when"] == condition)
+        return _load(assets_dir / "models" / (ref.split(":")[1] + ".json"))
+    post = variant("false")["elements"]
+    source = variant("true")
+    north = source["elements"]
+    # A vanilla element accepts one axis of rotation. Cap the diagonal picket with a
+    # narrow square of painted end grain in place of its already tilted peak.
+    arm = []
+    for box in north:
+        if box in post:
+            continue
+        if box.get("rotation"):
+            box = {k: v for k, v in box.items() if k != "rotation"}
+            box["from"] = [box["from"][0], 13.9, box["from"][2]]
+            box["to"] = [box["to"][0], 15.1, box["to"][2]]
+        arm.append(box)
+    write(assets_dir / "models/block/diagonal/orchard_pickets.json",
+          {"parent": source["parent"], "textures": source["textures"], "elements": turned(arm)})
+    write(path, {"multipart": parts + diagonal_parts(f"{MOD}:block/diagonal/orchard_pickets")})
+
+
 def write_all(write, assets_dir, minecraft_assets_dir):
+    orchard_pickets(write, assets_dir)
     # Runtime walls use the supplied model family; aliases let the shared diagonal
     # generator inherit exactly those textures and standard wall geometry.
     for name in JUGCRAFT_WALLS:

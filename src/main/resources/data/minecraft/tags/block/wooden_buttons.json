@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "jugcraft:nouveau_archwood_button"
+    "jugcraft:nouveau_archwood_button",
+    "jugcraft:bell_willow_button",
+    "jugcraft:milkglass_pear_button",
+    "jugcraft:rift_spire_button"
   ]
 }

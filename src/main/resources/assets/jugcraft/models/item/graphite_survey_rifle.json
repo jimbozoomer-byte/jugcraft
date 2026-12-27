@@ -1,0 +1,6 @@
+{
+  "parent": "jugcraft:item/longhorn_rifle",
+  "textures": {
+    "particle": "jugcraft:item/guns/graphite_survey_rifle"
+  }
+}

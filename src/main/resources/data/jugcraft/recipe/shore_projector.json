@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "WTW",
+    "AAA"
+  ],
+  "key": {
+    "S": "jugcraft:lunar_selenite",
+    "W": "jugcraft:canal_wave_tile",
+    "T": "jugcraft:tide_lamp",
+    "A": "jugcraft:saltstone_ashlar"
+  },
+  "result": {
+    "id": "jugcraft:shore_projector",
+    "count": 1
+  }
+}

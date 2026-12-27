@@ -548,10 +548,15 @@ def _allowed(table, stem):
 
 
 def check_block_models(machines):
-    errors, allowed = [], defaultdict(set)
-    seen = set()
     jobs = [(p, (ASSETS,)) for p in sorted((ASSETS / "models").rglob("*.json"))]
     jobs += [(p, (PACK, ASSETS)) for p in sorted((PACK / "models").rglob("*.json"))]
+    return check_model_files(jobs, machines)
+
+
+def check_model_files(jobs, machines=()):
+    """Use the same face and UV checks for a focused set and the full repository."""
+    errors, allowed = [], defaultdict(set)
+    seen = set()
     count = 0
     for path, roots in jobs:
         model = json.loads(path.read_text(encoding="utf-8"))

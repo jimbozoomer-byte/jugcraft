@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " DA",
+    "A  "
+  ],
+  "key": {
+    "A": "jugcraft:orchard_bale",
+    "D": "jugcraft:orchard_spade"
+  },
+  "result": {
+    "id": "jugcraft:orchard_spade_stack",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

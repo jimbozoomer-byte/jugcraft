@@ -1,0 +1,11 @@
+{
+  "type": "jugcraft:venus",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "jugcraft:venus",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "jugcraft:orchid_cloud_sea"
+    }
+  }
+}

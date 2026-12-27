@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/last_arrival_print"
+    },
+    "facing=east": {
+      "model": "jugcraft:block/last_arrival_print",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/last_arrival_print",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/last_arrival_print",
+      "y": 270
+    }
+  }
+}

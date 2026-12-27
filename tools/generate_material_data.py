@@ -598,6 +598,7 @@ def write_alternate_pack(lang):
 
 def machine_assets(lang):
     """Machine models in the default style, plus the other style as a built-in resource pack."""
+    lang[f"machine.{MOD}.room_needed"] = "%s needs more space. Check the highlighted block at %s, %s, %s."
     for machine, info in MACHINES.items():
         lang[f"block.{MOD}.{machine}"] = info["display"]
         lang[f"container.{MOD}.{machine}"] = info["display"]
@@ -2103,11 +2104,13 @@ def main():
     ice_circuit.generate(write, ASSETS, RES / "data/jugcraft")
     import bulk_furnaces
     bulk_furnaces.integrate(write, ASSETS, RES / "data/jugcraft")
+    import wayfarer_registry
+    wayfarer_registry.merge_resources(RES, write)
     # Imported food names can arrive after the serving models are built.
     langpath = ASSETS / "lang/en_us.json"
     labels = json.loads(langpath.read_bytes())
     food_servings.serving_names(labels, json.loads((food_servings.ROOT / "tools/food_servings_catalog.json").read_bytes()))
-    food_servings.write(langpath, labels)
+    write(langpath, dict(sorted(labels.items())))
     from generated_resource_cleanup import prune
     prune(RES, previous, WRITTEN_RESOURCES)
     # Include finished server recipes after removing obsolete generated recipes.

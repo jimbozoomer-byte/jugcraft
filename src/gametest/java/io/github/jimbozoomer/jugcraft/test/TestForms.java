@@ -90,6 +90,13 @@ public final class TestForms implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		// Long-running suites must not roll a storm over unrelated outdoor structures.
+		// Weather tests explicitly set timers and exercise the real precipitation code.
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(server -> {
+			if (server instanceof net.minecraft.gametest.framework.GameTestServer) {
+				server.overworld().getWeatherData().setClearWeatherTime(1_000_000);
+			}
+		});
 		RIG = block("form_test_rig", RIG_FORM);
 		HALL = block("form_test_hall", HALL_FORM);
 		ENTITY = JugcraftForms.registerBlocks(id("form_test"), RIG, HALL);

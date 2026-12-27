@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "RRR",
+    " G ",
+    "FFF"
+  ],
+  "key": {
+    "R": "jugcraft:singing_reed",
+    "G": "jugcraft:pressure_glass",
+    "F": "jugcraft:verdigris_faience"
+  },
+  "result": {
+    "id": "jugcraft:reed_carillon",
+    "count": 1
+  }
+}

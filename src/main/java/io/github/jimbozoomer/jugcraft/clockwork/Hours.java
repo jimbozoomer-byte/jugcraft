@@ -66,6 +66,7 @@ public final class Hours {
             var world=server.getLevel(Clockwork.REALM);
             if (world==null) return;
             HourHall.advance(world);
+            Workshop.advance(world);
             int t=server.getTickCount();
             if (t%20==0 && world.players().stream().anyMatch(p->below(p.position()))) HourKeeper.attend(world);
             songs.entrySet().removeIf(e->{
@@ -196,7 +197,7 @@ public final class Hours {
         sound(p,SoundEvents.NOTE_BLOCK_DIDGERIDOO,-9);
     }
     static int market(ServerPlayer p) {
-        if (!MeridianVisits.visiting(p) || !below(p.position()) || !MeridianMarket.prepare(p.level())
+        if (!MeridianVisits.visiting(p) || !(below(p.position()) || Workshop.within(p.position())) || !MeridianMarket.prepare(p.level())
                 || !safe(p.level(),p,MeridianMarket.ARRIVAL)
                 || !move(p,p.level(),MeridianMarket.ARRIVAL,180,0)) return 0;
         tell(p,"back");
@@ -213,8 +214,13 @@ public final class Hours {
             HourHall.request(p);
             return InteractionResult.SUCCESS;
         }
-        if (pos.equals(HourHall.GATE) && state.is(Clockwork.BLOCKS.get("dial")))
+        if (pos.equals(HourHall.GATE) && state.is(Clockwork.BLOCKS.get("dial"))) {
+            if (p.isShiftKeyDown()) {
+                Workshop.request(p);
+                return InteractionResult.SUCCESS;
+            }
             return market(p)==1?InteractionResult.SUCCESS:InteractionResult.FAIL;
+        }
         if (below(p.position())) for (var c:Court.values()) for (int k=1;k<=3;k++)
             if (pos.equals(c.key(k)) && state.is(Clockwork.BLOCKS.get(KEYS.get(k-1)))) {
                 play(p,c,k);

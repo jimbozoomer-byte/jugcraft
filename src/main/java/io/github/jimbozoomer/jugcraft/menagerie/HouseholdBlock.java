@@ -64,6 +64,7 @@ public class HouseholdBlock extends Block {
         registerDefaultState(state);
         var supplied=d.getAsJsonObject("shapes");
         AuthoredBoxShapes compiled=AuthoredBoxShapes.forBlock();
+        boolean cacheOutline=this instanceof OwnerHolidayDecor && name.contains("christmas_tree_");
         Map<String,JsonArray> exact=new HashMap<>();List<String> indexedProperties=null;boolean indexed=true;
         for(var entry:supplied.entrySet()){
             var names=Arrays.stream(entry.getKey().split(",")).filter(v->v.contains("=")).map(v->v.split("=",2)[0]).sorted().toList();
@@ -84,7 +85,7 @@ public class HouseholdBlock extends Block {
                 }
                 boxes=exact.get(String.join(",",keys));
             }else for(var entry:supplied.entrySet())if(matches(s,entry.getKey())){boxes=entry.getValue().getAsJsonArray();break;}
-            if(boxes!=null)shape=compiled.get(boxes);
+            if(boxes!=null)shape=cacheOutline?compiled.withCachedOutline(boxes):compiled.get(boxes);
             boolean joined=false;
             if(d.has("parts"))for(var part:d.getAsJsonArray("parts")){
                 var piece=part.getAsJsonObject();if(!condition(s,piece.getAsJsonObject("when")))continue;
@@ -109,6 +110,8 @@ public class HouseholdBlock extends Block {
             // 26.3 state access uses the property's identity, not just its name.
             // World generation and SimpleWaterloggedBlock use this canonical instance.
             if(name.equals("waterlogged"))b.add(BlockStateProperties.WATERLOGGED);
+            // Furnace ticking writes the vanilla property by identity when a cooking cycle starts or ends.
+            else if(name.equals("lit")&&HouseholdCooking.KINDS.contains(BUILDING.get().get("kind").getAsString()))b.add(BlockStateProperties.LIT);
             else if(!choices.isEmpty()&&choices.stream().allMatch(v->v.equals("false")||v.equals("true")))b.add(BooleanProperty.create(name));
             else if(name.equals("facing"))b.add(choices.size()==2?EnumProperty.create("facing",Direction.class,Direction.NORTH,Direction.EAST):choices.contains("up")?BlockStateProperties.FACING:HorizontalDirectionalBlock.FACING);
             else b.add(new Choice(name,choices));

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " HL",
+    "AS ",
+    "A  "
+  ],
+  "key": {
+    "A": "minecraft:gold_ingot",
+    "H": "minecraft:white_wool",
+    "L": "minecraft:lantern",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "jugcraft:den_swing",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

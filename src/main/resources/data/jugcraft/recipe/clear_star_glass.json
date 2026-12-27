@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "RRR",
+    "RSR",
+    "RRR"
+  ],
+  "key": {
+    "R": "jugcraft:lunar_regolith",
+    "S": "jugcraft:lunar_selenite"
+  },
+  "result": {
+    "id": "jugcraft:clear_star_glass",
+    "count": 8
+  }
+}

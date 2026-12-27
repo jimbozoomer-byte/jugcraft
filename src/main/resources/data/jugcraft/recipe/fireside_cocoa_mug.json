@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "pattern": [
+    " C ",
+    "BTB",
+    " B "
+  ],
+  "key": {
+    "C": "minecraft:cocoa_beans",
+    "B": "minecraft:brick",
+    "T": "minecraft:white_dye"
+  },
+  "result": {
+    "id": "jugcraft:fireside_cocoa_mug",
+    "count": 1
+  }
+}

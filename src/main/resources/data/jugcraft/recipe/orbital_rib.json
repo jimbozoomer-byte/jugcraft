@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SHS"
+  ],
+  "key": {
+    "S": "jugcraft:steel_plate",
+    "H": "jugcraft:orbital_hull"
+  },
+  "result": {
+    "id": "jugcraft:orbital_rib",
+    "count": 4
+  }
+}

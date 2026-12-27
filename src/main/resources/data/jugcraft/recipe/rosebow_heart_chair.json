@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "G G",
+    "GPG",
+    "S S"
+  ],
+  "key": {
+    "G": "minecraft:gold_nugget",
+    "P": "minecraft:pink_wool",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "jugcraft:rosebow_heart_chair",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "variants": {
+    "design=0": {
+      "model": "jugcraft:block/office_carpet_0"
+    },
+    "design=1": {
+      "model": "jugcraft:block/office_carpet_1"
+    },
+    "design=2": {
+      "model": "jugcraft:block/office_carpet_2"
+    },
+    "design=3": {
+      "model": "jugcraft:block/office_carpet_3"
+    },
+    "design=4": {
+      "model": "jugcraft:block/office_carpet_4"
+    },
+    "design=5": {
+      "model": "jugcraft:block/office_carpet_5"
+    },
+    "design=6": {
+      "model": "jugcraft:block/office_carpet_6"
+    },
+    "design=7": {
+      "model": "jugcraft:block/office_carpet_7"
+    },
+    "design=8": {
+      "model": "jugcraft:block/office_carpet_8"
+    }
+  }
+}

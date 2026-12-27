@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "RWH",
+    "ASA"
+  ],
+  "key": {
+    "R": "minecraft:red_wool",
+    "W": "minecraft:white_wool",
+    "H": "minecraft:wheat",
+    "A": "minecraft:acacia_planks",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "jugcraft:cider_rack",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

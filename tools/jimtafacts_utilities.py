@@ -107,7 +107,6 @@ def generate(shared=True):
   dump(RES/f'assets/jugcraft/items/jimta_{name}.json',{'model':{'type':'minecraft:composite','models':[{'type':'minecraft:model','model':f'jugcraft:item/jimta_turnable_iron_{i}_{width}'} for i,width in enumerate(profile)]}})
  recipes={
   'forge_hammer':['minecraft:iron_ingot']*5+['minecraft:stick']*2,
-  'wire_cutters':['minecraft:iron_ingot']*3+['minecraft:stick']*2,
   'lathing_tool':['jugcraft:steel_plate']*2+['minecraft:stick'],
   'lathe':['jugcraft:iron_plate']*3+['jugcraft:machine_casing','jugcraft:iron_shaft','jugcraft:iron_gear'],
   'rubber_boat':['jugcraft:rubber']*5,
@@ -120,6 +119,7 @@ def generate(shared=True):
   'brewing_barrel':['minecraft:barrel','jugcraft:rubber','jugcraft:rubber'],
   'luminator':['minecraft:glass_pane']*3+['jugcraft:copper_wire']*2+['minecraft:glowstone_dust']*2+['jugcraft:tin_plate']}
  for name,ingredients in recipes.items():dump(RES/f'data/jugcraft/recipe/jimtafacts_utilities/{name}.json',{'type':'minecraft:crafting_shapeless','category':'misc','ingredients':distinct('jimtafacts_utilities/'+name,ingredients),'result':{'id':'jugcraft:jimta_'+name}})
+ dump(RES/'data/jugcraft/recipe/jimtafacts_utilities/wire_cutters.json',{'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': ['I S', ' I ', 'S I'], 'key': {'I': 'minecraft:iron_ingot', 'S': 'minecraft:stick'}, 'result': {'id': 'jugcraft:jimta_wire_cutters'}})
  dump(RES/'data/jugcraft/recipe/jimtafacts_utilities/repair_rubber_boat.json',{'type':'minecraft:crafting_shapeless','category':'misc','ingredients':['jugcraft:jimta_broken_rubber_boat']+['jugcraft:rubber']*3,'result':{'id':'jugcraft:jimta_rubber_boat'}})
  lang['item.jugcraft.jimta_wire_cutters']='Industrial Wire Cutters'
  if shared:

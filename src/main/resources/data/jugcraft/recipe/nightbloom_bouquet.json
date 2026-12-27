@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "APA",
+    " V "
+  ],
+  "key": {
+    "A": "minecraft:allium",
+    "P": "minecraft:pink_tulip",
+    "V": "minecraft:purple_stained_glass"
+  },
+  "result": {
+    "id": "jugcraft:nightbloom_bouquet",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

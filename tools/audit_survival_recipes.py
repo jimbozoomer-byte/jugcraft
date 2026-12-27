@@ -188,6 +188,9 @@ def build(registry_path=None):
             ins = [d[k] for k in ('template', 'base', 'addition') if k in d]
         elif typ == 'minecraft:brewing':
             ins = [d['input'], d['reagent']]
+        elif typ == 'minecraft:crafting_transmute':
+            # An input list denotes alternatives for a single slot.
+            ins = [d['input'], d['material']]
         elif typ == 'minecraft:crafting_dye':
             ins = [d['target'], d['dye']]
         elif any(k in d for k in ('ingredient', 'ingredients', 'items', 'fluids')):
@@ -349,7 +352,7 @@ def build(registry_path=None):
                 elif item.startswith('minecraft:') and item not in vanilla_items:
                     invalid.append({'source': e['source'], 'ingredient': item, 'problem': 'unknown vanilla item'})
     return {'schema': 1, 'scope': 'All registered Jugcraft items from the game-test snapshot.' if registry_items is not None else 'All top-level item definitions; registry snapshot unavailable, presentation-only entries require review.',
-            'registry_snapshot': str(registry_path.relative_to(ROOT)) if registry_path.is_relative_to(ROOT) else str(registry_path),
+            'registry_snapshot': registry_path.relative_to(ROOT).as_posix() if registry_path.is_relative_to(ROOT) else str(registry_path),
             'unregistered_model_definitions': sorted(model_items - items) if registry_items is not None else [],
             'assumptions': ['Vanilla survival items are available; feature switches enabled.',
                             'Worldgen/loot/interaction evidence seeds only the separately labeled acquisition-evidence graph, never the ordinary-input graph.',

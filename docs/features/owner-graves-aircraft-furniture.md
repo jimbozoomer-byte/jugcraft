@@ -14,6 +14,8 @@ The town fixes below already shipped in `0.1.0-alpha.20261022.3`. This candidate
 
 ## Death graves
 
+[Death’s Office](deaths-office.md) offers optional remote recovery alongside free graveside collection.
+
 The original owner's marker model/textures are retained. Jugcraft captures native death drops after Minecraft has applied death rules, rather than clearing inventories in a generic death event.
 
 - Personal `/jugcraft keepinventory`, global keep-inventory, spectator deaths and boss-lair dimensions bypass ordinary graves.

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ANA",
+    "S S",
+    "I H"
+  ],
+  "key": {
+    "A": "minecraft:acacia_planks",
+    "N": "minecraft:iron_nugget",
+    "S": "minecraft:stick",
+    "I": "minecraft:iron_ingot",
+    "H": "minecraft:wheat"
+  },
+  "result": {
+    "id": "jugcraft:cider_tools",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

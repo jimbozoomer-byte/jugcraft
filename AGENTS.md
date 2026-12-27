@@ -46,6 +46,12 @@ Always obtain the owner's explicit confirmation before stopping or restarting th
 
 For new waifus, named guest portraits and guest wardrobes, start with [Authoring Jugcraft town guests](docs/GUEST_MODELING.md). It points to the owner's portable modeling kit, the approved Minecraft lineup, original Blender inputs and reference index.
 
+## Models, textures and buildings
+
+Owner direction, December 7, 2026. Model the silhouette, real gaps, moving parts and changes of plane. Give the visible surfaces their own pixel artwork. Paint grain along each board, folds and seams into upholstery, facets into stone, and wear or ornament into metal. Keep the pixel scale consistent with nearby Minecraft blocks. Use angled pieces for genuinely sloping boards. Avoid piles of thin strips, repeated flat swatches and tiny cubes standing in for brushwork.
+
+Compare a close view and a room-distance view in ordinary Minecraft lighting against the supplied reference. The [fireside reference](docs/plans/furniture-and-costumes-dec06/README.md) and [model notes](docs/features/christmas-fireside.md) illustrate the standard. The owner extended this standard to **all** models, decorations, food, creatures and buildings on December 8. Follow the [project art standard](docs/ART_DIRECTION.md#standard-for-every-new-model-and-building) on every new set and refit. Give settlements distinct Minecraft block construction, plans and rooflines. Check them against the Clockwork Elf Workshop to catch repeated cathedral layouts. Use [native materials and agriculture](docs/plans/planetary-agriculture.md) for alien places, including lunar trees and their building families on the Moon.
+
 ## Street lamp posts
 
 Use the five-block Peppermint Boulevard Lamp and its seven occupied cells as the standard height, crook shape and pedestrian clearance for future lamp posts. Reuse StreetLampBlock.Boulevard and the boulevard frame in tools/peppermint_lamps.py. See [the street lamp feature record](docs/features/street-lamps.md).

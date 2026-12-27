@@ -1,0 +1,22 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "sample": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:buoyant_fleece"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "jugcraft:floating_fleece_cushion",
+      "jugcraft:orchid_market_canvas",
+      "jugcraft:orchid_trade_balloon"
+    ]
+  }
+}

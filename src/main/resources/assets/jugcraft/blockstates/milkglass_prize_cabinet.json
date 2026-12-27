@@ -1,0 +1,84 @@
+{
+  "variants": {
+    "facing=north,display=0": {
+      "model": "jugcraft:block/milkglass_prize_cabinet_0",
+      "y": 0
+    },
+    "facing=east,display=0": {
+      "model": "jugcraft:block/milkglass_prize_cabinet_0",
+      "y": 90
+    },
+    "facing=south,display=0": {
+      "model": "jugcraft:block/milkglass_prize_cabinet_0",
+      "y": 180
+    },
+    "facing=west,display=0": {
+      "model": "jugcraft:block/milkglass_prize_cabinet_0",
+      "y": 270
+    },
+    "facing=north,display=1": {
+      "model": "jugcraft:block/milkglass_prize_cabinet_1",
+      "y": 0
+    },
+    "facing=east,display=1": {
+      "model": "jugcraft:block/milkglass_prize_cabinet_1",
+      "y": 90
+    },
+    "facing=south,display=1": {
+      "model": "jugcraft:block/milkglass_prize_cabinet_1",
+      "y": 180
+    },
+    "facing=west,display=1": {
+      "model": "jugcraft:block/milkglass_prize_cabinet_1",
+      "y": 270
+    },
+    "facing=north,display=2": {
+      "model": "jugcraft:block/milkglass_prize_cabinet_2",
+      "y": 0
+    },
+    "facing=east,display=2": {
+      "model": "jugcraft:block/milkglass_prize_cabinet_2",
+      "y": 90
+    },
+    "facing=south,display=2": {
+      "model": "jugcraft:block/milkglass_prize_cabinet_2",
+      "y": 180
+    },
+    "facing=west,display=2": {
+      "model": "jugcraft:block/milkglass_prize_cabinet_2",
+      "y": 270
+    },
+    "facing=north,display=3": {
+      "model": "jugcraft:block/milkglass_prize_cabinet_3",
+      "y": 0
+    },
+    "facing=east,display=3": {
+      "model": "jugcraft:block/milkglass_prize_cabinet_3",
+      "y": 90
+    },
+    "facing=south,display=3": {
+      "model": "jugcraft:block/milkglass_prize_cabinet_3",
+      "y": 180
+    },
+    "facing=west,display=3": {
+      "model": "jugcraft:block/milkglass_prize_cabinet_3",
+      "y": 270
+    },
+    "facing=north,display=4": {
+      "model": "jugcraft:block/milkglass_prize_cabinet_4",
+      "y": 0
+    },
+    "facing=east,display=4": {
+      "model": "jugcraft:block/milkglass_prize_cabinet_4",
+      "y": 90
+    },
+    "facing=south,display=4": {
+      "model": "jugcraft:block/milkglass_prize_cabinet_4",
+      "y": 180
+    },
+    "facing=west,display=4": {
+      "model": "jugcraft:block/milkglass_prize_cabinet_4",
+      "y": 270
+    }
+  }
+}

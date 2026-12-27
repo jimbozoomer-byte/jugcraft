@@ -1,0 +1,43 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jugcraft:wind_date",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "jugcraft:wind_date",
+            "state": {
+              "part": "0"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jugcraft:wind_date",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "jugcraft:wind_date",
+            "state": {
+              "part": "1"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

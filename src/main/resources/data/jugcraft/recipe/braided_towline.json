@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "T",
+    "R",
+    "T"
+  ],
+  "key": {
+    "T": "minecraft:string",
+    "R": "jugcraft:tether_root"
+  },
+  "result": {
+    "id": "jugcraft:braided_towline",
+    "count": 6
+  }
+}

@@ -833,9 +833,17 @@ public final class JugcraftGuns {
 		ResourceKey<EntityType<?>> jetKey = ResourceKey.create(Registries.ENTITY_TYPE, Jugcraft.id("microjet"));
 		MICROJET = Registry.register(BuiltInRegistries.ENTITY_TYPE, jetKey, EntityType.Builder.<Microjet>of(Microjet::new,
 				MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(2).build(jetKey));
-		SPECS.forEach((name, spec) -> GUNS.put(name, (GunItem) JugcraftRegistry.item(name, properties -> new GunItem(name, spec,
-				carried(name, properties.stacksTo(1).rarity(Rarity.UNCOMMON).component(LOADED, 0)
-						.component(DataComponents.USE_EFFECTS, new UseEffects(false, true, AIM_SPEED)))))));
+		SPECS.forEach((name, spec) -> registerGun(name, name, name, spec));
+		for (String finish : List.of("midnight", "smoke_ash", "striped_walnut", "silver_charcoal")) {
+			String model = finish.equals("midnight") ? "slung_field_rifle" : "field_rifle";
+			registerGun(finish + "_field_rifle", "drover_rifle", model, SPECS.get("drover_rifle"));
+		}
+		edition("burgundy_brigadier", "warden_pistol");
+		edition("silvercrest_revolver", "goshawk_revolver");
+		edition("graphite_survey_rifle", "longhorn_rifle");
+		edition("duneshade_shotgun", "impetus_shotgun");
+		edition("mirrorback_revolver", "sapper_revolver");
+		edition("satinwood_revolver", "marshal_revolver");
 		ATTACHMENTS.keySet().forEach(name -> ATTACHMENT_ITEMS.put(name, JugcraftRegistry.item(name,
 				properties -> new AttachmentItem(name, properties.stacksTo(16)))));
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register(output -> {
@@ -848,6 +856,17 @@ public final class JugcraftGuns {
 			ATTACHMENT_ITEMS.values().forEach(output::accept);
 		});
 		GunShots.register();
+	}
+
+	private static void edition(String id, String donor) {
+		registerGun(id, donor, id, SPECS.get(donor));
+	}
+
+	private static void registerGun(String id, String profile, String model, GunSpec spec) {
+		GunItem item = (GunItem) JugcraftRegistry.item(id, properties -> new GunItem(profile, spec, model,
+				carried(profile, properties.stacksTo(1).rarity(Rarity.UNCOMMON).component(LOADED, 0)
+						.component(DataComponents.USE_EFFECTS, new UseEffects(false, true, AIM_SPEED)))));
+		GUNS.put(id, item);
 	}
 
 	/** The sound event guns.&lt;name&gt; or guns.&lt;gun&gt;.fire. */

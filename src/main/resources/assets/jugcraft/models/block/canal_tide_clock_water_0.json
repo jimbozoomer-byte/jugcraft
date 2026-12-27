@@ -1,0 +1,98 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "t": "jugcraft:block/chronometer_rim",
+    "b": "jugcraft:block/chronometer_back",
+    "sea": "jugcraft:block/canal_tide_clock_water_0",
+    "particle": "jugcraft:block/chronometer_rim"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        2,
+        4.75
+      ],
+      "to": [
+        13,
+        6,
+        5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#t",
+          "uv": [
+            0,
+            0,
+            10,
+            0.25
+          ]
+        },
+        "down": {
+          "texture": "#t",
+          "uv": [
+            0,
+            0,
+            10,
+            0.25
+          ]
+        },
+        "north": {
+          "texture": "#sea",
+          "uv": [
+            0,
+            0,
+            10,
+            4
+          ]
+        },
+        "south": {
+          "texture": "#t",
+          "uv": [
+            0,
+            0,
+            10,
+            4
+          ]
+        },
+        "east": {
+          "texture": "#t",
+          "uv": [
+            0,
+            0,
+            0.25,
+            4
+          ]
+        },
+        "west": {
+          "texture": "#t",
+          "uv": [
+            0,
+            0,
+            0.25,
+            4
+          ]
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        47,
+        212,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        1.06,
+        1.06,
+        1.06
+      ]
+    }
+  }
+}

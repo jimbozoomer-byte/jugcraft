@@ -66,8 +66,7 @@ public class AlchemicalGearClientGameTests implements FabricClientGameTest {
             });
             c.runOnClient(mc->mc.gui.toastManager().clear()); c.takeScreenshot("alchemy_stone_ready");
             c.clickScreenButton("screen.jugcraft.pattern.learn"); c.waitTicks(6);
-            c.takeScreenshot("alchemy_stone_confirm");
-            c.clickScreenButton("screen.jugcraft.pattern.confirm"); c.waitTicks(6);
+            c.takeScreenshot("alchemy_stone_dissolved");
             c.clickScreenButton("screen.jugcraft.pattern.make"); c.waitTicks(8);
             boolean paid=server.computeOnServer(s->{var p=s.getPlayerList().getPlayers().getFirst();var m=(AlchemyPatternMenu)p.containerMenu;
                 return Assaying.balance(p)==100063 && m.getSlot(0).getItem().isEmpty() && m.getSlot(1).getItem().is(Items.TORCH) && m.getSlot(1).getItem().getCount()==1 && AlchemyPatterns.known(p).contains("minecraft:torch");});

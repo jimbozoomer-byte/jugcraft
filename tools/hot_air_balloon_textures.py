@@ -225,6 +225,38 @@ MAPLE = [
 ]
 
 
+def orchid():
+    sail=[rgb(x) for x in ("40545c","66877e","a6bb99","cbceae","e9dfbd")]
+    stem=[rgb(x) for x in ("304347","41625f","557b70","85a392","b2c5a3")]
+    rose=[rgb(x) for x in ("523646","83465d","b8647d","de8c98","f4c0ae")]
+    bloom=["...22..22...","..23422342..","..23433442..","...234443...",".3322aa2233.",
+           "23433aa33432",".2343gg3432.","...23gg32...","....2332...."]
+    def paint(p):
+        for y in range(CH):
+            for x in range(CW):
+                rim=y in (13,15,72,75)
+                palette=rose if y<14 or y>=75 else sail
+                color=GOLD[3] if rim else gore_tone(palette,x)
+                if 76<=y<88 and (x//2+y//2)%6==0:color=rose[3]
+                p.put(x,y,color)
+        # Climbing orchid sprays each span four gores. Their silhouettes read from the next raft.
+        for n in range(6):
+            origin=n*32+4
+            for y in range(21,72):
+                x=origin+12+round(5*math.sin((y-22)/10+n%2))
+                for k in (-1,0):p.put(x+k,y,stem[2+k])
+                if y%13==1:
+                    sign=1 if y%26==1 else -1
+                    for k in range(8):
+                        for j in range(1+min(k,7-k)//2):p.put(x+sign*k,y-k//2-j,stem[2+j])
+            for ox,oy in ((8,26),(1,46),(14,58)):
+                for y,row in enumerate(bloom):
+                    for x,ch in enumerate(row):
+                        if ch!=".":p.put(origin+ox+x,oy+y,GOLD[4] if ch=="a" else GOLD[2] if ch=="g" else rose[int(ch)])
+        crown_and_throat_cells(p,rose)
+    return px16(paint,CW,CH,CELL)
+
+
 def harvest():
     """Harvest Stripes in cells: gores of pumpkin, gold, cranberry and cream in flat bands down from a cream crown, and a
     dark band round its widest, edged in gold, with a pixel maple leaf on each gore in the colours of fall."""
@@ -495,6 +527,8 @@ def balloon_item(kind):
                 lit = x < 7
                 if kind == "harvest":
                     colours = SOOT if y == 7 else (PUMPKIN, GOLD, CRANBERRY, CREAM)[(x // 2) % 4]
+                elif kind == "orchid":
+                    colours = CREAM if y<4 or y>8 else LEAF_GREEN
                 elif kind == "pumpkin":
                     colours = PUMPKIN
                     lit = lit and x not in (4, 8)
@@ -508,6 +542,10 @@ def balloon_item(kind):
                          (5, 8), (6, 8), (7, 8), (8, 8), (9, 8), (10, 8), (6, 9), (9, 9)):
                 p.put(x, y, GLOW[3])
             p.put(8, 0, LEAF_GREEN[3])
+        if kind == "orchid":
+            for x,y in ((6,4),(9,3),(5,5),(6,6),(9,5),(8,6)):
+                p.put(x,y,CRANBERRY[4])
+            p.put(7,5,GOLD[4]);p.put(8,5,GOLD[3])
         if kind == "moon":
             box(p, 4, 3, 6, 5, MOON[3])
             p.put(4, 3, MOON[4])
@@ -519,7 +557,7 @@ def balloon_item(kind):
             p.put(x, 13, LEATHER[2])
             p.put(x, 14, WICKER[3])
             p.put(x, 15, WICKER[1])
-    return px16(paint)
+    return px16(paint, scale=1)
 
 
 def burner_item():
@@ -562,9 +600,10 @@ def hot_air_balloon_textures():
               "balloon_rope": rope(), "balloon_suede": suede(),
               "mooring_post_iron": iron(), "mooring_post_stone": granite(), "mooring_post_rope": tarred_rope(), "mooring_post_brass": brass()}
     out = {("block", name): img for name, img in blocks.items()}
-    entity = {"envelope_harvest": harvest(), "envelope_pumpkin": pumpkin(), "envelope_moon": moon(), "glow_pumpkin": pumpkin_glow(),
+    entity = {"envelope_orchid": orchid(), "envelope_harvest": harvest(), "envelope_pumpkin": pumpkin(), "envelope_moon": moon(), "glow_pumpkin": pumpkin_glow(),
               "flame": flame(), "stem": stem(), "pibal": pibal_latex()}
     out.update({("entity", f"hot_air_balloon/{name}"): img for name, img in entity.items()})
+    out[("item", "orchid_trade_balloon")] = balloon_item("orchid")
     out[("item", "harvest_balloon")] = balloon_item("harvest")
     out[("item", "pumpkin_balloon")] = balloon_item("pumpkin")
     out[("item", "harvest_moon_balloon")] = balloon_item("moon")

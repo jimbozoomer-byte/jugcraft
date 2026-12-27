@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "jugcraft:block/saltstone_ashlar",
+    "top": "jugcraft:block/saltstone_ashlar",
+    "side": "jugcraft:block/saltstone_ashlar"
+  }
+}

@@ -33,7 +33,11 @@ public class FirewoodRackBlock extends FacingDecorationBlock implements EntityBl
 	public static final IntegerProperty LOGS = IntegerProperty.create("logs", 0, CAPACITY);
 
 	public FirewoodRackBlock(Properties properties) {
-		super(properties, new double[] {1.0, 0.0, 5.0, 15.0, 15.0, 11.0});
+		this(properties, new double[] {1.0, 0.0, 5.0, 15.0, 15.0, 11.0});
+	}
+
+	FirewoodRackBlock(Properties properties, double[] bounds) {
+		super(properties, bounds);
 		registerDefaultState(defaultBlockState().setValue(LOGS, 0));
 	}
 

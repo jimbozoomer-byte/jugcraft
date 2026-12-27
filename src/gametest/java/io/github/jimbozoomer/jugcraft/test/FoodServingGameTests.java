@@ -32,7 +32,8 @@ public final class FoodServingGameTests {
             var id=BuiltInRegistries.ITEM.getKey(item);
             if(!java.util.Set.of("minecraft","jugcraft").contains(id.getNamespace()) || item.getDefaultInstance().get(DataComponents.FOOD)==null)continue;
             boolean old=MenuDishes.PLACED.stream().anyMatch(d->id.toString().equals("jugcraft:"+d.id()));
-            boolean nativeBlock=item instanceof BlockItem bi && bi.getBlock() instanceof io.github.jimbozoomer.jugcraft.menagerie.HouseholdBlock;
+            // Dishes such as the Moon dairies' wedges and the Sugartea cupcake are their own placeable blocks.
+            boolean nativeBlock=item instanceof BlockItem bi && bi.getBlock()!=Blocks.AIR && bi.getBlock().asItem()==item;
             boolean seasonal=ThanksgivingDishes.DISHES.stream().anyMatch(d->id.toString().equals("jugcraft:"+d.id()));
             h.assertTrue(old||seasonal||nativeBlock||item==Items.PUMPKIN_PIE||FoodServings.entries().containsKey(item),"No serving for "+id);
         }

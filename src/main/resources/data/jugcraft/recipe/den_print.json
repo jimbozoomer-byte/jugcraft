@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " U ",
+    "TPT",
+    " U "
+  ],
+  "key": {
+    "P": "minecraft:painting",
+    "T": "minecraft:dark_oak_slab",
+    "U": "minecraft:paper"
+  },
+  "result": {
+    "id": "jugcraft:den_print",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

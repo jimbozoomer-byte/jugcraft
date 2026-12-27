@@ -3013,7 +3013,7 @@ public final class JugcraftAgriculture {
 		Block rack = registerBlock("firewood_rack", FirewoodRackBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK)
 				.strength(2.0F, 6.0F).sound(SoundType.METAL).noOcclusion().pushReaction(PushReaction.IMMOVEABLE));
 		FIREWOOD_RACK_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Jugcraft.id("firewood_rack"),
-				FabricBlockEntityTypeBuilder.create(FirewoodRackBlockEntity::new, rack).build());
+				FabricBlockEntityTypeBuilder.create(FirewoodRackBlockEntity::new, rack, Fireside.registerRack()).build());
 		net.fabricmc.fabric.api.transfer.v1.item.ItemStorage.SIDED.registerForBlockEntity((store, side) -> store.storage, FIREWOOD_RACK_ENTITY);
 		Block chopping = registerBlock("chopping_block", ChoppingBlockBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.WOOD)
 				.strength(2.0F).sound(SoundType.WOOD).noOcclusion().ignitedByLava().pushReaction(PushReaction.IMMOVEABLE));

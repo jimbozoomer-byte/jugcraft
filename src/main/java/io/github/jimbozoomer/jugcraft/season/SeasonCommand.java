@@ -68,11 +68,12 @@ public final class SeasonCommand {
 		String source = settings.fixedDate() != null ? "previewing " + settings.effectiveDate(today)
 				: settings.mode() == SeasonCalendar.Mode.AUTO ? today + " in " + settings.zone()
 				: "held at " + settings.mode().name().toLowerCase(Locale.ROOT);
-		return String.format(Locale.ROOT, "Season: %s (day %d of %d, %s, %s hemisphere). Events: %s. Winter precipitation: %s. Seasonal snow cover: %s.",
+		return String.format(Locale.ROOT, "Season: %s (day %d of %d, %s, %s hemisphere). Events: %s. Winter precipitation: %s. Seasonal snow cover: %s. Natural storm timing: %s.",
 				SeasonCalendar.seasonName(day), day, SeasonCalendar.DAYS, source, settings.southern() ? "southern" : "northern",
 				events.isEmpty() ? "none" : events.stream().map(event -> event.display).collect(Collectors.joining(", ")),
 				SeasonState.serverGlobalWinter() ? "snow across the Overworld" : "regional",
-				!settings.snow() ? "off" : SeasonState.serverSnowing() ? "on" : "on (not winter)");
+				!settings.snow() ? "off" : SeasonState.serverSnowing() ? "on" : "on (not winter)",
+				settings.winterStormsOn(today) ? "winter (longer storms, shorter clear spells)" : "normal");
 	}
 
 	private static int set(CommandContext<CommandSourceStack> context) {

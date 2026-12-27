@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "jugcraft:block/dry_chalice"
+    },
+    "lit=true": {
+      "model": "jugcraft:block/full_chalice"
+    }
+  }
+}

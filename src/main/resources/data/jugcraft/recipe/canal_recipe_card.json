@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "jugcraft:canal_recipe_card",
+    "minecraft:paper"
+  ],
+  "result": {
+    "id": "jugcraft:canal_recipe_card",
+    "count": 2
+  }
+}

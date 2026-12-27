@@ -1,0 +1,524 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "contents": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_0",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "contents": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "contents": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "contents": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "contents": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_1",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "contents": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "contents": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "contents": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "contents": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_2",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "contents": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "contents": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "contents": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "contents": "3"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_3",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "contents": "3"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "contents": "3"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "contents": "3"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "contents": "4"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_4",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "contents": "4"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "contents": "4"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_4",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "contents": "4"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_4",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "contents": "5"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_5",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "contents": "5"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_5",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "contents": "5"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_5",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "contents": "5"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_5",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "contents": "6"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_6",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "contents": "6"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_6",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "contents": "6"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_6",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "contents": "6"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_6",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "contents": "7"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_7",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "contents": "7"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_7",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "contents": "7"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_7",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "contents": "7"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_7",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "contents": "8"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_8",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "contents": "8"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_8",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "contents": "8"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_8",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "contents": "8"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_8",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "contents": "9"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_9",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "contents": "9"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_9",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "contents": "9"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_9",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "contents": "9"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_9",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "contents": "10"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_10",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "contents": "10"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_10",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "contents": "10"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_10",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "contents": "10"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_10",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "contents": "11"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_11",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "contents": "11"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_11",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "contents": "11"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_11",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "contents": "11"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_11",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "contents": "12"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_12",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "contents": "12"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_12",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "contents": "12"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_12",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "contents": "12"
+      },
+      "apply": {
+        "model": "jugcraft:block/orchard_yard/orchard_basket_12",
+        "y": 270
+      }
+    }
+  ]
+}

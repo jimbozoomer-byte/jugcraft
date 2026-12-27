@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/leaves",
+  "textures": {
+    "all": "jugcraft:block/milkglass_pear_leaves"
+  }
+}

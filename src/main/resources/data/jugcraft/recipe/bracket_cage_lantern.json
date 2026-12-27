@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SV",
+    "LI"
+  ],
+  "key": {
+    "L": "minecraft:lantern",
+    "S": "minecraft:spruce_slab",
+    "V": "minecraft:vine",
+    "I": "minecraft:iron_nugget"
+  },
+  "result": {
+    "id": "jugcraft:bracket_cage_lantern",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

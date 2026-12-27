@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/pageant/little_elf_bearer",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "jugcraft:block/pageant/little_elf_bearer",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/pageant/little_elf_bearer",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/pageant/little_elf_bearer",
+      "y": 270
+    }
+  }
+}

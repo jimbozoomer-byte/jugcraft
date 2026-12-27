@@ -1,0 +1,11 @@
+{
+  "type": "jugcraft:mars",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "jugcraft:mars",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "jugcraft:martian_seabed"
+    }
+  }
+}

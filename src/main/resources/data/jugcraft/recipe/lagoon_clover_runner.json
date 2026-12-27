@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "LL"
+  ],
+  "key": {
+    "L": "jugcraft:lagoon_clover_cloth"
+  },
+  "result": {
+    "id": "jugcraft:lagoon_clover_runner",
+    "count": 3
+  }
+}

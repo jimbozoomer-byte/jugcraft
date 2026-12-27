@@ -1,0 +1,488 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "riggers_cutting_mat": "jugcraft:block/riggers_cutting_mat",
+    "perfumer_wood": "jugcraft:block/perfumer_wood",
+    "cloudwillow_wicker": "jugcraft:block/cloudwillow_wicker",
+    "orchid_market_canvas": "jugcraft:block/orchid_market_canvas",
+    "particle": "jugcraft:block/perfumer_wood"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        12,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#riggers_cutting_mat",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#riggers_cutting_mat",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "north": {
+          "texture": "#perfumer_wood",
+          "uv": [
+            0,
+            4,
+            16,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#perfumer_wood",
+          "uv": [
+            0,
+            4,
+            16,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#perfumer_wood",
+          "uv": [
+            0,
+            4,
+            16,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#perfumer_wood",
+          "uv": [
+            0,
+            4,
+            16,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0.9,
+        2,
+        2
+      ],
+      "to": [
+        15.1,
+        4,
+        14
+      ],
+      "faces": {
+        "up": {
+          "texture": "#cloudwillow_wicker",
+          "uv": [
+            0,
+            0,
+            14,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#cloudwillow_wicker",
+          "uv": [
+            0,
+            0,
+            14,
+            12
+          ]
+        },
+        "north": {
+          "texture": "#cloudwillow_wicker",
+          "uv": [
+            0,
+            0,
+            14,
+            2
+          ]
+        },
+        "south": {
+          "texture": "#cloudwillow_wicker",
+          "uv": [
+            0,
+            0,
+            14,
+            2
+          ]
+        },
+        "east": {
+          "texture": "#cloudwillow_wicker",
+          "uv": [
+            0,
+            0,
+            12,
+            2
+          ]
+        },
+        "west": {
+          "texture": "#cloudwillow_wicker",
+          "uv": [
+            0,
+            0,
+            12,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        6,
+        2
+      ],
+      "to": [
+        14,
+        12,
+        13
+      ],
+      "faces": {
+        "up": {
+          "texture": "#orchid_market_canvas",
+          "uv": [
+            0,
+            0,
+            12,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#orchid_market_canvas",
+          "uv": [
+            0,
+            0,
+            12,
+            11
+          ]
+        },
+        "north": {
+          "texture": "#orchid_market_canvas",
+          "uv": [
+            0,
+            0,
+            12,
+            6
+          ]
+        },
+        "south": {
+          "texture": "#orchid_market_canvas",
+          "uv": [
+            0,
+            0,
+            12,
+            6
+          ]
+        },
+        "east": {
+          "texture": "#orchid_market_canvas",
+          "uv": [
+            0,
+            0,
+            11,
+            6
+          ]
+        },
+        "west": {
+          "texture": "#orchid_market_canvas",
+          "uv": [
+            0,
+            0,
+            11,
+            6
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        4,
+        13,
+        4
+      ],
+      "faces": {
+        "up": {
+          "texture": "#perfumer_wood",
+          "uv": [
+            0,
+            0,
+            3,
+            3
+          ]
+        },
+        "down": {
+          "texture": "#perfumer_wood",
+          "uv": [
+            0,
+            0,
+            3,
+            3
+          ]
+        },
+        "north": {
+          "texture": "#perfumer_wood",
+          "uv": [
+            0,
+            0,
+            3,
+            13
+          ]
+        },
+        "south": {
+          "texture": "#perfumer_wood",
+          "uv": [
+            0,
+            0,
+            3,
+            13
+          ]
+        },
+        "east": {
+          "texture": "#perfumer_wood",
+          "uv": [
+            0,
+            0,
+            3,
+            13
+          ]
+        },
+        "west": {
+          "texture": "#perfumer_wood",
+          "uv": [
+            0,
+            0,
+            3,
+            13
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        0,
+        12
+      ],
+      "to": [
+        4,
+        13,
+        15
+      ],
+      "faces": {
+        "up": {
+          "texture": "#perfumer_wood",
+          "uv": [
+            0,
+            0,
+            3,
+            3
+          ]
+        },
+        "down": {
+          "texture": "#perfumer_wood",
+          "uv": [
+            0,
+            0,
+            3,
+            3
+          ]
+        },
+        "north": {
+          "texture": "#perfumer_wood",
+          "uv": [
+            0,
+            0,
+            3,
+            13
+          ]
+        },
+        "south": {
+          "texture": "#perfumer_wood",
+          "uv": [
+            0,
+            0,
+            3,
+            13
+          ]
+        },
+        "east": {
+          "texture": "#perfumer_wood",
+          "uv": [
+            0,
+            0,
+            3,
+            13
+          ]
+        },
+        "west": {
+          "texture": "#perfumer_wood",
+          "uv": [
+            0,
+            0,
+            3,
+            13
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        12,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        13,
+        4
+      ],
+      "faces": {
+        "up": {
+          "texture": "#perfumer_wood",
+          "uv": [
+            0,
+            0,
+            3,
+            3
+          ]
+        },
+        "down": {
+          "texture": "#perfumer_wood",
+          "uv": [
+            0,
+            0,
+            3,
+            3
+          ]
+        },
+        "north": {
+          "texture": "#perfumer_wood",
+          "uv": [
+            0,
+            0,
+            3,
+            13
+          ]
+        },
+        "south": {
+          "texture": "#perfumer_wood",
+          "uv": [
+            0,
+            0,
+            3,
+            13
+          ]
+        },
+        "east": {
+          "texture": "#perfumer_wood",
+          "uv": [
+            0,
+            0,
+            3,
+            13
+          ]
+        },
+        "west": {
+          "texture": "#perfumer_wood",
+          "uv": [
+            0,
+            0,
+            3,
+            13
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        12,
+        0,
+        12
+      ],
+      "to": [
+        15,
+        13,
+        15
+      ],
+      "faces": {
+        "up": {
+          "texture": "#perfumer_wood",
+          "uv": [
+            0,
+            0,
+            3,
+            3
+          ]
+        },
+        "down": {
+          "texture": "#perfumer_wood",
+          "uv": [
+            0,
+            0,
+            3,
+            3
+          ]
+        },
+        "north": {
+          "texture": "#perfumer_wood",
+          "uv": [
+            0,
+            0,
+            3,
+            13
+          ]
+        },
+        "south": {
+          "texture": "#perfumer_wood",
+          "uv": [
+            0,
+            0,
+            3,
+            13
+          ]
+        },
+        "east": {
+          "texture": "#perfumer_wood",
+          "uv": [
+            0,
+            0,
+            3,
+            13
+          ]
+        },
+        "west": {
+          "texture": "#perfumer_wood",
+          "uv": [
+            0,
+            0,
+            3,
+            13
+          ]
+        }
+      }
+    }
+  ]
+}

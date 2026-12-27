@@ -1,0 +1,18 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "jugcraft:solid_red_candy_cane_block",
+    "jugcraft:solid_white_candy_cane_block"
+  ],
+  "result": {
+    "id": "jugcraft:cavern_candy_cane_block",
+    "count": 2
+  }
+}

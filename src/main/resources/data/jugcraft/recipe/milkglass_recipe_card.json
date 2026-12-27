@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "jugcraft:milkglass_recipe_card",
+    "minecraft:paper"
+  ],
+  "result": {
+    "id": "jugcraft:milkglass_recipe_card",
+    "count": 2
+  }
+}

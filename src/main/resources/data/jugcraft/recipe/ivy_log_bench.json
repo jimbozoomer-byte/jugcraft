@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "S S",
+    "LLV"
+  ],
+  "key": {
+    "L": "minecraft:spruce_log",
+    "V": "minecraft:vine",
+    "S": "minecraft:spruce_slab"
+  },
+  "result": {
+    "id": "jugcraft:ivy_log_bench",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

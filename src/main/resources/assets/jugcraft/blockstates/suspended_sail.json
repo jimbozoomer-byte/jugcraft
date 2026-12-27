@@ -1,0 +1,679 @@
+{
+  "variants": {
+    "facing=north,span=0,strip=0": {
+      "model": "jugcraft:block/bridge_silk_0_0"
+    },
+    "facing=east,span=0,strip=0": {
+      "model": "jugcraft:block/bridge_silk_0_0",
+      "y": 90
+    },
+    "facing=south,span=0,strip=0": {
+      "model": "jugcraft:block/bridge_silk_0_0",
+      "y": 180
+    },
+    "facing=west,span=0,strip=0": {
+      "model": "jugcraft:block/bridge_silk_0_0",
+      "y": 270
+    },
+    "facing=north,span=0,strip=1": {
+      "model": "jugcraft:block/bridge_silk_0_1"
+    },
+    "facing=east,span=0,strip=1": {
+      "model": "jugcraft:block/bridge_silk_0_1",
+      "y": 90
+    },
+    "facing=south,span=0,strip=1": {
+      "model": "jugcraft:block/bridge_silk_0_1",
+      "y": 180
+    },
+    "facing=west,span=0,strip=1": {
+      "model": "jugcraft:block/bridge_silk_0_1",
+      "y": 270
+    },
+    "facing=north,span=0,strip=2": {
+      "model": "jugcraft:block/bridge_silk_0_2"
+    },
+    "facing=east,span=0,strip=2": {
+      "model": "jugcraft:block/bridge_silk_0_2",
+      "y": 90
+    },
+    "facing=south,span=0,strip=2": {
+      "model": "jugcraft:block/bridge_silk_0_2",
+      "y": 180
+    },
+    "facing=west,span=0,strip=2": {
+      "model": "jugcraft:block/bridge_silk_0_2",
+      "y": 270
+    },
+    "facing=north,span=0,strip=3": {
+      "model": "jugcraft:block/bridge_silk_0_3"
+    },
+    "facing=east,span=0,strip=3": {
+      "model": "jugcraft:block/bridge_silk_0_3",
+      "y": 90
+    },
+    "facing=south,span=0,strip=3": {
+      "model": "jugcraft:block/bridge_silk_0_3",
+      "y": 180
+    },
+    "facing=west,span=0,strip=3": {
+      "model": "jugcraft:block/bridge_silk_0_3",
+      "y": 270
+    },
+    "facing=north,span=0,strip=4": {
+      "model": "jugcraft:block/bridge_silk_0_4"
+    },
+    "facing=east,span=0,strip=4": {
+      "model": "jugcraft:block/bridge_silk_0_4",
+      "y": 90
+    },
+    "facing=south,span=0,strip=4": {
+      "model": "jugcraft:block/bridge_silk_0_4",
+      "y": 180
+    },
+    "facing=west,span=0,strip=4": {
+      "model": "jugcraft:block/bridge_silk_0_4",
+      "y": 270
+    },
+    "facing=north,span=1,strip=0": {
+      "model": "jugcraft:block/bridge_silk_1_0"
+    },
+    "facing=east,span=1,strip=0": {
+      "model": "jugcraft:block/bridge_silk_1_0",
+      "y": 90
+    },
+    "facing=south,span=1,strip=0": {
+      "model": "jugcraft:block/bridge_silk_1_0",
+      "y": 180
+    },
+    "facing=west,span=1,strip=0": {
+      "model": "jugcraft:block/bridge_silk_1_0",
+      "y": 270
+    },
+    "facing=north,span=1,strip=1": {
+      "model": "jugcraft:block/bridge_silk_1_1"
+    },
+    "facing=east,span=1,strip=1": {
+      "model": "jugcraft:block/bridge_silk_1_1",
+      "y": 90
+    },
+    "facing=south,span=1,strip=1": {
+      "model": "jugcraft:block/bridge_silk_1_1",
+      "y": 180
+    },
+    "facing=west,span=1,strip=1": {
+      "model": "jugcraft:block/bridge_silk_1_1",
+      "y": 270
+    },
+    "facing=north,span=1,strip=2": {
+      "model": "jugcraft:block/bridge_silk_1_2"
+    },
+    "facing=east,span=1,strip=2": {
+      "model": "jugcraft:block/bridge_silk_1_2",
+      "y": 90
+    },
+    "facing=south,span=1,strip=2": {
+      "model": "jugcraft:block/bridge_silk_1_2",
+      "y": 180
+    },
+    "facing=west,span=1,strip=2": {
+      "model": "jugcraft:block/bridge_silk_1_2",
+      "y": 270
+    },
+    "facing=north,span=1,strip=3": {
+      "model": "jugcraft:block/bridge_silk_1_3"
+    },
+    "facing=east,span=1,strip=3": {
+      "model": "jugcraft:block/bridge_silk_1_3",
+      "y": 90
+    },
+    "facing=south,span=1,strip=3": {
+      "model": "jugcraft:block/bridge_silk_1_3",
+      "y": 180
+    },
+    "facing=west,span=1,strip=3": {
+      "model": "jugcraft:block/bridge_silk_1_3",
+      "y": 270
+    },
+    "facing=north,span=1,strip=4": {
+      "model": "jugcraft:block/bridge_silk_1_4"
+    },
+    "facing=east,span=1,strip=4": {
+      "model": "jugcraft:block/bridge_silk_1_4",
+      "y": 90
+    },
+    "facing=south,span=1,strip=4": {
+      "model": "jugcraft:block/bridge_silk_1_4",
+      "y": 180
+    },
+    "facing=west,span=1,strip=4": {
+      "model": "jugcraft:block/bridge_silk_1_4",
+      "y": 270
+    },
+    "facing=north,span=2,strip=0": {
+      "model": "jugcraft:block/bridge_silk_2_0"
+    },
+    "facing=east,span=2,strip=0": {
+      "model": "jugcraft:block/bridge_silk_2_0",
+      "y": 90
+    },
+    "facing=south,span=2,strip=0": {
+      "model": "jugcraft:block/bridge_silk_2_0",
+      "y": 180
+    },
+    "facing=west,span=2,strip=0": {
+      "model": "jugcraft:block/bridge_silk_2_0",
+      "y": 270
+    },
+    "facing=north,span=2,strip=1": {
+      "model": "jugcraft:block/bridge_silk_2_1"
+    },
+    "facing=east,span=2,strip=1": {
+      "model": "jugcraft:block/bridge_silk_2_1",
+      "y": 90
+    },
+    "facing=south,span=2,strip=1": {
+      "model": "jugcraft:block/bridge_silk_2_1",
+      "y": 180
+    },
+    "facing=west,span=2,strip=1": {
+      "model": "jugcraft:block/bridge_silk_2_1",
+      "y": 270
+    },
+    "facing=north,span=2,strip=2": {
+      "model": "jugcraft:block/bridge_silk_2_2"
+    },
+    "facing=east,span=2,strip=2": {
+      "model": "jugcraft:block/bridge_silk_2_2",
+      "y": 90
+    },
+    "facing=south,span=2,strip=2": {
+      "model": "jugcraft:block/bridge_silk_2_2",
+      "y": 180
+    },
+    "facing=west,span=2,strip=2": {
+      "model": "jugcraft:block/bridge_silk_2_2",
+      "y": 270
+    },
+    "facing=north,span=2,strip=3": {
+      "model": "jugcraft:block/bridge_silk_2_3"
+    },
+    "facing=east,span=2,strip=3": {
+      "model": "jugcraft:block/bridge_silk_2_3",
+      "y": 90
+    },
+    "facing=south,span=2,strip=3": {
+      "model": "jugcraft:block/bridge_silk_2_3",
+      "y": 180
+    },
+    "facing=west,span=2,strip=3": {
+      "model": "jugcraft:block/bridge_silk_2_3",
+      "y": 270
+    },
+    "facing=north,span=2,strip=4": {
+      "model": "jugcraft:block/bridge_silk_2_4"
+    },
+    "facing=east,span=2,strip=4": {
+      "model": "jugcraft:block/bridge_silk_2_4",
+      "y": 90
+    },
+    "facing=south,span=2,strip=4": {
+      "model": "jugcraft:block/bridge_silk_2_4",
+      "y": 180
+    },
+    "facing=west,span=2,strip=4": {
+      "model": "jugcraft:block/bridge_silk_2_4",
+      "y": 270
+    },
+    "facing=north,span=3,strip=0": {
+      "model": "jugcraft:block/bridge_silk_3_0"
+    },
+    "facing=east,span=3,strip=0": {
+      "model": "jugcraft:block/bridge_silk_3_0",
+      "y": 90
+    },
+    "facing=south,span=3,strip=0": {
+      "model": "jugcraft:block/bridge_silk_3_0",
+      "y": 180
+    },
+    "facing=west,span=3,strip=0": {
+      "model": "jugcraft:block/bridge_silk_3_0",
+      "y": 270
+    },
+    "facing=north,span=3,strip=1": {
+      "model": "jugcraft:block/bridge_silk_3_1"
+    },
+    "facing=east,span=3,strip=1": {
+      "model": "jugcraft:block/bridge_silk_3_1",
+      "y": 90
+    },
+    "facing=south,span=3,strip=1": {
+      "model": "jugcraft:block/bridge_silk_3_1",
+      "y": 180
+    },
+    "facing=west,span=3,strip=1": {
+      "model": "jugcraft:block/bridge_silk_3_1",
+      "y": 270
+    },
+    "facing=north,span=3,strip=2": {
+      "model": "jugcraft:block/bridge_silk_3_2"
+    },
+    "facing=east,span=3,strip=2": {
+      "model": "jugcraft:block/bridge_silk_3_2",
+      "y": 90
+    },
+    "facing=south,span=3,strip=2": {
+      "model": "jugcraft:block/bridge_silk_3_2",
+      "y": 180
+    },
+    "facing=west,span=3,strip=2": {
+      "model": "jugcraft:block/bridge_silk_3_2",
+      "y": 270
+    },
+    "facing=north,span=3,strip=3": {
+      "model": "jugcraft:block/bridge_silk_3_3"
+    },
+    "facing=east,span=3,strip=3": {
+      "model": "jugcraft:block/bridge_silk_3_3",
+      "y": 90
+    },
+    "facing=south,span=3,strip=3": {
+      "model": "jugcraft:block/bridge_silk_3_3",
+      "y": 180
+    },
+    "facing=west,span=3,strip=3": {
+      "model": "jugcraft:block/bridge_silk_3_3",
+      "y": 270
+    },
+    "facing=north,span=3,strip=4": {
+      "model": "jugcraft:block/bridge_silk_3_4"
+    },
+    "facing=east,span=3,strip=4": {
+      "model": "jugcraft:block/bridge_silk_3_4",
+      "y": 90
+    },
+    "facing=south,span=3,strip=4": {
+      "model": "jugcraft:block/bridge_silk_3_4",
+      "y": 180
+    },
+    "facing=west,span=3,strip=4": {
+      "model": "jugcraft:block/bridge_silk_3_4",
+      "y": 270
+    },
+    "facing=north,span=4,strip=0": {
+      "model": "jugcraft:block/bridge_silk_4_0"
+    },
+    "facing=east,span=4,strip=0": {
+      "model": "jugcraft:block/bridge_silk_4_0",
+      "y": 90
+    },
+    "facing=south,span=4,strip=0": {
+      "model": "jugcraft:block/bridge_silk_4_0",
+      "y": 180
+    },
+    "facing=west,span=4,strip=0": {
+      "model": "jugcraft:block/bridge_silk_4_0",
+      "y": 270
+    },
+    "facing=north,span=4,strip=1": {
+      "model": "jugcraft:block/bridge_silk_4_1"
+    },
+    "facing=east,span=4,strip=1": {
+      "model": "jugcraft:block/bridge_silk_4_1",
+      "y": 90
+    },
+    "facing=south,span=4,strip=1": {
+      "model": "jugcraft:block/bridge_silk_4_1",
+      "y": 180
+    },
+    "facing=west,span=4,strip=1": {
+      "model": "jugcraft:block/bridge_silk_4_1",
+      "y": 270
+    },
+    "facing=north,span=4,strip=2": {
+      "model": "jugcraft:block/bridge_silk_4_2"
+    },
+    "facing=east,span=4,strip=2": {
+      "model": "jugcraft:block/bridge_silk_4_2",
+      "y": 90
+    },
+    "facing=south,span=4,strip=2": {
+      "model": "jugcraft:block/bridge_silk_4_2",
+      "y": 180
+    },
+    "facing=west,span=4,strip=2": {
+      "model": "jugcraft:block/bridge_silk_4_2",
+      "y": 270
+    },
+    "facing=north,span=4,strip=3": {
+      "model": "jugcraft:block/bridge_silk_4_3"
+    },
+    "facing=east,span=4,strip=3": {
+      "model": "jugcraft:block/bridge_silk_4_3",
+      "y": 90
+    },
+    "facing=south,span=4,strip=3": {
+      "model": "jugcraft:block/bridge_silk_4_3",
+      "y": 180
+    },
+    "facing=west,span=4,strip=3": {
+      "model": "jugcraft:block/bridge_silk_4_3",
+      "y": 270
+    },
+    "facing=north,span=4,strip=4": {
+      "model": "jugcraft:block/bridge_silk_4_4"
+    },
+    "facing=east,span=4,strip=4": {
+      "model": "jugcraft:block/bridge_silk_4_4",
+      "y": 90
+    },
+    "facing=south,span=4,strip=4": {
+      "model": "jugcraft:block/bridge_silk_4_4",
+      "y": 180
+    },
+    "facing=west,span=4,strip=4": {
+      "model": "jugcraft:block/bridge_silk_4_4",
+      "y": 270
+    },
+    "facing=north,span=5,strip=0": {
+      "model": "jugcraft:block/bridge_silk_5_0"
+    },
+    "facing=east,span=5,strip=0": {
+      "model": "jugcraft:block/bridge_silk_5_0",
+      "y": 90
+    },
+    "facing=south,span=5,strip=0": {
+      "model": "jugcraft:block/bridge_silk_5_0",
+      "y": 180
+    },
+    "facing=west,span=5,strip=0": {
+      "model": "jugcraft:block/bridge_silk_5_0",
+      "y": 270
+    },
+    "facing=north,span=5,strip=1": {
+      "model": "jugcraft:block/bridge_silk_5_1"
+    },
+    "facing=east,span=5,strip=1": {
+      "model": "jugcraft:block/bridge_silk_5_1",
+      "y": 90
+    },
+    "facing=south,span=5,strip=1": {
+      "model": "jugcraft:block/bridge_silk_5_1",
+      "y": 180
+    },
+    "facing=west,span=5,strip=1": {
+      "model": "jugcraft:block/bridge_silk_5_1",
+      "y": 270
+    },
+    "facing=north,span=5,strip=2": {
+      "model": "jugcraft:block/bridge_silk_5_2"
+    },
+    "facing=east,span=5,strip=2": {
+      "model": "jugcraft:block/bridge_silk_5_2",
+      "y": 90
+    },
+    "facing=south,span=5,strip=2": {
+      "model": "jugcraft:block/bridge_silk_5_2",
+      "y": 180
+    },
+    "facing=west,span=5,strip=2": {
+      "model": "jugcraft:block/bridge_silk_5_2",
+      "y": 270
+    },
+    "facing=north,span=5,strip=3": {
+      "model": "jugcraft:block/bridge_silk_5_3"
+    },
+    "facing=east,span=5,strip=3": {
+      "model": "jugcraft:block/bridge_silk_5_3",
+      "y": 90
+    },
+    "facing=south,span=5,strip=3": {
+      "model": "jugcraft:block/bridge_silk_5_3",
+      "y": 180
+    },
+    "facing=west,span=5,strip=3": {
+      "model": "jugcraft:block/bridge_silk_5_3",
+      "y": 270
+    },
+    "facing=north,span=5,strip=4": {
+      "model": "jugcraft:block/bridge_silk_5_4"
+    },
+    "facing=east,span=5,strip=4": {
+      "model": "jugcraft:block/bridge_silk_5_4",
+      "y": 90
+    },
+    "facing=south,span=5,strip=4": {
+      "model": "jugcraft:block/bridge_silk_5_4",
+      "y": 180
+    },
+    "facing=west,span=5,strip=4": {
+      "model": "jugcraft:block/bridge_silk_5_4",
+      "y": 270
+    },
+    "facing=north,span=6,strip=0": {
+      "model": "jugcraft:block/bridge_silk_6_0"
+    },
+    "facing=east,span=6,strip=0": {
+      "model": "jugcraft:block/bridge_silk_6_0",
+      "y": 90
+    },
+    "facing=south,span=6,strip=0": {
+      "model": "jugcraft:block/bridge_silk_6_0",
+      "y": 180
+    },
+    "facing=west,span=6,strip=0": {
+      "model": "jugcraft:block/bridge_silk_6_0",
+      "y": 270
+    },
+    "facing=north,span=6,strip=1": {
+      "model": "jugcraft:block/bridge_silk_6_1"
+    },
+    "facing=east,span=6,strip=1": {
+      "model": "jugcraft:block/bridge_silk_6_1",
+      "y": 90
+    },
+    "facing=south,span=6,strip=1": {
+      "model": "jugcraft:block/bridge_silk_6_1",
+      "y": 180
+    },
+    "facing=west,span=6,strip=1": {
+      "model": "jugcraft:block/bridge_silk_6_1",
+      "y": 270
+    },
+    "facing=north,span=6,strip=2": {
+      "model": "jugcraft:block/bridge_silk_6_2"
+    },
+    "facing=east,span=6,strip=2": {
+      "model": "jugcraft:block/bridge_silk_6_2",
+      "y": 90
+    },
+    "facing=south,span=6,strip=2": {
+      "model": "jugcraft:block/bridge_silk_6_2",
+      "y": 180
+    },
+    "facing=west,span=6,strip=2": {
+      "model": "jugcraft:block/bridge_silk_6_2",
+      "y": 270
+    },
+    "facing=north,span=6,strip=3": {
+      "model": "jugcraft:block/bridge_silk_6_3"
+    },
+    "facing=east,span=6,strip=3": {
+      "model": "jugcraft:block/bridge_silk_6_3",
+      "y": 90
+    },
+    "facing=south,span=6,strip=3": {
+      "model": "jugcraft:block/bridge_silk_6_3",
+      "y": 180
+    },
+    "facing=west,span=6,strip=3": {
+      "model": "jugcraft:block/bridge_silk_6_3",
+      "y": 270
+    },
+    "facing=north,span=6,strip=4": {
+      "model": "jugcraft:block/bridge_silk_6_4"
+    },
+    "facing=east,span=6,strip=4": {
+      "model": "jugcraft:block/bridge_silk_6_4",
+      "y": 90
+    },
+    "facing=south,span=6,strip=4": {
+      "model": "jugcraft:block/bridge_silk_6_4",
+      "y": 180
+    },
+    "facing=west,span=6,strip=4": {
+      "model": "jugcraft:block/bridge_silk_6_4",
+      "y": 270
+    },
+    "facing=north,span=7,strip=0": {
+      "model": "jugcraft:block/bridge_silk_7_0"
+    },
+    "facing=east,span=7,strip=0": {
+      "model": "jugcraft:block/bridge_silk_7_0",
+      "y": 90
+    },
+    "facing=south,span=7,strip=0": {
+      "model": "jugcraft:block/bridge_silk_7_0",
+      "y": 180
+    },
+    "facing=west,span=7,strip=0": {
+      "model": "jugcraft:block/bridge_silk_7_0",
+      "y": 270
+    },
+    "facing=north,span=7,strip=1": {
+      "model": "jugcraft:block/bridge_silk_7_1"
+    },
+    "facing=east,span=7,strip=1": {
+      "model": "jugcraft:block/bridge_silk_7_1",
+      "y": 90
+    },
+    "facing=south,span=7,strip=1": {
+      "model": "jugcraft:block/bridge_silk_7_1",
+      "y": 180
+    },
+    "facing=west,span=7,strip=1": {
+      "model": "jugcraft:block/bridge_silk_7_1",
+      "y": 270
+    },
+    "facing=north,span=7,strip=2": {
+      "model": "jugcraft:block/bridge_silk_7_2"
+    },
+    "facing=east,span=7,strip=2": {
+      "model": "jugcraft:block/bridge_silk_7_2",
+      "y": 90
+    },
+    "facing=south,span=7,strip=2": {
+      "model": "jugcraft:block/bridge_silk_7_2",
+      "y": 180
+    },
+    "facing=west,span=7,strip=2": {
+      "model": "jugcraft:block/bridge_silk_7_2",
+      "y": 270
+    },
+    "facing=north,span=7,strip=3": {
+      "model": "jugcraft:block/bridge_silk_7_3"
+    },
+    "facing=east,span=7,strip=3": {
+      "model": "jugcraft:block/bridge_silk_7_3",
+      "y": 90
+    },
+    "facing=south,span=7,strip=3": {
+      "model": "jugcraft:block/bridge_silk_7_3",
+      "y": 180
+    },
+    "facing=west,span=7,strip=3": {
+      "model": "jugcraft:block/bridge_silk_7_3",
+      "y": 270
+    },
+    "facing=north,span=7,strip=4": {
+      "model": "jugcraft:block/bridge_silk_7_4"
+    },
+    "facing=east,span=7,strip=4": {
+      "model": "jugcraft:block/bridge_silk_7_4",
+      "y": 90
+    },
+    "facing=south,span=7,strip=4": {
+      "model": "jugcraft:block/bridge_silk_7_4",
+      "y": 180
+    },
+    "facing=west,span=7,strip=4": {
+      "model": "jugcraft:block/bridge_silk_7_4",
+      "y": 270
+    },
+    "facing=north,span=8,strip=0": {
+      "model": "jugcraft:block/bridge_silk_8_0"
+    },
+    "facing=east,span=8,strip=0": {
+      "model": "jugcraft:block/bridge_silk_8_0",
+      "y": 90
+    },
+    "facing=south,span=8,strip=0": {
+      "model": "jugcraft:block/bridge_silk_8_0",
+      "y": 180
+    },
+    "facing=west,span=8,strip=0": {
+      "model": "jugcraft:block/bridge_silk_8_0",
+      "y": 270
+    },
+    "facing=north,span=8,strip=1": {
+      "model": "jugcraft:block/bridge_silk_8_1"
+    },
+    "facing=east,span=8,strip=1": {
+      "model": "jugcraft:block/bridge_silk_8_1",
+      "y": 90
+    },
+    "facing=south,span=8,strip=1": {
+      "model": "jugcraft:block/bridge_silk_8_1",
+      "y": 180
+    },
+    "facing=west,span=8,strip=1": {
+      "model": "jugcraft:block/bridge_silk_8_1",
+      "y": 270
+    },
+    "facing=north,span=8,strip=2": {
+      "model": "jugcraft:block/bridge_silk_8_2"
+    },
+    "facing=east,span=8,strip=2": {
+      "model": "jugcraft:block/bridge_silk_8_2",
+      "y": 90
+    },
+    "facing=south,span=8,strip=2": {
+      "model": "jugcraft:block/bridge_silk_8_2",
+      "y": 180
+    },
+    "facing=west,span=8,strip=2": {
+      "model": "jugcraft:block/bridge_silk_8_2",
+      "y": 270
+    },
+    "facing=north,span=8,strip=3": {
+      "model": "jugcraft:block/bridge_silk_8_3"
+    },
+    "facing=east,span=8,strip=3": {
+      "model": "jugcraft:block/bridge_silk_8_3",
+      "y": 90
+    },
+    "facing=south,span=8,strip=3": {
+      "model": "jugcraft:block/bridge_silk_8_3",
+      "y": 180
+    },
+    "facing=west,span=8,strip=3": {
+      "model": "jugcraft:block/bridge_silk_8_3",
+      "y": 270
+    },
+    "facing=north,span=8,strip=4": {
+      "model": "jugcraft:block/bridge_silk_8_4"
+    },
+    "facing=east,span=8,strip=4": {
+      "model": "jugcraft:block/bridge_silk_8_4",
+      "y": 90
+    },
+    "facing=south,span=8,strip=4": {
+      "model": "jugcraft:block/bridge_silk_8_4",
+      "y": 180
+    },
+    "facing=west,span=8,strip=4": {
+      "model": "jugcraft:block/bridge_silk_8_4",
+      "y": 270
+    }
+  }
+}

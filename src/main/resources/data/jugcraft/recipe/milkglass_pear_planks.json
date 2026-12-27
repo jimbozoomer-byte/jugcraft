@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#jugcraft:milkglass_pear_logs"
+  ],
+  "result": {
+    "id": "jugcraft:milkglass_pear_planks",
+    "count": 4
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/button_pressed",
+  "textures": {
+    "texture": "jugcraft:block/rift_spire_planks"
+  }
+}

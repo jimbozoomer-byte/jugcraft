@@ -9,7 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.Blocks;
 import java.util.*;
 public final class BoardGameClientTests implements FabricClientGameTest {
- private static void click(ClientGameTestContext c,double x,double y){c.runOnClient(m->m.gui.screen().mouseClicked(new net.minecraft.client.input.MouseButtonEvent(x,y,new net.minecraft.client.input.MouseButtonInfo(0,0)),false));c.waitTicks(10);}
+ private static void click(ClientGameTestContext c,double x,double y){c.runOnClient(m->m.gui.screen().mouseClicked(new net.minecraft.client.input.MouseButtonEvent(x,y,new net.minecraft.client.input.MouseButtonInfo(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT,0)),false));c.waitTicks(10);}
  private static void button(ClientGameTestContext c,String label){c.clickScreenButton(label);c.waitTicks(10);}
  private static void square(ClientGameTestContext c,int q){var xy=c.computeOnClient(m->{var s=m.gui.screen();int cell=Math.max(12,Math.min(28,Math.min((s.height-70)/8,(s.width-180)/8)));int left=(s.width-8*cell-154)/2+8,top=(s.height-Math.max(186,8*cell)-60)/2+28;return new double[]{left+(q%8+.5)*cell,top+(7-q/8+.5)*cell};});click(c,xy[0],xy[1]);}
  public void runTest(ClientGameTestContext c){try(var world=c.worldBuilder().adjustSettings(s->s.setGameMode(WorldCreationUiState.SelectedGameMode.CREATIVE)).create()){

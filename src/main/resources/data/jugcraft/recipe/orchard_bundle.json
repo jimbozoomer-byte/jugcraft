@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "CSC"
+  ],
+  "key": {
+    "C": "minecraft:wheat",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "jugcraft:orchard_bundle",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

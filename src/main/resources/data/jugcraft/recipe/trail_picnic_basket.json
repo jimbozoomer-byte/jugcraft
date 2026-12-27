@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " S ",
+    "WBW",
+    "PCP"
+  ],
+  "key": {
+    "W": "minecraft:wheat",
+    "S": "minecraft:stick",
+    "B": "minecraft:bread",
+    "P": "minecraft:bamboo",
+    "C": "minecraft:chest"
+  },
+  "result": {
+    "id": "jugcraft:trail_picnic_basket",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

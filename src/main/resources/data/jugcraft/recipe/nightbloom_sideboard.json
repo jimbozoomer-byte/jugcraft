@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "WWW",
+    "CCC",
+    "SVS"
+  ],
+  "key": {
+    "W": "minecraft:dark_oak_planks",
+    "C": "minecraft:chest",
+    "V": "minecraft:purple_wool",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "jugcraft:nightbloom_sideboard",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

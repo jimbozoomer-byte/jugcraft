@@ -25,7 +25,7 @@ import net.minecraft.world.level.biome.Biome;
  * events running (the Harvest Feast and December) and whether winter snow is falling, and tells each player when
  * they join and again whenever any of these change (checked once a minute). An event starting is announced in chat.
  * No item, block, recipe or progression depends on the season, so nothing is lost or gated when one ends; winter's
- * snow (opt-in) melts away in spring.
+ * snow melts away in spring.
  */
 public final class JugcraftSeasons {
 	/** Biomes whose grass and leaves change colour with the season (generated from tools/seasons.py). */
@@ -51,6 +51,7 @@ public final class JugcraftSeasons {
 	public static void register() {
 		settings = SeasonCalendar.Settings.fromConfig();
 		SeasonalSnow.register();
+		TownUniforms.register();
 		SeasonCommand.register();
 		PayloadTypeRegistry.clientboundPlay().register(SeasonPayload.TYPE, SeasonPayload.CODEC);
 		CommonLifecycleEvents.TAGS_LOADED.register((registries, client) -> SeasonalBiome.updateFlags(registries));
@@ -66,10 +67,6 @@ public final class JugcraftSeasons {
 			}
 		});
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
-			// A frozen game (/tick freeze) lays no snow, as it lets no weather or random tick happen either.
-			if (server.tickRateManager().runsNormally()) {
-				SeasonalSnow.tick(server, settings.snowDepth());
-			}
 			if (++ticks >= CHECK_TICKS) {
 				ticks = 0;
 				update(server, true);
@@ -154,6 +151,7 @@ public final class JugcraftSeasons {
 	/** Recomputes the day, snow and events; tells players what changed and announces events that began. */
 	private static void update(MinecraftServer server, boolean announce) {
 		LocalDate date = date();
+		TownUniforms.update(settings.effectiveDate(date));
 		int day = settings.dayOn(date);
 		boolean snowing = settings.snowOn(date);
 		boolean globalWinter = settings.globalWinterOn(date);

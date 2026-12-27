@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AWA",
+    "W W",
+    "R R"
+  ],
+  "key": {
+    "A": "jugcraft:aluminum_plate",
+    "W": "minecraft:white_wool",
+    "R": "jugcraft:rubber"
+  },
+  "result": {
+    "id": "jugcraft:eva_trousers",
+    "count": 1
+  }
+}

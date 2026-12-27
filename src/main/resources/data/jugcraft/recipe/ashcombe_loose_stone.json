@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SN"
+  ],
+  "key": {
+    "S": "minecraft:stone",
+    "N": "minecraft:gravel"
+  },
+  "result": {
+    "id": "jugcraft:ashcombe_loose_stone",
+    "count": 3
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

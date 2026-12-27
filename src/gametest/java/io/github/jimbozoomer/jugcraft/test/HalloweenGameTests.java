@@ -118,6 +118,73 @@ public class HalloweenGameTests {
 		return helper.getLevel().recipeAccess().byKey(ResourceKey.create(Registries.RECIPE, Jugcraft.id(id))).isPresent();
 	}
 
+	@GameTest
+	public void giantHatCentersFromTheRimAndBreaksAsOne(GameTestHelper helper) {
+		var fruit = fullGrown(helper);
+		var face = CarvingFace.scale(CLASSIC, GiantPumpkinBlockEntity.FACE_SIZE);
+		fruit.setFace(Direction.SOUTH, face, null);
+		fruit.setLit(true);
+		var crown = fruit.getBlockPos().offset(1, 3, 1);
+		var rim = crown.offset(-1, -1, 1);
+		var hat = (io.github.jimbozoomer.jugcraft.agriculture.GiantSantaHat)net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(Jugcraft.id("giant_santa_hat"));
+		var level = helper.getLevel();
+		var player = holding(helper, new ItemStack(hat, 8));
+		player.setPos(Vec3.atCenterOf(rim.south(3)));
+		var hit = new BlockHitResult(Vec3.atCenterOf(rim).add(0,.5,0), Direction.UP, rim, false);
+		helper.assertTrue(recipeLoads(helper, "giant_santa_hat"), "Survival recipe");
+		for (var obstruction : List.of(crown, crown.offset(1, 1, -1))) {
+			level.setBlockAndUpdate(obstruction, Blocks.STONE.defaultBlockState());
+			player.getMainHandItem().useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, hit));
+			helper.assertTrue(player.getMainHandItem().getCount() == 8 && level.getBlockState(obstruction).is(Blocks.STONE)
+					&& level.getBlockState(rim.above()).isAir(), "Refuse blocked hat without charging, lifting or leaving parts");
+			level.removeBlock(obstruction, false);
+		}
+		for (var dir : Direction.Plane.HORIZONTAL) {
+			player.setYRot(dir.toYRot());
+			for (boolean reverse : new boolean[]{false,true}) {
+				player.setShiftKeyDown(reverse);
+				player.getMainHandItem().useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, hit));
+				var expected = reverse ? dir : dir.getOpposite();
+				for (int i=0; i<hat.cells().length; i++) {
+					var at = hat.partPos(crown, expected, i);
+					var state = level.getBlockState(at);
+					helper.assertTrue(state.is(hat) && state.getValue(io.github.jimbozoomer.jugcraft.agriculture.MultiDecorationBlock.FACING) == expected && hat.part(state)==i
+							&& hat.masterPos(at,state).equals(crown), "Misplaced part "+i+" at "+at+" found "+state);
+				}
+				var loot = Block.getDrops(level.getBlockState(crown),level,crown,null);
+				helper.assertTrue(count(loot,hat.asItem())==1,"Master loot " + loot + " asItem=" +hat.asItem());
+				level.destroyBlock(rim.above(),true);
+				for (var at : BlockPos.betweenClosed(crown.offset(-1,0,-1), crown.offset(1,1,1)))
+					helper.assertTrue(level.getBlockState(at).isAir(), "No orphan parts");
+			}
+		}
+		helper.assertTrue(fruit.lit() && java.util.Arrays.equals(face,fruit.face(Direction.SOUTH)), "Keep the carving and light");
+		// Item entities spawned during the test tick become queryable on the next tick.
+		helper.succeedWhen(() -> {
+			var nearby = level.getEntitiesOfClass(ItemEntity.class, new AABB(crown).inflate(4));
+			int found = nearby.stream().map(ItemEntity::getItem).filter(stack -> stack.is(hat.asItem())).mapToInt(ItemStack::getCount).sum();
+			helper.assertTrue(found == 8, "Expected one drop for each of eight hats, found " + found + " in " + nearby);
+		});
+	}
+
+	@GameTest
+	public void giantHatComesOffWithItsStand(GameTestHelper helper) {
+		var base = helper.absolutePos(new BlockPos(3,2,3));
+		var level = helper.getLevel();
+		var hat = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(Jugcraft.id("giant_santa_hat"));
+		level.setBlockAndUpdate(base,Blocks.STONE.defaultBlockState());
+		var p = holding(helper,new ItemStack(hat));
+		p.setPos(Vec3.atCenterOf(base.south(3)));
+		var hit = new BlockHitResult(Vec3.atCenterOf(base).add(0,.5,0),Direction.UP,base,false);
+		p.getMainHandItem().useOn(new UseOnContext(p,InteractionHand.MAIN_HAND,hit));
+		helper.assertTrue(level.getBlockState(base.above()).is(hat),"Free-standing display");
+		level.destroyBlock(base,false);
+		for (var at : BlockPos.betweenClosed(base.offset(-1,1,-1),base.offset(1,2,1)))
+			helper.assertTrue(level.getBlockState(at).isAir(),"No suspended hat");
+		helper.succeedWhen(() -> helper.assertTrue(itemsAround(helper,new BlockPos(3,3,3),hat.asItem()) == 1,
+				"Removing the stand drops the whole hat once"));
+	}
+
 	// ---------------------------------------------------------------- the giant pumpkin
 
 	/** A vine on moist farmland that has set its fruit east of it, on grass with room to grow; returns the fruit's master. */

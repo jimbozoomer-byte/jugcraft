@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "jugcraft:moon_pear"
+  ],
+  "result": {
+    "id": "jugcraft:milkglass_pear_sapling",
+    "count": 1
+  }
+}

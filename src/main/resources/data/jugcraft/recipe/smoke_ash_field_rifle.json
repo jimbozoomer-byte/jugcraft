@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_transmute",
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "guns"
+    }
+  ],
+  "category": "equipment",
+  "group": "field_rifle_finishes",
+  "input": [
+    "jugcraft:drover_rifle",
+    "jugcraft:midnight_field_rifle",
+    "jugcraft:striped_walnut_field_rifle",
+    "jugcraft:silver_charcoal_field_rifle"
+  ],
+  "material": "minecraft:light_gray_dye",
+  "result": {
+    "id": "jugcraft:smoke_ash_field_rifle"
+  }
+}

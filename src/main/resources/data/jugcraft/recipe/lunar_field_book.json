@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "P",
+    "S"
+  ],
+  "key": {
+    "P": "minecraft:paper",
+    "S": "jugcraft:lunar_selenite"
+  },
+  "result": {
+    "id": "jugcraft:lunar_field_book",
+    "count": 1
+  }
+}

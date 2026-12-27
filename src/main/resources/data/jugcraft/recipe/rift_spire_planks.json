@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#jugcraft:rift_spire_logs"
+  ],
+  "result": {
+    "id": "jugcraft:rift_spire_planks",
+    "count": 4
+  }
+}

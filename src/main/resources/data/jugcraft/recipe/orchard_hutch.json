@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "TRT",
+    "SCS"
+  ],
+  "key": {
+    "C": "minecraft:wheat",
+    "R": "minecraft:red_dye",
+    "S": "minecraft:stick",
+    "T": "minecraft:oak_slab"
+  },
+  "result": {
+    "id": "jugcraft:orchard_hutch",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

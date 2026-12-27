@@ -1,12 +1,16 @@
 # Convenience transmutation and automated outputs
 
+**December 7 local update · OpenAI Codex (GPT-6).** Learn each pattern by dissolving a plain sample. The Tablet, Table and Philosopher’s Stone share the catalogue. The latest pass adds 2,420 patterns, including matching waxed copper finishes and ordinary Krampus building materials. The [building audit](../plans/tablet-building-coverage.md) now covers 8,308 approved patterns and 365 restrictions, including the full Building Blocks tab. Older counts below describe earlier passes.
+
+> December 7 local update. See the [shared tablet controls](tablet-and-winter-fixes.md) for immediate dissolution, direct stack withdrawal and Quick mode. Earlier tablet screenshots and confirmation steps describe previous versions.
+
 Owner-directed local change, 21 October 2026. Implementation: OpenAI Codex (GPT-6). Not published or deployed.
 
 ## Player behavior
 
 The tablet remains useful for ordinary building supplies and convenience items. The server's explicit `jugcraft:tablet_outputs` item tag permits common wood, stone, glass, wool, concrete, terracotta, torches, lanterns, ladders and scaffolding. Unlisted items default to denied, including modded items, ores, metals, gems, storage blocks of valuable materials, machines, equipment, currencies and rare loot. A low essence price or being a placeable block is never enough to permit an item. On 29 and 30 October 2026 the tag gained decorative blocks, saplings, boats, containers, household appliances, work tables and game tables, Jugcraft's included, with real prices only: see [tablet-decorations.md](tablet-decorations.md).
 
-Dissolving still accepts the existing safe default items and credits their established essence value. It requires confirmation and protects stored contents/modified stacks. **Dissolving a valuable does not allow withdrawing it later.** The confirmation tooltip explains this. Existing knowledge, favorites and essence balances remain saved. Only permitted learned patterns appear in the browser; creating them still spends their value with no surcharge. Wallet/star payment, batch selection, favorites and search remain available.
+Dissolving still accepts the existing safe default items and credits their established essence value. One click consumes a staged stack. Stored contents and modified stacks remain protected. **Dissolving a valuable does not allow withdrawing it later.** Existing knowledge, favorites and essence balances remain saved. Only permitted learned patterns appear in the browser; creating them still spends their value with no surcharge. Wallet/star payment, batch selection, favorites and search remain available.
 
 Both the block table and portable tablet share this policy, as do the philosopher stone's menu, legacy transmutation menu, handheld forming action and the Mercurial Eye's building selection. Server checks run before payment and output, including for an old selection. Data packs can deliberately customize the item tag.
 
@@ -16,7 +20,7 @@ This is **not a complete economy rebalance**. Recipe conversion, collector fuel 
 
 ## Interface
 
-Uses the owner's Exchange `transmute.png` unchanged: grey panel, purple alchemical circles and recessed inventory. Twelve learned-item slots surround the output circle; search, confirm-dissolve, withdraw, batch size, favorites and page controls sit alongside it. Unused controls baked into the source atlas are covered by the screen renderer; they are not presented as nonfunctional buttons. Transaction details appear in button tooltips. The interface retains keyboard-accessible controls and the existing reduced-motion preference.
+The [shared tablet](tablet-and-winter-fixes.md) has a purple input dial, a green twelve-slot withdrawal ring and a searchable list of learned patterns. Shift-click a ring icon to buy an affordable stack directly into inventory. Quick mode changes Shift-click on inventory stacks from staging to immediate dissolution. The original Exchange atlas remains available for earlier screens.
 
 Provenance: [Exchange tablet import](../../art/owner-library/ports/exchange-tablet/README.md).
 

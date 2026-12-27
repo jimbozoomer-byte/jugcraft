@@ -1,0 +1,150 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "c": "jugcraft:block/cabin_edges",
+    "q": "jugcraft:block/cabin_quilt",
+    "p": "jugcraft:block/cabin_linen",
+    "s": "jugcraft:block/expedition_enamel",
+    "r": "jugcraft:block/expedition_rib",
+    "l": "jugcraft:block/film_lid",
+    "particle": "jugcraft:block/cabin_edges"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        2
+      ],
+      "to": [
+        15,
+        8,
+        14
+      ],
+      "faces": {
+        "up": {
+          "texture": "#l",
+          "uv": [
+            1,
+            2,
+            15,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#l",
+          "uv": [
+            1,
+            2,
+            15,
+            14
+          ]
+        },
+        "north": {
+          "texture": "#c",
+          "uv": [
+            1,
+            8,
+            15,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#c",
+          "uv": [
+            1,
+            8,
+            15,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#c",
+          "uv": [
+            1,
+            8,
+            13,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#c",
+          "uv": [
+            1,
+            8,
+            13,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        8,
+        7
+      ],
+      "to": [
+        11,
+        9,
+        9
+      ],
+      "faces": {
+        "up": {
+          "texture": "#r",
+          "uv": [
+            1,
+            0,
+            7,
+            2
+          ]
+        },
+        "down": {
+          "texture": "#r",
+          "uv": [
+            1,
+            0,
+            7,
+            2
+          ]
+        },
+        "north": {
+          "texture": "#c",
+          "uv": [
+            0,
+            12,
+            6,
+            13
+          ]
+        },
+        "south": {
+          "texture": "#c",
+          "uv": [
+            0,
+            12,
+            6,
+            13
+          ]
+        },
+        "east": {
+          "texture": "#c",
+          "uv": [
+            0,
+            12,
+            2,
+            13
+          ]
+        },
+        "west": {
+          "texture": "#c",
+          "uv": [
+            0,
+            12,
+            2,
+            13
+          ]
+        }
+      }
+    }
+  ]
+}

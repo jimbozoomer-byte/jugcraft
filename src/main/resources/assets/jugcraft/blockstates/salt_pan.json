@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "crust=0": {
+      "model": "jugcraft:block/salt_pan_0"
+    },
+    "crust=1": {
+      "model": "jugcraft:block/salt_pan_1"
+    },
+    "crust=2": {
+      "model": "jugcraft:block/salt_pan_2"
+    }
+  }
+}

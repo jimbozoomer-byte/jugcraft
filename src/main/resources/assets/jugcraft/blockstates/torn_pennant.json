@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/torn_pennant"
+    },
+    "facing=east": {
+      "model": "jugcraft:block/torn_pennant",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/torn_pennant",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/torn_pennant",
+      "y": 270
+    }
+  }
+}

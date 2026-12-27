@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "jugcraft:cream_star"
+  ],
+  "result": {
+    "id": "jugcraft:fallen_pear_blossoms",
+    "count": 4
+  }
+}

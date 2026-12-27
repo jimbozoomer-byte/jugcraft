@@ -1,0 +1,78 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "affine_beam": "jugcraft:block/affine_beam",
+    "affine_post": "jugcraft:block/affine_post",
+    "particle": "jugcraft:block/affine_beam"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        3,
+        13
+      ],
+      "to": [
+        1,
+        13,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#affine_post",
+          "uv": [
+            15,
+            3,
+            16,
+            13
+          ]
+        },
+        "south": {
+          "texture": "#affine_post",
+          "uv": [
+            0,
+            3,
+            1,
+            13
+          ]
+        },
+        "west": {
+          "texture": "#affine_post",
+          "uv": [
+            13,
+            3,
+            14,
+            13
+          ]
+        },
+        "east": {
+          "texture": "#affine_post",
+          "uv": [
+            2,
+            3,
+            3,
+            13
+          ]
+        },
+        "up": {
+          "texture": "#affine_post",
+          "uv": [
+            0,
+            13,
+            1,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#affine_post",
+          "uv": [
+            0,
+            2,
+            1,
+            3
+          ]
+        }
+      }
+    }
+  ]
+}

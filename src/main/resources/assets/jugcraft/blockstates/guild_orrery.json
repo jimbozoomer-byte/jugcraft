@@ -1,0 +1,132 @@
+{
+  "variants": {
+    "facing=north,dial=0": {
+      "model": "jugcraft:block/guild_orrery_0",
+      "y": 0
+    },
+    "facing=east,dial=0": {
+      "model": "jugcraft:block/guild_orrery_0",
+      "y": 90
+    },
+    "facing=south,dial=0": {
+      "model": "jugcraft:block/guild_orrery_0",
+      "y": 180
+    },
+    "facing=west,dial=0": {
+      "model": "jugcraft:block/guild_orrery_0",
+      "y": 270
+    },
+    "facing=north,dial=1": {
+      "model": "jugcraft:block/guild_orrery_1",
+      "y": 0
+    },
+    "facing=east,dial=1": {
+      "model": "jugcraft:block/guild_orrery_1",
+      "y": 90
+    },
+    "facing=south,dial=1": {
+      "model": "jugcraft:block/guild_orrery_1",
+      "y": 180
+    },
+    "facing=west,dial=1": {
+      "model": "jugcraft:block/guild_orrery_1",
+      "y": 270
+    },
+    "facing=north,dial=2": {
+      "model": "jugcraft:block/guild_orrery_2",
+      "y": 0
+    },
+    "facing=east,dial=2": {
+      "model": "jugcraft:block/guild_orrery_2",
+      "y": 90
+    },
+    "facing=south,dial=2": {
+      "model": "jugcraft:block/guild_orrery_2",
+      "y": 180
+    },
+    "facing=west,dial=2": {
+      "model": "jugcraft:block/guild_orrery_2",
+      "y": 270
+    },
+    "facing=north,dial=3": {
+      "model": "jugcraft:block/guild_orrery_3",
+      "y": 0
+    },
+    "facing=east,dial=3": {
+      "model": "jugcraft:block/guild_orrery_3",
+      "y": 90
+    },
+    "facing=south,dial=3": {
+      "model": "jugcraft:block/guild_orrery_3",
+      "y": 180
+    },
+    "facing=west,dial=3": {
+      "model": "jugcraft:block/guild_orrery_3",
+      "y": 270
+    },
+    "facing=north,dial=4": {
+      "model": "jugcraft:block/guild_orrery_4",
+      "y": 0
+    },
+    "facing=east,dial=4": {
+      "model": "jugcraft:block/guild_orrery_4",
+      "y": 90
+    },
+    "facing=south,dial=4": {
+      "model": "jugcraft:block/guild_orrery_4",
+      "y": 180
+    },
+    "facing=west,dial=4": {
+      "model": "jugcraft:block/guild_orrery_4",
+      "y": 270
+    },
+    "facing=north,dial=5": {
+      "model": "jugcraft:block/guild_orrery_5",
+      "y": 0
+    },
+    "facing=east,dial=5": {
+      "model": "jugcraft:block/guild_orrery_5",
+      "y": 90
+    },
+    "facing=south,dial=5": {
+      "model": "jugcraft:block/guild_orrery_5",
+      "y": 180
+    },
+    "facing=west,dial=5": {
+      "model": "jugcraft:block/guild_orrery_5",
+      "y": 270
+    },
+    "facing=north,dial=6": {
+      "model": "jugcraft:block/guild_orrery_6",
+      "y": 0
+    },
+    "facing=east,dial=6": {
+      "model": "jugcraft:block/guild_orrery_6",
+      "y": 90
+    },
+    "facing=south,dial=6": {
+      "model": "jugcraft:block/guild_orrery_6",
+      "y": 180
+    },
+    "facing=west,dial=6": {
+      "model": "jugcraft:block/guild_orrery_6",
+      "y": 270
+    },
+    "facing=north,dial=7": {
+      "model": "jugcraft:block/guild_orrery_7",
+      "y": 0
+    },
+    "facing=east,dial=7": {
+      "model": "jugcraft:block/guild_orrery_7",
+      "y": 90
+    },
+    "facing=south,dial=7": {
+      "model": "jugcraft:block/guild_orrery_7",
+      "y": 180
+    },
+    "facing=west,dial=7": {
+      "model": "jugcraft:block/guild_orrery_7",
+      "y": 270
+    }
+  }
+}

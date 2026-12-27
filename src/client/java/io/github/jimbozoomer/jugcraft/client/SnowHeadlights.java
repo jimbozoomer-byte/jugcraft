@@ -2,7 +2,7 @@ package io.github.jimbozoomer.jugcraft.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import io.github.jimbozoomer.jugcraft.snowmobile.SnowVehicle;
+import io.github.jimbozoomer.jugcraft.snowmobile.*;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -67,7 +67,13 @@ final class SnowHeadlights {
 
     // On the bike the lower lamp fills the foreground while the upper spot reaches farther ahead.
     private record Beam(Vec3 source, Vec3 forward, boolean bike) {
-        static Beam of(SnowVehicle machine) {
+        static Beam of(TrackedVehicle vehicle) {
+            if (vehicle instanceof Snowcat cat) {
+                float yaw=cat.getYRot();
+                Vec3 lamp=new Vec3(0,23/16.,(cat.coach()?45:37)/16.).yRot(-yaw*Mth.DEG_TO_RAD).add(cat.position());
+                return new Beam(lamp,Vec3.directionFromRotation(0,yaw),false);
+            }
+            SnowVehicle machine=(SnowVehicle)vehicle;
             boolean bike = machine.bike();
             var body = SnowVehiclePose.sample(machine,1);
             var frame = body.chassisTransform();
@@ -123,12 +129,12 @@ final class SnowHeadlights {
         }
         var camera=client.getCameraEntity();
         if (level==null || camera==null) return;
-        var machines=level.getEntitiesOfClass(SnowVehicle.class,camera.getBoundingBox().inflate(VIEW_DISTANCE),
+        var machines=level.getEntitiesOfClass(TrackedVehicle.class,camera.getBoundingBox().inflate(VIEW_DISTANCE),
                 machine -> machine.isVehicle() && machine.distanceToSqr(camera)<VIEW_DISTANCE*VIEW_DISTANCE);
         machines.sort(Comparator.comparingDouble(machine->machine.distanceToSqr(camera)));
         var active=machines.subList(0,Math.min(machines.size(),6));
         lights.keySet().removeIf(id->active.stream().noneMatch(machine->machine.getId()==id));
-        for (SnowVehicle machine : active) {
+        for (TrackedVehicle machine : active) {
             Beam beam=Beam.of(machine);
             Projection old=lights.get(machine.getId());
             if (old!=null && machine.tickCount-old.tick<6 && old.beam.source.distanceToSqr(beam.source)<.01
@@ -138,7 +144,7 @@ final class SnowHeadlights {
         }
     }
 
-    private static List<Face> project(Minecraft client, ClientLevel level, SnowVehicle machine, Beam beam) {
+    private static List<Face> project(Minecraft client, ClientLevel level, TrackedVehicle machine, Beam beam) {
         Vec3 origin=beam.source, end=origin.add(beam.forward.scale(RANGE));
         double spread=beam.bike ? 5 : 7;
         double ex=spread*Math.abs(beam.forward.z), ez=spread*Math.abs(beam.forward.x);
@@ -169,7 +175,7 @@ final class SnowHeadlights {
         return faces;
     }
 
-    private static void illuminate(Minecraft client, ClientLevel level, SnowVehicle machine, Beam beam,
+    private static void illuminate(Minecraft client, ClientLevel level, TrackedVehicle machine, Beam beam,
                                    BlockPos p, BlockState state, BakedQuad quad,List<Face> faces) {
         Direction side=quad.direction();
         var first=quad.position0();

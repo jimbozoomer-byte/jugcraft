@@ -1,6 +1,7 @@
 package io.github.jimbozoomer.jugcraft.menagerie;
 
 import com.google.gson.JsonObject;
+import java.util.Map;
 import net.minecraft.core.*;
 import net.minecraft.sounds.*;
 import net.minecraft.util.RandomSource;
@@ -16,6 +17,11 @@ import net.minecraft.world.phys.shapes.*;
 
 /** Persistent crafted seasonal decorations; no calendar deletes player builds. */
 final class OwnerHolidayDecor extends HouseholdBlock {
+    // The supplied cutouts have zero depth, so mesh extraction leaves their box lists empty.
+    // Use a one-pixel selection plane. The present occupies columns 2..13 and rows 1..14.
+    private static final Map<Direction, VoxelShape> WALL = Shapes.rotateHorizontal(Block.box(0, 0, 15, 16, 16, 16));
+    private static final Map<Direction, VoxelShape> PRESENT = Shapes.rotateHorizontal(Block.box(2, 1, 15, 14, 15, 16));
+
     private final String reference;
     OwnerHolidayDecor(Properties p, JsonObject d) {
         super(p, d); reference = d.get("reference_class").getAsString();
@@ -36,9 +42,9 @@ final class OwnerHolidayDecor extends HouseholdBlock {
     }
     @Override public BlockState getStateForPlacement(BlockPlaceContext context) {
         Direction direction = context.getHorizontalDirection().getClockWise();
-        // The supplied WEST model has its cable on the south edge (outward NORTH).
+        // The supplied WEST models sit on the south edge (outward NORTH).
         // An oblique wall click must hang it on the face that was actually hit.
-        if (reference.equals("StringLights") && context.getClickedFace().getAxis().isHorizontal())
+        if ((reference.equals("StringLights") || reference.equals("WallDecoration")) && context.getClickedFace().getAxis().isHorizontal())
             direction = context.getClickedFace().getCounterClockWise();
         else if (reference.equals("SlimCane")) direction = context.getHorizontalDirection().getOpposite();
         else if (reference.equals("Garland")) direction = context.getHorizontalDirection();
@@ -74,8 +80,17 @@ final class OwnerHolidayDecor extends HouseholdBlock {
         }
         return result;
     }
+    @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        if (reference.equals("WallDecoration")) {
+            Direction outward = state.getValue(HorizontalDirectionalBlock.FACING).getClockWise();
+            return (name.equals("present_wall_deco") ? PRESENT : WALL).get(outward);
+        }
+        return super.getShape(state, level, pos, context);
+    }
     @Override protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return reference.equals("CrossTextureBlock") || reference.equals("SixDirectionalWeb") ? Shapes.empty() : super.getCollisionShape(state, level, pos, context);
+        if (reference.equals("WallDecoration") || reference.equals("CrossTextureBlock") || reference.equals("SixDirectionalWeb"))
+            return Shapes.empty();
+        return super.getCollisionShape(state, level, pos, context);
     }
     @Override protected void entityInside(BlockState state, Level level, BlockPos pos, net.minecraft.world.entity.Entity entity,
             net.minecraft.world.entity.InsideBlockEffectApplier effects, boolean movement) {

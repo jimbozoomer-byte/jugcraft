@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "part=0": {
+      "model": "jugcraft:block/wind_date_0"
+    },
+    "part=1": {
+      "model": "jugcraft:block/wind_date_1"
+    },
+    "part=2": {
+      "model": "jugcraft:block/wind_date_2"
+    },
+    "part=3": {
+      "model": "jugcraft:block/wind_date_3"
+    },
+    "part=4": {
+      "model": "jugcraft:block/wind_date_4"
+    }
+  }
+}

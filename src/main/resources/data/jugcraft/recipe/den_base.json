@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "TMT",
+    "WCW",
+    "TWT"
+  ],
+  "key": {
+    "C": "minecraft:chest",
+    "M": "minecraft:iron_nugget",
+    "T": "minecraft:dark_oak_slab",
+    "W": "minecraft:dark_oak_planks"
+  },
+  "result": {
+    "id": "jugcraft:den_base",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

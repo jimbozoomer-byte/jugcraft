@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "D D",
+    "QQQ"
+  ],
+  "key": {
+    "D": "minecraft:pink_dye",
+    "Q": "minecraft:quartz"
+  },
+  "result": {
+    "id": "jugcraft:sugartea_plate",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

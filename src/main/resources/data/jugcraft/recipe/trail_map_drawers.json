@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PVP",
+    "GCG",
+    "GSG"
+  ],
+  "key": {
+    "C": "minecraft:chest",
+    "V": "minecraft:vine",
+    "G": "minecraft:gold_nugget",
+    "P": "minecraft:paper",
+    "S": "minecraft:spruce_planks"
+  },
+  "result": {
+    "id": "jugcraft:trail_map_drawers",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

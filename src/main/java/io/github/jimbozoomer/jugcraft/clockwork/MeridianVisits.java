@@ -81,13 +81,17 @@ public final class MeridianVisits {
                     return leave(player) ? 1 : 0;
                 }))
                 .then(Commands.literal("market").executes(c -> Hours.market(c.getSource().getPlayerOrException())))
-                .then(Commands.literal("gifts").executes(c -> Hours.claim(c.getSource().getPlayerOrException())))
+                .then(Commands.literal("gifts").executes(c -> {
+                    var player=c.getSource().getPlayerOrException();
+                    return Hours.claim(player)+Workshop.claim(player);
+                }))
                 .then(Commands.literal("status").executes(c -> {
                     var player = c.getSource().getPlayerOrException();
                     var book = record(player);
                     long seconds = book.trip.map(t -> Math.max(0L,(t.end-now(player)+19)/20)).orElse(0L);
                     player.sendSystemMessage(Component.translatable("message.jugcraft.meridian.status",book.visits,seconds));
                     Hours.status(player);
+                    if(Workshop.book(player).visits()>0)Workshop.status(player);
                     return book.visits;
                 }))));
         // The market and its lower hall is shared scenery. Keep normal protection in force at the home dial.
@@ -95,6 +99,8 @@ public final class MeridianVisits {
         UseBlockCallback.EVENT.register((p,l,hand,hit) -> {
             if (!l.dimension().equals(Clockwork.REALM)) return InteractionResult.PASS;
             var state = l.getBlockState(hit.getBlockPos());
+            if (Workshop.within(p.position()))
+                return p instanceof ServerPlayer s ? Workshop.use(s,hit.getBlockPos()) : InteractionResult.SUCCESS;
             if (state.is(Clockwork.BLOCKS.get("dial"))) {
                 if (!(p instanceof ServerPlayer s)) return InteractionResult.SUCCESS;
                 if (Hours.below(s.position()) || p.isShiftKeyDown()) return Hours.use(s,hit.getBlockPos());
@@ -119,7 +125,7 @@ public final class MeridianVisits {
     }
 
     private static boolean inBounds(ServerPlayer p) {
-        return MeridianMarket.within(p.position()) || Hours.below(p.position());
+        return MeridianMarket.within(p.position()) || Hours.below(p.position()) || Workshop.within(p.position());
     }
 
     public static boolean visiting(ServerPlayer p) {

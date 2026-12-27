@@ -2,7 +2,7 @@
 MOD='jugcraft'
 def rid(n): return f'{MOD}:{n}'
 SPECS={
- 'swiftwolf_rending_gale':("Swiftwolf's Rending Gale",'rings/swrg_off','rings/swrg_on1','Use: toggle; sneak-use: Flight / Repulsion / Both. Hold or wear. Flight costs 16 essence/s; repulsion 8 per hostile, up to four/s. Double-jump to fly; losing power gives 5s slow falling.'),
+ 'swiftwolf_rending_gale':("Swiftwolf's Rending Gale",'rings/swrg_off','rings/swrg_on1','Use: toggle; sneak-use: Flight / Repulsion / Both. Hold or wear. Flight costs 8 essence/s; repulsion 8 per hostile, up to four/s. Double-jump to fly; losing power gives 5s slow falling.'),
  'harvest_goddess_band':('Harvest Goddess Band','rings/harvest_god_off','rings/harvest_god_on','Use: toggle growth. Hold/wear to grow up to four nearby crops each second, 16 essence per step. Use on a ripe crop: harvest and replant, 16 essence. Special crops retain nutrient requirements.'),
  'ignition_ring':('Ignition Ring','rings/ignition_off','rings/ignition_on','Use: toggle. Fire protection while burning costs 8 essence/s. Scorches up to four visible nearby hostiles for 16 each/s. Use on an unlit campfire/candle: light it for 8. Does not ignite terrain.'),
  'zero_ring':('Zero Ring','rings/zero_off','rings/zero_on','Use: toggle. Chills and slows up to four visible hostiles within five blocks, 8 essence each/s. Use on source water: temporary frosted ice, 32 essence.'),

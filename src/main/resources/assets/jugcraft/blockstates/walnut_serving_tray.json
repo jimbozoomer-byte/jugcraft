@@ -1,0 +1,160 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/walnut_serving_tray_board",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/walnut_serving_tray_board",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/walnut_serving_tray_board",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/walnut_serving_tray_board",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "serving": "2|4|6|8"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/walnut_serving_tray_top0",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "serving": "2|4|6|8"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/walnut_serving_tray_top0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "serving": "2|4|6|8"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/walnut_serving_tray_top0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "serving": "2|4|6|8"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/walnut_serving_tray_top0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "serving": "3|4|7|8"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/walnut_serving_tray_top1",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "serving": "3|4|7|8"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/walnut_serving_tray_top1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "serving": "3|4|7|8"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/walnut_serving_tray_top1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "serving": "3|4|7|8"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/walnut_serving_tray_top1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "serving": "5|6|7|8"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/walnut_serving_tray_top2",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "serving": "5|6|7|8"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/walnut_serving_tray_top2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "serving": "5|6|7|8"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/walnut_serving_tray_top2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "serving": "5|6|7|8"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/walnut_serving_tray_top2",
+        "y": 270
+      }
+    }
+  ]
+}

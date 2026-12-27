@@ -1,5 +1,6 @@
 package io.github.jimbozoomer.jugcraft.client;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import io.github.jimbozoomer.jugcraft.nuclear.ConsoleActionPayload;
 import io.github.jimbozoomer.jugcraft.nuclear.EquipmentBlockEntity;
 import io.github.jimbozoomer.jugcraft.nuclear.EquipmentKind;
@@ -209,7 +210,7 @@ public class RemoteShutdownScreen extends Screen implements ScreenKit.Fitted {
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
 		double mx = event.x() / scale, my = event.y() / scale;
 		EquipmentBlockEntity p = panelEntity();
-		if (event.button() == 0 && p != null) {
+		if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && p != null) {
 			if (over(MODE, mx, my)) {
 				send(ConsoleActionPayload.MODE, 0);
 				return true;

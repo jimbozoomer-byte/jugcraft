@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "G G",
+    "GGI",
+    " D "
+  ],
+  "key": {
+    "G": "minecraft:glass_pane",
+    "D": "minecraft:pink_dye",
+    "I": "minecraft:iron_nugget"
+  },
+  "result": {
+    "id": "jugcraft:sugartea_mug",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

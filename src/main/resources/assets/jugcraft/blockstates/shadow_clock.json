@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "turn=0": {
+      "model": "jugcraft:block/bridge_hour_0"
+    },
+    "turn=1": {
+      "model": "jugcraft:block/bridge_hour_1"
+    },
+    "turn=2": {
+      "model": "jugcraft:block/bridge_hour_2"
+    },
+    "turn=3": {
+      "model": "jugcraft:block/bridge_hour_3"
+    }
+  }
+}

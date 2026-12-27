@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "HHH"
+  ],
+  "key": {
+    "G": "minecraft:glow_ink_sac",
+    "H": "jugcraft:orbital_hull"
+  },
+  "result": {
+    "id": "jugcraft:orbital_bay_sign",
+    "count": 3
+  }
+}

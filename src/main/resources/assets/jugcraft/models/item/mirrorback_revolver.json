@@ -1,0 +1,6 @@
+{
+  "parent": "jugcraft:item/sapper_revolver",
+  "textures": {
+    "particle": "jugcraft:item/guns/mirrorback_revolver"
+  }
+}

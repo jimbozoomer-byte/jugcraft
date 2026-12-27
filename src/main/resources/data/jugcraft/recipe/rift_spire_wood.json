@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "LL",
+    "LL"
+  ],
+  "key": {
+    "L": "jugcraft:rift_spire_log"
+  },
+  "result": {
+    "id": "jugcraft:rift_spire_wood",
+    "count": 3
+  }
+}

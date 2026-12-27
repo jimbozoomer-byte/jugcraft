@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "GHG",
+    "WDW",
+    "ISI"
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "S": "jugcraft:twin_ski_snowmobile_kit",
+    "I": "minecraft:iron_block",
+    "D": "minecraft:orange_dye",
+    "W": "minecraft:red_wool",
+    "H": "minecraft:lantern"
+  },
+  "result": {
+    "id": "jugcraft:crew_snowcat_kit",
+    "count": 1
+  }
+}

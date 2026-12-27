@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "answered=false": {
+      "model": "jugcraft:block/tide_seal_sleeping"
+    },
+    "answered=true": {
+      "model": "jugcraft:block/tide_seal_awake"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "jugcraft:block/solid_red_candy_cane_block",
+    "end": "jugcraft:block/solid_red_candy_cane_block_top"
+  }
+}

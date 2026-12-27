@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " BL",
+    "SWW",
+    "  I"
+  ],
+  "key": {
+    "B": "minecraft:cobblestone",
+    "L": "minecraft:lantern",
+    "S": "minecraft:stick",
+    "W": "minecraft:spruce_planks",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "jugcraft:ashcombe_barrow",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

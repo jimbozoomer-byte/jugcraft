@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "TTT",
+    "T T",
+    "R R"
+  ],
+  "key": {
+    "R": "minecraft:red_wool",
+    "T": "minecraft:brown_terracotta"
+  },
+  "result": {
+    "id": "jugcraft:rednose_trousers",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

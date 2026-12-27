@@ -1,0 +1,487 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "harbor_shell_shingles": "jugcraft:block/harbor_shell_shingles",
+    "drift_pastry": "jugcraft:block/drift_pastry",
+    "drift_tuber_flesh": "jugcraft:block/drift_tuber_flesh",
+    "particle": "jugcraft:block/drift_pastry"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        4
+      ],
+      "to": [
+        13,
+        1,
+        12
+      ],
+      "faces": {
+        "up": {
+          "texture": "#harbor_shell_shingles",
+          "uv": [
+            0,
+            0,
+            10,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#harbor_shell_shingles",
+          "uv": [
+            0,
+            0,
+            10,
+            8
+          ]
+        },
+        "north": {
+          "texture": "#harbor_shell_shingles",
+          "uv": [
+            0,
+            0,
+            10,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#harbor_shell_shingles",
+          "uv": [
+            0,
+            0,
+            10,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#harbor_shell_shingles",
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#harbor_shell_shingles",
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        -0.1,
+        5.8
+      ],
+      "to": [
+        14,
+        1.1,
+        10.2
+      ],
+      "faces": {
+        "up": {
+          "texture": "#harbor_shell_shingles",
+          "uv": [
+            0,
+            0,
+            12,
+            4
+          ]
+        },
+        "down": {
+          "texture": "#harbor_shell_shingles",
+          "uv": [
+            0,
+            0,
+            12,
+            4
+          ]
+        },
+        "north": {
+          "texture": "#harbor_shell_shingles",
+          "uv": [
+            0,
+            0,
+            12,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#harbor_shell_shingles",
+          "uv": [
+            0,
+            0,
+            12,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#harbor_shell_shingles",
+          "uv": [
+            0,
+            0,
+            4,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#harbor_shell_shingles",
+          "uv": [
+            0,
+            0,
+            4,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        1,
+        5
+      ],
+      "to": [
+        11,
+        3,
+        11
+      ],
+      "faces": {
+        "up": {
+          "texture": "#drift_pastry",
+          "uv": [
+            2,
+            3,
+            9,
+            9
+          ]
+        },
+        "down": {
+          "texture": "#drift_pastry",
+          "uv": [
+            2,
+            3,
+            9,
+            9
+          ]
+        },
+        "north": {
+          "texture": "#drift_pastry",
+          "uv": [
+            2,
+            3,
+            9,
+            5
+          ]
+        },
+        "south": {
+          "texture": "#drift_pastry",
+          "uv": [
+            2,
+            3,
+            9,
+            5
+          ]
+        },
+        "east": {
+          "texture": "#drift_pastry",
+          "uv": [
+            2,
+            3,
+            8,
+            5
+          ]
+        },
+        "west": {
+          "texture": "#drift_pastry",
+          "uv": [
+            2,
+            3,
+            8,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        1,
+        6
+      ],
+      "to": [
+        12,
+        3,
+        10
+      ],
+      "faces": {
+        "up": {
+          "texture": "#drift_pastry",
+          "uv": [
+            1,
+            4,
+            10,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#drift_pastry",
+          "uv": [
+            1,
+            4,
+            10,
+            8
+          ]
+        },
+        "north": {
+          "texture": "#drift_pastry",
+          "uv": [
+            1,
+            4,
+            10,
+            6
+          ]
+        },
+        "south": {
+          "texture": "#drift_pastry",
+          "uv": [
+            1,
+            4,
+            10,
+            6
+          ]
+        },
+        "east": {
+          "texture": "#drift_pastry",
+          "uv": [
+            1,
+            4,
+            5,
+            6
+          ]
+        },
+        "west": {
+          "texture": "#drift_pastry",
+          "uv": [
+            1,
+            4,
+            5,
+            6
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        0.9,
+        5.9
+      ],
+      "to": [
+        10,
+        4,
+        10.1
+      ],
+      "faces": {
+        "up": {
+          "texture": "#drift_pastry",
+          "uv": [
+            3,
+            4,
+            8,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#drift_pastry",
+          "uv": [
+            3,
+            4,
+            8,
+            8
+          ]
+        },
+        "north": {
+          "texture": "#drift_pastry",
+          "uv": [
+            3,
+            4,
+            8,
+            7
+          ]
+        },
+        "south": {
+          "texture": "#drift_pastry",
+          "uv": [
+            3,
+            4,
+            8,
+            7
+          ]
+        },
+        "east": {
+          "texture": "#drift_pastry",
+          "uv": [
+            3,
+            4,
+            7,
+            7
+          ]
+        },
+        "west": {
+          "texture": "#drift_pastry",
+          "uv": [
+            3,
+            4,
+            7,
+            7
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        11,
+        0.9,
+        5.9
+      ],
+      "to": [
+        12.5,
+        2.5,
+        9
+      ],
+      "faces": {
+        "up": {
+          "texture": "#drift_pastry",
+          "uv": [
+            9,
+            4,
+            10.5,
+            7
+          ]
+        },
+        "down": {
+          "texture": "#drift_pastry",
+          "uv": [
+            9,
+            4,
+            10.5,
+            7
+          ]
+        },
+        "north": {
+          "texture": "#drift_pastry",
+          "uv": [
+            9,
+            4,
+            10.5,
+            5.5
+          ]
+        },
+        "south": {
+          "texture": "#drift_pastry",
+          "uv": [
+            9,
+            4,
+            10.5,
+            5.5
+          ]
+        },
+        "east": {
+          "texture": "#drift_pastry",
+          "uv": [
+            9,
+            4,
+            12,
+            5.5
+          ]
+        },
+        "west": {
+          "texture": "#drift_pastry",
+          "uv": [
+            9,
+            4,
+            12,
+            5.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        10.5,
+        1.5,
+        6.2
+      ],
+      "to": [
+        12.1,
+        2.3,
+        8.2
+      ],
+      "faces": {
+        "up": {
+          "texture": "#drift_tuber_flesh",
+          "uv": [
+            4,
+            3,
+            5.5,
+            4.999999999999999
+          ]
+        },
+        "down": {
+          "texture": "#drift_tuber_flesh",
+          "uv": [
+            4,
+            3,
+            5.5,
+            4.999999999999999
+          ]
+        },
+        "north": {
+          "texture": "#drift_tuber_flesh",
+          "uv": [
+            4,
+            3,
+            5.5,
+            3.8
+          ]
+        },
+        "south": {
+          "texture": "#drift_tuber_flesh",
+          "uv": [
+            4,
+            3,
+            5.5,
+            3.8
+          ]
+        },
+        "east": {
+          "texture": "#drift_tuber_flesh",
+          "uv": [
+            4,
+            3,
+            5.999999999999999,
+            3.8
+          ]
+        },
+        "west": {
+          "texture": "#drift_tuber_flesh",
+          "uv": [
+            4,
+            3,
+            5.999999999999999,
+            3.8
+          ]
+        }
+      }
+    }
+  ]
+}

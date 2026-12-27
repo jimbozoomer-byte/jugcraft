@@ -62,12 +62,27 @@
     return [];
   }
   // Opening a saved work-in-progress must remain possible even when its placements need repair.
+  function validateSettlements(d) {
+    const mars=d?.martianCanals;
+    if(mars!==undefined && (!mars || mars.schema!==1 || typeof mars.enabled!=='boolean'
+      || !Number.isInteger(mars.spacing) || mars.spacing<12 || mars.spacing>64
+      || Object.keys(mars).some(k=>!['schema','enabled','spacing'].includes(k))))
+      return ['Martian canals need version 1, an enabled switch and spacing from 12 through 64 chunks.'];
+    const moon=d?.lunarDistricts;
+    if(moon!==undefined && (!moon || moon.schema!==1 || typeof moon.enabled!=='boolean'
+      || !Number.isInteger(moon.spacing) || moon.spacing<2 || moon.spacing>6
+      || Object.keys(moon).some(k=>!['schema','enabled','spacing'].includes(k))))
+      return ['Moon districts need version 1, an enabled switch and spacing from 2 through 6 sectors.'];
+    return [];
+  }
   function validateShape(d) {
     if(!d||d.schema!==1||typeof d.name!=='string'||d.name.length<1||d.name.length>80) return ['Invalid design name or version.'];
     const g=d.grid, point=p=>p&&Number.isInteger(p.x)&&Number.isInteger(p.z)&&Math.abs(p.x)<=2000000&&Math.abs(p.z)<=2000000;
     if(!g||!Number.isInteger(g.width)||g.width<5||g.width>129||![4,8,16,32,64,128].includes(g.step)||!Number.isInteger(g.origin_x)||!Number.isInteger(g.origin_z)||Math.abs(g.origin_x)>1000000||Math.abs(g.origin_z)>1000000) return ['Invalid grid bounds or resolution.'];
     if(!Array.isArray(g.heights)||g.heights.length!==g.width*g.width||g.heights.some(h=>!Number.isFinite(h)||h<40||h>256)||!Array.isArray(d.biomes)||d.biomes.length!==g.width*g.width||d.biomes.some(b=>typeof b!=='string'||b!==''&&!identifier.test(b))) return ['Invalid terrain or biome samples.'];
     if(!point(d.spawn)||(d.town!==null&&!point(d.town))||!Array.isArray(d.structures)||d.structures.length>32||d.structures.some(s=>!point(s)||typeof s.id!=='string'||!identifier.test(s.id))) return ['Invalid landmark records.'];
+    const settlementErrors=validateSettlements(d);
+    if(settlementErrors.length)return settlementErrors;
     const c=d.climate;
     if(c!==undefined&&c!==null&&(typeof c!=='object'||Array.isArray(c)||c.schema!==1||typeof c.enabled!=='boolean'||Object.keys(c).some(k=>!CLIMATE_KEYS.has(k))
       ||CLIMATE_FIELDS.some(f=>(f!=='salt'||c.salt!==undefined)&&!(typeof c[f]==='number'&&Number.isFinite(c[f]))))) return ['Invalid or unsupported climate settings.'];
@@ -75,7 +90,7 @@
   }
   const catalogErrorsFor=catalog=>validateCatalog(catalog).length>0;
   function validate(d,catalog, exporting=false) {
-    const errors=[];
+    const errors=validateSettlements(d);
     if(!d||d.schema!==1) return ['Unsupported design version.'];
     if(typeof d.name!=='string'||d.name.length<1||d.name.length>80) errors.push('Name must contain 1–80 characters.');
     const g=d.grid;
@@ -241,6 +256,11 @@
       ticksZ:ticks.map(s=>({s,z:az+s,y:py(az+s),label:direction(s,'N','S')}))};
   }
   function overviewWorld(o,x,y) {return {x:o.anchor.x+(x-o.left)/o.scale-o.radius,z:o.anchor.z+(y-o.top)/o.scale-o.radius};}
+  // Mirror LunarDistricts.site. The seed shifts each court inside its sector.
+  // Preview only the relative guild pattern. Never imply exact coordinates.
+  function lunarGuild(column,row) {
+    return ['Bellmarket','Milkglass','Milkglass','Closed Gate'][((column+2*row)%4+4)%4];
+  }
   function packFiles(design,catalog) {
     const errors=validate(design,catalog,true); if(errors.length) throw new Error(errors.join('\n'));
     const d=copy(design), palette=[...new Set(d.biomes.filter(Boolean))];
@@ -256,6 +276,10 @@
     const climate=climateProfile(d);
     if(climate) {const climateErrors=validateClimateProfile(climate); if(climateErrors.length) throw new Error(climateErrors.join('\n')); source.climate=climate;}
     put('pack.mcmeta',{pack:{description:`Jugcraft World Designer: ${d.name}`,min_format:catalog.packFormat,max_format:catalog.packFormat}});
+    if(d.martianCanals) put('data/jugcraft/worldgen/feature/canal_sites.json',
+      {type:'jugcraft:canal_sites',...d.martianCanals});
+    if(d.lunarDistricts) put('data/jugcraft/worldgen/feature/lunar_districts.json',
+      {type:'jugcraft:lunar_districts',...d.lunarDistricts});
     put('data/jugcraft/worldgen/density_function/designer/land.json',density);
     put('data/jugcraft/worldgen/density_function/designer/surface.json',surface);
     put('data/jugcraft/worldgen/noise_settings/designer.json',settings);
@@ -289,7 +313,7 @@
     const end=new Uint8Array(22),v=new DataView(end.buffer);v.setUint32(0,0x06054b50,true);v.setUint16(8,entries.length,true);v.setUint16(10,entries.length,true);v.setUint32(12,offset-start,true);v.setUint32(16,start,true);parts.push(end);
     const result=new Uint8Array(offset+22);let cursor=0;for(const p of parts){result.set(p,cursor);cursor+=p.length;}return result;
   }
-  const api={createDesign,copy,index,height,weight,paint,snapTown,validate,validateShape,validateCatalog,packFiles,zip,
+  const api={lunarGuild,createDesign,copy,index,height,weight,paint,snapTown,validate,validateShape,validateCatalog,packFiles,zip,
     createClimate,climateIssues,climateProfile,validateClimateProfile,catalogSupportsClimate,climateZoneAt,climateSegments,climateOverview,overviewWorld,overviewRadius,climateLabels,formatBlocks:fmt};
   if(typeof module!=='undefined') module.exports=api;
   root.JugcraftDesign=api;

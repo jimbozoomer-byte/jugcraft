@@ -51,7 +51,7 @@ def main():
  write(O/'items/wilds_blowgun.json',{'model':{'type':'minecraft:condition','property':'minecraft:using_item','on_true':{'type':'minecraft:model','model':'jugcraft:newest/wilds/item/blowgun_using'},'on_false':{'type':'minecraft:model','model':'jugcraft:newest/wilds/item/blowgun'}}})
  write(RES/'data/jugcraft/loot_table/blocks/wilds_gong_part.json',{'type':'minecraft:block','pools':[]})
  # Source includes no survival recipe for these two functional tools.
- for name,pattern,keys in [('sand_rake',['PPP',' S ',' S '],{'P':'#minecraft:planks','S':'minecraft:stick'}),('gong',['PPP','IGI','IGI'],{'P':'jugcraft:wilds_painted_acacia','I':'minecraft:iron_ingot','G':'minecraft:gold_block'})]:
+ for name,pattern,keys in [('sand_rake',['P  ','PSS','P  '],{'P':'#minecraft:planks','S':'minecraft:stick'}),('gong',['PPP','IGI','IGI'],{'P':'jugcraft:wilds_painted_acacia','I':'minecraft:iron_ingot','G':'minecraft:gold_block'})]:
   write(RES/'data/jugcraft/recipe/wilds'/(name+'.json'),{'type':'minecraft:crafting_shaped','pattern':pattern,'key':keys,'result':{'id':'jugcraft:wilds_'+name,'count':1}})
  for name in ['foliaath','baby_foliaath','lantern','naga','ferrous_wroughtnaut','bluff','umvuthi']:
   p=D/'loot_tables/entities'/(name+'.json')

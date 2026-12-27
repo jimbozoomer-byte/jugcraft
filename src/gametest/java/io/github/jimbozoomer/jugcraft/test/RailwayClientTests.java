@@ -95,7 +95,7 @@ public class RailwayClientTests implements FabricClientGameTest {
         var button=s.children().stream().filter(Button.class::isInstance).map(Button.class::cast)
                 .filter(b->b.getMessage().getString().equals(label)).findFirst().orElseThrow();
         if(!button.active)throw new AssertionError("Disabled "+label);
-        button.onPress(new MouseButtonInfo(0,0));
+        button.onPress(new MouseButtonInfo(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT,0));
     }
 
     @Override public void runTest(ClientGameTestContext c) {

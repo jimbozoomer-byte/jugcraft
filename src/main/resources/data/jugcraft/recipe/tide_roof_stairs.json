@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "P  ",
+    "PP ",
+    "PPP"
+  ],
+  "key": {
+    "P": "jugcraft:tide_roof_tiles"
+  },
+  "result": {
+    "id": "jugcraft:tide_roof_stairs",
+    "count": 4
+  }
+}

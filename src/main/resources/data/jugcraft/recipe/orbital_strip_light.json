@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GCG",
+    "HHH"
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "C": "minecraft:glowstone",
+    "H": "jugcraft:orbital_hull"
+  },
+  "result": {
+    "id": "jugcraft:orbital_strip_light",
+    "count": 4
+  }
+}

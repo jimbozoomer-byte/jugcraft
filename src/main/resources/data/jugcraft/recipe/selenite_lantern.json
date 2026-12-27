@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " T ",
+    "TST",
+    " T "
+  ],
+  "key": {
+    "S": "jugcraft:lunar_selenite",
+    "T": "jugcraft:sunmetal_panels"
+  },
+  "result": {
+    "id": "jugcraft:selenite_lantern",
+    "count": 2
+  }
+}

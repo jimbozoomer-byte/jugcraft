@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "light_angle=0": {
+      "model": "jugcraft:block/polished_martian_eye_0"
+    },
+    "light_angle=1": {
+      "model": "jugcraft:block/polished_martian_eye_1"
+    },
+    "light_angle=2": {
+      "model": "jugcraft:block/polished_martian_eye_2"
+    },
+    "light_angle=3": {
+      "model": "jugcraft:block/polished_martian_eye_3"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "jugcraft:block/canal_lotus_border",
+    "end": "jugcraft:block/canal_wave_tile"
+  }
+}

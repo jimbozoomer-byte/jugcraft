@@ -1,5 +1,6 @@
 package io.github.jimbozoomer.jugcraft.client;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import io.github.jimbozoomer.jugcraft.Jugcraft;
 import io.github.jimbozoomer.jugcraft.nuclear.ConsoleActionPayload;
 import io.github.jimbozoomer.jugcraft.nuclear.EquipmentBlockEntity;
@@ -363,7 +364,7 @@ public class ReactorConsoleScreen extends Screen implements ScreenKit.Fitted {
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
 		double mx = event.x() / scale, my = event.y() / scale;
 		EquipmentBlockEntity v = vessel();
-		if (event.button() == 0 && v != null) {
+		if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && v != null) {
 			if (onSlider(mx, my)) {
 				dragging = true;
 				dragValue = sliderValue(my);

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "CSC",
+    " C "
+  ],
+  "key": {
+    "C": "jugcraft:milkglass_cloud_cheese",
+    "S": "jugcraft:rose_salt"
+  },
+  "result": {
+    "id": "jugcraft:rose_rind_wheel",
+    "count": 1
+  }
+}

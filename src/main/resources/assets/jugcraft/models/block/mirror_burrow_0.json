@@ -1,0 +1,282 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "jugcraft:block/shell_mound",
+    "earth": "jugcraft:block/shell_mound",
+    "bug": "jugcraft:block/burrow_shell"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        2,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#earth",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#earth",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "north": {
+          "texture": "#earth",
+          "uv": [
+            0,
+            14,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#earth",
+          "uv": [
+            0,
+            14,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#earth",
+          "uv": [
+            0,
+            14,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#earth",
+          "uv": [
+            0,
+            14,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        2,
+        2
+      ],
+      "to": [
+        14,
+        4,
+        13
+      ],
+      "faces": {
+        "up": {
+          "texture": "#earth",
+          "uv": [
+            2,
+            1,
+            14,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#earth",
+          "uv": [
+            2,
+            1,
+            14,
+            12
+          ]
+        },
+        "north": {
+          "texture": "#earth",
+          "uv": [
+            1,
+            12,
+            13,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#earth",
+          "uv": [
+            1,
+            12,
+            13,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#earth",
+          "uv": [
+            1,
+            12,
+            12,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#earth",
+          "uv": [
+            1,
+            12,
+            12,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        2,
+        6
+      ],
+      "to": [
+        2,
+        4,
+        10
+      ],
+      "faces": {
+        "up": {
+          "texture": "#earth",
+          "uv": [
+            1,
+            12,
+            2,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#earth",
+          "uv": [
+            1,
+            12,
+            2,
+            16
+          ]
+        },
+        "north": {
+          "texture": "#earth",
+          "uv": [
+            1,
+            12,
+            2,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#earth",
+          "uv": [
+            1,
+            12,
+            2,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#earth",
+          "uv": [
+            1,
+            12,
+            5,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#earth",
+          "uv": [
+            1,
+            12,
+            5,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        9,
+        2,
+        13
+      ],
+      "to": [
+        13,
+        3,
+        15
+      ],
+      "faces": {
+        "up": {
+          "texture": "#earth",
+          "uv": [
+            5,
+            12,
+            9,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#earth",
+          "uv": [
+            5,
+            12,
+            9,
+            14
+          ]
+        },
+        "north": {
+          "texture": "#earth",
+          "uv": [
+            5,
+            12,
+            9,
+            13
+          ]
+        },
+        "south": {
+          "texture": "#earth",
+          "uv": [
+            5,
+            12,
+            9,
+            13
+          ]
+        },
+        "east": {
+          "texture": "#earth",
+          "uv": [
+            5,
+            12,
+            7,
+            13
+          ]
+        },
+        "west": {
+          "texture": "#earth",
+          "uv": [
+            5,
+            12,
+            7,
+            13
+          ]
+        }
+      }
+    }
+  ]
+}

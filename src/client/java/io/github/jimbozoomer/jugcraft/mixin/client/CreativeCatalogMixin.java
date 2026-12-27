@@ -64,7 +64,7 @@ public abstract class CreativeCatalogMixin extends AbstractContainerScreen<Creat
             if (button.visible && event.x() >= button.getX() && event.x() < button.getX()+button.getWidth()
                     && event.y() >= button.getY() && event.y() < button.getY()+button.getHeight()) {
                 jugcraft$clickedFilter = true;
-                if (event.button()==0) {
+                if (event.button()==com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT) {
                     button.playDownSound(minecraft.getSoundManager());
                     button.onClick(event,twice);
                 }

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "MM",
+    "PP",
+    "PS"
+  ],
+  "key": {
+    "P": "jugcraft:bell_willow_planks",
+    "M": "minecraft:paper",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "jugcraft:bell_willow_chart_table",
+    "count": 1
+  }
+}

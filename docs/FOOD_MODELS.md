@@ -3,6 +3,8 @@
 How Jugcraft's placed food is built, so every dish set down on a table looks like the food itself, on real dishware, in
 the owner's colours. Follow this page for every new placed dish and every remodel.
 
+Apply the [project art standard](ART_DIRECTION.md#standard-for-every-new-model-and-building) to every ingredient, dish, drink and serving state. Follow the ingredient from crop or animal to inventory icon, plated portion and cut surface. Keep its markings and colors recognizable at each step.
+
 ## Why this page exists
 
 Eight of [the menu](features/the-menu.md)'s dishes used to be flat trays of coloured sticks and squares, sampled from

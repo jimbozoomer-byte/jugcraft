@@ -1,0 +1,8 @@
+{
+  "feature": "jugcraft:lunar_districts",
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

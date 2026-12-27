@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " I ",
+    "LPT"
+  ],
+  "key": {
+    "I": "minecraft:iron_nugget",
+    "L": "minecraft:glass_pane",
+    "P": "minecraft:pink_wool",
+    "T": "minecraft:string"
+  },
+  "result": {
+    "id": "jugcraft:rosebow_camera",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "hemisphere": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/walnut_library/folio_globe_false",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "hemisphere": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/walnut_library/folio_globe_false",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "hemisphere": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/walnut_library/folio_globe_false",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "hemisphere": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/walnut_library/folio_globe_false",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "hemisphere": "true"
+      },
+      "apply": {
+        "model": "jugcraft:block/walnut_library/folio_globe_true",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "hemisphere": "true"
+      },
+      "apply": {
+        "model": "jugcraft:block/walnut_library/folio_globe_true",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "hemisphere": "true"
+      },
+      "apply": {
+        "model": "jugcraft:block/walnut_library/folio_globe_true",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "hemisphere": "true"
+      },
+      "apply": {
+        "model": "jugcraft:block/walnut_library/folio_globe_true",
+        "y": 270
+      }
+    }
+  ]
+}

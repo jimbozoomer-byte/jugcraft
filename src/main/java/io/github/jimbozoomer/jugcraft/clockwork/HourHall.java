@@ -17,7 +17,11 @@ final class HourHall {
     static final BlockPos GATE=CENTER.offset(0,1,13);
     static final BlockPos MARKET_GATE=MeridianMarket.CENTER.offset(0,1,-12);
     private static final BlockPos SEAL=CENTER.below(10);
-    private static final Map<ServerLevel,Build> builds=new WeakHashMap<>();
+    private static final MeridianSite SITE=new MeridianSite(CENTER,SEAL,()->{
+        var hall=new HourHall();
+        hall.build();
+        return hall.plan;
+    },Hours::waiting,Hours::arrive);
     private static final String INK="enamel", GOLD="brass_frame", STONE="lapis_brick", EYE="open_eye";
     private static final String[] GLASS={"ember_glass","lagoon_glass","violet_glass"};
     private static final String[] SIGN={"bell_lace","mirror_knot","royal_maze"};
@@ -27,75 +31,8 @@ final class HourHall {
         return p.x>=177 && p.x<240 && p.z>=-15 && p.z<48 && p.y>59 && p.y<107;
     }
 
-    // The first crossing is staged on the server thread. No writes until the whole footprint
-    // is checked. Recheck each cell when writing so even a concurrent edit survives.
-    static void request(ServerPlayer p) {
-        var world=p.level();
-        if (!world.getWorldBorder().isWithinBounds(CENTER.offset(-31,0,-31))
-                || !world.getWorldBorder().isWithinBounds(CENTER.offset(31,0,31))) {
-            Hours.tell(p,"blocked");
-        } else if (world.getBlockState(SEAL).is(Blocks.BEDROCK)) {
-            Hours.arrive(p);
-        } else {
-            builds.computeIfAbsent(world,w->new Build()).waiting.add(p.getUUID());
-            Hours.tell(p,"winding");
-        }
-    }
-
-    static void advance(ServerLevel world) {
-        var b=builds.get(world);
-        if (b==null) return;
-        var players=new ArrayList<ServerPlayer>();
-        b.waiting.removeIf(id->{
-            var p=world.getServer().getPlayerList().getPlayer(id);
-            if (p==null || !Hours.waiting(p)) return true;
-            players.add(p);
-            return false;
-        });
-        if (players.isEmpty()) { builds.remove(world); return; }
-        Boolean done=b.step(world);
-        if (done==null) return;
-        builds.remove(world);
-        for (var p:players) {
-            if (done) Hours.arrive(p);
-            else Hours.tell(p,"blocked");
-        }
-    }
-
-    private static final class Build {
-        final Set<UUID> waiting=new HashSet<>();
-        int chunk;
-        boolean writing;
-        final HourHall hall=new HourHall();
-        Iterator<Map.Entry<BlockPos,BlockState>> cells;
-        // null means more work next tick. Loading one chunk at a time also bounds lighting work.
-        Boolean step(ServerLevel w) {
-            if (!w.getBlockState(SEAL).isAir()) return false;
-            if (chunk<16) {
-                w.getChunk(11+chunk%4,-1+chunk/4);
-                chunk++;
-                return null;
-            }
-            if (cells==null) {
-                hall.build();
-                cells=hall.plan.entrySet().iterator();
-            }
-            for (int budget=writing?224:1024;budget>0 && cells.hasNext();budget--) {
-                var e=cells.next();
-                var old=w.getBlockState(e.getKey());
-                if (old.equals(e.getValue())) continue;
-                if (!old.isAir()) return false;
-                if (writing && !w.setBlock(e.getKey(),e.getValue(),Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE)) return false;
-            }
-            if (cells.hasNext()) return null;
-            if (!writing) {
-                writing=true;
-                cells=hall.plan.entrySet().iterator();
-                return null;
-            }
-            return w.setBlockAndUpdate(SEAL,Blocks.BEDROCK.defaultBlockState());
-        }
-    }
+    static void request(ServerPlayer p) { SITE.request(p); }
+    static void advance(ServerLevel world) { SITE.advance(world); }
 
     private void put(BlockPos pos,BlockState state) {
         if (Math.abs(pos.getX()-208)>31 || Math.abs(pos.getZ()-16)>31 || pos.equals(SEAL))

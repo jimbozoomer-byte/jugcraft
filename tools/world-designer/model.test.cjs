@@ -151,3 +151,43 @@ test('overview geometry: north (-Z) at the top, edges and labels measured from t
 });
 
 test("Minecraft registry fixture stays identical to the real exporter",()=>{require("./export-fixture.cjs");});
+
+test('lunar spacing is optional, round trips, and only overrides the Moon feature',()=>{
+  const d=M.createDesign(), path='data/jugcraft/worldgen/feature/lunar_districts.json';
+  const original=M.packFiles(d,catalog);
+  assert.equal(original[path],undefined);
+  for(const enabled of [true,false])for(const spacing of [2,4,6]){
+    d.lunarDistricts={schema:1,enabled,spacing};
+    const files=M.packFiles(M.copy(d),catalog);
+    assert.deepEqual(JSON.parse(files[path]),{type:'jugcraft:lunar_districts',...d.lunarDistricts});
+    assert.equal(files['data/jugcraft/worldgen/world_preset/designed.json'],original['data/jugcraft/worldgen/world_preset/designed.json']);
+  }
+  for(const bad of [null,{schema:2},{spacing:1},{spacing:7},{spacing:2.5},{spacing:'2'},{enabled:0},{type:'other'}]){
+    d.lunarDistricts=bad===null?null:{schema:1,enabled:true,spacing:2,...bad};
+    assert.throws(()=>M.packFiles(d,catalog),/Moon districts/);
+  }
+});
+test('Martian canal rules round trip independently of Moon placement and Overworld terrain',()=>{
+  const d=M.createDesign(), path='data/jugcraft/worldgen/feature/canal_sites.json';
+  d.lunarDistricts={schema:1,enabled:true,spacing:3};
+  const original=M.packFiles(d,catalog);
+  assert.equal(original[path],undefined);
+  for(const enabled of [true,false])for(const spacing of [12,24,39,64]){
+    d.martianCanals={schema:1,enabled,spacing};
+    const files=M.packFiles(M.copy(d),catalog);
+    assert.deepEqual(JSON.parse(files[path]),{type:'jugcraft:canal_sites',...d.martianCanals});
+    for(const key of ['data/jugcraft/worldgen/feature/lunar_districts.json','data/jugcraft/worldgen/world_preset/designed.json'])
+      assert.equal(files[key],original[key]);
+  }
+  for(const bad of [null,{schema:2},{spacing:11},{spacing:65},{spacing:24.5},{spacing:'24'},{enabled:0},{type:'other'}]){
+    d.martianCanals=bad===null?null:{schema:1,enabled:true,spacing:24,...bad};
+    assert.throws(()=>M.packFiles(d,catalog),/Martian canals/);
+  }
+});
+test('district preview wraps west and north like the Moon generator',()=>{
+  assert.equal(M.lunarGuild(0,0),'Bellmarket');
+  assert.equal(M.lunarGuild(-1,0),'Closed Gate');
+  assert.equal(M.lunarGuild(1,0),'Milkglass');
+  assert.equal(M.lunarGuild(0,-1),'Milkglass');
+  assert.equal(M.lunarGuild(1,-1),'Closed Gate');
+});

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PBP",
+    "TRT"
+  ],
+  "key": {
+    "B": "minecraft:brick",
+    "P": "minecraft:white_dye",
+    "R": "minecraft:red_dye",
+    "T": "minecraft:oak_slab"
+  },
+  "result": {
+    "id": "jugcraft:orchard_waterer",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

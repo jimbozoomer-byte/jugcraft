@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "jugcraft:silver_comb",
+    "jugcraft:moon_pear",
+    "jugcraft:crescent_cream_wedge",
+    "minecraft:wheat"
+  ],
+  "result": {
+    "id": "jugcraft:honey_pear_tart",
+    "count": 1
+  }
+}

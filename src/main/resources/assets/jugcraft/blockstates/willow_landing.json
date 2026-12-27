@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "mail=0": {
+      "model": "jugcraft:block/willow_landing"
+    },
+    "mail=1": {
+      "model": "jugcraft:block/willow_landing_packed"
+    },
+    "mail=2": {
+      "model": "jugcraft:block/willow_landing_delivered"
+    }
+  }
+}

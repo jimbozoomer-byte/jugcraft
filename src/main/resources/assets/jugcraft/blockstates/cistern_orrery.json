@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "beat=0,returning=false": {
+      "model": "jugcraft:block/cistern_orrery_0"
+    },
+    "beat=1,returning=false": {
+      "model": "jugcraft:block/cistern_orrery_1"
+    },
+    "beat=2,returning=false": {
+      "model": "jugcraft:block/cistern_orrery_2"
+    },
+    "beat=3,returning=false": {
+      "model": "jugcraft:block/cistern_orrery_3"
+    },
+    "beat=4,returning=false": {
+      "model": "jugcraft:block/cistern_orrery_4"
+    },
+    "beat=0,returning=true": {
+      "model": "jugcraft:block/cistern_orrery_0"
+    },
+    "beat=1,returning=true": {
+      "model": "jugcraft:block/cistern_orrery_4"
+    },
+    "beat=2,returning=true": {
+      "model": "jugcraft:block/cistern_orrery_3"
+    },
+    "beat=3,returning=true": {
+      "model": "jugcraft:block/cistern_orrery_2"
+    },
+    "beat=4,returning=true": {
+      "model": "jugcraft:block/cistern_orrery_1"
+    }
+  }
+}

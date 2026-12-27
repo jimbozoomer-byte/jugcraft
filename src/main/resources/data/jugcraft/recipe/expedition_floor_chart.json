@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PCP",
+    " PG"
+  ],
+  "key": {
+    "P": "minecraft:paper",
+    "C": "minecraft:compass",
+    "G": "minecraft:glass_pane"
+  },
+  "result": {
+    "id": "jugcraft:expedition_floor_chart",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

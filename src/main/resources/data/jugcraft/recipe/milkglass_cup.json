@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "F M",
+    " F "
+  ],
+  "key": {
+    "F": "minecraft:brick",
+    "M": "minecraft:iron_nugget"
+  },
+  "result": {
+    "id": "jugcraft:milkglass_cup",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

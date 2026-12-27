@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SRS",
+    "HCH",
+    "SRS"
+  ],
+  "key": {
+    "S": "jugcraft:steel_plate",
+    "R": "jugcraft:orbital_rib",
+    "H": "jugcraft:orbital_hull",
+    "C": "jugcraft:basic_circuit"
+  },
+  "result": {
+    "id": "jugcraft:launch_plating",
+    "count": 1
+  }
+}

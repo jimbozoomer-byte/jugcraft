@@ -1,0 +1,68 @@
+{
+  "variants": {
+    "facing=north,reading=0": {
+      "model": "jugcraft:block/orbital_pressure_gauge_0",
+      "y": 0
+    },
+    "facing=east,reading=0": {
+      "model": "jugcraft:block/orbital_pressure_gauge_0",
+      "y": 90
+    },
+    "facing=south,reading=0": {
+      "model": "jugcraft:block/orbital_pressure_gauge_0",
+      "y": 180
+    },
+    "facing=west,reading=0": {
+      "model": "jugcraft:block/orbital_pressure_gauge_0",
+      "y": 270
+    },
+    "facing=north,reading=1": {
+      "model": "jugcraft:block/orbital_pressure_gauge_1",
+      "y": 0
+    },
+    "facing=east,reading=1": {
+      "model": "jugcraft:block/orbital_pressure_gauge_1",
+      "y": 90
+    },
+    "facing=south,reading=1": {
+      "model": "jugcraft:block/orbital_pressure_gauge_1",
+      "y": 180
+    },
+    "facing=west,reading=1": {
+      "model": "jugcraft:block/orbital_pressure_gauge_1",
+      "y": 270
+    },
+    "facing=north,reading=2": {
+      "model": "jugcraft:block/orbital_pressure_gauge_2",
+      "y": 0
+    },
+    "facing=east,reading=2": {
+      "model": "jugcraft:block/orbital_pressure_gauge_2",
+      "y": 90
+    },
+    "facing=south,reading=2": {
+      "model": "jugcraft:block/orbital_pressure_gauge_2",
+      "y": 180
+    },
+    "facing=west,reading=2": {
+      "model": "jugcraft:block/orbital_pressure_gauge_2",
+      "y": 270
+    },
+    "facing=north,reading=3": {
+      "model": "jugcraft:block/orbital_pressure_gauge_3",
+      "y": 0
+    },
+    "facing=east,reading=3": {
+      "model": "jugcraft:block/orbital_pressure_gauge_3",
+      "y": 90
+    },
+    "facing=south,reading=3": {
+      "model": "jugcraft:block/orbital_pressure_gauge_3",
+      "y": 180
+    },
+    "facing=west,reading=3": {
+      "model": "jugcraft:block/orbital_pressure_gauge_3",
+      "y": 270
+    }
+  }
+}

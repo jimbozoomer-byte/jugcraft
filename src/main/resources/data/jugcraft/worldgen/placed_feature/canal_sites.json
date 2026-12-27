@@ -1,0 +1,8 @@
+{
+  "feature": "jugcraft:canal_sites",
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

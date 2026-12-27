@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "jugcraft:glass_fig",
+    "jugcraft:glass_fig",
+    "jugcraft:reed_grain",
+    "jugcraft:delta_egg"
+  ],
+  "result": {
+    "id": "jugcraft:sunwheel_tart",
+    "count": 1
+  }
+}

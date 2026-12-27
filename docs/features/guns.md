@@ -6792,3 +6792,22 @@ assertions remain. No gun parameters, projectile behavior or gameplay changed.
 Implementation: OpenAI Codex (GPT-6). Focused validation recorded in PR 597.
 
 All four focused IronGunsIIGameTests passed locally with the normal optional-integration configuration on Minecraft 26.3 / Fabric Loader 0.19.5 / Fabric API 0.161.0+26.3 / Java 25. Existing built resources were used; only tests and documentation changed.
+
+## December field finishes
+
+Place the base item and its dye anywhere in a crafting grid. The new finish keeps the loaded rounds, equipped accessories and custom name. Each edition uses the same game controls as its base item.
+
+| Finish | Base item | Dye |
+| --- | --- | --- |
+| Midnight Field Rifle | Drover Rifle | Black |
+| Smoke Ash Field Rifle | Drover Rifle | Light Gray |
+| Striped Walnut Field Rifle | Drover Rifle | Brown |
+| Silver Charcoal Field Rifle | Drover Rifle | Gray |
+| Burgundy Brigadier | Warden Pistol | Red |
+| Silvercrest Revolver | Goshawk Revolver | Light Gray |
+| Graphite Survey Rifle | Longhorn Rifle | Black |
+| Duneshade Shotgun | Impetus Shotgun | Yellow |
+| Mirrorback Revolver | Sapper Revolver | White |
+| Satinwood Revolver | Marshal Revolver | Brown |
+
+All ten appearances are shown in the [Minecraft catalog](../plans/dec08-item-art/catalog-review.md#playable-finishes).

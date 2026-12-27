@@ -1,10 +1,12 @@
 {
-  "type": "minecraft:crafting_shapeless",
-  "ingredients": [
-    "minecraft:stick",
-    "minecraft:stick",
-    "minecraft:cobblestone"
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SSC"
   ],
+  "key": {
+    "S": "minecraft:stick",
+    "C": "minecraft:cobblestone"
+  },
   "result": {
     "id": "jugcraft:jimta_crank"
   },

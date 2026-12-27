@@ -128,29 +128,41 @@ public final class TownBuilder {
 		ChunkPos pos = chunk.getPos();
 		BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
 		int floor = origin.getY();
-		for (int wx = pos.x() << 4; wx <= (pos.x() << 4) + 15; wx++) {
-			for (int wz = pos.z() << 4; wz <= (pos.z() << 4) + 15; wz++) {
-				int x = wx - origin.getX();
-				int z = wz - origin.getZ();
-				if (TownState.get(level).styxDistrict() && StyxTownDistrict.contains(x, z)) {
-					StyxTownDistrict.buildColumn(level, chunk, origin, x, z);
-					continue;
-				}
-				int mask = data.mask(x, z);
-				if (mask == 0) {
-					continue;
-				}
-				int top = chunk.getHeight(Heightmap.Types.WORLD_SURFACE, wx & 15, wz & 15);
-				int ground = ground(level, at, wx, top, wz);
-				if (mask == TownData.INSIDE) {
-					levelColumn(level, at, wx, wz, floor, ground, top, data, x, z);
-				} else {
-					blendColumn(level, at, wx, wz, floor, ground, top, mask, data, x, z);
-				}
+		eachColumn(pos, origin, (wx, wz, x, z) -> {
+			if (TownState.get(level).styxDistrict() && StyxTownDistrict.contains(x, z)) {
+				StyxTownDistrict.buildColumn(level, chunk, origin, x, z);
+				return;
 			}
-		}
+			int mask = data.mask(x, z);
+			if (mask == 0) {
+				return;
+			}
+			int top = chunk.getHeight(Heightmap.Types.WORLD_SURFACE, wx & 15, wz & 15);
+			int ground = ground(level, at, wx, top, wz);
+			if (mask == TownData.INSIDE) {
+				levelColumn(level, at, wx, wz, floor, ground, top, data, x, z);
+			} else {
+				blendColumn(level, at, wx, wz, floor, ground, top, mask, data, x, z);
+			}
+		});
 		TownWayfinding.chunkBuilt(level, pos, origin);
         if (TownState.get(level).newUpperFloors()) UpperTown.buildNewChunk(level, origin, pos);
+	}
+
+	@FunctionalInterface
+	public interface Column {
+		void build(int worldX, int worldZ, int localX, int localZ);
+	}
+
+	/** Shared footprint traversal for the loaded spawn town and native lunar districts.
+	 * The caller owns the palette, generation stage and persistence policy. */
+	public static void eachColumn(ChunkPos pos, BlockPos origin, Column column) {
+		int x0 = pos.x() << 4, z0 = pos.z() << 4;
+		for (int wx = x0; wx < x0 + 16; wx++) {
+			for (int wz = z0; wz < z0 + 16; wz++) {
+				column.build(wx, wz, wx - origin.getX(), wz - origin.getZ());
+			}
+		}
 	}
 
 	/** The column's ground: the highest block that is not air, water, a plant, a log or leaves. */

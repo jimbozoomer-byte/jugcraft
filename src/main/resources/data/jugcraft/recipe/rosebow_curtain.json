@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "TST",
+    "PTP",
+    "PTP"
+  ],
+  "key": {
+    "T": "minecraft:string",
+    "S": "minecraft:stick",
+    "P": "minecraft:pink_wool"
+  },
+  "result": {
+    "id": "jugcraft:rosebow_curtain",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

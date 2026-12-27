@@ -1,5 +1,7 @@
 # Alchemy playability — local owner test, 17 October 2026
 
+> December 7 local update. See the [shared tablet controls](tablet-and-winter-fixes.md) for immediate dissolution, direct stack withdrawal and Quick mode. Earlier tablet screenshots and confirmation steps describe previous versions.
+
 > October 21 local follow-up: [convenience transmutation](convenience-transmutation.md) restricts tablet, legacy/handheld formation and building-eye outputs to approved supplies while retaining values and knowledge. The original universal-withdrawal description below is historical. Condensers and density gems now share the same output allowlist; old valuable targets pause without consuming inputs.
 
 > Publication update, 18 October 2026: the owner accepted the combined alchemy presentation and authorized publishing the alchemy additions and UI fixes. Historical local-only checkpoints below are superseded. Current scope and validation are recorded in [Alchemy interfaces and access](alchemy-interface-and-access.md).
@@ -12,7 +14,7 @@ Implemented with **OpenAI Codex (GPT-6)** at the owner's request. This supersede
 
 1. Complete First Light; examine two Assay specimens and study one at the Lampwright Bench. Existing research and crafting recipes remain the starting route.
 2. Open a Philosopher's Stone, Transmutation Table or Tablet. They now open the same dissolving/learned-item workspace directly.
-3. Insert an item or stack. Inspect the essence preview, press **Dissolve**, then **Confirm**. The actual input is consumed and its default item identity is learned permanently. Merely inserting or previewing an item teaches nothing.
+3. Insert an item or stack. Inspect the essence preview, press **Dissolve** once. The actual input is consumed and its default item identity is learned permanently. Merely inserting or previewing an item teaches nothing.
 4. Choose a learned icon. Optional search, favorites and pages narrow the collection. Select **1 / 16 / 64 / Max**, then **Withdraw**. Max buys the affordable quantity that fits one output stack. The wallet is spent first, then physical carried Klein Stars. There is no surcharge. Fractional prices round down on dissolution and up on withdrawal; no rounding gain is possible.
 5. Make a star, collector and condenser for a renewable workshop. Collectors choose charge export or a fuel stopping tier. Fuel upgrades pay the difference between the same input/output values used by every exchange device. Loaded collectors, condensers, relays and Matter furnaces can work offline from their own inventories and buffers.
 6. Add filtered Density/Void automation, storage artifacts, and a pedestal. Set input limits and a reserve before enabling Density. Empty filters remain inert. Pedestals display effect, costs, range and last-pulse activity. Aim at a pedestal for its range footprint.

@@ -1,0 +1,92 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "frame": "0|2|4|6|8|10|12"
+      },
+      "apply": {
+        "model": "jugcraft:block/first_step_reel"
+      }
+    },
+    {
+      "when": {
+        "frame": "1|3|5|7|9|11"
+      },
+      "apply": {
+        "model": "jugcraft:block/first_step_reel_turn"
+      }
+    },
+    {
+      "when": {
+        "frame": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/first_step_reel_slide_0"
+      }
+    },
+    {
+      "when": {
+        "frame": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/first_step_reel_slide_1"
+      }
+    },
+    {
+      "when": {
+        "frame": "3"
+      },
+      "apply": {
+        "model": "jugcraft:block/first_step_reel_slide_2"
+      }
+    },
+    {
+      "when": {
+        "frame": "4"
+      },
+      "apply": {
+        "model": "jugcraft:block/first_step_reel_slide_3"
+      }
+    },
+    {
+      "when": {
+        "frame": "5"
+      },
+      "apply": {
+        "model": "jugcraft:block/first_step_reel_slide_4"
+      }
+    },
+    {
+      "when": {
+        "frame": "6"
+      },
+      "apply": {
+        "model": "jugcraft:block/first_step_reel_slide_5"
+      }
+    },
+    {
+      "when": {
+        "frame": "7"
+      },
+      "apply": {
+        "model": "jugcraft:block/first_step_reel_slide_6"
+      }
+    },
+    {
+      "when": {
+        "frame": "8|10|12"
+      },
+      "apply": {
+        "model": "jugcraft:block/first_step_reel_slide_7"
+      }
+    },
+    {
+      "when": {
+        "frame": "9|11"
+      },
+      "apply": {
+        "model": "jugcraft:block/first_step_reel_slide_8"
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "sample": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:orbital_hull"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "jugcraft:orbital_rib",
+      "jugcraft:orbital_glass",
+      "jugcraft:orbital_strip_light",
+      "jugcraft:launch_plating",
+      "jugcraft:station_life_support",
+      "jugcraft:pressure_bulkhead"
+    ]
+  }
+}

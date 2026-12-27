@@ -31,7 +31,7 @@ public final class ProjectReview implements FabricClientGameTest {
         var all=buttons(mc.gui.screen());
         all.stream().filter(b->b.getMessage().getString().equals(title)).findFirst()
                 .orElseThrow(()->new AssertionError("Expected "+title+" in "+mc.gui.screen()+" among "+
-                        all.stream().map(b->b.getMessage().getString()).toList())).onPress(new MouseButtonInfo(0,0));
+                        all.stream().map(b->b.getMessage().getString()).toList())).onPress(new MouseButtonInfo(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT,0));
     }
     private static void press(ClientGameTestContext c,String title) {
         c.waitFor(mc->has(mc,title),100);
@@ -60,7 +60,7 @@ public final class ProjectReview implements FabricClientGameTest {
                 String title=p.get("title").getAsString();
                 String small=p.get("shortTitle").getAsString();
                 for (int i=0;i<32 && row(mc,title,small)==null;i++) click(mc,">");
-                row(mc,title,small).onPress(new MouseButtonInfo(0,0));
+                row(mc,title,small).onPress(new MouseButtonInfo(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT,0));
                 int n=0;
                 for (var stop:p.getAsJsonArray("steps")) {
                     var s=stop.getAsJsonObject();

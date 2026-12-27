@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jugcraft:silverbee_hive",
+          "modifier": {
+            "type": "minecraft:copy_state",
+            "block": "jugcraft:silverbee_hive",
+            "properties": [
+              "comb"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

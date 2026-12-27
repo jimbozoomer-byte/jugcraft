@@ -1,0 +1,25 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "sample": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:aluminum_plate"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "jugcraft:orbital_hull",
+      "jugcraft:eva_air_cylinder",
+      "jugcraft:eva_boots",
+      "jugcraft:eva_trousers",
+      "jugcraft:eva_helmet",
+      "jugcraft:eva_life_pack"
+    ]
+  }
+}

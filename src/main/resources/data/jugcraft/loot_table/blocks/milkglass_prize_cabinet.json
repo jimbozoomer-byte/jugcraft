@@ -1,0 +1,93 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jugcraft:milkglass_prize_cabinet"
+        }
+      ],
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jugcraft:crescent_cream_wheel",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "jugcraft:milkglass_prize_cabinet",
+            "state": {
+              "display": "1"
+            }
+          }
+        }
+      ],
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jugcraft:crater_swiss_wheel",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "jugcraft:milkglass_prize_cabinet",
+            "state": {
+              "display": "2"
+            }
+          }
+        }
+      ],
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jugcraft:eclipse_blue_wheel",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "jugcraft:milkglass_prize_cabinet",
+            "state": {
+              "display": "3"
+            }
+          }
+        }
+      ],
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jugcraft:sunward_gold_wheel",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "jugcraft:milkglass_prize_cabinet",
+            "state": {
+              "display": "4"
+            }
+          }
+        }
+      ],
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
+    }
+  ]
+}

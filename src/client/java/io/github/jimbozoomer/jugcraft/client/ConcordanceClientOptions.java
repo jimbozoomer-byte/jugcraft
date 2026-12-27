@@ -24,6 +24,7 @@ import net.fabricmc.loader.api.FabricLoader;
  */
 public final class ConcordanceClientOptions {
 	private static final String FILE_NAME = "jugcraft-client.properties";
+	private static boolean separateMaps;
 	private static boolean hud = true;
 	private static boolean reducedMotion;
 	private static boolean exactValues;
@@ -36,6 +37,8 @@ public final class ConcordanceClientOptions {
 
 	private ConcordanceClientOptions() {
 	}
+
+	public static boolean separateMaps() { return separateMaps; }
 
 	public static boolean hud() {
 		return hud;
@@ -138,6 +141,7 @@ public final class ConcordanceClientOptions {
 				heardBeats.add(spirit.trim());
 			}
 		}
+		separateMaps = Boolean.parseBoolean(properties.getProperty("map.separate_accounts", "false").trim());
 		drugVisuals = DrugVisualOptions.read(properties);
 		Presentation.configure(intensity, reducedMotion);
 		save();
@@ -146,6 +150,7 @@ public final class ConcordanceClientOptions {
 	private static void save() {
 		Path path = FabricLoader.getInstance().getConfigDir().resolve(FILE_NAME);
 		Properties properties = new Properties();
+		properties.setProperty("map.separate_accounts", Boolean.toString(separateMaps));
 		properties.setProperty("concordance.hud", Boolean.toString(hud));
 		properties.setProperty("concordance.reduced_motion", Boolean.toString(reducedMotion));
 		properties.setProperty("concordance.exact_values", Boolean.toString(exactValues));
@@ -155,7 +160,7 @@ public final class ConcordanceClientOptions {
 		properties.setProperty("concordance.heard_beats", String.join(",", heardBeats));
 		drugVisuals.write(properties);
 		try (Writer writer = Files.newBufferedWriter(path)) {
-			properties.store(writer, "Jugcraft client display settings (kept on this computer): concordance.hud shows Focus while"
+			properties.store(writer, "Set map.separate_accounts=true before launch for separate multiplayer Diorama maps per login. Existing maps stay in place.\nJugcraft client display settings (kept on this computer): concordance.hud shows Focus while"
 					+ " a Concordance instrument is held; concordance.reduced_motion makes Kindled light, the bench and the journal"
 					+ " calmer; concordance.exact_values shows exact figures in the journal; concordance.simple_journal always"
 					+ " opens the plain journal screen; concordance.worn_trinkets draws your worn trinkets (Wayfaring's belt and"

@@ -32,6 +32,8 @@ tools/generate_material_data.py calls write_all() for the item definitions, name
 Java: guns/JugcraftGuns.java (the numbers) and guns/GunItem.java; client/guns/*. tools/check_mod_data.py keeps the
 numbers here and in Java the same and runs check().
 """
+import field_rifle_finishes
+import frontier_finishes
 import hashlib
 import json
 import math
@@ -4420,7 +4422,7 @@ SUBTITLES = {
 
 
 def items():
-    return list(GUNS) + list(AMMO) + [CELL] + list(ATTACHMENTS)
+    return list(GUNS) + field_rifle_finishes.ids() + list(frontier_finishes.EDITIONS) + list(AMMO) + [CELL] + list(ATTACHMENTS)
 
 
 def blocks():
@@ -4783,6 +4785,8 @@ def write_all(write, assets, data, lang, condition):
         write(data / "recipe" / f"{gun}.json", {
             "fabric:load_conditions": switches(condition, gun), "type": "minecraft:crafting_shaped",
             "category": "equipment", "pattern": pattern, "key": key, "result": {"id": f"{MOD}:{gun}"}})
+    field_rifle_finishes.write_data(write, assets, data, lang, condition)
+    frontier_finishes.write_data(write, assets, data, lang, condition)
     # The flying-microjets follow-up: the Microjet in flight.
     lang[f"entity.{MOD}.{JET_ENTITY}"] = JET_DISPLAY
     # Slice 8D: the Energy Cell. Charged, it glows (the owner's three frames, run by an .mcmeta); spent, it shows the
@@ -6426,6 +6430,8 @@ def check():
         problems.append(f"{meta.relative_to(ROOT)} must run the cell's frames (CELL_ANIMATION)")
     if not (0 < ARC_HOPS <= 4 and 0.0 < ARC_REACH <= 8.0 and 0.0 < ARC_SHARE < 1.0):
         problems.append("An arc leaps on at most four times, at most 8 blocks, each hop weaker")
+    problems.extend(field_rifle_finishes.check(ASSETS))
+    problems.extend(field_rifle_finishes.check(ASSETS, frontier_finishes.art_files))
     return problems
 
 
@@ -6587,6 +6593,8 @@ def write_files():
             atlas.save(texture)
         else:
             shutil.copyfile(texture_file(own_texture(gun)), texture)
+    field_rifle_finishes.write_art(ASSETS, dump)
+    field_rifle_finishes.write_art(ASSETS, dump, frontier_finishes.art_files)
     for name, source in ATTACHMENT_TEXTURES.items():
         target = ASSETS / "textures" / "item" / "guns" / "attachments" / f"{name}.png"
         target.parent.mkdir(parents=True, exist_ok=True)

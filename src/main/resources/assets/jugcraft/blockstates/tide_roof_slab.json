@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "jugcraft:block/tide_roof_slab"
+    },
+    "type=top": {
+      "model": "jugcraft:block/tide_roof_slab_top"
+    },
+    "type=double": {
+      "model": "jugcraft:block/tide_roof_tiles"
+    }
+  }
+}

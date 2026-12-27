@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "DIF",
+    "WTW",
+    "S S"
+  ],
+  "key": {
+    "D": "jugcraft:orchard_spade",
+    "F": "jugcraft:orchard_fork",
+    "I": "minecraft:iron_ingot",
+    "S": "minecraft:stick",
+    "T": "minecraft:oak_slab",
+    "W": "minecraft:oak_planks"
+  },
+  "result": {
+    "id": "jugcraft:orchard_rack",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

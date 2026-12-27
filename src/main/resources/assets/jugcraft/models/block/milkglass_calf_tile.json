@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "jugcraft:block/porch_calf",
+    "end": "jugcraft:block/porch_calf"
+  }
+}

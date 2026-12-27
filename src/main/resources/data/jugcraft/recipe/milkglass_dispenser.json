@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "GGG",
+    "IBI",
+    "M M"
+  ],
+  "key": {
+    "B": "minecraft:blue_dye",
+    "G": "minecraft:glass",
+    "I": "minecraft:iron_ingot",
+    "M": "minecraft:iron_nugget"
+  },
+  "result": {
+    "id": "jugcraft:milkglass_dispenser",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

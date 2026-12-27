@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "jugcraft:chiming_seed"
+  ],
+  "result": {
+    "id": "jugcraft:bell_willow_sapling",
+    "count": 1
+  }
+}

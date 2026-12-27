@@ -70,3 +70,18 @@ The momentum and instruments update passed all 11 vehicle cases and the vanilla 
 13. **Swappable traction setups.** Offer ice studs and deep-powder paddles with visible hardware and distinct tradeoffs. Preview each setup on a short workshop test strip.
 14. **Race liveries and number plates.** Let riders choose stripe colors and a racing number. Preserve the paint and number when packing the machine back into its kit.
 15. **Parked winter details.** Retract the bike’s parking stand on mount. After a cold ride, let the exhaust steam for a moment and leave a little snow on the running boards.
+
+## Passenger snowcats
+
+The **Crew Snowcat** has four seats, an orange cab, a sloped windshield, a beacon and an open deck. Pick it for narrow trails. The **Expedition Snowcoach** carries eight under a luggage rack. Give it room to turn and brake early. Its plow is cosmetic and leaves the terrain intact. Both counts include the driver.
+
+| Kit | Top row | Middle row | Bottom row |
+| --- | --- | --- | --- |
+| Crew | Glass, lantern, glass | Red wool, orange dye, red wool | Iron block, Twin-Ski Snowmobile kit, iron block |
+| Expedition | Glass, iron bars, glass | Cyan wool, yellow dye, cyan wool | Iron block, Twin-Ski Snowmobile kit, iron block |
+
+Use the kit on open ground. Allow roughly 4 × 6 blocks for the crew cab or 4 × 8 for the coach, four blocks of height and extra clearance to turn. Board empty-handed. The owner has the driver’s seat, even if friends board first. A passenger leaving frees that seat without moving anyone else. Use the same movement keys as the snowmobile, hold Jump to brake and sneak to dismount. Leave the sides clear for exits. The owner can sneak and use the stopped, empty vehicle with an empty hand to pack it.
+
+Both have independent moving tracks, warm cabin lights, upholstered seats and blankets. Look around from a passenger seat on a night trip. The [original exterior references](../plans/passenger-snowcats-dec06/README.md) show the two silhouettes.
+
+OpenAI Codex (GPT-6) added the passenger models in `tools/passenger_snowcats.py`. Run `SnowcatGameTests`, `SnowVehicleGameTests` and `SnowcatReview` for handling, seat assignment, packing, exits and camera views. Two clients also drove together in a disposable world with stand-ins filling the remaining seats. A trip with eight human players is still worth trying.

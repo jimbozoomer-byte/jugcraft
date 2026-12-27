@@ -114,7 +114,13 @@ public final class AlchemyArtifacts {
     }
     private static boolean on(ServerPlayer p,String id){return !equipped(p,id).isEmpty();}
     private static boolean arcana(ServerPlayer p,int mode){var stack=equipped(p,"arcana_ring");return !stack.isEmpty()&&mode(stack)==mode;}
-    private static boolean flightEquipped(ServerPlayer p){var s=equipped(p,"swiftwolf_rending_gale");return !s.isEmpty()&&mode(s)!=1||arcana(p,3)||GemAbilities.flight(p);}
+    // One lease even with several sources. Only a ring actually providing flight earns its lower rate.
+    private static int flightCost(ServerPlayer p){
+        var ring=equipped(p,"swiftwolf_rending_gale");
+        if(!ring.isEmpty()&&mode(ring)!=1)return 8;
+        return arcana(p,3)||GemAbilities.flight(p)?16:0;
+    }
+    private static boolean flightEquipped(ServerPlayer p){return flightCost(p)>0;}
     public static void releaseFlight(ServerPlayer p) {
         boolean ours=FLIGHT.remove(p)!=null||Boolean.TRUE.equals(p.getAttached(FLIGHT_LEASE));
         p.removeAttached(FLIGHT_LEASE);
@@ -127,8 +133,9 @@ public final class AlchemyArtifacts {
         if(!AlchemicalGear.ready(p)){if(!externalFlight(p))releaseFlight(p);return;}
         boolean external=EXTERNAL_FLIGHT.getOrDefault(p,0L)>p.level().getGameTime();
         if(!external)EXTERNAL_FLIGHT.remove(p);
-        if((flightEquipped(p)||external)&&!p.isCreative()&&!p.isSpectator()&&(!p.getAbilities().mayfly||FLIGHT.containsKey(p))) {
-            if(external||pay(p,16)) {
+        int cost=flightCost(p);
+        if((cost>0||external)&&!p.isCreative()&&!p.isSpectator()&&(!p.getAbilities().mayfly||FLIGHT.containsKey(p))) {
+            if(external||pay(p,cost)) {
                 if(!p.getAbilities().mayfly||FLIGHT.containsKey(p)) {
                     FLIGHT.put(p,p.level().getGameTime()+25);p.setAttached(FLIGHT_LEASE,true);p.getAbilities().mayfly=true;p.onUpdateAbilities();
                 }

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "VVV",
+    "WPW",
+    "S S"
+  ],
+  "key": {
+    "V": "minecraft:purple_wool",
+    "W": "minecraft:dark_oak_planks",
+    "P": "minecraft:pink_wool",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "jugcraft:nightbloom_loveseat",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ]
+}

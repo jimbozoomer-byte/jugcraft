@@ -1,0 +1,680 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "logs": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log0",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "logs": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "logs": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "logs": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "logs": "2|3|4|5|6|7|8|9|10|11|12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log1",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "logs": "2|3|4|5|6|7|8|9|10|11|12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "logs": "2|3|4|5|6|7|8|9|10|11|12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "logs": "2|3|4|5|6|7|8|9|10|11|12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "logs": "3|4|5|6|7|8|9|10|11|12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log2",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "logs": "3|4|5|6|7|8|9|10|11|12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "logs": "3|4|5|6|7|8|9|10|11|12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "logs": "3|4|5|6|7|8|9|10|11|12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "logs": "4|5|6|7|8|9|10|11|12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log3",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "logs": "4|5|6|7|8|9|10|11|12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "logs": "4|5|6|7|8|9|10|11|12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "logs": "4|5|6|7|8|9|10|11|12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "logs": "5|6|7|8|9|10|11|12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log4",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "logs": "5|6|7|8|9|10|11|12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "logs": "5|6|7|8|9|10|11|12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log4",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "logs": "5|6|7|8|9|10|11|12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log4",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "logs": "6|7|8|9|10|11|12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log5",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "logs": "6|7|8|9|10|11|12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log5",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "logs": "6|7|8|9|10|11|12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log5",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "logs": "6|7|8|9|10|11|12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log5",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "logs": "7|8|9|10|11|12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log6",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "logs": "7|8|9|10|11|12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log6",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "logs": "7|8|9|10|11|12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log6",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "logs": "7|8|9|10|11|12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log6",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "logs": "8|9|10|11|12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log7",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "logs": "8|9|10|11|12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log7",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "logs": "8|9|10|11|12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log7",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "logs": "8|9|10|11|12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log7",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "logs": "9|10|11|12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log8",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "logs": "9|10|11|12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log8",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "logs": "9|10|11|12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log8",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "logs": "9|10|11|12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log8",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "logs": "10|11|12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log9",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "logs": "10|11|12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log9",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "logs": "10|11|12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log9",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "logs": "10|11|12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log9",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "logs": "11|12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log10",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "logs": "11|12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log10",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "logs": "11|12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log10",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "logs": "11|12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log10",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "logs": "12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log11",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "logs": "12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log11",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "logs": "12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log11",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "logs": "12|13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log11",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "logs": "13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log12",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "logs": "13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log12",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "logs": "13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log12",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "logs": "13|14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log12",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "logs": "14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log13",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "logs": "14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log13",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "logs": "14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log13",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "logs": "14|15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log13",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "logs": "15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log14",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "logs": "15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log14",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "logs": "15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log14",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "logs": "15|16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log14",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "logs": "16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log15",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "logs": "16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log15",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "logs": "16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log15",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "logs": "16"
+      },
+      "apply": {
+        "model": "jugcraft:block/fireside/brass_rail_firewood_stand_log15",
+        "y": 270
+      }
+    }
+  ]
+}

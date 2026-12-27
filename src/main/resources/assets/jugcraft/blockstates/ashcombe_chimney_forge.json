@@ -1,0 +1,884 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "lit": "true",
+        "part": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_true_0",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lit": "true",
+        "part": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_true_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lit": "true",
+        "part": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_true_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lit": "true",
+        "part": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_true_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lit": "true",
+        "part": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_true_1",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lit": "true",
+        "part": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_true_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lit": "true",
+        "part": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_true_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lit": "true",
+        "part": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_true_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lit": "true",
+        "part": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_true_2",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lit": "true",
+        "part": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_true_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lit": "true",
+        "part": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_true_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lit": "true",
+        "part": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_true_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lit": "true",
+        "part": "3"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_true_3",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lit": "true",
+        "part": "3"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_true_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lit": "true",
+        "part": "3"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_true_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lit": "true",
+        "part": "3"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_true_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lit": "true",
+        "part": "4"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_true_4",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lit": "true",
+        "part": "4"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_true_4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lit": "true",
+        "part": "4"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_true_4",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lit": "true",
+        "part": "4"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_true_4",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lit": "true",
+        "part": "5"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_true_5",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lit": "true",
+        "part": "5"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_true_5",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lit": "true",
+        "part": "5"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_true_5",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lit": "true",
+        "part": "5"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_true_5",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lit": "true",
+        "part": "6"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_true_6",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lit": "true",
+        "part": "6"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_true_6",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lit": "true",
+        "part": "6"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_true_6",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lit": "true",
+        "part": "6"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_true_6",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lit": "true",
+        "part": "7"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_true_7",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lit": "true",
+        "part": "7"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_true_7",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lit": "true",
+        "part": "7"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_true_7",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lit": "true",
+        "part": "7"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_true_7",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lit": "true",
+        "part": "8"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_true_8",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lit": "true",
+        "part": "8"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_true_8",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lit": "true",
+        "part": "8"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_true_8",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lit": "true",
+        "part": "8"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_true_8",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lit": "true",
+        "part": "9"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_true_9",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lit": "true",
+        "part": "9"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_true_9",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lit": "true",
+        "part": "9"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_true_9",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lit": "true",
+        "part": "9"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_true_9",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lit": "false",
+        "part": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_false_0",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lit": "false",
+        "part": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_false_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lit": "false",
+        "part": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_false_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lit": "false",
+        "part": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_false_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lit": "false",
+        "part": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_false_1",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lit": "false",
+        "part": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_false_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lit": "false",
+        "part": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_false_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lit": "false",
+        "part": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_false_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lit": "false",
+        "part": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_false_2",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lit": "false",
+        "part": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_false_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lit": "false",
+        "part": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_false_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lit": "false",
+        "part": "2"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_false_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lit": "false",
+        "part": "3"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_false_3",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lit": "false",
+        "part": "3"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_false_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lit": "false",
+        "part": "3"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_false_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lit": "false",
+        "part": "3"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_false_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lit": "false",
+        "part": "4"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_false_4",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lit": "false",
+        "part": "4"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_false_4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lit": "false",
+        "part": "4"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_false_4",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lit": "false",
+        "part": "4"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_false_4",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lit": "false",
+        "part": "5"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_false_5",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lit": "false",
+        "part": "5"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_false_5",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lit": "false",
+        "part": "5"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_false_5",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lit": "false",
+        "part": "5"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_false_5",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lit": "false",
+        "part": "6"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_false_6",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lit": "false",
+        "part": "6"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_false_6",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lit": "false",
+        "part": "6"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_false_6",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lit": "false",
+        "part": "6"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_false_6",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lit": "false",
+        "part": "7"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_false_7",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lit": "false",
+        "part": "7"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_false_7",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lit": "false",
+        "part": "7"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_false_7",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lit": "false",
+        "part": "7"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_false_7",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lit": "false",
+        "part": "8"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_false_8",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lit": "false",
+        "part": "8"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_false_8",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lit": "false",
+        "part": "8"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_false_8",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lit": "false",
+        "part": "8"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_false_8",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lit": "false",
+        "part": "9"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_false_9",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lit": "false",
+        "part": "9"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_false_9",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lit": "false",
+        "part": "9"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_false_9",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lit": "false",
+        "part": "9"
+      },
+      "apply": {
+        "model": "jugcraft:block/ashcombe/ashcombe_chimney_forge_false_9",
+        "y": 270
+      }
+    }
+  ]
+}

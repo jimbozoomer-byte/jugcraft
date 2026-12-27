@@ -1,0 +1,70 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "name": "jugcraft:crater_swiss_fondue",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "jugcraft:crater_swiss_fondue",
+                "state": {
+                  "quarters": "4"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "jugcraft:swiss_fondue_plate",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "jugcraft:crater_swiss_fondue",
+                "state": {
+                  "quarters": "1"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "jugcraft:swiss_fondue_plate",
+              "modifier": {
+                "type": "minecraft:set_count",
+                "count": 2
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "jugcraft:crater_swiss_fondue",
+                "state": {
+                  "quarters": "2"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "jugcraft:swiss_fondue_plate",
+              "modifier": {
+                "type": "minecraft:set_count",
+                "count": 3
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "jugcraft:crater_swiss_fondue",
+                "state": {
+                  "quarters": "3"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
+    }
+  ]
+}

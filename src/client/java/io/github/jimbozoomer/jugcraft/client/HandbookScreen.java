@@ -1,5 +1,6 @@
 package io.github.jimbozoomer.jugcraft.client;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -291,7 +292,7 @@ public class HandbookScreen extends Screen {
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
 		double mx = event.x();
 		double my = event.y();
-		if (event.button() == 0 && mx >= left + 5 && mx < left + SIDE_WIDTH - 7 && my >= sideTop() && my < sideBottom()) {
+		if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && mx >= left + 5 && mx < left + SIDE_WIDTH - 7 && my >= sideTop() && my < sideBottom()) {
 			for (Row row : rows()) {
 				int y = sideTop() + row.y() - sideScroll;
 				if (my >= y && my < y + row.height()) {

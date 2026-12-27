@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "jugcraft:block/silverbee_hollow_front_2",
+    "side": "jugcraft:block/milkglass_pear_log",
+    "top": "jugcraft:block/milkglass_pear_log_top"
+  }
+}

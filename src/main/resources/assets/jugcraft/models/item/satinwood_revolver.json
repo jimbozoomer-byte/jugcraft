@@ -1,0 +1,6 @@
+{
+  "parent": "jugcraft:item/marshal_revolver",
+  "textures": {
+    "particle": "jugcraft:item/guns/satinwood_revolver"
+  }
+}

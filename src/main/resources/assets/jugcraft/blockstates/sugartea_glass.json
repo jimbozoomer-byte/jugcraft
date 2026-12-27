@@ -1,0 +1,84 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "contents": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/sugartea/sugartea_glass_0",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "contents": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/sugartea/sugartea_glass_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "contents": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/sugartea/sugartea_glass_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "contents": "0"
+      },
+      "apply": {
+        "model": "jugcraft:block/sugartea/sugartea_glass_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "contents": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/sugartea/sugartea_glass_1",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "contents": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/sugartea/sugartea_glass_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "contents": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/sugartea/sugartea_glass_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "contents": "1"
+      },
+      "apply": {
+        "model": "jugcraft:block/sugartea/sugartea_glass_1",
+        "y": 270
+      }
+    }
+  ]
+}

@@ -63,8 +63,8 @@ def audit(jars=()):
         rows = None
         if kind.endswith('_shaped'):
             rows = [[ingredient(data['key'][c]) if c != ' ' else None for c in row] for row in data['pattern']]
-            while rows and not any(rows[0]): rows.pop(0)
-            while rows and not any(rows[-1]): rows.pop()
+            while rows and all(v is None for v in rows[0]): rows.pop(0)
+            while rows and all(v is None for v in rows[-1]): rows.pop()
             while rows and all(row[0] is None for row in rows): rows=[row[1:] for row in rows]
             while rows and all(row[-1] is None for row in rows): rows=[row[:-1] for row in rows]
             ingredients=[v for row in rows for v in row if v is not None]

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP",
+    "BBB",
+    "PPP"
+  ],
+  "key": {
+    "P": "jugcraft:bell_willow_planks",
+    "B": "minecraft:book"
+  },
+  "result": {
+    "id": "jugcraft:bell_willow_bookshelf",
+    "count": 1
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/carpet",
+  "textures": {
+    "wool": "jugcraft:block/lagoon_clover_cloth"
+  }
+}

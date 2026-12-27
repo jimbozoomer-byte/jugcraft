@@ -27,7 +27,17 @@ final class MeridianPress {
         boolean pattern = other.is(PsychedelicPharmacy.item("pattern_imprint"));
         ItemStack output;
         int cost;
-        if (box>=0) {
+        int world=-1;
+        for (int i=0;i<Workshop.GIFTS.size();i++) if (other.is(Clockwork.BLOCKS.get(Workshop.GIFTS.get(i)).asItem())) world=i;
+        if (world>=0) {
+            boolean copy=main.is(Clockwork.bearing);
+            cost=copy?1:8;
+            if ((!copy && !main.is(Clockwork.BLOCKS.get("enamel").asItem())) || main.getCount()<cost) {
+                p.sendSystemMessage(Workshop.text("stamp"));
+                return InteractionResult.SUCCESS;
+            }
+            output=new ItemStack(Clockwork.BLOCKS.get((copy?Workshop.GIFTS:Workshop.TILES).get(world)),cost);
+        } else if (box>=0) {
             boolean copy=main.is(Clockwork.bearing);
             boolean glass=main.is(Clockwork.BLOCKS.get("ivory_brick").asItem());
             cost=copy?1:8;
@@ -51,7 +61,7 @@ final class MeridianPress {
             cost = 8;
         }
         main.consume(cost,p);
-        if (box<0) other.consume(1,p);
+        if (box<0 && world<0) other.consume(1,p);
         p.getInventory().placeItemBackInInventory(output,net.minecraft.util.Prediction.SERVER_ONLY);
         p.level().playSound(null,pos,SoundEvents.ANVIL_USE,SoundSource.BLOCKS,.32F,1.65F);
         return InteractionResult.SUCCESS;

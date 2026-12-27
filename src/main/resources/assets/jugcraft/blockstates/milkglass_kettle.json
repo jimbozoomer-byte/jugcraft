@@ -1,0 +1,84 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "heated": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/cream_kitchen/milkglass_kettle_false",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "heated": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/cream_kitchen/milkglass_kettle_false",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "heated": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/cream_kitchen/milkglass_kettle_false",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "heated": "false"
+      },
+      "apply": {
+        "model": "jugcraft:block/cream_kitchen/milkglass_kettle_false",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "heated": "true"
+      },
+      "apply": {
+        "model": "jugcraft:block/cream_kitchen/milkglass_kettle_true",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "heated": "true"
+      },
+      "apply": {
+        "model": "jugcraft:block/cream_kitchen/milkglass_kettle_true",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "heated": "true"
+      },
+      "apply": {
+        "model": "jugcraft:block/cream_kitchen/milkglass_kettle_true",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "heated": "true"
+      },
+      "apply": {
+        "model": "jugcraft:block/cream_kitchen/milkglass_kettle_true",
+        "y": 270
+      }
+    }
+  ]
+}
