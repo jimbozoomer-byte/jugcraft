@@ -1,0 +1,28 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "lithium"
+    }
+  ],
+  "type": "jugcraft:empty_parts",
+  "category": "misc",
+  "key": {
+    "#": "jugcraft:advanced_energy_cube",
+    "C": "#c:circuits/advanced",
+    "P": "jugcraft:basic_induction_provider"
+  },
+  "pattern": [
+    "CPC",
+    "P#P",
+    "CPC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:advanced_induction_provider"
+  }
+}

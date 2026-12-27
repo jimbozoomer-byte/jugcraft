@@ -95,7 +95,7 @@ public final class FactoryClientTests implements FabricClientGameTest {
             press(c,"plan");
             c.waitForScreen(FactoryPlanScreen.class);
             c.takeScreenshot("supplies");
-            press(c,"electric furnace");
+            press(c,"energized smelter");
             c.takeScreenshot("supply_sources");
             press(c,"run order");
             c.takeScreenshot("supply_order");
@@ -122,6 +122,11 @@ public final class FactoryClientTests implements FabricClientGameTest {
                 if(button(mc,"× copper plate")==null)throw new AssertionError("Lost the original job");
             });
             press(c,"all jobs");
+            search(c,"electric furnace raw iron");
+            c.waitFor(mc -> button(mc,"energized smelter") != null, 100);
+            c.takeScreenshot("smelter_lookup");
+            search(c,"metallurgic infuser redstone");
+            c.takeScreenshot("infuser_routes");
             search(c,"pulverizer copper ore");
             c.takeScreenshot("dust");
             c.waitTicks(108);

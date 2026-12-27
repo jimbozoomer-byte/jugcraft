@@ -13,14 +13,20 @@ import static io.github.jimbozoomer.jugcraft.space.LunarDistricts.*;
 import static io.github.jimbozoomer.jugcraft.space.MoonTown.*;
 
 /** A cutaway of the district in local coordinates. Only immutable block states
- * survive construction. The three small palettes are shared between seeds. */
+ * survive construction. The small palettes are shared between seeds. */
 abstract sealed class LunarPlan permits BellmarketPlan, MilkglassPlan, ClosedGatePlan {
     static final int BASE=-3;
     private static final int WIDTH=2*RADIUS+1;
     private static final class Plans {
-        static final LunarPlan[] ALL=Arrays.stream(Kind.values()).map(LunarPlan::create).toArray(LunarPlan[]::new);
+        static final LunarPlan[] ALL=Arrays.stream(Kind.values()).map(k->create(k,false)).toArray(LunarPlan[]::new);
+    }
+    private static final class NorthGate {
+        static final LunarPlan PLAN=create(Kind.GATE,true);
     }
     static LunarPlan forKind(Kind kind){return Plans.ALL[kind.ordinal()];}
+    static LunarPlan forKind(Kind kind,boolean choir){
+        return choir && kind==Kind.GATE ? NorthGate.PLAN : forKind(kind);
+    }
     private final BlockState[][] stone=new BlockState[WIDTH*WIDTH][];
     final Kind kind;
     final Block trim,crest;
@@ -64,7 +70,7 @@ abstract sealed class LunarPlan permits BellmarketPlan, MilkglassPlan, ClosedGat
 
     // Finish the complete plan before publishing it. The district builders share
     // travel and quest coordinates, but lay their own streets and structures.
-    private static LunarPlan create(Kind k) {
+    private static LunarPlan create(Kind k,boolean choir) {
         LunarPlan plan=switch(k){
             case BELL -> new BellmarketPlan();
             case MILK -> new MilkglassPlan();
@@ -77,6 +83,7 @@ abstract sealed class LunarPlan permits BellmarketPlan, MilkglassPlan, ClosedGat
         if(k!=Kind.GATE)for(var post:Lunaryan.posts(k))
             plan.put(post.x(),post.h()-1,post.z(),MoonTown.COUNTER);
         plan.shapeCavern();
+        if(choir && k==Kind.GATE)InvertedPlan.connect(plan);
         plan.joinEdges();
         return plan;
     }

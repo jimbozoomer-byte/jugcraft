@@ -1,0 +1,33 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "uranium"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "tin"
+    }
+  ],
+  "type": "jugcraft:empty_parts",
+  "pattern": [
+    "rer",
+    "rbr",
+    "hph"
+  ],
+  "key": {
+    "b": "jugcraft:module_base",
+    "r": "jugcraft:reinforced_alloy",
+    "e": "minecraft:emerald",
+    "p": "jugcraft:polonium_pellet",
+    "h": "jugcraft:hdpe_sheet"
+  },
+  "result": {
+    "id": "jugcraft:module_looting_unit",
+    "count": 1
+  }
+}

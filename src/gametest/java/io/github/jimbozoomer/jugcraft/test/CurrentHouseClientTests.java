@@ -1,6 +1,7 @@
 package io.github.jimbozoomer.jugcraft.test;
 
 import io.github.jimbozoomer.jugcraft.client.EncyclopediaScreen;
+import io.github.jimbozoomer.jugcraft.client.GuideAtlas;
 import io.github.jimbozoomer.jugcraft.concordance.LeyPylonBlockEntity;
 import io.github.jimbozoomer.jugcraft.concordance.PublicWorkshop;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
@@ -88,12 +89,13 @@ public final class CurrentHouseClientTests implements FabricClientGameTest {
                 server.runCommand("tp @p "+x+" 240 11.7 180 -12");
                 c.waitTicks(15);
                 server.runOnServer(s->use(s.getPlayerList().getPlayers().getFirst(),new BlockPos(x,242,9)));
+                c.waitForScreen(GuideAtlas.class);
+                c.waitFor(mc -> ((GuideAtlas)mc.gui.screen()).currentTree().equals("read/" + page));
+                c.runOnClient(mc -> ((GuideAtlas)mc.gui.screen()).activate(x == 18 ? "topic5" : "topic0"));
                 c.waitForScreen(EncyclopediaScreen.class);
                 c.waitFor(mc->mc.gui.screen() instanceof EncyclopediaScreen screen && screen.page().equals(page));
                 if(x==18) {
                     c.waitFor(mc->((EncyclopediaScreen)mc.gui.screen()).topics().size()>=6);
-                    c.runOnClient(mc->((EncyclopediaScreen)mc.gui.screen()).showSectionContaining(
-                            Component.literal("5. Share materials with magic")));
                     c.waitTicks(12);
                     c.waitFor(mc->((EncyclopediaScreen)mc.gui.screen()).section()==5);
                     c.takeScreenshot("works_guide");

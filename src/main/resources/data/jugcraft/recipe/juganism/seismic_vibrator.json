@@ -1,0 +1,29 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "tin"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "minecraft:lapis_lazuli",
+    "C": "#c:circuits/basic",
+    "I": "#c:ingots/tin",
+    "X": "jugcraft:steel_casing"
+  },
+  "pattern": [
+    "I#I",
+    "CXC",
+    "III"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:seismic_vibrator"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "uranium"
+    }
+  ],
+  "category": "misc",
+  "type": "jugcraft:overclocker_upgrade",
+  "pattern": [
+    "PLP",
+    "QXQ",
+    "PZP"
+  ],
+  "key": {
+    "P": "#c:pellets/antimatter",
+    "L": "jugcraft:laser_focus_matrix",
+    "Q": "jugcraft:quantum_entangloporter",
+    "Z": "jugcraft:qio_drive_time_dilating",
+    "X": "jugcraft:ultimate_time_overclocker"
+  },
+  "result": {
+    "id": "jugcraft:supraquantum_time_overclocker",
+    "count": 1
+  }
+}

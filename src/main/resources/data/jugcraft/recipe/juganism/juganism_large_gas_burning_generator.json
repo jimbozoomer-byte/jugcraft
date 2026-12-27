@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "category": "misc",
+  "type": "jugcraft:energy_cube",
+  "pattern": [
+    "TET",
+    "BRB",
+    "TET"
+  ],
+  "key": {
+    "B": "#c:storage_blocks/steel",
+    "E": "jugcraft:advanced_electrolysis_core",
+    "R": "jugcraft:robit",
+    "T": "jugcraft:ultimate_max_chemical_tank"
+  },
+  "result": {
+    "id": "jugcraft:juganism_large_gas_burning_generator",
+    "count": 1
+  }
+}

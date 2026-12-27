@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "jugcraft:juganism/lapis_lazuli"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "jugcraft:juganism/lapis_lazuli"
+      }
+    ]
+  }
+}

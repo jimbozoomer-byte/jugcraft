@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "jugcraft:reinforced_alloy",
+    "C": "#c:circuits/elite",
+    "X": "jugcraft:steel_casing",
+    "_": "#minecraft:stone_crafting_materials"
+  },
+  "pattern": [
+    "ACA",
+    "_X_",
+    "ACA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:combiner"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "down=false,up=false": {
+      "model": "jugcraft:block/ore_refinery/tank_hydrogen_chloride_single"
+    },
+    "down=false,up=true": {
+      "model": "jugcraft:block/ore_refinery/tank_hydrogen_chloride_base"
+    },
+    "down=true,up=false": {
+      "model": "jugcraft:block/ore_refinery/tank_hydrogen_chloride_top"
+    },
+    "down=true,up=true": {
+      "model": "jugcraft:block/ore_refinery/tank_hydrogen_chloride_middle"
+    }
+  }
+}

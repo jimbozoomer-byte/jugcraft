@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "jugcraft:block/fusion_reactor_logic_adapter"
+    }
+  }
+}

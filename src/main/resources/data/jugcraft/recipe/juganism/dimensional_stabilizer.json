@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "jugcraft:atomic_alloy",
+    "C": "#c:circuits/ultimate",
+    "D": "minecraft:diamond_block",
+    "I": "#c:ingots/refined_obsidian"
+  },
+  "pattern": [
+    "ICI",
+    "ADA",
+    "ICI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:dimensional_stabilizer"
+  }
+}

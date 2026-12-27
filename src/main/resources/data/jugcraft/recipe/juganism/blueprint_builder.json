@@ -1,0 +1,27 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:energy_cube",
+  "category": "misc",
+  "pattern": [
+    "RSR",
+    "CXC",
+    "ITI"
+  ],
+  "key": {
+    "R": "jugcraft:reinforced_alloy",
+    "S": "jugcraft:blueprint_table",
+    "C": "#c:circuits/advanced",
+    "X": "jugcraft:steel_casing",
+    "I": "#c:ingots/steel",
+    "T": "jugcraft:energy_tablet"
+  },
+  "result": {
+    "id": "jugcraft:blueprint_builder",
+    "count": 1
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "jugcraft:item/liquid_superheated_sodium_bucket"
+  }
+}

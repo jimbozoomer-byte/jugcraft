@@ -1,0 +1,7 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "jugcraft:item/juganism/magnetizer_tint",
+    "layer1": "jugcraft:item/juganism/magnetizer_fixed"
+  }
+}

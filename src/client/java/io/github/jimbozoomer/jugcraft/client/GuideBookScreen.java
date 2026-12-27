@@ -60,6 +60,37 @@ public class GuideBookScreen extends Screen {
 		load();
 	}
 
+    static void addTrees(GuideAtlas atlas) {
+        new GuideBookScreen("drone_tower_manual").addTree(atlas,"Drone towers",
+                new String[]{"drone_t1","minecraft:grass_block","drone_tower_core","structural_module","hangar_module",
+                        "energy_exchange_port","cargo_exchange_port","drone_t2","drone_t9","avionics_module","drone_depot_terminal"},
+                new int[]{-1,0,1,2,3,4,4,4,7,7,7});
+        new GuideBookScreen("creative_tower_guide").addTree(atlas,"Creative towers",
+                new String[]{"drone_t9","drone_tower_core","structural_module","hangar_module",
+                        "creative_energy_cell","creative_supply_crate","drone_t1","drone_t5"},
+                new int[]{-1,0,1,2,3,3,3,6});
+    }
+
+    private void addTree(GuideAtlas atlas,String name,String[] items,int[] from) {
+        var tree=atlas.tree(book,"Technology",name,FieldTrees.icon(items[0]));
+        for(int i=0;i<pages.size();i++) {
+            int index=i;
+            var data=pages.get(i);
+            String label=Component.translatable(data.get("heading").getAsString()).getString();
+            String hint=Component.translatable(data.get("text").getAsString()).getString();
+            tree.node(""+i,FieldTrees.icon(i<items.length ? items[i] : book),label,hint,null,
+                    ()->Minecraft.getInstance().gui.setScreen(new AtlasLesson(atlas,""+index,List.of(hint),
+                            data.has("image") ? Identifier.tryParse(data.get("image").getAsString()) : null)),
+                    i==0 ? new String[0] : new String[]{""+(i<from.length ? from[i] : 0)});
+        }
+        if(book.equals("drone_tower_manual"))
+            tree.place("0",-163,0).place("1",-108,0).place("2",-54,0).place("3",0,0)
+                    .place("4",54,0).place("5",54,-56).place("6",54,56)
+                    .place("7",117,0).place("8",178,-47).place("9",186,7).place("10",161,60);
+        else tree.place("0",-135,0).place("1",-80,0).place("2",-25,0).place("3",30,0)
+                .place("4",30,-56).place("5",30,56).place("6",85,0).place("7",140,0);
+    }
+
 	public int pageCount() {
 		return pages.size();
 	}

@@ -91,7 +91,7 @@ public class ComposerScreen extends Screen {
         parts();
         if (!canStage(stage)) stage = has(Slot.DELIVERY) ? 1 : 0;
         button("guide", x + w - 121, y + 11, 54, 18, ui("lesson.guide"), true,
-            () -> minecraft.gui.setScreen(new SpellLessonScreen(this)));
+            () -> GuideAtlas.show(this,"spells"));
         button("back", x + w - 62, y + 11, 50, 18, ui("close"), true, () -> onClose());
         for (int i = 0; i < STAGES.length; i++) {
             int at = i, bw = (mapW - 8) / 4;

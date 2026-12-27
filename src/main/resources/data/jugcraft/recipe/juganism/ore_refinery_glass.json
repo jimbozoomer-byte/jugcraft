@@ -1,0 +1,21 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "category": "misc",
+  "type": "jugcraft:empty_parts",
+  "pattern": [
+    "XGX"
+  ],
+  "key": {
+    "G": "jugcraft:structural_glass",
+    "X": "jugcraft:steel_casing"
+  },
+  "result": {
+    "id": "jugcraft:ore_refinery_glass",
+    "count": 4
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "uranium"
+    }
+  ],
+  "type": "jugcraft:empty_parts",
+  "pattern": [
+    "pbp",
+    "heh",
+    "sss"
+  ],
+  "key": {
+    "s": "jugcraft:bow_limb",
+    "h": "jugcraft:hdpe_sheet",
+    "p": "jugcraft:plutonium_pellet",
+    "e": "jugcraft:basic_induction_cell",
+    "b": "jugcraft:bow_riser"
+  },
+  "result": {
+    "id": "jugcraft:meka_bow",
+    "count": 1
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "uranium"
+    }
+  ],
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.6,
+  "ingredient": [
+    "jugcraft:uranium_ore",
+    "jugcraft:deepslate_uranium_ore"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:uranium_ingot"
+  }
+}

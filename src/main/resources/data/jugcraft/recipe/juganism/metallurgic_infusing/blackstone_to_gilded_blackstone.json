@@ -1,0 +1,17 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:metallurgic_infusing",
+  "ingredient": "minecraft:blackstone",
+  "result": {
+    "count": 1,
+    "id": "minecraft:gilded_blackstone"
+  },
+  "time": 200,
+  "infusion": "gold",
+  "units": 100
+}

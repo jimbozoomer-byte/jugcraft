@@ -1,0 +1,32 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "uranium"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "lithium"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": "minecraft:glass",
+    "I": "#c:ingots/lead",
+    "S": "jugcraft:enriched_iron"
+  },
+  "pattern": [
+    "SIS",
+    "IGI",
+    "SIS"
+  ],
+  "result": {
+    "count": 4,
+    "id": "jugcraft:reactor_glass"
+  }
+}

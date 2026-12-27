@@ -1,0 +1,93 @@
+[
+  {
+    "result": "minecraft:cobblestone",
+    "water": 250,
+    "lava": 250,
+    "ticks": 10,
+    "power": 100
+  },
+  {
+    "result": "minecraft:stone",
+    "water": 250,
+    "lava": 250,
+    "ticks": 10,
+    "power": 125
+  },
+  {
+    "result": "minecraft:smooth_stone",
+    "water": 250,
+    "lava": 500,
+    "ticks": 20,
+    "power": 200
+  },
+  {
+    "result": "minecraft:obsidian",
+    "water": 1000,
+    "lava": 1000,
+    "ticks": 40,
+    "power": 200
+  },
+  {
+    "result": "minecraft:basalt",
+    "water": 500,
+    "lava": 500,
+    "ticks": 20,
+    "power": 150
+  },
+  {
+    "result": "minecraft:granite",
+    "water": 250,
+    "lava": 500,
+    "ticks": 20,
+    "power": 200
+  },
+  {
+    "result": "minecraft:diorite",
+    "water": 250,
+    "lava": 500,
+    "ticks": 20,
+    "power": 200
+  },
+  {
+    "result": "minecraft:andesite",
+    "water": 250,
+    "lava": 500,
+    "ticks": 20,
+    "power": 200
+  },
+  {
+    "result": "minecraft:cobbled_deepslate",
+    "water": 250,
+    "lava": 375,
+    "ticks": 15,
+    "power": 150
+  },
+  {
+    "result": "minecraft:deepslate",
+    "water": 250,
+    "lava": 500,
+    "ticks": 20,
+    "power": 200
+  },
+  {
+    "result": "minecraft:tuff",
+    "water": 500,
+    "lava": 500,
+    "ticks": 20,
+    "power": 150
+  },
+  {
+    "result": "minecraft:blackstone",
+    "water": 250,
+    "lava": 500,
+    "ticks": 20,
+    "power": 200
+  },
+  {
+    "result": "minecraft:smooth_basalt",
+    "water": 500,
+    "lava": 750,
+    "ticks": 30,
+    "power": 300
+  }
+]

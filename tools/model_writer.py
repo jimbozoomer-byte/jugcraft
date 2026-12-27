@@ -246,6 +246,11 @@ _AXIS_INDEX = {"x": 0, "y": 1, "z": 2}
 def _turn(point, rotation):
     """A point turned by a block model element rotation (right-handed, as Minecraft turns them; rescale stretches
     across the axis)."""
+    if "axis" not in rotation and all(k in rotation for k in "xyz"):
+        # Minecraft's cuboid Euler transform is Rz Ry Rx, acting on the point in XYZ order.
+        for axis in "xyz":
+            point = _turn(point, {"origin": rotation.get("origin", [8, 8, 8]), "axis": axis, "angle": rotation[axis]})
+        return point
     i = _AXIS_INDEX[rotation["axis"]]
     a, b = {0: (1, 2), 1: (2, 0), 2: (0, 1)}[i]
     rad = math.radians(rotation["angle"])

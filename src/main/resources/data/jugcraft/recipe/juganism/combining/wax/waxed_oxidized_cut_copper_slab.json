@@ -1,0 +1,19 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:combining",
+  "ingredient": "minecraft:oxidized_cut_copper_slab",
+  "result": {
+    "count": 1,
+    "id": "minecraft:waxed_oxidized_cut_copper_slab"
+  },
+  "time": 200,
+  "extra_input": {
+    "ingredient": "minecraft:honeycomb",
+    "count": 1
+  }
+}

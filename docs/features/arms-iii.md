@@ -73,7 +73,7 @@ Fiery Combat is a Bedrock add-on: a behavior pack (items, recipes, camera preset
 
 ## Connections
 - Existing input producer: bronze ingots (tin) and steel ingots (the steel foundry), sticks and leather.
-- Existing output consumer: the player, against mobs and, where PvP is on, players.
+- Existing output consumer: the player, against mobs.
 - Recipes (shaped, `#` the metal's ingot):
 
   | Arm | Pattern | Cost |

@@ -3,9 +3,19 @@ package io.github.jimbozoomer.jugcraft.test;
 import io.github.jimbozoomer.jugcraft.concordance.RateGate;
 import io.github.jimbozoomer.jugcraft.concordance.assay.*;
 import io.github.jimbozoomer.jugcraft.concordance.equivalence.Assay;
+import io.github.jimbozoomer.jugcraft.fluid.JugcraftFluids;
+import io.github.jimbozoomer.jugcraft.fluid.StoredFluid;
+import io.github.jimbozoomer.jugcraft.jimtafacts.industry.MatterWorkshops;
+import io.github.jimbozoomer.jugcraft.juganism.BinEntity;
+import io.github.jimbozoomer.jugcraft.juganism.Juganism;
+import io.github.jimbozoomer.jugcraft.juganism.MekaEquipment;
+import io.github.jimbozoomer.jugcraft.tools.Chargeable;
 import java.util.*;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
 import net.minecraft.core.*;
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -16,6 +26,7 @@ import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.material.Fluids;
 
 /** Universal prices and real transaction/ownership boundaries, including the former default-diamond regression. */
 public class AlchemyPlayabilityGameTests {
@@ -130,10 +141,209 @@ public class AlchemyPlayabilityGameTests {
         Assaying.use(p,p.level(),gold,ItemStack.EMPTY);Assaying.use(p,p.level(),gold,ItemStack.EMPTY);
         h.assertTrue(!gold.isEmpty()&&Assaying.balance(p)==256&&!AlchemicalGear.ready(p),"Spectator state still forbids equipment transactions");h.succeed();
     }
-    @GameTest(maxTicks=20)public void everyRegisteredDefaultItemHasPositiveValue(GameTestHelper h){
-        int checked=0;for(var item:BuiltInRegistries.ITEM){if(item==Items.AIR)continue;var m=AlchemicalWorkshopBlockEntity.material(new ItemStack(item));
-            h.assertTrue(m!=null&&m.formable()&&m.dissolvable()&&Assay.form(m,1)>0,"Positive default-item value: "+BuiltInRegistries.ITEM.getKey(item));checked++;}
+    @GameTest(maxTicks=40)public void everyRegisteredDefaultItemHasPositiveValue(GameTestHelper h){
+        var salvage=new HashSet<String>();
+        try(var in=AlchemyValues.class.getResourceAsStream("/data/jugcraft/alchemy/values.json")){
+            var rows=com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(Objects.requireNonNull(in),
+                    java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject().getAsJsonObject("items");
+            rows.entrySet().forEach(entry->{
+                var row=entry.getValue().getAsJsonObject();
+                if(row.has("formable")&&!row.get("formable").getAsBoolean())salvage.add(entry.getKey());
+            });
+        }catch(java.io.IOException e){throw new AssertionError(e);}
+        h.assertTrue(salvage.size()==605,"Expected all 605 salvage-only JUGANISM prices");
+        var p=player(h);
+        int checked=0;
+        for(var item:BuiltInRegistries.ITEM){
+            if(item==Items.AIR)continue;
+            var stack=new ItemStack(item);
+            var id=BuiltInRegistries.ITEM.getKey(item).toString();
+            var m=AlchemicalWorkshopBlockEntity.material(stack);
+            boolean restricted=salvage.remove(id);
+            h.assertTrue(m!=null&&m.formable()!=restricted&&m.dissolvable()&&Assay.form(m,1)>0,"Default price and policy for "+id);
+            if(restricted)h.assertTrue(MatterWorkshops.cost(stack)==0&&!TabletOutputs.allowed(stack)&&!AlchemyPatterns.learn(p,stack)
+                    &&!AlchemyPatterns.building(stack),"Salvage cannot become a pattern for "+id);
+            checked++;
+        }
+        h.assertTrue(salvage.isEmpty()&&AlchemyPatterns.known(p).isEmpty(),"Unknown salvage records "+salvage);
         h.assertTrue(checked>3000,"Full registry, not the historical 45-item whitelist");h.succeed();
+    }
+
+    @GameTest(maxTicks=40)public void juganismSalvagePaysOnceWithoutTeaching(GameTestHelper h){
+        var p=player(h);
+        var menu=openTablet(p);
+        for(var name:List.of("osmium_nugget","basic_pressurized_tube","module_base","basic_energy_cube",
+                "blueprint_builder","heavy_water_bucket","qio_drive_hyper_dense","meka_tool")){
+            var sample=item(name);
+            var m=AlchemicalWorkshopBlockEntity.material(sample);
+            h.assertTrue(m!=null&&!m.formable()&&m.dissolvable(),"Salvage policy for "+name);
+            int count=sample.getMaxStackSize();
+            long gain=Math.multiplyExact(m.value().numerator(),count)/m.value().denominator();
+            h.assertTrue(gain>0&&gain<=Assay.MAX_BALANCE&&Assay.dissolve(m,1)*count<=gain,"Batch rounding for "+name);
+            menu.getSlot(0).set(sample.copyWithCount(count));
+            Assaying.setBalance(p,Assay.MAX_BALANCE-gain+1);
+            var request=menu.transfer(0);
+            menu.transfer(p,request);
+            h.assertTrue(menu.receiptError()&&menu.getSlot(0).getItem().getCount()==count
+                    &&Assaying.balance(p)==Assay.MAX_BALANCE-gain+1,"A short ledger preserves the batch of "+name);
+            Assaying.setBalance(p,Assay.MAX_BALANCE-gain);
+            menu.transfer(p,request);
+            h.assertTrue(!menu.receiptError()&&!menu.getSlot(0).hasItem()&&Assaying.balance(p)==Assay.MAX_BALANCE,
+                    "One batch rounds down once for "+name);
+            // Leave room for another payment, so a failed replay cannot be explained by the wallet cap.
+            Assaying.setBalance(p,Assay.MAX_BALANCE/2);
+            menu.transfer(p,request);
+            h.assertTrue(menu.receiptError()&&!Assaying.form(p,sample)&&!menu.canMake()&&AlchemyPatterns.known(p).isEmpty()
+                    &&Assaying.balance(p)==Assay.MAX_BALANCE/2,"No replay, learning or formation of "+name);
+        }
+        p.closeContainer();
+        h.succeed();
+    }
+
+    @GameTest(maxTicks=30)public void salvageBelowOneGrainCannotBurnForNothing(GameTestHelper h){
+        var p=player(h);
+        var tiny=item("bio_fuel");
+        var m=AlchemicalWorkshopBlockEntity.material(tiny);
+        h.assertTrue(m!=null&&!m.formable()&&Assay.dissolve(m,1)==0,"A sub-grain salvage material");
+        var menu=openTablet(p);
+        long before=Assaying.balance(p);
+        for(int slot:new int[]{0,2}){
+            menu.getSlot(slot).set(tiny.copy());
+            menu.transfer(p,menu.transfer(slot));
+            h.assertTrue(menu.receiptError()&&!menu.canDissolve()&&menu.getSlot(slot).getItem().getCount()==1
+                    &&Assaying.balance(p)==before,"Staged and quick transfers preserve sub-grain salvage");
+        }
+        p.closeContainer();
+        var level=p.level();
+        for(int i=0;i<2;i++)Assaying.use(p,level,tiny,ItemStack.EMPTY);
+        h.assertTrue(tiny.getCount()==1&&Assaying.balance(p)==before,"Scale protects a sub-grain sample");
+        int count=1;
+        while(count<tiny.getMaxStackSize()&&Assay.dissolve(m,count)==0)count++;
+        long gain=Assay.dissolve(m,count);
+        h.assertTrue(gain>0,"An ordinary batch pays");
+        var batch=tiny.copyWithCount(count);
+        Assaying.setBalance(p,Assay.MAX_BALANCE);
+        for(int i=0;i<2;i++)Assaying.use(p,level,batch,ItemStack.EMPTY);
+        h.assertTrue(batch.getCount()==count&&Assaying.balance(p)==Assay.MAX_BALANCE,
+                "A full ledger cannot shrink the batch to a zero-grain payment");
+        Assaying.setBalance(p,Assay.MAX_BALANCE-gain);
+        for(int i=0;i<2;i++)Assaying.use(p,level,batch,ItemStack.EMPTY);
+        h.assertTrue(batch.isEmpty()&&Assaying.balance(p)==Assay.MAX_BALANCE,"Scale pays the full batch when it fits");
+        h.succeed();
+    }
+
+    @GameTest(maxTicks=30)public void oldTechnologyFavoriteStaysSavedButCannotBeReproduced(GameTestHelper h){
+        var p=player(h);
+        String id="jugcraft:basic_energy_cube";
+        var cube=item("basic_energy_cube");
+        p.setAttached(AlchemyPatterns.KNOWN,List.of(id));
+        p.setAttached(AlchemyPatterns.FAVORITES,List.of(id));
+        Assaying.setBalance(p,Assay.MAX_BALANCE);
+        var menu=openTablet(p);
+        menu.search("basic_energy_cube");
+        int ring=AlchemyPatternMenu.GHOST_START;
+        menu.transfer(p,new AlchemyPatterns.Transfer(menu.containerId,ring,BuiltInRegistries.ITEM.getId(cube.getItem()),1,false));
+        press(menu,p,1);
+        h.assertTrue(!menu.getSlot(ring).hasItem()&&!menu.getSlot(1).hasItem()&&!menu.canMake()
+                &&p.getInventory().countItem(cube.getItem())==0,"A saved pattern cannot restore a retired withdrawal");
+        p.closeContainer();
+        var legacy=new TransmutationMenu(2,p.getInventory(),()->true);
+        legacy.getSlot(1).set(cube.copy());
+        press(legacy,p,1);
+        h.assertTrue(legacy.stillValid(p)&&!legacy.canForm()&&!legacy.getSlot(2).hasItem(),
+                "An authorized legacy menu refuses the old pattern");
+        var gem=item("gem_of_eternal_density");
+        gem.set(AlchemicalGear.ACTIVE,Unit.INSTANCE);
+        gem.set(AlchemyAutomation.FILTER,List.of("minecraft:stone"));
+        gem.set(AlchemyPatterns.TARGET,id);
+        var chest=new SimpleContainer(gem,new ItemStack(Items.STONE),ItemStack.EMPTY);
+        h.assertTrue(!AlchemyAutomation.convert(p,chest,gem,0,3)&&chest.getItem(1).is(Items.STONE)
+                &&chest.getItem(2).isEmpty()&&Assaying.balance(p)==Assay.MAX_BALANCE,"An old gem target cannot spend or convert");
+        h.assertTrue(AlchemyPatterns.known(p).equals(List.of(id))&&AlchemyPatterns.favorites(p).equals(List.of(id)),
+                "Keep saved knowledge and favorite intact");
+        h.succeed();
+    }
+
+    /** Reconstitute the linked-drive and installed-upgrade components used by saved equipment. */
+    @SuppressWarnings("unchecked")
+    private static <T> void fitted(ItemStack stack,String id,T value){
+        var key=io.github.jimbozoomer.jugcraft.Jugcraft.id(id);
+        var type=(DataComponentType<T>)BuiltInRegistries.DATA_COMPONENT_TYPE.getValue(key);
+        stack.set(Objects.requireNonNull(type),value);
+    }
+
+    @GameTest(maxTicks=30)public void juganismStoredStateSurvivesTabletAndCondenserIntake(GameTestHelper h){
+        var p=player(h);
+        var cube=item("basic_energy_cube");
+        h.assertTrue(Chargeable.charge(cube,500)==500,"A working energy cube");
+        var bin=item("basic_bin");
+        bin.set(Juganism.binContents,new BinEntity.Contents(ItemVariant.of(Items.DIAMOND),64));
+        var tank=item("basic_fluid_tank");
+        tank.set(JugcraftFluids.STORED_FLUID,new StoredFluid(FluidVariant.of(Fluids.WATER),1));
+        var tool=item("meka_tool");
+        fitted(tool,"mekasuit_units",1L);
+        h.assertTrue(MekaEquipment.Upgrade.ENERGY.count(tool)==1,"A fitted energy module");
+        var drive=item("qio_drive_hyper_dense");
+        fitted(drive,"qio_serial",UUID.randomUUID());
+
+        var pos=new BlockPos(2,3,2);
+        h.setBlock(pos,AlchemicalWorkshops.BLOCKS.get("condenser_mk2"));
+        var machine=h.getBlockEntity(pos,AlchemicalWorkshopBlockEntity.class);
+        machine.placedBy(p);
+        machine.setItem(AlchemicalWorkshopBlockEntity.SAMPLE,new ItemStack(Items.OAK_LOG));
+        int feed=AlchemicalWorkshopBlockEntity.INPUT_FIRST;
+        var menu=openTablet(p);
+        long before=Assaying.balance(p);
+        for(var sample:List.of(cube,bin,tank,tool,drive)){
+            h.assertTrue(AlchemicalWorkshopBlockEntity.material(sample)==null&&!machine.canPlaceItem(feed,sample),
+                    "Protected technology input "+sample);
+            // A plain-stack request can arrive after that slot has acquired a charge, cargo or an upgrade.
+            menu.getSlot(2).set(new ItemStack(sample.getItem()));
+            var request=menu.transfer(2);
+            menu.getSlot(2).set(sample.copy());
+            menu.transfer(p,request);
+            h.assertTrue(menu.receiptError()&&ItemStack.matches(menu.getSlot(2).getItem(),sample)
+                    &&Assaying.balance(p)==before,"A stale request leaves equipment untouched");
+            machine.setItem(feed,sample.copy());
+            machine.pulse(p);
+            h.assertTrue(ItemStack.matches(machine.getItem(feed),sample)&&machine.essence()==0
+                    &&machine.getItem(AlchemicalWorkshopBlockEntity.OUTPUT_FIRST).isEmpty(),"Preloaded cargo stays intact");
+        }
+        p.closeContainer();
+        h.succeed();
+    }
+
+    @GameTest(maxTicks=30)public void condenserCannotCopyTechnologyOrConsumeFeedWhenFull(GameTestHelper h){
+        var p=player(h);
+        var pos=new BlockPos(2,3,2);
+        h.setBlock(pos,AlchemicalWorkshops.BLOCKS.get("condenser_mk2"));
+        var machine=h.getBlockEntity(pos,AlchemicalWorkshopBlockEntity.class);
+        machine.placedBy(p);
+        int sample=AlchemicalWorkshopBlockEntity.SAMPLE,feed=AlchemicalWorkshopBlockEntity.INPUT_FIRST;
+        int out=AlchemicalWorkshopBlockEntity.OUTPUT_FIRST;
+        var cube=item("basic_energy_cube");
+        h.assertTrue(!machine.canPlaceItem(sample,cube)&&machine.canPlaceItem(feed,cube),"Empty equipment is fuel only");
+        machine.setItem(sample,cube);
+        machine.setEssence(machine.capacity());
+        machine.pulse(p);
+        h.assertTrue(machine.status()==AlchemicalWorkshopBlockEntity.INVALID_SAMPLE&&machine.getItem(out).isEmpty()
+                &&machine.essence()==machine.capacity(),"Even a preloaded machine target cannot be copied");
+
+        var logs=new ItemStack(Items.OAK_LOG);
+        machine.setItem(sample,logs);
+        machine.setEssence(0);
+        machine.setItem(feed,cube);
+        for(int i=out;i<AlchemicalWorkshopBlockEntity.SLOTS;i++)machine.setItem(i,logs.copyWithCount(logs.getMaxStackSize()));
+        machine.pulse(p);
+        h.assertTrue(machine.status()==AlchemicalWorkshopBlockEntity.OUTPUT_FULL&&machine.getItem(feed).getCount()==1
+                &&machine.essence()==0,"Check output space before consuming the machine");
+        long value=Assay.dissolve(AlchemicalWorkshopBlockEntity.material(cube),1);
+        machine.setItem(out,ItemStack.EMPTY);
+        machine.pulse(p);
+        h.assertTrue(machine.getItem(feed).isEmpty()&&machine.getItem(out).is(Items.OAK_LOG)
+                &&machine.essence()+machine.cost()*machine.getItem(out).getCount()==value,
+                "The accepted machine pays exactly once across all output and retained essence");
+        h.succeed();
     }
     @GameTest(maxTicks=20)public void familiarValuesAndNoFormationSurcharge(GameTestHelper h){
         var expected=Map.of(Items.DIAMOND,8192L,Items.IRON_INGOT,256L,Items.GOLD_INGOT,2048L,Items.COAL,128L,Items.OAK_LOG,32L,Items.OAK_PLANKS,8L);

@@ -28,5 +28,11 @@
     "recipes": [
       "jugcraft:nouveau/smooth_gilded_sourcestone_small_bricks_slab"
     ]
-  }
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "concordance"
+    }
+  ]
 }

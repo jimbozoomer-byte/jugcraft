@@ -89,7 +89,19 @@ public final class WildUmvuthana extends Monster implements GeoEntity,Merchant {
     }
     private boolean safe(Vec3 pos){var p=BlockPos.containing(pos);return level().hasChunkAt(p)&&level().getWorldBorder().isWithinBounds(p)&&level().noCollision(this,getBoundingBox().move(pos.subtract(position())))&&!level().getBlockState(p.below()).isAir();}
     private void tryTeleport(Vec3 at){for(int y=2;y>=-3;y--){var pos=at.add(0,y,0);if(safe(pos)){destination=pos;teleportCooldown=100;begin(TELEPORT);return;}}}
-    private void strike(ServerLevel l,LivingEntity e,float mul){if(e==null||!enemy(e)||!hasLineOfSight(e)||distanceToSqr(e)>9)return;if(e.hurtServer(l,damageSources().mobAttack(this),(float)getAttributeValue(Attributes.ATTACK_DAMAGE)*mul)){e.knockback(.4, getX()-e.getX(),getZ()-e.getZ(),damageSources().mobAttack(this),(float)getAttributeValue(Attributes.ATTACK_DAMAGE)*mul);playSound(OwnerWilds.sound("umvuthana.attack1"),1,1);}}
+    private void strike(ServerLevel level, LivingEntity target, float multiplier) {
+        if (target == null || !enemy(target) || !hasLineOfSight(target) || distanceToSqr(target) > 9) return;
+        float damage = (float) getAttributeValue(Attributes.ATTACK_DAMAGE) * multiplier;
+        // Five blocked swings earn a counter. Keep it stronger than a slash without a two-hit kill in diamond.
+        if (owner == null && mask() == 0 && action() == COUNTER && target instanceof Player) {
+            damage = Math.min(9, damage);
+        }
+        var source = damageSources().mobAttack(this);
+        if (target.hurtServer(level, source, damage)) {
+            target.knockback(.4, getX() - target.getX(), getZ() - target.getZ(), source, damage);
+            playSound(OwnerWilds.sound("umvuthana.attack1"), 1, 1);
+        }
+    }
     @Override public boolean hurtServer(ServerLevel l,DamageSource source,float amount){
         if(source.getEntity() instanceof LivingEntity e&&mask()==0&&!source.is(DamageTypeTags.BYPASSES_SHIELD)&&(action()==IDLE||action()==HURT||action()==BLOCK)&&getLookAngle().dot(e.position().subtract(position()).normalize())>-.342){blocks++;begin(blocks>=5?COUNTER:BLOCK);if(blocks>=5)blocks=0;playSound(OwnerWilds.sound("wroughtnaut.undamaged"),.4F,2);return false;}
         boolean hit=super.hurtServer(l,source,amount);if(hit&&isAlive()){if(source.getEntity() instanceof LivingEntity e&&WildSolar.canHarm(this,e)){provoked=e.getUUID();setTarget(e);}begin(HURT);if(mask()==5&&teleportCooldown==0)tryTeleport(position().add(random.nextInt(13)-6,0,random.nextInt(13)-6));}return hit;

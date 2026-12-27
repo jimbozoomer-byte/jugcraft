@@ -1,0 +1,17 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:metallurgic_infusing",
+  "ingredient": "#c:dusts/obsidian",
+  "result": {
+    "count": 1,
+    "id": "jugcraft:refined_obsidian_dust"
+  },
+  "time": 200,
+  "infusion": "diamond",
+  "units": 10
+}

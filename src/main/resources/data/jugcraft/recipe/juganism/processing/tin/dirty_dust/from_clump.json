@@ -1,0 +1,19 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "tin"
+    }
+  ],
+  "type": "jugcraft:juganism_crushing",
+  "ingredient": "#c:clumps/tin",
+  "result": {
+    "count": 1,
+    "id": "jugcraft:dirty_tin_dust"
+  },
+  "time": 200
+}

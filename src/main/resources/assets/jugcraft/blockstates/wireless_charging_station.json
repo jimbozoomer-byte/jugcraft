@@ -1,0 +1,26 @@
+{
+  "variants": {
+    "part=0": {
+      "model": "minecraft:block/air"
+    },
+    "part=2": {
+      "model": "minecraft:block/air"
+    },
+    "part=1,facing=north": {
+      "model": "jugcraft:block/wireless_charging_station",
+      "y": 0
+    },
+    "part=1,facing=south": {
+      "model": "jugcraft:block/wireless_charging_station",
+      "y": 180
+    },
+    "part=1,facing=west": {
+      "model": "jugcraft:block/wireless_charging_station",
+      "y": 270
+    },
+    "part=1,facing=east": {
+      "model": "jugcraft:block/wireless_charging_station",
+      "y": 90
+    }
+  }
+}

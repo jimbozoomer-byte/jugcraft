@@ -1,0 +1,632 @@
+{
+  "credit": "MekaCannon turret part. Editable in Blockbench (Java Block/Item); pivots are applied in BlueprintBuilderRenderer.",
+  "textures": {
+    "plate": "jugcraft:block/juganism/builder/turret_plate",
+    "dark": "jugcraft:block/juganism/builder/turret_dark",
+    "particle": "jugcraft:block/juganism/builder/turret_plate"
+  },
+  "elements": [
+    {
+      "name": "bearing",
+      "from": [
+        4.5,
+        0,
+        4.5
+      ],
+      "to": [
+        11.5,
+        0.75,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#dark",
+          "uv": [
+            4.5,
+            15.25,
+            11.5,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#dark",
+          "uv": [
+            4.5,
+            15.25,
+            11.5,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#dark",
+          "uv": [
+            4.5,
+            15.25,
+            11.5,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#dark",
+          "uv": [
+            4.5,
+            15.25,
+            11.5,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#dark",
+          "uv": [
+            4.5,
+            4.5,
+            11.5,
+            11.5
+          ]
+        },
+        "down": {
+          "texture": "#dark",
+          "uv": [
+            4.5,
+            4.5,
+            11.5,
+            11.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "deck_x",
+      "from": [
+        4,
+        0.75,
+        5
+      ],
+      "to": [
+        12,
+        2,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#plate",
+          "uv": [
+            4,
+            14,
+            12,
+            15.25
+          ]
+        },
+        "east": {
+          "texture": "#plate",
+          "uv": [
+            5,
+            14,
+            11,
+            15.25
+          ]
+        },
+        "south": {
+          "texture": "#plate",
+          "uv": [
+            4,
+            14,
+            12,
+            15.25
+          ]
+        },
+        "west": {
+          "texture": "#plate",
+          "uv": [
+            5,
+            14,
+            11,
+            15.25
+          ]
+        },
+        "up": {
+          "texture": "#plate",
+          "uv": [
+            4,
+            5,
+            12,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#plate",
+          "uv": [
+            4,
+            5,
+            12,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "name": "deck_z",
+      "from": [
+        5,
+        0.75,
+        4
+      ],
+      "to": [
+        11,
+        2,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#plate",
+          "uv": [
+            5,
+            14,
+            11,
+            15.25
+          ]
+        },
+        "east": {
+          "texture": "#plate",
+          "uv": [
+            4,
+            14,
+            12,
+            15.25
+          ]
+        },
+        "south": {
+          "texture": "#plate",
+          "uv": [
+            5,
+            14,
+            11,
+            15.25
+          ]
+        },
+        "west": {
+          "texture": "#plate",
+          "uv": [
+            4,
+            14,
+            12,
+            15.25
+          ]
+        },
+        "up": {
+          "texture": "#plate",
+          "uv": [
+            5,
+            4,
+            11,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#plate",
+          "uv": [
+            5,
+            4,
+            11,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "name": "lug_west",
+      "from": [
+        3.75,
+        2,
+        5.5
+      ],
+      "to": [
+        5.5,
+        9,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#plate",
+          "uv": [
+            10.5,
+            7,
+            12.25,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#plate",
+          "uv": [
+            5.5,
+            7,
+            10.5,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#plate",
+          "uv": [
+            3.75,
+            7,
+            5.5,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#plate",
+          "uv": [
+            5.5,
+            7,
+            10.5,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#plate",
+          "uv": [
+            3.75,
+            5.5,
+            5.5,
+            10.5
+          ]
+        },
+        "down": {
+          "texture": "#plate",
+          "uv": [
+            3.75,
+            5.5,
+            5.5,
+            10.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "lug_east",
+      "from": [
+        10.5,
+        2,
+        5.5
+      ],
+      "to": [
+        12.25,
+        9,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#plate",
+          "uv": [
+            3.75,
+            7,
+            5.5,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#plate",
+          "uv": [
+            5.5,
+            7,
+            10.5,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#plate",
+          "uv": [
+            10.5,
+            7,
+            12.25,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#plate",
+          "uv": [
+            5.5,
+            7,
+            10.5,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#plate",
+          "uv": [
+            10.5,
+            5.5,
+            12.25,
+            10.5
+          ]
+        },
+        "down": {
+          "texture": "#plate",
+          "uv": [
+            10.5,
+            5.5,
+            12.25,
+            10.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "lug_cap_west",
+      "from": [
+        3.75,
+        9,
+        6
+      ],
+      "to": [
+        5.5,
+        9.5,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#dark",
+          "uv": [
+            10.5,
+            6.5,
+            12.25,
+            7
+          ]
+        },
+        "east": {
+          "texture": "#dark",
+          "uv": [
+            6,
+            6.5,
+            10,
+            7
+          ]
+        },
+        "south": {
+          "texture": "#dark",
+          "uv": [
+            3.75,
+            6.5,
+            5.5,
+            7
+          ]
+        },
+        "west": {
+          "texture": "#dark",
+          "uv": [
+            6,
+            6.5,
+            10,
+            7
+          ]
+        },
+        "up": {
+          "texture": "#dark",
+          "uv": [
+            3.75,
+            6,
+            5.5,
+            10
+          ]
+        },
+        "down": {
+          "texture": "#dark",
+          "uv": [
+            3.75,
+            6,
+            5.5,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "name": "lug_cap_east",
+      "from": [
+        10.5,
+        9,
+        6
+      ],
+      "to": [
+        12.25,
+        9.5,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#dark",
+          "uv": [
+            3.75,
+            6.5,
+            5.5,
+            7
+          ]
+        },
+        "east": {
+          "texture": "#dark",
+          "uv": [
+            6,
+            6.5,
+            10,
+            7
+          ]
+        },
+        "south": {
+          "texture": "#dark",
+          "uv": [
+            10.5,
+            6.5,
+            12.25,
+            7
+          ]
+        },
+        "west": {
+          "texture": "#dark",
+          "uv": [
+            6,
+            6.5,
+            10,
+            7
+          ]
+        },
+        "up": {
+          "texture": "#dark",
+          "uv": [
+            10.5,
+            6,
+            12.25,
+            10
+          ]
+        },
+        "down": {
+          "texture": "#dark",
+          "uv": [
+            10.5,
+            6,
+            12.25,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "name": "pin_west",
+      "from": [
+        3.25,
+        5,
+        7
+      ],
+      "to": [
+        3.75,
+        7,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#dark",
+          "uv": [
+            12.25,
+            9,
+            12.75,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#dark",
+          "uv": [
+            7,
+            9,
+            9,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#dark",
+          "uv": [
+            3.25,
+            9,
+            3.75,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#dark",
+          "uv": [
+            7,
+            9,
+            9,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#dark",
+          "uv": [
+            3.25,
+            7,
+            3.75,
+            9
+          ]
+        },
+        "down": {
+          "texture": "#dark",
+          "uv": [
+            3.25,
+            7,
+            3.75,
+            9
+          ]
+        }
+      }
+    },
+    {
+      "name": "pin_east",
+      "from": [
+        12.25,
+        5,
+        7
+      ],
+      "to": [
+        12.75,
+        7,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#dark",
+          "uv": [
+            3.25,
+            9,
+            3.75,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#dark",
+          "uv": [
+            7,
+            9,
+            9,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#dark",
+          "uv": [
+            12.25,
+            9,
+            12.75,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#dark",
+          "uv": [
+            7,
+            9,
+            9,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#dark",
+          "uv": [
+            12.25,
+            7,
+            12.75,
+            9
+          ]
+        },
+        "down": {
+          "texture": "#dark",
+          "uv": [
+            12.25,
+            7,
+            12.75,
+            9
+          ]
+        }
+      }
+    }
+  ],
+  "parent": "minecraft:block/block"
+}

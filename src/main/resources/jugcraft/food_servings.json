@@ -5050,5 +5050,17 @@
       8.75,
       11
     ]
+  },
+  {
+    "id": "jugcraft:dawn_drop",
+    "shape": "SERVING",
+    "bounds": [
+      2,
+      0,
+      2,
+      14,
+      10.5,
+      14
+    ]
   }
 ]

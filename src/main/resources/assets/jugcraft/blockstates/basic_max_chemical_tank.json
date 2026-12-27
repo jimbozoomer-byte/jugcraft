@@ -1,0 +1,26 @@
+{
+  "variants": {
+    "part=0": {
+      "model": "minecraft:block/air"
+    },
+    "part=2": {
+      "model": "minecraft:block/air"
+    },
+    "part=1,facing=north": {
+      "model": "jugcraft:block/basic_max_chemical_tank",
+      "y": 0
+    },
+    "part=1,facing=south": {
+      "model": "jugcraft:block/basic_max_chemical_tank",
+      "y": 180
+    },
+    "part=1,facing=east": {
+      "model": "jugcraft:block/basic_max_chemical_tank",
+      "y": 90
+    },
+    "part=1,facing=west": {
+      "model": "jugcraft:block/basic_max_chemical_tank",
+      "y": 270
+    }
+  }
+}

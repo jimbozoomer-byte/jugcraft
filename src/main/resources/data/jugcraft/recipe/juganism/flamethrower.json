@@ -1,0 +1,30 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "tin"
+    }
+  ],
+  "type": "jugcraft:workshop_gear",
+  "category": "equipment",
+  "key": {
+    "#": "#c:ingots/bronze",
+    "C": "#c:circuits/advanced",
+    "I": "#c:ingots/tin",
+    "S": "minecraft:flint_and_steel",
+    "T": "jugcraft:basic_chemical_tank"
+  },
+  "pattern": [
+    "III",
+    "ITS",
+    "#C#"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:flamethrower"
+  }
+}

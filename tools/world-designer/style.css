@@ -4,6 +4,7 @@
 
 .moon-settings [hidden] { display:none }
 .moon-settings select { display:block; width:100%; margin:5px 0 10px }
+.moon-settings .check { display:flex }
 #moon-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:4px; margin:12px 3px }
 #moon-grid span { text-align:center; padding:5px; background:#73d6d8; color:#102637; font-weight:700; border-radius:4px }
 #moon-grid [data-guild=M] { background:#f5cb78 }

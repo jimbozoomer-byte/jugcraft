@@ -109,6 +109,12 @@ public final class PetroFluids {
 	public static Gas REFINERY_GAS;
 	/** Salt dissolved in water, for the electrolytic cell. */
 	public static Entry BRINE;
+	public static Entry LITHIUM;
+	public static Entry LIQUID_ETHENE;
+    public static Gas DEUTERIUM;
+    public static Gas STEAM;
+    public static Entry HEAVY_WATER;
+    public static Entry NUTRITIONAL_PASTE;
 	/** Sodium hydroxide solution from brine electrolysis: the base for digesting bauxite. */
 	public static Entry LYE;
 	/** Gases from brine electrolysis: chlorine (at the anode) and hydrogen (at the cathode). */
@@ -208,6 +214,9 @@ public final class PetroFluids {
 	public static Gas VINYL_ACETATE;
 	/** Methane and chlorine (docs/features/silicone.md), reacted over silicon into silicone rubber. */
 	public static Gas METHYL_CHLORIDE;
+	public static Gas SODIUM;
+	public static Gas NUTRITIONAL_PASTE_VAPOR, NUTRIENT_SOLUTION_GAS, UNSTABLE_DIMENSIONAL_GAS, UU_MATTER;
+	public static Gas WATER_VAPOR, SULFURIC_ACID_VAPOR, BRINE_VAPOR;
 
 	public static Entry OXYGENATED_PROCESS_WATER;
 	public static Entry HYDROGEN_PEROXIDE;
@@ -306,11 +315,93 @@ public final class PetroFluids {
 		// Hydrazine methylated with methyl chloride (docs/features/cola-and-mmh.md).
 		MONOMETHYLHYDRAZINE = fluid("monomethylhydrazine", 8, 3, 1, 0xFF5A6A58, MapColor.COLOR_LIGHT_GRAY);
 		METHYL_CHLORIDE = gas("methyl_chloride", 0xFF9ABA98);
+		SODIUM = gas("sodium", 0xFFC6CCC8);
+		WATER_VAPOR = gas("water_vapor", 0xFFBDDDEE);
+		SULFURIC_ACID_VAPOR = gas("sulfuric_acid_vapor", 0xFFDACE6B);
+		BRINE_VAPOR = gas("brine_vapor", 0xFFCCDBAB);
+		gas("dirty_iron_slurry", 0xFF927663);
+		gas("clean_iron_slurry", 0xFFAF8E77);
+		gas("dirty_gold_slurry", 0xFFBEA059);
+		gas("clean_gold_slurry", 0xFFF2CD67);
+		gas("dirty_osmium_slurry", 0xFF316896);
+		gas("clean_osmium_slurry", 0xFF1E79C3);
+		gas("dirty_copper_slurry", 0xFF8E4925);
+		gas("clean_copper_slurry", 0xFFAA4B19);
+		gas("dirty_tin_slurry", 0xFFA59FA5);
+		gas("clean_tin_slurry", 0xFFCCCCD9);
+		gas("dirty_lead_slurry", 0xFF444245);
+		gas("clean_lead_slurry", 0xFF3A404A);
+		gas("infusion_bio", 0xFF70C77D);
+		gas("infusion_carbon", 0xFF545262);
+		gas("infusion_diamond", 0xFF57F3D4);
+		gas("infusion_fungi", 0xFFBC80BD);
+		gas("infusion_gold", 0xFFFDC03A);
+		gas("infusion_redstone", 0xFFD32D36);
+		gas("infusion_refined_obsidian", 0xFF8A61BA);
+		gas("infusion_tin", 0xFFB7DAEA);
 		// Append new fluids in the same order as tools/petro.py, preserving earlier registrations.
 		ANTIBIOTIC_BROTH = fluid("antibiotic_broth", 5, 4, 1, 0xFF366D7F, MapColor.WATER);
 		ORGANIC_PROCESS_STOCK = fluid("organic_process_stock", 5, 4, 1, 0xFF705231, MapColor.WOOD);
 		BEVERAGE_WASH = fluid("beverage_wash", 5, 4, 1, 0xFF805627, MapColor.WOOD);
 		REFINED_BEVERAGE_STOCK = fluid("refined_beverage_stock", 5, 4, 1, 0xFF9D7936, MapColor.SAND);
+		LITHIUM = fluid("lithium", 5, 4, 1, 0xFFD3DDE9, MapColor.SNOW);
+		gas("lithium_vapor", 0xFFDBE1ED);
+		LIQUID_ETHENE = fluid("liquid_ethene", 5, 4, 1, 0xFFAEE2DF, MapColor.COLOR_CYAN);
+		gas("pigment_black", 0xFF404040);
+		gas("pigment_blue", 0xFF366BD0);
+		gas("pigment_green", 0xFF59C15F);
+		gas("pigment_cyan", 0xFF00F3D0);
+		gas("pigment_dark_red", 0xFFC9071F);
+		gas("pigment_purple", 0xFFA460D9);
+		gas("pigment_orange", 0xFFFFA160);
+		gas("pigment_light_gray", 0xFFCFCFCF);
+		gas("pigment_gray", 0xFF7A7A7A);
+		gas("pigment_light_blue", 0xFF559EFF);
+		gas("pigment_lime", 0xFF75FF89);
+		gas("pigment_aqua", 0xFF30FFF9);
+		gas("pigment_red", 0xFFFF383C);
+		gas("pigment_magenta", 0xFFD55ECB);
+		gas("pigment_yellow", 0xFFFFDD4F);
+		gas("pigment_white", 0xFFFFFFFF);
+		gas("pigment_brown", 0xFFA17649);
+		gas("pigment_pink", 0xFFFFBCC4);
+        DEUTERIUM = gas("deuterium", 0xFF9EDAF6);
+        STEAM = gas("steam", 0xFFE1E8EC);
+        HEAVY_WATER = fluid("heavy_water", 5, 4, 1, 0xFF4D92BC, MapColor.COLOR_BLUE);
+        fluid("liquid_deuterium", 5, 4, 1, 0xFF9EDAF6, MapColor.COLOR_LIGHT_BLUE);
+        fluid("liquid_chlorine", 5, 4, 1, 0xFFBAD668, MapColor.COLOR_LIGHT_GREEN);
+        fluid("liquid_hydrogen_chloride", 5, 4, 1, 0xFFD4DCDA, MapColor.COLOR_LIGHT_GRAY);
+        fluid("liquid_sodium", 5, 4, 1, 0xFFC6CCC8, MapColor.COLOR_LIGHT_GRAY);
+        fluid("liquid_sulfur_dioxide", 5, 4, 1, 0xFFD8D4B6, MapColor.SAND);
+        fluid("liquid_sulfur_trioxide", 5, 4, 1, 0xFFE2DCBC, MapColor.SAND);
+        NUTRITIONAL_PASTE = fluid("nutritional_paste", 8, 3, 2, 0xFFE8AC6E, MapColor.SAND);
+        gas("dirty_uranium_slurry", 0xFF526243);
+        gas("clean_uranium_slurry", 0xFF8F9B50);
+        gas("uranium_oxide", 0xFF9A8647);
+        gas("hydrofluoric_acid", 0xFFB1D9DF);
+        gas("uranium_hexafluoride", 0xFFB6D68D);
+        gas("fissile_fuel", 0xFFFFC62A);
+        gas("nuclear_waste", 0xFF858B14);
+        gas("spent_nuclear_waste", 0xFF615A35);
+        gas("plutonium", 0xFF69ADB0);
+        gas("polonium", 0xFF38CE7B);
+        gas("antimatter", 0xFFCC6BF8);
+        gas("tritium", 0xFFF2746E);
+        gas("fusion_fuel", 0xFF9184F0);
+        fluid("liquid_tritium", 5, 4, 1, 0xFFF2746E, MapColor.COLOR_RED);
+        fluid("liquid_fusion_fuel", 5, 4, 1, 0xFF9184F0, MapColor.COLOR_PURPLE);
+        gas("superheated_sodium", 0xFFFFA144);
+        NUTRITIONAL_PASTE_VAPOR = gas("nutritional_paste_vapor", 0xFFBE9157);
+        NUTRIENT_SOLUTION_GAS = gas("nutrient_solution_gas", 0xFF96D34C);
+        UNSTABLE_DIMENSIONAL_GAS = gas("unstable_dimensional_gas", 0xFF9D6CDF);
+        UU_MATTER = gas("uu_matter_gas", 0xFFE54FA2);
+        gas("dirty_silver_slurry", 0xFF7C7A8C);
+        gas("clean_silver_slurry", 0xFFCFDEF5);
+        fluid("liquid_steam", 5, 4, 1, 0xFFE1E8EC, MapColor.COLOR_LIGHT_GRAY);
+        fluid("liquid_superheated_sodium", 5, 4, 1, 0xFFFFA144, MapColor.COLOR_ORANGE);
+        fluid("liquid_hydrofluoric_acid", 5, 4, 1, 0xFFB1D9DF, MapColor.COLOR_LIGHT_BLUE);
+        fluid("liquid_uranium_oxide", 5, 4, 1, 0xFF9A8647, MapColor.SAND);
+        fluid("liquid_uranium_hexafluoride", 5, 4, 1, 0xFFB6D68D, MapColor.COLOR_LIGHT_GREEN);
 
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(output -> {
 			for (Entry entry : FLUIDS.values()) {

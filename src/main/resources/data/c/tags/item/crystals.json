@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "#c:crystals/osmium",
+    "#c:crystals/iron",
+    "#c:crystals/gold",
+    "#c:crystals/copper",
+    "#c:crystals/tin",
+    "#c:crystals/lead",
+    "#c:crystals/uranium",
+    "#c:crystals/silver"
+  ]
+}

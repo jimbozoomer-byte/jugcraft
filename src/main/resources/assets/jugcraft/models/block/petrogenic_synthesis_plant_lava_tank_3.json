@@ -1,0 +1,172 @@
+{
+  "credit": "Mekanism: Engineering, Petrogenic Synthesis Plant (design V8): the lava tower's fluid, a static part joined when baked (ClientSetup, PlantBakedModel)",
+  "ambientocclusion": false,
+  "textures": {
+    "fluid": "minecraft:block/lava_still",
+    "particle": "jugcraft:block/juganism/petrogenic/casing"
+  },
+  "elements": [
+    {
+      "name": "lava_lo",
+      "from": [
+        3.1,
+        -6.0,
+        1.1000000000000014
+      ],
+      "to": [
+        12.9,
+        10.0,
+        10.899999999999999
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0.0,
+            9.8,
+            16
+          ],
+          "texture": "#fluid",
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          }
+        },
+        "south": {
+          "uv": [
+            0,
+            0.0,
+            9.8,
+            16
+          ],
+          "texture": "#fluid",
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          }
+        },
+        "east": {
+          "uv": [
+            0,
+            0.0,
+            9.8,
+            16
+          ],
+          "texture": "#fluid",
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          }
+        },
+        "west": {
+          "uv": [
+            0,
+            0.0,
+            9.8,
+            16
+          ],
+          "texture": "#fluid",
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          }
+        },
+        "down": {
+          "texture": "#fluid",
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          },
+          "uv": [
+            0.0,
+            3.1,
+            9.8,
+            12.9
+          ]
+        }
+      },
+      "light_emission": 13
+    },
+    {
+      "name": "lava_hi",
+      "from": [
+        3.1,
+        10.0,
+        1.1000000000000014
+      ],
+      "to": [
+        12.9,
+        13.5,
+        10.899999999999999
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            6.0,
+            9.8,
+            16
+          ],
+          "texture": "#fluid",
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          }
+        },
+        "south": {
+          "uv": [
+            0,
+            6.0,
+            9.8,
+            16
+          ],
+          "texture": "#fluid",
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          }
+        },
+        "east": {
+          "uv": [
+            0,
+            6.0,
+            9.8,
+            16
+          ],
+          "texture": "#fluid",
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          }
+        },
+        "west": {
+          "uv": [
+            0,
+            6.0,
+            9.8,
+            16
+          ],
+          "texture": "#fluid",
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          }
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            9.8,
+            9.8
+          ],
+          "texture": "#fluid",
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          }
+        }
+      },
+      "light_emission": 13
+    }
+  ]
+}

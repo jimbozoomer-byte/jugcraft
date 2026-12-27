@@ -157,6 +157,7 @@ GASES = {
 from starter_chemistry import GASES as STARTER_GASES, ITEMS as STARTER_ITEMS
 GASES.update({k: v for k, v in STARTER_GASES.items() if k not in GASES})
 
+
 # Plain items (chemistry/PetroItems.java): display name.
 ITEMS = {
     # Bauxite (alumina) and sand (silica) with a little nickel: used up, one per bucket of heavy fuel oil cracked.
@@ -764,10 +765,174 @@ FLUID_RECIPES['chemical_reactor'].extend(precision_pharmacy.REACTOR_RECIPES)
 import psychedelic_pharmacy
 FLUID_RECIPES['chemical_reactor'].extend(psychedelic_pharmacy.REACTOR_RECIPES)
 # Methyl chloride (docs/features/silicone.md): methane and chlorine in the Chemical Reactor, made into silicone rubber.
-# Last, so the swirls drawn by index for the gases before it keep their seeds.
+# Keep new gases at the end to preserve the seeds used for older gas textures.
 GASES["methyl_chloride"] = {"display": "Methyl Chloride", "feature": "machines",
                             "colors": [(120, 150, 120), (154, 186, 152), (186, 212, 182), (220, 238, 214)]}
+
+# CORE brine separation. Keep the registration after the legacy gases.
+GASES["sodium"] = {"display": "Sodium", "feature": "salt",
+                   "colors": [(104, 108, 113), (149, 156, 159), (198, 204, 200), (236, 239, 224)]}
+
+# Separate gaseous forms for CORE's reversible rotary recipes.
+GASES["water_vapor"] = {"display": "Water Vapor", "feature": "machines",
+                        "colors": [(92, 128, 160), (134, 173, 191), (189, 221, 238), (242, 254, 255)]}
+GASES["sulfuric_acid_vapor"] = {"display": "Sulfuric Acid Vapor", "feature": "machines",
+                                "colors": [(112, 91, 38), (171, 153, 66), (218, 206, 107), (244, 239, 163)]}
+GASES["brine_vapor"] = {"display": "Brine Vapor", "feature": "salt",
+                        "colors": [(114, 127, 118), (154, 168, 136), (204, 219, 171), (239, 247, 218)]}
+
+# The CORE primary-resource colors distinguish the clean and sediment-rich stages.
+GASES["dirty_iron_slurry"] = {"display": "Dirty Iron Slurry", "feature": "machines",
+                                  "colors": [(97, 78, 66), (127, 103, 86), (146, 118, 99), (179, 160, 147)]}
+GASES["clean_iron_slurry"] = {"display": "Clean Iron Slurry", "feature": "machines",
+                                  "colors": [(116, 94, 79), (153, 124, 104), (175, 142, 119), (198, 176, 161)]}
+GASES["dirty_gold_slurry"] = {"display": "Dirty Gold Slurry", "feature": "machines",
+                                  "colors": [(126, 106, 59), (166, 140, 77), (190, 160, 89), (208, 188, 141)]}
+GASES["clean_gold_slurry"] = {"display": "Clean Gold Slurry", "feature": "machines",
+                                  "colors": [(161, 136, 68), (211, 179, 90), (242, 205, 103), (243, 218, 150)]}
+GASES["dirty_osmium_slurry"] = {"display": "Dirty Osmium Slurry", "feature": "machines",
+                                  "colors": [(32, 69, 100), (42, 91, 131), (49, 104, 150), (114, 151, 181)]}
+GASES["clean_osmium_slurry"] = {"display": "Clean Osmium Slurry", "feature": "machines",
+                                  "colors": [(20, 80, 130), (26, 105, 170), (30, 121, 195), (101, 162, 211)]}
+GASES["dirty_copper_slurry"] = {"display": "Dirty Copper Slurry", "feature": "machines",
+                                  "colors": [(94, 48, 24), (124, 63, 32), (142, 73, 37), (176, 130, 106)]}
+GASES["clean_copper_slurry"] = {"display": "Clean Copper Slurry", "feature": "machines",
+                                  "colors": [(113, 50, 16), (148, 65, 21), (170, 75, 25), (195, 131, 98)]}
+GASES["dirty_tin_slurry"] = {"display": "Dirty Tin Slurry", "feature": "tin",
+                                  "colors": [(110, 106, 110), (144, 139, 144), (165, 159, 165), (191, 187, 191)]}
+GASES["clean_tin_slurry"] = {"display": "Clean Tin Slurry", "feature": "tin",
+                                  "colors": [(136, 136, 144), (178, 178, 189), (204, 204, 217), (217, 217, 226)]}
+GASES["dirty_lead_slurry"] = {"display": "Dirty Lead Slurry", "feature": "lead",
+                                  "colors": [(45, 44, 46), (59, 57, 60), (68, 66, 69), (127, 125, 127)]}
+GASES["clean_lead_slurry"] = {"display": "Clean Lead Slurry", "feature": "lead",
+                                  "colors": [(38, 42, 49), (50, 56, 64), (58, 64, 74), (120, 124, 131)]}
+GASES["infusion_bio"] = {"display": "Bio Infusion", "feature": "machines",
+                                "colors": [(69, 123, 78), (92, 163, 102), (112, 199, 125), (156, 216, 165)]}
+GASES["infusion_carbon"] = {"display": "Carbon Infusion", "feature": "machines",
+                                "colors": [(52, 51, 61), (69, 67, 80), (84, 82, 98), (137, 136, 147)]}
+GASES["infusion_diamond"] = {"display": "Diamond Infusion", "feature": "machines",
+                                "colors": [(54, 151, 131), (71, 199, 174), (87, 243, 212), (139, 247, 225)]}
+GASES["infusion_fungi"] = {"display": "Fungi Infusion", "feature": "machines",
+                                "colors": [(117, 79, 117), (154, 105, 155), (188, 128, 189), (209, 167, 209)]}
+GASES["infusion_gold"] = {"display": "Gold Infusion", "feature": "machines",
+                                "colors": [(157, 119, 36), (207, 157, 48), (253, 192, 58), (254, 212, 119)]}
+GASES["infusion_redstone"] = {"display": "Redstone Infusion", "feature": "machines",
+                                "colors": [(131, 28, 33), (173, 37, 44), (211, 45, 54), (225, 110, 116)]}
+GASES["infusion_refined_obsidian"] = {"display": "Refined Obsidian Infusion", "feature": "machines",
+                                "colors": [(86, 60, 115), (113, 80, 153), (138, 97, 186), (174, 146, 207)]}
+GASES["infusion_tin"] = {"display": "Tin Infusion", "feature": "tin",
+                                "colors": [(113, 135, 145), (150, 179, 192), (183, 218, 234), (205, 229, 241)]}
 
 # Found plastic (docs/features/found-plastic.md): chest loot broken down by hand into plastic pellets.
 import found_plastic
 ITEMS.update(found_plastic.ITEMS)
+
+# The two stages of brine evaporation feed the Rotary Condensentrator.
+FLUIDS["lithium"] = {"display": "Liquid Lithium", "feature": "lithium",
+                     "colors": [(113, 134, 161), (155, 173, 187), (211, 221, 233), (244, 251, 255)],
+                     "tick_delay": 5, "slope": 4, "drop_off": 1}
+GASES["lithium_vapor"] = {"display": "Lithium Vapor", "feature": "lithium",
+                          "colors": [(94, 112, 147), (157, 170, 198), (219, 225, 237), (250, 255, 255)]}
+# Ethene gas already has an entry in the refinery under its other name, Ethylene.
+FLUIDS["liquid_ethene"] = {"display": "Liquid Ethene", "feature": "machines",
+                            "colors": [(79, 140, 148), (121, 175, 179), (174, 226, 223), (227, 253, 244)],
+                            "tick_delay": 5, "slope": 4, "drop_off": 1}
+
+# CORE EnumColor swatches. Pigments travel through the same chemical tanks and tubes as infusion media.
+PIGMENTS = {
+    "black": (64, 64, 64),
+    "blue": (54, 107, 208),
+    "green": (89, 193, 95),
+    "cyan": (0, 243, 208),
+    "dark_red": (201, 7, 31),
+    "purple": (164, 96, 217),
+    "orange": (255, 161, 96),
+    "light_gray": (207, 207, 207),
+    "gray": (122, 122, 122),
+    "light_blue": (85, 158, 255),
+    "lime": (117, 255, 137),
+    "aqua": (48, 255, 249),
+    "red": (255, 56, 60),
+    "magenta": (213, 94, 203),
+    "yellow": (255, 221, 79),
+    "white": (255, 255, 255),
+    "brown": (161, 118, 73),
+    "pink": (255, 188, 196),
+}
+for name, rgb in PIGMENTS.items():
+    GASES["pigment_" + name] = {
+        "display": name.replace("_", " ").title() + " Pigment", "feature": "machines",
+        "colors": [tuple(min(255, round(c * shade)) for c in rgb) for shade in (0.5, 0.8, 1.0)]
+                  + [tuple((2 * c + 255) // 3 for c in rgb)],
+    }
+
+# The pump's Filter Upgrade and the rotary machine share the native liquid and gas registries.
+GASES["deuterium"] = {"display": "Deuterium", "feature": "tin",
+                      "colors": [(66, 101, 132), (115, 171, 203), (158, 218, 246), (235, 251, 255)]}
+FLUIDS["heavy_water"] = {"display": "Heavy Water", "feature": "tin",
+                         "colors": [(23, 46, 101), (35, 87, 146), (77, 146, 188), (124, 195, 213)],
+                         "tick_delay": 5, "slope": 4, "drop_off": 1}
+for gas in ("deuterium", "chlorine", "hydrogen_chloride", "sodium", "sulfur_dioxide", "sulfur_trioxide"):
+    spec = GASES[gas]
+    FLUIDS["liquid_" + gas] = {
+        "display": "Liquid " + spec["display"], "feature": spec["feature"],
+        "colors": spec["colors"], "tick_delay": 5, "slope": 4, "drop_off": 1,
+    }
+
+FLUIDS["nutritional_paste"] = {"display": "Nutritional Paste", "feature": "machines",
+                              "colors": [(135, 70, 37), (198, 118, 63), (232, 172, 110), (255, 220, 154)],
+                              "tick_delay": 8, "slope": 3, "drop_off": 2}
+
+# Thermal steam carries heat. Rotary water vapor remains a distinct chemical feed.
+GASES["steam"] = {"display": "Steam", "feature": "machines",
+                  "colors": [(95, 112, 134), (158, 180, 196), (225, 232, 236), (248, 251, 255)]}
+GASES["dirty_uranium_slurry"] = {"display": "Dirty Uranium Slurry", "feature": "uranium",
+        "colors": [(40, 54, 46), (56, 73, 53), (82, 98, 67), (112, 128, 70)]}
+GASES["clean_uranium_slurry"] = {"display": "Clean Uranium Slurry", "feature": "uranium",
+        "colors": [(56, 72, 44), (87, 105, 56), (143, 155, 80), (198, 211, 121)]}
+GASES["uranium_oxide"] = {"display": "Uranium Oxide", "feature": "uranium",
+        "colors": [(68, 61, 40), (115, 100, 56), (154, 134, 71), (191, 175, 118)]}
+GASES["hydrofluoric_acid"] = {"display": "Hydrofluoric Acid", "feature": "fluorite",
+        "colors": [(104, 131, 145), (138, 179, 190), (177, 217, 223), (217, 243, 248)]}
+GASES["uranium_hexafluoride"] = {"display": "Uranium Hexafluoride", "feature": "uranium",
+        "colors": [(89, 119, 65), (140, 170, 112), (182, 214, 141), (214, 234, 173)]}
+GASES["fissile_fuel"] = {"display": "Fissile Fuel", "feature": "uranium",
+        "colors": [(101, 74, 13), (182, 128, 20), (255, 198, 42), (252, 232, 136)]}
+GASES["nuclear_waste"] = {"display": "Nuclear Waste", "feature": "uranium",
+        "colors": [(40, 48, 12), (85, 96, 15), (133, 139, 20), (179, 186, 80)]}
+GASES["spent_nuclear_waste"] = {"display": "Spent Nuclear Waste", "feature": "uranium",
+        "colors": [(40, 38, 24), (64, 61, 39), (97, 90, 53), (137, 118, 65)]}
+GASES["plutonium"] = {"display": "Plutonium", "feature": "uranium",
+        "colors": [(41, 73, 84), (56, 120, 128), (105, 173, 176), (145, 211, 206)]}
+GASES["polonium"] = {"display": "Polonium", "feature": "uranium",
+        "colors": [(20, 74, 59), (32, 126, 86), (56, 206, 123), (163, 246, 172)]}
+GASES["antimatter"] = {"display": "Antimatter", "feature": "uranium",
+        "colors": [(57, 26, 98), (119, 50, 179), (204, 107, 248), (244, 204, 255)]}
+GASES["tritium"] = {"display": "Tritium", "feature": "lithium",
+        "colors": [(89, 44, 59), (181, 72, 87), (242, 116, 110), (255, 198, 169)]}
+GASES["fusion_fuel"] = {"display": "D-T Fuel", "feature": "lithium",
+        "colors": [(55, 43, 100), (81, 77, 161), (145, 132, 240), (233, 230, 255)]}
+GASES["superheated_sodium"] = {"display": "Superheated Sodium", "feature": "salt",
+        "colors": [(114, 50, 26), (176, 94, 43), (255, 161, 68), (255, 239, 156)]}
+for gas in ("tritium", "fusion_fuel", "steam", "superheated_sodium", "hydrofluoric_acid",
+            "uranium_oxide", "uranium_hexafluoride"):
+    spec = GASES[gas]
+    FLUIDS["liquid_" + gas] = {
+        "display": "Liquid " + spec["display"], "feature": spec["feature"],
+        "colors": spec["colors"], "tick_delay": 5, "slope": 4, "drop_off": 1,
+    }
+FLUIDS["liquid_steam"]["display"] = "Condensed Steam"
+
+# MM gases are separate from the Liquifier output and the existing liquid fertilizer.
+GASES["nutritional_paste_vapor"] = {"display": "Nutritional Paste Vapor", "feature": "machines",
+        "colors": [(101, 62, 34), (158, 107, 65), (190, 145, 87), (244, 204, 147)]}
+GASES["nutrient_solution_gas"] = {"display": "Nutrient Solution (Gas)", "feature": "machines",
+        "colors": [(46, 90, 40), (93, 150, 58), (150, 211, 76), (219, 243, 150)]}
+GASES["unstable_dimensional_gas"] = {"display": "Unstable Dimensional Gas", "feature": "machines",
+        "colors": [(48, 30, 85), (87, 61, 154), (157, 108, 223), (215, 192, 255)]}
+GASES["uu_matter_gas"] = {"display": "UU-Matter (Gas)", "feature": "machines",
+        "colors": [(99, 25, 76), (167, 38, 121), (229, 79, 162), (255, 207, 239)]}
+GASES["dirty_silver_slurry"] = {"display": "Dirty Silver Slurry", "feature": "silver",
+        "colors": [(68, 66, 81), (91, 88, 104), (124, 122, 140), (151, 148, 162)]}
+GASES["clean_silver_slurry"] = {"display": "Clean Silver Slurry", "feature": "silver",
+        "colors": [(120, 139, 167), (164, 185, 210), (207, 222, 245), (236, 247, 255)]}

@@ -1,0 +1,24 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "jugcraft:infused_alloy",
+    "I": "minecraft:iron_ingot",
+    "P": "jugcraft:solar_generator"
+  },
+  "pattern": [
+    "PAP",
+    "PAP",
+    "III"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:advanced_solar_generator"
+  }
+}

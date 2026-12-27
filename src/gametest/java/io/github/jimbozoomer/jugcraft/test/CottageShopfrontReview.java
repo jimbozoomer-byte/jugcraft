@@ -12,6 +12,7 @@ import net.minecraft.world.level.levelgen.presets.WorldPresets;
 /** A two-story shopfront tests the cottage set at building scale in the Minecraft renderer. */
 public final class CottageShopfrontReview implements FabricClientGameTest {
     @Override public void runTest(ClientGameTestContext context) {
+        boolean hidden = context.computeOnClient(mc -> mc.gui.hud.isHidden());
         try (var world = context.worldBuilder().adjustSettings(cfg -> {
             for (var preset : cfg.getNormalPresetList()) if (preset.preset().is(WorldPresets.FLAT)) cfg.setWorldType(preset);
             cfg.setGenerateStructures(false);
@@ -37,6 +38,10 @@ public final class CottageShopfrontReview implements FabricClientGameTest {
             scene.photo(context, "cottage_shopfront", -4.5, 6.4, -11.5, 5, 6.4, 1.5);
             scene.photo(context, "cottage_porch", 9.8, 2.15, -10.7, 4.4, 2.6, -.8);
             System.out.println("COTTAGE_SHOP_PASS all fifteen pieces placed in a two-story shopfront");
+        } finally {
+            context.runOnClient(mc -> {
+                if (mc.gui.hud.isHidden() != hidden) mc.gui.hud.toggle();
+            });
         }
     }
 

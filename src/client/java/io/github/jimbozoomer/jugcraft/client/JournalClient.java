@@ -16,9 +16,8 @@ import net.minecraft.client.Minecraft;
 
 /**
  * The Concordance Journal on the client (roadmap step 26): the key that opens it (J, remappable in Controls), the last
- * journal the server sent and who is showing it. With GuiLib installed (and the simple journal not chosen) the journal
- * opens as a GuiLib workspace ({@link JournalWorkspace}); otherwise as {@link JournalScreen}. Both only show what the
- * server sent; asking again is all either can do.
+ * journal the server sent and who is showing it. J opens the live tree. Shift+J keeps the direct
+ * reading shortcut, respecting the player's plain journal / optional GuiLib preference.
  */
 public final class JournalClient {
 	private static final List<Runnable> LISTENERS = new CopyOnWriteArrayList<>();
@@ -31,8 +30,10 @@ public final class JournalClient {
 
 	static void register() {
 		ClientPlayNetworking.registerGlobalReceiver(JournalPayload.TYPE, (payload, context) -> {
-			sections = payload.sections();
+			boolean changed = !received || !sections.equals(payload.sections());
+			if (changed) sections = payload.sections();
 			received = true;
+			if (changed && context.client().gui.screen() instanceof GuideAtlas atlas) atlas.reloadTrees();
 			LISTENERS.forEach(Runnable::run);
 		});
 		// A journal belongs to the world it came from.
@@ -44,7 +45,8 @@ public final class JournalClient {
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			while (open.consumeClick()) {
 				if (client.gui.screen() == null && client.player != null) {
-					open(client);
+					if (client.hasShiftDown()) openReport(client);
+					else open(client);
 				}
 			}
 		});
@@ -57,6 +59,11 @@ public final class JournalClient {
 
 	/** Opens the journal (and asks the server for it again). */
 	public static void open(Minecraft client) {
+		if (client.gui.screen() instanceof GuideAtlas atlas) atlas.open("concordance_journal", "");
+		else GuideAtlas.show(client.gui.screen(), "concordance_journal");
+	}
+
+	private static void openReport(Minecraft client) {
 		request();
 		if (!ConcordanceClientOptions.simpleJournal() && FabricLoader.getInstance().isModLoaded("guilib")) {
 			JournalWorkspace.open();

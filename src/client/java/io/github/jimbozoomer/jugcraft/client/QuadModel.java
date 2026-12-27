@@ -95,10 +95,15 @@ public final class QuadModel {
 	 * "nocull" are not used.
 	 */
 	public void submitAs(PoseStack pose, SubmitNodeCollector collector, int order, int light, Function<Identifier, RenderType> type) {
+		submitAs(pose, collector, order, light, type, 0xFFFFFFFF);
+	}
+
+	public void submitAs(PoseStack pose, SubmitNodeCollector collector, int order, int light,
+			Function<Identifier, RenderType> type, int color) {
 		for (Map.Entry<RenderType, List<Quad>> entry : quads.entrySet()) {
 			List<Quad> list = entry.getValue();
 			collector.order(order).submitCustomGeometry(pose, type.apply(textures.get(entry.getKey())),
-					(matrix, buffer) -> emit(matrix, buffer, list, light, 0xFFFFFFFF));
+					(matrix, buffer) -> emit(matrix, buffer, list, light, color));
 		}
 	}
 

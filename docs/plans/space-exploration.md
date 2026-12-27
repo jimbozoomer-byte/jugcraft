@@ -2,7 +2,7 @@
 
 [Master TODO](../TODO.md) · December 10, 2026 · Local first expedition and longer-term plans
 
-The [Wayfarer guide](../features/spaceflight.md) covers flight between home, orbit, the Moon and Mars. Visit [the lunar districts](../features/lunaryan-districts.md) and [the Martian canal cities](../features/mars.md). The three interplanetary visitor factions remain planned.
+The [Wayfarer guide](../features/spaceflight.md) covers flight between home, orbit, the Moon and Mars. Visit [the lunar districts](../features/lunaryan-districts.md) and [the Martian canal cities](../features/mars.md). Meet the first three visiting factions above Bellmarket aboard [Seven Sails](../features/pleiadians.md) and at [the public pier](../features/lunar-convoy.md).
 
 A first expedition should leave a launch tower visible from town, put friends together in a cabin with the Overworld shrinking below the windows, and end with a discovery. On the Moon, a perfectly ordinary crater rings like a bell. Follow the echo and an entire inhabited city unfolds beneath the dust.
 
@@ -80,7 +80,7 @@ Centuries ago the Lunaryans heard a second heartbeat inside the Moon. Their obel
 | **Bellmarket**, a friendly city | The Open Chime guild runs an underground canal market. Deliver a cracked bell to a tuner, trade with map sellers, rent a breathable berth and ride a public lift. | City charts, chime doors, crescent lamps, a little bell moth companion and obelisk music blocks. |
 | **Milkglass Terraces**, a friendly agricultural city | Herd soft, six-legged moon calves, tour luminous dairies and enter a cheese fair. Farmers exchange cultures and decorate their balconies with aging wheels. | Renewable livestock and crops, cheese molds, dairy tiles, recipes and a tiny calf plush. |
 | **The Closed Gate**, a hostile quarantine city | Pale Wardens patrol empty squares and fortified galleries. Find three old inspection seals, escort stranded archivists through service passages or challenge the Gatekeeper beneath the customs hall. | Warden regalia, heavy vault doors, suit reserve upgrade and a quarantine ledger pointing to Mars. |
-| **The Inverted Choir**, a dungeon city | The Choir hangs a second city upside down over a crater shaft. Traverse inverted towers and silence the false obelisks. The Bell Below, a huge masked conductor, changes gravity in marked parts of the arena. | Reversible gravity furniture for display rooms, a conductor's mantle, playable tuning stones and a model of the inverted skyline. |
+| **[The Inverted Choir](../features/lunaryan-districts.md#the-inverted-choir)**, a dungeon district | Follow a new Closed Gate's northern path under the suspended city. Salvage the belfry or opt into the Bell Below encounter and dodge its gravity rings. | Playable Undertone Stones and the Inverted Skyline. The mantle and reversible furniture remain proposals. |
 
 - [x] **[Lunar fieldwork](../features/lunar-fieldwork.md).** Photograph the Earthrise observatory, stranded Groundfall cabin and glass tube nursery. Share contact prints. Bring a brood home and raise glass moths beside native leaves. Older terrain can be bare, so the book carries eight sets of bearings.
 - [x] **The ranch porch.** Drain Cloud Cheese in the shade of the west pen and serve it with pears and honey. Look for the painted calf. Follow the pale treads at Closed Gate.
@@ -119,7 +119,7 @@ Use old space serials, hidden bases and optical illusions as fictional mysteries
 - [x] **[The pyramids](../features/river-ports.md).** Fresh cities use one of three regional skylines. Each has a public route beneath it. The eastern grower buys salt harvested in the baths. Silk from wrecked ferries keeps a market shaded. A buried theatre still plays for a crowd. The original tidal archive and older towns keep their quests.
 ## Visitors from other stars
 
-Add three recurring civilizations inspired by UFO folklore. The requested appearances and allegiances are the starting point. The names of places, characters, powers and quest below are proposals. Keep the Lunaryans in charge of their own history. The Martian reply and lost ocean still have their existing explanations.
+The first local encounters introduce three civilizations inspired by UFO folklore. The wider settlements, visits to player stations and recurring relationships below are proposals. Keep the Lunaryans in charge of their own history. The Martian reply and lost ocean still have their existing explanations.
 
 Give players a way to recognize a visitor through a station window before anyone speaks. A Pleiadian ship unfolds seven bright sails and offers a berth. A Reptilian vessel casts a long triangular shadow and demands a toll. A Grey disc is already there when the player turns around.
 
@@ -128,7 +128,8 @@ Give players a way to recognize a visitor through a station window before anyone
 **Friendly.** Draw on stories of Nordic visitors from the Seven Sisters, telepathic contact and peaceful journeys aboard luminous ships. Their first act should be helping somebody. They offer directions and emergency aid even to strangers.
 
 - [ ] **Model the visitors.** Tall, fair-skinned humanoids around 2.4 blocks high, with pale gold to platinum blond hair, light eyes and expressive faces. Give individuals different ages, braids, swept hair and profiles. Use ivory flight clothing, blue mantles, fine gold seams and a seven-star clasp. Animate an open-handed greeting. Show telepathy as readable dialogue with an optional soft chord.
-- [ ] **Meet the relief crew.** At a damaged lunar waystation, pilot Eira is ferrying survivors, a medic is tending a moon calf and a gardener has turned the luggage bay into a nursery. Help patch an air leak, carry supplies or fly a stranded family to Bellmarket. Later, those same people recognize the player at their destination.
+- [x] **Meet the relief crew.** Aboard [Seven Sails](../features/pleiadians.md), patch the hatch, feed a rescued Moon calf and take home a rooted Pendant Orchard. Pilot Eira rewards the three jobs with a nightlight. The medic offers emergency care on arrival.
+- [ ] **Ferry a family.** Carry supplies or fly a stranded family to Bellmarket. Later, those same people recognize the player at their destination.
 - [ ] **Visit the garden ship.** Dock under a glass lake with fish swimming above the arrival hall. Explore an infirmary, seed exchange, sunlit homes and an observatory looking toward the Pleiades. Eventually follow the fleet to terraced settlements around Alcyone. Let farmers earn passage by supplying lunar cultures and restoring rare plants.
 - [ ] **Invite a guest.** Earn a station call lamp. With permission to dock, a traveling medic or seed merchant visits a breathable guest room and takes local orders. Give the merchant a schedule on the dock board and a public port alternative.
 - [ ] **Bring home** a powered recovery bed that consumes supplies, seeds for luminous hanging orchards, a seven-star cloak and a building set of pearl arches, gold inlay, blue glass, floating reading lamps, woven couches and star ceilings.
@@ -156,7 +157,9 @@ Give players a way to recognize a visitor through a station window before anyone
 
 ### First contact
 
-**The Ship That Came Home Twice** is the suggested first playable story. Start at a public lunar dock or receive the same distress call at a player station. No home station, prior faction standing or specific planet visit order is required once lunar travel is available.
+**Playable locally.** In [The Ship That Came Home Twice](../features/lunar-convoy.md), crouch and use the deck star aboard Seven Sails with both hands empty. The public pier is open even before the relief jobs. Read the invoice, speak to the Grey or inspect the blue shuttle's breakfast table. Pay four Moon Curds or volunteer to fight the Draco Jailer, then release Kit and Roan and decide who keeps the recording.
+
+The longer story treatment below includes proposed scenes and interactions. The local route needs no signal puzzle, station or faction standing.
 
 1. **Two arrivals.** A battered lunar dairy shuttle limps into port with a Pleiadian escort and one rescued cheesemaker. A second, spotless version with the same registration appears outside the window. Through its glass the entire crew is sitting down to breakfast, including the survivor standing beside you.
 2. **The wrong breakfast.** Speak to the survivor. The crew always cut the prize wheel before departure. On the second ship the wheel is whole, the same cup falls every minute and nobody answers the radio. Answer three flashes to board. A Grey lets you pause and rotate the scene. Find a Reptilian freight seal reflected in the cup, also visible on the manifest when the scene pauses.
@@ -165,7 +168,8 @@ Give players a way to recognize a visitor through a station window before anyone
 
 ### Implementation order and checks
 
-- [ ] **Start small.** Build one public berth, the shuttle in two visual states, a Grey viewing room and one prison barge. Model a Pleiadian pilot, a Reptilian jailer, a Grey observer and the Lunaryan survivor. Finish the rescue, a repeatable trade, a placeable breakfast projection and a personal passport stamp before generating capital cities.
+- [x] **Open the public berth.** Both shuttles, the Draco barge, Marn, the Grey observer and the optional jailer encounter are in the local build. Each visitor can rescue the crew, choose a recipient, take home a three-scene Breakfast Projection and trade more curds with Marn.
+- [ ] **Extend the berth.** Add a dedicated Grey viewing room and a personal passport stamp before generating capital cities.
 - [ ] **Give each relationship its own rules.** Pleiadians remember people helped and invite trusted guests. Reptilians remain enemies, with deeper strongholds revealed by recovered records. Greys remember observations exchanged and reveal symbols. Show discoveries and the next available lead in the Encyclopedia. Keep choices personal and let friends participate even at different stages.
 - [ ] **Extend into player stations.** Add a powered contact console with hail, invite, decline and quiet settings. Respect berth permissions, seals, air reserves and dock availability. Stage outside sightings only near interested players. Visits expire cleanly. Never force boarding, interrupt life support or strand a returning player.
 - [ ] **Make repeat trips worthwhile.** Rotate relief orders, prisoner origins and archive exhibits. Add matching stairs, slabs, trims, furniture, recipes and tablet prices for ordinary building pieces. Protect personal records and unique trophies. Give cosmetic titles such as *Friend of the Seven*, *Chainbreaker* and *Witness*.
@@ -178,6 +182,7 @@ Give every destination an inhabited place to return to, a distinctly dangerous e
 ### Asteroid belt
 
 - [x] **[Drift Harbor](../features/asteroid-belt.md).** Land on the quay of a hollow asteroid, tend ice-fed roots and mineral grazers, trade with the crab salvager and salvage a shared wreck. Pilot the short hop to the ice tender and trace its hull pattern.
+- [x] Brush [Grip Hares](../features/asteroid-belt.md#bring-grip-hares-home) for renewable climbing gear. Raise kits and transport them to other farms.
 - [ ] Show slow rotation around the harbor and develop encounters between the working ports.
 - [ ] **The Missing Convoy.** A rival salvage crew has towed wrecks into a maze around a dormant crystal creature. Reconnect lighted moorings to find the original passenger ship. Recover a tug upgrade, magnetic walking boots, salvage lockers and living crystal geodes. Add ordinary ore rocks, icy caves and empty drifting greenhouses between major sites.
 

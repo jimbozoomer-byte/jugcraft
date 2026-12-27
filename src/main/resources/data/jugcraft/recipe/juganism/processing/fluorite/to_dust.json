@@ -1,0 +1,19 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "fluorite"
+    }
+  ],
+  "type": "jugcraft:juganism_crushing",
+  "ingredient": "jugcraft:fluorite",
+  "result": {
+    "count": 1,
+    "id": "jugcraft:fluorite_dust"
+  },
+  "time": 200
+}

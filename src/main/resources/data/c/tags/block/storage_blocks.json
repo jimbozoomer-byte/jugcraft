@@ -39,6 +39,10 @@
     "#c:storage_blocks/cobaltite",
     "jugcraft:nouveau_source_gem_block",
     "jugcraft:nouveau_magebloom_block",
-    "#c:storage_blocks/neptunium"
+    "#c:storage_blocks/neptunium",
+    "#c:storage_blocks/refined_glowstone",
+    "#c:storage_blocks/refined_obsidian",
+    "#c:storage_blocks/osmium",
+    "#c:storage_blocks/raw_osmium"
   ]
 }

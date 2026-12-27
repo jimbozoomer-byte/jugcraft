@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "jugcraft:item/juganism/portable_qio_dashboard",
+    "layer1": "jugcraft:item/juganism/portable_qio_dashboard_tint_led"
+  }
+}

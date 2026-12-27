@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "up": "jugcraft:block/juganism/time_overclocker/supraquantum_top",
+    "down": "jugcraft:block/juganism/time_overclocker/supraquantum_bottom",
+    "north": "jugcraft:block/juganism/time_overclocker/supraquantum_side",
+    "south": "jugcraft:block/juganism/time_overclocker/supraquantum_side",
+    "east": "jugcraft:block/juganism/time_overclocker/supraquantum_side",
+    "west": "jugcraft:block/juganism/time_overclocker/supraquantum_side",
+    "particle": "jugcraft:block/juganism/time_overclocker/supraquantum_side"
+  }
+}

@@ -17,11 +17,13 @@ final class ClaimCommands {
                 var claim = land.claim(LandRegistry.keyOf(p.blockPosition()));
                 c.getSource().sendSuccess(() -> Component.literal(p.level().dimension() != net.minecraft.world.level.Level.OVERWORLD ? "Claims are in the Overworld." : claim == null
                     ? "Unclaimed land. Free claims remaining: " + land.freeRemaining(p.getUUID()) + "/" + LandRegistry.FREE_STARTER_CHUNKS + ". /claim buy claims this chunk; /jugcraft exchange opens the land map."
-                    : "Owner: " + claim.ownerName + (claim.starter ? " (free starter claim)" : "") + ". Your free claims remaining: " + land.freeRemaining(p.getUUID()) + ". Party sharing: " + (claim.sharedParty == null ? "off" : "on") + ". /claim party true|false; /claim trust <name>; /claim untrust <name>."), false);
+                    : "Owner: " + claim.ownerName + (claim.starter ? " (free starter claim)" : "") + ". Your free claims remaining: " + land.freeRemaining(p.getUUID()) + ". Party sharing: " + (claim.sharedParty == null ? "off" : "on") + ". Incoming water is " + (claim.allowWaterIn ? "on" : "off") + ". /claim water true|false. /claim party true|false; /claim trust <name>; /claim untrust <name>."), false);
                 return 1;
             })
             .then(Commands.literal("buy").executes(c -> run(c.getSource(), (p,l,b) -> l.buy(p,b,LandRegistry.keyOf(p.blockPosition()),(l.claim(LandRegistry.keyOf(p.blockPosition())) == null ? l.nextPrice(p.getUUID(),b) : l.claim(LandRegistry.keyOf(p.blockPosition())).price),FinanceService.day(p.level().getServer())))))
             .then(Commands.literal("abandon").executes(c -> run(c.getSource(),(p,l,b)->l.abandon(p,b,LandRegistry.keyOf(p.blockPosition()),false,FinanceService.day(p.level().getServer())))))
+            .then(Commands.literal("water").then(Commands.argument("enabled", BoolArgumentType.bool())
+                .executes(c -> run(c.getSource(), (p,l,b) -> l.waterInlet(p, BoolArgumentType.getBool(c, "enabled"))))))
             .then(Commands.literal("party").then(Commands.argument("enabled", BoolArgumentType.bool()).executes(c -> run(c.getSource(),(p,l,b)->l.shareParty(p,BoolArgumentType.getBool(c,"enabled"))))))
             .then(Commands.literal("trust").then(Commands.argument("player",StringArgumentType.word()).executes(c -> run(c.getSource(),(p,l,b)->l.trust(p,b,StringArgumentType.getString(c,"player"),true)))))
             .then(Commands.literal("untrust").then(Commands.argument("player",StringArgumentType.word()).executes(c -> run(c.getSource(),(p,l,b)->l.trust(p,b,StringArgumentType.getString(c,"player"),false))))));

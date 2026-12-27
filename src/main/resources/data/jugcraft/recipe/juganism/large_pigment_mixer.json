@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "category": "misc",
+  "type": "jugcraft:empty_parts",
+  "pattern": [
+    "BCB",
+    "TRT",
+    "BTB"
+  ],
+  "key": {
+    "B": "#c:storage_blocks/steel",
+    "C": "jugcraft:hdpe_rod",
+    "R": "jugcraft:robit",
+    "T": "jugcraft:ultimate_max_chemical_tank"
+  },
+  "result": {
+    "id": "jugcraft:large_pigment_mixer",
+    "count": 1
+  }
+}

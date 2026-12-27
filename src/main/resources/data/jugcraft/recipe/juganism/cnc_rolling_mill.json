@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:empty_parts",
+  "category": "misc",
+  "pattern": [
+    "ACA",
+    "SXS",
+    "ACA"
+  ],
+  "key": {
+    "A": "minecraft:redstone",
+    "C": "#c:circuits/basic",
+    "S": "#c:ingots/steel",
+    "X": "jugcraft:steel_casing"
+  },
+  "result": {
+    "id": "jugcraft:cnc_rolling_mill",
+    "count": 1
+  }
+}

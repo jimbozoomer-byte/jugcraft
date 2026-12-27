@@ -1,0 +1,23 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "category": "misc",
+  "type": "jugcraft:empty_parts",
+  "pattern": [
+    "X",
+    "A",
+    "X"
+  ],
+  "key": {
+    "A": "jugcraft:atomic_alloy",
+    "X": "jugcraft:steel_casing"
+  },
+  "result": {
+    "id": "jugcraft:ore_refinery_pillar",
+    "count": 2
+  }
+}

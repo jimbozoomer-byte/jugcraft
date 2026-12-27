@@ -1,0 +1,26 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "category": "misc",
+  "type": "jugcraft:forge_upgrade",
+  "pattern": [
+    "CEC",
+    "AFA",
+    "CIC"
+  ],
+  "key": {
+    "C": "#c:circuits/advanced",
+    "E": "jugcraft:advanced_energy_cube",
+    "F": "jugcraft:basic_circuit_forge_factory",
+    "A": "jugcraft:infused_alloy",
+    "I": "#c:ingots/osmium"
+  },
+  "result": {
+    "id": "jugcraft:advanced_circuit_forge_factory",
+    "count": 1
+  }
+}

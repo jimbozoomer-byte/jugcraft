@@ -1,0 +1,24 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "minecraft:redstone",
+    "I": "minecraft:copper_ingot",
+    "X": "jugcraft:steel_casing"
+  },
+  "pattern": [
+    "AIA",
+    "IXI",
+    "AIA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:superheating_element"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "jugcraft:infused_alloy",
+    "C": "#c:circuits/advanced",
+    "I": "#c:ingots/osmium",
+    "P": "jugcraft:basic_purifying_factory"
+  },
+  "pattern": [
+    "ACA",
+    "IPI",
+    "ACA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:advanced_purifying_factory"
+  }
+}

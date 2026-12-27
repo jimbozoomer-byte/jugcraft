@@ -1,0 +1,19 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:combining",
+  "ingredient": "minecraft:purple_dye",
+  "result": {
+    "count": 4,
+    "id": "minecraft:magenta_dye"
+  },
+  "time": 200,
+  "extra_input": {
+    "ingredient": "minecraft:pink_dye",
+    "count": 1
+  }
+}

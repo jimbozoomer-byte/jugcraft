@@ -1,0 +1,32 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "uranium"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "tin"
+    }
+  ],
+  "type": "jugcraft:empty_parts",
+  "pattern": [
+    "isi",
+    "ibi",
+    "hhh"
+  ],
+  "key": {
+    "b": "jugcraft:module_base",
+    "i": "jugcraft:infused_alloy",
+    "s": "minecraft:netherite_sword",
+    "h": "jugcraft:hdpe_sheet"
+  },
+  "result": {
+    "id": "jugcraft:module_sweeping_unit",
+    "count": 1
+  }
+}

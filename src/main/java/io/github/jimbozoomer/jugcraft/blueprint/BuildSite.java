@@ -1,6 +1,10 @@
 package io.github.jimbozoomer.jugcraft.blueprint;
 
+import io.github.jimbozoomer.jugcraft.finance.ClaimTransfers;
+import io.github.jimbozoomer.jugcraft.finance.LandRegistry;
+import io.github.jimbozoomer.jugcraft.town.TownProtection;
 import java.util.Arrays;
+import java.util.UUID;
 import java.util.BitSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.TagKey;
@@ -112,11 +116,19 @@ public final class BuildSite {
 		return state.getBlock() instanceof net.minecraft.world.level.block.LiquidBlock;
 	}
 
-	/** Puts the blueprint's water in (where there is air or another liquid): the build's commissioning. */
-	public void fillFluids(net.minecraft.world.level.Level level) {
+	public boolean hasFluids() {
+		return fluidPos.length != 0;
+	}
+
+	/** Finish a basin without flooding a different claim or overwriting a waterlogged block. */
+	public void fillFluids(net.minecraft.server.level.ServerLevel level, UUID owner) {
 		for (int i = 0; i < fluidPos.length; i++) {
 			BlockPos p = BlockPos.of(fluidPos[i]);
-			if (level.isLoaded(p) && (level.getBlockState(p).isAir() || !level.getBlockState(p).getFluidState().isEmpty())) {
+			if (!level.isInWorldBounds(p) || !level.getWorldBorder().isWithinBounds(p)
+					|| !ClaimTransfers.allowed(level, origin, p) || !LandRegistry.mayBuildFor(owner, level, p)
+					|| TownProtection.shieldsBlock(level, p)) continue;
+			BlockState now = level.getBlockState(p);
+			if (now.isAir() || fluid(now)) {
 				level.setBlock(p, fluidStates[i], net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
 			}
 		}

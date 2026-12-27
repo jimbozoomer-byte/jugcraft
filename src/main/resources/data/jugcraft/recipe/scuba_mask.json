@@ -7,17 +7,18 @@
   ],
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
-  "pattern": [
-    "SRS",
-    "RGR"
-  ],
   "key": {
-    "S": "#c:plates/steel",
-    "R": "jugcraft:rubber",
-    "G": "minecraft:glass_pane"
+    "C": "#c:circuits/basic",
+    "G": "minecraft:glass",
+    "S": "#c:ingots/steel"
   },
+  "pattern": [
+    " S ",
+    "GCG",
+    "S S"
+  ],
   "result": {
-    "id": "jugcraft:scuba_mask",
-    "count": 1
+    "count": 1,
+    "id": "jugcraft:scuba_mask"
   }
 }

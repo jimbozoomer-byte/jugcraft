@@ -36,10 +36,8 @@ public final class BuildListClientTests implements FabricClientGameTest {
                 && b.visible && b.getMessage().getString().startsWith(prefix)));
     }
     private void open(ClientGameTestContext c) {
-        c.runOnClient(mc->EncyclopediaClient.open(mc,EncyclopediaScreen.Back.GAME));
-        c.waitFor(mc->EncyclopediaClient.navigator().received());
-        c.runOnClient(mc->((EncyclopediaScreen)mc.gui.screen()).showContents());
-        press(c,"Build list");
+        QuestReview.open(c);
+        QuestReview.node(c,"build");
     }
     @Override public void runTest(ClientGameTestContext c) {
         try (var session = c.worldBuilder().adjustSettings(s -> {
@@ -133,6 +131,14 @@ public final class BuildListClientTests implements FabricClientGameTest {
             await(c,"Back to book");
             close(c);
             close(c);
+            if (io.github.jimbozoomer.jugcraft.config.JugcraftConfig.isFeatureEnabled("machines")) {
+                for (String id : java.util.List.of("juganism/energized_smelter", "juganism/factory/basic/smelting",
+                        "jimtafacts_industry/jimta_electric_furnace_restore",
+                        "jimtafacts_industry/jimta_electric_furnace_housing", "jimtafacts_industry/jimta_integration_table_housing"))
+                    host.runCommand("recipe give @p jugcraft:" + id);
+                c.waitTicks(12);
+                c.runOnClient(mc -> BuildListAllocationChecks.verifyStations(mc.player));
+            }
         }
     }
 }

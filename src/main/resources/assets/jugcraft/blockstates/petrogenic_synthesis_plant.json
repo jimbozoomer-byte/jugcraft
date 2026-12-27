@@ -1,0 +1,331 @@
+{
+  "variants": {
+    "part=1,lit=false,facing=north": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant",
+      "y": 0
+    },
+    "part=1,lit=false,facing=east": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant",
+      "y": 90
+    },
+    "part=1,lit=false,facing=south": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant",
+      "y": 180
+    },
+    "part=1,lit=false,facing=west": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant",
+      "y": 270
+    },
+    "part=1,lit=true,facing=north": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_active",
+      "y": 0
+    },
+    "part=1,lit=true,facing=east": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_active",
+      "y": 90
+    },
+    "part=1,lit=true,facing=south": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_active",
+      "y": 180
+    },
+    "part=1,lit=true,facing=west": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_active",
+      "y": 270
+    },
+    "part=0": {
+      "model": "minecraft:block/air"
+    },
+    "part=2": {
+      "model": "minecraft:block/air"
+    },
+    "part=3": {
+      "model": "minecraft:block/air"
+    },
+    "part=4": {
+      "model": "minecraft:block/air"
+    },
+    "part=5": {
+      "model": "minecraft:block/air"
+    },
+    "part=6": {
+      "model": "minecraft:block/air"
+    },
+    "part=7": {
+      "model": "minecraft:block/air"
+    },
+    "part=8": {
+      "model": "minecraft:block/air"
+    },
+    "part=9": {
+      "model": "minecraft:block/air"
+    },
+    "part=10,level=0": {
+      "model": "minecraft:block/air"
+    },
+    "part=10,level=1,facing=north": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_water_tank_1",
+      "y": 0
+    },
+    "part=10,level=1,facing=east": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_water_tank_1",
+      "y": 90
+    },
+    "part=10,level=1,facing=south": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_water_tank_1",
+      "y": 180
+    },
+    "part=10,level=1,facing=west": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_water_tank_1",
+      "y": 270
+    },
+    "part=10,level=2,facing=north": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_water_tank_2",
+      "y": 0
+    },
+    "part=10,level=2,facing=east": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_water_tank_2",
+      "y": 90
+    },
+    "part=10,level=2,facing=south": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_water_tank_2",
+      "y": 180
+    },
+    "part=10,level=2,facing=west": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_water_tank_2",
+      "y": 270
+    },
+    "part=10,level=3,facing=north": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_water_tank_3",
+      "y": 0
+    },
+    "part=10,level=3,facing=east": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_water_tank_3",
+      "y": 90
+    },
+    "part=10,level=3,facing=south": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_water_tank_3",
+      "y": 180
+    },
+    "part=10,level=3,facing=west": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_water_tank_3",
+      "y": 270
+    },
+    "part=10,level=4,facing=north": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_water_tank_4",
+      "y": 0
+    },
+    "part=10,level=4,facing=east": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_water_tank_4",
+      "y": 90
+    },
+    "part=10,level=4,facing=south": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_water_tank_4",
+      "y": 180
+    },
+    "part=10,level=4,facing=west": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_water_tank_4",
+      "y": 270
+    },
+    "part=11,level=0": {
+      "model": "minecraft:block/air"
+    },
+    "part=11,level=1,facing=north": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_water_bay_1",
+      "y": 0
+    },
+    "part=11,level=1,facing=east": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_water_bay_1",
+      "y": 90
+    },
+    "part=11,level=1,facing=south": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_water_bay_1",
+      "y": 180
+    },
+    "part=11,level=1,facing=west": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_water_bay_1",
+      "y": 270
+    },
+    "part=11,level=2,facing=north": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_water_bay_2",
+      "y": 0
+    },
+    "part=11,level=2,facing=east": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_water_bay_2",
+      "y": 90
+    },
+    "part=11,level=2,facing=south": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_water_bay_2",
+      "y": 180
+    },
+    "part=11,level=2,facing=west": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_water_bay_2",
+      "y": 270
+    },
+    "part=11,level=3,facing=north": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_water_bay_3",
+      "y": 0
+    },
+    "part=11,level=3,facing=east": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_water_bay_3",
+      "y": 90
+    },
+    "part=11,level=3,facing=south": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_water_bay_3",
+      "y": 180
+    },
+    "part=11,level=3,facing=west": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_water_bay_3",
+      "y": 270
+    },
+    "part=11,level=4,facing=north": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_water_bay_4",
+      "y": 0
+    },
+    "part=11,level=4,facing=east": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_water_bay_4",
+      "y": 90
+    },
+    "part=11,level=4,facing=south": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_water_bay_4",
+      "y": 180
+    },
+    "part=11,level=4,facing=west": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_water_bay_4",
+      "y": 270
+    },
+    "part=12,level=0": {
+      "model": "minecraft:block/air"
+    },
+    "part=12,level=1,facing=north": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_lava_tank_1",
+      "y": 0
+    },
+    "part=12,level=1,facing=east": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_lava_tank_1",
+      "y": 90
+    },
+    "part=12,level=1,facing=south": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_lava_tank_1",
+      "y": 180
+    },
+    "part=12,level=1,facing=west": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_lava_tank_1",
+      "y": 270
+    },
+    "part=12,level=2,facing=north": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_lava_tank_2",
+      "y": 0
+    },
+    "part=12,level=2,facing=east": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_lava_tank_2",
+      "y": 90
+    },
+    "part=12,level=2,facing=south": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_lava_tank_2",
+      "y": 180
+    },
+    "part=12,level=2,facing=west": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_lava_tank_2",
+      "y": 270
+    },
+    "part=12,level=3,facing=north": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_lava_tank_3",
+      "y": 0
+    },
+    "part=12,level=3,facing=east": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_lava_tank_3",
+      "y": 90
+    },
+    "part=12,level=3,facing=south": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_lava_tank_3",
+      "y": 180
+    },
+    "part=12,level=3,facing=west": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_lava_tank_3",
+      "y": 270
+    },
+    "part=12,level=4,facing=north": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_lava_tank_4",
+      "y": 0
+    },
+    "part=12,level=4,facing=east": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_lava_tank_4",
+      "y": 90
+    },
+    "part=12,level=4,facing=south": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_lava_tank_4",
+      "y": 180
+    },
+    "part=12,level=4,facing=west": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_lava_tank_4",
+      "y": 270
+    },
+    "part=13,level=0": {
+      "model": "minecraft:block/air"
+    },
+    "part=13,level=1,facing=north": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_lava_bay_1",
+      "y": 0
+    },
+    "part=13,level=1,facing=east": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_lava_bay_1",
+      "y": 90
+    },
+    "part=13,level=1,facing=south": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_lava_bay_1",
+      "y": 180
+    },
+    "part=13,level=1,facing=west": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_lava_bay_1",
+      "y": 270
+    },
+    "part=13,level=2,facing=north": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_lava_bay_2",
+      "y": 0
+    },
+    "part=13,level=2,facing=east": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_lava_bay_2",
+      "y": 90
+    },
+    "part=13,level=2,facing=south": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_lava_bay_2",
+      "y": 180
+    },
+    "part=13,level=2,facing=west": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_lava_bay_2",
+      "y": 270
+    },
+    "part=13,level=3,facing=north": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_lava_bay_3",
+      "y": 0
+    },
+    "part=13,level=3,facing=east": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_lava_bay_3",
+      "y": 90
+    },
+    "part=13,level=3,facing=south": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_lava_bay_3",
+      "y": 180
+    },
+    "part=13,level=3,facing=west": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_lava_bay_3",
+      "y": 270
+    },
+    "part=13,level=4,facing=north": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_lava_bay_4",
+      "y": 0
+    },
+    "part=13,level=4,facing=east": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_lava_bay_4",
+      "y": 90
+    },
+    "part=13,level=4,facing=south": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_lava_bay_4",
+      "y": 180
+    },
+    "part=13,level=4,facing=west": {
+      "model": "jugcraft:block/petrogenic_synthesis_plant_lava_bay_4",
+      "y": 270
+    }
+  }
+}

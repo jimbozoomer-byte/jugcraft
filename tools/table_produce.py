@@ -419,13 +419,29 @@ COLORS.update({
     "shoot": "30434b 405758 748b78 97a288", "gill": "604964 805b79 b59baa cdb7bd",
     "stipe": "433039 664545 945a43 bb834e", "orchid": "365e62 487c74 659680 bbd4a3",
     "juice": "824052 cc6c3f f7af53 ffce73",
+    "dawnpeel": "844441 c9823f fac967 ffe6a3", "dawnleaf": "163349 276c71 49ac88 c2df80",
 })
 SIDES.update({
     "moonpeel": ("22232212","22122221","11112111"), "fig": ("21232212","12121222","11011111"),
     "sunfig": ("32223221","23222121","10111011"), "root": ("22122212","12110111","11101011"),
     "amber": ("23232222","21222121"), "date": ("11011101","12221212"),
+    "dawnpeel": ("22232221","22332222","22222212","11121110"), "dawnleaf": ("22322212","11211101"),
     "gill": ("22322232","11212121"), "juice": ("32322232","22221222","12111211"),
 })
+
+
+def dawn_drop():
+    # The tapered fruit has a bent green sprig and a glint on its left shoulder.
+    return [
+        *oval("dawnpeel", 5, 5, 11, 11, 1.5, 2.5),
+        *oval("dawnpeel", 4, 4, 12, 12, 2.5, 5.75, 1.5),
+        *oval("dawnpeel", 5, 5, 11, 11, 5.75, 7.25),
+        *oval("dawnpeel", 6, 6, 10, 10, 7.25, 8.25),
+        b("dawnleaf", 7.5, 7.5, 8.5, 8.5, 8.25, 9.75),
+        b("dawnleaf", 8, 7.5, 9, 8.5, 9.75, 10.5),
+        b("dawnleaf", 5, 7, 7.5, 9, 8.5, 9.25),
+        b("dawnleaf", 4, 7.5, 5, 8.5, 8.5, 9.25),
+    ]
 
 
 def moon_pear():
@@ -500,3 +516,5 @@ serve("jugcraft:glazier_date_square", date_square, "wood_plate", patterns={"ambe
 serve("jugcraft:tether_root", tether_root, patterns={"root": ("122212","212221","222132","232212")})
 serve("jugcraft:mica_fan", mica_fan, "wood_plate", patterns={"gill": ("32123212","23122312","12321232","11231231")})
 serve("jugcraft:orchid_nectar", orchid_nectar, "stand")
+serve("jugcraft:dawn_drop", dawn_drop, patterns={"dawnpeel": ("221222","222223","232222","122221")},
+      marks=(("dawnpeel", 3, [(5, 6), (6, 5), (6, 6), (6, 7), (7, 6)]),))

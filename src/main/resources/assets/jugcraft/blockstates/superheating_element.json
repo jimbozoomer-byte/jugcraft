@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "jugcraft:block/superheating_element"
+    },
+    "lit=true": {
+      "model": "jugcraft:block/superheating_element_active"
+    }
+  }
+}

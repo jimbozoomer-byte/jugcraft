@@ -65,7 +65,7 @@ final class LandProtection {
 
 	/** Only combat is exempt; using an entity still requires ordinary claim access. */
 	private static boolean mayFightWithoutClaimAccess(Entity target) {
-		// Leave PvP to the existing server and party rules.
+		// PlayerCombat handles player attacks independently of claims.
 		if (target instanceof Player) return true;
 		if (!(target instanceof LivingEntity living) || !(target instanceof Enemy)) return false;
 		if (NouveauSummons.owned(living) || target instanceof MenagerieAnimal animal && animal.owner() != null) return false;

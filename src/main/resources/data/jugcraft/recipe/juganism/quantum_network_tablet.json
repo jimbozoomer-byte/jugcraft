@@ -1,0 +1,27 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "category": "equipment",
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GRG",
+    "ABA",
+    "SCS"
+  ],
+  "key": {
+    "G": "minecraft:glass_pane",
+    "R": "minecraft:redstone",
+    "A": "jugcraft:infused_alloy",
+    "B": "jugcraft:steel_casing",
+    "S": "#c:ingots/steel",
+    "C": "#c:circuits/advanced"
+  },
+  "result": {
+    "id": "jugcraft:quantum_network_tablet",
+    "count": 1
+  }
+}

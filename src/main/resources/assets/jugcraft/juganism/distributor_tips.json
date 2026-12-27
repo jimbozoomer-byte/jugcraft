@@ -1,0 +1,65 @@
+[
+  {
+    "title": "A purple face does both jobs",
+    "icon": "jugcraft:precision_logistical_distributor",
+    "text": [
+      "One pipe on a purple face brings items in and takes its share out. It never gets back what it just brought."
+    ]
+  },
+  {
+    "title": "Your counts survive Balanced",
+    "icon": "jugcraft:precision_logistical_distributor",
+    "text": [
+      "Switching to Balanced does not lose your numbers. Click Weighted to bring them back."
+    ]
+  },
+  {
+    "title": "Ctrl-click: most or least",
+    "icon": "jugcraft:precision_logistical_distributor",
+    "text": [
+      "Ctrl-click + gives a face everything except 1 item for each other output. Ctrl-click - leaves it 1 item."
+    ]
+  },
+  {
+    "title": "A trickle shares like a stack",
+    "icon": "jugcraft:precision_logistical_distributor",
+    "text": [
+      "Items that arrive one at a time are still shared in your exact ratio over time."
+    ]
+  },
+  {
+    "title": "Eight Speed Upgrades: 0.2 s",
+    "icon": "jugcraft:precision_logistical_distributor",
+    "text": [
+      "Speed Upgrades are the only upgrade it takes. Eight of them cut the cycle from 2 seconds to 0.2."
+    ]
+  },
+  {
+    "title": "Nothing pulls from it",
+    "icon": "jugcraft:precision_logistical_distributor",
+    "text": [
+      "Hoppers and transporters cannot pull items out of the Distributor. Set the face to Output and it pushes by itself."
+    ]
+  },
+  {
+    "title": "A full output does not catch up",
+    "icon": "jugcraft:precision_logistical_distributor",
+    "text": [
+      "With Wait off, a full output is skipped. When it has room again it gets its normal share, not the items it missed."
+    ]
+  },
+  {
+    "title": "Fill it by hand",
+    "icon": "jugcraft:precision_logistical_distributor",
+    "text": [
+      "You can put items straight into the 9 slots. They are shared between every output, purple faces included."
+    ]
+  },
+  {
+    "title": "An empty face is not waited for",
+    "icon": "jugcraft:precision_logistical_distributor",
+    "text": [
+      "Wait for every output only counts outputs with an inventory behind them. A blue face on thin air is ignored."
+    ]
+  }
+]

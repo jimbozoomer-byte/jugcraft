@@ -1,0 +1,19 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:leather",
+    "minecraft:string",
+    "minecraft:orange_dye"
+  ],
+  "result": {
+    "count": 2,
+    "id": "jugcraft:orange_balloon"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#c:dusts/wood",
+    "#c:dusts/wood",
+    "minecraft:clay_ball"
+  ],
+  "result": {
+    "count": 3,
+    "id": "jugcraft:dye_base"
+  }
+}

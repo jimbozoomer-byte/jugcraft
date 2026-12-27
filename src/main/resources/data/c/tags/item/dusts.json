@@ -18,6 +18,19 @@
     "#c:dusts/lithium_carbonate",
     "#c:dusts/rare_earth_oxide",
     "#c:dusts/borax",
-    "jugcraft:supps_ash"
+    "jugcraft:supps_ash",
+    "#c:dusts/osmium",
+    "#c:dusts/charcoal",
+    "#c:dusts/coal",
+    "#c:dusts/emerald",
+    "#c:dusts/lapis",
+    "#c:dusts/fluorite",
+    "#c:dusts/netherite",
+    "#c:dusts/quartz",
+    "#c:dusts/lithium",
+    "#c:dusts/steel",
+    "#c:dusts/diamond",
+    "#c:dusts/obsidian",
+    "#c:dusts/refined_obsidian"
   ]
 }

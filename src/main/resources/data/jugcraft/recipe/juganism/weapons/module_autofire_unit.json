@@ -1,0 +1,33 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "uranium"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "tin"
+    }
+  ],
+  "type": "jugcraft:empty_parts",
+  "pattern": [
+    "aca",
+    "eme",
+    "ppp"
+  ],
+  "key": {
+    "m": "jugcraft:module_base",
+    "p": "jugcraft:polonium_pellet",
+    "c": "minecraft:clock",
+    "a": "jugcraft:reinforced_alloy",
+    "e": "jugcraft:elite_circuit"
+  },
+  "result": {
+    "id": "jugcraft:module_autofire_unit",
+    "count": 1
+  }
+}

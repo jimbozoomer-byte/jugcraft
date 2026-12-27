@@ -6,6 +6,10 @@ import io.github.jimbozoomer.jugcraft.Jugcraft;
 import io.github.jimbozoomer.jugcraft.chemistry.PetroFluids;
 import io.github.jimbozoomer.jugcraft.fluid.FluidTankBlockEntity;
 import io.github.jimbozoomer.jugcraft.fluid.JugcraftFluids;
+import io.github.jimbozoomer.jugcraft.juganism.Juganism;
+import io.github.jimbozoomer.jugcraft.juganism.TankEntity;
+import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
+import net.minecraft.client.color.block.BlockTintSources;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -56,6 +60,28 @@ public class GlassTankRenderer implements BlockEntityRenderer<FluidTankBlockEnti
 		state.color = glass ? color(tank.storage.variant.getFluid()) : 0;
 	}
 
+	/** CORE frame insets and constant tier colors match the held tank models. */
+	static final class Workshop implements BlockEntityRenderer<TankEntity, State> {
+		static void registerColors() {
+			int[] tints = {0xff6bc86a, 0xffe35a5e, 0xff51b9ee, 0xffbf76f2};
+			for (int i = 0; i < tints.length; i++)
+				BlockColorRegistry.register(java.util.List.of(BlockTintSources.constant(tints[i])), Juganism.FLUID_TANKS.get(i));
+		}
+
+		@Override public State createRenderState() { return new State(); }
+		@Override public void extractRenderState(TankEntity tank, State state, float partialTick, Vec3 camera,
+				ModelFeatureRenderer.@Nullable CrumblingOverlay crumbling) {
+			BlockEntityRenderState.extractBase(tank, state, crumbling);
+			state.inset = 2.25F / 16;
+			state.fill = tank.storage.isResourceBlank() || !Juganism.FLUID_TANKS.contains(tank.getBlockState().getBlock())
+					? 0 : (float) tank.storage.amount / tank.storage.getCapacity();
+			state.color = state.fill > 0 ? color(tank.storage.variant.getFluid()) : 0;
+		}
+		@Override public void submit(State state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
+			drawLiquid(state, pose, collector);
+		}
+	}
+
 	/** ARGB, a little see-through. */
 	static int color(Fluid fluid) {
 		int rgb;
@@ -72,6 +98,10 @@ public class GlassTankRenderer implements BlockEntityRenderer<FluidTankBlockEnti
 
 	@Override
 	public void submit(State state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
+		drawLiquid(state, pose, collector);
+	}
+
+	private static void drawLiquid(State state, PoseStack pose, SubmitNodeCollector collector) {
 		if (state.fill <= 0) {
 			return;
 		}

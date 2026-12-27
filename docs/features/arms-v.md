@@ -58,7 +58,7 @@ Six more kinds, each in bronze and steel, each with a **weapon art**: a special 
 
 ## Connections
 - Existing input producer: bronze ingots (tin), steel ingots (the steel foundry), sticks, leather and iron nuggets.
-- Existing output consumer: the player against mobs and, where PvP is on, players.
+- Existing output consumer: the player against mobs.
 - Recipes (shaped, `#` the metal's ingot, `N` an iron nugget):
 
   | Arm | Pattern | Cost |
@@ -108,7 +108,7 @@ Six more kinds, each in bronze and steel, each with a **weapon art**: a special 
   - marker armor stands;
   - foes other code protects (`AttackEntityCallback`, such as the town's townsfolk).
 
-  The cyclone and the slam need line of sight from the wielder. The crescent and the chain are stopped by blocks. A pull or a throw follows only a hit that landed, so where PvP is off nothing happens to players.
+  The cyclone and the slam need line of sight from the wielder. The crescent and the chain are stopped by blocks. A pull or a throw follows only a hit that landed, so other players are safe.
 - **No exploits:**
   - vanilla's hit is refused while busy with an art, as for two-handed arms;
   - an art cannot start during a two-handed swing, nor a swing during an art;

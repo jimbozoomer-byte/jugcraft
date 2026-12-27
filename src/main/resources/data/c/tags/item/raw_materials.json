@@ -10,6 +10,7 @@
     "#c:raw_materials/uranium",
     "#c:raw_materials/titanium",
     "#c:raw_materials/thallite",
-    "#c:raw_materials/mithril"
+    "#c:raw_materials/mithril",
+    "#c:raw_materials/osmium"
   ]
 }

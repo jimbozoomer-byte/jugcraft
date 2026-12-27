@@ -189,8 +189,15 @@ public class BioGeneratorGameTests {
 		CraftingInput bill = CraftingInput.of(3, 3, List.of(stack("electric_motor"), stack("steel_gear"), stack("basic_circuit"),
 				ItemStack.EMPTY, stack("steel_tank"), ItemStack.EMPTY, ItemStack.EMPTY, stack("machine_casing"), ItemStack.EMPTY));
 		Optional<RecipeHolder<CraftingRecipe>> built = crafting.getRecipeFor(bill, helper.getLevel());
-		helper.assertTrue(built.isPresent() && built.get().value().assemble(bill).is(IndustrialForms.BIO_GENERATOR.asItem()),
-				"The plan's bill makes the Bio Generator");
+		helper.assertTrue(built.isEmpty(), "Obsolete generator recipe stays retired");
+		var alloy = stack("infused_alloy");
+		var iron = new ItemStack(net.minecraft.world.item.Items.IRON_INGOT);
+		var dust = new ItemStack(net.minecraft.world.item.Items.REDSTONE);
+		var fuel = stack("bio_fuel");
+		var replacement = CraftingInput.of(3, 3, List.of(dust, alloy, dust, fuel, stack("basic_circuit"), fuel,
+				iron, alloy, iron));
+		var compact = crafting.getRecipeFor(replacement, helper.getLevel()).orElseThrow().value().assemble(replacement);
+		helper.assertTrue(compact.is(stack("juganism_bio_generator").getItem()), "Craft the compact generator");
 		helper.succeed();
 	}
 

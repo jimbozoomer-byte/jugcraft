@@ -212,7 +212,7 @@ Among the pictures the owner sent on 8 October 2026 without words is a render of
   - gold, steel plates (the plate press), bone blocks;
   - ectoplasm (ghost hunting: catching restless spirits);
   - paper, dyes, flint, leather, amethyst.
-- **Existing output consumer:** the player against mobs and, where PvP is on, players.
+- **Existing output consumer:** the player against mobs.
 - **Technology connection:** steel and the plate press (ironclad); the arms' tiers.
 - **Magic connection:** the runebound style needs ectoplasm, from the ghost-hunting branch. Since Concordance Chunk B
   (unit 4, [the winter record](arcane-concordance-winter.md); not yet merged), a Frost boon slow that takes on a hostile

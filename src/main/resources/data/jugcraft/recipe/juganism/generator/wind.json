@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:energy_cube",
+  "category": "misc",
+  "key": {
+    "A": "jugcraft:infused_alloy",
+    "C": "#c:circuits/basic",
+    "E": "jugcraft:energy_tablet",
+    "O": "#c:ingots/osmium"
+  },
+  "pattern": [
+    " O ",
+    "OAO",
+    "ECE"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:wind_generator"
+  }
+}

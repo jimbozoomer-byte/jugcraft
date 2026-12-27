@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "jugcraft:block/elite_fluid_tank"
+    },
+    "lit=true": {
+      "model": "jugcraft:block/elite_fluid_tank_active"
+    }
+  }
+}

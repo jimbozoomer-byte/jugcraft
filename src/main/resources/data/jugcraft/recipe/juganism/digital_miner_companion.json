@@ -1,0 +1,26 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "category": "misc",
+  "type": "jugcraft:miner_upgrade",
+  "pattern": [
+    "UGU",
+    "AEA",
+    "UTU"
+  ],
+  "key": {
+    "A": "jugcraft:atomic_alloy",
+    "E": "jugcraft:energy_tablet",
+    "G": "minecraft:glass_pane",
+    "T": "jugcraft:teleportation_core",
+    "U": "#c:circuits/ultimate"
+  },
+  "result": {
+    "id": "jugcraft:digital_miner_surveyor",
+    "count": 1
+  }
+}

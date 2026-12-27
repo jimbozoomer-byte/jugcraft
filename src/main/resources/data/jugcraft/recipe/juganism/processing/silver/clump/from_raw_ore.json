@@ -1,0 +1,21 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "silver"
+    }
+  ],
+  "type": "jugcraft:purifying",
+  "ingredient": "#c:raw_materials/silver",
+  "result": {
+    "count": 2,
+    "id": "jugcraft:silver_clump"
+  },
+  "time": 200,
+  "infusion": "oxygen",
+  "units": 200
+}

@@ -39,6 +39,7 @@ Warnings, printed but never failing:
 
 tools/check_mod_data.py runs errors() and self_test() in CI.
 """
+import hashlib
 import json
 import math
 import os
@@ -616,6 +617,23 @@ def icon_size_check():
     import jimtafacts_catalog
     authorized.update(name for name in sizes if jimtafacts_catalog.original_texture(
         os.path.join(ASSETS, 'textures', 'item', name + '.png')))
+    # The supplied ADDITIONS radio switches from 16px to 32px to show the dial number.
+    # Verify every lit channel against its owner's original input digest, including the dimensions.
+    with open(os.path.join(HERE, "data", "juganism-import.json"), encoding="utf-8") as ledger:
+        originals = json.load(ledger)["inputs"]
+    for channel in range(1, 10):
+        key = f"walkie_talkie_ch{channel}"
+        name = "juganism/" + key
+        original = f"JUGANISM ADDITIONS/assets/mekanismadditions/textures/item/{key}.png"
+        path = os.path.join(ASSETS, "textures", "item", name + ".png")
+        if sizes.get(name) != 32 or not os.path.isfile(path):
+            errors.append(f"owner icon {name}: expected the supplied 32x32 radio display")
+            continue
+        with open(path, "rb") as src:
+            if hashlib.sha256(src.read()).hexdigest() != originals.get(original):
+                errors.append(f"owner icon {name}: radio display differs from the supplied sprite")
+                continue
+        authorized.add(name)
     for name, (source, approved_width) in OWNER_ICON_EXCEPTIONS.items():
         runtime = os.path.join(ASSETS, "textures", "item", name + ".png")
         original = os.path.join(ROOT, "art", "owner-library", "originals", "Magic", source)

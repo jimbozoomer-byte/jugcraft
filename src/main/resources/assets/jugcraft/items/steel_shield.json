@@ -1,0 +1,62 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "property": "minecraft:has_component",
+    "component": "minecraft:base_color",
+    "on_false": {
+      "type": "minecraft:condition",
+      "property": "minecraft:using_item",
+      "on_false": {
+        "type": "minecraft:model",
+        "model": "jugcraft:item/steel_shield"
+      },
+      "on_true": {
+        "type": "minecraft:model",
+        "model": "jugcraft:item/steel_shield_blocking"
+      }
+    },
+    "on_true": {
+      "type": "minecraft:condition",
+      "property": "minecraft:using_item",
+      "on_false": {
+        "type": "minecraft:special",
+        "base": "minecraft:item/shield",
+        "model": {
+          "type": "minecraft:shield"
+        }
+      },
+      "on_true": {
+        "type": "minecraft:special",
+        "base": "minecraft:item/shield_blocking",
+        "model": {
+          "type": "minecraft:shield"
+        }
+      },
+      "transformation": {
+        "scale": [
+          1,
+          -1,
+          -1
+        ],
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "left_rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "right_rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    }
+  },
+  "swap_animation_scale": 1.0
+}

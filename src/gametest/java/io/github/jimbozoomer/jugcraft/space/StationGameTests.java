@@ -1,6 +1,13 @@
 package io.github.jimbozoomer.jugcraft.space;
 
 import io.github.jimbozoomer.jugcraft.energy.EnergyStorage;
+import io.github.jimbozoomer.jugcraft.chemistry.PetroFluids;
+import io.github.jimbozoomer.jugcraft.fluid.FluidNetworks;
+import io.github.jimbozoomer.jugcraft.juganism.Juganism;
+import io.github.jimbozoomer.jugcraft.juganism.SeparatorEntity;
+import net.minecraft.util.ProblemReporter;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.storage.TagValueInput;
 import io.github.jimbozoomer.jugcraft.test.TestPlayers;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.fabricmc.fabric.api.transfer.v1.fluid.*;
@@ -9,8 +16,11 @@ import net.minecraft.core.*;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.*;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ComparatorBlock;
+import net.minecraft.world.level.block.entity.ComparatorBlockEntity;
 import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.*;
@@ -39,6 +49,96 @@ public final class StationGameTests {
         int sum=0;
         for (var p : BlockPos.betweenClosed(o,o.offset(width+1,3,depth+1))) sum+=gas.amount(p);
         return sum;
+    }
+
+    private static BlockPos reader(ServerLevel w,BlockPos source,Direction side) {
+        var at=source.relative(side);
+        w.setBlockAndUpdate(at.below(),Blocks.STONE.defaultBlockState());
+        w.setBlockAndUpdate(at,Blocks.COMPARATOR.defaultBlockState().setValue(ComparatorBlock.FACING,side.getOpposite()));
+        return at;
+    }
+
+    private static void signal(GameTestHelper h,BlockPos at,int expected) {
+        int actual=h.getLevel().getBlockEntity(at) instanceof ComparatorBlockEntity c ? c.getOutputSignal() : -1;
+        h.assertTrue(actual==expected,"Comparator at "+at+" expected "+expected+" but read "+actual);
+    }
+
+    @GameTest(structure="jugcraft-test:arms_arena",maxTicks=85)
+    public void comparatorsFollowTheVentAndBothHatchHalves(GameTestHelper h) {
+        // Use the ticking test arena and the same pressure step as orbit. Only the
+        // atmosphere is stepped manually. Let the comparators and hatch tick normally.
+        var w=h.getLevel();
+        var o=h.absolutePos(new BlockPos(5,1,5));
+        cabin(w,o,2,2);
+        var gas=new Atmosphere();
+        var u=machine(w,o.offset(0,1,1),Direction.EAST);
+        var monitor=reader(w,u.getBlockPos(),Direction.WEST);
+        var hatch=o.offset(6,1,5);
+        w.setBlockAndUpdate(hatch.below(),HULL.defaultBlockState());
+        door(w,hatch,Direction.SOUTH);
+        var bottom=reader(w,hatch,Direction.WEST);
+        var top=reader(w,hatch.above(),Direction.EAST);
+        var p=TestPlayers.survivor(h);
+        w.setBlockAndUpdate(hatch.south(2).below(),HULL.defaultBlockState());
+        p.snapTo(Vec3.atBottomCenterOf(hatch.south(2)));
+        w.setBlockAndUpdate(hatch.north(),Blocks.REDSTONE_BLOCK.defaultBlockState());
+        u.water.fill(Fluids.WATER,1000);
+        u.power.setAmount(24000);
+        step(w,gas,u);
+        h.runAfterDelay(5,()->{
+            signal(h,monitor,5);
+            signal(h,bottom,0);
+            signal(h,top,0);
+            h.assertTrue(!open(w,hatch),"An adjacent redstone block cannot open the hatch");
+            press(w,p,hatch);
+            step(w,gas,u);
+            step(w,gas,u);
+        });
+        h.runAfterDelay(10,()->{
+            signal(h,monitor,15);
+            signal(h,bottom,8);
+            signal(h,top,8);
+            press(w,p,hatch.above());
+            u.power.setAmount(0);
+        });
+        h.runAfterDelay(15,()->{
+            signal(h,bottom,0);
+            signal(h,top,0);
+            signal(h,monitor,15); // No fresh pressure report yet.
+            press(w,p,hatch);
+            step(w,gas,u);
+        });
+        h.runAfterDelay(20,()->{
+            signal(h,bottom,8);
+            signal(h,monitor,10);
+            h.assertTrue(w.getBlockState(u.getBlockPos()).getValue(LifeSupport.LIT),"Stored air is still safe");
+            u.power.setAmount(24000);
+            step(w,gas,u);
+        });
+        h.runAfterDelay(25,()->{
+            signal(h,monitor,15);
+            u.water.drain(u.water.millibuckets());
+            step(w,gas,u);
+        });
+        h.runAfterDelay(30,()->{
+            signal(h,monitor,10);
+            w.removeBlock(o.offset(2,3,2),false);
+            step(w,gas,u);
+        });
+        h.runAfterDelay(49,()->{
+            signal(h,monitor,0);
+            signal(h,top,8); // The canceled request's old scheduled tick cannot open early.
+        });
+        h.runAfterDelay(61,()->{
+            signal(h,bottom,15);
+            signal(h,top,15);
+            press(w,p,hatch);
+        });
+        h.runAfterDelay(67,()->{
+            signal(h,bottom,0);
+            signal(h,top,0);
+            h.succeed();
+        });
     }
 
     @GameTest
@@ -97,6 +197,80 @@ public final class StationGameTests {
             w.getBlockState(at).useWithoutItem(w,p,hit);
             h.assertTrue(w.getBlockState(at).getValue(StationFittings.MARK)==0,"Forward wraps");
         } finally { w.removeBlock(at,false); }
+        h.succeed();
+    }
+
+    @GameTest
+    @SuppressWarnings("unchecked")
+    public void industrialOxygenTravelsByTubeAndHandsOverToWater(GameTestHelper h) {
+        if (!io.github.jimbozoomer.jugcraft.config.JugcraftConfig.isFeatureEnabled("machines")) { h.succeed(); return; }
+        var w=h.getLevel();
+        var o=h.absolutePos(BlockPos.ZERO).atY(196);
+        var gas=new Atmosphere();
+        var source=o.offset(0,1,2);
+        var site=source.east(2);
+        long mb=FluidNetworks.DROPLETS_PER_MB;
+        var water=FluidVariant.of(Fluids.WATER);
+        var oxygen=FluidVariant.of(PetroFluids.OXYGEN.fluid());
+        cabin(w,o.east(2),3,3);
+        try {
+            var u=machine(w,site,Direction.EAST);
+            var input=FluidStorage.SIDED.find(w,site,Direction.WEST);
+            var state=Juganism.separator.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.SOUTH);
+            w.setBlockAndUpdate(source,state);
+            w.setBlockAndUpdate(source.east(),Juganism.TUBES.getFirst().defaultBlockState());
+            var separator=(SeparatorEntity)w.getBlockEntity(source);
+            var ticker=Juganism.separator.getTicker(w,state,(BlockEntityType<SeparatorEntity>)separator.getType());
+            try(var tx=Transaction.openOuter()) {
+                h.assertTrue(input.insert(oxygen,mb,tx)==mb,"Accept oxygen through feed");
+                h.assertTrue(input.insert(FluidVariant.of(PetroFluids.HYDROGEN.fluid()),mb,tx)==0,
+                        "Fuel gas is never cabin oxygen");
+            }
+            h.assertTrue(u.oxygen.amount==0 && u.water.amount==0,"Canceled transfer returned all oxygen");
+            try(var tx=Transaction.openOuter()) {
+                h.assertTrue(separator.port(Direction.UP).insert(water,8*mb,tx)==8*mb,"Separator takes water");
+                h.assertTrue(input.insert(water,20*mb,tx)==20*mb,"Stock water fallback");
+                tx.commit();
+            }
+            separator.energy().setAmount(4L*SeparatorEntity.POWER);
+            for(int i=0;i<4;i++) ticker.tick(w,source,w.getBlockState(source),separator);
+            var gasOut=separator.port(Direction.EAST);
+            long moved=FluidNetworks.pushToNeighbors(w,source,gasOut,10*mb,java.util.List.of(Direction.EAST));
+            h.assertTrue(moved==4*mb && gasOut.amount==0 && separator.energy().getAmount()==0
+                    && separator.port(Direction.WEST).amount==8*mb && u.oxygen.amount==4*mb,
+                    "Four paid splits through a Pressurized Tube keep hydrogen separate");
+            step(w,gas,u);
+            h.assertTrue(u.air==0 && u.oxygen.amount==4*mb,"Oxygen still requires power");
+            u.power.setAmount(3L*LifeSupport.OXYGEN_COST);
+            step(w,gas,u);
+            h.assertTrue(u.air==30 && u.draw==36 && u.oxygen.amount==mb && u.water.amount==20*mb,
+                    "Prefer oxygen and stop on an empty battery");
+            var saved=u.saveWithoutMetadata(w.registryAccess());
+            u.oxygen.drain(1);
+            u.loadWithComponents(TagValueInput.create(ProblemReporter.DISCARDING,w.registryAccess(),saved));
+            h.assertTrue(u.oxygen.has(PetroFluids.OXYGEN.fluid(),1),"Gas buffer persists");
+            u.power.setAmount(24+12);
+            step(w,gas,u);
+            h.assertTrue(u.air==50 && u.oxygen.amount==0 && u.water.amount==19*mb && u.power.getAmount()==0
+                    && u.draw==36,"Last oxygen and first water doses share one tick without rounding");
+            try(var tx=Transaction.openOuter()) {
+                h.assertTrue(input.insert(oxygen,mb-1,tx)==mb-1,"Partial millibucket fits");
+                tx.commit();
+            }
+            u.power.setAmount(24);
+            h.assertTrue(u.produce(1)==1 && u.retainedAir()==9 && u.water.amount==18*mb && u.oxygen.amount==mb-1,
+                    "Partial gas cannot pay for a dose");
+            try(var tx=Transaction.openOuter()) {
+                h.assertTrue(input.insert(oxygen,1,tx)==1 && input.extract(oxygen,1,tx)==0,"Finish input only dose");
+                tx.commit();
+            }
+            u.power.setAmount(12);
+            h.assertTrue(u.produce(9)==9 && u.draw==0 && u.oxygen.amount==mb && u.power.getAmount()==12,
+                    "Previously paid air comes before new intake");
+            h.assertTrue(u.produce(1)==1 && u.draw==12 && u.retainedAir()==9 && u.oxygen.amount==0,
+                    "Spend a completed oxygen dose just once");
+            System.out.println("Verified Separator to Pressurized Tube to Station Life Support and water fallback");
+        } finally { clear(w,o,5,3); }
         h.succeed();
     }
 
@@ -169,6 +343,106 @@ public final class StationGameTests {
         h.succeed();
     }
 
+    @GameTest
+    public void crewReserveCountsPartialDosesAndStandbyVents(GameTestHelper h) {
+        var w=h.getLevel();
+        var o=h.absolutePos(BlockPos.ZERO).atY(180);
+        var gas=new Atmosphere();
+        var p=TestPlayers.survivor(h);
+        var friend=TestPlayers.survivor(h);
+        cabin(w,o,2,2);
+        try {
+            var a=machine(w,o.offset(0,1,1),Direction.EAST);
+            var b=machine(w,o.offset(3,1,2),Direction.WEST);
+            a.water.fill(Fluids.WATER,100);
+            b.water.fill(Fluids.WATER,40);
+            a.power.setAmount(80L*LifeSupport.COST);
+            for (int i=0;i<7;i++) step(w,gas,a,b);
+            h.assertTrue(a.air==800 && a.power.getAmount()==0,"Start with a full room and depleted battery");
+            p.snapTo(Vec3.atBottomCenterOf(o.offset(1,1,1)),0,0);
+            friend.snapTo(Vec3.atBottomCenterOf(o.offset(2,1,2)),0,0);
+            step(w,gas,a,b);
+            var initial=gas.reserve(p);
+            h.assertTrue(gas.safe(p) && a.demand==4 && initial.shortage()==Atmosphere.Shortage.POWER
+                    && initial.seconds()==119 && initial.equals(gas.reserve(friend)),
+                    "Two occupants share the same 476 spare units and power warning");
+
+            b.power.setAmount(2L*LifeSupport.COST);
+            step(w,gas,a,b);
+            h.assertTrue(gas.reserve(p).shortage()==Atmosphere.Shortage.NONE && b.retainedAir()==2
+                    && a.forecast.seconds()==120 && a.forecast.equals(b.forecast),
+                    "One working backup covers both vents and clears the warning");
+            step(w,gas,a,b);
+            var outage=gas.reserve(p);
+            h.assertTrue(outage.shortage()==Atmosphere.Shortage.POWER && b.retainedAir()==8
+                    && outage.seconds()==122 && outage.equals(a.forecast) && outage.equals(b.forecast),
+                    "Eight paid units in the backup add two seconds at four units per second");
+            step(w,gas,a,b);
+            var next=gas.reserve(p);
+            h.assertTrue(next.seconds()==121 && !next.notifyAfter(outage),"Do not repeat a warning every second");
+            step(w,gas,a,b);
+            h.assertTrue(gas.reserve(p).seconds()==120 && gas.reserve(p).notifyAfter(next),
+                    "Remind both occupants at two minutes");
+            for (var unit : java.util.List.of(a,b)) {
+                unit.water.drain(unit.water.millibuckets());
+                unit.power.setAmount(LifeSupport.COST);
+            }
+            friend.snapTo(Vec3.atBottomCenterOf(o.offset(5,1,1)),0,0);
+            step(w,gas,a,b);
+            var dry=gas.reserve(p);
+            h.assertTrue(dry.shortage()==Atmosphere.Shortage.WATER && dry.seconds()==239 && a.demand==2
+                    && !gas.safe(friend) && gas.reserve(friend).shortage()==Atmosphere.Shortage.NONE,
+                    "Recompute time for the remaining occupant and clear the departing player's alarm");
+            w.setBlockAndUpdate(a.getBlockPos(),HULL.defaultBlockState());
+            w.setBlockAndUpdate(b.getBlockPos(),HULL.defaultBlockState());
+            step(w,gas);
+            h.assertTrue(gas.safe(p) && gas.reserve(p).shortage()==Atmosphere.Shortage.VENT,
+                    "A sealed room without vents still has its paid air");
+            System.out.println("Verified two-person reserve warnings and backup vent in a sealed cabin");
+        } finally { clear(w,o,2,2); }
+        h.succeed();
+    }
+
+    @GameTest
+    public void lastPaidBreathAgreesWithLampPanelAndEva(GameTestHelper h) {
+        var w=h.getLevel().getServer().getLevel(ORBIT);
+        if (w==null) { h.succeed(); return; }
+        var o=new BlockPos(630,150,630);
+        w.getChunkAt(o);
+        var gas=Atmosphere.of(w);
+        var p=TestPlayers.survivor(h);
+        cabin(w,o,2,2);
+        try {
+            var unit=machine(w,o.offset(0,1,1),Direction.EAST);
+            unit.water.fill(Fluids.WATER,100);
+            unit.power.setAmount(33L*LifeSupport.COST);
+            for (int i=0;i<3;i++) step(w,gas,unit);
+            h.assertTrue(unit.air==330 && gas.withdraw(w,unit.outlet(),8),"Leave exactly one crew breath above 40 percent");
+            board(p,w,o.offset(1,1,1));
+            suit(p);
+            var pack=p.getItemBySlot(EquipmentSlot.CHEST);
+            var panel=new PressureMenu(35,p.getInventory(),unit);
+            step(w,gas,unit);
+            Suit.breathe(p);
+            h.assertTrue(gas.safe(p) && panel.safe() && panel.onReserve() && panel.offlineSeconds()==0
+                    && panel.air()==320 && unit.getBlockState().getValue(LifeSupport.LIT) && Suit.air(pack)==100,
+                    "Last breath was paid. Lamp, panel and crew must all use cabin air");
+            step(w,gas,unit);
+            Suit.breathe(p);
+            h.assertTrue(!gas.safe(p) && !panel.safe() && !unit.getBlockState().getValue(LifeSupport.LIT)
+                    && Suit.air(pack)==99,"At the next survey the suit takes over exactly once");
+            var roof=o.offset(1,3,1);
+            unit.report(new Atmosphere.Survey(Atmosphere.Seal.UNKNOWN,java.util.List.of(),roof),0,0,0,null);
+            unit.publish(w);
+            h.assertTrue(panel.opening()==null,"An unloaded survey boundary is not a leak marker");
+            w.removeBlock(roof,false);
+            step(w,gas,unit);
+            h.assertTrue(roof.equals(panel.opening()) && !panel.onReserve(),"A real breach exposes a repair marker");
+            System.out.println("Verified final crew breath, pressure panel, leak marker and EVA handoff in orbit");
+        } finally { clear(w,o,2,2); }
+        h.succeed();
+    }
+
     private static void door(ServerLevel w,BlockPos pos,Direction face) {
         var s=Station.HATCH.defaultBlockState().setValue(PressureDoor.FACING,face);
         w.setBlockAndUpdate(pos,s);
@@ -224,6 +498,168 @@ public final class StationGameTests {
             h.assertTrue(open(w,out) && count(gas,o,5,1)==0,"Single opening vents across an empty chamber before the next survey. Open "+open(w,out)+" remaining "+count(gas,o,5,1));
             System.out.println("Verified paid airlock recovery in orbit");
         } finally { clear(w,o,5,1); }
+        h.succeed();
+    }
+
+    private static void board(ServerPlayer player,ServerLevel w,BlockPos pos) {
+        player.teleportTo(w,pos.getX()+.5,pos.getY(),pos.getZ()+.5,java.util.Set.of(),0,0,true);
+        player.hasChangedDimension();
+    }
+
+    private static void suit(ServerPlayer player) {
+        player.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
+        player.setItemInHand(InteractionHand.OFF_HAND,ItemStack.EMPTY);
+        player.setItemSlot(EquipmentSlot.HEAD,new ItemStack(HELMET));
+        player.setItemSlot(EquipmentSlot.CHEST,new ItemStack(PACK));
+        player.setItemSlot(EquipmentSlot.LEGS,new ItemStack(LEGS));
+        player.setItemSlot(EquipmentSlot.FEET,new ItemStack(BOOTS));
+        Suit.charge(player.getItemBySlot(EquipmentSlot.CHEST),100);
+    }
+
+    @GameTest
+    public void brokenChamberHoldsTheCabinDoorButAllowsExitAndRepair(GameTestHelper h) {
+        var w=h.getLevel().getServer().getLevel(ORBIT);
+        if (w==null) { h.succeed(); return; }
+        var o=new BlockPos(704,153,704);
+        w.getChunkAt(o);
+        var gas=Atmosphere.of(w);
+        var p=TestPlayers.survivor(h);
+        cabin(w,o,5,1);
+        try {
+            BlockPos in=o.offset(3,1,1),out=o.offset(6,1,1),gap=o.offset(4,3,1);
+            var unit=machine(w,o.offset(0,1,1),Direction.EAST);
+            door(w,in,Direction.EAST);
+            door(w,out,Direction.WEST);
+            unit.water.fill(Fluids.WATER,40);
+            unit.power.setAmount(40L*LifeSupport.COST);
+            for (int i=0;i<4;i++) step(w,gas,unit);
+            board(p,w,in.east());
+            press(w,p,out); finish(w,out);
+            h.assertTrue(!open(w,out),"A sealed chamber cannot flush a crew member without a suit");
+            press(w,p,in);
+            w.removeBlock(in.north(),false);
+            finish(w,in);
+            h.assertTrue(!open(w,in) && count(gas,o,5,1)==400,"A missing jamb must not join two sealed rooms to vacuum");
+            w.setBlockAndUpdate(in.north(),HULL.defaultBlockState());
+            press(w,p,in.above());
+            w.removeBlock(gap,false);
+            finish(w,in);
+            h.assertTrue(!open(w,in) && !open(w,out) && count(gas,o,5,1)==400,
+                    "A breach during the cycle cannot vent the cabin");
+            p.setShiftKeyDown(true);
+            press(w,p,in);
+            h.assertTrue(!w.getBlockState(in).getValue(PressureDoor.CYCLING),"No emergency release without a charged suit");
+            p.setShiftKeyDown(false);
+            press(w,p,out); finish(w,out);
+            h.assertTrue(open(w,out) && !open(w,in) && count(gas,o,5,1)==400,"An already breached chamber allows escape");
+            w.setBlockAndUpdate(gap,HULL.defaultBlockState());
+            press(w,p,in); finish(w,in);
+            h.assertTrue(open(w,in) && !open(w,out) && count(gas,o,5,1)==400,
+                    "Repair and retry normally without power or an override");
+            System.out.println("Verified paired airlock breach hold, escape and repair in orbit");
+        } finally { clear(w,o,5,1); }
+        h.succeed();
+    }
+
+    @GameTest
+    public void emergencyReleaseNeedsTheWarnedOperatorAndProtectedCrew(GameTestHelper h) {
+        var w=h.getLevel().getServer().getLevel(ORBIT);
+        if (w==null) { h.succeed(); return; }
+        var o=new BlockPos(736,153,736);
+        w.getChunkAt(o);
+        var gas=Atmosphere.of(w);
+        var p=TestPlayers.survivor(h);
+        var friend=TestPlayers.survivor(h);
+        cabin(w,o,5,1);
+        try {
+            BlockPos in=o.offset(3,1,1),out=o.offset(6,1,1);
+            var unit=machine(w,o.offset(0,1,1),Direction.EAST);
+            door(w,in,Direction.EAST);
+            door(w,out,Direction.WEST);
+            unit.water.fill(Fluids.WATER,40);
+            unit.power.setAmount(40L*LifeSupport.COST);
+            for (int i=0;i<4;i++) step(w,gas,unit);
+            board(p,w,in.west());
+            board(friend,w,in.west(2));
+            suit(p);
+            w.removeBlock(o.offset(4,3,1),false);
+            p.setShiftKeyDown(true);
+            press(w,p,in); finish(w,in);
+            h.assertTrue(!open(w,in),"Sneaking before the warning must not vent a cabin");
+            press(w,p,in);
+            h.assertTrue(w.getBlockState(in).getValue(PressureDoor.CYCLING),"Warned pilot can start a suited release");
+            finish(w,in);
+            h.assertTrue(!open(w,in) && count(gas,o,5,1)==400,"An unsuited crewmate blocks even an intentional release");
+            suit(friend);
+            press(w,p,in); finish(w,in);
+            h.assertTrue(!open(w,in),"A failed emergency release consumes the original warning");
+            friend.setShiftKeyDown(true);
+            press(w,friend,in); finish(w,in);
+            h.assertTrue(!open(w,in),"Another pilot cannot use the first pilot's confirmation");
+            press(w,friend,in);
+            friend.setShiftKeyDown(false);
+            ((PressureDoor)Station.HATCH).tick(w.getBlockState(in),w,in,w.getRandom());
+            h.assertTrue(!open(w,in) && !w.getBlockState(in).getValue(PressureDoor.CYCLING)
+                    && count(gas,o,5,1)==400,"Standing up aborts the pending release before its deadline");
+            friend.setShiftKeyDown(true);
+            press(w,friend,in); finish(w,in);
+            h.assertTrue(!open(w,in),"Rearming requires another warning");
+            press(w,friend,in);
+            w.removeBlock(out.above(),false);
+            finish(w,in);
+            h.assertTrue(!open(w,in) && count(gas,o,5,1)==400,"Losing the partner aborts an armed release");
+            door(w,out,Direction.WEST);
+            press(w,friend,in); finish(w,in);
+            h.assertTrue(!open(w,in),"Replacing a partner cannot replay a previously armed release");
+            press(w,friend,in);
+            h.assertTrue(w.getBlockState(in).getValue(PressureDoor.CYCLING),"A fresh confirmed release starts");
+            finish(w,in);
+            h.assertTrue(open(w,in) && !open(w,out) && count(gas,o,5,1)==0,
+                    "A deliberate suited release vents only this hatch. Inner "+open(w,in)+", outer "+open(w,out)
+                            +", remaining "+count(gas,o,5,1)+", chamber "+Atmosphere.survey(w,in.east()).seal()
+                            +", framed "+Atmosphere.framed(w,in,Direction.EAST,
+                                    Atmosphere.survey(w,in.east()),Atmosphere.survey(w,in.west()))
+                            +", exposed crew "+Atmosphere.exposedCrew(w,Atmosphere.survey(w,in.west()),in)
+                            +", active pilot "+(w.getServer().getPlayerList().getPlayer(friend.getUUID())==friend)
+                            +", sneaking "+friend.isShiftKeyDown()+", sealed "+Suit.sealed(friend));
+            System.out.println("Verified emergency airlock release with two crew in orbit");
+        } finally { clear(w,o,5,1); }
+        h.succeed();
+    }
+
+    @GameTest
+    public void fullLengthAirlockUsesBothBellows(GameTestHelper h) {
+        var w=h.getLevel().getServer().getLevel(ORBIT);
+        if (w==null) { h.succeed(); return; }
+        var o=new BlockPos(768,153,768);
+        w.getChunkAt(o);
+        var gas=Atmosphere.of(w);
+        var p=TestPlayers.survivor(h);
+        cabin(w,o,8,1);
+        try {
+            BlockPos in=o.offset(3,1,1),out=o.offset(9,1,1);
+            var unit=machine(w,o.offset(0,1,1),Direction.EAST);
+            door(w,in,Direction.EAST);
+            door(w,out,Direction.WEST);
+            var inner=(PressureDoor.Bellows)w.getBlockEntity(in);
+            var outer=(PressureDoor.Bellows)w.getBlockEntity(out);
+            unit.water.fill(Fluids.WATER,160);
+            unit.power.setAmount(160L*LifeSupport.COST);
+            press(w,p,in); finish(w,in);
+            for (int i=0;i<14;i++) step(w,gas,unit);
+            h.assertTrue(count(gas,o,8,1)==1600 && unit.power.getAmount()==0,"Fill ten chamber cells plus door and cabin");
+            board(p,w,in.east(3));
+            suit(p);
+            for (int i=0;i<3;i++) {
+                press(w,p,out); finish(w,out);
+                h.assertTrue(open(w,out) && !open(w,in) && inner.stored==400 && outer.stored==800
+                        && count(gas,o,8,1)==400,"The second bellows captures overflow while protecting the cabin");
+                press(w,p,in); finish(w,in);
+                h.assertTrue(open(w,in) && !open(w,out) && inner.stored==0 && outer.stored==0
+                        && count(gas,o,8,1)==1600,"Recover all 1,200 units with no production or duplication");
+            }
+            System.out.println("Verified ten-cell airlock recovers all 1200 units in orbit");
+        } finally { clear(w,o,8,1); }
         h.succeed();
     }
 

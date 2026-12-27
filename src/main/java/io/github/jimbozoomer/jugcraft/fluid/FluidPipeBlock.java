@@ -51,6 +51,10 @@ public class FluidPipeBlock extends PipeBlock implements FluidConnectable {
 		return true;
 	}
 	public boolean joins(BlockState own, BlockState other) { return true; }
+	/** Additional endpoint filter for dedicated lines. Generic pipes still accept every fluid. */
+	public boolean acceptsFluid(net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant fluid) { return true; }
+	/** Whether a fixed port is compatible with this line, even while its tank is empty. */
+	public boolean acceptsPort(Direction direction, BlockState neighbor) { return true; }
 	public boolean routesTo(BlockState own, Direction direction, BlockState other) { return true; }
 	public boolean directionalRouting() { return false; }
 	public boolean prefersAdjacentInventory() { return false; }
@@ -71,7 +75,7 @@ public class FluidPipeBlock extends PipeBlock implements FluidConnectable {
 		if (level instanceof Level realLevel) {
 			FluidNetworks.invalidate(realLevel);
 		}
-		return state.setValue(PROPERTY_BY_DIRECTION.get(direction), connectsTo(level, pos, direction, neighborState));
+		return state.setValue(PROPERTY_BY_DIRECTION.get(direction), connectsTo(level, pos, direction, neighborState, state));
 	}
 
 	@Override
@@ -103,8 +107,11 @@ public class FluidPipeBlock extends PipeBlock implements FluidConnectable {
 	private static BlockState connections(BlockGetter level, BlockPos pos, BlockState state) {
 		for (Map.Entry<Direction, BooleanProperty> entry : PROPERTY_BY_DIRECTION.entrySet()) {
 			Direction direction = entry.getKey();
-			BlockState neighbor = level.getBlockState(pos.relative(direction));
-			state = state.setValue(entry.getValue(), connectsTo(level, pos, direction, neighbor));
+			BlockPos next = pos.relative(direction);
+			// Keep the existing arm until the neighbor can be checked without loading terrain.
+			if (level instanceof LevelReader reader && !reader.hasChunkAt(next)) continue;
+			BlockState neighbor = level.getBlockState(next);
+			state = state.setValue(entry.getValue(), connectsTo(level, pos, direction, neighbor, state));
 		}
 		return state;
 	}
@@ -115,10 +122,14 @@ public class FluidPipeBlock extends PipeBlock implements FluidConnectable {
 	 * World generation has no full level to query, so there only the marker interface counts.
 	 */
 	public static boolean connectsTo(BlockGetter level, BlockPos pos, Direction direction, BlockState neighbor) {
+		return connectsTo(level, pos, direction, neighbor, level.getBlockState(pos));
+	}
+
+	private static boolean connectsTo(BlockGetter level, BlockPos pos, Direction direction, BlockState neighbor, BlockState own) {
+		if (own.getBlock() instanceof FluidPipeBlock pipe && !pipe.acceptsPort(direction, neighbor)) return false;
         if(io.github.jimbozoomer.jugcraft.jimtafacts.industry.IndustrialTransport.BLOCKS.containsValue(neighbor.getBlock())
                 &&!net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(neighbor.getBlock()).getPath().endsWith("_fluid"))return false;
         if(!io.github.jimbozoomer.jugcraft.jimtafacts.industry.TransportAttachments.openEdge(level,pos,direction))return false;
-		var own=level.getBlockState(pos);
 		if(own.getBlock() instanceof FluidPipeBlock pipe && neighbor.getBlock() instanceof FluidPipeBlock next
 				&&(!pipe.joins(own,neighbor)||!next.joins(neighbor,own))) return false;
 		if (neighbor.getBlock() instanceof FluidConnectable) {

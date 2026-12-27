@@ -1,0 +1,36 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "unlocked": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "jugcraft:infused_alloy"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlocked"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "jugcraft:juganism/juganism_engineering_guide",
+      "jugcraft:juganism/control_circuit/advanced",
+      "jugcraft:juganism/energy_tablet",
+      "jugcraft:juganism/solar_panel"
+    ]
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ]
+}

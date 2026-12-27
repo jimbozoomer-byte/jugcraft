@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=east,mode=items": {
+      "model": "jugcraft:block/ore_refinery/input_port_items",
+      "y": 270
+    },
+    "facing=east,mode=fluids": {
+      "model": "jugcraft:block/ore_refinery/input_port_fluids",
+      "y": 270
+    },
+    "facing=east,mode=gases": {
+      "model": "jugcraft:block/ore_refinery/input_port_gases",
+      "y": 270
+    },
+    "facing=north,mode=items": {
+      "model": "jugcraft:block/ore_refinery/input_port_items",
+      "y": 180
+    },
+    "facing=north,mode=fluids": {
+      "model": "jugcraft:block/ore_refinery/input_port_fluids",
+      "y": 180
+    },
+    "facing=north,mode=gases": {
+      "model": "jugcraft:block/ore_refinery/input_port_gases",
+      "y": 180
+    },
+    "facing=south,mode=items": {
+      "model": "jugcraft:block/ore_refinery/input_port_items"
+    },
+    "facing=south,mode=fluids": {
+      "model": "jugcraft:block/ore_refinery/input_port_fluids"
+    },
+    "facing=south,mode=gases": {
+      "model": "jugcraft:block/ore_refinery/input_port_gases"
+    },
+    "facing=west,mode=items": {
+      "model": "jugcraft:block/ore_refinery/input_port_items",
+      "y": 90
+    },
+    "facing=west,mode=fluids": {
+      "model": "jugcraft:block/ore_refinery/input_port_fluids",
+      "y": 90
+    },
+    "facing=west,mode=gases": {
+      "model": "jugcraft:block/ore_refinery/input_port_gases",
+      "y": 90
+    }
+  }
+}

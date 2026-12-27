@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/radioactive_waste_barrel"
+    },
+    "facing=south": {
+      "model": "jugcraft:block/radioactive_waste_barrel",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "jugcraft:block/radioactive_waste_barrel",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "jugcraft:block/radioactive_waste_barrel",
+      "y": 270
+    }
+  }
+}

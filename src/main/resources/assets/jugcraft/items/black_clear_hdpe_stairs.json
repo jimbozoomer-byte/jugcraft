@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "jugcraft:item/black_clear_hdpe_stairs",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 4210752
+      }
+    ]
+  }
+}

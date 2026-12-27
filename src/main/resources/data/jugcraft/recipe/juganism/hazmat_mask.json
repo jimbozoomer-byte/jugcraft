@@ -1,0 +1,26 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "lead"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "D": "minecraft:orange_dye",
+    "I": "#c:ingots/lead"
+  },
+  "pattern": [
+    "III",
+    "IDI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:juganism_hazmat_mask"
+  }
+}

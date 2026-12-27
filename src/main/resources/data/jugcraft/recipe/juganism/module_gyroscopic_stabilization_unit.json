@@ -1,0 +1,33 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "uranium"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "tin"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "minecraft:obsidian",
+    "A": "jugcraft:reinforced_alloy",
+    "H": "#c:pellets/polonium",
+    "P": "jugcraft:module_base"
+  },
+  "pattern": [
+    "A#A",
+    "#P#",
+    "H#H"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:module_gyroscopic_stabilization_unit"
+  }
+}

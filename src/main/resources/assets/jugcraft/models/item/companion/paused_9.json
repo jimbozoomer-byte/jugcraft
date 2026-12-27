@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "jugcraft:item/juganism/companion/body",
+    "layer1": "jugcraft:item/juganism/companion/screen_paused_9",
+    "layer2": "jugcraft:item/juganism/companion/led_paused"
+  }
+}

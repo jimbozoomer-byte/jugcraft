@@ -1,0 +1,30 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "uranium"
+    }
+  ],
+  "type": "jugcraft:meka_equipment",
+  "category": "equipment",
+  "key": {
+    "#": "minecraft:netherite_chestplate",
+    "A": "#c:pellets/polonium",
+    "C": "#c:circuits/ultimate",
+    "E": "jugcraft:basic_induction_cell",
+    "P": "jugcraft:hdpe_sheet"
+  },
+  "pattern": [
+    "PCP",
+    "P#P",
+    "AEA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:mekasuit_bodyarmor"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "coolant=false,lit=false": {
+      "model": "jugcraft:block/boiler_valve_input"
+    },
+    "coolant=false,lit=true": {
+      "model": "jugcraft:block/boiler_valve_output_steam"
+    },
+    "coolant=true,lit=true": {
+      "model": "jugcraft:block/boiler_valve_output_coolant"
+    },
+    "coolant=true,lit=false": {
+      "model": "jugcraft:block/boiler_valve_input"
+    }
+  }
+}

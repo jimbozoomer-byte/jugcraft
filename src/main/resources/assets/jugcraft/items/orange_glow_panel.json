@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "jugcraft:item/orange_glow_panel",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 16752992
+      }
+    ]
+  }
+}

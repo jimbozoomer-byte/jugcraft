@@ -1,0 +1,20 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "category": "equipment",
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "X"
+  ],
+  "key": {
+    "X": "jugcraft:quantum_network_controller"
+  },
+  "result": {
+    "id": "jugcraft:quantum_network_tablet",
+    "count": 1
+  }
+}

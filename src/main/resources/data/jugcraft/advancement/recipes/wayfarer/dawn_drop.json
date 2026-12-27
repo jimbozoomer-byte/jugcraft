@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "sample": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "jugcraft:dawn_drop"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "jugcraft:sail_pearl",
+      "jugcraft:gilded_sail_pearl",
+      "jugcraft:starlit_canvas",
+      "jugcraft:sounder_tile",
+      "jugcraft:deep_sky_glass",
+      "jugcraft:sisters_lamp",
+      "jugcraft:sail_pearl_slab",
+      "jugcraft:sail_pearl_stairs",
+      "jugcraft:pendant_orchard"
+    ]
+  }
+}

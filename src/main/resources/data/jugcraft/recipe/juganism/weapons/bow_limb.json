@@ -1,0 +1,21 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "s ",
+    " g"
+  ],
+  "key": {
+    "s": "minecraft:string",
+    "g": "minecraft:glass_pane"
+  },
+  "result": {
+    "id": "jugcraft:bow_limb",
+    "count": 1
+  }
+}

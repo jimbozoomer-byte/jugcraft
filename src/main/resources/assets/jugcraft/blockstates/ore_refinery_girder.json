@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "jugcraft:block/ore_refinery/girder"
+    },
+    "axis=z": {
+      "model": "jugcraft:block/ore_refinery/girder",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "#": "jugcraft:orange_hdpe_block",
+    "R": "jugcraft:hdpe_rod"
+  },
+  "pattern": [
+    "R#R",
+    "R#R"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:orange_hdpe_fence_gate"
+  }
+}

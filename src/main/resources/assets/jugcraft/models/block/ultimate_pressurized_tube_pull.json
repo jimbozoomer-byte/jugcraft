@@ -1,0 +1,81 @@
+{
+  "textures": {
+    "particle": "#core",
+    "core": "jugcraft:block/juganism/models/multipart/ultimate_pressurized_tube",
+    "side": "jugcraft:block/juganism/models/multipart/opaque/ultimate_pressurized_tube_vertical"
+  },
+  "elements": [
+    {
+      "from": [
+        4.0,
+        4.0,
+        0.2
+      ],
+      "to": [
+        12.0,
+        12.0,
+        2.3
+      ],
+      "faces": {
+        "west": {
+          "texture": "#side",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 270
+        },
+        "east": {
+          "texture": "#side",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 90
+        },
+        "up": {
+          "texture": "#side",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        },
+        "down": {
+          "texture": "#side",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 180
+        },
+        "north": {
+          "texture": "#core",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#core",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

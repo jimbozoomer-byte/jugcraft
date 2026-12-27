@@ -1,0 +1,28 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "silicon"
+    }
+  ],
+  "type": "jugcraft:juganism_pressing",
+  "ingredient": "jugcraft:jimta_printed_calculation_processor",
+  "input_count": 1,
+  "result": {
+    "id": "jugcraft:jimta_calculation_processor",
+    "count": 1
+  },
+  "time": 200,
+  "extra_input": {
+    "ingredient": "minecraft:redstone",
+    "count": 1
+  },
+  "third_input": {
+    "ingredient": "jugcraft:jimta_printed_silicon",
+    "count": 1
+  }
+}

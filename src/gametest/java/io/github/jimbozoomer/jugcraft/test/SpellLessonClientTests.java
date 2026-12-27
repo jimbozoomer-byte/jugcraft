@@ -23,6 +23,11 @@ public final class SpellLessonClientTests implements FabricClientGameTest {
             c.waitFor(client -> ComposerClient.ready() && ComposerClient.word("jugcraft:nouveau_self") != null, 200);
             c.waitTicks(3);
             c.clickScreenButton("ui.jugcraft.lesson.guide");
+            c.waitForScreen(io.github.jimbozoomer.jugcraft.client.GuideAtlas.class);
+            c.runOnClient(mc->{
+                if(!((io.github.jimbozoomer.jugcraft.client.GuideAtlas)mc.gui.screen()).activate("0.b"))
+                    throw new AssertionError("Missing introductory spell branch");
+            });
             c.waitForScreen(SpellLessonScreen.class);
             c.clickScreenButton("ui.jugcraft.lesson.next");
             c.waitTicks(4);
@@ -32,6 +37,11 @@ public final class SpellLessonClientTests implements FabricClientGameTest {
             c.clickScreenButton("ui.jugcraft.undo");
             c.waitFor(client -> ComposerClient.draft().isEmpty(), 60);
             c.clickScreenButton("ui.jugcraft.lesson.guide");
+            c.waitForScreen(io.github.jimbozoomer.jugcraft.client.GuideAtlas.class);
+            c.runOnClient(mc->{
+                if(!((io.github.jimbozoomer.jugcraft.client.GuideAtlas)mc.gui.screen()).activate("0.b"))
+                    throw new AssertionError("Missing introductory spell branch");
+            });
             c.clickScreenButton("ui.jugcraft.lesson.next");
             c.clickScreenButton("ui.jugcraft.lesson.try");
             c.waitFor(client -> ComposerClient.inscribable(), 200);

@@ -1,5 +1,7 @@
 package io.github.jimbozoomer.jugcraft.test;
 
+import io.github.jimbozoomer.jugcraft.client.GuideAtlas;
+
 import io.github.jimbozoomer.jugcraft.client.MarketDirectoryScreen;
 import io.github.jimbozoomer.jugcraft.town.TownState;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
@@ -63,14 +65,19 @@ public final class MarketDirectoryClientTests implements FabricClientGameTest {
                         net.minecraft.world.phys.Vec3.atCenterOf(pos),net.minecraft.core.Direction.UP,pos,false));
                 });
                 if (!model.equals("directory")) {
-                    c.waitFor(mc->mc.gui.screen() instanceof io.github.jimbozoomer.jugcraft.client.MarketStudyScreen);
+                    c.waitForScreen(GuideAtlas.class);
                     c.waitTicks(3);
                     c.takeScreenshot("study_"+model);
-                    click(c,"Next");
+                    c.runOnClient(mc->{
+                        var map=(GuideAtlas)mc.gui.screen();
+                        if (!map.currentTree().equals("desk_study") || !map.activate("step_3"))
+                            throw new AssertionError("Desk did not open all four study steps");
+                    });
                     c.waitTicks(3);
                     c.takeScreenshot("study_"+model+"_second");
-                    click(c,"Previous");
-                    click(c,"Find neighbors");
+                    c.runOnClient(mc->{
+                        if (!((GuideAtlas)mc.gui.screen()).activate("neighbors")) throw new AssertionError("Directory link missing");
+                    });
                 }
                 c.waitFor(mc->mc.gui.screen() instanceof MarketDirectoryScreen);
                 click(c,"×");

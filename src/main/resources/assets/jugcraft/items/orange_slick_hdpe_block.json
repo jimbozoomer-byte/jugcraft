@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "jugcraft:item/orange_slick_hdpe_block",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 16752992
+      }
+    ]
+  }
+}

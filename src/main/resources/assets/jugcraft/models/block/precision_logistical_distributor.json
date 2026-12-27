@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "jugcraft:block/juganism/precision_logistical_distributor_side",
+    "north": "jugcraft:block/juganism/precision_logistical_distributor_front",
+    "south": "jugcraft:block/juganism/precision_logistical_distributor_back",
+    "east": "jugcraft:block/juganism/precision_logistical_distributor_side",
+    "west": "jugcraft:block/juganism/precision_logistical_distributor_side",
+    "up": "jugcraft:block/juganism/precision_logistical_distributor_top",
+    "down": "jugcraft:block/juganism/precision_logistical_distributor_bottom"
+  }
+}

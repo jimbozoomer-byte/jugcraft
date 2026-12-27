@@ -2,6 +2,7 @@ package io.github.jimbozoomer.jugcraft.client;
 
 import io.github.jimbozoomer.jugcraft.client.WorkshopPlan.*;
 import java.util.*;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.item.*;
 
 /** Synthetic overlapping tags and reversible crafts that a particular server pack might not include. */
@@ -10,11 +11,33 @@ public final class BuildListAllocationChecks {
     private static Recipe recipe(Item item,int yield,Choice... slots) {
         Map<Choice,Integer> counts=new LinkedHashMap<>();
         for(var c:slots)counts.merge(c,1,Integer::sum);
-        return new Recipe(new ItemStack(item,yield),Items.CRAFTING_TABLE,"Test",Map.of(),counts);
+        return new Recipe(new ItemStack(item,yield),Items.CRAFTING_TABLE,"Test",Map.of(),counts,false);
     }
     private static void expect(boolean condition,String message) {
         if(!condition)throw new AssertionError(message);
     }
+    public static void verifyStations(LocalPlayer player) {
+        var catalog=new Catalog(player);
+        var smelters=catalog.search("electric furnace",false,null,null,null);
+        expect(!smelters.isEmpty() && WorkshopPlan.key(smelters.getFirst().item()).equals("jugcraft:energized_smelter"),
+                "Prefer a learned, craftable smelter over an exact-title appearance swap");
+        expect(smelters.stream().anyMatch(r->r.needsLegacy() && WorkshopPlan.key(r.item()).equals("jugcraft:electric_furnace")),
+                "Keep the original furnace housing recipe for saved machines");
+        var uses=catalog.search("electric furnace",true,null,null,null);
+        expect(uses.stream().anyMatch(r->WorkshopPlan.key(r.item()).equals("jugcraft:jimta_electric_furnace"))
+                && uses.stream().noneMatch(r->r.needs(smelters.getFirst().item()))
+                && catalog.search("energized smelter",true,null,null,null).stream()
+                .anyMatch(r->WorkshopPlan.key(r.item()).equals("jugcraft:basic_smelting_factory")),
+                "An output alias must not make an unrelated ingredient match");
+        var tables=catalog.search("circuit assembler",false,null,null,null);
+        var table=tables.stream().filter(r->WorkshopPlan.key(r.item()).equals("jugcraft:jimta_integration_table"))
+                .findFirst().orElseThrow();
+        expect(!table.needsLegacy() && table.counts().keySet().stream().anyMatch(choice->
+                WorkshopPlan.key(choice.icon()).equals("jugcraft:jimta_assembly_table") &&
+                choice.items().stream().anyMatch(i->WorkshopPlan.key(i).equals("jugcraft:circuit_assembler"))),
+                "Show the Assembly Table first and retain the old alternative");
+    }
+
     public static void verify() {
         var a=Items.OAK_PLANKS;
         var b=Items.BIRCH_PLANKS;

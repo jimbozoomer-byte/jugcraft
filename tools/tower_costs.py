@@ -23,6 +23,9 @@ WEIGHTS = {
     "#c:wires/copper": 0.25, "#c:wires/silver": 1, "#c:plates/aluminum": 1, "#c:ingots/tungsten": 3, "#c:ingots/uranium": 3,
     "#c:plates/titanium": 2.5, "#c:ingots/bronze": 0.6, "#c:ingots/zinc": 0.4, "#c:ingots/tin": 0.4,
     "jugcraft:silicon": 1, "jugcraft:coke": 0.3, "jugcraft:plastic_sheet": 0.5, "jugcraft:rare_earth_oxide": 2,
+    # JUGANISM has a second way to make an advanced circuit. Split the original 4 SIE
+    # valuation between one basic circuit and the two processed alloys in the supplied grid.
+    "#c:circuits/basic": 1.5, "jugcraft:infused_alloy": 1.25,
     "jugcraft:basic_circuit": 1.5, "jugcraft:advanced_circuit": 4, "jugcraft:processor": 8,
     "minecraft:gray_concrete": 0.15, "minecraft:smooth_stone": 0.1, "minecraft:glass_pane": 0.05, "minecraft:glass": 0.1,
     "minecraft:redstone": 0.2,

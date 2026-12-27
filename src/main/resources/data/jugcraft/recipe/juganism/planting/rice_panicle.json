@@ -1,0 +1,28 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "type": "jugcraft:juganism_planting",
+  "ingredient": "jugcraft:wild_rice",
+  "result": {
+    "id": "jugcraft:rice_panicle",
+    "count": 5
+  },
+  "time": 200,
+  "infusion": "nutrient_solution_gas",
+  "units": 200,
+  "secondary": {
+    "result": {
+      "id": "jugcraft:wild_rice",
+      "count": 2
+    },
+    "chance": 0.65
+  }
+}

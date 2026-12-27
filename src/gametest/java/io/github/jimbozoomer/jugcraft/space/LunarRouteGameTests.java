@@ -49,8 +49,9 @@ public final class LunarRouteGameTests {
 
     @GameTest
     public void everyDistrictHasWalkableQuestRoutes(GameTestHelper h) {
-        for(var kind:Kind.values()){
-            var plan=LunarPlan.forKind(kind);
+        for(var plan:List.of(LunarPlan.forKind(Kind.BELL),LunarPlan.forKind(Kind.MILK),
+                LunarPlan.forKind(Kind.GATE,false),LunarPlan.forKind(Kind.GATE,true))){
+            var kind=plan.kind;
             var seen=reachable(plan);
             var targets=new ArrayList<BlockPos>();
             for(var post:Lunaryan.posts(kind)){
@@ -87,6 +88,7 @@ public final class LunarRouteGameTests {
                     }
                 }
                 case GATE -> {
+                    if(plan==LunarPlan.forKind(Kind.GATE,true))targets.add(new BlockPos(13,1,-27));
                     targets.add(new BlockPos(0,1,22));
                     targets.add(new BlockPos(-15,13,0));
                     targets.add(new BlockPos(0,5,-23));
@@ -110,7 +112,12 @@ public final class LunarRouteGameTests {
         var errors=new ArrayList<String>();
         for(var kind:Kind.values()){
             var site=LunarGameTests.find(w,kind);
-            var plan=LunarPlan.forKind(kind);
+            var plan=LunarPlan.forKind(kind,LunarDistricts.of(w).choir());
+            if(kind==Kind.GATE){
+                var jamb=new BlockPos(15,1,-20);
+                h.assertTrue(at(plan,jamb).getBlock()==w.getBlockState(site.center().offset(jamb)).getBlock(),
+                        "The arch and orchard use the same plan as the generated Gate");
+            }
             Set<BlockPos> solid=new HashSet<>();
             var queue=new ArrayDeque<BlockPos>();
             for(int x=-RADIUS;x<=RADIUS;x++)for(int z=-RADIUS;z<=RADIUS;z++){

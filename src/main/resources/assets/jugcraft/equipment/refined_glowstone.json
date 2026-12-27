@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "jugcraft:juganism/refined_glowstone"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "jugcraft:juganism/refined_glowstone"
+      }
+    ]
+  }
+}

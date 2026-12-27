@@ -1,0 +1,26 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "category": "misc",
+  "type": "jugcraft:quantum_charger",
+  "pattern": [
+    "ARA",
+    "CXC",
+    "AMA"
+  ],
+  "key": {
+    "A": "jugcraft:reinforced_alloy",
+    "R": "jugcraft:advanced_quantum_energy_receiver",
+    "C": "#c:circuits/elite",
+    "X": "jugcraft:elite_energy_cube",
+    "M": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "jugcraft:elite_quantum_energy_receiver",
+    "count": 1
+  }
+}

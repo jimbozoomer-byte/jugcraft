@@ -8,29 +8,66 @@ def route(title, name): return {"title": title, "route": name}
 def topic(title, text, items=(), recipes=(), links=()):
     return dict(title=title, text=text, items=list(items), recipes=list(recipes), links=list(links))
 LESSONS = {
+"find_content": [
+ dict(topic("Search JEI by subject", [
+  "Type a subject in JEI as ordinary text. Add a second word to narrow the results. Try aeronautic hull or JugBuild sofa. The @jugcraft filter still finds the whole mod.",
+  "Hold a Jugcraft item and reopen this chapter to see its search terms. Search all guides also finds chapters about these items, even without JEI."]), inspect=True),
+ topic("JugFactory and JUGANISM", [
+  "Search JUGANISM for the core machines and their parts. Try JugFactory for the wider workshop, including logistics, electronics, computing, kinetics and vehicles.",
+  "For a first Basic Circuit, smelt osmium and set a Heat Generator beside a Metallurgic Infuser. Follow Start Technology for the shopping list and power connections."],
+  ["jugcraft:basic_circuit"], links=[link("Start Technology", "technology_start"), link("Digital Workshops", "jimta_network")]),
+ topic("Aeronautic parts and aircraft", [
+  "Search aeronautic to bring together airships, aircraft and drones. Search aircraft for the planes, hulls, engines, sails and upgrades that go with them.",
+  "A Biplane takes three Hulls, one Engine and a Propeller. Search aeronautic hull and open its recipe to see where to start."],
+  ["jugcraft:aircraft_hull", "jugcraft:aircraft_engine", "jugcraft:aircraft_propeller"], ["jugcraft:aircraft/biplane"]),
+ topic("JugMagic and transmutation", [
+  "Try JugMagic for the whole collection, transmutation for the tablet and its tools, Jugtania for magical flowers or Nouveau for spellcraft."],
+  ["jugcraft:transmutation_tablet"], links=[link("Start Magic", "magic_start"), link("Transmutation and equipment", "alchemy_start")]),
+ topic("JugBuild and furniture", [
+  "Search JugBuild for a building palette. Narrow it with furniture, kitchen, timber, garden or winter. Try furniture bench to compare seats across collections."],
+  ["jugcraft:homeworks_oak_sofa"], links=[link("Furniture and kitchens", "household")]),
+ topic("JugLife and farming", [
+  "Search JugLife for farms, food and companions. Try farming seeds, aquaculture or mounts. The Astrawand reads an animal’s lineage."],
+  ["jugcraft:astrawand"], links=[link("Wildlife and companions", "menagerie")]),
+ topic("JugAdventure and exploration", [
+  "Search JugAdventure for exploration, treasure and travel. Try spaceflight, caverns, Krampus or clockwork. The Meridian market is the way to Vesper."],
+  ["jugcraft:lunar_field_book"], links=[link("Cave exploration", "caverns")]),
+ dict(topic("Vesper, Mother of Bells", [
+  "Start in the Overworld. Bring a Dream Study Canvas to a Dream Study Plinth. During the in-game DMT effect, choose Reverie.",
+  "For each of the three symbols, trace the next one in the cycle Sun, Wave, Leaf, Star, then Sun again. Success trades one canvas for an Oneiric Imprint.",
+  "Use the imprint to craft a Meridian Dream Dial. Place the dial where you can build and use it while standing on solid ground during the vision. A Meridian Pocket Watch also works. Each vision allows one crossing of up to three minutes.",
+  "Walk north across the market. Under the big clock arch, hold Sneak while using the dial. Ordinary use sends you home. Wait for the lower hall to open.",
+  "Face north at the landing. Walk forward to the nave and turn left into the west court. Look for the keeper with bell earrings. You can meet her without solving any songs.",
+  "Check /meridian status for the time left or /meridian leave to go home."],
+  ["jugcraft:meridian_dial", "jugcraft:study_canvas", "jugcraft:oneiric_imprint"],
+  ["jugcraft:study_canvas", "jugcraft:dream_study_plinth", "jugcraft:meridian_dial"]), feature="agriculture"),
+],
 "technology_start": [
  topic("Start here: your first working machine", [
   "At the Current House? Choose topic 5, Share materials with magic, to turn the crank and light the lamp.",
-  "Goal: power an Electric Furnace, then add a Crusher to process ore. You can start without magic, a boss kill or completing a quest.",
-  "Use a crafting table and ordinary furnace first. Collect wood, stone, fuel, copper, tin, zinc and redstone. The recipe grids below come from this server; use them for exact quantities.",
-  "The inventory counts are a checklist of what you carry now, not permanent quest completion. Trading for parts is an equally valid route."], links=[route("Browse all technology chapters", "technology")]),
- topic("1. Prepare bronze and the casing", [
-  "Make Bronze Blend from copper and tin, then smelt the blend into Bronze Ingots. Smelt zinc for the casing. This bootstrap does not need a powered Alloy Smelter.",
-  "The Machine Casing is a component used to craft equipment; placing a casing alone does not make a working machine."],
-  ["jugcraft:bronze_ingot", "jugcraft:zinc_ingot", "jugcraft:machine_casing"],
-  ["jugcraft:bronze_blend", "jugcraft:machine_casing"]),
- topic("2. Generate and connect power", [
-  "Craft Copper Cable and a Coal Generator. Put coal or charcoal in the generator's fuel slot. Connect cable to its power port and the receiving machine's power socket.",
-  "JE is electrical energy; JE/t is energy per game tick. A generator, a connected cable and one consumer are enough to begin. A Battery Box is optional at this stage."],
-  ["jugcraft:coal_generator", "jugcraft:copper_cable"], ["jugcraft:copper_cable", "jugcraft:coal_generator"]),
- topic("3. Make one useful output", [
-  "Connect an Electric Furnace and put a smeltable item in its input. Leave output space free. Wait for the progress bar and collect the result: this is your first working powered production line.",
-  "If nothing happens, check fuel, available JE, the machine's actual socket, a valid input and free output slots. A cable touching a decorative panel is not necessarily touching an input port."],
-  ["jugcraft:electric_furnace"], ["jugcraft:electric_furnace"]),
- topic("4. Expand only where useful", [
-  "A Crusher improves ore yield. The Metal Press and Wire Drawer supply parts; the Circuit Assembler supports electronics. A Battery Box buffers power and outputs through its front.",
-  "Steel is a parallel capability: Coke Oven plus Steel Foundry. Mechanical shafts and logistics are useful specialties, not a requirement to finish every chapter before advancing.",
-  "Choose one next goal: easier ore processing, an automated farm, storage, chemistry or transport. Larger factories are optional throughput upgrades."],
+  "Get a Basic Circuit out of two machines in JUGANISM. Bring a crafting table, a stone pickaxe for osmium and an iron pickaxe for redstone.",
+  "Gather three raw osmium, seven raw iron, two raw copper, four redstone dust, two planks and 24 cobblestone. Bring three coal for fuel. Tools are extra.",
+  "Use the grids below to check what you have. You can also trade for the parts."], links=[route("Browse all technology chapters", "technology")]),
+ topic("1. Find osmium", [
+  "Open Build list, First builds, then Power. Choose Look for osmium and check nearby ground. Mine pale blue flecks around Y 12 or high in new mountains.",
+  "Smelt three raw osmium, seven raw iron and two raw copper. Use two coal in one furnace. Make two more furnaces. Pick up the first so you have three in total."],
+  ["jugcraft:osmium_ingot", "minecraft:iron_ingot", "minecraft:copper_ingot"],
+  ["jugcraft:juganism/processing/osmium/ingot/from_raw_smelting"]),
+ topic("2. Place two machines together", [
+  "Craft the Heat Generator and Metallurgic Infuser below. Set them side by side and put one coal in the generator. Each coal makes 16,000 JE of electrical energy.",
+  "Watch the green power gauge on the infuser. Both blocks can touch on any face. When you want to move them apart, connect them with Basic Universal Cable."],
+  ["jugcraft:heat_generator", "jugcraft:metallurgic_infuser"],
+  ["jugcraft:juganism/generator/heat", "jugcraft:juganism/metallurgic_infuser"]),
+ topic("3. Infuse your first circuit", [
+  "Put two redstone dust in Feed and one osmium ingot in Input. Redstone supplies 10 units per dust. The circuit needs 20 units and 10,000 JE.",
+  "After ten seconds, take the Basic Circuit from Output. If the arrow stops, check the status line, the green energy bar and the space in Output."],
+  ["jugcraft:basic_circuit"], ["jugcraft:juganism/control_circuit/basic"]),
+ topic("4. Make steel and enrich redstone", [
+  "Put two coal or one charcoal in Feed and an iron ingot in Input. Put the Enriched Iron back in Input for a second pass, then smelt the Steel Dust. Refuel your generator separately.",
+  "Two steel ingots and a redstone dust give eight cables. Four steel, four glass and one osmium make the Steel Casing for an Enrichment Chamber.",
+  "Enrich one redstone dust and use it to infuse four circuits. The chamber can also turn three raw osmium into four dust."],
+  ["jugcraft:steel_ingot", "jugcraft:enrichment_chamber"],
+  ["jugcraft:juganism/steel_casing", "jugcraft:juganism/enrichment_chamber"],
   links=[route("Choose a technology specialty", "technology"), link("Digital storage and automation", "jimta_network")]),
  topic("5. Share materials with magic", [
   "Copper, glass, crops and storage are useful to magical workshops too. Trade surplus components rather than requiring every player to build both branches.",

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "#c:shards/osmium",
+    "#c:shards/iron",
+    "#c:shards/gold",
+    "#c:shards/copper",
+    "#c:shards/tin",
+    "#c:shards/lead",
+    "#c:shards/uranium",
+    "#c:shards/silver"
+  ]
+}

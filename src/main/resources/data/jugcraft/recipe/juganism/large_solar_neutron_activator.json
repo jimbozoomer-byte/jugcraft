@@ -1,0 +1,30 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "tin"
+    }
+  ],
+  "category": "misc",
+  "type": "jugcraft:empty_parts",
+  "pattern": [
+    "SSS",
+    "BRB",
+    "TLT"
+  ],
+  "key": {
+    "B": "#c:storage_blocks/steel",
+    "L": "jugcraft:laser",
+    "R": "jugcraft:robit",
+    "S": "jugcraft:advanced_solar_generator",
+    "T": "jugcraft:ultimate_max_chemical_tank"
+  },
+  "result": {
+    "id": "jugcraft:large_solar_neutron_activator",
+    "count": 1
+  }
+}

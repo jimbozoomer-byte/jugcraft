@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:energy_cube",
+  "category": "equipment",
+  "key": {
+    "#": "jugcraft:atomic_alloy",
+    "A": "jugcraft:infused_alloy",
+    "E": "jugcraft:energy_tablet",
+    "I": "#c:ingots/refined_obsidian"
+  },
+  "pattern": [
+    "AEA",
+    "A#A",
+    " I "
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:atomic_disassembler"
+  }
+}

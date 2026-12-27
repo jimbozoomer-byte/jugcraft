@@ -1,0 +1,26 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "category": "misc",
+  "type": "jugcraft:pump_upgrade",
+  "pattern": [
+    "UQU",
+    "AEA",
+    "UTU"
+  ],
+  "key": {
+    "U": "#c:circuits/ultimate",
+    "Q": "jugcraft:quantum_entangloporter",
+    "A": "jugcraft:atomic_alloy",
+    "E": "jugcraft:juganism_electric_pump",
+    "T": "jugcraft:ultimate_fluid_tank"
+  },
+  "result": {
+    "id": "jugcraft:quantum_fluid_pump",
+    "count": 1
+  }
+}

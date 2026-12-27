@@ -30,7 +30,7 @@ public final class AnglerReview implements FabricClientGameTest {
                 hook.discard();
                 if(AnglerLog.book(p).catches().size()!=1)throw new AssertionError("Rod did not record catch");
             });
-            open(c);press(c,"Angler");
+            open(c);node(c,"fishing");
             c.runOnClient(mc->{
                 mc.gui.screen().keyPressed(new KeyEvent(KEY_F,0,MOD_CONTROL));
                 ((EditBox)mc.gui.screen().getFocused()).setValue("Atlantic Cod");
@@ -49,7 +49,7 @@ public final class AnglerReview implements FabricClientGameTest {
                 ((EditBox)mc.gui.screen().getFocused()).setValue("frozen ocean");
             });
             await(c,"Atlantic Cod");shot(c,"coast");
-            back(c);await(c,"Angler");
+            back(c);chart(c,"start");
         }
     }
 }

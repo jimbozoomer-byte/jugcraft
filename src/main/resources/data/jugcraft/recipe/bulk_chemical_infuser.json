@@ -14,7 +14,10 @@
   ],
   "key": {
     "T": "jugcraft:steel_tank",
-    "I": "jugcraft:chemical_infuser",
+    "I": [
+      "jugcraft:juganism_chemical_infuser",
+      "jugcraft:chemical_infuser"
+    ],
     "P": "#c:plates/steel",
     "F": "jugcraft:steel_fluid_pipe",
     "C": "jugcraft:basic_circuit"

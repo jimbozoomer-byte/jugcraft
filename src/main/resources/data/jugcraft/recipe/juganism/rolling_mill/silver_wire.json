@@ -1,0 +1,16 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:juganism_rolling_mill",
+  "ingredient": "jugcraft:silver_ingot",
+  "input_count": 1,
+  "result": {
+    "id": "jugcraft:silver_wire",
+    "count": 3
+  },
+  "time": 200
+}

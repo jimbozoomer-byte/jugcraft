@@ -1,0 +1,21 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "uranium"
+    }
+  ],
+  "type": "jugcraft:injecting",
+  "ingredient": "#c:ores/uranium",
+  "result": {
+    "count": 4,
+    "id": "jugcraft:uranium_shard"
+  },
+  "time": 200,
+  "infusion": "hydrogen_chloride",
+  "units": 200
+}

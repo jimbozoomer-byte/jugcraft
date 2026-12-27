@@ -1,0 +1,28 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "silver"
+    }
+  ],
+  "type": "jugcraft:juganism_pressing",
+  "ingredient": "minecraft:glass_pane",
+  "input_count": 3,
+  "result": {
+    "id": "jugcraft:reflector",
+    "count": 1
+  },
+  "time": 200,
+  "extra_input": {
+    "ingredient": "jugcraft:enriched_silver",
+    "count": 3
+  },
+  "third_input": {
+    "ingredient": "jugcraft:hdpe_sheet",
+    "count": 3
+  }
+}

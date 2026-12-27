@@ -1,6 +1,7 @@
 package io.github.jimbozoomer.jugcraft.client;
 
 import com.google.gson.JsonElement;
+import io.github.jimbozoomer.jugcraft.guide.ContentFamily;
 import io.github.jimbozoomer.jugcraft.agriculture.BlackpineAtlas;
 import io.github.jimbozoomer.jugcraft.guide.FieldJournal;
 import io.github.jimbozoomer.jugcraft.guide.FieldJournal.Goal;
@@ -54,17 +55,28 @@ final class FieldIndex {
         });
     }
 
+    // Index aliases alongside item names. Only index pages the reader can already open.
+    private final Map<String, String> keywords = new HashMap<>();
+    private String terms(String id) {
+        return keywords.computeIfAbsent(id, key -> {
+            String name = item(key);
+            if (name.isEmpty()) return "";
+            var family = ContentFamily.of(BuiltInRegistries.ITEM.getValue(Identifier.parse(key)));
+            return family == null ? name : name + " " + family.keywords();
+        });
+    }
+
     private void add(String slug, String title, String group, String icon, String preview, String detail, Target target) {
         String stable = slug + "/" + duplicates.merge(slug, 1, Integer::sum);
         String key = UUID.nameUUIDFromBytes(stable.getBytes(StandardCharsets.UTF_8)).toString();
-        String words = clean(String.join(" ", title, group, icon, item(icon), preview, detail));
+        String words = clean(String.join(" ", title, group, icon, terms(icon), preview, detail));
         entries.put(key, new Entry(key, title, group, icon, preview, words, target));
     }
 
     FieldIndex() {
         for (var path : FieldJournal.paths()) {
             StringJoiner detail = new StringJoiner(" ");
-            for (var goal : path.goals()) detail.add(words(goal)).add(item(goal.icon()));
+            for (var goal : path.goals()) detail.add(words(goal)).add(terms(goal.icon()));
             add("path/" + path.goals().getFirst().id(), path.title(), path.group(), path.goals().getFirst().icon(),
                     path.intro(), detail.toString(), new Journey(path));
         }
@@ -76,7 +88,7 @@ final class FieldIndex {
                 "magic route spellbook", new MapPage(1));
         for (var p : GuideProjects.load()) {
             var detail=new StringJoiner(" ").add(p.shortTitle());
-            for (var s : p.steps()) detail.add(s.title()).add(s.text()).add(s.item()).add(item(s.item()));
+            for (var s : p.steps()) detail.add(s.title()).add(s.text()).add(s.item()).add(terms(s.item()));
             add("project/"+p.id(),p.title(),p.route().equals("magic")?"Magic project":"Workshop project",
                     p.icon(),p.intro(),detail.toString(),new ProjectPage(p.route(),p.id()));
         }
@@ -88,7 +100,7 @@ final class FieldIndex {
                     : Component.translatable(p.title()).getString();
             String note = p.goal() == null ? p.note() : Component.translatable(p.note()).getString();
             var extra = new StringJoiner(" ").add("krampus blackpine atlas long night").add(p.trail());
-            if (p.cells() != null) for (String cell : p.cells()) extra.add(cell).add(item(cell));
+            if (p.cells() != null) for (String cell : p.cells()) extra.add(cell).add(terms(cell));
             add("atlas/" + (p.goal() != null ? p.goal() : atlas.goods().contains(p) ? p.icon() : p.title()),
                     name, "Hollow / " + (p.goal() == null ? p.group() : "Collection"), p.icon(), note,
                     extra.toString(), new Atlas(p));
@@ -107,11 +119,11 @@ final class FieldIndex {
                     if (!line.equals(title) && !line.isBlank()) text.add(line);
                     for (var i : row.icons()) {
                         if (icon.isEmpty()) icon = id(i);
-                        extra.add(id(i)).add(item(id(i)));
+                        extra.add(id(i)).add(terms(id(i)));
                     }
                     row.grid().ifPresent(grid -> {
-                        extra.add(id(grid.result())).add(item(id(grid.result())));
-                        for (var slot : grid.slots()) for (var i : slot) extra.add(id(i)).add(item(id(i)));
+                        extra.add(id(grid.result())).add(terms(id(grid.result())));
+                        for (var slot : grid.slots()) for (var i : slot) extra.add(id(i)).add(terms(id(i)));
                     });
                 }
                 if (icon.isEmpty()) icon = EncyclopediaScreen.chapterIcon(page.id(), page);
@@ -127,7 +139,7 @@ final class FieldIndex {
         else if (part.isJsonPrimitive() && part.getAsJsonPrimitive().isString()) {
             String value = part.getAsString();
             words.add(value);
-            if (value.contains(":")) words.add(item(value));
+            if (value.contains(":")) words.add(terms(value));
         }
     }
 

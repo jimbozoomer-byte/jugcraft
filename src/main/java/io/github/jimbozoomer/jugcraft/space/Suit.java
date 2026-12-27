@@ -133,8 +133,7 @@ public final class Suit extends Item {
 
     // Remember only the previous reading, per live connection. A pressure
     // transition should be audible even with several minutes left in the pack.
-    private static final java.util.Set<ServerPlayer> indoors =
-            java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
+    private static final java.util.Map<ServerPlayer,Atmosphere.Reserve> indoors = new java.util.WeakHashMap<>();
 
     static void tick(MinecraftServer server) {
         if (server.getTickCount()%20==0) {
@@ -157,11 +156,19 @@ public final class Suit extends Item {
 
     public static void breathe(ServerPlayer p) {
         if (!vacuum(p.level()) || p.getVehicle() instanceof Lander || p.isSpectator() || p.isCreative()) return;
-        if (Atmosphere.of(p.level()).safe(p)) {
-            if (indoors.add(p)) p.sendOverlayMessage(Component.literal("Cabin air breathable • Suit supply on standby"));
+        var gas=Atmosphere.of(p.level());
+        if (gas.safe(p)) {
+            var reading=gas.reserve(p);
+            var previous=indoors.put(p,reading);
+            if (!reading.notifyAfter(previous)) return;
+            if (reading.shortage()!=Atmosphere.Shortage.NONE) {
+                String advice=reading.seconds()<=10 ? "Seal suit now" : reading.shortage().action;
+                p.sendOverlayMessage(Component.literal("Cabin air "+clock(reading.seconds())+" • "+advice));
+            } else if (previous!=null) p.sendOverlayMessage(Component.literal("Cabin air supply restored"));
+            else p.sendOverlayMessage(Component.literal("Cabin air breathable • Suit supply on standby"));
             return;
         }
-        boolean lost=indoors.remove(p);
+        boolean lost=indoors.remove(p)!=null;
         if (lost) p.level().playSound(null,p.blockPosition(),SoundEvents.NOTE_BLOCK_BASS.value(),p.getSoundSource(),1,.55f);
         var pack = p.getItemBySlot(EquipmentSlot.CHEST);
         int remaining = air(pack);

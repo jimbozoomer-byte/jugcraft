@@ -1,0 +1,32 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "silicon"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "aluminum"
+    }
+  ],
+  "type": "jugcraft:juganism_pressing",
+  "ingredient": "jugcraft:microchip",
+  "input_count": 4,
+  "result": {
+    "id": "jugcraft:processor",
+    "count": 1
+  },
+  "time": 200,
+  "extra_input": {
+    "ingredient": "jugcraft:advanced_circuit",
+    "count": 1
+  },
+  "third_input": {
+    "ingredient": "jugcraft:alumina_plate",
+    "count": 1
+  }
+}

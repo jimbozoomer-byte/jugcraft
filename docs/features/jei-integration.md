@@ -19,6 +19,18 @@ Crafting-table recipes show in JEI's own crafting page when JEI's recipe sync re
 
 **The Mulch Maw's compost** (Concordance Chunk C, C-07; not merged; built in CI, the pages not seen in a client): every item a Mulch Maw eats has an information page with its worth in quarters of a nutrient, the highest of its Maw tags as the Maw reads them. Each tag's worth comes from `recipe_view.json` `garden_compost` (`tools/concordance_ecology.py` `compost_view()`, the worths `Garden.MULCH` gives the tags), and its items from the client's copy of the server's tags, so an item a data pack adds to a Maw tag is shown too; whether JEI registers these pages after the client has the server's tags is not confirmed ([arcane-concordance-ecology.md](arcane-concordance-ecology.md)).
 
+### Find a family of items
+
+Type **JugFactory**, **JugMagic**, **JugBuild**, **JugLife** or **JugAdventure** in the JEI search box. Search **JUGANISM** for the technology base or **aeronautic** for aircraft, airship parts and drones. Use plain words here. The `@jugcraft` filter still selects the whole mod.
+
+Open **Field Guide → Find Content** to check the search terms for a held item, start an aircraft or meet Vesper, the Mother of Bells. The local website guide uses the same names. Its two Mother of Bells links open the instructions directly.
+
+### Refresh the searchable catalog
+
+The shared terms live in `ContentFamily`. Run `EncyclopediaGameTests` with `-Djugcraft.familyAudit=true` in the isolated full-feature server. Then run `python tools/export_field_catalog.py <game-directory>/jugcraft-families.json <site>/app/jugcraft/field-guide/catalog/items.json`. This exports display names, registry paths and search terms. The guide requests the list when someone searches. Publication is separate.
+
+December 14 local checks by OpenAI Codex (GPT-6) include registry coverage, JEI searches, the in-game Find Content page and the website guide on desktop and mobile. Registry IDs and existing worlds are unchanged.
+
 ## How it works
 - **Optional:** the plugin compiles against JEI's API only (`compileOnly`, maven.blamejared.com). The JEI mod itself is an optional entry of the framework lock, which `build.gradle` loads at runtime in development and test runs unless `-PjugcraftOptionalIntegrations=false` (as CI's "optional integrations absent" job runs). The plugin class is reached only through JEI's `jei_mod_plugin` entrypoint, so Jugcraft runs normally without JEI.
 - **Recipes:** these are server data in 26.x and are not sent to clients. The plugin reads `assets/jugcraft/recipe_view.json` instead, which `tools/recipe_view.py` generates from the same tables as the recipe data.

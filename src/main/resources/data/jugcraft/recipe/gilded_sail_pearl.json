@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    "BCB",
+    " B "
+  ],
+  "key": {
+    "B": "jugcraft:sail_pearl",
+    "C": "jugcraft:lunar_selenite"
+  },
+  "result": {
+    "id": "jugcraft:gilded_sail_pearl",
+    "count": 4
+  }
+}

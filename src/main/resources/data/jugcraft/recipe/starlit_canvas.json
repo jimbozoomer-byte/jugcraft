@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    "BCB",
+    " B "
+  ],
+  "key": {
+    "B": "jugcraft:sail_pearl",
+    "C": "jugcraft:dawn_drop"
+  },
+  "result": {
+    "id": "jugcraft:starlit_canvas",
+    "count": 4
+  }
+}

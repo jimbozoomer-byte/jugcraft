@@ -3472,13 +3472,20 @@ public class JugcraftGameTests {
 		helper.succeed();
 	}
 
-	/** Batch 27: free runners take away all fall damage and step up half a block more, on top of their armor. */
+	/** Free Runners retain the passive step. Only paid landings get protection. */
 	@GameTest
 	public void freeRunnersCancelFallDamage(GameTestHelper helper) {
-		ItemAttributeModifiers modifiers = new ItemStack(JugcraftGear.FREE_RUNNERS).get(DataComponents.ATTRIBUTE_MODIFIERS);
+		var boots = new ItemStack(JugcraftGear.FREE_RUNNERS);
+		ItemAttributeModifiers modifiers = boots.get(DataComponents.ATTRIBUTE_MODIFIERS);
 		helper.assertTrue(modifiers != null, "Free runners have no attribute modifiers");
-		helper.assertTrue(modifiers.modifiers().stream().anyMatch(entry -> entry.attribute().equals(Attributes.FALL_DAMAGE_MULTIPLIER)
-				&& entry.modifier().amount() == JugcraftGear.RUNNERS_FALL_DAMAGE), "No fall damage modifier");
+		var player = helper.makeMockServerPlayerInLevel();
+		player.setItemSlot(EquipmentSlot.FEET, boots);
+		var fall = player.damageSources().fall();
+		helper.assertTrue(io.github.jimbozoomer.jugcraft.gear.Exosuit.cushion(player, fall, 10) == 10,
+				"No free immunity on a flat battery");
+		Chargeable.charge(boots, 500);
+		helper.assertTrue(io.github.jimbozoomer.jugcraft.gear.Exosuit.cushion(player, fall, 10) == 0
+				&& Chargeable.energy(boots) == 0, "Spend exactly 50 JE per prevented damage point");
 		helper.assertTrue(modifiers.modifiers().stream().anyMatch(entry -> entry.attribute().equals(Attributes.STEP_HEIGHT)
 				&& entry.modifier().amount() == JugcraftGear.RUNNERS_STEP_HEIGHT), "No step height modifier");
 		helper.assertTrue(modifiers.modifiers().stream().anyMatch(entry -> entry.attribute().equals(Attributes.ARMOR)),

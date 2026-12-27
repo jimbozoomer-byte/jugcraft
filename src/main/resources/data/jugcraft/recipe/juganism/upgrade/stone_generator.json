@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "minecraft:water_bucket",
+    "A": "jugcraft:infused_alloy",
+    "B": "minecraft:lava_bucket",
+    "G": "minecraft:glass"
+  },
+  "pattern": [
+    " G ",
+    "#AB",
+    " G "
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:juganism_stone_generator_upgrade"
+  }
+}

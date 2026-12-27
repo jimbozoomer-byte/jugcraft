@@ -242,6 +242,49 @@ def texture(ref):
             if animated or img.size != (512, 256):
                 err(f"Texture {ref} must match the sled shelf model's static 512x256 UV sheet")
             return
+        if ref == "jugcraft:block/juganism/models/digital_miner_screen_cmd":
+            if animated or img.size != (256, 256):
+                err(f"Texture {ref} must match the static 256x256 CORE console artwork")
+            return
+        # These displays are mapped to model faces at their supplied resolution.
+        # Compare the runtime digest to the owner input, not just the output ledger.
+        engineering_sheet = {"quantum_digital_pump/sight_on": (11, 10),
+                             "quantum_digital_pump/sight_off": (11, 10),
+                             "quantum_digital_pump/screen": (176, 40),
+                             "quantum_digital_miner/screen": (704, 704),
+                             "quantum_digital_time_overclocker/screen": (352, 80)}
+        if ref.startswith("jugcraft:block/juganism/") and (key := ref.split("juganism/", 1)[1]) in engineering_sheet:
+            ledger = json.loads((Path(__file__).parent / "data/juganism-import.json").read_bytes())
+            source = f"JUGANISM ENGINEERING/assets/mekanismengineering/textures/block/{key}.png"
+            digest = hashlib.sha256(Path(png).read_bytes()).hexdigest()
+            if animated or img.size != engineering_sheet[key] or digest != ledger["inputs"].get(source):
+                err(f"Texture {ref} must match the static ENGINEERING sheet {engineering_sheet[key]}")
+            return
+        # The three-block MM housings and displays use packed UVs across the full supplied atlas.
+        if ref.startswith("jugcraft:block/juganism/large_machine/"):
+            machine, _, sheet = ref.rpartition("large_machine/")[2].partition("/")
+            # The MM gas generator uses a distinct registry ID to preserve the earlier machine.
+            native = "juganism_" + machine if machine == "large_gas_burning_generator" else machine
+            if native in juganism.more.LARGE and (sheet == "screen_cmd" or sheet == "base"
+                                                   and machine != "large_rotary_condensentrator"):
+                ledger = json.loads((Path(__file__).parent / "data/juganism-import.json").read_bytes())
+                source = f"JUGANISM MM/assets/mekmm/textures/block/large_machine/{machine}/{sheet}.png"
+                digest = hashlib.sha256(Path(png).read_bytes()).hexdigest()
+                size = 128 if machine == "large_gas_burning_generator" and sheet == "base" else 256
+                if animated or img.size != (size, size) or digest != ledger["inputs"].get(source):
+                    err(f"Texture {ref} must match its supplied static {size}x{size} MM sheet")
+                return
+        # Packed CORE equipment sheets use their original UV layouts.
+        equipment_sheet = {"jugcraft:item/juganism/free_runners": (64, 32),
+                           "jugcraft:item/juganism/atomic_disassembler": (64, 32),
+                           "jugcraft:item/juganism/jetpack": (128, 64),
+                           "jugcraft:item/juganism/scuba_set": (128, 64)}.get(ref)
+        if ref in {'jugcraft:item/juganism/shield/' + name.removesuffix('_shield') for name in juganism.kit.SHIELDS}:
+            equipment_sheet = (64, 64)
+        if equipment_sheet is not None:
+            if animated or img.size != equipment_sheet:
+                err(f"Texture {ref} must match the static CORE equipment sheet {equipment_sheet}")
+            return
         if not animated and max(img.size) <= 1024 and jimtafacts_catalog.original_texture(png):
             return  # Supplied rectangular face atlases retain their original pixels and mapped UVs.
         if not animated and ref == "jugcraft:menagerie/rotten/block/treasure_chest" and img.size == (48, 32):
@@ -283,14 +326,15 @@ def _owner_sized_gun_atlases():
     return limits
 
 
-# The special item renderers registered by client/StructureItemRenderers.java.
-# The special item models: the 3D miniatures (client/StructureItemRenderers.java), and GeckoLib's animated items.
-SPECIAL_ITEM_RENDERERS = {f"{MOD}:equipment", f"{MOD}:power_line", f"{MOD}:drone", "geckolib:geckolib"}
+# Special item codecs include the miniatures, Artisan designs and GeckoLib's animated items.
+ARTISAN_RENDERER = f"{MOD}:artisan_furniture"
+SPECIAL_ITEM_RENDERERS = {ARTISAN_RENDERER, f"{MOD}:equipment", f"{MOD}:power_line", f"{MOD}:drone", "geckolib:geckolib", "minecraft:shield"}
 # Native codecs registered by the collection's client renderers.
 SPECIAL_ITEM_RENDERERS.update("jugcraft:" + name for name in (
     "aquatic_station", "arcane_skull", "arcane_jar_souls", "botanical_gaia_head",
     "botanical_mechanism", "botanical_potato", "botanical_pylon", "owner_home",
-    "supps_contents", "supps_altimeter", "personal_loot", "jimta_facade", "jimta_pyrium"))
+    "supps_contents", "supps_altimeter", "personal_loot", "jimta_facade", "jimta_pyrium", "wind_generator",
+    "large_wind_generator", "solar_heat_generator"))
 
 
 @cache
@@ -319,22 +363,56 @@ def _sharp(name):
             or name in nuclear_storage.SHARP)
 
 
-def item_models(definition):
+def check_artisan_preview(definition):
+    """The unit codec reads the design from the stack. The base supplies vanilla display transforms."""
+    if definition != {"type": "minecraft:special", "base": "minecraft:block/oak_planks",
+                      "model": {"type": ARTISAN_RENDERER}}:
+        err(f"{ARTISAN_RENDERER} requires the oak planks special base and a renderer with only its type field")
+
+    def java(name):
+        path = CLIENT_JAVA_ROOT / (name + ".java")
+        try:
+            source = path.read_text(encoding="utf-8")
+        except OSError as exc:
+            err(f"Cannot check {ARTISAN_RENDERER} in {path.name}: {exc}")
+            return ""
+        return re.sub(r"/\*.*?\*/|//[^\n]*|\s+", "", source, flags=re.S)
+
+    if "ArtisanItemRenderer.register();" not in java("JugcraftClient"):
+        err(f"JugcraftClient must register the {ARTISAN_RENDERER} item renderer")
+    renderer = java("ArtisanItemRenderer")
+    if ('SpecialModelRenderers.ID_MAPPER.put(Jugcraft.id("artisan_furniture"),Unbaked.CODEC);' not in renderer
+            or 'MapCodec<Unbaked>CODEC=MapCodec.unit(newUnbaked());' not in renderer):
+        err(f"ArtisanItemRenderer must bind {ARTISAN_RENDERER} to its unit codec")
+
+
+def item_models(definition, item=None):
     """Every model an item definition can show, through select (the blueprint's kinds), condition and range_dispatch
     (the power bow's draw). A special model (the miniatures of client/StructureItemRenderers.java) shows its base
     model's display and particle, and one of the special renderers the client registers."""
+    if not isinstance(definition, dict):
+        err(f"{item or 'Item'} has no item model object")
+        return
+    if item == "artisan_furniture":
+        check_artisan_preview(definition)
     if definition.get("type") == "minecraft:special":
-        model(definition["base"])
-        if definition["model"].get("type") not in SPECIAL_ITEM_RENDERERS:
-            err(f"An item's special model is of {definition['model'].get('type')}, not one of {sorted(SPECIAL_ITEM_RENDERERS)}")
+        base = definition.get("base")
+        if isinstance(base, str) and base:
+            model(base)
+        else:
+            err(f"{item or 'Item'} needs a special model base reference")
+        renderer = definition.get("model")
+        kind = renderer.get("type") if isinstance(renderer, dict) else None
+        if not isinstance(kind, str) or kind not in SPECIAL_ITEM_RENDERERS:
+            err(f"{item or 'Item'} has an unknown special model {kind}, expected one of {sorted(SPECIAL_ITEM_RENDERERS)}")
+        elif kind == ARTISAN_RENDERER and item != "artisan_furniture":
+            check_artisan_preview(definition)
         return
     if "model" in definition:
         if isinstance(definition["model"], str):
             model(definition["model"])
         else:
             item_models(definition["model"])  # a special model's renderer (GeckoLib's guns) names no model of its own
-    if definition.get("type") == "minecraft:special":
-        model(definition["base"])  # the base model gives a special model its display transforms and particle
     for child in definition.get("models", []):
         item_models(child)
     for case in definition.get("cases", []):
@@ -346,16 +424,19 @@ def item_models(definition):
         item_models(entry["model"])
 
 
+import juganism
+
+
 def check_assets(registered):
     import bulk_furnaces
     import vehicle_bays
     import starter_workshop
     import storage_crates
     import newest_registry
-    native_blocks = set(bulk_furnaces.SIZES) | newest_registry.entries()["block"] | mars_registry.entries()["block"] | wayfarer_registry.BLOCKS | civic_registry.BLOCKS | {"chess_table", "checkers_table", "giant_turkey_feast"}
+    native_blocks = juganism.ALL_BLOCKS | set(bulk_furnaces.SIZES) | newest_registry.entries()["block"] | mars_registry.entries()["block"] | wayfarer_registry.BLOCKS | civic_registry.BLOCKS | {"chess_table", "checkers_table", "giant_turkey_feast"}
     crates = [metal + '_crate' for metal, _ in storage_crates.TIERS]
     lang = load(ASSETS / "lang" / "en_us.json") or {}
-    for block in (sorted(mars_registry.entries()["block"]) + list(bulk_furnaces.SIZES) + all_blocks() + machine_blocks() + ag.all_blocks() + petro.petro_blocks() + deposits.all_blocks()
+    for block in (sorted(juganism.ALL_BLOCKS) + sorted(mars_registry.entries()["block"]) + list(bulk_furnaces.SIZES) + all_blocks() + machine_blocks() + ag.all_blocks() + petro.petro_blocks() + deposits.all_blocks()
                   + list(tank_display.BLOCKS) + plastic.blocks() + ph.blocks() + (town_assets.blocks() + styx.blocks()) + seasons.BLOCKS
                   + construction.blocks() + control_electronics.blocks() + rocketry.blocks() + dieselworks.blocks() + kaiserworks.blocks() + trenchworks.blocks() + fortifications.blocks() + bunkerworks.blocks() + aged_wood.blocks() + fire_control.blocks()
                   + concordance.blocks() + guns.blocks() + industrial_forms.blocks() + list(vehicle_bays.BLOCKS) + menagerie.blocks() + starter_workshop.BLOCKS + ["cursed_mirror"]
@@ -379,8 +460,8 @@ def check_assets(registered):
         if item in CROPS or item in ag.itemless_blocks() or item in plant_interior.NO_ITEM or item in menagerie.itemless_blocks():
             continue
         definition = load(ASSETS / "items" / f"{item}.json")
-        if definition:
-            item_models(definition["model"])
+        if definition is not None:
+            item_models(definition.get("model") if isinstance(definition, dict) else None, item)
         if item in native_blocks and f"block.{MOD}.{item}".replace("/", ".") not in lang:
             err(f"Missing name for block {item}")
         if item not in native_blocks and item not in jimtafacts_catalog.blocks() and item not in (all_blocks() + machine_blocks() + ag.all_blocks() + petro.petro_blocks() + deposits.all_blocks()
@@ -394,7 +475,7 @@ def check_assets(registered):
 def check_petro():
     """Petroleum fluids: Java registers exactly tools/petro.py's fluids, each with its block, textures and names."""
     java = (JAVA_ROOT / "chemistry" / "PetroFluids.java").read_text(encoding="utf-8")
-    declared = re.findall(r'= fluid\("([a-z_]+)", (\d+), (\d+), (\d+)', java)
+    declared = re.findall(r'(?m)^\s*(?:[A-Z_0-9]+ = )?fluid\("([a-z_]+)", (\d+), (\d+), (\d+)', java)
     expected = [(f, str(i["tick_delay"]), str(i["slope"]), str(i["drop_off"])) for f, i in petro.FLUIDS.items()]
     if declared != expected:
         err(f"PetroFluids.java fluids {declared} != tools/petro.py {expected}")
@@ -405,7 +486,7 @@ def check_petro():
     blocks_java = re.findall(r'= register\("([a-z_]+)"', (JAVA_ROOT / "chemistry" / "PetroBlocks.java").read_text(encoding="utf-8"))
     if blocks_java != list(petro.BLOCKS):
         err(f"PetroBlocks.java blocks {blocks_java} != tools/petro.py {list(petro.BLOCKS)}")
-    gases = re.findall(r'= gas\("([a-z_]+)"', java)
+    gases = re.findall(r'(?m)^\s*(?:[A-Z_]+ = )?gas\("([a-z_]+)"', java)
     if gases != list(petro.GASES):
         err(f"PetroFluids.java gases {gases} != tools/petro.py {list(petro.GASES)}")
     fuels_java = (JAVA_ROOT / "chemistry" / "FluidFuels.java").read_text(encoding="utf-8")
@@ -586,6 +667,10 @@ def item_units(ref):
         return {}  # Reusable food; neither cooking route contains or recovers metal.
     if ns == MOD and path == "deep_drilling_assembly":
         return {}  # Assembled machinery: no ingot-recovery recipe, like the deposit drill itself.
+    if ref in {"#c:circuits/basic", "jugcraft:energy_tablet", "jugcraft:basic_chemical_tank"}:
+        return {}  # The workshop equipment recipes consume these finished parts with no ingot recovery.
+    if ns == MOD and path in juganism.MACHINES:
+        return {}  # Finished machines have no metal-recovery route.
     if ns == MOD and path in vehicle_bays.BLOCKS:
         return {}  # Like other assembled machines, bays have no ingot-recovery recipe.
     # Animal products, cloth, stone, pet tokens and crafted equipment have no
@@ -653,6 +738,12 @@ def item_units(ref):
     if path == "alumina":
         # Bayer-process alumina: one ingot of aluminum each, smelted out in the electrolytic cell.
         return {"aluminum": 9}
+    # The compact Assembly Table uses two redstone-infused copper ingots and
+    # one casing made from four steel ingots around an osmium ingot.
+    if path == "infused_alloy":
+        return {"copper": 9}
+    if path == "steel_casing":
+        return {"steel": 36, "osmium": 9}
     if path in NON_METAL:
         return {}
     if path in plastic.blocks() or path in exosuit.items() or path in grapple.items() or path in field_chemistry.items() or path in pharmacology.items()\
@@ -758,7 +849,7 @@ def check_recipes(registered):
                 err(f"{name}: gated by {groups} but its result belongs to {owner} (any of them)")
 
         kind = recipe["type"]
-        if kind == "minecraft:crafting_shaped":
+        if kind in ("minecraft:crafting_shaped", "jugcraft:workshop_gear", "jugcraft:meka_equipment", "jugcraft:tool_assembly"):
             symbols = "".join(recipe["pattern"])
             used = set(symbols) - {" "}
             if used != set(recipe["key"]):
@@ -1010,8 +1101,13 @@ def check_tags():
                                                     + concordance.items() + concordance.blocks() + concordance.itemless_blocks())
         import nouveau_content
         known = set(known)
-        if registry in ('block', 'item'): known.update(bulk_furnaces.SIZES)
-        if registry == 'block': known.update(civic_registry.BLOCKS | wayfarer_registry.BLOCKS)
+        if registry in ('block', 'item'):
+            known.update(bulk_furnaces.SIZES)
+            known.update(juganism.ALL_BLOCKS)
+        if registry == 'item': known.update(juganism.ITEMS.keys() | juganism.ENGINEERING_ITEMS | juganism.kit.NEW_ITEMS | set(juganism.more.ITEMS) | juganism.additions.ITEMS | {"connector"})
+        if registry == 'block':
+            known.update(civic_registry.BLOCKS | wayfarer_registry.BLOCKS)
+            known.add("juganism_wind_mast")  # Internal tower cells have no portable item.
         if registry == 'item': known.update(civic_registry.ITEMS | wayfarer_registry.ITEMS)
         if registry == 'block': known.update(pharmacology.blocks())
         import newest_registry
@@ -1127,7 +1223,7 @@ def check_tags():
 
 def check_worldgen():
     import newest_registry
-    native_blocks = newest_registry.entries()["block"] | wayfarer_registry.BLOCKS
+    native_blocks = juganism.ALL_BLOCKS | newest_registry.entries()["block"] | wayfarer_registry.BLOCKS
     if any((DATA / MOD / "worldgen" / "configured_feature").rglob('*.json')):
         err("worldgen/configured_feature/ is the pre-26.x layout; Minecraft 26.3 reads worldgen/feature/")
     for path in sorted((DATA / MOD / "worldgen" / "feature").glob("*.json")):
@@ -3845,6 +3941,8 @@ def check_java():
         err(f"JugcraftWorldgen adds {in_java}, data defines {placed}")
     owners = {placed: feature for placed, (_, feature) in ore_gen_owners().items()}
     owners.update({rock: info["feature"] for rock, info in ROCKS.items()})
+    osmium = {"osmium_" + band for band in juganism.OSMIUM_VEINS}
+    owners.update(dict.fromkeys(osmium, "machines"))
     for name, feature in re.findall(r'\{"([a-z_]+)", "([a-z_]+)"\}', worldgen) + re.findall(r'add\("([a-z_]+)", "([a-z_]+)"', worldgen):
         owner = owners.get(name)
         if feature != owner:
@@ -3859,7 +3957,7 @@ def check_java():
     if sorted(java_list("biomeOres")) != limited:
         err(f"JugcraftWorldgen.biomeOres {sorted(java_list('biomeOres'))} != the veins with biomes in tools/materials.py {limited}")
     from mineral_sands import SANDS
-    if sorted(java_list("ores")) != sorted((set(gens) - set(limited)) | set(SANDS)):
+    if sorted(java_list("ores")) != sorted((set(gens) - set(limited)) | set(SANDS) | osmium):
         err(f"JugcraftWorldgen.ores {sorted(java_list('ores'))} != the Overworld-wide veins in tools/materials.py")
     for name, info in SANDS.items():
         feature = load(DATA / MOD / "worldgen" / "feature" / f"ore_{name}.json") or {}
@@ -4026,6 +4124,12 @@ def cheapest_electrolysis(fluid, _seen=None):
                 spent = inputs(recipe)
                 if spent is not None:
                     costs.append((recipe["ticks"] * per_tick + spent) / result[1])
+    # CORE's separator upgrades increase throughput and buffer size. The cost per split stays fixed.
+    for source, (volume, left, left_mb, right) in juganism.SEPARATION.items():
+        feed = "minecraft:water" if source == "water" else f"{MOD}:{source}"
+        draw = juganism.SEPARATOR_JE * (2 if source == "heavy_water" else 1)
+        offer({"ticks": 1, "fluids": [(feed, volume)],
+               "fluid_results": [(f"{MOD}:{left}", left_mb), (f"{MOD}:{right}", 1)]}, draw)
     for machine, recipes in petro.FLUID_RECIPES.items():
         use = machines.STATS.get(machine, {}).get("use_per_tick", 0)
         for recipe in recipes:
@@ -4038,7 +4142,11 @@ def cheapest_electrolysis(fluid, _seen=None):
         for recipe in recipes:
             base_use = recipe.get("energy_per_tick", 0) or use
             discounted = max(1, round(base_use * 0.8 ** 4)) if info["upgrades"] else base_use
-            offer(recipe, industrial_forms.form_energy(form, discounted))
+            per_tick = industrial_forms.form_energy(form, discounted)
+            if info["family"] == "electrolytic_cell":
+                hydrogen = sum(r[1] for r in recipe.get("fluid_results", []) if r[0] == "jugcraft:hydrogen")
+                per_tick = max(per_tick, math.ceil(hydrogen * 200 / recipe["ticks"]))
+            offer(recipe, per_tick)
     return min(costs) if costs else None
 
 
@@ -4247,6 +4355,26 @@ def check_electrolysis_floor():
             f"profile saving, below the {ELECTROLYSIS_FLOOR} JE/mB electrolysis floor")
 
 
+def rebuildable_ores():
+    """A Combiner adds a second source for ore blocks that already generate in the world."""
+    world = DATA / MOD / "worldgen"
+    mined = set()
+    for path in (world / "feature").glob("ore_*.json"):
+        placed = world / "placed_feature" / path.name
+        if not placed.is_file() or load(placed).get("feature") != f"{MOD}:{path.stem}":
+            continue
+        feature = load(path)
+        if feature.get("type") in ("minecraft:ore", f"{MOD}:surface_linked_ore"):
+            ore = feature.get("ore", feature)
+            mined.update(target["state"] for target in ore["targets"] if isinstance(target["state"], str))
+    rebuilt = set()
+    for path in (DATA / MOD / "recipe/juganism/processing").rglob("*.json"):
+        recipe = load(path)
+        if recipe.get("type") == f"{MOD}:combining":
+            rebuilt.add(recipe["result"]["id"])
+    return mined & rebuilt
+
+
 def check_self_output_gates():
     """No machine's construction needs an item that only that machine can make (docs/features/
     industrial-copper-entry-aluminum.md): for every machine that runs recipes, each ingredient of its crafting recipe,
@@ -4284,7 +4412,7 @@ def check_self_output_gates():
         found = [ref for value in data.get("key", {}).values() for ref in refs(value)]
         for key in ("ingredients", "items", "inputs"):
             found += [ref for item in data.get(key, []) or [] for ref in refs(item)]
-        for key in ("input", "ingredient", "tool"):
+        for key in ("input", "ingredient", "extra_input", "tool"):
             if key in data:
                 found += refs(data[key])
         return found
@@ -4292,6 +4420,8 @@ def check_self_output_gates():
     type_blocks = {}
     for block, (_, kind) in recipe_view.LISTS.items():
         type_blocks.setdefault(f"{MOD}:{kind}", set()).add(f"{MOD}:{block}")
+        if block == "circuit_assembler":
+            type_blocks[f"{MOD}:{kind}"].update({"jugcraft:jimta_assembly_table", "jugcraft:jimta_integration_table"})
     for name, spec in petro.FLUID_MACHINES.items():
         if spec.get("recipe_type"):
             type_blocks.setdefault(f"{MOD}:{spec['recipe_type']}", set()).add(f"{MOD}:{name}")
@@ -4333,8 +4463,10 @@ def check_self_output_gates():
             return not values or any(available(value, reached) for value in values)
         return ref.startswith("minecraft:") or ref not in produced or ref in reached
 
+    mined = rebuildable_ores()
+
     def reachable_without(block):
-        reached, changed = set(), True
+        reached, changed = mined.copy(), True
         while changed:
             changed = False
             for makers, needs, made, _ in recipes:
@@ -4352,6 +4484,11 @@ def check_self_output_gates():
             continue
         reached = reachable_without(block)
         for _, needs, _, name in builds:
+            # This is a skin swap for pre-existing machines. A new Crusher
+            # cannot be obtained from the old shell or vice versa from scratch.
+            if (block == "jugcraft:crusher" and name == "jimtafacts_industry/jimta_macerator_restore.json"
+                    and needs == ["jugcraft:jimta_macerator"]):
+                continue
             gated = [ref for ref in needs if not available(ref, reached)]
             if gated:
                 err(f"{block}: its recipe {name} needs {gated}, which only it can make: a self-output gate")
@@ -4509,6 +4646,33 @@ def check_handbook(registered):
             if craft:
                 refs += [ref for ref in craft["grid"] if ref] + [craft["result"]]
             refs += [step["item"] for step in page.get("steps", [])]
+            refs += page.get("products", [])
+            if "packing" in page:
+                supplies = page["packing"]
+                refs += list(supplies)
+                if not 1 <= len(supplies) <= 10 or any(type(n) is not int or n <= 0 for n in supplies.values()):
+                    err(f"handbook: check the supply list in {page['title']}")
+            if "rear" in page:
+                run = page["rear"]
+                if set(run) != {"source", "target", "cable"}:
+                    err(f"handbook: missing cable endpoint in {page['title']}")
+                refs += list(run.values())
+            column = page.get("column")
+            if column is not None:
+                if not 2 <= len(column) <= 8:
+                    err(f"handbook: check height in {page['title']}")
+                for level in column:
+                    refs.append(level["item"])
+                    if not level.get("label") or not level.get("hint"):
+                        err(f"handbook: missing block or action in {page['title']}")
+            layout = page.get("layout")
+            if layout is not None:
+                if len(layout) != 4:
+                    err(f"handbook: {page['title']} needs four cells in its layout")
+                for index, cell in enumerate(layout):
+                    refs.append(cell["item"])
+                    if not cell.get("label") or (index % 2 and "right" in cell) or ("down" in cell and index >= 2) or ("up" in cell and index < 2):
+                        err(f"handbook: check labels and directions in {page['title']}")
             for row in page.get("recipes", []):
                 refs += [ref for ref, _ in row["in"]] + [row["out"][0]] + [ref for ref, _ in row.get("extra", [])]
     for ref in refs:
@@ -14164,7 +14328,7 @@ def check_acquisition(registered):
     rows = {**aq.WORKSHOP, **aq.FACTORY}
     wanted = {aq.recipe_file(item, how) for item, how in rows.items()} - {None}
     if "public void theWorkshopsRecipesLoad(" not in journey or not listed \
-            or set(re.findall(r'"([a-z_]+)"', listed.group(1))) != wanted:
+            or set(re.findall(r'"([a-z0-9_/]+)"', listed.group(1))) != wanted:
         err("ConcordanceJourneyGameTests.theWorkshopsRecipesLoad must load the recipe of every workshop row "
             f"(WORKSHOP_RECIPES: {sorted(wanted)})")
     for item in aq.CHUNK_C_ITEMS:
@@ -22430,9 +22594,15 @@ def check_poultice_credit(co, lang):
         # heal's amount for Nouveau statuses; since main's #475, JimtaSpellStatusMixin rescales a heal for Jimtafacts'
         # spell statuses and JimtaCurioLivingMixin wards an effect off a curio's wearer. The credit counts at most the
         # health that rose (Encounter.readMending, held above). Each stays allowed only while it names nothing of the
-        # fight's credit; any other heal() or effect mixin is refused.
-        mains = path.name in ("NouveauThreadMixin.java", "JimtaSpellStatusMixin.java", "JimtaCurioLivingMixin.java",
-                               "BotanicalAncientWillMixin.java", "BotanicalGaiaMinionMixin.java", "WildMoonEffectsMixin.java") \
+        # fight's credit. The PvP guard only rejects incoming harmful effects from other players.
+        # Keep that allowance narrower still: no hooks for healing, duration, or effect ticking.
+        pvp_guard = (path.name == "PlayerCombatEffectsMixin.java"
+                     and re.findall(r'@Inject\(method = "([^"(]+)', text) == ["addEffect", "forceAddEffect"]
+                     and "== MobEffectCategory.HARMFUL" in text
+                     and "PlayerCombat.fromOtherPlayer(victim, source)" in text
+                     and not re.search(r'heal|regeneration|duration|tickEffects|beneficial', text, re.I))
+        mains = (pvp_guard or path.name in ("NouveauThreadMixin.java", "JimtaSpellStatusMixin.java", "JimtaCurioLivingMixin.java",
+                               "BotanicalAncientWillMixin.java", "BotanicalGaiaMinionMixin.java", "WildMoonEffectsMixin.java")) \
             and not re.search(r'\b(Encounter|BrewItem|Mending|mended|poultice|Poultice)\b', text)
         if not mains and (re.search(r'RegenerationMobEffect|MobEffectInstance|tickEffects', text) or re.search(r'"heal', text)):
             err(f"{path.relative_to(ROOT)}: no mixin for the poultice's credit (CLAUDE.md; C-02 reads Regeneration's own time)")
@@ -29333,6 +29503,13 @@ def registered_items():
     registered |= set(thanksgiving_data.FOODS) | {
         'pilgrim_coat_costume', 'pilgrim_dress_costume', 'giant_turkey_feast',
         'chess_table', 'checkers_table'}
+    registered.update(juganism.ALL_BLOCKS)
+    registered.update(juganism.ITEMS)
+    registered.update(juganism.ENGINEERING_ITEMS)
+    registered.update(juganism.kit.NEW_ITEMS)
+    registered.update(juganism.more.ITEMS)
+    registered.update(juganism.additions.ITEMS)
+    registered.add("connector")
     return registered
 
 
@@ -29579,7 +29756,7 @@ def check_aluminum_bootstrap():
         for field in ("ingredients", "items", "fluids"):
             for spec in recipe.get(field, []) or []:
                 found.append(alternatives(spec))
-        for field in ("ingredient", "input", "base", "addition", "template"):
+        for field in ("ingredient", "input", "extra_input", "base", "addition", "template"):
             if field in recipe:
                 found.append(alternatives(recipe[field]))
         return [choices for choices in found if choices]
@@ -29601,6 +29778,7 @@ def check_aluminum_bootstrap():
     # Vanilla smelts mined clay balls into bricks independently of Jugcraft's
     # newly-added reversible brick/block compressor and extractor recipes.
     reachable = {'minecraft:clay_ball', 'minecraft:brick'}
+    reachable.update(ref for ref in rebuildable_ores() if not withheld(ref))
 
     def ok(choice):
         if choice.startswith("#"):

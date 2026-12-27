@@ -61,8 +61,10 @@ public final class BlackpineAtlasClientTests implements FabricClientGameTest {
             host.runCommand("gamemode creative @p");
             host.runCommand("advancement grant @p only jugcraft:long_night/houses theatre");
             host.runCommand("execute as @p run krampus book");
+            QuestReview.chart(c,"blackpine");
+            c.takeScreenshot("atlas_long_night");
+            QuestReview.node(c,"theatre");
             c.waitFor(mc->mc.gui.screen() instanceof BlackpineAtlasScreen);
-            click(c,"Sugarplum Theatre");
             c.waitTicks(3);
             c.takeScreenshot("atlas_travel");
             click(c,"View item");
@@ -88,7 +90,15 @@ public final class BlackpineAtlasClientTests implements FabricClientGameTest {
             click(c,"The Four Houses");
             c.waitTicks(3);
             c.takeScreenshot("atlas_progress");
-            c.runOnClient(mc->{mc.gui.screen().onClose();mc.options.fov().set(fov);mc.options.guiScale().set(scale);mc.resizeGui();});
+            QuestReview.back(c);
+            QuestReview.chart(c,"blackpine");
+            QuestReview.node(c,"finds");
+            QuestReview.chart(c,"blackpine_finds");
+            QuestReview.node(c,"jugcraft:krampus_aurora_globe");
+            c.waitFor(mc->mc.gui.screen() instanceof BlackpineAtlasScreen);
+            QuestReview.back(c);
+            QuestReview.chart(c,"blackpine_finds");
+            c.runOnClient(mc->{mc.gui.setScreen(null);mc.options.fov().set(fov);mc.options.guiScale().set(scale);mc.resizeGui();});
         }
     }
 }

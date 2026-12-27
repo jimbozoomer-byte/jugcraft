@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:bin_upgrade",
+  "category": "misc",
+  "key": {
+    "A": "jugcraft:atomic_alloy",
+    "C": "#c:circuits/ultimate",
+    "P": "jugcraft:elite_bin",
+    "_": "#minecraft:stone_crafting_materials"
+  },
+  "pattern": [
+    "_C_",
+    "APA",
+    "___"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:ultimate_bin"
+  }
+}

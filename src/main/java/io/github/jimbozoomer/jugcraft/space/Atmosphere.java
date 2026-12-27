@@ -26,9 +26,13 @@ public final class Atmosphere extends SavedData {
     private static final SavedDataType<Atmosphere> TYPE=new SavedDataType<>(Jugcraft.id("station_air"),Atmosphere::new,CODEC,null);
 
     public enum Seal { CLOSED, BREACH, UNKNOWN, OVERSIZE, BLOCKED, WAITING }
-    record Survey(Seal seal,List<BlockPos> cells,BlockPos opening) {}
+    record Survey(Seal seal,List<BlockPos> cells,BlockPos opening,boolean exceededLimit) {
+        Survey(Seal seal,List<BlockPos> cells,BlockPos opening) { this(seal,cells,opening,false); }
+    }
     private final Long2IntLinkedOpenHashMap gas=new Long2IntLinkedOpenHashMap();
     private final LongOpenHashSet breathable=new LongOpenHashSet();
+    // Transient. Store one shared reading only at the eye cells of crew on reserve air.
+    private final Map<BlockPos,Reserve> reserves=new HashMap<>();
     private final Map<BlockPos,LifeSupport.Unit> pending=new LinkedHashMap<>();
     private long lastSurvey=Long.MIN_VALUE;
     private int firstVent;
@@ -66,6 +70,50 @@ public final class Atmosphere extends SavedData {
     }
 
     void queue(LifeSupport.Unit unit) { pending.put(unit.getBlockPos(),unit); }
+
+    enum Shortage {
+        NONE(""), POWER("Restore power"), WATER("Add water or oxygen"), SUPPLIES("Check power and the water or oxygen supply"), VENT("Connect life support");
+        final String action;
+        Shortage(String action) { this.action=action; }
+    }
+
+    record Reserve(Shortage shortage,int seconds) {
+        static final Reserve ONLINE=new Reserve(Shortage.NONE,0);
+
+        // A changing crew or an air withdrawal can skip a reminder threshold.
+        boolean notifyAfter(Reserve previous) {
+            if (previous==null || shortage!=previous.shortage) return true;
+            return seconds<=120 && previous.seconds>120 || seconds<=60 && previous.seconds>60
+                    || seconds<=30 && previous.seconds>30 || seconds<=10 && previous.seconds>10
+                    || seconds==0 && previous.seconds>0;
+        }
+    }
+
+    Reserve reserve(ServerPlayer p) {
+        return reserves.getOrDefault(BlockPos.containing(p.getEyePosition()),Reserve.ONLINE);
+    }
+
+    // A room draws on its reserve only when no connected unit can make another dose.
+    // Bellows and other rooms remain isolated. A vent can still supply its last paid dose.
+    private Reserve checkReserve(List<BlockPos> cells,List<LifeSupport.Unit> machines,Map<BlockPos,Integer> occupants,
+                                 int air,int demand) {
+        if (demand==0) return Reserve.ONLINE;
+        boolean running=false, needsPower=false, needsWater=false;
+        int spare=air-cells.size()*SAFE;
+        for (var unit : machines) {
+            boolean low=unit.power.getAmount()<unit.nextCost(), dry=unit.dry();
+            running|=!low && !dry;
+            needsPower|=low;
+            needsWater|=dry;
+            spare+=unit.retainedAir();
+        }
+        if (running) return new Reserve(Shortage.NONE,spare/demand);
+        var shortage=machines.isEmpty() ? Shortage.VENT : needsPower && needsWater ? Shortage.SUPPLIES
+                : needsPower ? Shortage.POWER : Shortage.WATER;
+        var reading=new Reserve(shortage,spare/demand);
+        for (var p : cells) if (occupants.containsKey(p)) reserves.put(p,reading);
+        return reading;
+    }
 
     public boolean safe(ServerPlayer player) {
         return safePressure(player.level(),BlockPos.containing(player.getEyePosition()))>=SAFE;
@@ -111,7 +159,7 @@ public final class Atmosphere extends SavedData {
                 if (!world.isInWorldBounds(cursor)) return new Survey(Seal.BREACH, cells, cursor.immutable());
                 if (!world.hasChunkAt(cursor)) { unknown = cursor.immutable(); continue; }
                 if (solid(world, cursor)) continue;
-                if (cells.size()>=LIMIT) return new Survey(unknown==null ? Seal.OVERSIZE : Seal.UNKNOWN,cells,unknown);
+                if (cells.size()>=LIMIT) return new Survey(unknown==null ? Seal.OVERSIZE : Seal.UNKNOWN,cells,unknown,true);
                 cells.add(cursor.immutable());
             }
         }
@@ -166,6 +214,11 @@ public final class Atmosphere extends SavedData {
         }
     }
 
+    // An unloaded boundary with exactly LIMIT known cells is still an inconclusive survey.
+    boolean emptyHall(Survey destination) {
+        return destination.exceededLimit && total(destination.cells)==0;
+    }
+
     private int total(List<BlockPos> cells) {
         int sum=0;
         for (var p : cells) sum+=amount(p);
@@ -216,29 +269,62 @@ public final class Atmosphere extends SavedData {
         if (opened.seal==Seal.BREACH) vent(world,opened.cells,true);
     }
 
-    // Mechanical bellows save a small chamber's air when the outside door opens.
-    // Only move existing units. A damaged or oversized chamber cannot mint a reserve.
-    void cycle(ServerLevel w,BlockPos door,Direction inward,PressureDoor.Bellows pump,PressureDoor.Bellows other) {
-        Survey chamber=survey(w,door.relative(inward));
-        if (chamber.seal!=Seal.CLOSED || chamber.cells.size()>16
-                || !chamber.cells.contains(other.getBlockPos().relative(inward.getOpposite()))) return;
-        Survey outside=survey(w,door.relative(inward.getOpposite()));
-        int air=total(chamber.cells);
-        if (outside.seal==Seal.BREACH) {
-            int saved=Math.min(PressureDoor.Bellows.CAPACITY-pump.stored,air);
-            pump.stored+=saved;
-            share(chamber.cells,air-saved);
-            pump.setChanged();
-        } else if (outside.seal==Seal.CLOSED) {
+    // Only a verified small chamber can recover air. Use both bellows and return
+    // the air displaced by the two door cells as well as the chamber air.
+    void cycle(Survey chamber,boolean outbound,PressureDoor.Bellows pump,PressureDoor.Bellows other) {
+        if (chamber.seal!=Seal.CLOSED || chamber.cells.size()>16) return;
+        if (outbound) {
+            int air=total(chamber.cells);
+            for (var bellows : List.of(pump,other)) {
+                int saved=Math.min(PressureDoor.Bellows.CAPACITY-bellows.stored,air);
+                if (saved==0) continue;
+                bellows.stored+=saved;
+                air-=saved;
+                bellows.setChanged();
+            }
+            share(chamber.cells,air);
+        } else {
+            var opening=new ArrayList<>(chamber.cells);
+            opening.add(pump.getBlockPos());
+            opening.add(pump.getBlockPos().above());
+            int air=total(opening);
             for (var bellows : List.of(other,pump)) {
-                int release=Math.min(bellows.stored,chamber.cells.size()*FULL-air);
+                int release=Math.min(bellows.stored,opening.size()*FULL-air);
                 if (release==0) continue;
                 bellows.stored-=release;
                 air+=release;
                 bellows.setChanged();
             }
-            share(chamber.cells,air);
+            share(opening,air);
         }
+    }
+
+    // A damaged jamb can open a third room when the two door cells become air.
+    // Never vent a volume we have not checked for unprotected occupants.
+    static boolean framed(ServerLevel world,BlockPos door,Direction facing,Survey chamber,Survey destination) {
+        var top=door.above();
+        for (var half : List.of(door,top)) for (var side : SIDES) {
+            if ((side==facing && chamber.seal!=Seal.CLOSED)
+                    || (side==facing.getOpposite() && destination.seal!=Seal.CLOSED)) continue;
+            var n=half.relative(side);
+            if (n.equals(door) || n.equals(top)) continue;
+            if (!world.isInWorldBounds(n) || !world.hasChunkAt(n)) return false;
+            if (!solid(world,n) && !chamber.cells.contains(n) && !destination.cells.contains(n)) return false;
+        }
+        return true;
+    }
+
+    // Check the actual connected volume at the moment of venting, even when the
+    // previous crew survey is stale. A suited operator cannot waive another pilot's safety.
+    static boolean exposedCrew(ServerLevel world,Survey room,BlockPos door) {
+        for (var player : world.players()) {
+            if (!consumes(player)) continue;
+            var eye=BlockPos.containing(player.getEyePosition());
+            if (!eye.equals(door) && !eye.equals(door.above()) && !room.cells.contains(eye)) continue;
+            if (!Suit.sealed(player) || Suit.air(player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST))==0)
+                return true;
+        }
+        return false;
     }
 
     private static boolean consumes(ServerPlayer p) {
@@ -249,6 +335,7 @@ public final class Atmosphere extends SavedData {
     public void step(ServerLevel world) {
         lastSurvey=world.getGameTime();
         breathable.clear();
+        reserves.clear();
         if (gas.isEmpty() && pending.isEmpty()) return;
         var occupants=new HashMap<BlockPos,Integer>();
         var vents=new LinkedHashMap<BlockPos,List<LifeSupport.Unit>>();
@@ -290,7 +377,7 @@ public final class Atmosphere extends SavedData {
             if (room.seal==Seal.BLOCKED) put(start,0);
             if (room.seal==Seal.BREACH) vent(world,room.cells,false);
             if (room.seal!=Seal.CLOSED) {
-                for (var unit : vents.getOrDefault(start,List.of())) unit.report(world,room,0,0,0);
+                for (var unit : vents.getOrDefault(start,List.of())) unit.report(room,0,0,0,null);
                 continue;
             }
             int demand=0;
@@ -320,7 +407,11 @@ public final class Atmosphere extends SavedData {
             }
             share(room.cells,air);
             if (supplied) for (var p : room.cells) breathable.add(p.asLong());
-            for (var unit : machines) unit.report(world,room,air,demand,generated);
+            Reserve forecast=supplied ? checkReserve(room.cells,machines,occupants,air,demand) : null;
+            for (var unit : machines) unit.report(room,air,demand,generated,forecast);
         }
+        // Publish once per vent after sampling. A deferred vent reads zero without
+        // flickering through WAITING during a successful scan or rescanning its room.
+        for (var group : vents.values()) for (var unit : group) unit.publish(world);
     }
 }

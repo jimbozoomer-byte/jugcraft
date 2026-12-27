@@ -1,0 +1,17 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:metallurgic_infusing",
+  "ingredient": "#c:circuits/advanced",
+  "result": {
+    "count": 1,
+    "id": "jugcraft:elite_circuit"
+  },
+  "time": 200,
+  "infusion": "diamond",
+  "units": 120
+}

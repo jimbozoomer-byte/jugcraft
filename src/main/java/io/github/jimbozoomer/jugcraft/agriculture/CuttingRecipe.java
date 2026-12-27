@@ -108,6 +108,12 @@ public class CuttingRecipe implements Recipe<SingleRecipeInput> {
 		return JugcraftAgriculture.CUTTING;
 	}
 
+	/** The board matches a separate tool and ingredient without a crafting grid. */
+	@Override
+	public boolean isSpecial() {
+		return true;
+	}
+
 	@Override
 	public PlacementInfo placementInfo() {
 		return PlacementInfo.NOT_PLACEABLE;

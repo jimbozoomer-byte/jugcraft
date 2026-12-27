@@ -1,0 +1,22 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:juganism_sawing",
+  "ingredient": "minecraft:trapped_chest",
+  "result": {
+    "count": 8,
+    "id": "minecraft:oak_planks"
+  },
+  "time": 200,
+  "secondary": {
+    "result": {
+      "id": "minecraft:tripwire_hook",
+      "count": 1
+    },
+    "chance": 0.75
+  }
+}

@@ -46,7 +46,7 @@ Cannon Shells: a steel plate, gunpowder and a brass nugget make 4.
 
 ## Balance and automation
 - Fuel and shells are only used up, never made by the landship.
-- All its damage is to living things and counts as the driver's attack, so PvP settings apply as they do to the driver's own hits.
+- Damage counts as the driver's attack. Other players are protected.
 - There is nothing to automate and no loop.
 
 ## Multiplayer and persistence

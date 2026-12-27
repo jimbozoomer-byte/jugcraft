@@ -1,0 +1,28 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": [
+    "jugcraft:refined_glowstone_helmet",
+    "jugcraft:refined_glowstone_chestplate",
+    "jugcraft:refined_glowstone_leggings",
+    "jugcraft:refined_glowstone_boots",
+    "jugcraft:refined_glowstone_sword",
+    "jugcraft:refined_glowstone_pickaxe",
+    "jugcraft:refined_glowstone_axe",
+    "jugcraft:refined_glowstone_shovel",
+    "jugcraft:refined_glowstone_hoe",
+    "jugcraft:refined_glowstone_paxel"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:refined_glowstone_nugget"
+  }
+}

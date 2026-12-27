@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "jugcraft:block/dimensional_stabilizer"
+    },
+    "lit=true": {
+      "model": "jugcraft:block/dimensional_stabilizer_active"
+    }
+  }
+}

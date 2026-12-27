@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "jugcraft:block/juganism/additions/glow_panel",
+      "x": 180
+    },
+    "facing=east": {
+      "model": "jugcraft:block/juganism/additions/glow_panel",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north": {
+      "model": "jugcraft:block/juganism/additions/glow_panel",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/juganism/additions/glow_panel",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up": {
+      "model": "jugcraft:block/juganism/additions/glow_panel"
+    },
+    "facing=west": {
+      "model": "jugcraft:block/juganism/additions/glow_panel",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

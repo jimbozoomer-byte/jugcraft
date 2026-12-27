@@ -1,6 +1,6 @@
 # Scuba gear, free runners, power weapons and plastic blocks
 
-Status: implemented on `feature/gear-27` (batch 27), stacked on `feature/chemistry-26`, awaiting review. Compiles and tests in CI only; **not yet played**.
+The [JUGANISM workshop](juganism.md#equipment-for-field-work) now supplies the scuba and runner models and recipes. The original batch 27 notes on assets and tests below describe the earlier implementation.
 Proposal issue: the owner, 2 October 2026, shared Mekanism jars ("lets integrate a bunch of this") and picked "Gear & weapons" from the list Claude offered.
 Owner: jimbozoomer-byte
 Target milestone and tier: oil and electronics (steel tier and later)
@@ -10,11 +10,11 @@ Design inspiration: Mekanism and Mekanism: Additions by aidancbrady and team (MI
 ## Player experience
 - **Scuba mask and scuba tank.**
   - Worn together (head and chest), they let the player breathe under water.
-  - The tank holds 8,000 mB of oxygen. Use it on anything holding oxygen to fill it: a gas holder, or a machine's oxygen tank (the air separation unit, the electrolytic cell).
-  - Under water, with the mask on, it keeps the wearer's air full for 1 mB a tick: 400 seconds a tank.
+  - The tank holds 24,000 mB of oxygen. Use it on anything holding oxygen to fill it: a gas holder, or a machine's oxygen tank (the air separation unit, the electrolytic cell).
+  - Under water, with the mask on, it keeps the wearer's air full for 1 mB a tick: 20 minutes a tank.
   - Both are light armor (leather-like), mended with rubber.
 - **Free runners:** rubber-soled boots.
-  - No fall damage at all.
+  - Charge at an Energy Cube. Landing protection costs 50 JE per point of damage prevented.
   - Step up a full block without jumping (+0.5 step height).
   - Iron boots' protection; mended with rubber.
 - **Power katana:** a sword that runs on JE instead of wearing out.
@@ -50,7 +50,7 @@ Design inspiration: Mekanism and Mekanism: Additions by aidancbrady and team (MI
 ## Balance and automation
 | Item | Cost to use | Full | Compare |
 | --- | --- | --- | --- |
-| Scuba tank | 1 mB oxygen a tick under water, only when air is short | 8,000 mB: 400 s | The air separation unit makes 2 mB/t at 64 JE/t: a tank is 200 s and 256,000 JE of it. Water breathing potions last 3 or 8 minutes. |
+| Scuba tank | 1 mB oxygen a tick under water, only when air is short | 24,000 mB or 20 minutes | At 2 mB/t the air separation unit takes 10 minutes to fill a tank. |
 | Power katana | 1,000 JE a hit | 200,000 JE | Netherite sword: 8 damage, 1.6/s, 2,031 uses |
 | Power bow | 500 JE a shot | 100,000 JE | Bow: 384 uses, needs arrows |
 
@@ -61,7 +61,7 @@ Design inspiration: Mekanism and Mekanism: Additions by aidancbrady and team (MI
 
 ## Multiplayer and persistence
 - Server-side: oxygen use, refilling, hits and shots all run on the server. The tank's oxygen is an item component (`jugcraft:oxygen`), and the weapons use the existing `jugcraft:energy` component.
-- Free runners use vanilla attributes (`fall_damage_multiplier`, `step_height`), so the client and server agree on step height.
+- Free Runners use vanilla step height and the server landing hook for JE protection.
 - Recipes follow the `machines` feature switch (scuba gear, free runners, weapons) and `crude_oil` (plastic blocks).
 
 ## Dependencies and assets

@@ -1,0 +1,149 @@
+{
+  "credit": "MekaCannon turret part. Editable in Blockbench (Java Block/Item); pivots are applied in BlueprintBuilderRenderer.",
+  "textures": {
+    "plate": "jugcraft:block/juganism/builder/turret_plate",
+    "dark": "jugcraft:block/juganism/builder/turret_dark",
+    "particle": "jugcraft:block/juganism/builder/turret_plate"
+  },
+  "elements": [
+    {
+      "name": "outer_tube",
+      "from": [
+        6,
+        4,
+        11.5
+      ],
+      "to": [
+        10,
+        8,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#dark",
+          "uv": [
+            6,
+            8,
+            10,
+            12
+          ]
+        },
+        "east": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            8,
+            4.5,
+            12
+          ]
+        },
+        "south": {
+          "texture": "#dark",
+          "uv": [
+            6,
+            8,
+            10,
+            12
+          ]
+        },
+        "west": {
+          "texture": "#dark",
+          "uv": [
+            11.5,
+            8,
+            16,
+            12
+          ]
+        },
+        "up": {
+          "texture": "#dark",
+          "uv": [
+            6,
+            11.5,
+            10,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#dark",
+          "uv": [
+            6,
+            0,
+            10,
+            4.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "band",
+      "from": [
+        5.75,
+        3.75,
+        13
+      ],
+      "to": [
+        10.25,
+        8.25,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#plate",
+          "uv": [
+            5.75,
+            7.75,
+            10.25,
+            12.25
+          ]
+        },
+        "east": {
+          "texture": "#plate",
+          "uv": [
+            2,
+            7.75,
+            3,
+            12.25
+          ]
+        },
+        "south": {
+          "texture": "#plate",
+          "uv": [
+            5.75,
+            7.75,
+            10.25,
+            12.25
+          ]
+        },
+        "west": {
+          "texture": "#plate",
+          "uv": [
+            13,
+            7.75,
+            14,
+            12.25
+          ]
+        },
+        "up": {
+          "texture": "#plate",
+          "uv": [
+            5.75,
+            13,
+            10.25,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#plate",
+          "uv": [
+            5.75,
+            2,
+            10.25,
+            3
+          ]
+        }
+      }
+    }
+  ],
+  "parent": "minecraft:block/block"
+}

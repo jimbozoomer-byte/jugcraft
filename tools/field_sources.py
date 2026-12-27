@@ -34,6 +34,7 @@ def places(key, feature):
         values = read(DATA / f"tags/worldgen/biome/{tag}.json")["values"]
         return "Check the surface biome first. Look in " + ", ".join(map(pretty, values)) + "."
     return {
+        "osmium_upper": "Check high mountains for pale blue flecks in stone.",
         "bauxite": "Look in jungle, savanna or badlands biomes.",
         "oil_sand": "Look in deserts and badlands.",
         "tincal": "Check desert and badlands sand.",
@@ -65,6 +66,15 @@ def tools():
     return result
 
 
+def overworld_height(anchor):
+    """Resolve vertical anchors against the default Overworld used by these field notes."""
+    if "above_bottom" in anchor:
+        return -64 + anchor["above_bottom"]
+    if "below_top" in anchor:
+        return 319 - anchor["below_top"]
+    return anchor["absolute"]
+
+
 def ores(rows):
     tool = tools()
     for path in sorted((DATA / "worldgen/placed_feature").glob("ore_*.json")):
@@ -79,7 +89,7 @@ def ores(rows):
         else:
             blocks = list(dict.fromkeys(t["state"] for t in feature.get("ore", feature)["targets"]))
             height = next(p["height"] for p in placement["placement"] if "height" in p)
-            band = [height[k + "_inclusive"]["absolute"] for k in ("min", "max")]
+            band = [overworld_height(height[k + "_inclusive"]) for k in ("min", "max")]
             if height["type"] == "minecraft:trapezoid" and not height.get("plateau"):
                 note = f"Start near Y {(band[0] + band[1]) // 2}, the middle of the placement range. " + note
         items = set(blocks)

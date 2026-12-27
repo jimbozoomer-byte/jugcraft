@@ -1,0 +1,987 @@
+{
+  "credit": "Mekanism: Engineering, Petrogenic Synthesizer (design V4, owner-approved clean render Q-97); drawn for the mod",
+  "gui_light": "side",
+  "textures": {
+    "casing_dark-06aa02": "jugcraft:block/juganism/design/casing_dark-06aa02",
+    "casing_light-5da7bb": "jugcraft:block/juganism/design/casing_light-5da7bb",
+    "field_off-5eb1e1": "jugcraft:block/juganism/design/field_off-5eb1e1",
+    "led_off-c653e8": "jugcraft:block/juganism/design/led_off-c653e8",
+    "particle": "jugcraft:block/juganism/petrogenic/casing",
+    "plate_plain-45262a": "jugcraft:block/juganism/design/plate_plain-45262a",
+    "port_energy_off": "jugcraft:block/juganism/petrogenic/port_energy_off",
+    "port_input_off": "jugcraft:block/juganism/petrogenic/port_input_off",
+    "port_output_off": "jugcraft:block/juganism/petrogenic/port_output_off",
+    "port_rim": "jugcraft:block/juganism/petrogenic/port_rim",
+    "shell-66c704": "jugcraft:block/juganism/design/shell-66c704",
+    "steel-62474b": "jugcraft:block/juganism/design/steel-62474b"
+  },
+  "elements": [
+    {
+      "name": "C_socle",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        3,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#casing_dark-06aa02",
+          "uv": [
+            0,
+            0,
+            4.0,
+            0.75
+          ]
+        },
+        "south": {
+          "texture": "#casing_dark-06aa02",
+          "uv": [
+            0,
+            0,
+            4.0,
+            0.75
+          ]
+        },
+        "east": {
+          "texture": "#casing_dark-06aa02",
+          "uv": [
+            0,
+            0,
+            4.0,
+            0.75
+          ]
+        },
+        "west": {
+          "texture": "#casing_dark-06aa02",
+          "uv": [
+            0,
+            0,
+            4.0,
+            0.75
+          ]
+        },
+        "down": {
+          "texture": "#casing_dark-06aa02",
+          "uv": [
+            0,
+            0,
+            4.0,
+            4.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "C_corps",
+      "from": [
+        0,
+        3,
+        0
+      ],
+      "to": [
+        16,
+        13,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#casing_light-5da7bb",
+          "uv": [
+            0,
+            0,
+            4.0,
+            2.5
+          ]
+        },
+        "south": {
+          "texture": "#casing_light-5da7bb",
+          "uv": [
+            0,
+            0,
+            4.0,
+            2.5
+          ]
+        },
+        "east": {
+          "texture": "#casing_light-5da7bb",
+          "uv": [
+            0,
+            0,
+            4.0,
+            2.5
+          ]
+        },
+        "west": {
+          "texture": "#casing_light-5da7bb",
+          "uv": [
+            0,
+            0,
+            4.0,
+            2.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "C_couronne",
+      "from": [
+        0,
+        13,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#plate_plain-45262a",
+          "uv": [
+            0,
+            0,
+            4.0,
+            0.75
+          ]
+        },
+        "south": {
+          "texture": "#plate_plain-45262a",
+          "uv": [
+            0,
+            0,
+            4.0,
+            0.75
+          ]
+        },
+        "east": {
+          "texture": "#plate_plain-45262a",
+          "uv": [
+            0,
+            0,
+            4.0,
+            0.75
+          ]
+        },
+        "west": {
+          "texture": "#plate_plain-45262a",
+          "uv": [
+            0,
+            0,
+            4.0,
+            0.75
+          ]
+        },
+        "up": {
+          "texture": "#plate_plain-45262a",
+          "uv": [
+            0,
+            0,
+            4.0,
+            4.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "C_joint_north",
+      "from": [
+        0,
+        2.5,
+        -0.1
+      ],
+      "to": [
+        16,
+        3,
+        -0.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shell-66c704",
+          "uv": [
+            0,
+            0,
+            4.0,
+            0.125
+          ]
+        }
+      }
+    },
+    {
+      "name": "C_joint_south",
+      "from": [
+        0,
+        2.5,
+        16.1
+      ],
+      "to": [
+        16,
+        3,
+        16.1
+      ],
+      "faces": {
+        "south": {
+          "texture": "#shell-66c704",
+          "uv": [
+            0,
+            0,
+            4.0,
+            0.125
+          ]
+        }
+      }
+    },
+    {
+      "name": "C_joint_west",
+      "from": [
+        -0.1,
+        2.5,
+        0
+      ],
+      "to": [
+        -0.1,
+        3,
+        16
+      ],
+      "faces": {
+        "west": {
+          "texture": "#shell-66c704",
+          "uv": [
+            0,
+            0,
+            4.0,
+            0.125
+          ]
+        }
+      }
+    },
+    {
+      "name": "C_joint_east",
+      "from": [
+        16.1,
+        2.5,
+        0
+      ],
+      "to": [
+        16.1,
+        3,
+        16
+      ],
+      "faces": {
+        "east": {
+          "texture": "#shell-66c704",
+          "uv": [
+            0,
+            0,
+            4.0,
+            0.125
+          ]
+        }
+      }
+    },
+    {
+      "name": "C_front_strut_1",
+      "from": [
+        0,
+        3,
+        -0.1
+      ],
+      "to": [
+        1.5,
+        13,
+        -0.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shell-66c704",
+          "uv": [
+            0,
+            0,
+            0.375,
+            2.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "C_rear_strut_1",
+      "from": [
+        0,
+        3,
+        16.1
+      ],
+      "to": [
+        1.5,
+        13,
+        16.1
+      ],
+      "faces": {
+        "south": {
+          "texture": "#shell-66c704",
+          "uv": [
+            0,
+            0,
+            0.375,
+            2.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "C_front_strut_13.5",
+      "from": [
+        14.5,
+        3,
+        -0.1
+      ],
+      "to": [
+        16,
+        13,
+        -0.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shell-66c704",
+          "uv": [
+            0,
+            0,
+            0.375,
+            2.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "C_rear_strut_13.5",
+      "from": [
+        14.5,
+        3,
+        16.1
+      ],
+      "to": [
+        16,
+        13,
+        16.1
+      ],
+      "faces": {
+        "south": {
+          "texture": "#shell-66c704",
+          "uv": [
+            0,
+            0,
+            0.375,
+            2.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "C_west_strut_0",
+      "from": [
+        -0.1,
+        3,
+        0
+      ],
+      "to": [
+        -0.1,
+        13,
+        1.5
+      ],
+      "faces": {
+        "west": {
+          "texture": "#shell-66c704",
+          "uv": [
+            0,
+            0,
+            0.38,
+            2.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "C_west_strut_14.5",
+      "from": [
+        -0.1,
+        3,
+        14.5
+      ],
+      "to": [
+        -0.1,
+        13,
+        16
+      ],
+      "faces": {
+        "west": {
+          "texture": "#shell-66c704",
+          "uv": [
+            0,
+            0,
+            0.38,
+            2.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "C_east_strut_0",
+      "from": [
+        16.1,
+        3,
+        0
+      ],
+      "to": [
+        16.1,
+        13,
+        1.5
+      ],
+      "faces": {
+        "east": {
+          "texture": "#shell-66c704",
+          "uv": [
+            0,
+            0,
+            0.38,
+            2.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "C_east_strut_14.5",
+      "from": [
+        16.1,
+        3,
+        14.5
+      ],
+      "to": [
+        16.1,
+        13,
+        16
+      ],
+      "faces": {
+        "east": {
+          "texture": "#shell-66c704",
+          "uv": [
+            0,
+            0,
+            0.38,
+            2.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "C_roof_press",
+      "from": [
+        3,
+        16.1,
+        2
+      ],
+      "to": [
+        13,
+        16.1,
+        14
+      ],
+      "faces": {
+        "up": {
+          "texture": "#casing_dark-06aa02",
+          "uv": [
+            0,
+            0,
+            2.5,
+            3.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "C_roof_beam_left",
+      "from": [
+        3,
+        16.2,
+        2
+      ],
+      "to": [
+        5,
+        16.2,
+        14
+      ],
+      "faces": {
+        "up": {
+          "texture": "#steel-62474b",
+          "uv": [
+            0,
+            0,
+            0.5,
+            3.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "C_roof_beam_right",
+      "from": [
+        11,
+        16.2,
+        2
+      ],
+      "to": [
+        13,
+        16.2,
+        14
+      ],
+      "faces": {
+        "up": {
+          "texture": "#steel-62474b",
+          "uv": [
+            0,
+            0,
+            0.5,
+            3.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "C_closed_reaction_core",
+      "from": [
+        6,
+        16.2,
+        6
+      ],
+      "to": [
+        10,
+        16.2,
+        10
+      ],
+      "faces": {
+        "up": {
+          "texture": "#field_off-5eb1e1",
+          "uv": [
+            0,
+            0,
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "C_status_left",
+      "from": [
+        2,
+        13.8,
+        -0.1
+      ],
+      "to": [
+        5,
+        14.8,
+        -0.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#led_off-c653e8",
+          "uv": [
+            0,
+            0,
+            0.75,
+            0.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "C_status_right",
+      "from": [
+        11,
+        13.8,
+        -0.1
+      ],
+      "to": [
+        14,
+        14.8,
+        -0.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#led_off-c653e8",
+          "uv": [
+            0,
+            0,
+            0.75,
+            0.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "port_water",
+      "from": [
+        15.24,
+        4.0,
+        4.0
+      ],
+      "to": [
+        16.24,
+        12.0,
+        12.0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            8.0,
+            8.0
+          ],
+          "texture": "#port_input_off",
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          }
+        },
+        "north": {
+          "uv": [
+            0,
+            4.0,
+            1.0,
+            12.0
+          ],
+          "texture": "#port_rim"
+        },
+        "south": {
+          "uv": [
+            15.0,
+            4.0,
+            16,
+            12.0
+          ],
+          "texture": "#port_rim"
+        },
+        "up": {
+          "uv": [
+            15.0,
+            4.0,
+            16,
+            12.0
+          ],
+          "texture": "#port_rim"
+        },
+        "down": {
+          "uv": [
+            15.0,
+            4.0,
+            16,
+            12.0
+          ],
+          "texture": "#port_rim"
+        }
+      }
+    },
+    {
+      "name": "port_lava",
+      "from": [
+        -0.24,
+        4.0,
+        4.0
+      ],
+      "to": [
+        0.76,
+        12.0,
+        12.0
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            8.0,
+            8.0
+          ],
+          "texture": "#port_input_off",
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          }
+        },
+        "north": {
+          "uv": [
+            15.0,
+            4.0,
+            16,
+            12.0
+          ],
+          "texture": "#port_rim"
+        },
+        "south": {
+          "uv": [
+            0,
+            4.0,
+            1.0,
+            12.0
+          ],
+          "texture": "#port_rim"
+        },
+        "up": {
+          "uv": [
+            0,
+            4.0,
+            1.0,
+            12.0
+          ],
+          "texture": "#port_rim"
+        },
+        "down": {
+          "uv": [
+            0,
+            4.0,
+            1.0,
+            12.0
+          ],
+          "texture": "#port_rim"
+        }
+      }
+    },
+    {
+      "name": "port_energy",
+      "from": [
+        4.0,
+        4.0,
+        15.24
+      ],
+      "to": [
+        12.0,
+        12.0,
+        16.24
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            8.0,
+            8.0
+          ],
+          "texture": "#port_energy_off",
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          }
+        },
+        "east": {
+          "uv": [
+            0,
+            4.0,
+            1.0,
+            12.0
+          ],
+          "texture": "#port_rim"
+        },
+        "west": {
+          "uv": [
+            15.0,
+            4.0,
+            16,
+            12.0
+          ],
+          "texture": "#port_rim"
+        },
+        "up": {
+          "uv": [
+            4.0,
+            15.0,
+            12.0,
+            16
+          ],
+          "texture": "#port_rim"
+        },
+        "down": {
+          "uv": [
+            4.0,
+            15.0,
+            12.0,
+            16
+          ],
+          "texture": "#port_rim"
+        }
+      }
+    },
+    {
+      "name": "port_out",
+      "from": [
+        4,
+        4,
+        -0.24
+      ],
+      "to": [
+        12,
+        12,
+        0.76
+      ],
+      "faces": {
+        "north": {
+          "texture": "#port_output_off",
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          }
+        },
+        "east": {
+          "texture": "#port_rim",
+          "uv": [
+            15,
+            4,
+            16,
+            12
+          ]
+        },
+        "west": {
+          "texture": "#port_rim",
+          "uv": [
+            0,
+            4,
+            1,
+            12
+          ]
+        },
+        "up": {
+          "texture": "#port_rim",
+          "uv": [
+            4,
+            0,
+            12,
+            1
+          ]
+        },
+        "down": {
+          "texture": "#port_rim",
+          "uv": [
+            4,
+            15,
+            12,
+            16
+          ]
+        }
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.375,
+        0.375,
+        0.375
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.375,
+        0.375,
+        0.375
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        -0.0,
+        0.55,
+        0
+      ],
+      "scale": [
+        0.6231,
+        0.6231,
+        0.6231
+      ]
+    },
+    "head": {
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "fixed": {
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  }
+}

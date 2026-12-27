@@ -1,0 +1,29 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:empty_parts",
+  "category": "misc",
+  "key": {
+    "#": [
+      "jugcraft:personal_barrel",
+      "jugcraft:personal_chest"
+    ],
+    "C": "#c:circuits/ultimate",
+    "G": "minecraft:glass_pane",
+    "I": "minecraft:ender_pearl",
+    "T": "jugcraft:teleportation_core"
+  },
+  "pattern": [
+    "TGT",
+    "C#C",
+    "TIT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:qio_drive_array"
+  }
+}

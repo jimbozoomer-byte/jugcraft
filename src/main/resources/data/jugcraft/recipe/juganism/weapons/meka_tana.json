@@ -1,0 +1,29 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "uranium"
+    }
+  ],
+  "type": "jugcraft:empty_parts",
+  "pattern": [
+    "pkp",
+    "hch",
+    " b "
+  ],
+  "key": {
+    "p": "jugcraft:plutonium_pellet",
+    "k": "jugcraft:katana_blade",
+    "h": "jugcraft:hdpe_sheet",
+    "c": "#c:circuits/ultimate",
+    "b": "jugcraft:basic_induction_cell"
+  },
+  "result": {
+    "id": "jugcraft:meka_tana",
+    "count": 1
+  }
+}

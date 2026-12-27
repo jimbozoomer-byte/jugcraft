@@ -1,0 +1,26 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:empty_parts",
+  "category": "misc",
+  "pattern": [
+    "A#A",
+    "TXT",
+    "OOO"
+  ],
+  "key": {
+    "#": "jugcraft:ultimate_pressurized_tube",
+    "A": "jugcraft:atomic_alloy",
+    "O": "#c:storage_blocks/osmium",
+    "T": "jugcraft:ultimate_chemical_tank",
+    "X": "jugcraft:steel_casing"
+  },
+  "result": {
+    "id": "jugcraft:ambient_gas_collector",
+    "count": 1
+  }
+}

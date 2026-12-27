@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "jugcraft:atomic_alloy",
+    "C": "#c:circuits/ultimate",
+    "I": "#c:ingots/refined_obsidian",
+    "T": "jugcraft:teleportation_core"
+  },
+  "pattern": [
+    "ICI",
+    "ATA",
+    "ICI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:quantum_entangloporter"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "textures": {
+    "particle": "jugcraft:block/juganism/base/base_bottom",
+    "Screen_cmd": "jugcraft:block/juganism/large_machine/large_wind_generator/screen_cmd",
+    "Screen_logo": "jugcraft:block/juganism/large_machine/screen_logo",
+    "Screen_hello": "jugcraft:block/juganism/models/digital_miner_screen_hello"
+  },
+  "elements": [
+    {
+      "from": [
+        -12.291870118742303,
+        19.0,
+        11.167895599569576
+      ],
+      "to": [
+        -0.2918701187423025,
+        27.0,
+        11.167895599569576
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            12,
+            8
+          ],
+          "texture": "#Screen_hello"
+        }
+      },
+      "rotation": {
+        "angle": 22.5,
+        "axis": "y",
+        "origin": [
+          -6.2918701187423025,
+          23.0,
+          11.167895599569576
+        ]
+      },
+      "light_emission": 12
+    },
+    {
+      "from": [
+        2.0,
+        19.0,
+        8.519999999999996
+      ],
+      "to": [
+        14.0,
+        27.0,
+        8.519999999999996
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            12,
+            8
+          ],
+          "texture": "#Screen_logo"
+        }
+      },
+      "light_emission": 12
+    },
+    {
+      "from": [
+        16.291870118742303,
+        19.0,
+        11.167895599569562
+      ],
+      "to": [
+        28.291870118742303,
+        27.0,
+        11.167895599569562
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            12,
+            8
+          ],
+          "texture": "#Screen_cmd"
+        }
+      },
+      "rotation": {
+        "angle": -22.5,
+        "axis": "y",
+        "origin": [
+          22.291870118742303,
+          23.0,
+          11.167895599569562
+        ]
+      },
+      "light_emission": 12
+    }
+  ]
+}

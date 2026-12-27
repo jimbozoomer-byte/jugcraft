@@ -1,0 +1,7 @@
+{
+  "parent": "jugcraft:item/robit",
+  "textures": {
+    "robit": "jugcraft:item/juganism/robit/lesbian6",
+    "particle": "#robit"
+  }
+}

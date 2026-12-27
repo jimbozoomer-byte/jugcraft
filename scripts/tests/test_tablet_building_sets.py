@@ -27,6 +27,41 @@ class BuildingPatternTests(unittest.TestCase):
             if key not in denied:
                 self.assertNotIn("fallback", values[key]["source"], key)
 
+    def test_merchant_yard_displays_pay_for_their_individual_inlays(self):
+        allowed = sets.ids(sets.read(sets.OUTPUTS))
+        values = sets.read(sets.VALUES)["items"]
+        frame = 2 * (sets.amount(values["minecraft:stick"]) + sets.amount(values["minecraft:oak_planks"]))
+        fittings = set()
+        for path in (sets.DATA / "recipe").glob("yard_*.json"):
+            recipe = sets.read(path)
+            if recipe.get("pattern") != [" I ", "SPS", " P "]:
+                continue
+            key = recipe["result"]["id"]
+            fittings.add(key)
+            self.assertIn(key, allowed)
+            self.assertEqual(sets.amount(values[key]), frame + sets.amount(values[recipe["key"]["I"]]), key)
+        self.assertEqual(len(fittings), 24)
+        self.assertEqual(fittings, {k for k, row in sets.reviewed().items() if row["family"] == "Merchant Yard fittings"})
+
+    def test_winter_builds_use_exact_batch_yields_and_cannot_copy_gifts(self):
+        allowed = sets.ids(sets.read(sets.OUTPUTS))
+        values = sets.read(sets.VALUES)["items"]
+
+        def price(key):
+            self.assertIn(key, allowed)
+            return sets.amount(values[key])
+
+        self.assertEqual(price("minecraft:blue_ice"), 9 * price("minecraft:packed_ice"))
+        self.assertEqual(price("jugcraft:eave_icicle_fringe"), Fraction(1, 2))
+        self.assertEqual(price("jugcraft:shovelled_snow_pile"), Fraction(3, 2))
+        self.assertEqual(price("jugcraft:ice_race_left"), Fraction(27, 2))
+        self.assertEqual(price("jugcraft:ice_race_right"), Fraction(35, 2))
+        for mark in ("split", "start"):
+            self.assertEqual(price("jugcraft:ice_race_" + mark), Fraction(79, 4))
+        self.assertIn("jugcraft:starlight_parcel_fir", allowed)
+        self.assertNotIn("jugcraft:harbour_gift_fir", allowed)
+        self.assertNotIn("jugcraft:addressed_winter_gift", allowed)
+
     def test_registry_keeps_placement_kits_and_matching_assets_in_different_packs(self):
         rows = {"jugcraft:tile": ("tiles", "wall")}
         blocks, tab = audit.include_registry(rows, {

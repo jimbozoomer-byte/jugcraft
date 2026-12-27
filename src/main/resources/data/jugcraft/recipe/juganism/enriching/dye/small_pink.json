@@ -1,0 +1,18 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:enriching",
+  "ingredient": [
+    "minecraft:pink_tulip",
+    "minecraft:pink_petals"
+  ],
+  "result": {
+    "count": 2,
+    "id": "minecraft:pink_dye"
+  },
+  "time": 200
+}

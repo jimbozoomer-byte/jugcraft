@@ -121,6 +121,8 @@ public class Werewolf extends Monster {
 	/** The shadow werewolf's step and howl. */
 	public static final int SHADOW_STEP_MIN = 6;
 	public static final int SHADOW_STEP_TICKS = 200;
+	private static final AttributeModifier SHADOW_PLAYER_BITE = new AttributeModifier(
+			Jugcraft.id("shadow_player_bite"), -2.0, AttributeModifier.Operation.ADD_VALUE);
 	public static final int ALPHA_REACH = 16;
 	public static final int DARKNESS_TICKS = 160;
 	public static final int FRENZY_REACH = 24;
@@ -260,7 +262,25 @@ public class Werewolf extends Monster {
 		goalSelector.addGoal(1, new FloatGoal(this));
 		goalSelector.addGoal(2, new FleeGoal());
 		goalSelector.addGoal(3, new LeapAtTargetGoal(this, 0.45F));
-		goalSelector.addGoal(4, new MeleeAttackGoal(this, 1.25, false));
+		goalSelector.addGoal(4, new MeleeAttackGoal(this, 1.25, false) {
+			// Starting a new path after a shadow step can reset the melee goal's cooldown.
+			// Keep the full attack interval between player bites across goal restarts.
+			private int nextPlayerBite;
+
+			@Override
+			protected boolean canPerformAttack(LivingEntity target) {
+				return (kind() != Kind.SHADOW || !(target instanceof Player) || tickCount >= nextPlayerBite)
+						&& super.canPerformAttack(target);
+			}
+
+			@Override
+			protected void resetAttackCooldown() {
+				super.resetAttackCooldown();
+				if (kind() == Kind.SHADOW && getTarget() instanceof Player) {
+					nextPlayerBite = tickCount + getAttackInterval();
+				}
+			}
+		});
 		goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 0.8));
 		goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 12.0F));
 		goalSelector.addGoal(7, new RandomLookAroundGoal(this));
@@ -340,6 +360,18 @@ public class Werewolf extends Monster {
 
 	@Override
 	public boolean doHurtTarget(ServerLevel level, Entity target) {
+		if (kind() == Kind.SHADOW && target instanceof Player) {
+			// One bite uses 9 base damage against a player. Keep normal weapon and effect handling.
+			var attack = getAttribute(Attributes.ATTACK_DAMAGE);
+			if (!attack.hasModifier(SHADOW_PLAYER_BITE.id())) {
+				attack.addTransientModifier(SHADOW_PLAYER_BITE);
+				try {
+					return super.doHurtTarget(level, target);
+				} finally {
+					attack.removeModifier(SHADOW_PLAYER_BITE.id());
+				}
+			}
+		}
 		boolean hit = super.doHurtTarget(level, target);
 		if (hit && kind() == Kind.SNOW && target instanceof LivingEntity bitten) {
 			frostbite(bitten);

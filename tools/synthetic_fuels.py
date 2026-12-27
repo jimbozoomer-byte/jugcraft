@@ -57,10 +57,10 @@ GUIDE_PAGES = [
     dict(title='Independent cobalt supply',icon='jugcraft:cobaltite',text=[
         'Find Cobaltite beneath windswept hills, windswept forest, stony peaks, Shield or Highland in newly generated Overworld chunks, from Y -48 to 32. Occasional surface outcrops identify the host province. Mine with iron or better, survey or trade; existing terrain is never rewritten. Nickel mining stays separate.',
         'Wash two Cobaltite with 500 mB water in the Mineral Conditioner into two Cobalt Concentrate and 500 mB Spent Mineral Wash. The existing wash-settling route accepts that waste. The Arc Furnace reduces two concentrate with one Coke into two Cobalt Ingots.',
-        'Craft two cobalt ingots over three fired vanilla bricks into one Cobalt-Ceramic Catalyst Bed. Install it in the Chemical Infuser tool socket. It is retained without wear and cannot be removed during a running batch. No synthetic fuel is required to make the first bed. Nickel methanation and vanadium contact beds keep their separate jobs.']),
+        'Craft two cobalt ingots over three fired vanilla bricks into one Cobalt-Ceramic Catalyst Bed. Install it in the Bulk Chemical Infuser tool socket. It is retained without wear and cannot be removed during a running batch. No synthetic fuel is required to make the first bed. Nickel methanation and vanadium contact beds keep their separate jobs.']),
     dict(title='Clean gases to synthetic crude',icon='jugcraft:synthetic_crude_bucket',text=[
         'Existing Coal Gasifiers process coal, charcoal or Coke and water into dirty synthesis gas. The existing Gas Scrubber cleans it with wash water, giving separate carbon monoxide, hydrogen and mixed gas-cleaning residue. Keep the existing residue stabilization route; dirty gas cannot enter synthesis directly.',
-        'Use existing electrolysis for extra hydrogen. Alternatively the Chemical Infuser, with the cobalt bed, converts 250 mB carbon monoxide and 500 mB water into 250 mB hydrogen (first outlet) and 250 mB CO2 (second). This trades carbon feed and power for hydrogen, not free fuel. The CO2 can use existing storage and methanation.',
+        'Use existing electrolysis for extra hydrogen. Alternatively the Bulk Chemical Infuser, with the cobalt bed, converts 250 mB carbon monoxide and 500 mB water into 250 mB hydrogen (first outlet) and 250 mB CO2 (second). This trades carbon feed and power for hydrogen, not free fuel. The CO2 can use existing storage and methanation.',
         'With the cobalt bed, infuse 500 mB clean CO and 1000 mB hydrogen into 500 mB Synthetic Crude and 500 mB water, 400 ticks at base 128 JE/t. These are simplified game batches. Use Recipes and Lock recipe; clear old products before switching jobs. Product outlet is at the rear, with the second outlet below.',
         'The existing Infuser Drain excess water option applies only to plain water. Switch it off to capture all synthesis water and stop when full. CO2 from gas balancing is never silently drained. Existing gas tanks/cylinders, fluid tanks and pipes carry the supplies and products.']),
     dict(title='One refinery, standard finished fuels',icon='jugcraft:diesel_bucket',text=[
@@ -83,7 +83,7 @@ def write_extras(write,assets,data,lang,condition):
         'ingredients':['jugcraft:stabilized_process_residue']*2+['minecraft:sand']*2+['minecraft:gravel']*2,
         'result':dict(id='minecraft:gray_concrete_powder',count=4)})
     write(data.parent/'c/tags/item/ingots/cobalt.json',dict(replace=False,values=['jugcraft:cobalt_ingot']))
-    lang['tooltip.jugcraft.cobalt_catalyst_bed']='Reusable Chemical Infuser tooling for synthetic crude and gas balancing. Not consumed.'
+    lang['tooltip.jugcraft.cobalt_catalyst_bed']='Fit in a Bulk Chemical Infuser for synthetic crude and gas balancing. Reusable.'
 
 def draw_all(save):
     import item_icons

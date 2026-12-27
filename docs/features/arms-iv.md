@@ -44,7 +44,7 @@ The earlier arms keep their art. Giving them stones and the ornate finish would 
 
 ## Connections
 - Existing input producer: bronze ingots (tin), steel ingots (the steel foundry), sticks and leather.
-- Existing output consumer: the player against mobs and, where PvP is on, players. The kama clears foliage; the war pick mines.
+- Existing output consumer: the player against mobs. The kama clears foliage; the war pick mines.
 - Recipes (shaped, `#` the metal's ingot):
 
   | Arm | Pattern | Cost |

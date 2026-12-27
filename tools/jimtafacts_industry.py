@@ -238,7 +238,14 @@ def recipes():
  process('extrude_fluid_cell','wire_drawing','jugcraft:tin_plate','jugcraft:jimta_fluid_cell',count=1,time=120)
  # Casing variants use the complete native machine as their cost and convert back one-for-one.
  for id,(_,_,_,native) in MACHINES.items():
-  if native:
+  if native == 'circuit_assembler':
+   # A saved assembler can still change housing. No conversion creates another retired assembler.
+   if id == 'jimta_assembly_table':
+    craft(id+'_housing',['jugcraft:'+native],id)
+   else:
+    craft(id+'_housing',[['jugcraft:jimta_assembly_table','jugcraft:'+native]],id)
+    craft(id+'_restore',['jugcraft:'+id],'jimta_assembly_table')
+  elif native:
    craft(id+'_housing',['jugcraft:'+native],'jugcraft:'+id)
    craft(id+'_restore',['jugcraft:'+id],'jugcraft:'+native)
  for id,material in [('jimta_compressor','minecraft:piston'),('jimta_extractor','minecraft:shears'),('jimta_thermal_centrifuge','jugcraft:advanced_circuit'),('jimta_recycler','minecraft:composter'),('jimta_metal_cutter','minecraft:iron_bars')]:

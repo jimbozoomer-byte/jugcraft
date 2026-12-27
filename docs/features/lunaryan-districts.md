@@ -2,7 +2,7 @@
 
 [Flight and EVA](spaceflight.md) · [World Designer](../WORLD_DESIGNER.md#optional-moon-settlements) · [Longer space plan](../plans/space-exploration.md)
 
-Local development, December 9, 2026. Open `/flightguide contents` in game. See [lunar orchards and the rebuilt districts](lunar-orchards.md) for growing local timber, keeping silverbees and cooking with Moon Pears. Older towns keep their original layout.
+Local development, December 25, 2026. Open `/flightguide contents` in game. See [lunar orchards and the rebuilt districts](lunar-orchards.md) for growing local timber, keeping silverbees and cooking with Moon Pears. Older towns keep their original layout.
 
 ![Bellmarket canals and island stage](../images/wayfarer/native-canals.jpg)
 
@@ -73,6 +73,18 @@ Charts predict sites from the world seed without loading distant chunks. Some si
 
 **Take the architecture home.** The tuner sells musical doors. The chart keeper has scalloped awnings and three rose windows. Start each window at the center, face the same way and fill a five by five square. Use an empty hand to cycle a misplaced tile, or sneak to cycle back.
 
+### Ask at the Bellwater jetty
+
+At the southeast slip, look for a **Bellwater Shorehand** in a teal cowboy hat and gold scarf, carrying a chalk tally board. The hand checks the north baskets on the way out, watches the canal mouth and checks the south baskets on the way back. Leave the center of the willow jetty clear. A blocked plank stops the round until the way opens again.
+
+**On foot**, talk to the hand for a count of the six basket sites. Sparks and coordinates point you to the nearest ripe basket. Gather with an empty hand. If nothing is ready, check for an empty basket that needs a starter or a colony cut off from open water. Only the person asking sees the report and sparks. The next visitor sees what is still in the beds.
+
+**From a [Bell Willow Market Skiff](lunar-fieldwork.md#bring-a-skiff-to-bellmarket)**, ask for a cargo tally. The first number beside each item is the amount aboard. The second is the quantity for one sale. Nine live mussels and four nacre make two full loads, with one mussel left over. The samples in your pockets are separate.
+
+The shorehand marks the Shell Keeper's counter when you have a full load. Row to the red hat, stay aboard and show the keeper one sample of the goods you want to sell. Each sale takes one load from the hold and pays one Lunar Selenite. Asking the shorehand never moves goods or takes payment.
+
+A market that already has the nacre sorting counter and willow jetty can gain a shorehand when visitors arrive. Older markets without the shellfish dock keep their original streets and traders.
+
 ## Milkglass
 
 See [the milking porch and field stops](lunar-fieldwork.md) for Cloud Cheese, glass moths and the three survey photographs.
@@ -133,7 +145,32 @@ The wardens heard something answer from beyond the Moon. They still enforce quar
 
 ![Keeper of the Eclipse at the Closed Gate](../images/wayfarer/ranch-keeper.jpg)
 
-The Keeper presides over a floor puzzle. The Inverted Choir and its gravity encounter remain on the longer plan.
+### The Inverted Choir
+
+Stand at street level facing the north hall. Look behind the **Rift Spire** tree on its east side for an ivory path under brass arches. Follow it north until it opens onto a bridge, then turn left. Look up for the roofs of the old herding street hanging from the cavern ceiling. The Keeper's five signs are a separate visit. You can take either route here first. For directions in game, use `/flightguide inverted_choir`.
+
+If you find solid basalt behind the tree, try a Closed Gate in new terrain. A music box or mural tells the story of the Choir without guaranteeing a passage at that court.
+
+**For a quiet visit**, stay on the bridge and walk west past the turn to the circular floor. Follow the western gallery to the timber tower. Climb the hoist ladder to the second landing, ten blocks above the bridge. Use the turquoise **Undertone Foundry** beside the ladder with an empty hand. Each visitor can recover one **Undertone Stone** here, even on Peaceful. If your inventory is full, make room and touch the foundry again.
+
+Take the stone home and place it. Use it to ring the current note. Sneak and use it to cycle through twelve pitches where you have building permission. A redstone signal rings it once when the power comes on. Cut power before the next pulse.
+
+**For the Bell Below**, turn north at the middle of the bridge. The **Conductor’s Rostrum** is set into the floor just inside the lit rim. Use it with an empty hand to read the invitation. Walking through, gathering salvage or watching from the gallery leaves you out of the fight.
+
+1. In Survival on a difficulty above Peaceful, come on foot with a sealed, charged EVA suit. Stand on the circle near the rostrum. Sneak and use it empty-handed to volunteer. Up to four travelers can fight together. Everyone signs up separately. Join during the first five seconds or when the conductor lowers the mask.
+2. Read the boss bar and watch the sparks on the floor. Leave the marked area before the warning ends. Jumping in place cannot save you. Blue attacks lift trapped fighters and red attacks slam them down.
+3. When the bar turns green and reads **Mask lowered**, move in and strike. You have three seconds before the next warning. Late arrivals increase the conductor’s total health, preserving your percentage of progress.
+
+| Warning | Where to move |
+| --- | --- |
+| Inner ring rising | Step past the brass band. Stay inside the lit rim. |
+| Outer ring crushing | Move into the center or onto the brass band. |
+| East floor rising | Cross west or stand on the ivory stripe. |
+| West floor crushing | Cross east or stand on the ivory stripe. |
+
+To leave, step onto the lit rim and cross back to the bridge. You can join another performance after this one ends. If you fall into the pit, use the southern stairs beside the bridge or the ladder on the east side.
+
+**Earn an Inverted Skyline.** Stay in the fight through the last blow. Damage the exposed conductor, heal a crewmate for two hearts or ward two hearts of damage after joining. Each contributor earns one miniature per hall. If your inventory is full, make space and return to the same rostrum to collect it. Place the miniature and use it with an empty hand for the herders’ account of the fallen street.
 
 ## Worlds and maintenance
 
@@ -141,7 +178,9 @@ Use matching client and server builds. Back up the world before updating. Distri
 
 The generator checks its local footprint before carving and writes only in the generating chunk. A boundary between old and new terrain can leave a partial site. Keep the original lift and crest in place. Portable decorations alone cannot establish a district. Existing sites still recognize their original layout if future spacing changes, but chart predictions follow the current settings.
 
-Merchants have fixed posts. The pens and patrols receive their initial occupants once. Town rewards and clearance are personal. Air, livestock, farm machines and displayed food are shared physical resources. Leave a way home and enough supplies for the next crew.
+The Inverted Choir is enabled by default when districts are on. You can turn it off separately for new terrain in World Designer. Older settings without the Choir option use the default. No setting rebuilds an existing street. A partially generated hall needs the original central heart and southern rostrum for either reward.
+
+Merchants have fixed posts. The mobile ranch hand and shorehand each have a permanent district assignment. The pens and patrols receive their initial occupants once. Town rewards and clearance are personal. Air, livestock, farm machines and displayed food are shared physical resources. Leave a way home and enough supplies for the next crew.
 
 ### In-game reference
 
@@ -153,7 +192,7 @@ The pictures here come from isolated Minecraft runs. The food and reward display
 
 Local development and original Jugcraft pixel art by OpenAI Codex (GPT-6). The district plans, encounters and saved progress live in [space](../../src/main/java/io/github/jimbozoomer/jugcraft/space). [LunarPlan](../../src/main/java/io/github/jimbozoomer/jugcraft/space/LunarPlan.java) lays out the streets. [LunarDistricts](../../src/main/java/io/github/jimbozoomer/jugcraft/space/LunarDistricts.java) places them. The editor exports the same feature settings used by the charts.
 
-The source painters in [tools](../../tools) include `lunar_districts.py`, `lunar_residents.py`, `guild_decor.py`, `bellmarket.py`, `chime_doors.py`, `milkglass.py`, `cheese_fair.py`, `moon_supper.py`, `market_orders.py`, `gatekeeper.py` and `lunar_almanac.py`. Keep generated models, textures, translations, loot, recipes and the survival and tablet audits together when revising a reward.
+The source painters in [tools](../../tools) include `lunar_districts.py`, `lunar_residents.py`, `guild_decor.py`, `bellmarket.py`, `chime_doors.py`, `milkglass.py`, `cheese_fair.py`, `moon_supper.py`, `market_orders.py`, `gatekeeper.py`, `inverted_choir.py` and `lunar_almanac.py`. Keep generated models, textures, translations, loot, recipes and the survival and tablet audits together when revising a reward.
 
 ### Ranch outfits, December 8
 
@@ -190,3 +229,24 @@ The stall appears in newly generated freight yards. To cook elsewhere, craft a s
 | ![Striped awning by the freight stacks](../images/wayfarer/closed-gate-freight-yard.jpg) | ![The kitchen below its timber and canvas roof](../images/wayfarer/closed-gate-canteen.jpg) |
 
 ![The saffron-threaded braid on a rift-spire leaf beside the hot pan](../images/wayfarer/closed-gate-saffron.jpg)
+
+## Bellwater verification
+
+All four `LunarBellwaterGameTests` passed on a local dedicated test server. The shorehand reported a dry bed, a growing colony, a ripe basket and the new brood after gathering. A pilot with split stacks received a count of two orders. A bystander could neither request that tally nor sell the pilot’s cargo to the Shell Keeper.
+
+In an isolated Minecraft world, `LunarBellwaterReview` advanced the clock and checked that the same resident waited at a blocked plank and walked to the canal mouth when the way opened. The test supplied a skiff, cargo and a charged suit. A survival pilot asked for a tally by mouse, paddled to the Shell Keeper and sold eight mussels for one Lunar Selenite while keeping the sample. Front, reverse and wide views showed the chalkboard, rope coil and both rows of baskets. The second close-up confirmed the hand no longer clipped through the slate.
+
+## Bell Below verification
+
+All four `InvertedChoirGameTests` and all three `BellBelowGameTests` passed on a local dedicated server with the Moon enabled. The hall checks covered the entrance, western ladder, clear arena, native materials, the World Designer option and a player block protecting the affected chunk. Two visitors recovered separate stones. The tests also checked full pockets, twelve tuning steps and preservation of the selected pitch across redstone pulses.
+
+`InvertedChoirReview` positioned the camera inside a generated hall and collected the foundry stone by mouse. It staged the two display blocks for inspection and captured the conductor raising and lowering the mask in Survival. The combat tests below advanced the conductor's ticks directly.
+
+- **Solo combat.** A traveler in a charged EVA suit survived a lift and a downward strike. At the default health setting, three 7-point hits in each of four openings defeated the 84-health conductor. The test checked the brass circle and ivory seam against the marked attacks. A visitor on the same floor took no damage and could not strike the mask.
+- **Entry and rewards.** Reading the offer, bringing an empty pack and trying to join from a distance all left the fight inactive. Walking out or losing the rostrum ended it without a reward. A late arrival preserved the group's progress. Two fighters and a healer earned separate trophies. An idle participant and an observer earned none. A fighter with full pockets collected once at the rostrum after making room.
+
+For a multiplayer repeat, select `InvertedPairReview` in the [two isolated clients procedure](../TESTING.md#two-isolated-clients). Two survival clients each recovered an Undertone Stone from the same foundry and saw the same conductor. Only the first volunteer took the opening hit. The second joined when the mask lowered. The fixture positioned both travelers and staged the first player's hit to leave one health point. The second player landed the finishing blow with a mouse click. Both inventories received one Inverted Skyline, and replaying the award added nothing. Both clients exited successfully after the peer disconnected.
+
+The paired run used a fresh local world. A separate `ChoirBoundaryReview` visited a Closed Gate on the previous build and saved an old chunk beside terrain still awaiting decoration. The updated build opened a copy of that world, then reopened a second copy after a clean shutdown. Both visits preserved the inspection stamps, two player edits and all 106,025 sampled block IDs. The old basalt formed a flat wall at the edge of the new chamber.
+
+The fixture placed the survival player at the entrance in the second district. On both visits the client walked 45 blocks to the rostrum, started the fight and left without a reward. These checks used isolated saves and skipped the journey down from the surface.

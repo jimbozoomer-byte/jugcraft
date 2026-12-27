@@ -1,0 +1,196 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "jugcraft:block/juganism/ore_refinery/casing_top-827128",
+    "t0": "jugcraft:block/juganism/ore_refinery/casing_top-827128",
+    "t1": "jugcraft:block/juganism/ore_refinery/energy_port_pz-06aa33",
+    "t2": "jugcraft:block/juganism/ore_refinery/casing_pz-10057d",
+    "t3": "jugcraft:block/juganism/ore_refinery/casing_px-f76225",
+    "t4": "jugcraft:block/juganism/ore_refinery/energy_port_pz-06aa33_led",
+    "t5": "jugcraft:block/juganism/ore_refinery/casing_pz-10057d_led",
+    "t6": "jugcraft:block/juganism/ore_refinery/casing_px-f76225_led",
+    "t7": "jugcraft:block/juganism/ore_refinery/input_port_items_top-8e30b8",
+    "t8": "jugcraft:block/juganism/ore_refinery/input_port_items_px-3f74a8"
+  },
+  "elements": [
+    {
+      "from": [
+        -0.1,
+        0,
+        0
+      ],
+      "to": [
+        16.1,
+        16,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#t0"
+        },
+        "down": {
+          "uv": [
+            0,
+            16,
+            16,
+            0
+          ],
+          "texture": "#t0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#t1"
+        },
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#t2"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#t3"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#t3"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        -0.1
+      ],
+      "to": [
+        16,
+        16,
+        16.1
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#t4"
+        },
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#t5"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#t6"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#t6"
+        }
+      },
+      "shade": false,
+      "light_emission": 15
+    },
+    {
+      "from": [
+        2,
+        2,
+        16
+      ],
+      "to": [
+        14,
+        14,
+        17
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            2,
+            0,
+            14,
+            1
+          ],
+          "texture": "#t7"
+        },
+        "down": {
+          "uv": [
+            2,
+            1,
+            14,
+            0
+          ],
+          "texture": "#t7"
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#t1"
+        },
+        "east": {
+          "uv": [
+            15,
+            2,
+            16,
+            14
+          ],
+          "texture": "#t8"
+        },
+        "west": {
+          "uv": [
+            0,
+            2,
+            1,
+            14
+          ],
+          "texture": "#t8"
+        }
+      }
+    }
+  ]
+}

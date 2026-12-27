@@ -5,15 +5,21 @@
       "feature": "machines"
     }
   ],
-  "type": "minecraft:crafting_shapeless",
+  "type": "jugcraft:tool_assembly",
   "category": "equipment",
-  "ingredients": [
-    "jugcraft:steel_pickaxe",
-    "jugcraft:steel_axe",
-    "jugcraft:steel_shovel"
+  "key": {
+    "A": "jugcraft:steel_axe",
+    "P": "jugcraft:steel_pickaxe",
+    "R": "minecraft:iron_ingot",
+    "S": "jugcraft:steel_shovel"
+  },
+  "pattern": [
+    "APS",
+    " R ",
+    " R "
   ],
   "result": {
-    "id": "jugcraft:steel_paxel",
-    "count": 1
+    "count": 1,
+    "id": "jugcraft:steel_paxel"
   }
 }

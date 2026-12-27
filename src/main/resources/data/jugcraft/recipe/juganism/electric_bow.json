@@ -1,0 +1,24 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:workshop_gear",
+  "category": "equipment",
+  "key": {
+    "#": "minecraft:string",
+    "A": "jugcraft:infused_alloy",
+    "E": "jugcraft:energy_tablet"
+  },
+  "pattern": [
+    "#A ",
+    "# E",
+    "#A "
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:electric_bow"
+  }
+}

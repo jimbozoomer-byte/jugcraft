@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:empty_parts",
+  "pattern": [
+    "rcr",
+    "iti",
+    "rer"
+  ],
+  "key": {
+    "r": "#c:ingots/refined_obsidian",
+    "i": "minecraft:iron_ingot",
+    "t": "jugcraft:teleportation_core",
+    "c": "#c:circuits/ultimate",
+    "e": "jugcraft:energy_tablet"
+  },
+  "result": {
+    "id": "jugcraft:magnetizer",
+    "count": 1
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "tin"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "jugcraft:hdpe_sheet",
+    "A": "jugcraft:reinforced_alloy",
+    "C": "#c:circuits/elite",
+    "I": "#c:ingots/bronze",
+    "X": "jugcraft:steel_casing"
+  },
+  "pattern": [
+    "A#A",
+    "CXC",
+    "III"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:solar_neutron_activator"
+  }
+}

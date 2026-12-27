@@ -72,7 +72,11 @@ public final class ProgressionRoutesGameTests {
 		if (recipe instanceof WorkshopRecipe workshop) {
 			return Jugcraft.id(JugcraftWorkshop.STATIONS[workshop.station()]);
 		}
+		if (recipe instanceof io.github.jimbozoomer.jugcraft.juganism.WorkshopRecipe compact) {
+			return Jugcraft.id(compact.feedCount() > 0 ? "metallurgic_infuser" : "enrichment_chamber");
+		}
 		Identifier type = BuiltInRegistries.RECIPE_TYPE.getKey(recipe.getType());
+		if (Jugcraft.id("crushing").equals(type)) return Jugcraft.id("juganism_crusher");
 		for (MachineKind kind : MachineKind.values()) {
 			if (type != null && type.getNamespace().equals(Jugcraft.MOD_ID) && type.getPath().equals(kind.recipeType())) {
 				return Jugcraft.id(kind.id);
@@ -88,6 +92,9 @@ public final class ProgressionRoutesGameTests {
 			for (int i = 0; i < machine.inputCount(); i++) {
 				out.add(machine.input());
 			}
+		} else if (recipe instanceof io.github.jimbozoomer.jugcraft.juganism.WorkshopRecipe compact) {
+			for (int i = 0; i < compact.count; i++) out.add(compact.input());
+			for (int i = 0; i < compact.feedCount(); i++) out.add(compact.feedExample());
 		} else if (recipe instanceof SingleItemRecipe single) {
 			out.add(single.input());
 		} else if (recipe instanceof MultiMachineRecipe multi) {
@@ -112,6 +119,7 @@ public final class ProgressionRoutesGameTests {
 		if (recipe instanceof MachineRecipe machine) {
 			return machine.output().create();
 		}
+		if (recipe instanceof io.github.jimbozoomer.jugcraft.juganism.WorkshopRecipe compact) return compact.output().create();
 		if (recipe instanceof AbstractCookingRecipe cooking) {
 			return cooking.assemble(new SingleRecipeInput(ItemStack.EMPTY));
 		}

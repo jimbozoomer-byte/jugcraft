@@ -1,0 +1,19 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:combining",
+  "ingredient": "minecraft:cut_copper_stairs",
+  "result": {
+    "count": 1,
+    "id": "minecraft:waxed_cut_copper_stairs"
+  },
+  "time": 200,
+  "extra_input": {
+    "ingredient": "minecraft:honeycomb",
+    "count": 1
+  }
+}

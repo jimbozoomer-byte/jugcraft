@@ -51,15 +51,15 @@ final class PressureScreen extends FittedContainerScreen<PressureMenu> {
         };
     }
     private String advice() {
-        if (!menu.vacuum()) return "This unit runs in orbit or on the Moon.";
+        if (!menu.vacuum()) return "Use in orbit or on an airless world.";
         return switch(menu.seal()) {
             case BREACH -> "Seal the opening and close exterior doors.";
             case BLOCKED -> "Leave the grille facing open cabin space.";
             case UNKNOWN -> "Load the entire hull to resume the check.";
             case OVERSIZE -> "Divide into rooms of up to 1,024 cells.";
             case WAITING -> "Waiting for the next pressure reading.";
-            case CLOSED -> menu.water()==0 ? "Add water with a bucket or fluid pipe."
-                    : menu.power()<LifeSupport.COST ? "Connect a charged battery or generator."
+            case CLOSED -> menu.water()==0 && menu.oxygen()==0 ? "Add water or pipe in oxygen."
+                    : menu.power()<(menu.oxygen()>0 ? LifeSupport.OXYGEN_COST : LifeSupport.COST) ? "Connect a charged battery or generator."
                     : menu.spare()>=Suit.CAPACITY*Atmosphere.BREATH ? "Use an empty cylinder here to fill it."
                     : "Keep 1,440 spare air to fill a cylinder.";
         };
@@ -82,19 +82,23 @@ final class PressureScreen extends FittedContainerScreen<PressureMenu> {
         box(g,104,51,1,10,WHITE);
         text(g,closed ? menu.volume()+" cells" : "Hull survey",12,65,MUTED);
         right(g,"Breathing limit 40%",244,65,MUTED);
-        text(g,"Battery",12,84,WHITE);
-        right(g,menu.power()+" JE",120,84,GOLD);
-        bar(g,12,97,108,100*menu.power()/LifeSupport.BATTERY,GOLD);
-        text(g,"Water",136,84,WHITE);
-        right(g,menu.water()+" mB",244,84,BLUE);
-        bar(g,136,97,108,100*menu.water()/LifeSupport.TANK,BLUE);
-        text(g,menu.draw()+" JE/s here",12,109,MUTED);
-        text(g,menu.water()+" / 4000 mB",136,109,MUTED);
+        text(g,"Battery",12,82,WHITE);
+        text(g,"Oxygen",94,82,WHITE);
+        text(g,"Water",176,82,WHITE);
+        bar(g,12,95,68,100*menu.power()/LifeSupport.BATTERY,GOLD);
+        bar(g,94,95,68,100*menu.oxygen()/LifeSupport.TANK,GREEN);
+        bar(g,176,95,68,100*menu.water()/LifeSupport.TANK,BLUE);
+        text(g,menu.power()+" JE",12,108,GOLD);
+        text(g,menu.oxygen()+" mB",94,108,GREEN);
+        text(g,menu.water()+" mB",176,108,BLUE);
         box(g,10,126,236,44,DARK);
         if (closed) {
-            text(g,"Room air   +"+menu.made()+"/s   -"+menu.demand()+"/s",16,133,WHITE);
+            text(g,"Air  +"+menu.made()+"/s   -"+menu.demand()+"/s",16,133,WHITE);
+            right(g,menu.draw()+" JE/s here",239,133,GOLD);
             text(g,menu.air()+" stored",16,148,BLUE);
-            right(g,menu.demand()==0 ? "No crew draw" : Suit.clock(menu.spare()/menu.demand())+" if offline",239,148,MUTED);
+            String remaining=menu.demand()==0 ? "No crew draw" : !menu.safe() ? "Use suit air"
+                    : Suit.clock(menu.offlineSeconds())+(menu.onReserve() ? " on reserve" : " if offline");
+            right(g,remaining,239,148,menu.onReserve() ? GOLD : MUTED);
         } else {
             text(g,menu.opening()==null ? titleLine() : "Check "+menu.opening().toShortString(),16,134,status);
             text(g,"Use a charged suit.",16,155,MUTED);

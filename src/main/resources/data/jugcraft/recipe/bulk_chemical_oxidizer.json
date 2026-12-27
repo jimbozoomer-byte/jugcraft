@@ -14,7 +14,10 @@
   ],
   "key": {
     "T": "jugcraft:steel_tank",
-    "O": "jugcraft:chemical_oxidizer",
+    "O": [
+      "jugcraft:juganism_chemical_oxidizer",
+      "jugcraft:chemical_oxidizer"
+    ],
     "P": "#c:plates/steel",
     "M": "jugcraft:electric_motor",
     "C": "jugcraft:basic_circuit"

@@ -1,0 +1,17 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:injecting",
+  "ingredient": "minecraft:light_gray_concrete_powder",
+  "result": {
+    "count": 1,
+    "id": "minecraft:light_gray_concrete"
+  },
+  "time": 200,
+  "infusion": "water_vapor",
+  "units": 200
+}

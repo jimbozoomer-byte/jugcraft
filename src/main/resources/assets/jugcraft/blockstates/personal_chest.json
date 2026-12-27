@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,open=false": {
+      "model": "jugcraft:block/personal_chest"
+    },
+    "facing=south,open=false": {
+      "model": "jugcraft:block/personal_chest",
+      "y": 180
+    },
+    "facing=east,open=false": {
+      "model": "jugcraft:block/personal_chest",
+      "y": 90
+    },
+    "facing=west,open=false": {
+      "model": "jugcraft:block/personal_chest",
+      "y": -90
+    },
+    "facing=north,open=true": {
+      "model": "jugcraft:block/personal_chest_open"
+    },
+    "facing=south,open=true": {
+      "model": "jugcraft:block/personal_chest_open",
+      "y": 180
+    },
+    "facing=east,open=true": {
+      "model": "jugcraft:block/personal_chest_open",
+      "y": 90
+    },
+    "facing=west,open=true": {
+      "model": "jugcraft:block/personal_chest_open",
+      "y": -90
+    }
+  }
+}

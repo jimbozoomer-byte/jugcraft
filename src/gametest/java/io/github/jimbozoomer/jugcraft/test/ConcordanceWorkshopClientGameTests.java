@@ -4,6 +4,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import io.github.jimbozoomer.jugcraft.Jugcraft;
 import io.github.jimbozoomer.jugcraft.client.EncyclopediaClient;
 import io.github.jimbozoomer.jugcraft.client.EncyclopediaScreen;
+import io.github.jimbozoomer.jugcraft.client.GuideAtlas;
 import io.github.jimbozoomer.jugcraft.compat.jade.ConcordanceDataProvider;
 import io.github.jimbozoomer.jugcraft.concordance.Alchemy;
 import io.github.jimbozoomer.jugcraft.concordance.CircleAnchorBlockEntity;
@@ -524,14 +525,21 @@ public class ConcordanceWorkshopClientGameTests implements FabricClientGameTest 
 	/** Opens the encyclopedia with its key (looking at a block, it turns to the Inspect page) and waits for this opening's answer. */
 	private static void open(ClientGameTestContext context) {
 		context.getInput().pressKey(EncyclopediaClient.key());
-		context.waitForScreen(EncyclopediaScreen.class);
+            context.waitForScreen(GuideAtlas.class);
 		int asked = context.computeOnClient(client -> EncyclopediaClient.sequence());
 		context.waitFor(client -> EncyclopediaClient.navigator().applied() >= asked, WAIT);
-		context.waitTicks(15);
+        context.waitTicks(15);
+        context.runOnClient(client -> {
+            var atlas = (GuideAtlas)client.gui.screen();
+            check("read/inspect".equals(atlas.currentTree()) && atlas.activate("topic0"), "No inspection node for the target");
+        });
+        context.waitForScreen(EncyclopediaScreen.class);
 	}
 
 	private static void close(ClientGameTestContext context) {
-		context.getInput().pressKey(InputConstants.KEY_ESCAPE);
+        context.getInput().pressKey(InputConstants.KEY_ESCAPE);
+        context.waitForScreen(GuideAtlas.class);
+        context.getInput().pressKey(InputConstants.KEY_ESCAPE);
 		context.waitForScreen(null);
 	}
 

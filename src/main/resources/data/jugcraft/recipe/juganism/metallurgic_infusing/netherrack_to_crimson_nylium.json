@@ -1,0 +1,17 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:metallurgic_infusing",
+  "ingredient": "minecraft:netherrack",
+  "result": {
+    "count": 1,
+    "id": "minecraft:crimson_nylium"
+  },
+  "time": 200,
+  "infusion": "fungi",
+  "units": 10
+}

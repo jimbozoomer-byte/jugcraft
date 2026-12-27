@@ -1,0 +1,24 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:juganism_planting",
+  "ingredient": "minecraft:potato",
+  "result": {
+    "count": 9,
+    "id": "minecraft:potato"
+  },
+  "time": 200,
+  "infusion": "nutrient_solution_gas",
+  "units": 200,
+  "secondary": {
+    "result": {
+      "count": 1,
+      "id": "minecraft:poisonous_potato"
+    },
+    "chance": 0.27
+  }
+}

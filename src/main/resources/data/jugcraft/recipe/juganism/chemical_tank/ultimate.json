@@ -1,0 +1,24 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:tank_upgrade",
+  "category": "misc",
+  "key": {
+    "A": "jugcraft:atomic_alloy",
+    "O": "#c:ingots/osmium",
+    "P": "jugcraft:elite_chemical_tank"
+  },
+  "pattern": [
+    "AOA",
+    "OPO",
+    "AOA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:ultimate_chemical_tank"
+  }
+}

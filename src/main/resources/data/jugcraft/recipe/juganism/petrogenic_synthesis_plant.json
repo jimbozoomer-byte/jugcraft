@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "category": "misc",
+  "type": "jugcraft:empty_parts",
+  "pattern": [
+    "SUS",
+    "TAT",
+    "SUS"
+  ],
+  "key": {
+    "S": "jugcraft:petrogenic_synthesizer",
+    "U": "#c:circuits/ultimate",
+    "T": "jugcraft:ultimate_fluid_tank",
+    "A": "jugcraft:atomic_alloy"
+  },
+  "result": {
+    "id": "jugcraft:petrogenic_synthesis_plant",
+    "count": 1
+  }
+}

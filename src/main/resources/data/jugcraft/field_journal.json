@@ -9,7 +9,7 @@
         "id": "root",
         "title": "advancements.jugcraft.root.title",
         "hint": "advancements.jugcraft.root.description",
-        "icon": "jugcraft:raw_tin",
+        "icon": "jugcraft:raw_osmium",
         "total": 1
       },
       {
@@ -46,7 +46,7 @@
     "group": "Workshop",
     "title": "First electricity",
     "target": "page/route_technology",
-    "intro": "Choose one supply and one load. Follow the technology map for the live parts list. A dynamo turns rotation into electricity. A fuel generator gives another starting point. Check the connection and stored energy before adding more loads. Working steel is a separate capability.",
+    "intro": "Place a Heat Generator beside a Metallurgic Infuser. Use coal in the generator, two redstone dust in Feed and one osmium ingot in Input. Take your first Basic Circuit. A dynamo can power the same line.",
     "goals": [
       {
         "id": "magnet_dynamo",
@@ -59,7 +59,21 @@
         "id": "coal_generator",
         "title": "advancements.jugcraft.coal_generator.title",
         "hint": "advancements.jugcraft.coal_generator.description",
-        "icon": "jugcraft:coal_generator",
+        "icon": "jugcraft:heat_generator",
+        "total": 1
+      },
+      {
+        "id": "metallurgic_infuser",
+        "title": "advancements.jugcraft.metallurgic_infuser.title",
+        "hint": "advancements.jugcraft.metallurgic_infuser.description",
+        "icon": "jugcraft:metallurgic_infuser",
+        "total": 1
+      },
+      {
+        "id": "first_control_circuit",
+        "title": "advancements.jugcraft.first_control_circuit.title",
+        "hint": "advancements.jugcraft.first_control_circuit.description",
+        "icon": "jugcraft:basic_circuit",
         "total": 1
       },
       {
@@ -82,13 +96,20 @@
     "group": "Workshop",
     "title": "Work in steel",
     "target": "book/Steel",
-    "intro": "Follow the foundry entry to turn ordinary metalworking into a source of steel parts. Share stock with a builder or make your own larger engines. Armor is an optional use of spare ingots. You can work on power alongside this branch.",
+    "intro": "Infuse iron with carbon twice and smelt the resulting dust. The foundry also makes steel without electricity. Share stock with a builder or make your own larger engines. Armor is an optional use of spare ingots. You can work on power alongside this branch.",
     "goals": [
       {
         "id": "steel",
         "title": "advancements.jugcraft.steel.title",
         "hint": "advancements.jugcraft.steel.description",
         "icon": "jugcraft:steel_ingot",
+        "total": 1
+      },
+      {
+        "id": "enrichment_chamber",
+        "title": "advancements.jugcraft.enrichment_chamber.title",
+        "hint": "advancements.jugcraft.enrichment_chamber.description",
+        "icon": "jugcraft:enrichment_chamber",
         "total": 1
       },
       {
@@ -118,7 +139,7 @@
     "group": "Workshop",
     "title": "Bring ore home",
     "target": "book/Ore Processing",
-    "intro": "Locate a deposit before taking out the drill. Allow room for its output and put processing near storage. Test the crusher on one batch. Check which outputs you actually need before committing rare metals to another machine.",
+    "intro": "Locate a deposit before taking out the drill. Allow room for its output and put processing near storage. Test the Crusher (JUGANISM) on one intact ore block. Check which outputs you actually need before committing rare metals to another machine.",
     "goals": [
       {
         "id": "deposit_drill",
@@ -131,7 +152,7 @@
         "id": "crusher",
         "title": "advancements.jugcraft.crusher.title",
         "hint": "advancements.jugcraft.crusher.description",
-        "icon": "jugcraft:crusher",
+        "icon": "jugcraft:juganism_crusher",
         "total": 1
       },
       {

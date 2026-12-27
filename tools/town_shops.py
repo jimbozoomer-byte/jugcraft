@@ -79,7 +79,8 @@ SHOPS = {
             ["minecraft:sugar_cane", 64, 1], ["minecraft:cocoa_beans", 64, 1], ["minecraft:sweet_berries", 64, 1],
             ["minecraft:apple", 32, 1], ["minecraft:egg", 16, 1], ["minecraft:leather", 16, 1],
             # No white wool, oak/spruce/birch logs or cobblestone: the tablet can form them (see the docstring).
-            ["minecraft:feather", 64, 1], ["minecraft:string", 64, 1],
+            # String is recovered from tablet wool in the Crusher.
+            ["minecraft:feather", 64, 1],
             ["minecraft:bone", 64, 1], ["minecraft:rotten_flesh", 64, 1], ["minecraft:gunpowder", 32, 1],
             ["minecraft:honeycomb", 16, 1], ["minecraft:coal", 32, 1],
             ["minecraft:copper_ingot", 32, 1], ["minecraft:iron_ingot", 16, 2], ["minecraft:gold_ingot", 4, 4],

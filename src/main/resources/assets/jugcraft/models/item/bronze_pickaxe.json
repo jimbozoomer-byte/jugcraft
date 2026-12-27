@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/handheld",
   "textures": {
-    "layer0": "jugcraft:item/bronze_pickaxe"
+    "layer0": "jugcraft:item/juganism/bronze/pickaxe"
   }
 }

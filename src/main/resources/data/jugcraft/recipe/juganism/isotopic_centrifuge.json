@@ -1,0 +1,28 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "lead"
+    }
+  ],
+  "type": "jugcraft:empty_parts",
+  "category": "misc",
+  "key": {
+    "C": "#c:circuits/ultimate",
+    "I": "#c:ingots/lead",
+    "T": "jugcraft:basic_chemical_tank"
+  },
+  "pattern": [
+    "III",
+    "CTC",
+    "III"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:isotopic_centrifuge"
+  }
+}

@@ -7,7 +7,6 @@ import java.util.*;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
@@ -71,30 +70,73 @@ public final class BuildListScreen extends Screen {
     }
     private static Project project=new Project();
 
+    // A single HUD slot. Switching the source keeps the editable build list intact.
+    record Supply(ItemStack icon, String text) {}
+    record Note(ItemStack icon, String title, String covered, int count, List<Supply> lines) {}
+    interface SupplyPin {
+        Note update(Minecraft mc);
+    }
+    private static SupplyPin kit;
+    private static Note note;
+    private static Result rendered;
+
+    static boolean showingKit() { return kit instanceof FirstBuildsScreen.Pin starter && starter.selected(); }
+    static boolean showingKit(WorkshopKit page) { return page != null && page.equals(kit); }
+    static void pinKit(SupplyPin pin) {
+        project.pinned = false;
+        kit = pin;
+        note = pin == null ? null : pin.update(Minecraft.getInstance());
+        rendered = null;
+    }
+
+    private static void updateProjectNote() {
+        if (!project.pinned || project.result == null) {
+            rendered = null;
+            note = null;
+            return;
+        }
+        if (rendered == project.result) return;
+        rendered = project.result;
+        var rows = rendered.shopping();
+        int n = 0;
+        while (n < rows.size() && rows.get(n).missing() > 0) n++;
+        var lines = rows.stream().limit(Math.min(3, n)).map(row -> new Supply(row.choice().icon().getDefaultInstance(),
+                row.missing() + " × " + row.choice().label())).toList();
+        note = new Note(project.root.recipe.result(), project.target + " × " + project.root.recipe.title(),
+                rendered.root().batches() == 0 ? "Target in pack" : "Ingredients covered", n, lines);
+    }
+
     static void register() {
-        ClientPlayConnectionEvents.DISCONNECT.register((handler,mc)->project=new Project());
-        ClientTickEvents.END_CLIENT_TICK.register(mc->{
-            if(project.pinned&&mc.player!=null&&mc.player.tickCount%10==0 && !(mc.gui.screen() instanceof BuildListScreen))
-                project.refresh(mc);
+        ClientPlayConnectionEvents.DISCONNECT.register((handler,mc) -> {
+            project = new Project();
+            pinKit(null);
         });
-        HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR,Jugcraft.id("build_list"),(g,delta)->{
-            var mc=Minecraft.getInstance();
-            if(!project.pinned||project.result==null||mc.player==null||mc.gui.hud.isHidden()||mc.gui.screen()!=null)return;
-            var rows=project.result.shopping();
-            int n=0;
-            while(n<rows.size()&&rows.get(n).missing()>0)n++;
-            int w=Math.min(180,g.guiWidth()/2),y=FieldJournalClient.notes().pin().isEmpty()?27:57;
-            int h=n==0?36:25+Math.min(3,n)*18;
+        ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+            if (mc.player == null || mc.player.tickCount % 10 != 0) return;
+            if (kit != null) note = kit.update(mc);
+            else if (project.pinned) {
+                if (!(mc.gui.screen() instanceof BuildListScreen)) project.refresh(mc);
+                updateProjectNote();
+            }
+        });
+        HudElementRegistry.attachElementAfter(Jugcraft.id("pinned_goal"), Jugcraft.id("build_list"), (g,delta) -> {
+            var mc = Minecraft.getInstance();
+            if (note == null || mc.player == null || mc.gui.hud.isHidden() || mc.gui.screen() != null) return;
+            int w = Math.min(180, g.guiWidth()/2 - 14), y = FieldJournalClient.suppliesTop();
+            // Leave room for the crosshair, survival bars and hotbar on a compact display.
+            int available = g.guiHeight() - 54 - y;
+            int visible = Math.clamp((available-25)/18, 0, note.lines.size());
+            int h = note.count == 0 ? 36 : 25 + visible*18;
             g.fill(6,y,6+w,y+h,0xe316202b);
             g.fill(6,y,8,y+h,BRASS);
-            g.item(project.root.recipe.result(),11,y+2);
-            String title=project.target+" × "+project.root.recipe.title()+(n>3?"   +"+(n-3):"");
-            g.text(mc.font,BookArt.fit(mc.font,title,w-29),32,y+6,BRASS,false);
-            if(n==0)g.text(mc.font,project.result.root().batches()==0?"Target in pack":"Ingredients covered",13,y+21,MINT,false);
-            for(int i=0;i<Math.min(3,n);i++) {
-                Line row=rows.get(i);
-                g.item(row.choice().icon().getDefaultInstance(),11,y+21+18*i);
-                g.text(mc.font,BookArt.fit(mc.font,row.missing()+" × "+row.choice().label(),w-29),32,y+25+18*i,PAPER,false);
+            g.item(note.icon,11,y+2);
+            String rest = note.count > visible ? "  +" + (note.count-visible) : "";
+            g.text(mc.font,BookArt.fit(mc.font,note.title,w-29-mc.font.width(rest))+rest,32,y+6,BRASS,false);
+            if (note.count == 0) g.text(mc.font,note.covered,13,y+21,MINT,false);
+            for (int i=0; i<visible; i++) {
+                var row = note.lines.get(i);
+                g.item(row.icon,11,y+21+18*i);
+                g.text(mc.font,BookArt.fit(mc.font,row.text,w-29),32,y+25+18*i,PAPER,false);
             }
         });
     }
@@ -218,10 +260,16 @@ public final class BuildListScreen extends Screen {
             forget=row(r+span-45,y+11,45,18,()->{
                 if(!confirmClear) { confirmClear=true; update(); return; }
                 project.root=null; project.pinned=false; project.calculate();
+                if (kit == null) updateProjectNote();
                 branch=null; confirmClear=false; browse(null);
             });
             int factoryWidth=span<180?43:85;
-            primary=row(r,foot,span-factoryWidth-3,18,()->{confirmClear=false;project.pinned=!project.pinned;update();});
+            primary=row(r,foot,span-factoryWidth-3,18,()->{
+                confirmClear=false;
+                kit=null;
+                project.pinned=!project.pinned;
+                update();
+            });
             factory=row(r+span-factoryWidth,foot,factoryWidth,18,this::sendToFactory)
                     .label(span<180?"Factory":"Factory order","Plan machine sources for missing supplies. Your pack is already counted.");
             alternate=row(l+span/2,foot,span-span/2,18,()->{
@@ -256,7 +304,7 @@ public final class BuildListScreen extends Screen {
                 selected=null;
                 filter();
             });
-            row(l+span/2+1,foot,span-span/2-1,18,()->minecraft.gui.setScreen(new FirstBuildsScreen(this)))
+            row(l+span/2+1,foot,span-span/2-1,18,()->GuideAtlas.show(this,"first_builds"))
                     .label("First builds","Stock pack walkthroughs for electricity and steel");
             row(l,foot,span/2-1,18,()->{if(choosing!=null)back();else if(project.root!=null)openList(project.root);else onClose();})
                     .label(project.root==null?"Back to book":"Current list","Keep the current plan");
@@ -383,6 +431,7 @@ public final class BuildListScreen extends Screen {
     }
 
     private void update() {
+        if (kit == null) updateProjectNote();
         displayed=project.result;
         int count=list?project.target:quantity;
         boolean controls=list?branch==project.root:choosing==null&&selected!=null;
@@ -432,7 +481,7 @@ public final class BuildListScreen extends Screen {
                 }
             }
             factory.active=shopping.stream().anyMatch(q->q.missing()>0);
-            primary.label(project.pinned?"Unpin supplies":"Pin supplies","Show up to three missing materials while playing");
+            primary.label(project.pinned?"Unpin supplies":"Pin supplies",kit != null ? "Replace your current supply pin" : "Show up to three missing materials while playing");
             alternate.label(branch.parent==null?"Browse":"Gather",branch.parent==null?"Find another recipe":"Remove this branch and gather its result instead");
         } else {
             prev.active=first>0;next.active=first+capacity<matches.size();

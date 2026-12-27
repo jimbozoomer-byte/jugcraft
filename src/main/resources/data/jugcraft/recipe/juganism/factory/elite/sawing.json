@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "jugcraft:reinforced_alloy",
+    "C": "#c:circuits/elite",
+    "I": "minecraft:gold_ingot",
+    "P": "jugcraft:advanced_sawing_factory"
+  },
+  "pattern": [
+    "ACA",
+    "IPI",
+    "ACA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:elite_sawing_factory"
+  }
+}

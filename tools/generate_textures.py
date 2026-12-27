@@ -1124,27 +1124,6 @@ def part_palette(metal):
     return list(material_icons.METAL_RAMPS[metal])
 
 
-def circuit(advanced):
-    img = new()
-    board = [(24, 96, 56), (30, 112, 64)] if not advanced else [(28, 60, 110), (34, 72, 128)]
-    trace = (212, 180, 80)
-    for y in range(2, 14):
-        for x in range(1, 15):
-            img.putpixel((x, y), board[(x + y) % 2] + (255,))
-    for x in range(2, 14):
-        img.putpixel((x, 4), trace + (255,))
-        img.putpixel((x, 11), trace + (255,))
-    for y in range(4, 12):
-        img.putpixel((3, y), trace + (255,))
-        img.putpixel((12, y), trace + (255,))
-    chips = [(5, 6), (9, 6)] if advanced else [(6, 6)]
-    for cx, cy in chips:
-        for y in range(cy, cy + 4):
-            for x in range(cx, cx + 3 if advanced else cx + 4):
-                img.putpixel((x, y), (30, 30, 34, 255))
-    return img
-
-
 def processor():
     """A processor: a square black package with a cyan die window, on a dark green board with gold pins all round."""
     img = new()
@@ -1331,8 +1310,7 @@ def machines():
             ("vacuum_distillation_unit", [(30, 26, 26), (44, 36, 34)], fire))):
         save(window(990 + index, inner), "block", f"{machine}_front")
         save(window(990 + index, inner[:1], glow=glow), "block", f"{machine}_front_on")
-    save(circuit(False), "item", "basic_circuit")
-    save(circuit(True), "item", "advanced_circuit")
+    # The JUGANISM importer supplies all four circuit icons, including the two shared IDs.
     save(processor(), "item", "processor")
     save(electric_textures.cable(electric_textures.COPPER), "block", "copper_cable")
     save(electric_textures.cable(electric_textures.SILVER), "block", "silver_cable")

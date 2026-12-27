@@ -4,6 +4,7 @@ import io.github.jimbozoomer.jugcraft.chemistry.FluidMachineSpec;
 import io.github.jimbozoomer.jugcraft.chemistry.FluidRecipe;
 import io.github.jimbozoomer.jugcraft.machine.Footprint;
 import io.github.jimbozoomer.jugcraft.machine.MachineKind;
+import io.github.jimbozoomer.jugcraft.machine.MachineUpgrades;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -490,6 +491,16 @@ public final class MachineForm {
 
 	public OperatingProfile profile() {
 		return profile;
+	}
+
+	/** Shared by the running lane and recipe preview. Both JUGANISM burners return 200 JE per mB. */
+	public long laneCost(MachineUpgrades.Effect effect,
+			int recipeEnergy, int required, int hydrogenMb) {
+		long rate = profile.lanePerTick(effect.use(recipeEnergy > 0 ? recipeEnergy : family.usePerTick));
+		if (family == MachineKind.ELECTROLYTIC_CELL && hydrogenMb > 0) {
+			rate = Math.max(rate, Math.ceilDiv(200L * hydrogenMb, required));
+		}
+		return rate;
 	}
 
 	/** Explicit opt-in: two physical helpers, each adding 25% paid processing speed. */

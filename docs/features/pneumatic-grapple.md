@@ -13,7 +13,7 @@ Primary specialty and supported player role: exploring, building high, and fight
 - **The hook** flies up to 32 blocks on a line drawn back to your hand.
   - **In a block:** it reels you in fast along the line. Fall damage is cancelled while you are reeled. On arrival it lets go with a little hop, so you can climb a cliff or the side of a tower in one shot.
   - **In a mob:** it drags the mob to you. Bosses and anything with 100 health or more (iron golems) are too heavy: the hook falls away.
-  - **Players:** another player is hooked only where you could hurt them (PvP on), and never a party member.
+  - The grapple cannot hook another player.
   - **Letting go:** use the grapple again. It also lets go after 5 seconds in a block or 3 in a mob, if you switch away from the grapple, or if the line runs out.
 - Advancement: **Reel Me In** (make a grapple). Handbook page in the gear chapter.
 

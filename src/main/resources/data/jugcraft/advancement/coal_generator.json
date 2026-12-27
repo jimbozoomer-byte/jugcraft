@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "jugcraft:coal_generator"
+      "id": "jugcraft:heat_generator"
     },
     "title": {
       "translate": "advancements.jugcraft.coal_generator.title"
@@ -20,7 +20,7 @@
         "items": [
           {
             "items": [
-              "jugcraft:coal_generator"
+              "jugcraft:heat_generator"
             ]
           }
         ]
@@ -32,5 +32,5 @@
       "has_item"
     ]
   ],
-  "parent": "jugcraft:bronze"
+  "parent": "jugcraft:root"
 }

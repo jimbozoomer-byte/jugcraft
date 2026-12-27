@@ -149,6 +149,24 @@
       "required": false
     },
     "jugcraft:college_balustrade",
-    "jugcraft:college_ivory_rail"
+    "jugcraft:college_ivory_rail",
+    "jugcraft:black_hdpe_fence",
+    "jugcraft:blue_hdpe_fence",
+    "jugcraft:green_hdpe_fence",
+    "jugcraft:cyan_hdpe_fence",
+    "jugcraft:dark_red_hdpe_fence",
+    "jugcraft:purple_hdpe_fence",
+    "jugcraft:orange_hdpe_fence",
+    "jugcraft:light_gray_hdpe_fence",
+    "jugcraft:gray_hdpe_fence",
+    "jugcraft:light_blue_hdpe_fence",
+    "jugcraft:lime_hdpe_fence",
+    "jugcraft:aqua_hdpe_fence",
+    "jugcraft:red_hdpe_fence",
+    "jugcraft:magenta_hdpe_fence",
+    "jugcraft:yellow_hdpe_fence",
+    "jugcraft:white_hdpe_fence",
+    "jugcraft:brown_hdpe_fence",
+    "jugcraft:pink_hdpe_fence"
   ]
 }

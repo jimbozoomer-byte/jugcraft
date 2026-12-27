@@ -1,5 +1,6 @@
 package io.github.jimbozoomer.jugcraft.concordance;
 
+import io.github.jimbozoomer.jugcraft.weapons.PlayerCombat;
 import io.github.jimbozoomer.jugcraft.Jugcraft;
 import io.github.jimbozoomer.jugcraft.concordance.effect.Cause;
 import io.github.jimbozoomer.jugcraft.concordance.effect.EffectKind;
@@ -15,7 +16,6 @@ import io.github.jimbozoomer.jugcraft.concordance.rime.Rimebind;
 import io.github.jimbozoomer.jugcraft.concordance.sign.Sign;
 import io.github.jimbozoomer.jugcraft.concordance.sign.Signs;
 import io.github.jimbozoomer.jugcraft.concordance.strata.Brace;
-import io.github.jimbozoomer.jugcraft.party.JugcraftParties;
 import io.github.jimbozoomer.jugcraft.town.TownProtection;
 import io.github.jimbozoomer.jugcraft.weapons.ArmItem;
 import java.util.List;
@@ -357,19 +357,9 @@ public final class ConcordanceEffects {
 		return !(context.actor() instanceof Player) && behind(context) != null && person(context) == null;
 	}
 
-	/**
-	 * The friendly-fire rule for harmful effects: never the actor itself; another player only where the actor (a
-	 * player) may hurt them and they are not in the actor's party. Creatures and sourceless effects may harm anyone
-	 * else.
-	 */
+	/** Players and their proxies cannot inflict hostile effects on each other. */
 	public static boolean mayHarm(@Nullable Entity actor, LivingEntity target) {
-		if (actor != null && actor == target) {
-			return false;
-		}
-		if (target instanceof Player victim && actor instanceof Player attacker) {
-			return attacker.canHarmPlayer(victim) && !JugcraftParties.sameParty(attacker.getUUID(), victim.getUUID());
-		}
-		return true;
+		return actor != target && (!(target instanceof Player victim) || !PlayerCombat.fromOtherPlayer(victim, actor));
 	}
 
 	public static Tolerance tolerance(LivingEntity target) {

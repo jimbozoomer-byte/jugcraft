@@ -1,0 +1,19 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "agriculture"
+    }
+  ],
+  "type": "jugcraft:juganism_sawing",
+  "ingredient": "minecraft:mutton",
+  "result": {
+    "count": 2,
+    "id": "jugcraft:mutton_chops"
+  },
+  "time": 200
+}

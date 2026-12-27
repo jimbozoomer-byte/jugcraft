@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "category": "misc",
+  "type": "jugcraft:energy_cube",
+  "pattern": [
+    "BSB",
+    "TRT",
+    "BSB"
+  ],
+  "key": {
+    "B": "#c:storage_blocks/steel",
+    "R": "jugcraft:robit",
+    "S": "jugcraft:superheating_element",
+    "T": "jugcraft:ultimate_fluid_tank"
+  },
+  "result": {
+    "id": "jugcraft:large_heat_generator",
+    "count": 1
+  }
+}

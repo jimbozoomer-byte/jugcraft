@@ -1,0 +1,50 @@
+{
+  "variants": {
+    "facing=north,lit=false": {
+      "model": "jugcraft:block/ultimate_quantum_energy_receiver"
+    },
+    "facing=north,lit=true": {
+      "model": "jugcraft:block/ultimate_quantum_energy_receiver"
+    },
+    "facing=south,lit=false": {
+      "model": "jugcraft:block/ultimate_quantum_energy_receiver",
+      "y": 180
+    },
+    "facing=south,lit=true": {
+      "model": "jugcraft:block/ultimate_quantum_energy_receiver",
+      "y": 180
+    },
+    "facing=east,lit=false": {
+      "model": "jugcraft:block/ultimate_quantum_energy_receiver",
+      "y": 90
+    },
+    "facing=east,lit=true": {
+      "model": "jugcraft:block/ultimate_quantum_energy_receiver",
+      "y": 90
+    },
+    "facing=west,lit=false": {
+      "model": "jugcraft:block/ultimate_quantum_energy_receiver",
+      "y": 270
+    },
+    "facing=west,lit=true": {
+      "model": "jugcraft:block/ultimate_quantum_energy_receiver",
+      "y": 270
+    },
+    "facing=up,lit=false": {
+      "model": "jugcraft:block/ultimate_quantum_energy_receiver",
+      "x": 270
+    },
+    "facing=up,lit=true": {
+      "model": "jugcraft:block/ultimate_quantum_energy_receiver",
+      "x": 270
+    },
+    "facing=down,lit=false": {
+      "model": "jugcraft:block/ultimate_quantum_energy_receiver",
+      "x": 90
+    },
+    "facing=down,lit=true": {
+      "model": "jugcraft:block/ultimate_quantum_energy_receiver",
+      "x": 90
+    }
+  }
+}

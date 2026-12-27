@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "jugcraft:item/dark_red_glowing_hdpe_block",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 13174559
+      }
+    ]
+  }
+}

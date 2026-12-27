@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,lit=false": {
+      "model": "jugcraft:block/thermal_evaporation_controller"
+    },
+    "facing=south,lit=false": {
+      "model": "jugcraft:block/thermal_evaporation_controller",
+      "y": 180
+    },
+    "facing=east,lit=false": {
+      "model": "jugcraft:block/thermal_evaporation_controller",
+      "y": 90
+    },
+    "facing=west,lit=false": {
+      "model": "jugcraft:block/thermal_evaporation_controller",
+      "y": 270
+    },
+    "facing=north,lit=true": {
+      "model": "jugcraft:block/thermal_evaporation_controller_active"
+    },
+    "facing=south,lit=true": {
+      "model": "jugcraft:block/thermal_evaporation_controller_active",
+      "y": 180
+    },
+    "facing=east,lit=true": {
+      "model": "jugcraft:block/thermal_evaporation_controller_active",
+      "y": 90
+    },
+    "facing=west,lit=true": {
+      "model": "jugcraft:block/thermal_evaporation_controller_active",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "#c:pellets/plutonium",
+    "#c:pellets/polonium",
+    "#c:pellets/antimatter"
+  ]
+}

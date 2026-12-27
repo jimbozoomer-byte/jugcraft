@@ -1,6 +1,6 @@
 # First builds
 
-In the Field Guide, open the technology route and choose **First builds**. The same book is available from the Build list recipe browser. Choose Power, Steel, Cable, Circuits, Casting or Press. Each starts from raw supplies.
+In the Field Guide, choose **Build list → First builds**. The technology route also links to First builds. Choose Power, Steel, Cable, Circuits, Casting or Press. Each starts from raw supplies.
 
 **Full kit** shows a reproducible starting basket for the stock pack. **Still need** subtracts the pack and offhand, including finished parts from trades. On a machine page use **Count one in use** after placing that machine. Click again to undo. This includes one connecting cable or the reusable bench hammer where applicable. Marks last for this connection. The guide cannot inspect a chest, an installed machine or its inputs. Clear the mark if you pick a machine back up.
 
@@ -8,11 +8,26 @@ In the Field Guide, open the technology route and choose **First builds**. The s
 
 Bring mining tools, a work site and a crafting table. The list counts the ordinary furnaces consumed by the builds. Finish the ordinary smelting before turning those furnaces into machines. Coal assumes eight ordinary smelts per uninterrupted burn. Bring extra for pauses or split loads. Alternate recipes, fuel types and server packs may change these totals.
 
-## First electricity
+## First electricity and circuits
 
-Bring 17 raw copper, six raw tin, eight raw zinc, one redstone dust, 16 cobblestone, eight coal and one raw iron. Five bronze mixes give 20 blend. Fire only 18. Two casings take eight bronze between them. The generator needs six more, the electric furnace four. One batch of cable supplies the three recipe slots and one connecting piece. After 49 ordinary smelts there is one coal for the generator. Lay the three blocks in a straight row as illustrated. Test with the raw iron.
+**Power** takes you from raw supplies to one basic circuit. Choose **Circuits** for four. These are complete starting baskets, including the [JUGANISM workshop](juganism.md) and fuel. A first steel or cable run includes a fourth furnace so you can smelt the steel dust after building both machines.
+
+| Goal | Cobblestone | Planks | Raw iron | Raw copper | Raw osmium | Redstone dust | Coal |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Power, one basic circuit | 24 | 2 | 7 | 2 | 3 | 4 | 3 |
+| Four basic circuits | 24 | 2 | 7 | 2 | 6 | 10 | 5 |
+| One steel ingot | 32 | 2 | 8 | 2 | 2 | 2 | 7 |
+| Eight Basic Universal Cables | 32 | 2 | 9 | 2 | 2 | 3 | 10 |
+
+Smelt the raw iron, copper and osmium before crafting the Heat Generator and Metallurgic Infuser. Place them side by side. For one circuit, burn one coal in the generator and put two redstone dust in **Feed** and the remaining osmium ingot in **Input**. For four, burn three coal and use eight dust and four ingots.
 
 ## First steel
+
+Feed the infuser coal, then run an iron ingot through it twice. The first pass produces enriched iron. Put that back into **Input** for steel dust. Each pass takes one coal as carbon. The generator needs separate fuel. Smelt the dust in the spare furnace. For eight cables, repeat for a second steel ingot and put redstone dust between the ingots in a row.
+
+### Unpowered foundry route
+
+Choose **Unpowered** on Steel, Cable or Circuits to use the older workshop. The foundry, insulated cable and hand-built circuit baskets below apply to that option. Casting and Press still use the workshop directly.
 
 Bring 44 clay balls, 17 raw iron, 21 cobblestone, 18 planks and ten coal. Make eleven brick blocks, a bench, a hammer, two plates, a coke oven, a blast furnace, a hopper and the foundry. The 67 ordinary smelts include firing the stone twice. Keep the last coal for coke. Allow a two by two base under each large machine, with three clear blocks of height for the oven and five for the foundry. Start Work at the bench for each plate as needed. Feed iron and coke to the foundry. If you buy both plates and the coke, the list drops the bench, hammer and oven.
 
@@ -29,8 +44,8 @@ The amounts below include coal for continuous burns. Keep the extra charcoal for
 
 ## Evidence and limits
 
-`FirstBuilds` reads the recipe-derived technology steps and adds the vanilla tail. `FirstBuildsGameTests` spends each basket against loaded crafting and furnace recipes, works the bench with a simulated player, runs the oven and foundry and checks that the one cable powers a real smelt. The four new routes also use the packaged recipes through `StockRecipes`. The tests spend each full basket to its final output with accelerated time and a simulated shaft supply. The press tests exercise an actual crank. The guide uses the shipped recipes and standard wood examples. It cannot predict datapack overrides. The tests also check trade shortcuts. The furnace budget counts recipes and pooled fuel. The test accelerates bench work and supplies starting materials. Gathering, placement clearance in a real build, trading between people and the two-to-four-hour target still need survival play. No balance costs changed.
+The guide reads the shipped progression steps and uses standard wood examples. Server overrides can change the totals. `FirstBuildsGameTests` spends each basket on loaded crafting and smelting recipes, powers real infuser jobs and checks trade shortcuts. The foundry and bench tests accelerate work and use simulated players. Press tests drive a crank. Tests supply the starting materials. Gathering time, clearance in a real build and trades between people still need a survival playtest.
 
 `FirstBuildsClientTests` visits the entry points, diagrams, credit controls and the traded kit. If the recipe path changes, update the diagrams, guide text and tests together.
 
-Local development, 5 December 2026. Implementation, writing and tests by OpenAI Codex (GPT-6). Illustrations use registered item models.
+Local development, 5 December 2026. JUGANISM routes updated 13 December 2026. Implementation, writing and tests by OpenAI Codex (GPT-6). Illustrations use registered item models.

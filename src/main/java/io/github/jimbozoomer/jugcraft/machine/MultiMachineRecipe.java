@@ -155,6 +155,12 @@ public class MultiMachineRecipe implements Recipe<MachineInput> {
 		return MachineRecipeTypes.multi(machine);
 	}
 
+	/** Machine slots accept counted stacks in any order. */
+	@Override
+	public boolean isSpecial() {
+		return true;
+	}
+
 	@Override
 	public PlacementInfo placementInfo() {
 		return PlacementInfo.NOT_PLACEABLE;

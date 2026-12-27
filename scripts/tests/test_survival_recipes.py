@@ -31,12 +31,85 @@ class SurvivalGraphTests(unittest.TestCase):
     def test_empty_inputs_are_not_implicitly_creative_generators(self):
         self.assertNotIn('treasure', reachable([self.edge('treasure')], {}))
 
+    def check_workshop_and_space(self, report, rows):
+        edges = report['edges']
+
+        def job(suffix):
+            matches = [e for e in edges if e['source'].endswith('/juganism/' + suffix + '.json')]
+            self.assertEqual(1, len(matches), suffix)
+            return matches[0]
+
+        # The Builder uses a component-preserving shaped serializer.
+        builder = job('blueprint_builder')
+        self.assertEqual(9, len(builder['inputs']))
+        for item in ('energy_tablet', 'steel_casing', 'blueprint_table'):
+            self.assertIn(['jugcraft:' + item], builder['inputs'])
+        self.assertEqual(['jugcraft:blueprint_builder'], builder['outputs'])
+
+        circuit = job('control_circuit/basic')
+        self.assertIn(['jugcraft:metallurgic_infuser'], circuit['inputs'])
+        self.assertIn(['jugcraft:osmium_ingot'], circuit['inputs'])
+        self.assertTrue(any({'minecraft:redstone', 'fluid:jugcraft:infusion_redstone'} <= set(slot)
+                            for slot in circuit['inputs']))
+        reflector = job('pressing/reflector')
+        for item in ('jugcraft:presser', 'minecraft:glass_pane', 'jugcraft:silver_ingot', 'jugcraft:hdpe_sheet'):
+            self.assertTrue(any(item in slot for slot in reflector['inputs']), item)
+        self.assertIn(['jugcraft:plate_die'], job('stamping/aluminum_magnesium_plate')['inputs'])
+        planter = job('planting/cabbage')
+        self.assertIn(['fluid:jugcraft:nutrient_solution_gas'], planter['inputs'])
+        self.assertIn(['jugcraft:cabbage_seeds'], planter['inputs'])
+        self.assertIn('jugcraft:cabbage_seeds', planter['outputs'])
+        self.assertIn(['fluid:jugcraft:uu_matter_gas'], job('compressing/modeler_doll')['inputs'])
+
+        # One coolant powers one branch. Neither can create waste from an empty reactor.
+        fission = [e for e in edges if e['source'].endswith('/FissionPlant.java')]
+        self.assertEqual(2, len(fission))
+        for e in fission:
+            self.assertIn(['fluid:jugcraft:fissile_fuel'], e['inputs'])
+            self.assertIn(['jugcraft:fission_control_rod_assembly'], e['inputs'])
+            self.assertIn('fluid:jugcraft:nuclear_waste', e['outputs'])
+            self.assertEqual(['fluid:jugcraft:sodium'] in e['inputs'], 'fluid:jugcraft:superheated_sodium' in e['outputs'])
+            self.assertEqual(['fluid:minecraft:water'] in e['inputs'], 'fluid:jugcraft:steam' in e['outputs'])
+        for name in ('polonium_pellet', 'plutonium_pellet', 'antimatter_pellet', 'uu_matter',
+                     'liquid_superheated_sodium_bucket', 'aqua_glow_panel', 'osmium_crystal'):
+            self.assertEqual('chain_with_acquisition_evidence', rows['jugcraft:' + name]['status'], name)
+
+        self.assertTrue(any(e['type'] == 'jugcraft:circuit_assembly'
+                            and 'jugcraft:advanced_chip' in e['outputs']
+                            and any({'jugcraft:jimta_assembly_table', 'jugcraft:jimta_integration_table'} <= set(slot)
+                                    for slot in e['inputs']) for e in edges))
+        for name in ('circuit_assembler', 'coal_generator', 'crusher', 'jimta_induction_furnace',
+                     'jimta_macerator', 'chloride_dryer', 'chemical_infuser'):
+            old = rows['jugcraft:' + name]
+            self.assertEqual('intentional_noncraftable', old['status'], name)
+            self.assertIn('Retired machine', old['reason'])
+            self.assertFalse(old['evidence'])
+        self.assertIn('jugcraft:electric_furnace', rows['jugcraft:jimta_induction_furnace']['blocked_by'])
+
+        for gift, encounter, source in (
+                ('grip_down', 'grip_hare', 'GripHare'),
+                ('undertone_stone', 'choir_foundry', 'InvertedChoir'),
+                ('inverted_skyline', 'bell_below', 'InvertedChoir')):
+            key = 'encounter:jugcraft:' + encounter
+            self.assertIn(key, report['non_item_source_evidence'])
+            self.assertEqual('chain_with_acquisition_evidence', rows['jugcraft:' + gift]['status'])
+            route, = [e for e in edges if e['source'].endswith('/space/' + source + '.java')
+                      and 'jugcraft:' + gift in e['outputs']]
+            self.assertIn([key], route['inputs'])
+            self.assertIn(['travel:jugcraft:wayfarer'], route['inputs'])
+            if gift == 'grip_down':
+                self.assertIn(['minecraft:brush'], route['inputs'])
+        for name in ('grip_nest', 'gripfelt_ladder'):
+            self.assertTrue(any('jugcraft:' + name in e['outputs'] and ['jugcraft:grip_down'] in e['inputs']
+                                and ['jugcraft:tether_root'] in e['inputs'] for e in edges))
+
     def test_repository_ingredients_and_known_entry_routes(self):
         report = build()
         self.assertFalse(report['invalid_ingredients'],
                          f"{len(report['invalid_ingredients'])} invalid ingredients; first 20: {report['invalid_ingredients'][:20]}")
         self.assertEqual([], report['invalid_template_loot_links'])
         rows = {r['item']: r for r in report['items']}
+        self.check_workshop_and_space(report, rows)
         for tier, metal in enumerate(('bronze', 'steel', 'invar', 'stainless_steel', 'aluminum', 'titanium', 'tungsten')):
             names = [metal + '_crate'] + ([metal + '_storage_crate_upgrade'] if tier else [])
             for name in names:

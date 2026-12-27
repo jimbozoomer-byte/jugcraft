@@ -22,7 +22,7 @@ final class SurveyScreen extends Screen {
     private static final Identifier IMAGE=Jugcraft.id("dynamic/cydonia");
     private static final int[] ROCK={0xa96946,0xc57a4e,0xaa4d37,0x553035,0xfcd693,0x2982a0,0xa4ffff};
     private final OrbitalSurvey survey;
-    private final Relief relief=new Relief();
+    private final OrbitalSurvey.Relief relief=new OrbitalSurvey.Relief();
     private int sun=2;
     private boolean marked;
     private DynamicTexture plate;

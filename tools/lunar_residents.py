@@ -82,6 +82,7 @@ P.update({key:["#"+c for c in row.split()] for key,row in {
 # Skin, hat, shirt, scarf and waistcoat. Even in the same light each job has
 # its own large color shapes. The rancher wears the piebald vest.
 OUTFITS={
+    "shorehand": ("slate","aqua","jean","brass","creamcloth"),
     "shellkeeper": ("dust","clay","creamcloth","aqua","aqua"),
     "rancher": ("chalk","felt", "aqua",      "clay", "hide"),
     "dairy":   ("dust", "ranch_straw","jean",      "clay", "creamcloth"),
@@ -106,7 +107,7 @@ def portrait(role):
         q=ImageDraw.Draw(im)
         if f=="front":
             stamp(q,"222222222222 233333333332 334444444433 344455554443 344444444443 434443344434 444444444444 344445544443 344445544443 334445544433 233434434332 223333333322",skin)
-            marks={"shellkeeper":(8,1),"rancher":(5,2),"dairy":(2,2),"porter":(7,2),"tuner":(3,2),
+            marks={"shorehand":(3,1),"shellkeeper":(8,1),"rancher":(5,2),"dairy":(2,2),"porter":(7,2),"tuner":(3,2),
                    "warden":(6,2),"charter":(1,2),"keeper":(4,2)}
             x,y=marks[role]
             stamp(q,".33. 3443 .55.",skin,x,y)
@@ -143,7 +144,7 @@ def hat(a,role,parent="head",pos=(0,-12,0),scale=1):
     cloth,band,metal=P[felt],P[scarf],P["brass"]
     # One cut brim with a turned lip on either side, a recessed crease along
     # the crown and a woven band. The Keeper wears a larger ceremonial hat.
-    tilt={"shellkeeper":18,"rancher":34,"dairy":30,"porter":31,"charter":15,"tuner":25,"warden":21,"keeper":18}[role]
+    tilt={"shorehand":27,"shellkeeper":18,"rancher":34,"dairy":30,"porter":31,"charter":15,"tuner":25,"warden":21,"keeper":18}[role]
     crown=5 if role in ("charter","warden") else 4
     # Snap shared edges together on the larger Keeper, including half units.
     def offset(v):return tuple(round(k*scale) for k in v)
@@ -179,6 +180,7 @@ def hat(a,role,parent="head",pos=(0,-12,0),scale=1):
         if f=="front":
             stamp(d,"45 31",metal)
             if role=="shellkeeper":stamp(d,"65 43",P["linen"])
+            if role=="shorehand":stamp(d,"65 42",P["aqua"])
             if role=="keeper":stamp(d,".6. 545 .3.",metal)
             if role=="dairy":stamp(d,"54 32",P["curd"])
             if role=="rancher":stamp(d,"65 43",P["aqua"])
@@ -223,6 +225,11 @@ def ranch_coat(role):
             stamp(d,"23444332 .345432. ..3442.. ...32... ...4....",tie)
             if role=="warden":stamp(d,".5. 564 .3.",brass,5,2)
             if role=="tuner":stamp(d,".5 55 34",brass,0,3)
+            if role=="shorehand":
+                # A cross-body strap and blue piping on the canvas oilskin.
+                stamp(d,"4......4 33....32 4.3..32. 1..43..1",P["aqua"])
+                stamp(d,"......41 .....41. ....41.. ...41... ..41.... .41..... 41......",belt)
+                stamp(d,"65 32",brass,3,2)
             if role in ("porter","charter"):
                 for y in range(7):
                     x=7-y if role=="charter" else y
@@ -256,6 +263,9 @@ def sleeve(role):
     def draw(d,f,w,h):
         if f in ("top","bottom"):return
         stamp(d,"233 344 434 343 455 322",shirt)
+        if role=="shorehand":
+            stamp(d,"343 121 343",P["aqua"],0,2)
+            stamp(d,"554 322",P["brass"],0,4)
         if role in ("dairy","porter"):
             stamp(d,".2. 323 .3. 232",shirt)
         if f!="back":d.point((1,4),P["creamcloth"][5])
@@ -294,6 +304,30 @@ def equipment(a,role):
         a.part((-2.5,0,-1),(5,5,1),"slate",shell)
         a.bone("openValve","sample",(0,4,-1),(-59,-9,0))
         a.part((-2,-4,0),(4,4,1),"slate",shell)
+    elif role=="shorehand":
+        # The tally board has a willow frame, chalk marks grouped by lot
+        # and a waxed reverse. A piece of chalk rides on the top clip.
+        def slate(d,f,w,h):
+            if f=="front":
+                stamp(d,"5556544 4.....3 3.....4 4.....3 3.....2 3223321",P["hide"])
+                stamp(d,"11112 12111 21112 12211",P["jean"],1,1)
+                stamp(d,"5.5.5 4.4.4 ..... 65.54",P["chalk"],1,1)
+                for x in (0,6):d.point((x,0),brass[5])
+            elif f=="back":
+                stamp(d,"5544454 3343342 3424222 2233312 4423432 2212121",P["hide"])
+                stamp(d,"56 32",brass,2,0)
+        a.bone("tally","leftArm",(0,6,-1),(48,-10,-6))
+        a.part((-3.5,-2,-2.3),(7,6,1),"hide",slate)
+        a.part((-1.5,-2.5,-2.7),(3,1,1),"chalk",level=5)
+        # The line is wound in a flat coil over the trailing shoulder. Leave
+        # air between turns in the center instead of building a ring of cubes.
+        def rope(d,f,w,h):
+            d.rectangle((0,0,w-1,h-1),(0,0,0,0))
+            if f in ("front","back"):
+                stamp(d,"..565.. .54244. 5345434 43...32 34...43 2432343 .13352. ...42..",P["ranch_straw"])
+                stamp(d,"22 44 32",P["clay"],3,0)
+        a.bone("coil","body",(0,1,2.1),(0,0,9))
+        a.part((-3,0,0),(7,8,1),"ranch_straw",rope)
     elif role=="dairy":
         # Show the broad cut to visitors. The wedge narrows away from
         # the cut, with amber pits, a pale paste and a darker rind.
@@ -369,7 +403,7 @@ def equipment(a,role):
             a.part((-2,0,0),(4,8,1),"coal",tails)
 
 
-def citizen(role):
+def citizen_skin(role):
     skin,_,shirt,scarf,vest=OUTFITS[role]
     a=Atlas(256)
     a.bone("body",pos=(0,7,0)).part((-4,0,-2),(8,9,4),vest,ranch_coat(role))
@@ -391,7 +425,11 @@ def citizen(role):
         a.part((-1.5,-1,-1.5),(3,6,3),shirt,sleeve(role))
         a.part((-1.5,5,-1.5),(3,3,3),skin,level=4)
     equipment(a,role)
-    a.finish("lunaryan_"+role)
+    return a
+
+
+def citizen(role):
+    citizen_skin(role).finish("lunaryan_"+role)
 
 
 if __name__=="__main__":

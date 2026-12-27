@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "up": "jugcraft:block/juganism/time_overclocker/ultimate_top",
+    "down": "jugcraft:block/juganism/time_overclocker/ultimate_bottom",
+    "north": "jugcraft:block/juganism/time_overclocker/ultimate_side",
+    "south": "jugcraft:block/juganism/time_overclocker/ultimate_side",
+    "east": "jugcraft:block/juganism/time_overclocker/ultimate_side",
+    "west": "jugcraft:block/juganism/time_overclocker/ultimate_side",
+    "particle": "jugcraft:block/juganism/time_overclocker/ultimate_side"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:empty_parts",
+  "category": "misc",
+  "key": {
+    "#": "jugcraft:dynamic_tank",
+    "A": "jugcraft:infused_alloy",
+    "C": "#c:circuits/basic",
+    "P": [
+      "jugcraft:personal_barrel",
+      "jugcraft:personal_chest"
+    ],
+    "T": "jugcraft:basic_chemical_tank"
+  },
+  "pattern": [
+    "ACA",
+    "P#T",
+    "ACA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:juganism_chemical_oxidizer"
+  }
+}

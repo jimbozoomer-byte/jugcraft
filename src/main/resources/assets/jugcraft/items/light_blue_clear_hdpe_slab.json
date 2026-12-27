@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "jugcraft:item/light_blue_clear_hdpe_slab",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 5611263
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "facing=north,lit=false": {
+      "model": "jugcraft:block/precision_logistical_distributor"
+    },
+    "facing=east,lit=false": {
+      "model": "jugcraft:block/precision_logistical_distributor",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=south,lit=false": {
+      "model": "jugcraft:block/precision_logistical_distributor",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=west,lit=false": {
+      "model": "jugcraft:block/precision_logistical_distributor",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=north,lit=true": {
+      "model": "jugcraft:block/precision_logistical_distributor"
+    },
+    "facing=east,lit=true": {
+      "model": "jugcraft:block/precision_logistical_distributor",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=south,lit=true": {
+      "model": "jugcraft:block/precision_logistical_distributor",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=west,lit=true": {
+      "model": "jugcraft:block/precision_logistical_distributor",
+      "y": 270,
+      "uvlock": true
+    }
+  }
+}

@@ -127,7 +127,7 @@ public final class AlchemyPatternMenu extends AbstractContainerMenu {
         }
     }
 
-    private enum Result { NONE, IN, OUT, CHANGED, ROOM, FUNDS, PROTECTED, FULL, SMALL, BUSY }
+    private enum Result { NONE, IN, OUT, CHANGED, ROOM, FUNDS, PROTECTED, FULL, SMALL, BUSY, NO_PAYOUT }
     public int receiptSerial(){return data.get(25)&65535;}
     public boolean receiptError(){return data.get(26)>Result.OUT.ordinal();}
     public Component receipt(){
@@ -143,6 +143,7 @@ public final class AlchemyPatternMenu extends AbstractContainerMenu {
             case PROTECTED -> "screen.jugcraft.pattern.receipt_protected";
             case FULL -> "screen.jugcraft.pattern.receipt_full";
             case SMALL -> "screen.jugcraft.pattern.receipt_small";
+            case NO_PAYOUT -> "screen.jugcraft.pattern.input_4";
             case BUSY -> "screen.jugcraft.pattern.receipt_busy";
         };
         if(receiptError())return Component.translatable(key);
@@ -194,6 +195,7 @@ public final class AlchemyPatternMenu extends AbstractContainerMenu {
     private static int inputReason(ItemStack stack,Material material,long gain,long wallet){
         if(stack.isEmpty())return 1;
         if(material==null||!material.dissolvable())return 2;
+        if(gain==0&&!material.formable())return 4;
         return gain>Assay.MAX_BALANCE-wallet?3:0;
     }
     private void dissolve(ServerPlayer p,Slot slot,boolean quick){
@@ -202,6 +204,7 @@ public final class AlchemyPatternMenu extends AbstractContainerMenu {
         long gain=material==null?0:Assay.dissolve(material,Math.min(Assay.MAX_BATCH,stack.getCount()));
         int reason=inputReason(stack,material,gain,Assaying.balance(p));
         if(reason==3){report(Result.FULL);return;}
+        if(reason==4){report(Result.NO_PAYOUT);return;}
         if(reason!=0||!slot.mayPickup(p)||quick&&(stack.getItem()==AlchemicalGear.STONE
                 ||stack.getItem()==AlchemyStorage.ITEMS.get("transmutation_tablet"))){
             report(Result.PROTECTED);return;

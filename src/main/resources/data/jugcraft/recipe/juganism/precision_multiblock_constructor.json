@@ -1,0 +1,27 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "category": "misc",
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ULU",
+    "TWT",
+    "SDS"
+  ],
+  "key": {
+    "U": "jugcraft:advanced_circuit",
+    "L": "jugcraft:laser",
+    "T": "jugcraft:teleportation_core",
+    "W": "minecraft:crafting_table",
+    "S": "jugcraft:steel_casing",
+    "D": "minecraft:dispenser"
+  },
+  "result": {
+    "id": "jugcraft:precision_multiblock_constructor",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "down=false,up=false": {
+      "model": "jugcraft:block/ore_refinery/tank_sulfuric_acid_single"
+    },
+    "down=false,up=true": {
+      "model": "jugcraft:block/ore_refinery/tank_sulfuric_acid_base"
+    },
+    "down=true,up=false": {
+      "model": "jugcraft:block/ore_refinery/tank_sulfuric_acid_top"
+    },
+    "down=true,up=true": {
+      "model": "jugcraft:block/ore_refinery/tank_sulfuric_acid_middle"
+    }
+  }
+}

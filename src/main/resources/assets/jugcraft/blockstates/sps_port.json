@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "jugcraft:block/sps_port"
+    },
+    "lit=true": {
+      "model": "jugcraft:block/sps_port_output"
+    }
+  }
+}

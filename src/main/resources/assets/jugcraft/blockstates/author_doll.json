@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/author_doll"
+    },
+    "facing=south": {
+      "model": "jugcraft:block/author_doll",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/author_doll",
+      "y": 270
+    },
+    "facing=east": {
+      "model": "jugcraft:block/author_doll",
+      "y": 90
+    }
+  }
+}

@@ -26,8 +26,8 @@ final class ItemSources {
     private final List<Item> alternatives;
     private List<Hit> all;
 
-    ItemSources(List<Item> alternatives) {
-        this.alternatives = List.copyOf(alternatives);
+    static List<Note> fieldNotes() {
+        List<Note> out=new ArrayList<>();
         var gson = new Gson();
         var file = Jugcraft.id("encyclopedia/sources.json");
         try (var reader = Minecraft.getInstance().getResourceManager().openAsReader(file)) {
@@ -38,16 +38,22 @@ final class ItemSources {
                             || Identifier.tryParse(n.icon()) == null || n.band()!=null &&
                             (n.band().size()!=2 || n.depth().low()>n.depth().high()))
                         throw new IllegalArgumentException("Bad source note");
-                    for (String key : n.items()) {
-                        Item item = item(key);
-                        if (item != Items.AIR) notes.computeIfAbsent(item, ignored -> new ArrayList<>()).add(n);
-                    }
+                    out.add(new Note(n.category(), n.title(), n.note(), List.copyOf(n.items()), n.icon(), n.band()));
                 } catch (RuntimeException e) {
                     LogUtils.getLogger().warn("Skipping invalid field note in {}", file, e);
                 }
             }
         } catch (Exception e) {
             LogUtils.getLogger().warn("Could not open {}", file, e);
+        }
+        return out;
+    }
+
+    ItemSources(List<Item> alternatives) {
+        this.alternatives = List.copyOf(alternatives);
+        for(Note n:fieldNotes()) for(String key:n.items()) {
+            Item item=item(key);
+            if(item!=Items.AIR) notes.computeIfAbsent(item, ignored->new ArrayList<>()).add(n);
         }
         for (var page : BlackpineAtlas.contents().goods()) {
             Item item = item(page.icon());
@@ -61,7 +67,7 @@ final class ItemSources {
         }
     }
 
-    private static Item item(String key) {
+    static Item item(String key) {
         var id = Identifier.tryParse(key);
         return id == null ? Items.AIR : BuiltInRegistries.ITEM.getValue(id);
     }

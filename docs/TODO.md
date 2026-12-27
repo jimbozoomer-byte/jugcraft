@@ -1,5 +1,157 @@
 # Jugcraft TODO
 
+## December 12 — Player feedback after Wayfarer
+
+### Overworld combat and armor recovery
+
+- [x] Keep [player weapons PvE only](features/juganism.md#player-combat). Check other players outside claims with vanilla PvP enabled. Include deflected projectiles after logout, End Crystal knockback, pets and harmful status effects. Preserve healing and fights against hostile creatures.
+
+- [x] Investigate reports that a single Bluff can kill a player in two hits. Reproduce in full diamond armor, log damage from direct hits, fissures and stone spikes, and check whether attacks overlap. Tune and retest the encounter.
+- [x] Build the [Overworld spawn inventory and contact tests](features/overworld-combat.md) and reproduce the Bluff issue on a survival player with full diamond armor.
+- [x] Reduce wild Weald Walker retaliation against players and check all four variants on Hard. Keep their original damage against monsters and preserve player-owned guardians.
+- [x] Reduce the Shadow and Immortal bursts, the Umvuthana Raptor counter and the rate of repeated Wilden contact hits against players. Check [Hard difficulty with full diamond](features/overworld-combat.md) and attacks against other mobs.
+- [x] Prevent the [Plunderer cannon and Wilden Guardian](features/overworld-combat.md) from dealing rapid bursts through full diamond. Check the Ice Spider's emergence, grapple, freeze and release separately. Keep vanilla mob behavior unchanged.
+- [x] Check the [wounded Immortal in a storm](features/overworld-combat.md#outdoor-lightning-and-solo-hunting-encounters), Glacial Hunter and wolf separately, submerged Skelewag and provoked Tusklin.
+- [x] Repeat the full-diamond contact survey for all 249 natural Jugcraft entries and [test ten more solo situations](features/overworld-combat.md#crews-spellcasters-and-ongoing-effects), including ranged spells, poison, slowing bites and attacks before reinforcements arrive.
+- [x] Cover all 34 hostile-contact types in the natural Jugcraft spawn roster with timed tests. Include [cave chases and charged strikes](features/overworld-combat.md#cave-chases-and-charged-strikes) alongside the earlier attacks.
+- [x] Include the cavern regions and time all 46 natural Jugcraft hostile contacts. Check the [Magehunter and merged Ferrouslime](features/overworld-combat.md#latest-result) against players and iron golems. Keep vanilla and boss combat unchanged.
+- [x] Time all 284 non-boss Jugcraft mobs on the natural Overworld roster. Include touch damage, provoked animals and peaceful controls. Keep vanilla behavior and boss encounters unchanged.
+- [x] [Audit solo Overworld encounters](features/overworld-combat.md#latest-result) on Hard in full diamond. Include mounted pirates, special attacks and ongoing effects. Keep vanilla and bosses unchanged.
+- [ ] Check unusual event and structure loadouts, moving ships and attacks that summon reinforcements in a shared world.
+- [x] Automatically re-equip the armor worn at death when a player clicks their gravestone or buys that inventory back from [Death’s Office](features/deaths-office.md). Test both paths with empty slots, replacement armor already equipped and a full inventory. Preserve equipped replacements and account for every recovered piece exactly once.
+
+### Water and ice racing
+
+- [x] Reproduce water stopping at land-claim boundaries. Check flow in both directions between claimed and unclaimed land and between neighboring claims, with the same and different owners. Restore legitimate flow while preserving protection against flooding other players’ builds.
+- [x] Investigate jolly_duck’s report of a boat ejecting its rider after about 29 blocks of ascent in a water elevator. Vary height and ascent speed to isolate the cause. Let a rider stay seated for the full climb and exit onto the candy cane section of the [ice boat track](features/ice-racing.md). Verify on a server with a climb well above 29 blocks.
+
+### JUGANISM technology rework
+
+- [x] Catalog the ten supplied folders and [compare the three starter circuit routes](plans/juganism.md). Record the December 13 decisions on appearances, power, retirement and expansion scope.
+- [x] Implement the [JUGANISM workshop](features/juganism.md) with osmium, heat, metallurgic infusion, four tiers of circuits, steel, enrichment, crushing and smelting. Update First builds, the Field Guide and JEI entries.
+- [x] Port the supplied artwork for these machines, the first 16 processing factories, four cable and cube tiers, bio, gas and both solar generators. Test the machine screens and active models in Minecraft.
+- [x] Connect the workshop to the existing JE network. Check adjacent power, cables, Energy Cubes, tablets, full outputs, two viewers and saved work.
+- [x] Retire the Coal Generator, Electric Furnace, Crusher, Bio Generator and Gas-Burning Generator crafting routes. Update the Steam Generator and large bio and gas generator inputs.
+- [x] Add the Purification Chamber, Osmium Compressor, Chemical Injection Chamber and their 12 factories. Test three- and four-ingot routes alongside existing ore processing.
+- [x] Add Speed and Energy Upgrades, the Electrolytic Separator, wind power, four tiers each of Bins, Fluid Tanks and Chemical Tanks, and item, liquid and gas lines. Test pull settings, redstone pauses and stored contents.
+- [x] Add the 15-page JUGANISM chapter to the Engineer's Handbook. Verify the recipes and matching machines with JEI installed. Compare 108 idle and busy smelting lanes in the [local test record](features/juganism.md#verification).
+- [x] Reopen a copy of a stocked December 13 workshop in a fresh December 14 client. Verify the nine paid jobs, remaining power and redstone balance across the upgrade.
+- [x] Add search to both handbooks. [Test the first circuit](features/juganism.md#december-21-workshop-checks) from the listed raw materials using the packaged recipe grids. Check a private miner library across two game processes.
+- [x] Test [the first circuit and the automatic glass line](features/juganism.md#december-25-local-workshop-checks) in an isolated survival world. Check the osmium hint at the edge of older terrain, time the stocked start with real smelting, and take two sand from a chest through a powered line into a bin.
+- [x] Expand the workshop controls with Energy Cube charging trays, tank bucket mode, separate Sawmill and Planting Station outputs and sorter batch limits. Test transfers after a chunk reload.
+- [x] Add [Run on pulse](features/juganism.md#configure-machine-sides) to processors. Verify one operation per loaded lane, held signals, reloads, overclocking, jams, automatic output and Configuration Cards.
+- [x] Name all 16 private QIO frequencies, show occupied space, and switch directly from a placed or portable dashboard. Keep ingredients on the grid and check player isolation.
+- [x] Add [crafting on both QIO dashboards](features/juganism.md#craft-in-qio) with three grids, optional refill and recipe transfer from JEI. Test exact matches, returned containers, limited inventory space and channel changes.
+- [x] Pin [First builds supplies](features/juganism.md#your-first-basic-circuit) while gathering. Check mixed planks, live counts, manual routes and the completed list on the compact client.
+- [x] Build dry Survey Stake plans with the [Blueprint Builder](features/juganism.md#blueprint-builder). Use the Blueprint Table in the recipe, preserve tablet charge, and check optional storage, drone reservations, permissions and recovery after a pause.
+- [x] [Plan JUGANISM batches](features/factory-lines.md#plan-a-juganism-batch) with the Energized Smelter, separate solid and pipe routes, accurate bonus odds and reusable dies. Replace the retired furnace in the Sun furnace drawing.
+- [x] Teach 38 recipes in 19 stages. Check [recipe discovery](features/juganism.md#recipe-discovery), familiar part names in both books, JEI and QIO, and custom station jobs that have no vanilla grid.
+- [x] Lock bins through empty stock, filter by item tag in the Logistical Sorter and reserve ingredient slots on the Formulaic Assemblicator. Verify the controls in the game.
+- [x] Measure [cable and QIO performance](features/juganism.md#cable-and-qio-performance) with full, idle, blocked and transferring systems. Check stock and power totals.
+- [x] Connect Structural Glass, Reactor Glass and Laser Focus Matrix textures. Test reactor control and monitor settings at the Logic Adapters.
+- [x] Pin supply counts for [Four more circuits](features/juganism.md#four-more-circuits) and [Stock the glass line](features/juganism.md#your-first-automated-line) from both books. Connect the first circuit directly to the next shopping list.
+- [x] Give the Meka-Tool independent blasting and farming widths. Verify both settings at the Modification Station and after reopening.
+- [x] Route QIO exports through Logistical Transporters and alternate between destinations. [Reopen a running line](features/juganism.md#restarting-a-working-line) to check pulse payments, cargo, labels, bin locks, tag filters and reserved supplies.
+- [x] Make charged and empty equipment appear separately in JEI and keep the same recipe lookup. Test the other 84 creative variants from tools, facades and brewing.
+- [x] Show the six cables behind the glass line in both books and explain the [local power balance](features/juganism.md#meter-and-factory-checks) in the processor and factory screens.
+- [x] Verify [production after interruptions](features/juganism.md#interrupted-production-lines) with an osmium line through QIO and an iron slurry line with a water shutoff. Check exact yields and remaining JE.
+- [x] Recheck guest permissions on [open workshop menus](features/juganism.md#shared-machines-and-upgrades) and correct the guide for catalyst beds, fuel recovery and large generator upgrades.
+- [x] Close the [hydrogen power loop](features/juganism.md#hydrogen-across-machine-families) between upgraded separators and JUGANISM gas burners. Check the bill for water and a speed change halfway through brine.
+- [ ] Playtest the opening with new and experienced players. Check travel to fresh terrain from established towns, time to the first circuit and whether players can build a working line using the handbook and JEI.
+- [x] Add the [Combiner and Precision Sawmill](plans/juganism.md#next-processing-machines), all eight factories, 82 combining recipes and 124 sawing recipes. Test secondary outputs, automation and power per lane.
+- [x] Add the Chemical Infuser, reversible Rotary Condensentrator and Chargepad. Connect the Infuser to four-ingot processing and test power loss and blocked outlets.
+- [x] Add the Electric Pump, the six-metal five-ingot line, the 22 Chemical Oxidizer recipes and infusion by tube. Verify raw storage blocks, Silk Touch ore, alternate copper and dirt feeds and the four legacy Bulk Oxidizer jobs.
+- [x] Add Personal Chests and Barrels, Dynamic Tanks, glass and valves. Test ownership, retained contents, resizing and blocked ports.
+- [x] Build the Thermal Evaporation Plant and run water through brine and lithium to Lithium Dust. Test full and undersized rebuilds and both JEI configurations.
+- [x] Use Lithium Dust for Induction Cells and Providers. Share transfer limits between ports, keep stored JE through upgrades and expose capacity in game.
+- [x] Heat the plant with furnace fuel or adjustable JE. Use all four tiers of Thermodynamic Conductor. Test shutoff, loss of a connection and a tower without solar panels.
+- [x] Add the Pressurized Reaction Chamber, substrate, ethene, HDPE and gasification. Verify both outputs before committing a batch and run the Gas Burner on ethylene and hydrogen.
+- [x] Verify both reactor pellet jobs in the Pressurized Reaction Chamber with real inputs, blocked outputs, exact JE and waste, and saved progress.
+- [x] Cover the Crusher, Enrichment Chamber and Injection Chamber recipes for building materials, gems, dyes and ancient debris. Check the three gases side by side in a factory.
+- [x] Add the Pigment Extractor, Pigment Mixer and Painting Machine. Preserve banner patterns and check all 370 color recipes.
+- [x] Teach the Formulaic Assemblicator to repeat a recorded crafting grid. Handle full outputs, returned containers and redstone stops.
+- [x] Add the Logistical Sorter and special transporters. Check sample filters, colored routes, overflow, redstone, claim boundaries and round robin.
+- [x] Filter heavy water, separate deuterium and cover 13 reversible liquid and gas pairs. Test both rotary directions and the exact JE boundary.
+- [x] Add the Gauge Dropper, Configuration Card, Dictionary and Network Reader. Check transfers with partial tanks and menu access with two players.
+- [x] Connect a Thermoelectric Boiler and an Industrial Turbine. Check heat input, valves, blades, coils, vents, condenser returns, JE transfer and safe disassembly.
+- [x] Add the Nutritional Liquifier and Canteen, Fluidic Plenisher, Industrial Alarm, colored rails, bin packing and emptying, and card clearing. Check returned bowls, claim permissions, signal changes and partial stacks.
+- [x] Reinforce Elytra with HDPE, retain previous wear and enchantments and check the grounded state and repairs.
+- [x] Add private QIO frequencies with twelve-bay drive arrays, searchable dashboards, filtered imports and exports and a redstone stock monitor. Verify the same stock after reopening the world with one mounted drive and one in a player inventory.
+- [x] Build powered Teleporters and a Portable Teleporter. Check two frame orientations, blocked exits, JE payment, arrival protection and an Overworld to Nether trip.
+- [x] Add Quantum Entangloporters with private storage, per-resource output directions and a five-row control screen. Check a Nether to Overworld transfer and old connection handles.
+- [x] Bring the scuba set, Free Runners and hydrogen Jetpacks into the workshop with CORE gear models. Check gas transfers, JE landing costs, armored upgrades, hover and landing.
+- [x] Add the Seismic Vibrator and Reader with paid, permission-checked depth and ore views in the same chunk.
+- [x] Add all 13 [Robit finishes](features/juganism.md#paint-robit), track animation, the Allay delivery unlock and paint previews. Retain the finish when saving and packing.
+- [x] Deploy a Robit at a Chargepad. Test owner access, cargo, pickup, follow, Craft, Repair, the separate smelting slots, returning home and packing.
+- [x] Add the Digital Miner with a placement preview, charge and output checks, radius, depth, ore samples and Silk Touch. Verify save and reload, a changed target and a blocked delivery.
+- [x] Add uranium to the ore lines. Add the Centrifuge, Solar Neutron Activator and both pellet routes. Check shade, darkness and power.
+- [x] Connect [fission power](features/juganism.md#fission-power-and-drive-upgrades) to the turbine. Test redstone, full outlets, safe removal and barrel contents.
+- [x] Add the portable QIO dashboard and the Hyper-Dense and Time-Dilating Drive recipes. Require empty ingredient drives.
+- [x] Complete the [SPS and Supermassive Drive route](features/juganism.md#from-polonium-to-antimatter). Check coil direction, direct and remote JE supply, interrupted payments and empty drives.
+- [x] Add the 21 Antiprotonic Nucleosynthesizer conversions. Verify inputs, protected custom items, full outputs and saved progress.
+- [x] Pack and unpack ordinary blocks and single containers with a Cardboard Box. Protect claims, closed loot, locks and nested storage.
+- [x] Add the [Atomic Disassembler and Meka-Tool](features/juganism.md#atomic-disassembler-and-meka-tool), four MekaSuit pieces and a powered Modification Station. Check all twelve initial units, paid work, capacity, server inventory synchronization and worn meshes.
+- [x] Build [fusion power](features/juganism.md#fusion-power) with both fuel routes, laser ignition, control panel, steam recovery and power output. Bring in both GENERATORS suit units.
+- [x] Read the infusion and redstone power amounts from CORE. Add [a first circuit without a generator](features/juganism.md#a-first-circuit-without-a-generator) with explicit redstone clicks on the JE meter.
+- [x] Check 51 shared material routes with real recipe lookups. Link the matching native recipes in the [source comparison](plans/juganism.md#outstanding-source-review).
+- [x] Verify the salt and crop differences and restore the brine, fuel, sulfur and five remaining reversible Rotary conversions. Exercise reactor sodium cooling with a boiler, a tube and blocked returns.
+- [x] Add six Meka-Tool units for attacking, farming, shearing, blasting, vein mining and teleporting. Keep claim checks and test paid actions.
+- [x] Fit powered flight, automatic meals and the five movement units. Test the original folded and extended meshes in a private window.
+- [x] Finish the [CORE and GENERATORS recipe review](plans/juganism.md#core-and-generators-recipe-review). Run the workshop tests on a clean build and repeat with the optional features off.
+- [x] Add the lead suit, radiation instruments, purification, suit colors and Guardian beam protection. Test mixed armor, module removal and dose readouts.
+- [x] Connect the Laser Amplifier and Tractor Beam. Add Chemical, Muffling, Anchor and Stone Generator upgrades, a bounded Dimensional Stabilizer, Electric Bow and Flamethrower.
+- [x] Add the Security Desk for shared personal storage and the Oredictionificator for preferred material forms. Test revocation, land permissions, filtered transfers and named items.
+- [x] Add the supplied ENGINEERING Alloy and Circuit Forges and their eight factories after the first Infuser. Check batch costs, blocked outputs, paid work, retained contents, JE and automation. Keep Create-style engineering separate.
+- [x] Build the Petrogenic Synthesizer and eight-line Synthesis Plant. Match the supplied stone recipes, costs and ports. Check outages, output backpressure, teardown and the two production modules.
+- [x] Add the Industrial Fluid Pump (`quantum_fluid_pump`) with the Source Stabilizer and the Quantum Digital Pump. Check source rules, claims, unloaded chunks, precise fluid accounting and tank limits.
+- [x] Add the four Quantum Energy Receivers and Quantum Chargepad. Verify the supplied transfer rates, target selection, item priority and private frequency handling.
+- [x] Add the Network Controller and handheld Tablet with two-way conversion. Check device counts, transaction rollback, private readings and monitoring without chunk loads.
+- [x] Connect the Radioactive Quantum Entangloporter. Test loaded endpoints, paid transfers, protected inventory and the break lock.
+- [x] Add the [Quantum Digital Miner and Digital Miner Companion](features/juganism.md#quantum-digital-miner-and-companion). Keep large surveys bounded and preserve owner checks for remote control and relocation.
+- [x] Add the [Precision Logistical Distributor](plans/juganism.md#precision-logistical-distributor). Test shared destinations, weighted splits, redstone and packed settings.
+- [x] Craft the Engineering Guide from a book and an Infused Alloy. Open the available chapters with native recipes.
+- [x] Manage factory upgrades with the [Precision Upgrade Controller](features/juganism.md#precision-upgrade-controller). Verify vault counts, claims, packed settings and the private range preview.
+- [x] Preview, supply, build, check and dismantle nine structures with the [Precision Multiblock Constructor](features/juganism.md#precision-multiblock-constructor). Check actual assembly, claims, blocked sites, retained JE and material recovery.
+- [x] Craft the [Quantum Portable Teleporter](features/juganism.md#quantum-portable-teleporter) and test gates, checked coordinates, random landings, expiry, claim changes and cross-world payment.
+- [x] Review [all 108 ENGINEERING inputs](plans/juganism.md#engineering-expansion-order). Keep the 20 recipes that require missing expansion materials out of crafting and JEI.
+- [x] Add the [Quantum Ore Refinery](features/juganism.md#quantum-ore-refinery), its Constructor plan, JEI recipes, hand preview and miner preset. Test costs, output overflow and resuming a paid batch.
+- [x] Profile [Time Overclockers](features/juganism.md#time-overclockers) alongside factory and laser acceleration. Verify six faces, zone scans, crop limits, exact JE and no double boosts.
+- [ ] Revisit Radiant and Exoversal only with their expansion materials. Check first-cube and first-circuit routes before enabling the eight builds and twelve jobs.
+- [x] Add [Quantum Miner controls](features/juganism.md#quantum-digital-miner-and-companion) for named lists, typed searches and per-rule backfill. Verify warning displays and the Anchor's bounded distant survey in Minecraft.
+- [x] Build the [QIO Autocrafter](features/juganism.md#qio-autocrafter) from CRAFTER. Link private storage, show shortages, chain crafting and cutting, keep returned containers and test interruption, capacity and cancellation.
+- [x] Connect MM [planting and recycling](features/juganism.md#growing-crops-indoors) to the workshop. Include the gas supply chain, both factory lines, harvest returns, scrap chances and the Scrap Box.
+- [x] Integrate [TOOLS equipment](features/juganism.md#workshop-equipment) with existing gear. Verify paxel wear, shield decoration, repairs, smithing and the four new armor sets in Minecraft.
+- [x] Add [JEI operation pages](features/juganism.md#looking-up-machine-operation-in-jei) for generator fuels, the Electric Pump, turbine steam, waste decay and fusion.
+- [x] Connect the 33 MM [silver routes](features/juganism.md#from-ore-to-ingots) to existing ore, dust, ingots, furnaces and storage recipes. Check both ore variants and the refinery.
+- [x] Add six MM [large processors](features/juganism.md#large-processors) and the Advanced Electrolysis Core. Check placement, external ports, daylight, charged batches, saved progress and controlled teardown.
+- [x] Verify [paid work after a restart and mixed production](features/juganism.md#december-22-workshop-checks) for the QIO Autocrafter, nine-lane factories and large synthesis batches.
+- [x] Finish the three [large MM generators](features/juganism.md#large-generators) and check output at full and partial load.
+- [x] Add [CNC and Pressing factories](features/juganism.md#cnc-machining-and-pressing) with local jobs through Ultimate. Keep the existing Basic Circuit route and leave Create-style engineering alone.
+- [x] Upgrade a Large Heat Generator with four Advanced Solar Generators and four Reflectors. Verify [Solar Heat](features/juganism.md#solar-heat-generator) tracking, coolant, wear, placement and energy retention.
+- [x] Add 36 MM [chemical and food factories](features/juganism.md#chemical-and-food-factories). Cover shared tanks, in-place upgrades, hopper returns, mixed products, independent progress and JEI stations.
+- [x] Add the [Wireless Transmission Station](features/juganism.md#wireless-transmission-station) with five Connector modes, per-resource rate limits, protected inputs and portable contents.
+- [x] [Reopen the workshop](features/juganism.md#reopening-the-workshop) in a separate client. Check the Configuration Card, factory settings, radio, charged bow, Robit paint and unfinished QIO orders.
+- [x] Continue from the first circuit to [four automatically fed circuits](features/juganism.md#four-more-circuits) with a single cable. Use the handbook recipes, check the shopping list, follow the side diagram and collect the batch in survival.
+- [x] Organize the [workshop guide](features/juganism.md#finding-a-recipe-in-either-guide) into 36 topics in six groups. Link both books to the same pages and check navigation, search and recipe grids on a small screen.
+- [x] Link recipe ingredients and the [wiring diagram](features/juganism.md#four-more-circuits) to their crafting pages in both guides. Restore search and scroll position when returning through nested recipes.
+- [x] Add a [Configurator screen](features/juganism.md#configure-machine-sides) to all 83 workshop blocks. Check input and output roles, separate JE and fuel ports, redstone, automatic delivery, rotation, Configuration Cards and Tier Installers.
+- [x] Connect 89 [network, kitchen and greenhouse jobs](features/juganism.md#network-processors) to existing parts. Verify optional recipe conditions, die reuse and JEI lookups.
+- [x] Bring in all 16 WEAPONS recipes. Test the [Meka weapons and Magnetizer](features/juganism.md#meka-weapons-and-magnetizer), module fitting, beam heat, arrow draw, the 25% Arrow Velocity boost, charging limits and private power access.
+- [x] Add the [Wireless Charging Station](features/juganism.md#wireless-charging-station) and check private controls, docking, separate equipment groups, stored JE and the three-block drop.
+- [x] Add [Mid and Max Chemical Tanks](features/juganism.md#larger-chemical-tanks) in four tiers each. Test shared ports, upgrades, placement clearance, mixed gases and a full 32,768,000 mB drop.
+- [x] Connect Scrap Boxes to [UU-Matter and replication](features/juganism.md#uu-matter-and-replication). Test the collector, crystal inputs, sample retention, gas prices, blocked outputs and factory lane payments.
+- [x] Remove the crafting recipes for the [five obsolete specialist machines](plans/juganism.md#retiring-machine-recipes). Keep their blocks, drops and processing jobs.
+- [x] Keep all 13 Circuit Assembler jobs on the compact tables and all 16 Chemical Infuser jobs on the Bulk Chemical Infuser. Remove obsolete crafts while keeping placed machines, stored items and drops.
+- [x] Fix startup with Concordance disabled. Match all 305 Nouveau recipe advancements to their recipe conditions and verify a machines-only launch.
+
+### Finding and starting content
+
+- [x] Add [picture guides](features/guide-atlas.md#learn-from-a-picture) to the in-game trees. Link activities from the compass, show uses for held items, and let players try builds, machine jobs and practice moves.
+- [ ] Resolve the Milkglass cheesecloth recipe conflict. One string over three white wool produced eight white sheets during the guide test. Check both outputs before restoring a crafting diagram. The ranch guide points to the three cloths at the Milkglass dairy porch.
+
+- [x] Give all Jugcraft content searchable [JEI](features/jei-integration.md) categories. Use JUGANISM for the technology base and group its expansions under it. Try JugMagic and JugBuild alongside specific terms. A search for “aeronautic” should find the full set of aircraft parts even when their names omit that word. Keep existing registry IDs stable.
+- [x] Use the same categories in the Field Guide and searchable web documentation. Link jimbozoomerworld update entries to short getting-started guides with prerequisites, where to go and what to do first. Start with “How do I meet the Mother of Bells?” and verify a player can follow the directions from the update page into the game.
+
 ## December 12 — Venus and station performance
 
 - [x] Fix stacked milk delivery with Lithium. Verify the [orbital dairy](features/lunar-orchards.md#build-a-small-orbital-dairy) with two clients through construction, breeding, unload, reopen and collection.
@@ -15,7 +167,8 @@
 - [x] Build the [Closed Gate freight-yard kitchen](features/lunaryan-districts.md#cook-at-the-closed-gate-freight-yard). Cook native saffron and moon curd for lunar porters. Check the entrance, stove and serving at player height.
 - [x] Give Bellmarket a [working shellfish landing](features/lunar-fieldwork.md). Grow and eat mussels, cook chowder, load a willow skiff and sell a catch from the hold while seated at the keeper's dock.
 - [x] Build the first workshop from an empty survival inventory. Fuel the generator, alloy the first four brass, and run the hillside press on copper cable to stamp iron, bronze and tin plates. Use the first four brass to craft a wire drawer and draw three copper wires on the same network. Resolve the starter tool recipe conflicts. Give the three machines' dimensions and show where a blocked placement fails.
-- [ ] Continue the same survival route from the powered wire drawer through the coke oven, steel foundry, remaining machines, flight parts, launch and oxygen stops. Reopen a suitable closed busy multiplayer save when available. The local two-player upgrade rehearsal is recorded in [testing](TESTING.md).
+- [x] Replace the old factory checklist with the Heat Generator and Metallurgic Infuser route. Check [flight supplies, launch, return and oxygen](features/spaceflight.md) using the current JUGANISM recipes and a pressurized cabin in orbit.
+- [ ] Reopen a suitable closed busy multiplayer save when available. The local two-player upgrade rehearsal is recorded in [testing](TESTING.md).
 - [x] Inspect the existing gun collection at inventory scale and map the [six photo groups](plans/dec08-item-art/catalog-review.md) to the project's models, textures, animation rigs, sounds and recipes.
 
 ## December 10 — Work in the ports and on the Moon
@@ -127,17 +280,25 @@ Local first expedition, December 7 · OpenAI Codex (GPT-6). See [Wayfarer and th
 - [x] Raise a Milkglass herd, culture milk and press and age four cheeses. Enter tastings, serve fondue and fill daily orders for a working clock, chair and orrery.
 - [x] Pass the Closed Gate inspections, expand an EVA pack and walk the Keeper’s five signs. Include an untimed option with the same rewards.
 - [x] Add [Milkglass cattle rounds](features/lunaryan-districts.md#milk-rounds). A working hand visits the pens and dairy, reports the herd, calls a ready cow to the rail and gives the next milk time.
-- [ ] Extend the lunar settlements with more street layouts, resident routines and the Inverted Choir. Check simultaneous visitors on separate clients and travel across old terrain borders before release.
+- [x] Open [the Inverted Choir](features/lunaryan-districts.md#the-inverted-choir) beyond new Closed Gates. Verify two visitors, separate salvage and opt-in combat, and walk across an old save boundary after restart.
+- [x] Add [the Bellwater shorehand](features/lunaryan-districts.md#ask-at-the-bellwater-jetty) and a private estimate of how many orders each crew can fill. Continue varying district streets and other resident routines.
+- [x] Raise [Grip Hares](features/asteroid-belt.md#bring-grip-hares-home) at the Glasshouse, brush them for Grip Down and lower Gripfelt Ladders from above a drop. Carry a named kit home through a save and login.
 - [ ] [Crewed spaceflight](plans/space-exploration.md#flight). Build launch facilities, reusable ships, suits and an orbital chart. Support piloted approaches, cargo, shared trips, planetary transfers and reliable return or rescue. Keep Rocket Post deliveries working.
+- [x] Warn crews when cabin reserves run low, share air between the two bellows and hold the cabin door on a chamber breach. Verify [emergency release](features/spaceflight.md#doors-and-instruments), repair and a return through Bellmarket.
+- [x] Give stranded passengers a [five-second ride home](features/spaceflight.md) from their last exit in orbit, on the Moon, Mars or Venus. Honor individual launch sites, cancel on movement and keep the ship with its cargo. Add public boarding at Venus landing lights.
+- [x] Follow a Launch Plating address from a held Berth Card on foot or at the helm. Show distance and height, keep a surveyed Mars chart first and recheck the pad before flight.
+- [x] Run spare oxygen from a JUGANISM Electrolytic Separator into Station Life Support. Keep the powered water supply as a backup and show both on the cabin panel.
 - [ ] [Player-built space stations](plans/space-exploration.md#stations). Require sealed rooms, cycling airlocks and continuous powered oxygen production for sustained habitation. Include reserves, pressure gauges, leak warnings, repair, docking and crew access. Use the same life support in planetary bases.
 - [ ] [The Moon and the Lunaryans](plans/space-exploration.md#moon). Hide underground cities beneath fields of ringing obelisks. Give friendly cities markets, merchants and daily life. Turn rival quarantine cities and inverted temples into dungeons with distinct stories, bosses and treasure.
 - [x] [Connect lunar aging racks](features/lunar-orchards.md#run-a-cheese-cellar). Milkglass has three working bays. A sealed orbital test line finished two wheels across unload and restart.
 - [x] [Build and stock an orbital dairy](features/lunar-orchards.md#build-a-small-orbital-dairy) with two automated survival clients. Start from one anchor, cycle the airlock, raise cattle and collect both wheels after unloading and restarting.
 - [ ] [Play the whole dairy trip in survival](plans/space-exploration.md#cheese-farms). Gather the materials, haul them into orbit, build and stock the farm by hand and check access to the upper hoppers without test positioning.
-- [ ] [Pleiadians](plans/space-exploration.md#pleiadians). Model tall, pale, blond Nordic visitors from the Pleiades. Make them benevolent rescuers, healers and trading partners. Let players earn a visit to their garden ship and eventually travel to their home system.
+- [x] Meet the Pleiadian pilot, medic and gardener on [Seven Sails](features/pleiadians.md). Help a calf, restore the ship and tend a garden at Bellmarket.
+- [ ] [Pleiadians](plans/space-exploration.md#pleiadians). Expand relief visits into trade, station calls and a journey to the Pleiades.
 - [ ] [Reptilians](plans/space-exploration.md#reptilians). Build a hostile empire with disguised infiltrators in authored encounters, prison barges, subterranean citadels, a ruler to challenge and valuable salvage.
 - [ ] [Greys](plans/space-exploration.md#greys). Add mysterious neutral observers, silent saucers, optional examinations, strange exchanges and a hidden archive. Let players slowly learn how to communicate.
-- [ ] [First contact across worlds](plans/space-exploration.md#first-contact). Connect the three through a missing lunar crew, a duplicate ship and a playable rescue. Add station visits, personal discoveries and collectible building sets. Keep local Lunaryan and Martian stories intact.
+- [x] [The Ship That Came Home Twice](features/lunar-convoy.md). Meet a Grey observer, compare the duplicate shuttles, release Kit and Roan by barter or combat, and choose who keeps the recording. Each player gets their own choice.
+- [ ] [First contact across worlds](plans/space-exploration.md#first-contact). Extend discoveries to station visits and other worlds. Leave the existing Lunaryan and Martian stories intact.
 - [x] [Expand Mars](features/singing-cut.md) with glass tunnels, rival accounts of the lost ocean and a second route to the lunar reply through the flooded archive.
 - [x] [Asteroid Belt](features/asteroid-belt.md). Fly between the harbor and the stranded tender, salvage wrecks, mine ice caves and keep a herd of stone grazers.
 - [ ] [Venus](plans/space-exploration.md#venus). Explore floating orchid markets and the Glass Queen's buried conservatory.
@@ -176,6 +337,8 @@ Model and implement all 22 pictured references. The [illustrated checklist](plan
 
 - [ ] Go back through **all vanilla and Jugcraft building sets**. Players should be able to learn each building block from a sample, find it in both tablets and spend essence to make it. Include older sets, seasonal blocks and every matching shape, finish and color. Preserve previously learned patterns.
 - [ ] Assign real essence prices. Check batch yields, cheaper alternate recipes, stonecutting, reversible conversions and shop trades. Keep exact fractions for slabs and other partial blocks. Check both what dissolving pays and what forming costs. Record exceptions individually where an item also stores valuables or gates progression.
+- [x] Add 100 patterns to the reviewed building sets, correct 36 existing prices and test both tablets. Review the 605 unpriced JUGANISM items for [salvage only](features/convenience-transmutation.md#december-25-workshop-and-building-review). Keep flowering leaves and galena finishes learnable, adjust the six-flower return and galena family, and retire the General Store string buyback while keeping the Crusher recipe.
+- [ ] Revisit the powered sawmill wood return later. Two logs can become nine charcoal. The December 25 review leaves yields and furniture prices unchanged.
 - [x] Price and unlock all 284 Builders Yard pieces and review established collections. The [December 7 coverage audit](plans/tablet-building-coverage.md) added 5,185 permissions, checked 5,712 approved prices against Minecraft and recorded 156 restricted finishes. Continue the wider audit above.
 - [x] Test new and returning builders. A December 6 player kept a hidden favorite and bought it through both tablet interfaces after upgrading. A new player learned a cupboard, logged out and back in and paid for it. The condenser and conversion gem charged the same price. Tests cover filled samples, restricted finishes and insufficient funds.
 - [x] Add 176 furniture patterns and a repeatable [registry check](plans/tablet-building-coverage.md#checking-new-building-items). At that checkpoint the game matched 5,888 reviewed prices and 156 restrictions.
@@ -935,7 +1098,8 @@ the [validation record](features/jimtafacts-integration.md) is the current evide
 - [x] Complete combined regression and rendered checks plus an isolated existing-world save/restart rehearsal; fix all sheet/sleeping-bag collisions and generator/atlas omissions.
 - [ ] Complete final CI and prepare/publish the matching client/server update; do not promote before hosted startup.
 - [ ] Owner confirms restart; warn players for 30 seconds, back up, deploy, verify, then promote the client channel.
-- [ ] Hosted two-account acceptance and owner flight/editor feedback. Future editor extensions: rotated/oversized parts, more materials, per-design inventory preview.
+- [x] Show each Artisan design in its inventory slot, including its panel colors and actual materials. Check the fallback for unreadable designs.
+- [ ] Hosted two-account acceptance and owner flight/editor feedback. Review rotated or oversized parts and more materials for the editor.
 
 [Scope, native-port limits and test evidence](features/owner-graves-aircraft-furniture.md).
 

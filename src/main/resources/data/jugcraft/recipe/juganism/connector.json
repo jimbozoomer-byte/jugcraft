@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IV",
+    " A",
+    " S"
+  ],
+  "key": {
+    "A": "#c:ingots/osmium",
+    "I": "minecraft:iron_ingot",
+    "V": "jugcraft:teleportation_core",
+    "S": "#c:ingots/steel"
+  },
+  "result": {
+    "id": "jugcraft:connector",
+    "count": 1
+  }
+}

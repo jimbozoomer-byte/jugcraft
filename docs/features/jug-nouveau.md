@@ -1,5 +1,9 @@
 # Jug Nouveau integration
 
+## Optional recipe unlocks, December 14
+
+OpenAI Codex (GPT-6). The 305 generated Nouveau recipe advancements now inherit the same feature conditions as their recipes. With Concordance disabled, the loader skips both together. The reduced JUGANISM server test checks startup with only machines enabled. Keep the conditions paired in the generator when adding unlocks.
+
 ## First spell, December 4
 
 OpenAI Codex (GPT-6). Hold a Novice Spell Book in the main hand and use it in open air. A blank book opens the Spell Composer. Sneak-use a written book to edit it again. **Guide** explains each step and offers an undoable example when the draft is empty and all three words are available. The example only fills the draft. The server still checks it and the player must choose **Inscribe**.

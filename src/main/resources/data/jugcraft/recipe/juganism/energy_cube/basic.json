@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:energy_cube",
+  "category": "misc",
+  "key": {
+    "A": "minecraft:redstone",
+    "E": "jugcraft:energy_tablet",
+    "I": "minecraft:iron_ingot",
+    "P": "jugcraft:steel_casing"
+  },
+  "pattern": [
+    "AEA",
+    "IPI",
+    "AEA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:basic_energy_cube"
+  }
+}

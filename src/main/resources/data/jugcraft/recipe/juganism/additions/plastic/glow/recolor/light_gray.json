@@ -1,0 +1,41 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": [
+      "jugcraft:black_glowing_hdpe_block",
+      "jugcraft:blue_glowing_hdpe_block",
+      "jugcraft:green_glowing_hdpe_block",
+      "jugcraft:cyan_glowing_hdpe_block",
+      "jugcraft:dark_red_glowing_hdpe_block",
+      "jugcraft:purple_glowing_hdpe_block",
+      "jugcraft:orange_glowing_hdpe_block",
+      "jugcraft:gray_glowing_hdpe_block",
+      "jugcraft:light_blue_glowing_hdpe_block",
+      "jugcraft:lime_glowing_hdpe_block",
+      "jugcraft:aqua_glowing_hdpe_block",
+      "jugcraft:red_glowing_hdpe_block",
+      "jugcraft:magenta_glowing_hdpe_block",
+      "jugcraft:yellow_glowing_hdpe_block",
+      "jugcraft:white_glowing_hdpe_block",
+      "jugcraft:brown_glowing_hdpe_block",
+      "jugcraft:pink_glowing_hdpe_block"
+    ],
+    "D": "minecraft:light_gray_dye"
+  },
+  "pattern": [
+    " # ",
+    "#D#",
+    " # "
+  ],
+  "result": {
+    "count": 4,
+    "id": "jugcraft:light_gray_glowing_hdpe_block"
+  }
+}

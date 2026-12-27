@@ -1,0 +1,180 @@
+{
+  "variants": {
+    "part=0": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "part=1": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "part=2": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "part=3": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "part=4": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "part=5": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "part=6": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "part=7": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "part=8": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "part=9": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "part=10": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "part=11": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "part=12": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "part=13": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "part=14": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "part=15": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "part=16": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "part=17": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "part=18": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "part=19": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "part=20": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "part=21": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "part=22": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "part=23": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "part=24": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "part=25": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "part=26": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "part=27": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "part=28": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "part=29": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "part=30": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "part=31": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "part=32": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "part=33": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "part=34": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "part=35": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "part=36": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "part=37": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "part=38": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "part=39": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "part=40": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "part=41": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "part=42": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "part=43": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "part=44": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "part=46": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "part=47": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "part=48": {
+      "model": "jugcraft:block/large_wind_generator"
+    },
+    "facing=north,part=45,lit=true": {
+      "model": "jugcraft:block/large_wind_generator_console_active",
+      "y": 0
+    },
+    "facing=east,part=45,lit=true": {
+      "model": "jugcraft:block/large_wind_generator_console_active",
+      "y": 90
+    },
+    "facing=south,part=45,lit=true": {
+      "model": "jugcraft:block/large_wind_generator_console_active",
+      "y": 180
+    },
+    "facing=west,part=45,lit=true": {
+      "model": "jugcraft:block/large_wind_generator_console_active",
+      "y": 270
+    },
+    "facing=north,part=45,lit=false": {
+      "model": "jugcraft:block/large_wind_generator_console",
+      "y": 0
+    },
+    "facing=east,part=45,lit=false": {
+      "model": "jugcraft:block/large_wind_generator_console",
+      "y": 90
+    },
+    "facing=south,part=45,lit=false": {
+      "model": "jugcraft:block/large_wind_generator_console",
+      "y": 180
+    },
+    "facing=west,part=45,lit=false": {
+      "model": "jugcraft:block/large_wind_generator_console",
+      "y": 270
+    }
+  }
+}

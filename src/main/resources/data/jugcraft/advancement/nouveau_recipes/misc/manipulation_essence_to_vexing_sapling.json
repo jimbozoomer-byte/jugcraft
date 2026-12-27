@@ -28,5 +28,11 @@
     "recipes": [
       "jugcraft:nouveau/manipulation_essence_to_vexing_sapling"
     ]
-  }
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "concordance"
+    }
+  ]
 }

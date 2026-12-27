@@ -1,0 +1,355 @@
+{
+  "credit": "Mekanism: Engineering, petrogenic synthesis (visuals S4 and P4 chosen by the owner); drawn for the mod",
+  "textures": {
+    "casing": "jugcraft:block/juganism/petrogenic/casing",
+    "casing_dark": "jugcraft:block/juganism/petrogenic/casing_dark",
+    "lava_glow": "jugcraft:block/juganism/petrogenic/lava_glow",
+    "particle": "jugcraft:block/juganism/petrogenic/casing"
+  },
+  "elements": [
+    {
+      "name": "module",
+      "from": [
+        3.75,
+        11.0,
+        1.75
+      ],
+      "to": [
+        7.75,
+        15.0,
+        5.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.0,
+            12.0,
+            10.0,
+            16
+          ],
+          "texture": "#lava_glow",
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          }
+        },
+        "south": {
+          "uv": [
+            6.0,
+            12.0,
+            10.0,
+            16
+          ],
+          "texture": "#lava_glow",
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          }
+        },
+        "east": {
+          "uv": [
+            6.0,
+            12.0,
+            10.0,
+            16
+          ],
+          "texture": "#lava_glow",
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          }
+        },
+        "west": {
+          "uv": [
+            6.0,
+            12.0,
+            10.0,
+            16
+          ],
+          "texture": "#lava_glow",
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          }
+        },
+        "up": {
+          "uv": [
+            6.0,
+            6.0,
+            10.0,
+            10.0
+          ],
+          "texture": "#casing"
+        },
+        "down": {
+          "uv": [
+            6.0,
+            6.0,
+            10.0,
+            10.0
+          ],
+          "texture": "#casing_dark"
+        }
+      },
+      "light_emission": 9
+    },
+    {
+      "name": "module",
+      "from": [
+        8.25,
+        11.0,
+        1.75
+      ],
+      "to": [
+        12.25,
+        15.0,
+        5.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.0,
+            12.0,
+            10.0,
+            16
+          ],
+          "texture": "#lava_glow",
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          }
+        },
+        "south": {
+          "uv": [
+            6.0,
+            12.0,
+            10.0,
+            16
+          ],
+          "texture": "#lava_glow",
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          }
+        },
+        "east": {
+          "uv": [
+            6.0,
+            12.0,
+            10.0,
+            16
+          ],
+          "texture": "#lava_glow",
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          }
+        },
+        "west": {
+          "uv": [
+            6.0,
+            12.0,
+            10.0,
+            16
+          ],
+          "texture": "#lava_glow",
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          }
+        },
+        "up": {
+          "uv": [
+            6.0,
+            6.0,
+            10.0,
+            10.0
+          ],
+          "texture": "#casing"
+        },
+        "down": {
+          "uv": [
+            6.0,
+            6.0,
+            10.0,
+            10.0
+          ],
+          "texture": "#casing_dark"
+        }
+      },
+      "light_emission": 9
+    },
+    {
+      "name": "module",
+      "from": [
+        3.75,
+        11.0,
+        6.25
+      ],
+      "to": [
+        7.75,
+        15.0,
+        10.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.0,
+            12.0,
+            10.0,
+            16
+          ],
+          "texture": "#lava_glow",
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          }
+        },
+        "south": {
+          "uv": [
+            6.0,
+            12.0,
+            10.0,
+            16
+          ],
+          "texture": "#lava_glow",
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          }
+        },
+        "east": {
+          "uv": [
+            6.0,
+            12.0,
+            10.0,
+            16
+          ],
+          "texture": "#lava_glow",
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          }
+        },
+        "west": {
+          "uv": [
+            6.0,
+            12.0,
+            10.0,
+            16
+          ],
+          "texture": "#lava_glow",
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          }
+        },
+        "up": {
+          "uv": [
+            6.0,
+            6.0,
+            10.0,
+            10.0
+          ],
+          "texture": "#casing"
+        },
+        "down": {
+          "uv": [
+            6.0,
+            6.0,
+            10.0,
+            10.0
+          ],
+          "texture": "#casing_dark"
+        }
+      },
+      "light_emission": 9
+    },
+    {
+      "name": "module",
+      "from": [
+        8.25,
+        11.0,
+        6.25
+      ],
+      "to": [
+        12.25,
+        15.0,
+        10.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.0,
+            12.0,
+            10.0,
+            16
+          ],
+          "texture": "#lava_glow",
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          }
+        },
+        "south": {
+          "uv": [
+            6.0,
+            12.0,
+            10.0,
+            16
+          ],
+          "texture": "#lava_glow",
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          }
+        },
+        "east": {
+          "uv": [
+            6.0,
+            12.0,
+            10.0,
+            16
+          ],
+          "texture": "#lava_glow",
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          }
+        },
+        "west": {
+          "uv": [
+            6.0,
+            12.0,
+            10.0,
+            16
+          ],
+          "texture": "#lava_glow",
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          }
+        },
+        "up": {
+          "uv": [
+            6.0,
+            6.0,
+            10.0,
+            10.0
+          ],
+          "texture": "#casing"
+        },
+        "down": {
+          "uv": [
+            6.0,
+            6.0,
+            10.0,
+            10.0
+          ],
+          "texture": "#casing_dark"
+        }
+      },
+      "light_emission": 9
+    }
+  ]
+}

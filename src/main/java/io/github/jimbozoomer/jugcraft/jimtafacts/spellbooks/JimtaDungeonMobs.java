@@ -5,8 +5,12 @@ import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRe
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.*;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.*;
 import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.entity.monster.illager.Vindicator;
 import net.minecraft.world.item.*;
@@ -40,6 +44,25 @@ public final class JimtaDungeonMobs {
         @Override protected void readAdditionalSaveData(ValueInput i){super.readAdditionalSaveData(i);sourceEquipment=i.getBooleanOr("source_equipment",false);}
     }
     public static final class Magehunter extends Vindicator {
+        private static final AttributeModifier PLAYER_SWING = new AttributeModifier(
+                Jugcraft.id("magehunter_player_swing"), -5, AttributeModifier.Operation.ADD_VALUE);
+
+        @Override public boolean doHurtTarget(ServerLevel level, Entity target) {
+            if (!(target instanceof Player) || !getMainHandItem().is(JimtaSpellbooks.ITEMS.get("magehunter"))) {
+                return super.doHurtTarget(level, target);
+            }
+            // Vindicator strength plus the tower sword and Sharpness V dealt 14 before difficulty.
+            // Use 9 for this swing only, keeping the sword, enchantments and normal hit handling.
+            var attack = getAttribute(Attributes.ATTACK_DAMAGE);
+            if (attack.hasModifier(PLAYER_SWING.id())) return super.doHurtTarget(level, target);
+            attack.addTransientModifier(PLAYER_SWING);
+            try {
+                return super.doHurtTarget(level, target);
+            } finally {
+                attack.removeModifier(PLAYER_SWING.id());
+            }
+        }
+
         private boolean sourceEquipment;
         Magehunter(EntityType<? extends Vindicator> t,Level l){super(t,l);}
         @Override public void tick(){super.tick();if(!level().isClientSide()&&!sourceEquipment){sourceEquipment=true;if(getMainHandItem().isEmpty()||getMainHandItem().is(Items.IRON_AXE)){var sword=new ItemStack(JimtaSpellbooks.ITEMS.get("magehunter"));registryAccess().lookupOrThrow(Registries.ENCHANTMENT).get(Enchantments.SHARPNESS).ifPresent(e->sword.enchant(e,5));setItemSlot(EquipmentSlot.MAINHAND,sword);}}}

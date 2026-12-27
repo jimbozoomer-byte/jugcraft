@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    "BCB",
+    " B "
+  ],
+  "key": {
+    "B": "jugcraft:lunar_basalt",
+    "C": "jugcraft:dawn_drop"
+  },
+  "result": {
+    "id": "jugcraft:sounder_tile",
+    "count": 4
+  }
+}

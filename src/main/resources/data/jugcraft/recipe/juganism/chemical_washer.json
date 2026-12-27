@@ -1,0 +1,26 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:empty_parts",
+  "category": "misc",
+  "key": {
+    "B": "jugcraft:basic_fluid_tank",
+    "C": "#c:circuits/ultimate",
+    "I": "#c:ingots/refined_obsidian",
+    "T": "jugcraft:basic_chemical_tank",
+    "X": "jugcraft:steel_casing"
+  },
+  "pattern": [
+    "IBI",
+    "CXC",
+    "ITI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:chemical_washer"
+  }
+}

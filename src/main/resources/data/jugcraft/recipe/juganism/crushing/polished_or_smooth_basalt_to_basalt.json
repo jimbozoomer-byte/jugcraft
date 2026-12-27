@@ -1,0 +1,18 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:juganism_crushing",
+  "ingredient": [
+    "minecraft:polished_basalt",
+    "minecraft:smooth_basalt"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:basalt"
+  },
+  "time": 200
+}

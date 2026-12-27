@@ -2,40 +2,68 @@ package io.github.jimbozoomer.jugcraft.client;
 
 import io.github.jimbozoomer.jugcraft.guide.FirstBuilds;
 import io.github.jimbozoomer.jugcraft.guide.FirstBuilds.Path;
+import io.github.jimbozoomer.jugcraft.prospecting.OsmiumCheck;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import java.util.*;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.world.item.Item;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.util.FormattedCharSequence;
 
 /** Worked examples beside the technology map. Quantities use the stock pack. */
 public final class FirstBuildsScreen extends Screen {
     private record Card(String title,String note,String icon,String diagram,String caption,String body) {}
     private static final Card KIT=new Card("Packing list","Stock pack estimate","minecraft:bundle","","","");
-    private static final List<Card> POWER=List.of(KIT,
-        new Card("Prepare the hearth","Smelt before assembly","minecraft:furnace",
-            "raw_tin tin_ingot raw_zinc zinc_ingot","Tin and zinc",
-            "Bring a crafting table, an iron pick for redstone and ordinary mining supplies. Tools and your own table sit outside this budget. Make two furnaces from 16 cobblestone. Use them before crafting them into machines.\nSmelt 17 copper, 6 tin and 8 zinc. Keep one raw iron and a piece of coal for the test. Save 2 copper and 1 tin for cable."),
-        new Card("Cast two casings","Bronze and zinc","machine_casing",
-            "bronze_blend bronze_ingot zinc_ingot machine_casing","Two hollow rings",
-            "Mix 3 copper ingots with 1 tin ingot by hand. Repeat five times for 20 blend. Smelt 18 and save the last two.\nFor each casing put bronze in all four corners, zinc on the four edges and leave the middle empty. Keep the remaining ten bronze for the machines."),
-        new Card("Cut the cable","Four from one row","copper_cable",
-            "minecraft:copper_ingot tin_ingot minecraft:copper_ingot","One straight row",
-            "Place the three ingots as shown. Keep all four cable pieces. One goes into the generator, two into the electric furnace and one connects the pair.\nSmelt everything first. With no traded parts there are 49 ordinary smelts. Keep loads moving so a hot furnace always has work."),
-        new Card("Build the generator","One casing","coal_generator",
-            "bronze_ingot copper_cable bronze_ingot / bronze_ingot minecraft:furnace bronze_ingot / bronze_ingot machine_casing bronze_ingot","Crafting table",
-            "Place one ordinary furnace in the center, cable above and a casing below. Fill both side columns with bronze. Keep the control face accessible."),
-        new Card("Build the furnace","One casing","electric_furnace",
-            "bronze_ingot minecraft:redstone bronze_ingot / copper_cable minecraft:furnace copper_cable / bronze_ingot machine_casing bronze_ingot","Crafting table",
-            "This consumes the second ordinary furnace. Put a casing underneath it, redstone above, cables left and right and bronze in the corners."),
-        new Card("Light the line","Prove the connection","minecraft:iron_ingot",
-            "coal_generator copper_cable electric_furnace","Place side by side",
-            "Set the machines one space apart on level ground, fronts toward you. Fill the gap with the last cable. Feed coal to the generator and one raw iron to the electric furnace. Leave its output free. Look for an iron ingot.\nNo power? Check both cable ends and machine controls. Once it works, try a crusher or explore other branches. Steel can also come first."));
-    private static final List<Card> STEEL=List.of(KIT,
+    private static final Card GENERATOR=new Card("Build the generator","One furnace inside","heat_generator",
+            "minecraft:iron_ingot minecraft:iron_ingot minecraft:iron_ingot / minecraft:oak_planks osmium_ingot minecraft:oak_planks / minecraft:copper_ingot minecraft:furnace minecraft:copper_ingot",
+            "Heat Generator","Set it down with one free side. Let it burn coal when your infuser is ready. One coal produces 16,000 JE.");
+    private static final Card INFUSER=new Card("Add the infuser","Place beside the generator","metallurgic_infuser",
+            "minecraft:iron_ingot minecraft:furnace minecraft:iron_ingot / minecraft:redstone osmium_ingot minecraft:redstone / minecraft:iron_ingot minecraft:furnace minecraft:iron_ingot",
+            "Metallurgic Infuser","Place the two machines against each other. Put fuel in the generator. The green bar on the infuser shows its charge. Keep the output slot free.");
+    private static final Card CARBON=new Card("Infuse twice","Move the result back to Input","enriched_iron",
+            "minecraft:coal minecraft:iron_ingot enriched_iron / minecraft:coal enriched_iron steel_dust","Two coal per steel",
+            "Put coal in Feed and iron in Input. Take the Enriched Iron and put it back into Input. Collect the Steel Dust. The two passes together use 20 carbon units. One charcoal can replace both feed coal.");
+    private static final Card SMELT=new Card("Smelt the dust","Keep a spare furnace","minecraft:furnace",
+            "steel_dust minecraft:furnace steel_ingot","One ingot per dust",
+            "Use your fourth furnace to smelt the Steel Dust. Save enough fuel for this last firing. If you plan to build a cable, smelt both dust together.");
+    private static final Card CIRCUIT_JOB=new Card("Make a circuit","Two dust per osmium","basic_circuit",
+            "minecraft:redstone minecraft:redstone . / osmium_ingot metallurgic_infuser basic_circuit","One circuit in ten seconds",
+            "Put redstone dust in Feed and osmium ingots in Input. Each circuit uses 20 redstone units and 10,000 JE. Look at the status line if the arrow stops.");
+    private static final Card FIND=new Card("Look for osmium","Try Y 12 or high mountains","osmium_ore",
+            "osmium_ore raw_osmium osmium_ingot","Stone pick or better",
+            "Look for pale blue flecks around Y 12 or in high mountains in new terrain. Bring an iron pickaxe for redstone. Tools and a crafting table are extra. Smelt all metal in one furnace before using it in a recipe.");
+    private static final List<Card> POWER=List.of(KIT,FIND,
+        new Card("Smelt twelve ores","Use two coal in one furnace","minecraft:furnace",
+            "minecraft:raw_iron minecraft:raw_copper raw_osmium","Seven iron, two copper, three osmium",
+            "Feed each ore in turn before the fire dies. Set aside one osmium ingot and two redstone dust for your first circuit. Save the last coal for the generator."),
+        GENERATOR,INFUSER,CIRCUIT_JOB);
+    private static final List<Card> STEEL=List.of(KIT,FIND,
+        new Card("Reserve fuel","Two power jobs","heat_generator",
+            "minecraft:coal heat_generator metallurgic_infuser","Seven coal from scratch",
+            "Keep two coal for smelting the metals, two for the Heat Generator, two for carbon and one for smelting Steel Dust. Build four furnaces and save one for the end."),
+        GENERATOR,INFUSER,CARBON,SMELT);
+    private static final List<Card> CABLE=List.of(KIT,
+        new Card("Prepare two steel","Two passes for each ingot","steel_ingot",
+            "heat_generator metallurgic_infuser steel_ingot","Four infusions",
+            "Smelt nine iron, two copper and two osmium before assembling your machines. Budget three coal for power and four for Feed. Keep a fourth furnace for the dust."),
+        GENERATOR,INFUSER,CARBON,SMELT,
+        new Card("Connect machines","Eight cables at a time","basic_universal_cable",
+            "steel_ingot minecraft:redstone steel_ingot","Basic Universal Cable",
+            "Lay a continuous line from the generator to the next machine. Check its energy bar. For a larger factory machine, connect to the power socket."));
+    private static final List<Card> CIRCUIT=List.of(KIT,FIND,
+        new Card("Reserve four ingots","Allow three coal for power","osmium_ingot",
+            "osmium_ingot minecraft:redstone basic_circuit","Four osmium and eight dust",
+            "Smelt six osmium, seven iron and two copper in one furnace. Keep four osmium ingots and eight redstone dust for the batch. Three coal in the generator cover all four jobs."),
+        GENERATOR,INFUSER,CIRCUIT_JOB,
+        new Card("Enrich next time","Save seven redstone dust","enrichment_chamber",
+            "minecraft:redstone enrichment_chamber enriched_redstone","80 units from one piece",
+            "After you make a Steel Casing, use two circuits to build an Enrichment Chamber. Enrich one redstone dust and put it into Feed. That gives enough units for another four circuits."));
+    private static final List<Card> OLD_STEEL=List.of(KIT,
         new Card("Fire the bricks","Two heats for stone","minecraft:bricks",
             "minecraft:clay_ball minecraft:brick minecraft:bricks","Eleven brick blocks",
             "Start with a table, mining tools and two ordinary furnaces. The list includes those furnaces. Use them before assembly.\nFire 44 clay balls and combine the bricks in squares. Smelt 17 iron. Smelt three cobblestone to stone, then again to smooth stone. These 67 smelts assume continuous loads. Reserve a separate coal for coke."),
@@ -54,7 +82,7 @@ public final class FirstBuildsScreen extends Screen {
         new Card("Pour the first ingot","Heat without electricity","steel_ingot",
             "minecraft:iron_ingot coke steel_ingot","Iron and coke make steel",
             "Feed one iron ingot and one coke into the foundry. Leave the output free. A normal heat takes about 20 seconds. You can do the entire run before building a generator.\nExplore the mechanical workshop, construction materials or ore recovery at your own pace. Return to the technology map for the next machine."));
-    private static final List<Card> CABLE=List.of(KIT,
+    private static final List<Card> OLD_CABLE=List.of(KIT,
         new Card("Build a small kiln","Keep one furnace","small_ceramic_kiln",
             "minecraft:bricks minecraft:furnace small_ceramic_kiln","Four brick blocks and a furnace",
             "Use an ordinary furnace to make 16 bricks. Make four brick blocks. Place them above, below and either side of the furnace in a crafting table. Finish smelting your copper and tin before using up the furnace."),
@@ -67,7 +95,7 @@ public final class FirstBuildsScreen extends Screen {
         new Card("Wrap the cable","Craft eight together","copper_cable",
             "copper_wire copper_wire copper_wire / ceramic_insulator tin_ingot ceramic_insulator / copper_wire copper_wire copper_wire","Any arrangement",
             "Craft six wires with two fired insulators and one tin ingot. This makes eight lengths of the same copper cable as the shorter three-ingot recipe. Use them in a generator line or keep a spare run for expansion."));
-    private static final List<Card> CIRCUIT=List.of(KIT,
+    private static final List<Card> OLD_CIRCUIT=List.of(KIT,
         new Card("Fire the pottery","Two linings and a pot","small_ceramic_kiln",
             "unfired_ceramic_lining basic_ceramic_lining / unfired_ceramic_crucible ceramic_crucible","Use the small kiln",
             "Make two T shapes of four clay balls for linings. Fill the outside of a grid with seven clay balls, leaving the top middle and centre empty for a pot. Fire each in the kiln. One lining installs directly. The other goes into the heat insert."),
@@ -88,7 +116,7 @@ public final class FirstBuildsScreen extends Screen {
             "At the bench choose the four-circuit job. Fit the soldering tool, supply fuel and add the parts. Start work and stay at the bench. Other circuit jobs use different ingredients and give fewer boards."));
     private static final List<Card> CAST=List.of(KIT,
         new Card("Save the old foundry","Make steel before upgrading","steel_foundry",
-            "minecraft:iron_ingot coke steel_ingot steel_block","Use the Steel pages first",
+            "minecraft:iron_ingot coke steel_ingot steel_block","Steel tab, then Unpowered",
             "Keep four loose bricks for the two blanks. Make 27 steel ingots for three blocks before picking up the ordinary foundry. Keep two more for basin plates and four for the first pour. If a bulk foundry is already available, mark it under Placed. It can handle fresh heats too."),
         new Card("Build the bulk shell","Five across and six deep","bulk_steel_foundry",
             "steel_block minecraft:hopper steel_block / minecraft:blast_furnace steel_foundry minecraft:blast_furnace / minecraft:bricks steel_block minecraft:bricks","Allow six clear blocks above the floor",
@@ -106,7 +134,7 @@ public final class FirstBuildsScreen extends Screen {
             "steel_ingot casting_basin steel_gear","Supply the basin itself",
             "Select the gear job. Add four steel ingots and fuel directly to the basin. Start pumping and keep the menu open, or supply 8 KE per tick from behind the bellows. Keep the output clear. Both fittings stay for the next pour."));
     private static final List<Card> PRESS=List.of(KIT,
-        new Card("Stock the press","Use the Steel pages first","steel_ingot",
+        new Card("Stock the press","Steel tab, then Unpowered","steel_ingot",
             "steel_ingot workshop_hammer steel_plate steel_gear","34 steel for a fresh start",
             "Make 34 ingots. Reserve 18 for two steel blocks and four for the test. Hammer twelve plates at the bench. Craft two gears from four plates each in a cross around an empty centre. Save two plates for the machine and two for its die."),
         new Card("Reserve the shafts","One pair makes four","iron_shaft",
@@ -124,38 +152,220 @@ public final class FirstBuildsScreen extends Screen {
     private static final Set<String> installed=new HashSet<>();
     private static Path last=Path.POWER;
     private static boolean pack;
+    private static boolean unpowered;
+    private static int sequence, nextCheck;
+    private OsmiumCheck.Report report;
+    private int request;
+    private net.minecraft.world.level.ChunkPos sampledArea;
+    private Button check;
+    private static final String CHECK = "Check for osmium";
     static void register() {
+        ClientPlayNetworking.registerGlobalReceiver(OsmiumCheck.Report.TYPE, (reply, context) -> {
+            if (context.client().gui.screen() instanceof FirstBuildsScreen screen && screen.card() == FIND
+                    && screen.sampledArea != null && reply.sequence() == screen.request) {
+                screen.report = reply;
+                screen.page = 0;
+                screen.refresh(CHECK);
+            }
+        });
         ClientPlayConnectionEvents.DISCONNECT.register((handler,client)->{
-            installed.clear(); last=Path.POWER; pack=false;
+            installed.clear(); last=Path.POWER; pack=unpowered=false; nextCheck=0;
         });
     }
     private final Screen parent;
-    private final Set<String> tracked=FirstBuilds.tracked();
     private final List<FormattedCharSequence> lines=new ArrayList<>();
+    private List<FormattedCharSequence> caption=List.of();
     private FirstBuilds.Basket bill;
     private int left,top,widthBook,heightBook,l,r,span,foot,index,page,capacity,start;
     public FirstBuildsScreen(Screen parent) { super(Component.literal("First builds")); this.parent=parent; }
-    private List<Card> cards() { return switch(last) {
+    // The map and the recipe reader share the same cards.
+    static void addTrees(GuideAtlas atlas) {
+        var power = atlas.tree("first_builds", "Getting started", "First builds", FieldTrees.icon("heat_generator"));
+        power.node("start", FieldTrees.icon("workshop_bench"), "Power a workshop",
+                "Choose a kit. Open its packing list and select Still need to count your supplies.",
+                null, () -> Minecraft.getInstance().gui.setScreen(new BuildListScreen(atlas)));
+        power.place("start", 0, 0);
+        // Smelting, generation and the infuser are shared. Each branch still opens its own complete kit.
+        example(atlas, power, Path.POWER, 0, 0,-1, "minecraft:bundle", "start");
+        example(atlas, power, Path.POWER, 1, 1,-1, "", "POWER/0");
+        example(atlas, power, Path.POWER, 2, 2,-1, "", "POWER/1");
+        example(atlas, power, Path.POWER, 3, 2, 0, "", "POWER/2");
+        example(atlas, power, Path.POWER, 4, 3, 0, "", "POWER/3");
+        example(atlas, power, Path.POWER, 5, 4, 0, "", "POWER/4");
+
+        example(atlas, power, Path.STEEL, 0, 0, 1, "steel_ingot", "start");
+        example(atlas, power, Path.STEEL, 2, 1, 1, "minecraft:coal", "STEEL/0");
+        example(atlas, power, Path.STEEL, 5, 2, 1, "", "POWER/4", "STEEL/2");
+        example(atlas, power, Path.STEEL, 6, 3, 1, "steel_dust", "STEEL/5");
+        example(atlas, power, Path.CABLE, 0, 1, 2, "basic_universal_cable", "STEEL/0");
+        example(atlas, power, Path.CABLE, 1, 3, 2, "", "STEEL/6", "CABLE/0");
+        example(atlas, power, Path.CABLE, 6, 4, 2, "", "CABLE/1");
+
+        example(atlas, power, Path.CIRCUIT, 0, 3,-2, "minecraft:redstone", "POWER/1");
+        example(atlas, power, Path.CIRCUIT, 2, 4,-2, "", "CIRCUIT/0");
+        example(atlas, power, Path.CIRCUIT, 5, 4,-1, "", "POWER/4", "CIRCUIT/2");
+        example(atlas, power, Path.CIRCUIT, 6, 5,-1, "", "CIRCUIT/5");
+        power.node("alternative", FieldTrees.icon("workshop_hammer"), "Build without electricity",
+                "Use the hand workshop for cables, foundry steel, circuits, casting and pressing.",
+                null, () -> atlas.open("hand_workshop", ""), "start").place("alternative", -52, 0);
+
+        var hand = atlas.tree("hand_workshop", "Getting started", "Hand workshop", FieldTrees.icon("workshop_hammer"));
+        hand.node("start", FieldTrees.icon("workshop_bench"), "Start with hand tools",
+                "Open a kit to see tools, supplies and a job tally. Count machines already in use under Placed.",
+                null, () -> Minecraft.getInstance().gui.setScreen(new BuildListScreen(atlas)));
+        kit(atlas, hand, Path.STEEL, true, OLD_STEEL, "steel_ingot");
+        kit(atlas, hand, Path.CABLE, true, OLD_CABLE, "copper_cable");
+        kit(atlas, hand, Path.CIRCUIT, true, OLD_CIRCUIT, "basic_circuit");
+        kit(atlas, hand, Path.CAST, false, CAST, "steel_gear");
+        kit(atlas, hand, Path.PRESS, false, PRESS, "steel_plate");
+    }
+
+    private static void example(GuideAtlas atlas, GuideAtlas.Tree tree, Path path, int stop, int x, int y,
+                                String icon, String... parents) {
+        Card card = cards(path, false).get(stop);
+        String id = addStep(atlas,tree,path,false,stop,card,icon,parents);
+        tree.place(id, x*52, y*52);
+    }
+
+    private static void kit(GuideAtlas atlas, GuideAtlas.Tree tree, Path path, boolean manual, List<Card> cards, String output) {
+        String before = "start";
+        for (int i = 0; i < cards.size(); i++)
+            before = addStep(atlas,tree,path,manual,i,cards.get(i),i==0 ? output : "",before);
+    }
+
+    private static String addStep(GuideAtlas atlas, GuideAtlas.Tree tree, Path path, boolean manual, int stop,
+                                  Card card, String icon, String... parents) {
+        String id = path.name() + "/" + stop;
+        String name = path == Path.CABLE && manual ? "Insulated copper cable" : path.title;
+        String hint = stop == 0 ? "Check the packing list for " + name.toLowerCase(Locale.ROOT) + ". Pin the supplies you still need."
+                : card.body;
+        boolean equipment = icon.isEmpty() && FirstBuilds.CREDIT.contains(card.icon);
+        tree.node(id, FieldTrees.icon(icon.isEmpty() ? card.icon : icon), stop == 0 ? name : card.title,
+                hint, equipment ? () -> installed.contains(card.icon) : null, () -> {
+                    last = path;
+                    unpowered = manual;
+                    var detail = new FirstBuildsScreen(atlas);
+                    detail.index = stop;
+                    Minecraft.getInstance().gui.setScreen(detail);
+                }, parents);
+        return id;
+    }
+
+    private List<Card> cards() { return cards(last,unpowered); }
+    private static List<Card> cards(Path last, boolean unpowered) {
+        if(unpowered) return switch(last) {
+            case STEEL->OLD_STEEL;case CABLE->OLD_CABLE;case CIRCUIT->OLD_CIRCUIT;
+            default->throw new IllegalStateException(last.name());
+        };
+        return switch(last) {
         case POWER->POWER;case STEEL->STEEL;case CABLE->CABLE;case CIRCUIT->CIRCUIT;case CAST->CAST;case PRESS->PRESS;
     }; }
     private Card card() { return cards().get(index); }
+    @Override public Component getNarrationMessage() {
+        String clue = card() == FIND ? ". " + findings() : "";
+        if (index == 0 && bill != null) {
+            clue = ". " + (unpowered ? "Unpowered " + last.label : last.title)
+                    + (BuildListScreen.showingKit() ? ". Supplies pinned" : "")
+                    + (pack ? ". Still need" : ". Full kit")
+                    + (bill.missing().isEmpty() ? ". Supplies covered" : ". " + bill.missing().size() + " supplies");
+        }
+        return Component.literal("First builds. " + card().title + clue);
+    }
     @Override public boolean isPauseScreen() { return false; }
     @Override public void onClose() { minecraft.gui.setScreen(parent); }
+    private static final class Supplies {
+        static final Set<String> TRACKED = FirstBuilds.tracked();
+    }
+
+    // Both Still need and the HUD count exactly the same bag, plank variants and placed equipment.
+    private static FirstBuilds.Basket price(Path path, boolean manual, Map<Item,Long> bag, Set<String> placed) {
+        Map<String,Integer> stock = new HashMap<>();
+        for (var id : Supplies.TRACKED) {
+            long n = WorkshopPlan.countForKit(bag, FirstBuilds.item(id));
+            if (n > 0) stock.put(id, (int)n);
+        }
+        return FirstBuilds.price(path, stock, placed, manual);
+    }
+
     private FirstBuilds.Basket basket() {
-        Map<String,Integer> stock=new HashMap<>();
-        if(pack && minecraft.player!=null) {
-            var bag=WorkshopPlan.inventory(minecraft.player);
-            for(var id:tracked) {
-                var item=FirstBuilds.item(id);
-                long n=id.equals("minecraft:oak_planks")?bag.entrySet().stream()
-                        .filter(e->e.getKey().getDefaultInstance().is(ItemTags.PLANKS)).mapToLong(Map.Entry::getValue).sum()
-                        :bag.getOrDefault(item,0L);
-                if(n>0)stock.put(id,(int)n);
+        return pack && minecraft.player != null ? price(last, unpowered, WorkshopPlan.inventory(minecraft.player), installed)
+                : FirstBuilds.price(last, Map.of(), Set.of(), unpowered);
+    }
+
+    /** Keep the selected job while other routes are browsed. No screen, world or player references. */
+    static final class Pin implements BuildListScreen.SupplyPin {
+        private final Path path = last;
+        private final boolean manual = unpowered;
+        private Map<Item,Long> bag;
+        private Set<String> placed;
+        private BuildListScreen.Note note;
+
+        boolean selected() { return path == last && manual == unpowered; }
+        @Override public BuildListScreen.Note update(Minecraft mc) {
+            var current = WorkshopPlan.inventory(mc.player);
+            if (!current.equals(bag) || !installed.equals(placed)) {
+                bag = current;
+                placed = Set.copyOf(installed);
+                var missing = price(path, manual, bag, placed).missing();
+                String target = switch (path) {
+                    case POWER, CIRCUIT -> "basic_circuit";
+                    case STEEL -> "steel_ingot";
+                    case CABLE -> manual ? "copper_cable" : "basic_universal_cable";
+                    case CAST -> "steel_gear";
+                    case PRESS -> "steel_plate";
+                };
+                var lines = missing.entrySet().stream().limit(3).map(e -> new BuildListScreen.Supply(
+                        FirstBuilds.item(e.getKey()).getDefaultInstance(), e.getValue()+" × "+name(e.getKey()))).toList();
+                note = new BuildListScreen.Note(FirstBuilds.item(target).getDefaultInstance(),
+                        manual ? "Unpowered " + path.label : path.title, "Supplies covered", missing.size(), lines);
+            }
+            return note;
+        }
+    }
+
+    private void checkArea() {
+        if (minecraft.player == null || !ClientPlayNetworking.canSend(OsmiumCheck.Request.TYPE)) return;
+        sampledArea = minecraft.player.chunkPosition();
+        request = ++sequence;
+        nextCheck = minecraft.player.tickCount + OsmiumCheck.INTERVAL;
+        report = null;
+        page = 0;
+        ClientPlayNetworking.send(new OsmiumCheck.Request(request));
+        updateCheck();
+    }
+
+    private void updateCheck() {
+        if (check == null || minecraft.player == null) return;
+        int ticks = nextCheck - minecraft.player.tickCount;
+        boolean waiting = ticks > 0 && ticks <= OsmiumCheck.INTERVAL;
+        check.active = !waiting;
+        String label = waiting ? "Check in " + Math.ceilDiv(ticks, 20) + " s" : CHECK;
+        if (!label.equals(check.getMessage().getString())) check.setMessage(Component.literal(label));
+    }
+
+    private String findings() {
+        if (report == null) return FIND.body;
+        int n = report.coverage();
+        if (n == OsmiumCheck.WRONG_WORLD) return "Look for osmium in the Overworld. Try Y 12 in new terrain.";
+        if (n == OsmiumCheck.UNAVAILABLE) return "This check is unavailable. Ask a trader about osmium ingots.";
+        if (n == 0) return "No accessible ground. Move to loaded terrain where you can mine.";
+        return (report.trace() ? "Osmium nearby. Look for pale blue flecks around Y 12."
+                : "No trace in this sample. Try again 50 blocks farther into new terrain.")
+                + "\nChecked " + n + " of 9 chunks. " + (n < 9 ? "Only loaded land you can mine counts."
+                : "Small veins can be missed.")
+                + "\nLow deposits only. Bring a stone pick for osmium, an iron pick for redstone and a crafting table.";
+    }
+
+    @Override public void tick() {
+        if (check != null && minecraft.player != null) {
+            updateCheck();
+            if (sampledArea != null && !sampledArea.equals(minecraft.player.chunkPosition())) {
+                sampledArea = null;
+                report = null;
+                page = 0;
+                refresh(CHECK);
             }
         }
-        return FirstBuilds.price(last,stock,pack?installed:Set.of());
-    }
-    @Override public void tick() {
         if(index==0 && pack && minecraft.player!=null && minecraft.player.tickCount%10==0 && !basket().equals(bill))
             refresh(getFocused() instanceof Button b?b.getMessage().getString():section());
     }
@@ -167,7 +377,7 @@ public final class FirstBuildsScreen extends Screen {
     private String focusName;
 
     private Button tab(int x,int y,int w,int h,String name,String sub,String icon,boolean active,Runnable action) {
-        var button=new BookArt.Tab(x,y,w,h,Component.literal(name),Component.literal(sub),icon,active,false,b->action.run());
+        var button=new BookArt.Tab(x,y,w,h,Component.literal(name),Component.literal(sub),icon,active,true,b->action.run());
         addRenderableWidget(button);
         if(name.equals(focusAfter) && getFocused()==null)setFocused(button);
         return button;
@@ -179,7 +389,10 @@ public final class FirstBuildsScreen extends Screen {
     }
     private void select(Path path,int step) {
         boolean changed=last!=path;
+        if(changed)unpowered=false;
         last=path;index=step;page=0;
+        report=null;
+        sampledArea=null;
         if(changed || step!=0)view=View.SUPPLIES;
         refresh(step==0 && changed?path.label:card().title);
     }
@@ -239,7 +452,7 @@ public final class FirstBuildsScreen extends Screen {
                 var choices=new LinkedHashSet<>(FirstBuilds.price(last,Map.of(),Set.of()).equipment());
                 choices.addAll(bill.equipment());
                 choices.add("minecraft:furnace");
-                if(last==Path.STEEL || last==Path.PRESS)choices.add("bulk_steel_foundry");
+                if((last==Path.STEEL && unpowered) || last==Path.PRESS)choices.add("bulk_steel_foundry");
                 for(String id:choices) {
                     boolean on=installed.contains(id);
                     rows.add(new Row(id,(on?"✓ ":"")+name(id),
@@ -258,7 +471,8 @@ public final class FirstBuildsScreen extends Screen {
         }
         fillRows();
         start=top+93;
-        capacity=Math.max(1,(foot-20-start)/19);
+        // Use the page-control space for supplies if the last row is all that would spill over.
+        capacity=Math.max(1,(foot-(rows.size()*19<=foot-start?0:20)-start)/19);
         page=Math.min(page,pages()-1);
         int y=start;
         for(var row:rows.stream().skip(page*capacity).limit(capacity).toList()) {
@@ -273,7 +487,9 @@ public final class FirstBuildsScreen extends Screen {
         }
     }
     @Override protected void init() {
-        widthBook=Math.min(618,width-8);heightBook=Math.min(373,height-8);
+        AtlasArt.prepare();
+        widthBook=Math.min(618,width-Math.clamp(width-400,8,52));
+        heightBook=Math.min(373,height-12);
         left=(width-widthBook)/2;top=(height-heightBook)/2;span=widthBook/2-34;
         l=left+18;r=left+widthBook/2+15;foot=top+heightBook-32;
         if(focusAfter==null)focusAfter=focusName;
@@ -282,46 +498,97 @@ public final class FirstBuildsScreen extends Screen {
         for(var path:Path.values()){
             int i=path.ordinal()%3,y=top+30+20*(path.ordinal()/3);
             var button=(BookArt.Tab)tab(l+i*span/3,y,(i+1)*span/3-i*span/3-1,19,path.label,path.title,"",last==path,()->select(path,0));
-            button.narrow(switch(path){case CAST->"Cast";case CIRCUIT->"Board";default->path.label;});
+            button.narrow(switch(path){case CAST->"Cast";case CIRCUIT->"Circuit";default->path.label;});
         }
         int row=(foot-top-73)/cards().size();
         for(int i=0;i<cards().size();i++) {
             int n=i;
             var c=cards().get(i);
-            tab(l,top+73+i*row,span,row-1,c.title,c.note,row>=18?FirstBuilds.key(c.icon):"",index==i,()->select(last,n));
+            var step = (BookArt.Tab)tab(l,top+73+i*row,span,row-1,c.title,c.note,
+                    row>=18?FirstBuilds.key(c.icon):"",index==i,()->select(last,n));
+            step.narrow(switch(c.title) {
+                case "Smelt twelve ores" -> "Smelt 12 ores";
+                case "Build the generator" -> "Heat Generator";
+                case "Reserve four ingots" -> "Save 4 ingots";
+                case "Prepare two steel" -> "Make 2 steel";
+                case "Connect machines" -> "Run cable";
+                case "Hammer two plates" -> "Make 2 plates";
+                case "Raise the foundry" -> "Build foundry";
+                case "Pour the first ingot" -> "Pour an ingot";
+                case "Build a small kiln" -> "Build a kiln";
+                case "Fire the insulation" -> "Fire insulation";
+                case "Finish four circuits" -> "Make 4 circuits";
+                case "Save the old foundry" -> "Keep foundry";
+                case "Build the bulk shell" -> "Build the shell";
+                case "Shape a gear mould" -> "Mould a gear";
+                case "Reserve the shafts" -> "Keep shafts";
+                case "Install the press" -> "Fit the press";
+                case "Fire the plate die" -> "Fire the die";
+                default -> c.title;
+            });
         }
-        tab(l,foot,span,18,"Back","","",false,this::onClose);
+        boolean option=last==Path.STEEL || last==Path.CABLE || last==Path.CIRCUIT;
+        int back=option?span/3:span;
+        tab(l,foot,back,18,"Back","","",false,this::onClose);
+        if(option)tab(l+back+2,foot,span-back-2,18,unpowered?"JUGANISM":"Unpowered",
+                "Switch recipe path","",false,()->{
+                    unpowered=!unpowered;
+                    view=View.SUPPLIES;
+                    select(last,0);
+                });
+        check = null;
         lines.clear();
         if(index==0)stockPanel();
         else {
-            start=top+53+card().diagram.split(" / ").length*18;
-            for(String p:card().body.split("\n"))lines.addAll(font.split(Component.literal(p),span));
-            boolean creditable=FirstBuilds.CREDIT.contains(card().icon) && !(last==Path.CABLE && card().icon.equals("copper_cable"));
+            caption = font.split(Component.literal(card().caption), span);
+            start=top+53+card().diagram.split(" / ").length*18+(caption.size()-1)*11;
+            String body = card() == FIND ? findings() : card().body;
+            for(String p:body.split("\n"))lines.addAll(font.split(Component.literal(p),span));
+            if (card() == FIND && ClientPlayNetworking.canSend(OsmiumCheck.Request.TYPE)) {
+                check = tab(r, foot-42, span, 18, CHECK, "Sample nearby ground around Y 12", "", false, this::checkArea);
+                updateCheck();
+            }
+            boolean creditable=FirstBuilds.CREDIT.contains(card().icon);
             if(creditable) {
                 boolean credit=installed.contains(card().icon);
                 tab(r,foot-42,span,18,credit?"Counted   /   Undo":"Count one in use","",
                         FirstBuilds.key(card().icon),credit,()->toggle(card().icon));
             }
-            capacity=Math.max(1,(foot-(creditable?45:22)-start)/11);
+            boolean expand = card() == CIRCUIT_JOB && last == Path.POWER;
+            if (expand) tab(r,foot-42,span,18,"Four more circuits","Open the guide to your first automated line",
+                    "jugcraft:enrichment_chamber",false,()->minecraft.gui.setScreen(HandbookScreen.followFirstCircuit(this)));
+            capacity=Math.max(1,(foot-((creditable || check != null || expand)?45:22)-start)/11);
         }
         page=Math.min(page,pages()-1);
         if(pages()>1) {
             tab(r,foot-20,31,17,"<","","",false,()->flip(-1)).active=page>0;
             tab(r+span-31,foot-20,31,17,">","","",false,()->flip(1)).active=page+1<pages();
         }
-        tab(r,foot,span,18,index+1==cards().size()?"Packing list":"Next step","","",false,
+        int pinWidth = index == 0 ? span / 2 : 0;
+        if (index == 0) {
+            boolean pinned = BuildListScreen.showingKit();
+            String hint = pinned ? "Hide this packing list while playing"
+                    : "Show Still need while playing. Replaces any other supply pin.";
+            var pin = (BookArt.Tab)tab(r,foot,pinWidth-2,18,pinned?"Unpin supplies":"Pin supplies",hint,"",pinned,()->{
+                BuildListScreen.pinKit(pinned ? null : new Pin());
+                if (!pinned) { pack=true; view=View.SUPPLIES; page=0; }
+                refresh(pinned?"Pin supplies":"Unpin supplies");
+            });
+            pin.narrow(pinned?"Unpin":"Pin list");
+        }
+        var next = (BookArt.Tab)tab(r+pinWidth,foot,span-pinWidth,18,index+1==cards().size()?"Packing list":"Next step","","",false,
                 ()->select(last,(index+1)%cards().size()));
+        if (index == 0) next.narrow("Next");
         focusAfter=null;
     }
     private void text(GuiGraphicsExtractor g,String s,int a,int b,int color) {
         g.text(font,BookArt.fit(font,s,span),a,b,color,false);
     }
     @Override public void extractBackground(GuiGraphicsExtractor g,int mx,int my,float dt) {
-        g.fill(0,0,width,height,0xb20c1118);
-        BookArt.book(g,left,top,widthBook,heightBook);
-        int ink=BookArt.INK,sea=0xff205846;
-        text(g,"FIRST BUILDS",l,top+16,ink);
-        text(g,index==0?last.title:card().title,r,top+16,ink);
+        FieldTrees.panel(parent,g,width,height,left,top,widthBook,heightBook,29,36);
+        int ink=0xfff4f6fa,sea=0xff83e9e9;
+        text(g,"First builds",l,top+16,sea);
+        text(g,index==0?(unpowered?"Unpowered "+last.label:last.title):card().title,r,top+16,ink);
         if(index==0) {
             String first=switch(view) {
                 case SUPPLIES -> bill.smelts()+" ordinary smelts";
@@ -342,7 +609,7 @@ public final class FirstBuildsScreen extends Screen {
                 int x=r;
                 for(String id:row.split(" ")) {
                     if(id.equals(".")){x+=18;continue;}
-                    g.fill(x,y,x+17,y+17,0x3966543a);
+                    g.fill(x,y,x+17,y+17,0xff141c28);
                     BookArt.icon(g,FirstBuilds.key(id),x+1,y+1);
                     if(mx>=x&&mx<x+17&&my>=y&&my<y+17)
                         g.setTooltipForNextFrame(font,FirstBuilds.item(id).getDefaultInstance().getHoverName(),mx,my);
@@ -350,7 +617,8 @@ public final class FirstBuildsScreen extends Screen {
                 }
                 y+=18;
             }
-            text(g,card().caption,r,y+4,sea);
+            for (int i=0; i<caption.size(); i++)
+                g.text(font, caption.get(i), r, y+4+11*i, sea, false);
             for(int i=0;i<capacity && page*capacity+i<lines.size();i++)
                 g.text(font,lines.get(page*capacity+i),r,start+11*i,ink,false);
         }

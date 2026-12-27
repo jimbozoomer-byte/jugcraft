@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:empty_parts",
+  "category": "misc",
+  "key": {
+    "A": "jugcraft:infused_alloy",
+    "E": "jugcraft:energy_tablet",
+    "G": "minecraft:glass",
+    "S": "#c:ingots/steel"
+  },
+  "pattern": [
+    " G ",
+    "AEA",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:network_reader"
+  }
+}

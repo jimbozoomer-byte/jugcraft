@@ -72,9 +72,9 @@ JEI shows its two recipes in their own category, with the Separator as the stati
 - **Quantities** are the owner's selected starter baseline. Water keeps the existing anchor: 2 liquid mB of water are one reaction amount, so 1,000 mB give 500 mB of hydrogen and 250 mB of oxygen. Brine keeps its existing products, at the selected 400 ticks.
 - **Energy per batch** follows the existing upgrade arithmetic (`MachineUpgrades`):
   - with no cards: water 204,800 JE (409.6 JE per mB of hydrogen); brine 102,400 JE (409.6 JE/mB);
-  - with four efficiency cards, the cheapest: 84,000 and 42,000 JE (168 JE/mB);
+  - with four efficiency cards, water costs 100,000 JE and brine costs 50,000 JE (200 JE/mB).
   - speed cards shorten a batch but cost more energy per batch.
-- **No gain loop.** The Fuel Cell returns 128 JE per mB of hydrogen, at most 76% of the cheapest batch's cost, before counting salt or pumping.
+- **Hydrogen power balance.** The Fuel Cell returns 128 JE per mB of hydrogen, up to 64% of the cheapest batch cost. The two JUGANISM gas burners return 200 JE per mB. The [December 25 change](juganism.md#hydrogen-across-machine-families) also covers speed changes during a batch.
   - The plan's proposed floor of 256 JE per mB of hydrogen for electrolysis is not needed by this entry form, which has no profile saving. The data check now enforces it on every expanded or bulk form ([electrolysis floor](industrial-electrolysis-floor.md)).
 - **The Cell's brine now matches**: 400 ticks (102,400 JE) instead of 200 (51,200 JE). The plan proposed this and marked it for review; the owner chose it on 11 October 2026. It is a parity change, not a loop fix: the Cell takes no upgrade cards, so its brine already cost more than its hydrogen returns (32,000 JE). Its products and its water and aluminum recipes are unchanged.
 - **Automation**: outlets push every 4 ticks, at most 1,000 mB per port; an idle Separator does nothing. Normal repeat processing needs no automation chip.

@@ -1,0 +1,15 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:enriching",
+  "ingredient": "#c:dusts/diamond",
+  "result": {
+    "count": 1,
+    "id": "minecraft:diamond"
+  },
+  "time": 200
+}

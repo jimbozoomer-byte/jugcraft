@@ -15,10 +15,11 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 
 /** Two-page project reader. Numbered stops are suggestions. Only original advancements supply progress. */
 final class ProjectScreen extends Screen {
-    private static final int INK=BookArt.INK, GREEN=BookArt.GREEN, BRASS=0xff805624, PLUM=0xff61426a;
+    private static final int INK=0xfff4f6fa, GREEN=0xffb1f383, BRASS=0xff83e9e9, PLUM=0xffd4bcff;
     private final Screen parent;
     private final List<Project> projects=GuideProjects.load();
     private record Visit(Project project,int step,double scroll) {}
@@ -43,6 +44,11 @@ final class ProjectScreen extends Screen {
         project=projects.stream().filter(p->p.id().equals(id)).findFirst()
                 .orElseGet(()->projects.stream().filter(p->p.route().equals(route)).findFirst().orElse(null));
         FieldJournalClient.send("read","");
+    }
+
+    ProjectScreen(Screen parent, Project project, int step) {
+        this(parent,project.route(),project.id());
+        if (this.project != null && step >= 0 && step < this.project.steps().size()) this.step = step;
     }
 
     @Override public boolean isPauseScreen() { return false; }
@@ -70,7 +76,7 @@ final class ProjectScreen extends Screen {
     }
     private Button tab(int a,int b,int width,int height,String title,String detail,String icon,boolean active,Runnable click) {
         return addRenderableWidget(new BookArt.Tab(a,b,width,height,Component.literal(title),Component.literal(detail),
-                icon,active,false,unused->click.run()));
+                icon,active,true,unused->click.run()));
     }
     private int paragraph(int at,String text,int color) {
         var p=new BookArt.Paragraph(Component.literal(text).withColor(color&0xffffff),font,span-10,color);
@@ -79,11 +85,12 @@ final class ProjectScreen extends Screen {
     }
     private Button action(int at,String text,String tip,String icon,Runnable click) {
         return body.add(new BookArt.Tab(r+1,0,span-9,20,Component.literal(text),Component.literal(tip),icon,
-                false,false,unused->click.run()),at);
+                false,true,unused->click.run()),at);
     }
 
     @Override protected void init() {
-        w=Math.min(700,width-14);h=Math.min(408,height-12);
+        AtlasArt.prepare();
+        w=Math.min(658,width-Math.clamp(width-400,14,52));h=Math.min(408,height-12);
         x=(width-w)/2;y=(height-h)/2;l=x+17;r=x+w/2+14;span=w/2-32;foot=y+h-31;
         if (project==null) {
             tab(l,foot,span,19,"Back","No projects in this edition.","",false,this::onClose);
@@ -187,35 +194,28 @@ final class ProjectScreen extends Screen {
     }
 
     @Override public void extractBackground(GuiGraphicsExtractor g,int mx,int my,float dt) {
-        g.fill(0,0,width,height,0xb20c1118);
-        BookArt.book(g,x,y,w,h);
+        FieldTrees.panel(parent,g,width,height,x,y,w,h,34,36);
         if (project==null) return;
         g.text(font,BookArt.fit(font,heading,span),l+1,y+20,accent,false);
         g.text(font,font.width(project.title())>span?project.shortTitle():project.title(),r,y+20,accent,false);
-        BookArt.rule(g,l,y+34,span);BookArt.rule(g,r,y+34,span);
         g.text(font,counter,l+(span-font.width(counter))/2,foot-18,INK,false);
         for(int i=0;i<3;i++) {
-            int a=r+spacing*i+24,b=r+spacing*(i+1);
-            g.fill(a,y+52,b,y+53,0xffb49461);
-            BookArt.star(g,(a+b)/2,y+52,2,BRASS);
+            int a=r+spacing*i+12;
+            AtlasArt.link(g,a,y+53,a+spacing,y+53,i==step-1 ? AtlasArt.FOCUS : AtlasArt.NORMAL,0.75f,0);
         }
     }
 
     private final class Stop extends Button {
         private final int n;
-        private final String icon;
+        private final ItemStack icon;
         Stop(int x,int y,int index,String title,String icon) {
             super(x,y,24,24,Component.literal((index+1)+". "+title),unused->choose(project,index),DEFAULT_NARRATION);
-            this.n=index;this.icon=icon;
+            this.n=index;this.icon=FieldTrees.icon(icon);
             setTooltip(Tooltip.create(getMessage()));
         }
         @Override protected void extractContents(GuiGraphicsExtractor g,int mx,int my,float dt) {
-            int a=getX(),b=getY();
-            g.fill(a,b,a+24,b+24,n==step?accent:0xffecdcb6);
-            if (n==step) g.fill(a+2,b+2,a+22,b+22,0xffffedba);
-            g.outline(a,b,24,24,isHoveredOrFocused()?INK:BRASS);
-            BookArt.icon(g,icon,a+4,b+4);
-            if (n==step) g.fill(a+4,b+25,a+20,b+27,accent);
+            boolean focus=n==step || isHoveredOrFocused();
+            AtlasArt.node(g,icon,getX()+12,getY()+12,focus?14:12,n==step?2:0,focus?AtlasArt.FOCUS:AtlasArt.NORMAL,false);
         }
     }
 }

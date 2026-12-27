@@ -1,6 +1,7 @@
 package io.github.jimbozoomer.jugcraft.concordance;
 
 import com.mojang.authlib.GameProfile;
+import io.github.jimbozoomer.jugcraft.weapons.PlayerCombat;
 import io.github.jimbozoomer.jugcraft.config.JugcraftConfig;
 import io.github.jimbozoomer.jugcraft.town.TownProtection;
 import io.github.jimbozoomer.jugcraft.weapons.TwoHanded;
@@ -166,7 +167,7 @@ public final class Authority {
 
 	/**
 	 * Whether the person behind an effect may harm {@code target} as far as protection goes. Monsters may always be
-	 * fought; players are judged by {@link ConcordanceEffects#mayHarm} (PvP, parties). Any other creature only where its
+	 * fought. Player-owned attacks cannot target other players. Other creatures only where their
 	 * person could strike it by hand: every listener to Fabric's {@code AttackEntityCallback} (claims, a town's
 	 * townsfolk) is asked, as Jugcraft's two-handed arms ask it. That person is {@code actor} when it is a player,
 	 * otherwise whoever answers for the player {@code behind} names (a familiar's owner, a ritual's leader). With
@@ -174,7 +175,10 @@ public final class Authority {
 	 */
 	public static boolean mayStrike(ServerLevel level, @Nullable Entity actor, @Nullable UUID behind, LivingEntity target) {
         if(actor instanceof Player player && io.github.jimbozoomer.jugcraft.jimtafacts.spellbooks.JimtaPocketRooms.readOnlyGuest(player))return false;
-		if (target instanceof Player || target instanceof Enemy) {
+		if (target instanceof Player victim) {
+			return (behind == null || behind.equals(victim.getUUID())) && !PlayerCombat.fromOtherPlayer(victim, actor);
+		}
+		if (target instanceof Enemy) {
 			return true;
 		}
 		if (actor instanceof ServerPlayer player) {

@@ -26,7 +26,7 @@ import static io.github.jimbozoomer.jugcraft.space.Spaceflight.*;
 
 public final class Lunaryan extends PathfinderMob {
     public enum Role {
-        CHARTER, TUNER, PORTER, DAIRY, WARDEN, KEEPER, RANCHER, SHELLKEEPER;
+        CHARTER, TUNER, PORTER, DAIRY, WARDEN, KEEPER, RANCHER, SHELLKEEPER, SHOREHAND;
         public EntityType<Lunaryan> type;
         public String id(){return "lunaryan_"+name().toLowerCase(Locale.ROOT);}
     }
@@ -60,7 +60,7 @@ public final class Lunaryan extends PathfinderMob {
             FabricDefaultAttributeRegistry.register(role.type,Mob.createMobAttributes()
                 .add(Attributes.MAX_HEALTH,role==Role.WARDEN ? 38 : 30)
                 .add(Attributes.ATTACK_DAMAGE,5).add(Attributes.FOLLOW_RANGE,14)
-                .add(Attributes.MOVEMENT_SPEED,role==Role.WARDEN ? .24 : role==Role.RANCHER ? .23 : 0));
+                .add(Attributes.MOVEMENT_SPEED,role==Role.WARDEN ? .24 : role==Role.RANCHER || role==Role.SHOREHAND ? .23 : 0));
         }
     }
     public Role role(){
@@ -72,6 +72,7 @@ public final class Lunaryan extends PathfinderMob {
             goalSelector.addGoal(2,new MilkRounds.Walk(this,()->district));
             goalSelector.addGoal(5,new LookAtPlayerGoal(this,MoonCow.class,5,1f));
         }
+        if(getType()==Role.SHOREHAND.type)goalSelector.addGoal(2,new JettyRounds.Walk(this,()->district));
         goalSelector.addGoal(4,new LookAtPlayerGoal(this,Player.class,8,1f));
         goalSelector.addGoal(5,new RandomLookAroundGoal(this));
         if(getType()==Role.WARDEN.type){
@@ -115,7 +116,9 @@ public final class Lunaryan extends PathfinderMob {
         if(!w.hasChunkAt(site.landing()) || !w.getBlockState(site.landing()).is(lift(site.kind())))return;
         if(site.kind()==Kind.MILK){
             MoonCow.herd(w,site);
-            staffPens(w,site.center());
+            staffHand(w,site,Role.RANCHER,site.center().offset(0,1,18));
+        }else if(site.kind()==Kind.BELL){
+            staffHand(w,site,Role.SHOREHAND,JettyRounds.desk(site.center()));
         }
         int i=0;
         for(var counter:posts(site.kind())){
@@ -143,23 +146,25 @@ public final class Lunaryan extends PathfinderMob {
             }
         }
     }
-    private static void staffPens(ServerLevel w,BlockPos center){
-        var feet=center.offset(0,1,18);
+    private static void staffHand(ServerLevel w,Site site,Role role,BlockPos feet){
+        var center=site.center();
         if(!w.isPositionEntityTicking(feet) || !w.areEntitiesLoaded(ChunkPos.containing(feet).pack()))return;
         var ledger=GuildLedger.of(w);
-        String key="rancher/"+center.asLong();
+        String key=role.name().toLowerCase(Locale.ROOT)+"/"+center.asLong();
         if(ledger.flags(key)!=0)return;
         // A mobile resident can be saved in a different chunk. Record the
         // first successful arrival and never pull them back to the spawn tile.
         UUID id=UUID.nameUUIDFromBytes(("jugcraft:"+key).getBytes(StandardCharsets.UTF_8));
         if(w.getEntity(id)!=null){ledger.add(key,1);return;}
-        var marker=center.offset(5,0,18);
-        if(!w.hasChunkAt(marker) || !w.getBlockState(marker).is(Milkglass.TILE)
-                || !w.getBlockState(feet.below()).isCollisionShapeFullBlock(w,feet.below()))return;
-        var hand=Role.RANCHER.type.create(w,EntitySpawnReason.STRUCTURE);
+        if(role==Role.RANCHER){
+            var marker=center.offset(5,0,18);
+            if(!w.hasChunkAt(marker) || !w.getBlockState(marker).is(Milkglass.TILE)
+                    || !w.getBlockState(feet.below()).isCollisionShapeFullBlock(w,feet.below()))return;
+        }else if(!JettyRounds.staffedPier(w,center))return;
+        var hand=role.type.create(w,EntitySpawnReason.STRUCTURE);
         if(hand==null)return;
         hand.district=center;
-        hand.kind=Kind.MILK;
+        hand.kind=site.kind();
         hand.post=feet;
         hand.setUUID(id);
         hand.snapTo(feet.getX()+.5,feet.getY(),feet.getZ()+.5,180,0);
@@ -183,6 +188,10 @@ public final class Lunaryan extends PathfinderMob {
         if(!(player instanceof ServerPlayer p))return InteractionResult.SUCCESS;
         if(role()==Role.SHELLKEEPER && !p.isSpectator() && MarketSkiff.landCatch(p,hand))
             return InteractionResult.SUCCESS;
+        if(role()==Role.SHOREHAND){
+            if(!p.isSpectator())JettyRounds.ask(this,p,district);
+            return InteractionResult.SUCCESS;
+        }
         if(role()==Role.RANCHER){
             if(!p.isSpectator())MilkRounds.ask(this,p,district);
             return InteractionResult.SUCCESS;

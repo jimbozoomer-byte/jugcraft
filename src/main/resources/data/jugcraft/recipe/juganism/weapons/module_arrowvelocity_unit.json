@@ -1,0 +1,33 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "uranium"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "tin"
+    }
+  ],
+  "type": "jugcraft:empty_parts",
+  "pattern": [
+    "sbs",
+    "ama",
+    "ppp"
+  ],
+  "key": {
+    "m": "jugcraft:module_base",
+    "p": "jugcraft:polonium_pellet",
+    "b": "minecraft:arrow",
+    "a": "jugcraft:reinforced_alloy",
+    "s": "jugcraft:juganism_speed_upgrade"
+  },
+  "result": {
+    "id": "jugcraft:module_arrowvelocity_unit",
+    "count": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/replicator"
+    },
+    "facing=south": {
+      "model": "jugcraft:block/replicator",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "jugcraft:block/replicator",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "jugcraft:block/replicator",
+      "y": -90
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:enriching",
+  "ingredient": "minecraft:deepslate_tile_slab",
+  "result": {
+    "count": 1,
+    "id": "minecraft:deepslate_brick_slab"
+  },
+  "time": 200
+}

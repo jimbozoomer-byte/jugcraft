@@ -1,0 +1,79 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "jugcraft:block/juganism/ore_refinery/pillar_single_top-c9baeb",
+    "t0": "jugcraft:block/juganism/ore_refinery/pillar_single_top-c9baeb",
+    "t1": "jugcraft:block/juganism/ore_refinery/pillar_single_pz-4cfe19",
+    "t2": "jugcraft:block/juganism/ore_refinery/pillar_single_px-ad039b"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        13,
+        16,
+        13
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#t0"
+        },
+        "down": {
+          "uv": [
+            3,
+            13,
+            13,
+            3
+          ],
+          "texture": "#t0"
+        },
+        "south": {
+          "uv": [
+            3,
+            0,
+            13,
+            16
+          ],
+          "texture": "#t1"
+        },
+        "north": {
+          "uv": [
+            3,
+            0,
+            13,
+            16
+          ],
+          "texture": "#t1"
+        },
+        "east": {
+          "uv": [
+            3,
+            0,
+            13,
+            16
+          ],
+          "texture": "#t2"
+        },
+        "west": {
+          "uv": [
+            3,
+            0,
+            13,
+            16
+          ],
+          "texture": "#t2"
+        }
+      }
+    }
+  ]
+}

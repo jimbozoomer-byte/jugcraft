@@ -1,6 +1,6 @@
 # Jugcraft technology tree
 
-How every implemented material, machine and part works and connects. **Implemented** means it is in the mod and compiles in CI; nothing here has been play-tested yet. Planned work is marked **planned** and links to its branch document.
+Start with [JUGANISM](features/juganism.md). The [First builds guide](features/first-builds.md) lists the supplies for your first circuit. The reference tables also describe machines that remain in older saves. See [retired recipes](plans/juganism.md#retiring-machine-recipes) before planning a new line.
 
 ## Branches
 
@@ -21,7 +21,7 @@ The mechanical branch changes the **shape or mix** of materials (crush, melt, al
 flowchart LR
     Ore[Ores and rocks] -->|pickaxe| Raw[Raw ore]
     Ore -->|Crusher x2| Raw
-    Raw -->|furnace / blast furnace / Electric Furnace| Ingot[Ingots]
+    Raw -->|furnace / blast furnace / Energized Smelter| Ingot[Ingots]
     Ingot -->|Alloy Smelter| Alloy[Bronze, brass, invar, solder]
     Ingot -->|Metal Press| Plate[Plates]
     Alloy -->|Metal Press| Plate
@@ -30,7 +30,10 @@ flowchart LR
     Quartz[Vanilla quartz] -->|Arc Furnace| Silicon
     Silicon & Wire & Alloy -->|Circuit Assembler| Circuit[Circuits]
     Coal[Coal / water / sun] -->|Generators| Power[JE power]
-    Power -->|Copper Cable / Battery Box| Machines[All machines]
+    Power -->|Universal Cable / Energy Cube| Machines[All machines]
+    Osmium[Osmium and redstone] -->|Metallurgic Infuser| Circuit
+    Carbon[Iron and carbon] -->|Infuse twice and smelt| Steel[Steel]
+    Steel -->|Steel Casing| Chamber[Enrichment Chamber]
     Plate & Gear -->|crafting| Machines
     Plate -->|crafting| Fluid[Pipes, tanks, pump]
     Water[Water / lava source or tank] -->|Electric Pump| Fluid
@@ -40,18 +43,20 @@ flowchart LR
 
 ## Progression, step by step
 
-1. **Mine and smelt** tin, zinc, lead and copper with a stone pickaxe and a vanilla furnace. Make **bronze** by hand: 3 copper + 1 tin, crafted into bronze blend, then smelted. **Thallite**, the Earth school's green metal, is mined and smelted the same way; it is richest in Lush Caves and the Glowcap Grotto and makes no alloy ([thallite.md](features/thallite.md)).
-2. **Craft a Machine Casing** (bronze + zinc), **Copper Cable** (copper + tin) and a **Coal Generator**. This is the first power.
-3. **Early machines:**
-   - **Electric Furnace:** twice the vanilla furnace's speed.
-   - **Crusher:** doubles ore.
-   - **Battery Box:** stores power; needs lead.
+1. **Find osmium** in new Overworld terrain. Smelt it alongside copper and iron. Build a Heat Generator and Metallurgic Infuser and place them together.
+2. **Make a basic circuit.** Infuse one osmium ingot with two redstone dust. Use copper instead and one dust to make infused alloy. Use two of these alloys with one basic circuit to craft an advanced circuit.
+3. **Make steel and expand.** Infuse iron twice with carbon and smelt the steel dust. Use steel for Basic Universal Cable and a Steel Casing. Build the Enrichment Chamber for better raw ore yield and concentrated feed. The [workshop guide](features/juganism.md) covers the Crusher, Energized Smelter, factories and storage.
+
+### Optional industrial branches
+
+Mine tin, zinc and lead as needed. Combine three copper and one tin and smelt the bronze blend. [Thallite](features/thallite.md) is richest in Lush Caves and the Glowcap Grotto.
+
 4. **Alloy Smelter:** makes bronze without crafting, and unlocks brass, invar and solder.
 5. **Metal Press** (bronze, piston, anvil) → **plates**; 4 plates → **gear**. **Wire Drawer** (brass, shears) → **wires**.
 6. **Arc Furnace multiblock** (nickel casings) → **silicon** from quartz, plus aluminum, lithium carbonate and rare-earth oxide.
 7. **Circuit Assembler** (built from tin plates and a bronze gear): silicon + copper wire + solder → **basic circuit**; 2 basic circuits + silver wire + an invar plate → **advanced circuit**.
 8. **Better power:**
-   - **Steam Generator:** an upgraded coal generator that also burns bitumen.
+   - **Steam Generator:** an upgrade from the Heat Generator that also burns bitumen.
    - **Solar Panel:** needs silicon.
    - **Wind Turbine** (9 blocks tall with a 7-block rotor, aluminum plates): free power that grows with height.
    - **Geothermal Generator** (2×2×2, needs a basic circuit): runs on lava. An electric pump on lava feeds it through pipes.
@@ -63,13 +68,13 @@ All machines hold their own internal battery and accept power from cables or dir
 
 | Machine | Branch | Does | Power | Built from |
 | --- | --- | --- | --- | --- |
-| Coal Generator | Power | Burns coal, charcoal (¾ as long), coal blocks or coke → 32 JE/t | produces | bronze, cable, furnace, casing |
-| Steam Generator | Power | Boils water with coal or bitumen → 64 JE/t | produces | coal generator, bronze, bucket, cable, casing |
+| Coal Generator | Power | Burns coal, charcoal (¾ as long), coal blocks or coke → 32 JE/t | produces | Existing machines only |
+| Steam Generator | Power | Boils water with coal or bitumen → 64 JE/t | produces | Heat Generator, bronze, bucket, cable, casing |
 | Solar Panel | Power | Daylight under open sky → 8 JE/t (4 in rain) | produces | glass, silicon, bronze, cable |
 | Advanced Solar Panel (pedestal + 3×3 array) | Power | A white pedestal carrying nine blocks of cells: 64 JE/t in full sun (half in rain), 400,000 JE buffer, 512 JE/t out of the pedestal | produces | 3 solar panels, aluminum plates, processor, aluminum cable, titanium |
 | Battery Box | Power | Stores 400,000 JE; outputs from its front | stores | lead, cable, redstone block, casing |
-| Electric Furnace | Mechanical | Any vanilla smelting recipe, 100 ticks | 10 JE/t | bronze, redstone, cable, furnace, casing |
-| Crusher | Mechanical | Ore → 2 raw; minerals, sulfur, oil sand, cobble → gravel → sand | 16 JE/t | flint, cable, casing, bronze, redstone |
+| Electric Furnace | Mechanical | Any vanilla smelting recipe, 100 ticks | 10 JE/t | Existing machines only |
+| Crusher | Mechanical | Ore → 2 raw; minerals, sulfur, oil sand, cobble → gravel → sand | 16 JE/t | Existing machines only |
 | Alloy Smelter (3 wide, 2 deep, 6 tall) | Mechanical | Two ingredients (any order) → bronze, brass, invar, solder. Power **only** through its copper socket | 20 JE/t | bronze, cable, 2 furnaces, casing, redstone |
 | Metal Press | Mechanical | Ingot → plate (1:1) | 16 JE/t | bronze, piston, cable, casing, anvil |
 | Wire Drawer | Mechanical | Ingot → 3 wires | 12 JE/t | brass, shears, cable, casing, redstone |

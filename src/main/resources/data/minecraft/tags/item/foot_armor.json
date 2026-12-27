@@ -27,6 +27,7 @@
     "jugcraft:banana_boots",
     "jugcraft:scarab_boots",
     "jugcraft:free_runners",
+    "jugcraft:free_runners_armored",
     "jugcraft:hazmat_boots",
     "jugcraft:pyromaniacs_shoes",
     "jugcraft:pyromancers_boots",
@@ -43,6 +44,10 @@
     "jugcraft:jugtania_elementium_boots",
     "jugcraft:jugtania_manasteel_boots",
     "jugcraft:jugtania_manaweave_boots",
-    "jugcraft:jugtania_terrasteel_boots"
+    "jugcraft:jugtania_terrasteel_boots",
+    "jugcraft:lapis_lazuli_boots",
+    "jugcraft:osmium_boots",
+    "jugcraft:refined_glowstone_boots",
+    "jugcraft:refined_obsidian_boots"
   ]
 }

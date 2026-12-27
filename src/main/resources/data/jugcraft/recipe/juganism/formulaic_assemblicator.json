@@ -1,0 +1,26 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "minecraft:chest",
+    "C": "#c:circuits/basic",
+    "P": "minecraft:crafter",
+    "S": "#c:ingots/steel",
+    "X": "jugcraft:steel_casing"
+  },
+  "pattern": [
+    "SPS",
+    "CXC",
+    "S#S"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:formulaic_assemblicator"
+  }
+}

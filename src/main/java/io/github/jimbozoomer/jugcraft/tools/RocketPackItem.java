@@ -63,7 +63,8 @@ public class RocketPackItem extends Item implements Chargeable, Jetpack {
 		ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
 		if (player.isAlive() && !player.isSpectator() && wornJetpack(chest) && ((Jetpack) chest.getItem()).payThrust(chest)) {
 			player.resetFallDistance();
-            if(chest.getItem() instanceof Chargeable){
+            if(chest.getItem() instanceof Chargeable
+                    && !(chest.getItem() instanceof io.github.jimbozoomer.jugcraft.juganism.WorkshopGear.HydrogenJet)){
                 boolean low=Chargeable.energy(chest)<Chargeable.capacity(chest)/10;
                 if(low&&EquipmentSettings.number(chest,"fuel_warning",0)==0)player.sendOverlayMessage(Component.literal("Jetpack battery below 10%."));
                 EquipmentSettings.setNumber(chest,"fuel_warning",low?1:0);

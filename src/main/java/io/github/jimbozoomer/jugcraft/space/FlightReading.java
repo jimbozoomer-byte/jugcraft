@@ -42,7 +42,10 @@ public record FlightReading(Port port,boolean breathable,BlockPos exit) implemen
     static void left(ServerPlayer p,ServerLevel w,BlockPos pos) {
         if (!Spaceflight.vacuum(w)) return;
         var saved=Exits.of(w);
-        if (!pos.equals(saved.points.put(p.getStringUUID(),pos.immutable()))) saved.setDirty();
+        if (!pos.equals(saved.points.put(p.getStringUUID(),pos.immutable()))) {
+            saved.setDirty();
+            HarborPassage.offer(p,w,pos);
+        }
     }
     public static BlockPos last(ServerPlayer p) {
         return Exits.of(p.level()).points.get(p.getStringUUID());

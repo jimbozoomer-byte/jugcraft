@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "D": "minecraft:light_blue_dye",
+    "G": "minecraft:glowstone_dust",
+    "H": "jugcraft:hdpe_sheet",
+    "P": "minecraft:glass_pane"
+  },
+  "pattern": [
+    "PHP",
+    "HDH",
+    "GHG"
+  ],
+  "result": {
+    "count": 2,
+    "id": "jugcraft:light_blue_glow_panel"
+  }
+}

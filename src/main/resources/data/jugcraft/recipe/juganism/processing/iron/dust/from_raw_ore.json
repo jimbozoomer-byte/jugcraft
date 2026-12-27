@@ -1,0 +1,16 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:enriching",
+  "ingredient": "minecraft:raw_iron",
+  "result": {
+    "count": 4,
+    "id": "jugcraft:iron_dust"
+  },
+  "time": 200,
+  "input_count": 3
+}

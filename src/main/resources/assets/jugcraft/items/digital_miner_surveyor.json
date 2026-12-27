@@ -1,0 +1,347 @@
+{
+  "hand_animation_on_swap": false,
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": [
+          "gui",
+          "ground",
+          "fixed",
+          "head"
+        ],
+        "model": {
+          "type": "minecraft:range_dispatch",
+          "property": "minecraft:custom_model_data",
+          "index": 0,
+          "entries": [
+            {
+              "threshold": 10,
+              "model": {
+                "type": "minecraft:model",
+                "model": "jugcraft:item/companion/icon_reset"
+              }
+            },
+            {
+              "threshold": 20,
+              "model": {
+                "type": "minecraft:model",
+                "model": "jugcraft:item/companion/icon_running_0"
+              }
+            },
+            {
+              "threshold": 21,
+              "model": {
+                "type": "minecraft:model",
+                "model": "jugcraft:item/companion/icon_running_1"
+              }
+            },
+            {
+              "threshold": 22,
+              "model": {
+                "type": "minecraft:model",
+                "model": "jugcraft:item/companion/icon_running_2"
+              }
+            },
+            {
+              "threshold": 23,
+              "model": {
+                "type": "minecraft:model",
+                "model": "jugcraft:item/companion/icon_running_3"
+              }
+            },
+            {
+              "threshold": 24,
+              "model": {
+                "type": "minecraft:model",
+                "model": "jugcraft:item/companion/icon_running_4"
+              }
+            },
+            {
+              "threshold": 25,
+              "model": {
+                "type": "minecraft:model",
+                "model": "jugcraft:item/companion/icon_running_5"
+              }
+            },
+            {
+              "threshold": 26,
+              "model": {
+                "type": "minecraft:model",
+                "model": "jugcraft:item/companion/icon_running_6"
+              }
+            },
+            {
+              "threshold": 27,
+              "model": {
+                "type": "minecraft:model",
+                "model": "jugcraft:item/companion/icon_running_7"
+              }
+            },
+            {
+              "threshold": 28,
+              "model": {
+                "type": "minecraft:model",
+                "model": "jugcraft:item/companion/icon_running_8"
+              }
+            },
+            {
+              "threshold": 29,
+              "model": {
+                "type": "minecraft:model",
+                "model": "jugcraft:item/companion/icon_running_9"
+              }
+            },
+            {
+              "threshold": 30,
+              "model": {
+                "type": "minecraft:model",
+                "model": "jugcraft:item/companion/icon_paused_0"
+              }
+            },
+            {
+              "threshold": 31,
+              "model": {
+                "type": "minecraft:model",
+                "model": "jugcraft:item/companion/icon_paused_1"
+              }
+            },
+            {
+              "threshold": 32,
+              "model": {
+                "type": "minecraft:model",
+                "model": "jugcraft:item/companion/icon_paused_2"
+              }
+            },
+            {
+              "threshold": 33,
+              "model": {
+                "type": "minecraft:model",
+                "model": "jugcraft:item/companion/icon_paused_3"
+              }
+            },
+            {
+              "threshold": 34,
+              "model": {
+                "type": "minecraft:model",
+                "model": "jugcraft:item/companion/icon_paused_4"
+              }
+            },
+            {
+              "threshold": 35,
+              "model": {
+                "type": "minecraft:model",
+                "model": "jugcraft:item/companion/icon_paused_5"
+              }
+            },
+            {
+              "threshold": 36,
+              "model": {
+                "type": "minecraft:model",
+                "model": "jugcraft:item/companion/icon_paused_6"
+              }
+            },
+            {
+              "threshold": 37,
+              "model": {
+                "type": "minecraft:model",
+                "model": "jugcraft:item/companion/icon_paused_7"
+              }
+            },
+            {
+              "threshold": 38,
+              "model": {
+                "type": "minecraft:model",
+                "model": "jugcraft:item/companion/icon_paused_8"
+              }
+            },
+            {
+              "threshold": 39,
+              "model": {
+                "type": "minecraft:model",
+                "model": "jugcraft:item/companion/icon_paused_9"
+              }
+            },
+            {
+              "threshold": 40,
+              "model": {
+                "type": "minecraft:model",
+                "model": "jugcraft:item/companion/icon_done"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/digital_miner_surveyor"
+          }
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:range_dispatch",
+      "property": "minecraft:custom_model_data",
+      "index": 0,
+      "entries": [
+        {
+          "threshold": 10,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/companion/reset"
+          }
+        },
+        {
+          "threshold": 20,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/companion/running_0"
+          }
+        },
+        {
+          "threshold": 21,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/companion/running_1"
+          }
+        },
+        {
+          "threshold": 22,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/companion/running_2"
+          }
+        },
+        {
+          "threshold": 23,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/companion/running_3"
+          }
+        },
+        {
+          "threshold": 24,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/companion/running_4"
+          }
+        },
+        {
+          "threshold": 25,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/companion/running_5"
+          }
+        },
+        {
+          "threshold": 26,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/companion/running_6"
+          }
+        },
+        {
+          "threshold": 27,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/companion/running_7"
+          }
+        },
+        {
+          "threshold": 28,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/companion/running_8"
+          }
+        },
+        {
+          "threshold": 29,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/companion/running_9"
+          }
+        },
+        {
+          "threshold": 30,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/companion/paused_0"
+          }
+        },
+        {
+          "threshold": 31,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/companion/paused_1"
+          }
+        },
+        {
+          "threshold": 32,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/companion/paused_2"
+          }
+        },
+        {
+          "threshold": 33,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/companion/paused_3"
+          }
+        },
+        {
+          "threshold": 34,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/companion/paused_4"
+          }
+        },
+        {
+          "threshold": 35,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/companion/paused_5"
+          }
+        },
+        {
+          "threshold": 36,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/companion/paused_6"
+          }
+        },
+        {
+          "threshold": 37,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/companion/paused_7"
+          }
+        },
+        {
+          "threshold": 38,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/companion/paused_8"
+          }
+        },
+        {
+          "threshold": 39,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/companion/paused_9"
+          }
+        },
+        {
+          "threshold": 40,
+          "model": {
+            "type": "minecraft:model",
+            "model": "jugcraft:item/companion/done"
+          }
+        }
+      ],
+      "fallback": {
+        "type": "minecraft:model",
+        "model": "jugcraft:item/companion/off"
+      }
+    }
+  }
+}

@@ -13,24 +13,21 @@ public final class StarterGuidanceClientGameTests implements FabricClientGameTes
         try (var world = c.worldBuilder().create()) {
             world.getConnection().waitForChunksRender();
             c.getInput().pressKey(EncyclopediaClient.key());
-            c.waitForScreen(EncyclopediaScreen.class);
+            c.waitForScreen(GuideAtlas.class);
             int requested = c.computeOnClient(mc -> EncyclopediaClient.sequence());
             c.waitFor(mc -> EncyclopediaClient.navigator().applied() >= requested
                 && EncyclopediaClient.navigator().pages().stream().anyMatch(p -> p.id().equals("jimta_guides")));
-            // Looking at a nearby block opens Inspect when the response arrives. Navigate
-            // through the real Contents button after that response, not before it races in.
-            c.clickScreenButton("ui.jugcraft.contents");
+            c.runOnClient(mc -> ((GuideAtlas)mc.gui.screen()).open("start", ""));
             c.waitTicks(2);
             c.takeScreenshot("encyclopedia_unified_home");
-            c.runOnClient(mc -> ((EncyclopediaScreen)mc.gui.screen()).pressChapter("technology"));
-            c.waitForScreen(EncyclopediaRoutesScreen.class);
+            c.runOnClient(mc -> ((GuideAtlas)mc.gui.screen()).open("read/technology_start", "topic0"));
             c.waitTicks(3); c.takeScreenshot("encyclopedia_technology_start");
-            c.clickScreenButton("ui.jugcraft.book.read");
+            c.runOnClient(mc -> ((GuideAtlas)mc.gui.screen()).activate("topic0"));
             c.waitForScreen(EncyclopediaScreen.class);
             c.waitFor(mc -> ((EncyclopediaScreen)mc.gui.screen()).page().equals("technology_start"));
             c.waitTicks(3); c.takeScreenshot("encyclopedia_first_machine_lesson");
             c.runOnClient(mc -> ((EncyclopediaScreen)mc.gui.screen()).showSectionContaining(
-                net.minecraft.network.chat.Component.literal("1. Prepare bronze and the casing")));
+                net.minecraft.network.chat.Component.literal("2. Place two machines together")));
             c.waitTicks(3); c.takeScreenshot("encyclopedia_starter_recipe");
             c.runOnClient(mc -> {
                 var screen = (EncyclopediaScreen)mc.gui.screen();
@@ -39,21 +36,21 @@ public final class StarterGuidanceClientGameTests implements FabricClientGameTes
                     .map(net.minecraft.client.gui.components.AbstractContainerWidget.class::cast)
                     .filter(area -> area.children().stream().anyMatch(child ->
                         child instanceof net.minecraft.client.gui.components.AbstractWidget widget
-                            && widget.getMessage().getString().contains("bronze blend")))
+                            && widget.getMessage().getString().contains("generator/heat")))
                     .findFirst().orElseThrow(() -> new AssertionError("Starter recipe is not in the scrolling lesson"));
                 var row = body.children().stream()
                     .filter(net.minecraft.client.gui.components.AbstractWidget.class::isInstance)
                     .map(net.minecraft.client.gui.components.AbstractWidget.class::cast)
-                    .filter(widget -> widget.getMessage().getString().contains("bronze blend"))
+                    .filter(widget -> widget.getMessage().getString().contains("generator/heat"))
                     .findFirst().orElseThrow();
                 body.setScrollAmount(body.scrollAmount() + row.getY() - body.getY());
             });
             c.waitTicks(3); c.takeScreenshot("encyclopedia_starter_recipe_grids");
             c.runOnClient(mc -> ((EncyclopediaScreen)mc.gui.screen()).showContents());
-            c.waitTicks(2); c.runOnClient(mc -> ((EncyclopediaScreen)mc.gui.screen()).pressChapter("magic"));
-            c.waitForScreen(EncyclopediaRoutesScreen.class);
+            c.waitForScreen(GuideAtlas.class);
+            c.runOnClient(mc -> ((GuideAtlas)mc.gui.screen()).open("read/magic_start", "topic0"));
             c.waitTicks(3); c.takeScreenshot("encyclopedia_magic_start");
-            c.clickScreenButton("ui.jugcraft.book.read");
+            c.runOnClient(mc -> ((GuideAtlas)mc.gui.screen()).activate("topic0"));
             c.waitForScreen(EncyclopediaScreen.class);
             c.waitFor(mc -> ((EncyclopediaScreen)mc.gui.screen()).page().equals("magic_start"));
             c.waitTicks(3); c.takeScreenshot("encyclopedia_magic_lesson");
@@ -70,8 +67,8 @@ public final class StarterGuidanceClientGameTests implements FabricClientGameTes
                 c.waitForScreen(ShopScreen.class); c.waitTicks(3);
                 c.takeScreenshot("mentor_shop_" + shop);
                 c.clickScreenButton("screen.jugcraft.shop.mentor");
-                c.waitForScreen(EncyclopediaScreen.class);
-                c.waitFor(mc -> ((EncyclopediaScreen)mc.gui.screen()).page().equals(TownMentors.shopLesson(shop)));
+                c.waitForScreen(GuideAtlas.class);
+                c.waitFor(mc -> ((GuideAtlas)mc.gui.screen()).currentTree().equals("read/" + TownMentors.shopLesson(shop)));
                 c.waitTicks(3); c.takeScreenshot("mentor_lesson_" + shop);
                 c.setScreen(() -> null);
             }

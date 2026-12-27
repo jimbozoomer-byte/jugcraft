@@ -119,6 +119,7 @@ import io.github.jimbozoomer.jugcraft.concordance.garden.HabitatGaugeBlockEntity
 import io.github.jimbozoomer.jugcraft.compat.jade.ConcordanceDataProvider;
 import io.github.jimbozoomer.jugcraft.client.EncyclopediaClient;
 import io.github.jimbozoomer.jugcraft.client.EncyclopediaScreen;
+import io.github.jimbozoomer.jugcraft.client.GuideAtlas;
 import io.github.jimbozoomer.jugcraft.guide.encyclopedia.EncyclopediaPayload;
 import java.lang.reflect.Field;
 import net.minecraft.client.gui.Hud;
@@ -4750,10 +4751,15 @@ public class ConcordanceGardenPactClientGameTests implements FabricClientGameTes
 		context.getInput().lookAt(sunpetal);
 		context.waitTicks(5);
 		context.getInput().pressKey(EncyclopediaClient.key());
-		context.waitForScreen(EncyclopediaScreen.class);
+            context.waitForScreen(GuideAtlas.class);
 		int asked = context.computeOnClient(client -> EncyclopediaClient.sequence());
 		context.waitFor(client -> EncyclopediaClient.navigator().applied() >= asked, WAIT);
-		context.waitTicks(15);
+        context.waitTicks(15);
+        context.runOnClient(client -> {
+            var atlas = (GuideAtlas)client.gui.screen();
+            check("read/inspect".equals(atlas.currentTree()) && atlas.activate("topic0"), "No inspection node for the target");
+        });
+        context.waitForScreen(EncyclopediaScreen.class);
 		String page = context.computeOnClient(client -> ((EncyclopediaScreen) client.gui.screen()).page());
 		List<String> rows = context.computeOnClient(client -> {
 			EncyclopediaPayload.Page current = EncyclopediaClient.navigator().current();
@@ -4767,7 +4773,9 @@ public class ConcordanceGardenPactClientGameTests implements FabricClientGameTes
 		check("inspect".equals(page) && sheltered && rows.stream().anyMatch(row -> row.startsWith("Sheltered by Amdusias")),
 				"The Inspect page says the canopy's line: " + rows);
 		shot(context, "jugcraft_garden_amdusias_inspect_page");
-		context.getInput().pressKey(InputConstants.KEY_ESCAPE);
+        context.getInput().pressKey(InputConstants.KEY_ESCAPE);
+        context.waitForScreen(GuideAtlas.class);
+        context.getInput().pressKey(InputConstants.KEY_ESCAPE);
 		context.waitForScreen(null);
 	}
 

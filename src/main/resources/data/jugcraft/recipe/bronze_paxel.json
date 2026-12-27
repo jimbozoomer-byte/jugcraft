@@ -2,18 +2,28 @@
   "fabric:load_conditions": [
     {
       "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
       "feature": "tin"
     }
   ],
-  "type": "minecraft:crafting_shapeless",
+  "type": "jugcraft:tool_assembly",
   "category": "equipment",
-  "ingredients": [
-    "jugcraft:bronze_pickaxe",
-    "jugcraft:bronze_axe",
-    "jugcraft:bronze_shovel"
+  "key": {
+    "A": "jugcraft:bronze_axe",
+    "P": "jugcraft:bronze_pickaxe",
+    "R": "minecraft:stick",
+    "S": "jugcraft:bronze_shovel"
+  },
+  "pattern": [
+    "APS",
+    " R ",
+    " R "
   ],
   "result": {
-    "id": "jugcraft:bronze_paxel",
-    "count": 1
+    "count": 1,
+    "id": "jugcraft:bronze_paxel"
   }
 }

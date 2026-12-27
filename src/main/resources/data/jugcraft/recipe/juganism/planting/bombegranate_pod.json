@@ -1,0 +1,21 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "concordance"
+    }
+  ],
+  "type": "jugcraft:juganism_planting",
+  "ingredient": "jugcraft:nouveau_bombegranate_pod",
+  "result": {
+    "id": "jugcraft:nouveau_bombegranate_pod",
+    "count": 3
+  },
+  "time": 200,
+  "infusion": "nutrient_solution_gas",
+  "units": 200
+}

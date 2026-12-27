@@ -1,0 +1,39 @@
+{
+  "parent": "jugcraft:block/quantum_digital_time_overclocker_active",
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        35,
+        0,
+        0
+      ],
+      "translation": [
+        -5,
+        -1.6,
+        0
+      ],
+      "scale": [
+        0.2,
+        0.2,
+        0.2
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        35,
+        0,
+        0
+      ],
+      "translation": [
+        -5,
+        -1.6,
+        0
+      ],
+      "scale": [
+        0.2,
+        0.2,
+        0.2
+      ]
+    }
+  }
+}

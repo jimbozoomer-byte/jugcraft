@@ -1,0 +1,15 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:enriching",
+  "ingredient": "minecraft:polished_tuff_wall",
+  "result": {
+    "count": 1,
+    "id": "minecraft:tuff_brick_wall"
+  },
+  "time": 200
+}

@@ -10,13 +10,16 @@ public final class FlightRescue {
     static void register() {
         HarborPassage.register();
         CommandRegistrationCallback.EVENT.register((dispatcher, registries, selection) ->
-            dispatcher.register(Commands.literal("jugcraft").then(Commands.literal("mayday")
-                .executes(ctx -> evacuate(ctx.getSource().getPlayerOrException()) ? 1 : 0))));
+            dispatcher.register(Commands.literal("jugcraft")
+                .then(Commands.literal("mayday")
+                    .executes(ctx -> evacuate(ctx.getSource().getPlayerOrException()) ? 1 : 0))
+                .then(Commands.literal("passage")
+                    .executes(ctx -> HarborPassage.fromExit(ctx.getSource().getPlayerOrException()) ? 1 : 0))));
     }
 
     static boolean evacuate(ServerPlayer p) {
         if (!Spaceflight.vacuum(p.level()) || !p.isAlive() || p.isPassenger()) {
-            p.sendSystemMessage(Component.literal("Mayday is for stranded travelers outside their ship in orbit, on the Moon, on Mars or in the asteroid belt."));
+            p.sendSystemMessage(Component.literal("Mayday is for stranded travelers outside their ship in orbit, on the Moon, on Mars, on Venus or in the asteroid belt."));
             return false;
         }
         var destination = TeleportTransition.createDefault(p, TeleportTransition.PLACE_PORTAL_TICKET);

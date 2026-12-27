@@ -1,0 +1,15 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:enriching",
+  "ingredient": "minecraft:lilac",
+  "result": {
+    "count": 4,
+    "id": "minecraft:magenta_dye"
+  },
+  "time": 200
+}

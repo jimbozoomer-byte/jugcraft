@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "jugcraft:block/juganism/additions/plastic/transparent_slab"
+    },
+    "type=double": {
+      "model": "jugcraft:block/juganism/additions/plastic/transparent"
+    },
+    "type=top": {
+      "model": "jugcraft:block/juganism/additions/plastic/transparent_slab_top"
+    }
+  }
+}

@@ -31,6 +31,7 @@ RUNTIME_SHOPS = json.loads((RES / 'data/jugcraft/town/shops.json').read_text(enc
 REMOVED_OFFERS = [['minecraft:white_wool', 32, 1], ['minecraft:oak_log', 64, 1], ['minecraft:spruce_log', 64, 1],
                   ['minecraft:birch_log', 64, 1], ['minecraft:cobblestone', 64, 1]]
 FREE_FLUIDS = {'minecraft:water'}
+FEEDS = json.loads((RES / 'jugcraft/juganism_conversions.json').read_text(encoding='utf-8'))
 
 
 def essence(item):
@@ -68,8 +69,12 @@ def expand(ref, seen=frozenset()):
     return set().union(*(expand(v, seen | {ref[1:]}) for v in TAGS[ref[1:]]))
 
 
+def input_stack(entry):
+    return expand(entry), entry.get('count', 1) if isinstance(entry, dict) else 1
+
+
 def parse(path):
-    """(consumed [(options, count)], consumed fluids, outputs [(item, count, chance)]) with every chanced output listed."""
+    """Return paid item slots, required fluids and all (item, count, chance) outputs."""
     r = json.loads(path.read_text(encoding='utf-8'))
     kind, consumed, outputs = r.get('type', ''), [], []
     if isinstance(r.get('pattern'), list) and 'key' in r:
@@ -79,21 +84,60 @@ def parse(path):
         consumed = [(expand(r[k]), 1) for k in ('template', 'base', 'addition') if k in r]
     else:
         for entry in (r.get('items') if isinstance(r.get('items'), list) else None) or r.get('ingredients') or []:
-            consumed.append((expand(entry), entry.get('count', 1) if isinstance(entry, dict) and 'ingredient' in entry else 1))
+            consumed.append(input_stack(entry))
         if 'ingredient' in r:
-            consumed.append((expand(r['ingredient']), r.get('input_count', 1)))
+            options, count = input_stack(r['ingredient'])
+            consumed.append((options, r.get('input_count', count)))
+        # WorkshopEntity spends the combiner and press feeds, but keeps the stamping die.
+        if 'extra_input' in r and kind != 'jugcraft:juganism_stamping':
+            consumed.append(input_stack(r['extra_input']))
+        if 'third_input' in r:
+            consumed.append(input_stack(r['third_input']))
     fluids = [f.get('fluid') for f in r.get('fluids') or [] if isinstance(f, dict) and not f.get('retained')]
-    made = r.get('results') if isinstance(r.get('results'), list) else []
-    made = [m if isinstance(m, dict) and 'result' not in m else (m or {}).get('result', m) for m in made]
-    chances = r.get('result_chances') or []
-    for i, out in enumerate(made + ([r['result']] if isinstance(r.get('result'), (str, dict)) else [])):
-        item = out if isinstance(out, str) else out.get('id') or out.get('item')
+    if 'infusion' in r:
+        feed, units = r['infusion'], r['units']
+        if feed in ('water_vapor', 'oxygen', 'hydrogen_chloride'):
+            # The vaporizer, separator and brine line supply these from water + power alone.
+            fluids.append('minecraft:water')
+        elif feed in ('nutrient_solution_gas', 'antimatter', 'uu_matter_gas'):
+            # The planter and non-osmium compressor require a real network feed.
+            fluids.append('jugcraft:' + feed)
+        else:
+            # A buffer saves unused units across batches. Each alternative pays only its
+            # exact share, e.g. 10 carbon costs 1 coal or 1/8 of an enriched carbon.
+            counts = {item: Fraction(units, per_item) for item, per_item in FEEDS[feed]}
+            consumed.append((set(counts), counts))
+
+    def result(entry, chance=1):
+        if isinstance(entry, dict):
+            chance = entry.get('chance', chance)
+            entry = entry.get('result', entry)
+        item = entry if isinstance(entry, str) else entry.get('id') or entry.get('item')
         if item:
-            outputs.append((item, 1 if isinstance(out, str) else out.get('count', 1), chances[i] if i < len(chances) else 1))
+            outputs.append((item, 1 if isinstance(entry, str) else entry.get('count', 1), chance))
+
+    chances = r.get('result_chances') or []
+    for i, out in enumerate(r.get('results') or []):
+        result(out, chances[i] if i < len(chances) else 1)
+    if isinstance(r.get('result'), (str, dict)):
+        result(r['result'], r.get('chance', 1))
     for extra in r.get('byproducts') or []:
-        out = extra.get('result', extra)
-        outputs.append((out.get('id') or out.get('item'), out.get('count', 1), extra.get('chance', 1)))
+        result(extra)
+    if 'secondary' in r:
+        result(r['secondary'])
     return consumed, fluids, outputs
+
+
+def batch_cost(consumed, price):
+    """Cheapest complete batch, or None when a required slot cannot be bought."""
+    spent = Fraction()
+    for options, count in consumed:
+        costs = [unit * (count[o] if isinstance(count, dict) else count)
+                 for o in options if (unit := price(o)) is not None]
+        if not costs:
+            return None
+        spent += min(costs)
+    return spent
 
 
 RECIPES = {path.relative_to(RES / 'data').with_suffix('').as_posix(): parse(path)
@@ -108,10 +152,9 @@ def formable_conversions():
     for name, (consumed, fluids, outputs) in RECIPES.items():
         if not consumed or not outputs or any(f not in FREE_FLUIDS for f in fluids):
             continue
-        slots = [[essence(o) for o in options if o in FORMABLE] for options, _ in consumed]
-        if any(not prices for prices in slots):
+        spent = batch_cost(consumed, lambda item: essence(item) if item in FORMABLE else None)
+        if spent is None:
             continue
-        spent = sum(min(prices) * n for prices, (_, n) in zip(slots, consumed))
         returned = sum(essence(item) * n for item, n, chance in outputs if chance > 0)
         yield name, spent, returned
 
@@ -148,9 +191,69 @@ RECORDED_MINTING.update({
 })
 
 
+# The November ledger stays intact. Both old flower conversions now return exactly one essence per batch.
+FLOWER_RETURNS = {
+    'jugcraft/recipe/newest/twigworks/azalea_flowers_from_flowering_azalea': (32, 1),
+    'jugcraft/recipe/newest/twigworks/azalea_flowers_from_flowering_azalea_leaves': (1, 1),
+}
+
+# December 25 measurements, separate from the November decision. Powered yields were left in place.
+# Pin each named route to both numbers so a new recipe, an extra byproduct or a cheaper input still fails.
+OBSERVED_INDUSTRIAL = {
+    'compat/ae2/sand_to_silicon': (1, 128),
+    'crushing/cobblestone_to_gravel': (1, 4),
+    'enriching/conversion/mud/to_clay': (5, 64),
+    'enriching/conversion/sand_to_gravel': (1, 4),
+    'injecting/dirt_to_mud': (1, 5),
+    **{f'injecting/coral/{kind}_coral_{shape}': amounts
+       for kind in ('brain', 'bubble', 'fire', 'horn', 'tube')
+       for shape, amounts in [('block', (4, 64)), ('fan', (1, 16))]},
+    'sawing/fences': (1, 12),
+    **{f'sawing/log/{wood}': (32, 49) for wood in (
+        'acacia', 'birch', 'cherry', 'crimson', 'dark_oak', 'jungle', 'mangrove', 'oak', 'spruce', 'warped')},
+    'sawing/planks': (8, 25),
+    'sawing/slabs': (4, 13),
+    'sawing/stairs': (12, 37),
+    'sawing/torch': (36, 132),
+}
+
 def collector_fuel_price(current, upgraded):
     """AlchemicalWorkshopBlockEntity.upgradeFuel: max(1, form(next) - dissolve(current)), forming rounds up."""
     return max(1, math.ceil(essence(upgraded)) - math.floor(essence(current)))
+
+
+class RecipeParsingTests(unittest.TestCase):
+    def test_all_consumed_slots_and_retained_dies(self):
+        rows = 'jugcraft/recipe/juganism/'
+        self.assertEqual([({'minecraft:glass_pane'}, 3), ({'jugcraft:silver_ingot'}, 3), ({'jugcraft:hdpe_sheet'}, 3)],
+                         RECIPES[rows + 'pressing/reflector'][0])
+        self.assertEqual([({'minecraft:black_dye'}, 1), ({'minecraft:white_dye'}, 2)],
+                         RECIPES[rows + 'combining/dye/black_to_light_gray'][0])
+        self.assertEqual([({'minecraft:iron_ingot'}, 1)], RECIPES[rows + 'stamping/iron_plate'][0])
+        self.assertEqual([({'jugcraft:steel_plate'}, 3)], RECIPES['jugcraft/recipe/rocket_assembly/rocket_casing'][0])
+
+    def test_infusion_uses_the_cheapest_available_feed_per_unit(self):
+        consumed, _, _ = RECIPES['jugcraft/recipe/juganism/processing/iron/enriched']
+        prices = {'minecraft:iron_ingot': 10}
+        self.assertIsNone(batch_cost(consumed, prices.get))
+        prices['minecraft:coal'] = 5
+        self.assertEqual(15, batch_cost(consumed, prices.get))
+        prices['jugcraft:enriched_carbon'] = 9
+        self.assertEqual(10 + Fraction(9, 8), batch_cost(consumed, prices.get))
+
+    def test_planting_requires_nutrients_and_can_return_the_seed(self):
+        _, fluids, outputs = RECIPES['jugcraft/recipe/juganism/planting/cabbage']
+        self.assertEqual(['jugcraft:nutrient_solution_gas'], fluids)
+        self.assertEqual([('jugcraft:cabbage', 4, 1), ('jugcraft:cabbage_seeds', 1, 0.95)], outputs)
+        self.assertEqual(['minecraft:water'], RECIPES['jugcraft/recipe/juganism/injecting/dirt_to_mud'][1])
+
+    def test_machine_outputs_include_every_possible_secondary(self):
+        rows = 'jugcraft/recipe/juganism/'
+        self.assertEqual(([({'minecraft:torch'}, 4)], [], [('minecraft:stick', 1, 1), ('minecraft:coal', 1, 1)]),
+                         RECIPES[rows + 'sawing/torch'])
+        self.assertEqual([('minecraft:oak_planks', 6, 1), ('jugcraft:sawdust', 1, 0.25)],
+                         RECIPES[rows + 'sawing/log/oak'][2])
+        self.assertEqual([('jugcraft:scrap', 1, 0.17)], RECIPES[rows + 'recycler/from_dirt'][2])
 
 
 class TownShopEssenceTests(unittest.TestCase):
@@ -163,7 +266,8 @@ class TownShopEssenceTests(unittest.TestCase):
         # Ordinary farm, mob and mine output still sells (the 1 gold = 1 Jug anchor is unchanged).
         bought = {o['item']: (o['count'], o['price']) for o in RUNTIME_SHOPS['general']['buys']}
         self.assertEqual(bought['minecraft:gold_ingot'], (4, 4))
-        self.assertEqual(len(bought), 28)
+        self.assertNotIn("minecraft:string", bought)  # The Crusher still accepts wool.
+        self.assertEqual(len(bought), 27)
 
     def test_the_audited_formable_offers_are_reported(self):
         """Negative case: restoring any pre-audit offer fails the generator's loop check."""
@@ -209,10 +313,9 @@ class TownShopEssenceTests(unittest.TestCase):
             for name, (consumed, fluids, outputs) in RECIPES.items():
                 if not consumed or any(f not in FREE_FLUIDS for f in fluids):
                     continue
-                slots = [[cost[o] for o in options if o in cost] for options, _ in consumed]
-                if any(not prices for prices in slots):
+                spent = batch_cost(consumed, cost.get)
+                if spent is None:
                     continue
-                spent = sum(min(prices) * n for prices, (_, n) in zip(slots, consumed))
                 for item, n, chance in outputs:
                     if chance >= 1 and (item not in cost or spent / n < cost[item]):
                         cost[item] = spent / n
@@ -236,12 +339,25 @@ class TownShopEssenceTests(unittest.TestCase):
 
 class TransmutationOutputConversionTests(unittest.TestCase):
     def test_recorded_minting_conversions_keep_their_audited_numbers(self):
-        found = {name: (spent, returned) for name, spent, returned in formable_conversions() if returned > spent}
-        self.assertEqual(sorted(RECORDED_MINTING), sorted(found),
-                         'A new conversion mints essence from formable supplies (or a recorded one changed): '
-                         + str({k: (str(v[0]), str(v[1])) for k, v in found.items() if k not in RECORDED_MINTING}))
-        for name, numbers in RECORDED_MINTING.items():
+        batches = {name: (spent, returned) for name, spent, returned in formable_conversions()}
+        expected = RECORDED_MINTING.copy()
+        for name, amounts in FLOWER_RETURNS.items():
+            self.assertEqual((amounts[0], 96), expected.pop(name))
+            self.assertEqual(amounts, batches[name])
+        for name, amounts in OBSERVED_INDUSTRIAL.items():
+            key = 'jugcraft/recipe/juganism/' + name
+            self.assertNotIn(key, expected)
+            expected[key] = amounts
+        found = {name: pair for name, pair in batches.items() if pair[1] > pair[0]}
+        self.assertSetEqual(set(expected), set(found))
+        for name, numbers in expected.items():
             self.assertEqual(numbers, found[name], name)
+
+    def test_crushed_wool_keeps_its_use_without_the_general_store_buyback(self):
+        wool = json.loads((RES / 'data/jugcraft/recipe/juganism/crushing/wool_to_string.json').read_bytes())
+        self.assertEqual(('#minecraft:wool', 'minecraft:string', 4),
+                         (wool['ingredient'], wool['result']['id'], wool['result']['count']))
+        self.assertFalse(any(o['item'] == 'minecraft:string' for o in RUNTIME_SHOPS['general']['buys']))
 
     def test_pulverizer_shares_only_the_existing_cobble_rate(self):
         # A change to ingredients, quantities or byproducts needs a fresh review.
@@ -255,7 +371,7 @@ class TransmutationOutputConversionTests(unittest.TestCase):
         # A conserving conversion is scanned too and passes: dyed wool washes back to white wool, 48 for 48.
         self.assertEqual((48, 48), found['jugcraft/recipe/jimtafacts_industry/extract_red_wool'])
 
-    def test_only_the_three_reviewed_tree_byproducts_sell_to_the_town(self):
+    def test_saleable_byproducts_match_the_tree_growers_and_two_recovery_jobs(self):
         bought = {o['item'] for info in RUNTIME_SHOPS.values() for o in info['buys']}
         found = {}
         for name, (consumed, fluids, outputs) in RECIPES.items():
@@ -266,8 +382,19 @@ class TransmutationOutputConversionTests(unittest.TestCase):
                 if sellable:
                     found[name] = sellable
         fruit = {'dark_oak': 'minecraft:apple', 'oak': 'minecraft:apple', 'jungle': 'minecraft:cocoa_beans'}
-        self.assertEqual({f'jugcraft/recipe/tree_growing/{tree}_sapling': [(item, 1, Fraction(1, 10))]
-                          for tree, item in fruit.items()}, found)
+        expected = {f'jugcraft/recipe/tree_growing/{tree}_sapling': [(item, 1, Fraction(1, 10))]
+                    for tree, item in fruit.items()}
+        # Recovery recipes remain unchanged. Pin their feed, time, output and store rates.
+        for source, count, item, batch in [('item_frame', 1, 'minecraft:leather', 16), ('torch', 4, 'minecraft:coal', 32)]:
+            name = 'jugcraft/recipe/juganism/sawing/' + source
+            expected[name] = [(item, 1, Fraction(1))]
+            recipe = json.loads((RES / 'data' / (name + '.json')).read_bytes())
+            self.assertEqual(('minecraft:' + source, count, 200),
+                             (recipe['ingredient'], recipe.get('input_count', 1), recipe['time']))
+            self.assertEqual([('general', batch, 1)],
+                             [(shop, o['count'], o['price']) for shop, info in RUNTIME_SHOPS.items()
+                              for o in info['buys'] if o['item'] == item])
+        self.assertEqual(expected, found)
         for tree in fruit:
             name = f'jugcraft/recipe/tree_growing/{tree}_sapling'
             recipe = json.loads((RES / 'data' / (name + '.json')).read_text(encoding='utf-8'))
@@ -303,7 +430,7 @@ class CollectorFuelUpgradeTests(unittest.TestCase):
             if not any(options & fuels for options, _ in consumed):
                 continue
             audited += 1
-            spent = sum(min(essence(o) for o in options) * n for options, n in consumed)
+            spent = batch_cost(consumed, essence)
             returned = sum(essence(item) * n for item, n, _ in outputs)
             self.assertLessEqual(returned, spent, name)
             self.assertFalse({item for item, _, _ in outputs} & ({'minecraft:coal'} | FORMABLE), name)

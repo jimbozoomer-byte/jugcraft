@@ -1,0 +1,31 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "fluorite"
+    }
+  ],
+  "category": "misc",
+  "type": "jugcraft:empty_parts",
+  "pattern": [
+    "UAU",
+    "LXR",
+    "ANA"
+  ],
+  "key": {
+    "A": "jugcraft:atomic_alloy",
+    "L": "jugcraft:chemical_crystallizer",
+    "N": "jugcraft:ore_refinery_casing",
+    "R": "jugcraft:purification_chamber",
+    "U": "#c:circuits/ultimate",
+    "X": "jugcraft:chemical_injection_chamber"
+  },
+  "result": {
+    "id": "jugcraft:ore_refinery_module_injection",
+    "count": 1
+  }
+}

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/handheld",
   "textures": {
-    "layer0": "jugcraft:item/bronze_sword"
+    "layer0": "jugcraft:item/juganism/bronze/sword"
   }
 }

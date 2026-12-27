@@ -31,6 +31,7 @@ import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -146,20 +147,32 @@ public class ConcordanceHexGameTests {
 		helper.assertTrue(WardSigilItem.apply(player, sigil) && sigil.getCount() == 1 && Sympathy.warded(player, WardCategory.MOVING)
 				&& !Sympathy.warded(player, WardCategory.CURSING), "The sigil wards against moving only, and is spent");
 		helper.assertTrue(!WardSigilItem.apply(player, new ItemStack(Sympathy.WARD_SIGIL)), "A blank sigil wards against nothing");
-		ServerPlayer pusher = hexer(helper);
+		ServerPlayer other = hexer(helper);
 		ServerPlayer bystander = hexer(helper);
 		EffectSpec push = EffectSpec.of(EffectKind.MOVEMENT, Intent.HELPFUL, 10, 0);
-		helper.assertTrue(ConcordanceEffects.apply(pushContext(helper, pusher), push, player) == ConcordanceEffects.Result.IMMUNE,
-				"Another's push stops at the moving ward");
-		helper.assertTrue(ConcordanceEffects.apply(pushContext(helper, pusher), push, bystander) == ConcordanceEffects.Result.APPLIED,
-				"while the same push moves someone unwarded");
-		helper.assertTrue(ConcordanceEffects.apply(pushContext(helper, player), push, player) == ConcordanceEffects.Result.APPLIED,
-				"and the warded player's own push still moves them");
+		// The PvE rule rejects another player's movement before a ward is consulted, even for helpful spells.
+		for (ServerPlayer target : List.of(player, bystander)) {
+			var before = target.getDeltaMovement();
+			helper.assertTrue(ConcordanceEffects.apply(pushContext(helper, other), push, target) == ConcordanceEffects.Result.FRIENDLY
+					&& target.getDeltaMovement().equals(before), "Players cannot push one another, with or without a ward");
+		}
+
+		// Use an unowned creature so the effect reaches the moving ward.
+		Mob pusher = helper.spawnWithNoFreeWill(EntityTypes.ZOMBIE, new BlockPos(4, 2, 4));
+		var wardedMotion = player.getDeltaMovement();
+		var unwardedMotion = bystander.getDeltaMovement();
+		helper.assertTrue(ConcordanceEffects.apply(pushContext(helper, pusher), push, player) == ConcordanceEffects.Result.IMMUNE
+				&& player.getDeltaMovement().equals(wardedMotion), "The moving ward stops a creature's push");
+		helper.assertTrue(ConcordanceEffects.apply(pushContext(helper, pusher), push, bystander) == ConcordanceEffects.Result.APPLIED
+				&& !bystander.getDeltaMovement().equals(unwardedMotion), "The same creature moves someone unwarded");
+		helper.assertTrue(ConcordanceEffects.apply(pushContext(helper, player), push, player) == ConcordanceEffects.Result.APPLIED
+				&& !player.getDeltaMovement().equals(wardedMotion), "The warded player's own push still moves them");
 		helper.succeed();
 	}
 
-	private static ConcordanceEffects.Context pushContext(GameTestHelper helper, ServerPlayer actor) {
-		Cause cause = Cause.of(actor.getUUID(), Cause.Origin.ITEM, "jugcraft:test", ConcordanceEffects.nextSerial());
+	private static ConcordanceEffects.Context pushContext(GameTestHelper helper, LivingEntity actor) {
+		Cause.Origin origin = actor instanceof ServerPlayer ? Cause.Origin.ITEM : Cause.Origin.CREATURE;
+		Cause cause = Cause.of(actor.getUUID(), origin, "jugcraft:test", ConcordanceEffects.nextSerial());
 		return new ConcordanceEffects.Context(helper.getLevel(), cause, actor, new Ledger(new Ledger.Limits(1, EffectKind.MOVEMENT.work, 0)), "push",
 				actor.position().add(1.0, 0.0, 0.0));
 	}

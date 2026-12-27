@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/ultimate_energy_cube",
+      "x": 0,
+      "y": 0
+    },
+    "facing=east": {
+      "model": "jugcraft:block/ultimate_energy_cube",
+      "x": 0,
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jugcraft:block/ultimate_energy_cube",
+      "x": 0,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jugcraft:block/ultimate_energy_cube",
+      "x": 0,
+      "y": 270
+    },
+    "facing=up": {
+      "model": "jugcraft:block/ultimate_energy_cube",
+      "x": 270,
+      "y": 0
+    },
+    "facing=down": {
+      "model": "jugcraft:block/ultimate_energy_cube",
+      "x": 90,
+      "y": 0
+    }
+  }
+}

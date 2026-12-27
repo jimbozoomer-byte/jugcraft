@@ -1,0 +1,27 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "category": "misc",
+  "type": "jugcraft:empty_parts",
+  "pattern": [
+    "UTU",
+    "AEA",
+    "MNM"
+  ],
+  "key": {
+    "A": "jugcraft:atomic_alloy",
+    "E": "jugcraft:ultimate_energy_cube",
+    "M": "jugcraft:enrichment_chamber",
+    "N": "jugcraft:ore_refinery_casing",
+    "T": "jugcraft:teleportation_core",
+    "U": "#c:circuits/ultimate"
+  },
+  "result": {
+    "id": "jugcraft:ore_refinery_controller",
+    "count": 1
+  }
+}

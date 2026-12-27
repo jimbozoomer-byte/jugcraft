@@ -195,6 +195,8 @@ public final class StructureReach {
 				side = longest(machine.footprint(machine.formed(machine.defaultBlockState())).offsets());
 			} else if (block instanceof MachineBlock machine) {
 				side = longest(machine.footprint(machine.defaultBlockState()).offsets());
+			} else if (block instanceof StructureGhost.Source source) {
+				side = source.placementSpan();
 			}
 		}
 		return side > 1 ? side : 0;

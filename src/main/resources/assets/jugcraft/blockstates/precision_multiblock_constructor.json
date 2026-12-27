@@ -1,0 +1,37 @@
+{
+  "variants": {
+    "facing=north,lit=false,half=lower": {
+      "model": "jugcraft:block/precision_multiblock_constructor"
+    },
+    "facing=north,lit=true,half=lower": {
+      "model": "jugcraft:block/precision_multiblock_constructor_active"
+    },
+    "facing=south,lit=false,half=lower": {
+      "model": "jugcraft:block/precision_multiblock_constructor",
+      "y": 180
+    },
+    "facing=south,lit=true,half=lower": {
+      "model": "jugcraft:block/precision_multiblock_constructor_active",
+      "y": 180
+    },
+    "facing=east,lit=false,half=lower": {
+      "model": "jugcraft:block/precision_multiblock_constructor",
+      "y": 90
+    },
+    "facing=east,lit=true,half=lower": {
+      "model": "jugcraft:block/precision_multiblock_constructor_active",
+      "y": 90
+    },
+    "facing=west,lit=false,half=lower": {
+      "model": "jugcraft:block/precision_multiblock_constructor",
+      "y": 270
+    },
+    "facing=west,lit=true,half=lower": {
+      "model": "jugcraft:block/precision_multiblock_constructor_active",
+      "y": 270
+    },
+    "half=upper": {
+      "model": "minecraft:block/air"
+    }
+  }
+}

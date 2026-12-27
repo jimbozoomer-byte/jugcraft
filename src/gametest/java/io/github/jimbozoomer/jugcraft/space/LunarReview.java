@@ -124,9 +124,13 @@ public final class LunarReview implements FabricClientGameTest {
                 .anyMatch(tag->tag.getStringOr("type","").endsWith("bell_moth") && tag.getStringOr("owner","").equals(p.getStringUUID())),
                 "Adopted moth survived in pet journal");
             check(LunarChoir.Visits.of(w).knows(p,site.center()),"Court memory survived");
-            check(LunarGameTests.residents(w,site).size()==4,"Four surviving guild merchants");
+            var crew=Set.copyOf(LunarGameTests.residents(w,site));
+            for(var post:Lunaryan.posts(Kind.BELL))
+                check(crew.stream().filter(npc->npc.role()==post.role()).count()==1,"One returning "+post.role());
+            check(crew.size()==Lunaryan.posts(Kind.BELL).size()+1
+                    && crew.stream().anyMatch(npc->npc.role()==Lunaryan.Role.SHOREHAND),"One returning shorehand");
             Lunaryan.staff(w,site);
-            check(LunarGameTests.residents(w,site).size()==4,"Reopen did not duplicate staff");
+            check(Set.copyOf(LunarGameTests.residents(w,site)).equals(crew),"Reopen did not move or duplicate staff");
             return true;
         });
         ctx.waitFor(mc->checkSave.isDone(),400);

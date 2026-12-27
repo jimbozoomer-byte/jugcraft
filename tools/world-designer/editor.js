@@ -84,6 +84,19 @@
     $('moon-mode').value=!rule?'inherit':rule.enabled?'on':'off';
     $('moon-spacing').value=String(rule?.spacing??2);
     $('moon-spacing-label').hidden=$('moon-preview').hidden=!rule?.enabled;
+    for(const [flag,letter,id,name,addition] of [
+      ['relief','B','bell','Bellmarket','Pleiadian relief ship'],
+      ['choir','G','gate','Closed Gate','Inverted Choir']
+    ]){
+      const on=rule?.[flag]!==false, mark=on?letter+'+':letter, label=on?name+' with '+addition:name;
+      $('moon-'+flag).checked=on;
+      $('moon-'+id+'-mark').textContent=mark;
+      $('moon-'+id+'-name').textContent=label;
+      for(const cell of $('moon-grid').querySelectorAll('[data-guild="'+letter+'"]')){
+        cell.textContent=mark;
+        cell.title=label;
+      }
+    }
     $('moon-note').textContent=!rule?'No Moon override will be exported.':rule.enabled?
       'One candidate per '+(rule.spacing*96)+' block square. The outline marks the origin sector. North is up. The seed and local terrain determine actual entrances. Use a new world with district support.':
       'This pack disables districts in new terrain. Use a new world with district support.';
@@ -95,11 +108,15 @@
     cell.title=guild;
     $('moon-grid').append(cell);
   }
-  $('moon-mode').onchange=$('moon-spacing').onchange=()=>{
+  $('moon-mode').onchange=$('moon-spacing').onchange=$('moon-choir').onchange=$('moon-relief').onchange=()=>{
     remember();
     const mode=$('moon-mode').value;
     if(mode==='inherit')delete design.lunarDistricts;
-    else design.lunarDistricts={schema:1,enabled:mode==='on',spacing:Number($('moon-spacing').value)};
+    else {
+      design.lunarDistricts={schema:1,enabled:mode==='on',spacing:Number($('moon-spacing').value)};
+      if(mode==='on'&&!$('moon-choir').checked)design.lunarDistricts.choir=false;
+      if(mode==='on'&&!$('moon-relief').checked)design.lunarDistricts.relief=false;
+    }
     syncMoon();validation();
   };
   function syncClimate(){
@@ -195,7 +212,7 @@
   document.addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||$('guide').open)return;if(e.code==='Space'){space=true;e.preventDefault();}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();if(e.shiftKey)restore(future,history);else restore(history,future);}if(e.key==='Escape'){stroke=null;space=false;chooseTool('pan');}});document.addEventListener('keyup',e=>{if(e.code==='Space')space=false;});window.addEventListener('blur',()=>{space=false;endStroke();});
   function download(name,data,type){const url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);}
   const fileName=()=>design.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'jugcraft-world';
-  $('save').onclick=()=>{download(fileName()+'.jugcraft.json',JSON.stringify(design,null,2),'application/json');dirty=false;notify('Design saved. Keep this file to edit it later.');};
+  $('save').onclick=()=>{download(fileName()+'.jugcraft.json',JSON.stringify(M.exportDesign(design),null,2),'application/json');dirty=false;notify('Design saved. Keep this file to edit it later.');};
   $('export').onclick=()=>{const errors=validation();if(errors.length){notify(errors[0]);return;}try{download(fileName()+'.zip',M.zip(M.packFiles(design,catalog)),'application/zip');notify('World pack exported. Add it when creating a new world.');}catch(e){notify(e.message);}};
   let importKind='design';function pick(kind){importKind=kind;$('file').value='';$('file').click();}$('open').onclick=()=>pick('design');$('catalog').onclick=()=>pick('catalog');$('file').onchange=async()=>{const file=$('file').files[0];if(!file)return;try{if(file.size>8*1024*1024)throw new Error('Choose a JSON file smaller than 8 MB.');const value=JSON.parse(await file.text());if(importKind==='catalog')loadCatalog(value);else{const errors=M.validateShape(value);if(errors.length)throw new Error(errors[0]);remember();design=M.copy(value);$('name').value=design.name;zoom=1;pan={x:0,y:0};refresh();notify('Design opened.');}}catch(e){notify('Could not open file: '+e.message);}};
   $('climate-enabled').onchange=()=>{remember();const on=$('climate-enabled').checked;if(!design.climate)design.climate=M.createClimate();design.climate.enabled=on;climatePending={};climateChanged();if(on&&view!=='climate')notify('Climate bands on. Choose Climate above the map to see the belts.');};

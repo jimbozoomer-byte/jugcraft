@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ACA",
+    "IPI",
+    "ACA"
+  ],
+  "key": {
+    "A": "jugcraft:infused_alloy",
+    "C": "#c:circuits/advanced",
+    "I": "#c:ingots/osmium",
+    "P": "jugcraft:basic_painting_factory"
+  },
+  "result": {
+    "id": "jugcraft:advanced_painting_factory",
+    "count": 1
+  }
+}

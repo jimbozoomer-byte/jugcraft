@@ -1,0 +1,17 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:metallurgic_infusing",
+  "ingredient": "jugcraft:iron_dust",
+  "result": {
+    "count": 1,
+    "id": "jugcraft:enriched_iron"
+  },
+  "time": 200,
+  "infusion": "carbon",
+  "units": 10
+}

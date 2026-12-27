@@ -1,0 +1,55 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#sides",
+    "down": "jugcraft:block/juganism/formulaic_assemblicator/bottom",
+    "up": "jugcraft:block/juganism/formulaic_assemblicator/top",
+    "north": "#front",
+    "east": "jugcraft:block/juganism/formulaic_assemblicator/left",
+    "south": "jugcraft:block/juganism/formulaic_assemblicator/back",
+    "west": "jugcraft:block/juganism/formulaic_assemblicator/right",
+    "sides": "jugcraft:block/juganism/formulaic_assemblicator/right",
+    "front": "jugcraft:block/juganism/formulaic_assemblicator/front"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#down",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#up",
+          "cullface": "up",
+          "rotation": 180
+        },
+        "north": {
+          "texture": "#north",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#south",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#west",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#east",
+          "cullface": "east"
+        }
+      }
+    }
+  ]
+}

@@ -48,6 +48,9 @@ public final class MoonTown {
         GuildDecor.register();
         Bellmarket.register();
         GateKeeper.register();
+        InvertedChoir.register();
+        Relief.register();
+        Convoy.register();
         CheeseFair.register();
         MoonSupper.register();
         MarketOrders.register();
@@ -95,6 +98,7 @@ public final class MoonTown {
         }
         if(best==null){say(p,"far");return;}
         say(p,"bearing",k.title(),best.getX(),best.getZ(),Math.round(Math.sqrt(best.distSqr(here))));
+        if(k==Kind.BELL && grid.relief())ReliefJobs.say(p,"bearing",best.getX()+32,best.getZ()+16);
     }
     private static final class Chart extends Item {
         private final Kind kind;
@@ -147,6 +151,8 @@ public final class MoonTown {
         if(!up && !LunarChoir.Visits.of(w).knows(p,origin)){say(p,"locked");return;}
         if(!LunarArchive.arrive(p,up ? top : bottom,up,180)){say(p,"blocked");return;}
         say(p,up ? "back" : "arrive_"+k.id);
+        if(!up && k==Kind.GATE && of(w).choir())
+            p.sendSystemMessage(Component.translatable("bell_below.jugcraft.path"));
     }
     private static boolean archive(ServerPlayer p,BlockPos top){
         var w=p.level();var at=top.north(2);

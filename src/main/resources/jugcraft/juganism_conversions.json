@@ -1,0 +1,158 @@
+{
+  "bio": [
+    [
+      "jugcraft:bio_fuel",
+      5
+    ],
+    [
+      "jugcraft:bio_fuel_block",
+      45
+    ]
+  ],
+  "carbon": [
+    [
+      "minecraft:coal",
+      10
+    ],
+    [
+      "jugcraft:charcoal_dust",
+      20
+    ],
+    [
+      "minecraft:charcoal",
+      20
+    ],
+    [
+      "jugcraft:charcoal_block",
+      180
+    ],
+    [
+      "jugcraft:coal_dust",
+      10
+    ],
+    [
+      "minecraft:coal_block",
+      90
+    ],
+    [
+      "jugcraft:enriched_carbon",
+      80
+    ]
+  ],
+  "diamond": [
+    [
+      "jugcraft:diamond_dust",
+      10
+    ],
+    [
+      "jugcraft:enriched_diamond",
+      80
+    ]
+  ],
+  "oxygen": [
+    [
+      "minecraft:flint",
+      10
+    ]
+  ],
+  "fungi": [
+    [
+      "minecraft:red_mushroom",
+      10
+    ],
+    [
+      "minecraft:brown_mushroom",
+      10
+    ],
+    [
+      "minecraft:warped_fungus",
+      10
+    ],
+    [
+      "minecraft:crimson_fungus",
+      10
+    ]
+  ],
+  "gold": [
+    [
+      "jugcraft:gold_dust",
+      10
+    ],
+    [
+      "jugcraft:enriched_gold",
+      80
+    ]
+  ],
+  "osmium": [
+    [
+      "jugcraft:osmium_ingot",
+      200
+    ],
+    [
+      "jugcraft:osmium_block",
+      1800
+    ]
+  ],
+  "redstone": [
+    [
+      "minecraft:redstone",
+      10
+    ],
+    [
+      "minecraft:redstone_block",
+      90
+    ],
+    [
+      "jugcraft:enriched_redstone",
+      80
+    ]
+  ],
+  "refined_obsidian": [
+    [
+      "jugcraft:refined_obsidian_dust",
+      10
+    ],
+    [
+      "jugcraft:enriched_refined_obsidian",
+      80
+    ]
+  ],
+  "hydrogen_chloride": [
+    [
+      "jugcraft:salt",
+      2
+    ]
+  ],
+  "sulfuric_acid": [
+    [
+      "jugcraft:sulfur_dust",
+      2
+    ]
+  ],
+  "tin": [
+    [
+      "jugcraft:tin_dust",
+      10
+    ],
+    [
+      "jugcraft:enriched_tin",
+      80
+    ]
+  ],
+  "energy": [
+    [
+      "minecraft:redstone",
+      10000
+    ],
+    [
+      "minecraft:redstone_block",
+      90000
+    ]
+  ],
+  "uu_matter_gas": [
+    [
+      "jugcraft:uu_matter",
+      500
+    ]
+  ]
+}

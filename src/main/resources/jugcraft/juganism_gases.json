@@ -1,0 +1,1201 @@
+[
+  {
+    "id": "hydrogen_chloride",
+    "fluids": [
+      [
+        "jugcraft:hydrogen",
+        1
+      ],
+      [
+        "jugcraft:chlorine",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:hydrogen_chloride",
+        1
+      ]
+    ]
+  },
+  {
+    "id": "sulfur_trioxide",
+    "fluids": [
+      [
+        "jugcraft:oxygen",
+        1
+      ],
+      [
+        "jugcraft:sulfur_dioxide",
+        2
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:sulfur_trioxide",
+        2
+      ]
+    ]
+  },
+  {
+    "id": "sulfuric_acid",
+    "fluids": [
+      [
+        "jugcraft:sulfur_trioxide",
+        1
+      ],
+      [
+        "jugcraft:water_vapor",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:sulfuric_acid_vapor",
+        1
+      ]
+    ]
+  },
+  {
+    "id": "uranium_hexafluoride",
+    "feature": "uranium",
+    "fluids": [
+      [
+        "jugcraft:hydrofluoric_acid",
+        1
+      ],
+      [
+        "jugcraft:uranium_oxide",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:uranium_hexafluoride",
+        2
+      ]
+    ]
+  },
+  {
+    "id": "fissile_fuel",
+    "column": "centrifuging",
+    "feature": "uranium",
+    "fluids": [
+      [
+        "jugcraft:uranium_hexafluoride",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:fissile_fuel",
+        1
+      ]
+    ]
+  },
+  {
+    "id": "plutonium",
+    "column": "centrifuging",
+    "feature": "uranium",
+    "fluids": [
+      [
+        "jugcraft:nuclear_waste",
+        10
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:plutonium",
+        1
+      ]
+    ]
+  },
+  {
+    "id": "polonium",
+    "column": "activating",
+    "feature": "uranium",
+    "fluids": [
+      [
+        "jugcraft:nuclear_waste",
+        10
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:polonium",
+        1
+      ]
+    ]
+  },
+  {
+    "id": "tritium",
+    "feature": "lithium",
+    "fluids": [
+      [
+        "jugcraft:lithium_vapor",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:tritium",
+        1
+      ]
+    ],
+    "column": "activating"
+  },
+  {
+    "id": "fusion_fuel",
+    "feature": "lithium",
+    "fluids": [
+      [
+        "jugcraft:deuterium",
+        1
+      ],
+      [
+        "jugcraft:tritium",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:fusion_fuel",
+        2
+      ]
+    ]
+  },
+  {
+    "id": "vaporize_water_vapor",
+    "fluids": [
+      [
+        "minecraft:water",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:water_vapor",
+        1
+      ]
+    ],
+    "mode": "vaporize",
+    "feature": "machines"
+  },
+  {
+    "id": "condense_water_vapor",
+    "fluids": [
+      [
+        "jugcraft:water_vapor",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "minecraft:water",
+        1
+      ]
+    ],
+    "mode": "condense",
+    "feature": "machines"
+  },
+  {
+    "id": "vaporize_sulfuric_acid",
+    "fluids": [
+      [
+        "jugcraft:sulfuric_acid",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:sulfuric_acid_vapor",
+        1
+      ]
+    ],
+    "mode": "vaporize",
+    "feature": "machines"
+  },
+  {
+    "id": "condense_sulfuric_acid",
+    "fluids": [
+      [
+        "jugcraft:sulfuric_acid_vapor",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:sulfuric_acid",
+        1
+      ]
+    ],
+    "mode": "condense",
+    "feature": "machines"
+  },
+  {
+    "id": "vaporize_brine",
+    "fluids": [
+      [
+        "jugcraft:brine",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:brine_vapor",
+        1
+      ]
+    ],
+    "mode": "vaporize",
+    "feature": "salt"
+  },
+  {
+    "id": "condense_brine",
+    "fluids": [
+      [
+        "jugcraft:brine_vapor",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:brine",
+        1
+      ]
+    ],
+    "mode": "condense",
+    "feature": "salt"
+  },
+  {
+    "id": "vaporize_lithium",
+    "fluids": [
+      [
+        "jugcraft:lithium",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:lithium_vapor",
+        1
+      ]
+    ],
+    "mode": "vaporize",
+    "feature": "lithium"
+  },
+  {
+    "id": "condense_lithium",
+    "fluids": [
+      [
+        "jugcraft:lithium_vapor",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:lithium",
+        1
+      ]
+    ],
+    "mode": "condense",
+    "feature": "lithium"
+  },
+  {
+    "id": "vaporize_ethene",
+    "fluids": [
+      [
+        "jugcraft:liquid_ethene",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:ethylene",
+        1
+      ]
+    ],
+    "mode": "vaporize",
+    "feature": "machines"
+  },
+  {
+    "id": "condense_ethene",
+    "fluids": [
+      [
+        "jugcraft:ethylene",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:liquid_ethene",
+        1
+      ]
+    ],
+    "mode": "condense",
+    "feature": "machines"
+  },
+  {
+    "id": "vaporize_deuterium",
+    "fluids": [
+      [
+        "jugcraft:liquid_deuterium",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:deuterium",
+        1
+      ]
+    ],
+    "mode": "vaporize",
+    "feature": "tin"
+  },
+  {
+    "id": "condense_deuterium",
+    "fluids": [
+      [
+        "jugcraft:deuterium",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:liquid_deuterium",
+        1
+      ]
+    ],
+    "mode": "condense",
+    "feature": "tin"
+  },
+  {
+    "id": "vaporize_tritium",
+    "fluids": [
+      [
+        "jugcraft:liquid_tritium",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:tritium",
+        1
+      ]
+    ],
+    "mode": "vaporize",
+    "feature": "lithium"
+  },
+  {
+    "id": "condense_tritium",
+    "fluids": [
+      [
+        "jugcraft:tritium",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:liquid_tritium",
+        1
+      ]
+    ],
+    "mode": "condense",
+    "feature": "lithium"
+  },
+  {
+    "id": "vaporize_fusion_fuel",
+    "fluids": [
+      [
+        "jugcraft:liquid_fusion_fuel",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:fusion_fuel",
+        1
+      ]
+    ],
+    "mode": "vaporize",
+    "feature": "lithium"
+  },
+  {
+    "id": "condense_fusion_fuel",
+    "fluids": [
+      [
+        "jugcraft:fusion_fuel",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:liquid_fusion_fuel",
+        1
+      ]
+    ],
+    "mode": "condense",
+    "feature": "lithium"
+  },
+  {
+    "id": "vaporize_hydrogen",
+    "fluids": [
+      [
+        "jugcraft:liquid_hydrogen",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:hydrogen",
+        1
+      ]
+    ],
+    "mode": "vaporize",
+    "feature": "machines"
+  },
+  {
+    "id": "condense_hydrogen",
+    "fluids": [
+      [
+        "jugcraft:hydrogen",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:liquid_hydrogen",
+        1
+      ]
+    ],
+    "mode": "condense",
+    "feature": "machines"
+  },
+  {
+    "id": "vaporize_oxygen",
+    "fluids": [
+      [
+        "jugcraft:liquid_oxygen",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:oxygen",
+        1
+      ]
+    ],
+    "mode": "vaporize",
+    "feature": "machines"
+  },
+  {
+    "id": "condense_oxygen",
+    "fluids": [
+      [
+        "jugcraft:oxygen",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:liquid_oxygen",
+        1
+      ]
+    ],
+    "mode": "condense",
+    "feature": "machines"
+  },
+  {
+    "id": "vaporize_chlorine",
+    "fluids": [
+      [
+        "jugcraft:liquid_chlorine",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:chlorine",
+        1
+      ]
+    ],
+    "mode": "vaporize",
+    "feature": "salt"
+  },
+  {
+    "id": "condense_chlorine",
+    "fluids": [
+      [
+        "jugcraft:chlorine",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:liquid_chlorine",
+        1
+      ]
+    ],
+    "mode": "condense",
+    "feature": "salt"
+  },
+  {
+    "id": "vaporize_hydrogen_chloride",
+    "fluids": [
+      [
+        "jugcraft:liquid_hydrogen_chloride",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:hydrogen_chloride",
+        1
+      ]
+    ],
+    "mode": "vaporize",
+    "feature": "salt"
+  },
+  {
+    "id": "condense_hydrogen_chloride",
+    "fluids": [
+      [
+        "jugcraft:hydrogen_chloride",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:liquid_hydrogen_chloride",
+        1
+      ]
+    ],
+    "mode": "condense",
+    "feature": "salt"
+  },
+  {
+    "id": "vaporize_sodium",
+    "fluids": [
+      [
+        "jugcraft:liquid_sodium",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:sodium",
+        1
+      ]
+    ],
+    "mode": "vaporize",
+    "feature": "salt"
+  },
+  {
+    "id": "condense_sodium",
+    "fluids": [
+      [
+        "jugcraft:sodium",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:liquid_sodium",
+        1
+      ]
+    ],
+    "mode": "condense",
+    "feature": "salt"
+  },
+  {
+    "id": "vaporize_sulfur_dioxide",
+    "fluids": [
+      [
+        "jugcraft:liquid_sulfur_dioxide",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:sulfur_dioxide",
+        1
+      ]
+    ],
+    "mode": "vaporize",
+    "feature": "sulfur"
+  },
+  {
+    "id": "condense_sulfur_dioxide",
+    "fluids": [
+      [
+        "jugcraft:sulfur_dioxide",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:liquid_sulfur_dioxide",
+        1
+      ]
+    ],
+    "mode": "condense",
+    "feature": "sulfur"
+  },
+  {
+    "id": "vaporize_sulfur_trioxide",
+    "fluids": [
+      [
+        "jugcraft:liquid_sulfur_trioxide",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:sulfur_trioxide",
+        1
+      ]
+    ],
+    "mode": "vaporize",
+    "feature": "machines"
+  },
+  {
+    "id": "condense_sulfur_trioxide",
+    "fluids": [
+      [
+        "jugcraft:sulfur_trioxide",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:liquid_sulfur_trioxide",
+        1
+      ]
+    ],
+    "mode": "condense",
+    "feature": "machines"
+  },
+  {
+    "id": "vaporize_steam",
+    "fluids": [
+      [
+        "jugcraft:liquid_steam",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:steam",
+        1
+      ]
+    ],
+    "mode": "vaporize",
+    "feature": "machines"
+  },
+  {
+    "id": "condense_steam",
+    "fluids": [
+      [
+        "jugcraft:steam",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:liquid_steam",
+        1
+      ]
+    ],
+    "mode": "condense",
+    "feature": "machines"
+  },
+  {
+    "id": "vaporize_superheated_sodium",
+    "fluids": [
+      [
+        "jugcraft:liquid_superheated_sodium",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:superheated_sodium",
+        1
+      ]
+    ],
+    "mode": "vaporize",
+    "feature": "salt"
+  },
+  {
+    "id": "condense_superheated_sodium",
+    "fluids": [
+      [
+        "jugcraft:superheated_sodium",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:liquid_superheated_sodium",
+        1
+      ]
+    ],
+    "mode": "condense",
+    "feature": "salt"
+  },
+  {
+    "id": "vaporize_hydrofluoric_acid",
+    "fluids": [
+      [
+        "jugcraft:liquid_hydrofluoric_acid",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:hydrofluoric_acid",
+        1
+      ]
+    ],
+    "mode": "vaporize",
+    "feature": "fluorite"
+  },
+  {
+    "id": "condense_hydrofluoric_acid",
+    "fluids": [
+      [
+        "jugcraft:hydrofluoric_acid",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:liquid_hydrofluoric_acid",
+        1
+      ]
+    ],
+    "mode": "condense",
+    "feature": "fluorite"
+  },
+  {
+    "id": "vaporize_uranium_oxide",
+    "fluids": [
+      [
+        "jugcraft:liquid_uranium_oxide",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:uranium_oxide",
+        1
+      ]
+    ],
+    "mode": "vaporize",
+    "feature": "uranium"
+  },
+  {
+    "id": "condense_uranium_oxide",
+    "fluids": [
+      [
+        "jugcraft:uranium_oxide",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:liquid_uranium_oxide",
+        1
+      ]
+    ],
+    "mode": "condense",
+    "feature": "uranium"
+  },
+  {
+    "id": "vaporize_uranium_hexafluoride",
+    "fluids": [
+      [
+        "jugcraft:liquid_uranium_hexafluoride",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:uranium_hexafluoride",
+        1
+      ]
+    ],
+    "mode": "vaporize",
+    "feature": "uranium"
+  },
+  {
+    "id": "condense_uranium_hexafluoride",
+    "fluids": [
+      [
+        "jugcraft:uranium_hexafluoride",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:liquid_uranium_hexafluoride",
+        1
+      ]
+    ],
+    "mode": "condense",
+    "feature": "uranium"
+  },
+  {
+    "id": "aqua_yellow_to_lime",
+    "mixer": true,
+    "fluids": [
+      [
+        "jugcraft:pigment_aqua",
+        1
+      ],
+      [
+        "jugcraft:pigment_yellow",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:pigment_lime",
+        2
+      ]
+    ]
+  },
+  {
+    "id": "black_red_to_dark_red",
+    "mixer": true,
+    "fluids": [
+      [
+        "jugcraft:pigment_black",
+        1
+      ],
+      [
+        "jugcraft:pigment_red",
+        4
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:pigment_dark_red",
+        5
+      ]
+    ]
+  },
+  {
+    "id": "black_white_to_gray",
+    "mixer": true,
+    "fluids": [
+      [
+        "jugcraft:pigment_black",
+        1
+      ],
+      [
+        "jugcraft:pigment_white",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:pigment_gray",
+        2
+      ]
+    ]
+  },
+  {
+    "id": "blue_green_to_cyan",
+    "mixer": true,
+    "fluids": [
+      [
+        "jugcraft:pigment_blue",
+        1
+      ],
+      [
+        "jugcraft:pigment_green",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:pigment_cyan",
+        2
+      ]
+    ]
+  },
+  {
+    "id": "blue_red_to_purple",
+    "mixer": true,
+    "fluids": [
+      [
+        "jugcraft:pigment_blue",
+        1
+      ],
+      [
+        "jugcraft:pigment_red",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:pigment_purple",
+        2
+      ]
+    ]
+  },
+  {
+    "id": "blue_white_to_light_blue",
+    "mixer": true,
+    "fluids": [
+      [
+        "jugcraft:pigment_blue",
+        1
+      ],
+      [
+        "jugcraft:pigment_white",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:pigment_light_blue",
+        2
+      ]
+    ]
+  },
+  {
+    "id": "blue_yellow_to_green",
+    "mixer": true,
+    "fluids": [
+      [
+        "jugcraft:pigment_blue",
+        1
+      ],
+      [
+        "jugcraft:pigment_yellow",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:pigment_green",
+        2
+      ]
+    ]
+  },
+  {
+    "id": "cyan_white_to_aqua",
+    "mixer": true,
+    "fluids": [
+      [
+        "jugcraft:pigment_cyan",
+        1
+      ],
+      [
+        "jugcraft:pigment_white",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:pigment_aqua",
+        2
+      ]
+    ]
+  },
+  {
+    "id": "gray_red_to_dark_red",
+    "mixer": true,
+    "fluids": [
+      [
+        "jugcraft:pigment_gray",
+        1
+      ],
+      [
+        "jugcraft:pigment_red",
+        2
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:pigment_dark_red",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "gray_white_to_light_gray",
+    "mixer": true,
+    "fluids": [
+      [
+        "jugcraft:pigment_gray",
+        1
+      ],
+      [
+        "jugcraft:pigment_white",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:pigment_light_gray",
+        2
+      ]
+    ]
+  },
+  {
+    "id": "green_white_to_lime",
+    "mixer": true,
+    "fluids": [
+      [
+        "jugcraft:pigment_green",
+        1
+      ],
+      [
+        "jugcraft:pigment_white",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:pigment_lime",
+        2
+      ]
+    ]
+  },
+  {
+    "id": "light_blue_lime_to_aqua",
+    "mixer": true,
+    "fluids": [
+      [
+        "jugcraft:pigment_light_blue",
+        1
+      ],
+      [
+        "jugcraft:pigment_lime",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:pigment_aqua",
+        2
+      ]
+    ]
+  },
+  {
+    "id": "light_blue_red_to_magenta",
+    "mixer": true,
+    "fluids": [
+      [
+        "jugcraft:pigment_light_blue",
+        1
+      ],
+      [
+        "jugcraft:pigment_red",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:pigment_magenta",
+        2
+      ]
+    ]
+  },
+  {
+    "id": "purple_pink_to_magenta",
+    "mixer": true,
+    "fluids": [
+      [
+        "jugcraft:pigment_purple",
+        1
+      ],
+      [
+        "jugcraft:pigment_pink",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:pigment_magenta",
+        2
+      ]
+    ]
+  },
+  {
+    "id": "red_white_to_pink",
+    "mixer": true,
+    "fluids": [
+      [
+        "jugcraft:pigment_red",
+        1
+      ],
+      [
+        "jugcraft:pigment_white",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:pigment_pink",
+        2
+      ]
+    ]
+  },
+  {
+    "id": "red_yellow_to_orange",
+    "mixer": true,
+    "fluids": [
+      [
+        "jugcraft:pigment_red",
+        1
+      ],
+      [
+        "jugcraft:pigment_yellow",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:pigment_orange",
+        2
+      ]
+    ]
+  },
+  {
+    "id": "vaporize_nutritional_paste",
+    "fluids": [
+      [
+        "jugcraft:nutritional_paste",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:nutritional_paste_vapor",
+        1
+      ]
+    ],
+    "mode": "vaporize",
+    "feature": "machines"
+  },
+  {
+    "id": "condense_nutritional_paste",
+    "fluids": [
+      [
+        "jugcraft:nutritional_paste_vapor",
+        1
+      ]
+    ],
+    "fluid_results": [
+      [
+        "jugcraft:nutritional_paste",
+        1
+      ]
+    ],
+    "mode": "condense",
+    "feature": "machines"
+  }
+]

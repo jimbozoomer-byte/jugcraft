@@ -1,0 +1,22 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "tin"
+    }
+  ],
+  "type": "jugcraft:metallurgic_infusing",
+  "ingredient": "#c:dusts/copper",
+  "result": {
+    "count": 4,
+    "id": "jugcraft:bronze_blend"
+  },
+  "time": 200,
+  "input_count": 3,
+  "infusion": "tin",
+  "units": 10
+}

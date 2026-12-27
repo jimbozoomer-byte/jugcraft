@@ -1,0 +1,26 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:energy_cube",
+  "category": "misc",
+  "pattern": [
+    "H#H",
+    "HRH",
+    "CEC"
+  ],
+  "key": {
+    "#": "jugcraft:teleportation_core",
+    "C": "#c:circuits/ultimate",
+    "E": "jugcraft:ultimate_energy_cube",
+    "H": "jugcraft:hdpe_sheet",
+    "R": "jugcraft:robit"
+  },
+  "result": {
+    "id": "jugcraft:wireless_charging_station",
+    "count": 1
+  }
+}

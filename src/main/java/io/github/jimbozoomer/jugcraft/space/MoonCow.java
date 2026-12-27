@@ -27,7 +27,7 @@ import static io.github.jimbozoomer.jugcraft.space.Milkglass.*;
 
 /** Native six-footed herd animal. Its tin refill clock uses game time so moving
  * between dimensions or saving a farm never grants an extra immediate milking. */
-public final class MoonCow extends Animal {
+public class MoonCow extends Animal {
     public static EntityType<MoonCow> TYPE;
     static final int REFILL=20*90;
     private long readyAt;
@@ -35,7 +35,7 @@ public final class MoonCow extends Animal {
     long waitForMilk(long now){return Math.max(0,readyAt-now);}
     void callToRail(BlockPos center,int side){call.invite(center,side);}
     private static final EntityDataAccessor<Boolean> DARK=SynchedEntityData.defineId(MoonCow.class,EntityDataSerializers.BOOLEAN);
-    private MoonCow(EntityType<? extends MoonCow> type,Level level){
+    MoonCow(EntityType<? extends MoonCow> type,Level level){
         super(type,level);
         setPersistenceRequired();
         if(!level.isClientSide())entityData.set(DARK,random.nextInt(4)==0);

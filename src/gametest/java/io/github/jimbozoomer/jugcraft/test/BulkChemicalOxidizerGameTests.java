@@ -174,7 +174,11 @@ public class BulkChemicalOxidizerGameTests {
 				stack("electric_motor"), plate, plate, stack("basic_circuit"), plate));
 		Optional<RecipeHolder<CraftingRecipe>> built = crafting.getRecipeFor(bill, level);
 		helper.assertTrue(built.isPresent() && built.get().value().assemble(bill).is(IndustrialForms.BULK_CHEMICAL_OXIDIZER.asItem()),
-				"Its bill makes the Bulk Chemical Oxidizer");
+				"The saved Oxidizer still upgrades to the Bulk Chemical Oxidizer");
+		CraftingInput current = CraftingInput.of(3, 3, List.of(tank, stack("juganism_chemical_oxidizer"), tank, plate,
+				stack("electric_motor"), plate, plate, stack("basic_circuit"), plate));
+		helper.assertTrue(crafting.getRecipeFor(current, level).orElseThrow().value().assemble(current)
+				.is(IndustrialForms.BULK_CHEMICAL_OXIDIZER.asItem()), "The new Oxidizer unlocks all bulk jobs");
 		helper.succeed();
 	}
 

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "jugcraft:block/bio_fuel_block"
+    }
+  }
+}

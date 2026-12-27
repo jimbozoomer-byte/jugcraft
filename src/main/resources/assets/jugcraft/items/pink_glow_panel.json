@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "jugcraft:item/pink_glow_panel",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 16760004
+      }
+    ]
+  }
+}

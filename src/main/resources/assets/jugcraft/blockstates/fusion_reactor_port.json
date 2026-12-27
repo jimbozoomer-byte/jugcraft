@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "jugcraft:block/fusion_reactor_port"
+    },
+    "lit=true": {
+      "model": "jugcraft:block/fusion_reactor_port_on"
+    }
+  }
+}

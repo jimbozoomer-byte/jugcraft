@@ -220,6 +220,22 @@ public final class MbsPreview {
 		BlockPlaceContext place = new BlockPlaceContext(player, InteractionHand.MAIN_HAND, held, hit);
 		BlockPos origin = place.getClickedPos();
 		Object key = List.of(held.getItem(), origin, player.getDirection(), hit.getDirection());
+		if (source instanceof io.github.jimbozoomer.jugcraft.juganism.WindTowerBlock
+				|| source instanceof io.github.jimbozoomer.jugcraft.juganism.SolarHeatBlock) {
+			Cached towerGhost = refresh(level, key, () ->
+					new Cached(key, level.getGameTime(), null, source.ghost(place).blocked(), null));
+			pose.pushPose();
+			pose.translate(origin.getX() - camera.x, origin.getY() - camera.y, origin.getZ() - camera.z);
+			var facing = place.getHorizontalDirection().getOpposite();
+			if (source instanceof io.github.jimbozoomer.jugcraft.juganism.SolarHeatBlock)
+				io.github.jimbozoomer.jugcraft.client.juganism.ClientSolarHeatRenderer.preview(
+						pose, collector, facing, tint(towerGhost.blocked));
+			else io.github.jimbozoomer.jugcraft.client.juganism.ClientWindTowerRenderer.preview(
+					pose, collector, facing, tint(towerGhost.blocked));
+			pose.popPose();
+			boxes(collector, pose, camera, towerGhost.blocked);
+			return;
+		}
 		Cached c = refresh(level, key, () -> {
 			StructureGhost ghost = source.ghost(place);
 			if (ghost == null) {

@@ -28,6 +28,12 @@ public final class MarsDustGameTests {
         h.assertTrue(ChartBearing.held(blank,ItemStack.EMPTY,0,0)==null,"No phantom pin");
         var east=ChartBearing.held(blank,cut,gate.getX()-9.5,gate.getZ()+.5);
         h.assertTrue(east.metres()==10 && east.turn(0)==-90 && east.turn(260)==10,"Offhand points to the gate across yaw wrap");
+        var card=mark(Spaceflight.CARD,"wayfarer_pad",c);
+        CustomData.update(DataComponents.CUSTOM_DATA,card,t->t.putString("wayfarer_port",Port.MARS.name()));
+        h.assertTrue(east.equals(ChartBearing.local(Port.MARS,card,cut,gate.getX()-9.5,gate.getZ()+.5))
+                && east.deckY()==null,"A surveyed chart keeps its bearing even beside a marked card");
+        h.assertTrue(ChartBearing.local(Port.MARS,blank,card,0,0).deckY()==c.getY()+1
+                && ChartBearing.local(Port.MOON,cut,card,0,0)==null,"A blank chart yields to a local berth only");
         var north=ChartBearing.held(studio,cut,tower.getX()+.5,tower.getZ()+7.5);
         h.assertTrue(north.metres()==7 && north.turn(-179)==-1,"Main hand mast wins");
         h.assertTrue(ChartBearing.held(town,studio,c.getX()+.5,c.getZ()+.5).metres()==0,"Town is at the plaza");

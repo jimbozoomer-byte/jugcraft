@@ -1,0 +1,23 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "hrh",
+    "hgh",
+    "hgh"
+  ],
+  "key": {
+    "g": "minecraft:glass_pane",
+    "r": "#c:ingots/refined_glowstone",
+    "h": "jugcraft:hdpe_sheet"
+  },
+  "result": {
+    "id": "jugcraft:fiber_optic_glass",
+    "count": 1
+  }
+}

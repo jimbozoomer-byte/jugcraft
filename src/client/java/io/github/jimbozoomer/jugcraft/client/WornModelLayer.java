@@ -5,6 +5,8 @@ import com.google.gson.JsonParser;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import io.github.jimbozoomer.jugcraft.Jugcraft;
+import io.github.jimbozoomer.jugcraft.juganism.MekaEquipment;
+import io.github.jimbozoomer.jugcraft.juganism.MekaEquipment.Upgrade;
 import io.github.jimbozoomer.jugcraft.gear.ExosuitItem;
 import io.github.jimbozoomer.jugcraft.gear.JugcraftExosuit;
 import java.io.Reader;
@@ -96,7 +98,11 @@ public class WornModelLayer<S extends HumanoidRenderState, M extends HumanoidMod
 	}
 
 	/** One worn item's models by body part; {@code exosuit} is the exosuit piece's armor type, null for an armor set's. */
-	private record Worn(Map<Bone, QuadModel> bones, @Nullable ArmorType exosuit) {
+	private record Worn(Map<Bone, QuadModel> bones, @Nullable ArmorType exosuit,
+			Map<Bone, QuadModel> glass, Map<Bone, QuadModel> lights) {
+		private Worn(@Nullable ArmorType type) {
+			this(new EnumMap<>(Bone.class), type, new EnumMap<>(Bone.class), new EnumMap<>(Bone.class));
+		}
 	}
 
 	public WornModelLayer(RenderLayerParent<S, M> parent) {
@@ -129,6 +135,15 @@ public class WornModelLayer<S extends HumanoidRenderState, M extends HumanoidMod
 		}
 		draw(all, pose, collector, light, state, state.headEquipment, ArmorType.HELMET);
 		draw(all, pose, collector, light, state, state.chestEquipment, ArmorType.CHESTPLATE);
+		var chest = state.chestEquipment;
+		if (!chest.isEmpty()) {
+			if (Upgrade.JETPACK.count(chest) > 0)
+				drawModel(all.get(Upgrade.JETPACK.item()), pose, collector, light, state, chest, ArmorType.CHESTPLATE, false);
+			if (Upgrade.GRAVITY.count(chest) > 0)
+				drawModel(all.get(Upgrade.GRAVITY.item()), pose, collector, light, state, chest, ArmorType.CHESTPLATE, false);
+			if (Upgrade.ELYTRA.count(chest) > 0)
+				drawModel(all.get(Upgrade.ELYTRA.item()), pose, collector, light, state, chest, ArmorType.CHESTPLATE, true);
+		}
 		draw(all, pose, collector, light, state, state.legsEquipment, ArmorType.LEGGINGS);
 		draw(all, pose, collector, light, state, state.feetEquipment, ArmorType.BOOTS);
 	}
@@ -136,7 +151,11 @@ public class WornModelLayer<S extends HumanoidRenderState, M extends HumanoidMod
 	/** Draws the worn models of {@code stack}, worn in the {@code slot} slot (the render state holds only stacks equipped there). */
 	private void draw(Map<Item, Worn> all, PoseStack pose, SubmitNodeCollector collector, int light, S state, ItemStack stack,
 			ArmorType slot) {
-		Worn worn = stack.isEmpty() ? null : all.get(stack.getItem());
+		if (!stack.isEmpty()) drawModel(all.get(stack.getItem()), pose, collector, light, state, stack, slot, false);
+	}
+
+	private void drawModel(@Nullable Worn worn, PoseStack pose, SubmitNodeCollector collector, int light,
+			S state, ItemStack stack, ArmorType slot, boolean wings) {
 		if (worn == null) {
 			return;
 		}
@@ -148,10 +167,13 @@ public class WornModelLayer<S extends HumanoidRenderState, M extends HumanoidMod
 			return;
 		}
 		boolean foil = !exosuit && stack.hasFoil();
+		int tint = MekaEquipment.plateTint(stack);
 		// An armless armor stand hides its arms but still poses them; vanilla draws a chestplate's sleeves on them, so armor
 		// sets' pauldrons and vambraces stay too. Elsewhere a hidden body part hides what is worn on it.
 		boolean stand = !exosuit && state instanceof ArmorStandRenderState;
 		for (Map.Entry<Bone, QuadModel> entry : worn.bones().entrySet()) {
+			// Folded wings follow the arms. The extended mesh is baked relative to the torso.
+			if (wings && (entry.getKey() == Bone.BODY) != state.isFallFlying) continue;
 			ModelPart part = entry.getKey().of(getParentModel());
 			if (!part.visible && !stand) {
 				continue;
@@ -165,7 +187,11 @@ public class WornModelLayer<S extends HumanoidRenderState, M extends HumanoidMod
 			if (exosuit) {
 				model.submit(pose, collector, light);
 			} else {
-				model.submitAs(pose, collector, PLATES, light, RenderTypes::armorCutoutNoCull);
+				model.submitAs(pose, collector, PLATES, light, RenderTypes::armorCutoutNoCull, tint);
+				var lights = worn.lights().get(entry.getKey());
+				if (lights != null) lights.submitAs(pose, collector, PLATES, 0xF000F0, RenderTypes::armorCutoutNoCull);
+				var visor = worn.glass().get(entry.getKey());
+				if (visor != null) visor.submitAs(pose, collector, GLINT + 1, light, RenderTypes::entityTranslucentCull, 0x4CFFFFFF);
 				if (foil) {
 					model.submitAs(pose, collector, GLINT, light, RenderTypes::armorCutoutNoCullGlint);
 				}
@@ -186,12 +212,18 @@ public class WornModelLayer<S extends HumanoidRenderState, M extends HumanoidMod
 
 	private static Map<Item, Worn> load(ResourceManager manager) {
 		Map<Item, Worn> out = new HashMap<>();
-		Optional<Resource> resource = manager.getResource(FILE);
+		loadFile(manager, FILE, out, exosuitPieces());
+		loadFile(manager, Jugcraft.id("juganism/worn.json"), out, Map.of());
+		return out;
+	}
+
+	private static void loadFile(ResourceManager manager, Identifier file, Map<Item, Worn> out,
+			Map<String, ExosuitItem> exosuit) {
+		Optional<Resource> resource = manager.getResource(file);
 		if (resource.isEmpty()) {
-			Jugcraft.LOGGER.warn("Missing {}: worn armor shows only its flat layers", FILE);
-			return out;
+			Jugcraft.LOGGER.warn("Missing {}: worn armor shows only its flat layers", file);
+			return;
 		}
-		Map<String, ExosuitItem> exosuit = exosuitPieces();
 		try (Reader reader = resource.get().openAsReader()) {
 			for (Map.Entry<String, JsonElement> entry : JsonParser.parseReader(reader).getAsJsonObject().entrySet()) {
 				String key = entry.getKey();
@@ -201,28 +233,31 @@ public class WornModelLayer<S extends HumanoidRenderState, M extends HumanoidMod
 				}
 				try {
 					String name = key.substring(0, key.length() - bone.suffix.length());
+					boolean glass = name.startsWith("glass/");
+					boolean lights = name.startsWith("lights/");
+					if (glass || lights) name = name.substring(name.indexOf('/') + 1);
 					ExosuitItem piece = exosuit.get(name);
 					Item item = piece != null ? piece : BuiltInRegistries.ITEM.getValue(Jugcraft.id(name));
 					// ITEM gives air for an unknown id, and an empty slot holds air: never draw on nothing.
 					if (item == Items.AIR) {
-						Jugcraft.LOGGER.warn("{}: {} names no item", FILE, key);
+						Jugcraft.LOGGER.warn("{}: {} names no item", file, key);
 						continue;
 					}
 					ArmorType type = piece != null ? piece.type() : null;
-					Worn worn = out.computeIfAbsent(item, i -> new Worn(new EnumMap<>(Bone.class), type));
+					Worn worn = out.computeIfAbsent(item, i -> new Worn(type));
 					if (worn.exosuit() != type) {
-						Jugcraft.LOGGER.warn("{}: {} mixes exosuit parts and armor set parts", FILE, key);
+						Jugcraft.LOGGER.warn("{}: {} mixes exosuit parts and armor set parts", file, key);
 						continue;
 					}
-					worn.bones().put(bone, QuadModel.parse(entry.getValue().getAsJsonArray()));
+					var target = glass ? worn.glass() : lights ? worn.lights() : worn.bones();
+					target.put(bone, QuadModel.parse(entry.getValue().getAsJsonArray()));
 				} catch (Exception e) {
-					Jugcraft.LOGGER.warn("{}: could not read {}", FILE, key, e);
+					Jugcraft.LOGGER.warn("{}: could not read {}", file, key, e);
 				}
 			}
 		} catch (Exception e) {
-			Jugcraft.LOGGER.warn("Could not read {}", FILE, e);
+			Jugcraft.LOGGER.warn("Could not read {}", file, e);
 		}
-		return out;
 	}
 
 	/** The exosuit pieces by the names their parts have in worn_models.json, "{livery}_{piece}" ("vanguard_helmet"). */

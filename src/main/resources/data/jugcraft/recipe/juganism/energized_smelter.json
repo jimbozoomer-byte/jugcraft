@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "minecraft:redstone",
+    "C": "#c:circuits/basic",
+    "G": "minecraft:glass",
+    "X": "jugcraft:steel_casing"
+  },
+  "pattern": [
+    "ACA",
+    "GXG",
+    "ACA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:energized_smelter"
+  }
+}

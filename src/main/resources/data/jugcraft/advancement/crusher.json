@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "jugcraft:crusher"
+      "id": "jugcraft:juganism_crusher"
     },
     "title": {
       "translate": "advancements.jugcraft.crusher.title"
@@ -20,7 +20,7 @@
         "items": [
           {
             "items": [
-              "jugcraft:crusher"
+              "jugcraft:juganism_crusher"
             ]
           }
         ]
@@ -32,5 +32,5 @@
       "has_item"
     ]
   ],
-  "parent": "jugcraft:coal_generator"
+  "parent": "jugcraft:steel"
 }

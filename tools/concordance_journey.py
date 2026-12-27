@@ -210,11 +210,11 @@ WORKSHOP = {
                    "aDryPylonStopsRootAndRivetAndKeepsTheOfferings"]},
         {"stage": "practitioner", "research": [],
          "text": "Craft a Crucible Stand from the foundation, iron and copper and set the crucible on it; feed it JE from a "
-                 "Coal Generator through Copper Cable and pipe water in from an Electric Pump (bronze plates for the pump "
+                 "Heat Generator through Copper Cable and pipe water in from an Electric Pump (bronze plates for the pump "
                  "and its pipes are pressed at a Metal Press the generator powers): following the poultice's formula, the "
                  "stand heats the crucible for each stir and pays nothing while the crucible waits",
          "switches": ["concordance", "machines", "thallite", "tin", "zinc"],
-         "things": ["crucible_stand", "coal_generator", "copper_cable", "machine_casing", "metal_press", "electric_pump",
+         "things": ["crucible_stand", "heat_generator", "copper_cable", "machine_casing", "metal_press", "electric_pump",
                     "bronze_fluid_pipe"],
          "practices": ["alchemy"],
          "tests": ["theLivingWorkshopFromAManualStart", "aStandFollowsTheFormulasBands", "theFullChainRunsFromAPumpAndACable",

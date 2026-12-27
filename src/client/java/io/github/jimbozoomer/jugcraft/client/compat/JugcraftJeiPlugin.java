@@ -1,8 +1,38 @@
 package io.github.jimbozoomer.jugcraft.client.compat;
 
 import com.google.gson.JsonArray;
+import io.github.jimbozoomer.jugcraft.blueprint.Blueprint;
+import io.github.jimbozoomer.jugcraft.blueprint.BlueprintItem;
+import io.github.jimbozoomer.jugcraft.blueprint.JugcraftBlueprints;
+import io.github.jimbozoomer.jugcraft.botany.BotanicalBrewing;
+import io.github.jimbozoomer.jugcraft.botany.Jugtania;
+import io.github.jimbozoomer.jugcraft.concordance.JugcraftConcordance;
+import io.github.jimbozoomer.jugcraft.concordance.KindledLanternItem;
+import io.github.jimbozoomer.jugcraft.gear.JugcraftGear;
+import io.github.jimbozoomer.jugcraft.gear.ScubaTankItem;
+import io.github.jimbozoomer.jugcraft.guide.ContentFamily;
+import io.github.jimbozoomer.jugcraft.jimtafacts.industry.FactoryPaintbrush;
+import io.github.jimbozoomer.jugcraft.jimtafacts.industry.TransportFacades;
+import io.github.jimbozoomer.jugcraft.jimtafacts.network.DigitalFacades;
+import io.github.jimbozoomer.jugcraft.juganism.WorkshopAliases;
+import io.github.jimbozoomer.jugcraft.tools.Chargeable;
+import io.github.jimbozoomer.jugcraft.tools.JugcraftTools;
+import mezz.jei.api.ingredients.subtypes.UidContext;
+import mezz.jei.api.registration.IIngredientAliasRegistration;
+import mezz.jei.api.registration.ISubtypeRegistration;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import io.github.jimbozoomer.jugcraft.client.juganism.SeparatorScreen;
+import io.github.jimbozoomer.jugcraft.client.juganism.GasProcessScreen;
+import io.github.jimbozoomer.jugcraft.config.JugcraftConfig;
+import io.github.jimbozoomer.jugcraft.juganism.Infusion;
+import io.github.jimbozoomer.jugcraft.juganism.Replication;
+import io.github.jimbozoomer.jugcraft.juganism.RefineryBlock;
+import io.github.jimbozoomer.jugcraft.juganism.RefineryRecipes;
+import io.github.jimbozoomer.jugcraft.juganism.LiquifierEntity;
+import io.github.jimbozoomer.jugcraft.juganism.Juganism.Station;
+import io.github.jimbozoomer.jugcraft.juganism.Juganism;
+import io.github.jimbozoomer.jugcraft.juganism.QioBlock;
 import com.google.gson.JsonParser;
 import io.github.jimbozoomer.jugcraft.Jugcraft;
 import java.io.Reader;
@@ -12,6 +42,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.Function;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
@@ -24,6 +55,7 @@ import mezz.jei.api.recipe.types.IRecipeType;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
+import mezz.jei.api.registration.IRecipeTransferRegistration;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.core.Holder;
@@ -36,6 +68,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluid;
 import org.jspecify.annotations.Nullable;
 
@@ -51,7 +84,7 @@ public class JugcraftJeiPlugin implements IModPlugin {
 	private static final int TEXT = 0xFF404040;
 
 	/** One recipe: input slots (a tag shows all its items), the result, byproducts with chances, and time. */
-	public record ViewRecipe(List<List<ItemStack>> inputs, ItemStack output, List<ItemStack> extras, List<Float> chances, int ticks, int minimumHeat,int bladeHardness) {
+	public record ViewRecipe(List<List<ItemStack>> inputs, ItemStack output, List<ItemStack> extras, List<Float> chances, int ticks, int minimumHeat, int bladeHardness, String feedLabel, Infusion gas, int gasMb, float outputChance) {
 	}
 
 	private record Machine(Item block, IRecipeType<ViewRecipe> type, List<ViewRecipe> recipes) {
@@ -80,16 +113,86 @@ public class JugcraftJeiPlugin implements IModPlugin {
 
 	private List<Machine> machines;
 	private List<FluidMachine> fluidMachines = new ArrayList<>();
+	private final Map<Item, String> retiredStations = new LinkedHashMap<>();
 	private @Nullable Bench bench;
 	/** Other Concordance stations shown like the bench (recipe_view.json "concordance_stations": the Circle Anchor). */
 	private List<Bench> stations = new ArrayList<>();
+	private List<JugcraftJeiUtilities> utilities = List.of();
 	private List<JugcraftJeiStations.Station> processingStations = List.of();
 	/** JEI's fluid amount for one bucket on this platform (81,000 droplets on Fabric). */
 	private static long bucketVolume = 1000;
 
+    @Override
+    public void registerItemSubtypes(ISubtypeRegistration registration) {
+        Function<ItemStack, Boolean> charged = stack -> Chargeable.energy(stack) > 0;
+        for (var item : JugcraftGear.ITEMS.values()) {
+            if (item instanceof Chargeable) listingVariants(registration, item, charged);
+        }
+        for (var item : List.of(JugcraftTools.MINING_DRILL, JugcraftTools.CHAINSAW, JugcraftTools.ROCKET_PACK)) {
+            listingVariants(registration, item, charged);
+        }
+        listingVariants(registration, JugcraftGear.SCUBA_TANK, stack -> ScubaTankItem.oxygen(stack) > 0);
+        listingVariants(registration, JugcraftConcordance.KINDLED_LANTERN, stack -> KindledLanternItem.charge(stack).stored() > 0);
+
+        // Match the creative samples only. Player uploads, timers, dye uses, doses and relay settings
+        // must never create new identities in the ingredient list.
+        listingVariants(registration, JugcraftBlueprints.BLUEPRINT, stack -> {
+            String id = BlueprintItem.idOf(stack);
+            return Blueprint.BUILT_IN.contains(id) ? id : null;
+        });
+        listingVariants(registration, FactoryPaintbrush.BRUSH, FactoryPaintbrush::color);
+        var samples = List.of(Blocks.STONE, Blocks.OAK_PLANKS, Blocks.BRICKS);
+        for (var item : List.of(TransportFacades.SOLID, TransportFacades.HOLLOW)) {
+            listingVariants(registration, item, stack -> {
+                var material = stack.get(DigitalFacades.MATERIAL);
+                return material == null ? -1 : samples.indexOf(material.getBlock());
+            });
+        }
+        for (String vessel : List.of("brew_vial", "brew_flask", "incense_stick")) {
+            listingVariants(registration, Jugtania.item(vessel), stack -> {
+                String id = stack.getOrDefault(BotanicalBrewing.BREW, "");
+                return BotanicalBrewing.BREWS.containsKey(id) ? id : null;
+            });
+        }
+    }
+
+    /** JEI needs distinct icons for discovery, but all variants must still find the ordinary recipe. */
+    private static void listingVariants(ISubtypeRegistration registration, Item item, Function<ItemStack, ?> key) {
+        registration.registerSubtypeInterpreter(item, (stack, context) ->
+                context == UidContext.Ingredient ? key.apply(stack) : null);
+    }
+
+    @Override
+    public void registerIngredientAliases(IIngredientAliasRegistration registration) {
+        // Keep family, familiar workshop terms and former station names in a single registration per item.
+        for (var item : BuiltInRegistries.ITEM) {
+            var family = ContentFamily.of(item);
+            var previous = WorkshopAliases.of(BuiltInRegistries.ITEM.getKey(item));
+            if (!previous.isEmpty()) {
+                var aliases = new ArrayList<String>();
+                if (family != null) aliases.addAll(family.aliases());
+                aliases.addAll(previous);
+                registration.addAliases(item, aliases);
+            } else if (family != null) registration.addAliases(item, family.aliases());
+        }
+        for (var fluid : BuiltInRegistries.FLUID) {
+            var family = ContentFamily.of(fluid);
+            if (family != null && fluid.isSource(fluid.defaultFluidState()))
+                registration.addAliases(fluid, family.aliases());
+        }
+    }
+
 	@Override
 	public Identifier getPluginUid() {
 		return Jugcraft.id("jei");
+	}
+
+	@Override
+	public void registerRecipeTransferHandlers(IRecipeTransferRegistration registration) {
+		if (JugcraftConfig.isFeatureEnabled("machines")) {
+			var handler = new QioJeiTransfer(registration.getTransferHelper());
+			registration.addRecipeTransferHandler(handler, handler.getRecipeType());
+		}
 	}
 
 	private List<Machine> machines() {
@@ -103,17 +206,29 @@ public class JugcraftJeiPlugin implements IModPlugin {
 	public void registerCategories(IRecipeCategoryRegistration registration) {
 		// Keep the decoded tree local so the next JEI reload observes the active resource pack.
 		JsonObject catalog = readCatalog();
+		retiredStations.clear();
+		if (catalog != null && catalog.get("retired_stations") instanceof JsonObject retired) {
+			for (var entry : retired.entrySet()) {
+				var id = Identifier.tryParse(entry.getKey());
+				if (id == null || !entry.getValue().isJsonPrimitive()) continue;
+				var station = BuiltInRegistries.ITEM.getValue(id);
+				if (station != null && station != Items.AIR) retiredStations.put(station, entry.getValue().getAsString());
+			}
+		}
 		machines = loadMachines(catalog);
 		fluidMachines = loadFluidMachines(catalog);
 		bucketVolume = registration.getJeiHelpers().getPlatformFluidHelper().bucketVolume();
 		IGuiHelper gui = registration.getJeiHelpers().getGuiHelper();
+		utilities = JugcraftJeiUtilities.load(gui, bucketVolume);
+		for (var page : utilities) registration.addRecipeCategories(page);
 		processingStations = JugcraftJeiStations.load(catalog);
 		for (var station : processingStations) registration.addRecipeCategories(new JugcraftJeiStations.Category(gui, station));
-		for (Machine machine : machines) {
-			registration.addRecipeCategories(new MachineCategory(gui, machine));
-		}
-		for (FluidMachine machine : fluidMachines) {
-			registration.addRecipeCategories(new FluidMachineCategory(gui, machine));
+		// Keep the exact processing pages for existing factories, behind all buildable alternatives.
+		for (boolean legacy : new boolean[]{false, true}) {
+			for (Machine machine : machines) if (retiredStations.containsKey(machine.block()) == legacy)
+				registration.addRecipeCategories(new MachineCategory(gui, machine, legacy));
+			for (FluidMachine machine : fluidMachines) if (retiredStations.containsKey(machine.block()) == legacy)
+				registration.addRecipeCategories(new FluidMachineCategory(gui, machine, legacy));
 		}
 		bench = loadBench(catalog);
 		if (bench != null) {
@@ -128,7 +243,10 @@ public class JugcraftJeiPlugin implements IModPlugin {
 	@Override
 	public void registerRecipes(IRecipeRegistration registration) {
 		for (var station : processingStations) registration.addRecipes(station.type(), station.recipes());
+		for (var page : utilities) registration.addRecipes(page.getRecipeType(), page.recipes);
 		JugcraftJeiStations.addInformation(registration);
+		retiredStations.forEach((old, replacement) -> registration.addIngredientInfo(old,
+				Component.literal("Existing machines still work. For a new build, use the " + replacement + ".")));
 		WoodlandJeiInfo.addInformation(registration);
 		for (Machine machine : machines()) {
 			registration.addRecipes(machine.type(), machine.recipes());
@@ -152,17 +270,60 @@ public class JugcraftJeiPlugin implements IModPlugin {
 
 	@Override
 	public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
+		if (JugcraftConfig.isFeatureEnabled("machines")) {
+			var crafting = mezz.jei.api.constants.RecipeTypes.CRAFTING;
+			registration.addCraftingStation(crafting, Juganism.QIO.get(QioBlock.Kind.DASHBOARD).asItem());
+			registration.addCraftingStation(crafting, Juganism.portableDashboard);
+		}
+		for (var page : utilities) registration.addCraftingStation(page.getRecipeType(), page.block);
 		for (var station : processingStations) for (var catalyst : station.catalysts()) registration.addCraftingStation(station.type(), catalyst);
-		registration.addCraftingStation(mezz.jei.api.constants.RecipeTypes.SMELTING, item("jugcraft:electric_furnace"));
+		for (int tier = 0; tier < Juganism.TIERS.size(); tier++) {
+			registration.addCraftingStation(mezz.jei.api.constants.RecipeTypes.SMELTING, Station.SMELTER.tier(tier).asItem());
+		}
 		registration.addCraftingStation(mezz.jei.api.constants.RecipeTypes.BLASTING, item("jugcraft:cavern_nuclear_furnace_component"));
 		for (String block : List.of("kitchen_stove", "skillet", "halloween_bonfire"))
 			registration.addCraftingStation(mezz.jei.api.constants.RecipeTypes.CAMPFIRE_COOKING, item("jugcraft:" + block));
 		for (Machine machine : machines()) {
 			registration.addCraftingStation(machine.type(), machine.block());
+			if (machine.block() == item("jugcraft:jimta_assembly_table")) {
+				registration.addCraftingStation(machine.type(), item("jugcraft:jimta_integration_table"));
+			}
+			if (machine.block() instanceof net.minecraft.world.item.BlockItem block
+					&& block.getBlock() instanceof io.github.jimbozoomer.jugcraft.juganism.EngineeringForge base) {
+				for (var forge : Juganism.FORGES)
+					if (forge.lines > 1 && forge.circuit == base.circuit)
+						registration.addCraftingStation(machine.type(), forge.asItem());
+			}
+			for (Station compact : Station.values()) {
+				if (compact.generator() || compact == Station.SMELTER) continue;
+				if (machine.block() != compact.block.asItem()) continue;
+				for (int tier = 1; tier < Juganism.TIERS.size(); tier++)
+					registration.addCraftingStation(machine.type(), compact.tier(tier).asItem());
+			}
             if(machine.block()==item("jugcraft:sawmill"))registration.addCraftingStation(machine.type(),item("jugcraft:jimta_block_cutting_machine"));
 		}
 		for (FluidMachine machine : fluidMachines) {
 			registration.addCraftingStation(machine.type(), machine.block());
+			if (net.minecraft.world.level.block.Block.byItem(machine.block())
+					instanceof io.github.jimbozoomer.jugcraft.juganism.SlurryBlock base)
+				for (var factory : Juganism.PROCESS_FACTORIES)
+					if (factory.step == base.step) registration.addCraftingStation(machine.type(), factory.asItem());
+			if (machine.block() == Juganism.liquifier.asItem())
+				for (var factory : Juganism.LIQUIFIERS)
+					if (factory.tier > 0) registration.addCraftingStation(machine.type(), factory.asItem());
+			if (machine.block() == Juganism.synthesizer.asItem())
+				registration.addCraftingStation(machine.type(), Juganism.largeSynthesizer.asItem());
+			if (machine.block() == Juganism.separator.asItem())
+				registration.addCraftingStation(machine.type(), Juganism.largeSeparator.asItem());
+			if (net.minecraft.world.level.block.Block.byItem(machine.block())
+					instanceof io.github.jimbozoomer.jugcraft.juganism.GasProcessBlock gas)
+				for (var large : Juganism.LARGE_PROCESSORS)
+					if (large.kind == gas.kind) registration.addCraftingStation(machine.type(), large.asItem());
+			if (machine.block() == Juganism.centrifuge.asItem())
+				for (var factory : Juganism.CENTRIFUGES)
+					if (factory.tier > 0) registration.addCraftingStation(machine.type(), factory.asItem());
+			if (machine.block() == Juganism.rockSynthesizer.asItem())
+				registration.addCraftingStation(machine.type(), Juganism.synthesisPlant.asItem());
 		}
 		if (bench != null) {
 			registration.addCraftingStation(bench.type(), bench.block());
@@ -183,6 +344,19 @@ public class JugcraftJeiPlugin implements IModPlugin {
 		}
 	}
 
+	private static Machine replicator() {
+		var rows = new ArrayList<ViewRecipe>();
+		for (var item : BuiltInRegistries.ITEM) {
+			var stack = item.getDefaultInstance();
+			int cost = Replication.price(stack);
+			if (cost == 0) continue;
+			rows.add(new ViewRecipe(List.of(List.of(stack)), stack.copy(), List.of(), List.of(), Replication.TICKS,
+					0, 0, cost + " mB UU-Matter per copy", Infusion.UU, cost, 1.0F));
+		}
+		return new Machine(Station.REPLICATOR.block.asItem(),
+				IRecipeType.create(Jugcraft.id("juganism_replicating"), ViewRecipe.class), rows);
+	}
+
 	private static List<Machine> loadMachines(@Nullable JsonObject root) {
 		List<Machine> result = new ArrayList<>();
 		if (root == null) {
@@ -195,15 +369,50 @@ public class JugcraftJeiPlugin implements IModPlugin {
 				IRecipeType<ViewRecipe> type = IRecipeType.create(Jugcraft.id(machine.get("type").getAsString()), ViewRecipe.class);
 				List<ViewRecipe> recipes = new ArrayList<>();
 				for (JsonElement row : machine.getAsJsonArray("recipes")) {
-					recipes.add(recipe(row.getAsJsonObject()));
+					var entry = row.getAsJsonObject();
+					if (entry.has("required_features")) {
+						boolean enabled = true;
+						for (var gate : entry.getAsJsonArray("required_features")) {
+							if (!JugcraftConfig.isFeatureEnabled(gate.getAsString())) {
+								enabled = false;
+								break;
+							}
+						}
+						if (!enabled) continue;
+					}
+					recipes.add(recipe(entry));
 				}
 				result.add(new Machine(block, type, recipes));
 			}
+			// Most items are replicable. Prefer their ordinary production routes in an output lookup.
+			if (JugcraftConfig.isFeatureEnabled("machines")) result.add(replicator());
 		} catch (Exception e) {
 			Jugcraft.LOGGER.warn("Could not read Jugcraft's recipe list for JEI", e);
 		}
 		return result;
 	}
+
+    /** One JEI row per nutrition value and returned container, including foods from installed mods. */
+    private static FluidMachine liquifier() {
+        record Batch(int mb, net.minecraft.world.item.component.@Nullable UseRemainder returned) {}
+        var foods = new java.util.LinkedHashMap<Batch, List<ItemStack>>();
+        for (var food : BuiltInRegistries.ITEM) {
+            if (!food.components().has(net.minecraft.core.component.DataComponents.FOOD)) continue;
+            var stack = food.getDefaultInstance();
+            int volume = LiquifierEntity.yieldMb(stack);
+            if (volume == 0) continue;
+            var bowl = stack.get(net.minecraft.core.component.DataComponents.USE_REMAINDER);
+            foods.computeIfAbsent(new Batch(volume, bowl), ignored -> new ArrayList<>()).add(stack);
+        }
+        var rows = new ArrayList<FluidViewRecipe>();
+        var paste = io.github.jimbozoomer.jugcraft.chemistry.PetroFluids.NUTRITIONAL_PASTE.source();
+        foods.forEach((batch, items) -> rows.add(new FluidViewRecipe(List.of(items), List.of(),
+                List.of(new FluidAmount(paste, batch.mb())),
+                batch.returned() == null ? List.of() : List.of(batch.returned().convertInto().create()),
+                LiquifierEntity.TICKS, List.of(), LiquifierEntity.POWER, List.of(), List.of())));
+        return new FluidMachine(Juganism.liquifier.asItem(),
+                IRecipeType.create(Jugcraft.id("juganism_liquifying"), FluidViewRecipe.class), rows);
+    }
 
 	private static List<FluidMachine> loadFluidMachines(@Nullable JsonObject root) {
 		List<FluidMachine> result = new ArrayList<>();
@@ -221,17 +430,23 @@ public class JugcraftJeiPlugin implements IModPlugin {
 				List<FluidViewRecipe> recipes = new ArrayList<>();
 				for (JsonElement row : machine.getAsJsonArray("recipes")) {
 					JsonObject recipe = row.getAsJsonObject();
+					if (recipe.has("feature") && !JugcraftConfig.isFeatureEnabled(recipe.get("feature").getAsString())) continue;
+                    if (recipe.has("requires") && !JugcraftConfig.isFeatureEnabled(recipe.get("requires").getAsString())) continue;
 					List<List<ItemStack>> items = new ArrayList<>();
 					for (JsonElement input : recipe.getAsJsonArray("items")) {
 						JsonArray pair = input.getAsJsonArray();
-						items.add(stacks(pair.get(0).getAsString(), pair.get(1).getAsInt()));
+						items.add(stacks(pair));
 					}
 					List<ItemStack> results = new ArrayList<>();
 					for (JsonElement output : recipe.getAsJsonArray("results")) {
 						JsonArray pair = output.getAsJsonArray();
 						results.add(new ItemStack(item(pair.get(0).getAsString()), pair.get(1).getAsInt()));
 					}
-					recipes.add(new FluidViewRecipe(items, fluids(recipe.getAsJsonArray("fluids")),
+					if (block == Juganism.evaporationController.asItem() && !JugcraftConfig.isFeatureEnabled("salt")) continue;
+					if (block == Juganism.synthesizer.asItem() && !JugcraftConfig.isFeatureEnabled("uranium")) continue;
+					if (block == RefineryBlock.Part.CONTROLLER.block().asItem() && items.getFirst().isEmpty()) continue;
+					var liquids = fluids(recipe.getAsJsonArray("fluids"));
+					recipes.add(new FluidViewRecipe(items, liquids,
 							fluids(recipe.getAsJsonArray("fluid_results")), results, recipe.get("ticks").getAsInt(),
 							recipe.has("tool") && !recipe.get("tool").getAsString().isEmpty() ? stacks(recipe.get("tool").getAsString(), 1) : List.of(),
 							recipe.has("energy_per_tick") ? recipe.get("energy_per_tick").getAsInt() : 0,
@@ -240,6 +455,7 @@ public class JugcraftJeiPlugin implements IModPlugin {
 				}
 				result.add(new FluidMachine(block, type, recipes));
 			}
+			if (JugcraftConfig.isFeatureEnabled("machines")) result.add(liquifier());
 		} catch (Exception e) {
 			Jugcraft.LOGGER.warn("Could not read Jugcraft's fluid recipe list for JEI", e);
 		}
@@ -400,9 +616,34 @@ public class JugcraftJeiPlugin implements IModPlugin {
 
 	private static ViewRecipe recipe(JsonObject row) {
 		List<List<ItemStack>> inputs = new ArrayList<>();
+		String feed = "";
+		Infusion gas = Infusion.NONE;
+		int gasMb = 0;
+		if (row.has("infusion")) {
+			var material = Infusion.byName(row.get("infusion").getAsString());
+			int units = row.get("units").getAsInt();
+			if (material == Infusion.HYDROGEN_CHLORIDE || material == Infusion.OXYGEN || material == Infusion.WATER_VAPOR || material == Infusion.NUTRIENT
+					|| material == Infusion.UU || material == Infusion.ANTIMATTER) {
+				gas = material;
+				gasMb = units;
+				feed = units + " mB " + (gas == Infusion.NUTRIENT ? "nutrient solution" : gas.id.replace('_', ' '));
+			} else {
+				inputs.add(material.fuels.stream().map(option ->
+						new ItemStack(option.item(), Math.ceilDiv(units, option.units()))).toList());
+				feed = units + " " + material.title;
+			}
+		}
 		for (JsonElement input : row.getAsJsonArray("in")) {
 			JsonArray pair = input.getAsJsonArray();
-			inputs.add(stacks(pair.get(0).getAsString(), pair.get(1).getAsInt()));
+			inputs.add(stacks(pair));
+		}
+		// A whole enriched charge can leave a balance in the selected reservoir.
+		if (row.has("forge_supplies")) for (var cell : row.getAsJsonArray("forge_supplies")) {
+			var values = cell.getAsJsonArray();
+			var material = Infusion.byName(values.get(1).getAsString());
+			int cost = values.get(2).getAsInt();
+			inputs.set(values.get(0).getAsInt(), material.fuels.stream()
+					.map(f -> new ItemStack(f.item(), Math.ceilDiv(cost, f.units()))).toList());
 		}
 		JsonArray out = row.getAsJsonArray("out");
 		ItemStack output = new ItemStack(item(out.get(0).getAsString()), out.get(1).getAsInt());
@@ -414,7 +655,8 @@ public class JugcraftJeiPlugin implements IModPlugin {
 			chances.add(values.get(2).getAsFloat());
 		}
 		return new ViewRecipe(inputs, output, extras, chances, row.get("ticks").getAsInt(),
-				row.has("minimum_heat") ? row.get("minimum_heat").getAsInt() : 0, row.has("blade_hardness")?row.get("blade_hardness").getAsInt():0);
+				row.has("minimum_heat") ? row.get("minimum_heat").getAsInt() : 0, row.has("blade_hardness") ? row.get("blade_hardness").getAsInt() : 0, feed, gas, gasMb,
+				row.has("chance") ? row.get("chance").getAsFloat() : 1f);
 	}
 
 	private static Item item(String id) {
@@ -422,6 +664,14 @@ public class JugcraftJeiPlugin implements IModPlugin {
 	}
 
 	/** Every item a recipe reference stands for: one item, or all items in a tag. */
+	private static List<ItemStack> stacks(JsonArray pair) {
+		int count = pair.get(1).getAsInt();
+		if (!pair.get(0).isJsonArray()) return stacks(pair.get(0).getAsString(), count);
+		List<ItemStack> alternatives = new ArrayList<>();
+		for (var ref : pair.get(0).getAsJsonArray()) alternatives.addAll(stacks(ref.getAsString(), count));
+		return alternatives;
+	}
+
 	private static List<ItemStack> stacks(String ref, int count) {
 		List<ItemStack> stacks = new ArrayList<>();
 		if (ref.startsWith("#")) {
@@ -442,9 +692,22 @@ public class JugcraftJeiPlugin implements IModPlugin {
 		private static final int SLOT_Y = 6;
 		private final Machine machine;
 		private final IDrawable icon;
+		private final boolean legacy;
 
-		MachineCategory(IGuiHelper gui, Machine machine) {
+		private final int basePower;
+		private final boolean forge;
+		private final boolean stamping, pressing, shared;
+
+		MachineCategory(IGuiHelper gui, Machine machine, boolean legacy) {
 			this.machine = machine;
+			this.legacy = legacy;
+			this.stamping = machine.block() == Station.STAMPER.block.asItem();
+			this.pressing = machine.block() == Station.PRESSER.block.asItem();
+			this.shared = stamping || pressing || machine.block() == Station.COMBINER.block.asItem();
+			this.forge = machine.block() instanceof net.minecraft.world.item.BlockItem item
+					&& item.getBlock() instanceof io.github.jimbozoomer.jugcraft.juganism.EngineeringForge;
+			this.basePower = forge ? 100 : java.util.Arrays.stream(Station.values())
+					.filter(s -> s.block.asItem() == machine.block()).mapToInt(Station::usage).findFirst().orElse(0);
 			this.icon = gui.createDrawableItemLike(machine.block());
 		}
 
@@ -455,6 +718,8 @@ public class JugcraftJeiPlugin implements IModPlugin {
 
 		@Override
 		public Component getTitle() {
+			if (legacy) return Component.literal("Legacy ").append(new ItemStack(machine.block()).getHoverName());
+			if (machine.block() == Station.INJECTOR.block.asItem()) return Component.literal("Injection Chamber");
 			return new ItemStack(machine.block()).getHoverName();
 		}
 
@@ -465,7 +730,11 @@ public class JugcraftJeiPlugin implements IModPlugin {
 
 		@Override
 		public int getHeight() {
-			return machine.recipes().stream().anyMatch(r -> r.minimumHeat() > 0||r.bladeHardness()>0) ? 52 : 38;
+			if (machine.block() == Station.PURIFIER.block.asItem() || machine.block() == Station.INJECTOR.block.asItem()
+					|| machine.block() == Station.COMPRESSOR.block.asItem()
+					|| machine.block() == Station.PLANTER.block.asItem() || machine.block() == Station.REPLICATOR.block.asItem()) return 63;
+			if (shared) return 52;
+			return machine.recipes().stream().anyMatch(r -> r.minimumHeat() > 0 || r.bladeHardness() > 0 || !r.feedLabel().isEmpty()) ? 52 : 38;
 		}
 
 		@Override
@@ -475,10 +744,30 @@ public class JugcraftJeiPlugin implements IModPlugin {
 
 		@Override
 		public void setRecipe(IRecipeLayoutBuilder builder, ViewRecipe recipe, IFocusGroup focuses) {
-			for (int i = 0; i < recipe.inputs().size(); i++) {
-				builder.addInputSlot(i * 18, SLOT_Y).setStandardSlotBackground().addItemStacks(recipe.inputs().get(i));
+			int start = 0;
+			if (recipe.gasMb() > 0) {
+				var gas = recipe.gas();
+				long volume = recipe.gasMb() * bucketVolume / 1000;
+				var fluid = BuiltInRegistries.FLUID.getValue(Jugcraft.id(gas.id));
+				var slot = builder.addInputSlot(0, SLOT_Y).setStandardSlotBackground();
+				slot.setFluidRenderer(volume, false, 16, 16).add(fluid, volume);
+				// Salt can take multiple stacks. Water vapor only enters through a tube.
+				if (machine.block() != Station.COMPRESSOR.block.asItem()) for (var solid : gas.fuels) {
+					int count = Math.ceilDiv(recipe.gasMb(), solid.units());
+					if (count <= solid.item().getDefaultMaxStackSize()) slot.add(new ItemStack(solid.item(), count));
+					else builder.addInvisibleIngredients(mezz.jei.api.recipe.RecipeIngredientRole.INPUT).add(new ItemStack(solid.item()));
+				}
+				start = 20;
 			}
-			builder.addOutputSlot(92, SLOT_Y).setOutputSlotBackground().add(recipe.output());
+			for (int i = 0; i < recipe.inputs().size(); i++) {
+				// The shared Extra slot is leftmost in the workshop, even though Input is first in the recipe.
+				int x = pressing ? (i == 0 ? 39 : (i - 1) * 18) : shared ? (i == 0 ? 37 : 5) : start + i * 18;
+				var input = machine.block() == Station.REPLICATOR.block.asItem() || stamping && i == 1
+						? builder.addSlot(mezz.jei.api.recipe.RecipeIngredientRole.CRAFTING_STATION, x, SLOT_Y)
+						: builder.addInputSlot(x, SLOT_Y);
+				input.setStandardSlotBackground().addItemStacks(recipe.inputs().get(i));
+			}
+			builder.addOutputSlot(forge ? 132 : 92, SLOT_Y).setOutputSlotBackground().add(recipe.output());
 			for (int i = 0; i < recipe.extras().size(); i++) {
 				builder.addOutputSlot(118 + i * 24, SLOT_Y).setStandardSlotBackground().add(recipe.extras().get(i));
 			}
@@ -486,18 +775,41 @@ public class JugcraftJeiPlugin implements IModPlugin {
 
 		@Override
 		public void createRecipeExtras(IRecipeExtrasBuilder builder, ViewRecipe recipe, IFocusGroup focuses) {
-			builder.addAnimatedRecipeArrow(recipe.ticks()).setPosition(60, SLOT_Y + 1);
+			builder.addAnimatedRecipeArrowWidget(recipe.ticks()).setPosition(forge ? 100 : 60, SLOT_Y + 1);
 		}
 
 		@Override
 		public void draw(ViewRecipe recipe, IRecipeSlotsView slots, GuiGraphicsExtractor graphics, double mouseX, double mouseY) {
 			var font = Minecraft.getInstance().font;
-			graphics.text(font, String.format(Locale.ROOT, "%.1f s", recipe.ticks() / 20.0), 0, 28, TEXT, false);
+			if (shared) {
+				graphics.text(font, stamping ? "Die" : pressing ? "Feeds" : "Extra", 0, 28, TEXT, false);
+				graphics.text(font, "Input", pressing ? 36 : 34, 28, TEXT, false);
+				if (stamping) graphics.text(font, "Reusable die", 78, 28, TEXT, false);
+			}
+			graphics.text(font, String.format(Locale.ROOT, "%.1f s", recipe.ticks() / 20.0), 0, shared ? 40 : 28, TEXT, false);
+			if (!recipe.feedLabel().isEmpty()) {
+				if (recipe.gasMb() > 0) {
+					var gas = recipe.gas();
+					String hint = machine.block() == Station.REPLICATOR.block.asItem() ? "Sample stays in the slot"
+							: gas == Infusion.UU ? "Pipe UU-Matter gas"
+							: gas == Infusion.ANTIMATTER ? "Pipe from the SPS"
+							: gas == Infusion.NUTRIENT ? "Pipe from Dissolution"
+							: gas == Infusion.WATER_VAPOR ? "Pipe from Rotary"
+							: "Or feed " + Math.ceilDiv(recipe.gasMb(), gas.fuels.getFirst().units())
+							+ (gas == Infusion.OXYGEN ? " flint" : " salt");
+					graphics.text(font, recipe.feedLabel(), 0, 40, TEXT, false);
+					graphics.text(font, hint, 0, 51, TEXT, false);
+				} else graphics.text(font, "Feed " + recipe.feedLabel(), 0, 40, TEXT, false);
+			}
+			if (basePower > 0) graphics.text(font, basePower + " JE/t", 58, shared ? 40 : 28, TEXT, false);
 			if(recipe.bladeHardness()>0) graphics.text(font,Component.literal(io.github.jimbozoomer.jugcraft.jimtafacts.industry.IndustrialCuttingBlade.requiredName(recipe.bladeHardness())+" blade in upgrade slot"),0,40,TEXT,false);
             if (recipe.minimumHeat() > 0) graphics.text(font,
 					Component.translatable("jei.jugcraft.minimum_heat", recipe.minimumHeat()), 0, 40, TEXT, false);
+			if (recipe.outputChance() < 1)
+				graphics.text(font, Math.round(recipe.outputChance() * 100) + "% scrap", 116, 28, TEXT, false);
 			for (int i = 0; i < recipe.chances().size(); i++) {
-				String chance = Math.round(recipe.chances().get(i) * 100) + "%";
+				float percent = recipe.chances().get(i) * 100;
+				String chance = percent == (int) percent ? (int) percent + "%" : String.format(Locale.ROOT, "%.1f%%", percent);
 				graphics.text(font, chance, 118 + i * 24 + 9 - font.width(chance) / 2, 28, TEXT, false);
 			}
 		}
@@ -554,7 +866,7 @@ public class JugcraftJeiPlugin implements IModPlugin {
 
 		@Override
 		public void createRecipeExtras(IRecipeExtrasBuilder builder, BenchRecipe recipe, IFocusGroup focuses) {
-			builder.addAnimatedRecipeArrow(20).setPosition(arrowX(recipe), SLOT_Y + 1);
+			builder.addAnimatedRecipeArrowWidget(20).setPosition(arrowX(recipe), SLOT_Y + 1);
 		}
 
 		@Override
@@ -570,10 +882,43 @@ public class JugcraftJeiPlugin implements IModPlugin {
 		private static final int SLOT_Y = 6;
 		private final FluidMachine machine;
 		private final IDrawable icon;
+		private final boolean legacy;
 
-		FluidMachineCategory(IGuiHelper gui, FluidMachine machine) {
+		FluidMachineCategory(IGuiHelper gui, FluidMachine machine, boolean legacy) {
 			this.machine = machine;
+			this.legacy = legacy;
 			this.icon = gui.createDrawableItemLike(machine.block());
+		}
+
+		private static void fluidPort(IRecipeLayoutBuilder builder, FluidAmount dose, int x, boolean output) {
+			long volume = dose.mb() * bucketVolume / 1000;
+			var slot = output ? builder.addOutputSlot(x, 13) : builder.addInputSlot(x, 13);
+			slot.setStandardSlotBackground().setFluidRenderer(volume, false, 16, 16).add(dose.fluid(), volume);
+		}
+
+		private static boolean condensing(FluidViewRecipe recipe) {
+			return io.github.jimbozoomer.jugcraft.chemistry.PetroFluids.GASES.values().stream()
+					.anyMatch(gas -> gas.fluid() == recipe.fluids().getFirst().fluid());
+		}
+
+		private boolean refinery() {
+			return machine.block() == RefineryBlock.Part.CONTROLLER.block().asItem();
+		}
+
+		private boolean evaporation() {
+			return machine.block() == Juganism.evaporationController.asItem();
+		}
+
+		private boolean slurry() {
+			return net.minecraft.world.level.block.Block.byItem(machine.block()) instanceof io.github.jimbozoomer.jugcraft.juganism.SlurryBlock;
+		}
+
+		private boolean gasProcess() {
+			return net.minecraft.world.level.block.Block.byItem(machine.block()) instanceof io.github.jimbozoomer.jugcraft.juganism.GasProcessBlock;
+		}
+
+		private boolean separator() {
+			return machine.block() == Juganism.separator.asItem();
 		}
 
 		@Override
@@ -583,6 +928,16 @@ public class JugcraftJeiPlugin implements IModPlugin {
 
 		@Override
 		public Component getTitle() {
+			if (legacy) return Component.literal("Legacy ").append(new ItemStack(machine.block()).getHoverName());
+            if (machine.block() == Juganism.rockSynthesizer.asItem()) return Component.literal("Rock Synthesis");
+            if (machine.block() == Juganism.liquifier.asItem()) return Component.literal("Food to Paste");
+			if (refinery()) return Component.literal("Ore Refinery");
+			if (evaporation()) return Component.literal("Thermal Evaporation");
+			if (machine.block() == Juganism.reactionChamber.asItem()) return Component.literal("Reaction Chamber");
+			if (machine.block() == Juganism.oxidizer.asItem()) return Component.literal("Chemical Oxidizer");
+			if (machine.block() == Juganism.dissolution.asItem()) return Component.literal("Dissolution Chamber");
+			if (separator()) return Component.literal("Electrolytic Separator");
+			if (machine.block() == Juganism.chemicalInfuser.asItem()) return Component.literal("Chemical Infuser");
 			return new ItemStack(machine.block()).getHoverName();
 		}
 
@@ -593,6 +948,7 @@ public class JugcraftJeiPlugin implements IModPlugin {
 
 		@Override
 		public int getHeight() {
+			if (refinery() || separator() || gasProcess() || slurry() || evaporation() || machine.block() == Juganism.rockSynthesizer.asItem()) return 60;
 			boolean tool = machine.recipes().stream().anyMatch(r -> !r.tool().isEmpty());
 			boolean chance = machine.recipes().stream().anyMatch(FluidViewRecipe::independentResults);
 			return chance ? tool ? 88 : 68 : tool ? 58 : 38;
@@ -605,6 +961,65 @@ public class JugcraftJeiPlugin implements IModPlugin {
 
 		@Override
 		public void setRecipe(IRecipeLayoutBuilder builder, FluidViewRecipe recipe, IFocusGroup focuses) {
+			if (refinery()) {
+				builder.addInputSlot(3, 13).setStandardSlotBackground().addItemStacks(recipe.items().getFirst());
+				for (int i = 0; i < recipe.fluids().size(); i++)
+					fluidPort(builder, recipe.fluids().get(i), 26 + 27 * i, false);
+				builder.addOutputSlot(145, 13).setStandardSlotBackground().add(recipe.results().getFirst());
+				return;
+			}
+			if (machine.block() == Juganism.reactionChamber.asItem()) {
+				builder.addInputSlot(2, 13).setStandardSlotBackground().addItemStacks(recipe.items().getFirst());
+				fluidPort(builder, recipe.fluids().getFirst(), 24, false);
+				fluidPort(builder, recipe.fluids().get(1), 68, false);
+				if (!recipe.results().isEmpty())
+					builder.addOutputSlot(110, 13).setStandardSlotBackground().add(recipe.results().getFirst());
+				if (!recipe.fluidResults().isEmpty()) fluidPort(builder, recipe.fluidResults().getFirst(), 135, true);
+				return;
+			}
+			if (slurry() || evaporation()) {
+				if (machine.block() == Juganism.oxidizer.asItem() || machine.block() == Juganism.pigmentExtractor.asItem()) {
+					builder.addInputSlot(16, 13).setStandardSlotBackground().addItemStacks(recipe.items().getFirst());
+					fluidPort(builder, recipe.fluidResults().getFirst(), 132, true);
+					return;
+				}
+				fluidPort(builder, recipe.fluids().getFirst(), 16, false);
+				if (!recipe.items().isEmpty())
+					builder.addInputSlot(74, 13).setStandardSlotBackground().addItemStacks(recipe.items().getFirst());
+				if (recipe.retainedInputs().contains(1)) {
+					var sample = recipe.fluids().get(1);
+					long volume = sample.mb() * bucketVolume / 1000;
+					builder.addSlot(mezz.jei.api.recipe.RecipeIngredientRole.CRAFTING_STATION, 74, 13)
+							.setStandardSlotBackground().setFluidRenderer(volume, false, 16, 16).add(sample.fluid(), volume);
+				} else if (recipe.fluids().size() > 1) fluidPort(builder, recipe.fluids().get(1), 74, false);
+				if (recipe.results().isEmpty()) fluidPort(builder, recipe.fluidResults().getFirst(), 132, true);
+				else builder.addOutputSlot(132, 13).setStandardSlotBackground().add(recipe.results().getFirst());
+				return;
+			}
+			if (gasProcess()) {
+				boolean rotary = machine.block() == Juganism.rotary.asItem();
+				boolean single = machine.block() == Juganism.centrifuge.asItem() || machine.block() == Juganism.activator.asItem();
+				boolean condense = single || rotary && condensing(recipe);
+				for (int i = 0; i < (single || rotary ? 2 : 3); i++) {
+					boolean out = single || rotary ? (i == 1) == condense : i == 2;
+					var dose = out ? recipe.fluidResults().getFirst() : recipe.fluids().get(rotary ? 0 : i);
+					long volume = dose.mb() * bucketVolume / 1000;
+					int x = i == 0 ? 16 : i == 1 ? 132 : 74;
+					var slot = out ? builder.addOutputSlot(x, 13) : builder.addInputSlot(x, 13);
+					slot.setStandardSlotBackground().setFluidRenderer(volume, false, 16, 16).add(dose.fluid(), volume);
+				}
+				return;
+			}
+			if (separator()) {
+				// Show a full sample of each gas, even for a single mB. Match the in-world outlets.
+				for (int i = 0; i < 3; i++) {
+					var dose = i == 0 ? recipe.fluids().getFirst() : recipe.fluidResults().get(i - 1);
+					long volume = dose.mb() * bucketVolume / 1000;
+					var slot = i == 0 ? builder.addInputSlot(74, 13) : builder.addOutputSlot(i == 1 ? 16 : 132, 13);
+					slot.setStandardSlotBackground().setFluidRenderer(volume, false, 16, 16).add(dose.fluid(), volume);
+				}
+				return;
+			}
 			if (!recipe.tool().isEmpty()) {
 				builder.addSlot(mezz.jei.api.recipe.RecipeIngredientRole.CRAFTING_STATION, 0, 39).setStandardSlotBackground().addItemStacks(recipe.tool());
 			}
@@ -618,6 +1033,13 @@ public class JugcraftJeiPlugin implements IModPlugin {
 				builder.addSlot(recipe.retainedInputs().contains(i) ? mezz.jei.api.recipe.RecipeIngredientRole.CRAFTING_STATION : mezz.jei.api.recipe.RecipeIngredientRole.INPUT, x, SLOT_Y).setStandardSlotBackground().add(fluid.fluid(), fluid.mb() * bucketVolume / 1000);
 				x += 18;
 			}
+            if (machine.block() == Juganism.liquifier.asItem()) {
+                var paste = recipe.fluidResults().getFirst();
+                builder.addOutputSlot(94, SLOT_Y).setOutputSlotBackground().add(paste.fluid(), paste.mb() * bucketVolume / 1000);
+                if (!recipe.results().isEmpty())
+                    builder.addOutputSlot(132, SLOT_Y).setOutputSlotBackground().add(recipe.results().getFirst());
+                return;
+            }
 			x = 92;
 			for (FluidAmount fluid : recipe.fluidResults()) {
 				builder.addOutputSlot(x, SLOT_Y).setOutputSlotBackground().add(fluid.fluid(), fluid.mb() * bucketVolume / 1000);
@@ -631,12 +1053,176 @@ public class JugcraftJeiPlugin implements IModPlugin {
 
 		@Override
 		public void createRecipeExtras(IRecipeExtrasBuilder builder, FluidViewRecipe recipe, IFocusGroup focuses) {
-			builder.addAnimatedRecipeArrow(recipe.ticks()).setPosition(60, SLOT_Y + 1);
+			if (refinery() || separator() || gasProcess() || slurry() || evaporation()) return;
+			builder.addAnimatedRecipeArrowWidget(recipe.ticks()).setPosition(60, SLOT_Y + 1);
 		}
 
 		@Override
 		public void draw(FluidViewRecipe recipe, IRecipeSlotsView slots, GuiGraphicsExtractor graphics, double mouseX, double mouseY) {
 			var font = Minecraft.getInstance().font;
+			if (refinery()) {
+				int tier = 1 + recipe.ticks() / 50;
+				graphics.text(font, "Tier " + tier, 2, 1, TEXT, false);
+				String price = String.format(Locale.ROOT, "%,d JE", recipe.items().getFirst().getFirst().getCount()
+						* io.github.jimbozoomer.jugcraft.juganism.RefineryEntity.PRICE);
+				graphics.text(font, price, 161 - font.width(price), 1, TEXT, false);
+				graphics.text(font, ">", 131, 17, TEXT, false);
+				for (int i = 0; i < recipe.fluids().size(); i++) {
+					String dose = Integer.toString(recipe.fluids().get(i).mb());
+					graphics.text(font, dose, 34 + 27 * i - font.width(dose) / 2, 33, TEXT, false);
+				}
+				if (!recipe.fluids().isEmpty()) graphics.text(font, "mB", 3, 33, TEXT, false);
+				String timing = recipe.ticks() + "t base   " + RefineryRecipes.ticks(tier, 8) + "t fully boosted";
+				graphics.text(font, timing, 82 - font.width(timing) / 2, 47, TEXT, false);
+				return;
+			}
+            if (machine.block() == Juganism.rockSynthesizer.asItem()) {
+                graphics.text(font, recipe.fluids().get(0).mb() + " water + " + recipe.fluids().get(1).mb() + " lava (mB)", 0, 27, TEXT, false);
+                graphics.text(font, String.format(Locale.ROOT, "Single   %.2f s   %,d JE/t",
+                        recipe.ticks() / 20.0, recipe.energyPerTick()), 0, 38, TEXT, false);
+                graphics.text(font, String.format(Locale.ROOT, "Plant   %.3f s   %,d JE/t / line",
+                        recipe.ticks() / 40.0, recipe.energyPerTick() * 8 / 5), 0, 49, TEXT, false);
+                return;
+            }
+            if (machine.block() == Juganism.liquifier.asItem()) {
+                String volume = recipe.fluidResults().getFirst().mb() + " mB";
+                graphics.text(font, volume, 161 - font.width(volume), 28, TEXT, false);
+            }
+			if (evaporation()) {
+				for (int i = 0; i < 2; i++) {
+					var dose = (i == 0 ? recipe.fluids() : recipe.fluidResults()).getFirst();
+					int x = i == 0 ? 24 : 140;
+					String label = switch (BuiltInRegistries.FLUID.getKey(dose.fluid()).getPath()) {
+						case "water" -> "Water";
+						case "brine" -> "Brine";
+						default -> "Lithium";
+					};
+					graphics.text(font, label, x - font.width(label) / 2, 1, TEXT, false);
+					String amount = dose.mb() + " mB";
+					graphics.text(font, amount, x - font.width(amount) / 2, 33, TEXT, false);
+				}
+				SeparatorScreen.arrow(graphics, 82, 21, 1, TEXT);
+				String note = "Heat above 300 K";
+				graphics.text(font, note, 82 - font.width(note) / 2, 48, TEXT, false);
+				return;
+			}
+			if (machine.block() == Juganism.reactionChamber.asItem()) {
+				graphics.text(font, "In", 5, 1, TEXT, false);
+				if (!recipe.results().isEmpty()) graphics.text(font, "Out", 109, 1, TEXT, false);
+				for (int i = 0; i < 3; i++) {
+					if (i == 2 && recipe.fluidResults().isEmpty()) continue;
+					var dose = i == 2 ? recipe.fluidResults().getFirst() : recipe.fluids().get(i);
+					int x = i == 0 ? 32 : i == 1 ? 76 : 145;
+					String label = switch (BuiltInRegistries.FLUID.getKey(dose.fluid()).getPath()) {
+						case "water" -> "Water";
+						case "ethylene" -> "C2H4";
+						case "liquid_ethene" -> "Liquid";
+						case "oxygen" -> "O2";
+						case "hydrogen" -> "H2";
+						default -> "Gas";
+					};
+					graphics.text(font, label, x - font.width(label) / 2, 1, TEXT, false);
+					String volume = dose.mb() + " mB";
+					graphics.text(font, volume, x - font.width(volume) / 2, 33, TEXT, false);
+				}
+				SeparatorScreen.arrow(graphics, 97, 21, 1, TEXT);
+				String power = recipe.energyPerTick() + " JE/t  " + recipe.ticks() + " t";
+				graphics.text(font, power, 82 - font.width(power) / 2, 48, TEXT, false);
+				return;
+			}
+			if (slurry()) {
+				if (machine.block() == Juganism.oxidizer.asItem() || machine.block() == Juganism.pigmentExtractor.asItem()) {
+					var product = recipe.fluidResults().getFirst();
+					String name = Component.translatable(BuiltInRegistries.FLUID.getKey(product.fluid()).toLanguageKey("block")).getString();
+					graphics.text(font, name, 82 - font.width(name) / 2, 1, TEXT, false);
+					SeparatorScreen.arrow(graphics, 82, 21, 1, TEXT);
+					String amount = product.mb() + " mB";
+					graphics.text(font, amount, 140 - font.width(amount) / 2, 33, TEXT, false);
+					String power = recipe.energyPerTick() + " JE/t  " + recipe.ticks() + " t";
+					graphics.text(font, power, 82 - font.width(power) / 2, 48, TEXT, false);
+					return;
+				}
+				if (machine.block() == Juganism.paintingMachine.asItem() || machine.block() == Juganism.synthesizer.asItem()) {
+					var pigment = recipe.fluids().getFirst();
+					String color = GasProcessScreen.label(pigment.fluid());
+					graphics.text(font, color, 24 - font.width(color) / 2, 1, TEXT, false);
+					graphics.text(font, "+", 51, 17, TEXT, false);
+					SeparatorScreen.arrow(graphics, 111, 21, 1, TEXT);
+					String amount = pigment.mb() + " mB";
+					graphics.text(font, amount, 24 - font.width(amount) / 2, 33, TEXT, false);
+					String cost = recipe.energyPerTick() + " JE/t  " + recipe.ticks() + " t";
+					graphics.text(font, cost, 82 - font.width(cost) / 2, 48, TEXT, false);
+					return;
+				}
+				boolean copy = recipe.retainedInputs().contains(1);
+				boolean wash = machine.block() == Juganism.washer.asItem();
+				boolean crystals = machine.block() == Juganism.crystallizer.asItem();
+				String kind = BuiltInRegistries.FLUID.getKey((crystals ? recipe.fluids() : recipe.fluidResults())
+						.getFirst().fluid()).getPath();
+				boolean vapor = crystals && kind.endsWith("_vapor");
+				String metal = copy ? "" : vapor ? kind.substring(0, kind.length() - "_vapor".length()) : kind.split("_")[1];
+				String[] labels = copy ? new String[]{"UU", "Kept", "Copy"}
+						: vapor ? new String[]{"Vapor", "", kind.equals("brine_vapor") ? "Salt" : "Dust"}
+						: new String[]{crystals ? "Clean" : wash ? "Dirty" : "Acid gas", wash ? "Water" : "Ore",
+								crystals ? "Crystal" : wash ? "Clean" : "Dirty"};
+				for (int i = 0; i < 3; i++) {
+					if (i == 1 && crystals) continue;
+					int x = 24 + i * 58;
+					graphics.text(font, labels[i], x - font.width(labels[i]) / 2, 1, TEXT, false);
+					if (i == 1 && !wash && !copy || i == 2 && crystals) continue;
+					String amount = (i == 2 ? recipe.fluidResults().getFirst() : recipe.fluids().get(i)).mb() + " mB";
+					graphics.text(font, amount, x - font.width(amount) / 2, 33, TEXT, false);
+				}
+				if (!crystals) graphics.text(font, "+", 50, 17, TEXT, false);
+				SeparatorScreen.arrow(graphics, crystals ? 82 : 111, 21, 1, TEXT);
+				String cost = (copy ? "" : Character.toUpperCase(metal.charAt(0)) + metal.substring(1) + "  ")
+						+ recipe.energyPerTick() + " JE/t  " + recipe.ticks() + " t";
+				graphics.text(font, cost, 82 - font.width(cost) / 2, 48, TEXT, false);
+				return;
+			}
+			if (gasProcess()) {
+				boolean rotary = machine.block() == Juganism.rotary.asItem();
+				boolean single = machine.block() == Juganism.centrifuge.asItem() || machine.block() == Juganism.activator.asItem();
+				boolean condense = single || rotary && condensing(recipe);
+				for (int i = 0; i < (single || rotary ? 2 : 3); i++) {
+					int x = i == 0 ? 24 : i == 1 ? 140 : 82;
+					boolean out = single || rotary ? (i == 1) == condense : i == 2;
+					var dose = out ? recipe.fluidResults().getFirst() : recipe.fluids().get(rotary ? 0 : i);
+					String name = GasProcessScreen.label(dose.fluid());
+					String amount = dose.mb() + " mB";
+					graphics.text(font, name, x - font.width(name) / 2, 1, TEXT, false);
+					graphics.text(font, amount, x - font.width(amount) / 2, 33, TEXT, false);
+				}
+				if (rotary || single) {
+					String mode = single ? (machine.block() == Juganism.activator.asItem() ? "Activate" : "Separate")
+							: condense ? "Condense" : "Vaporize";
+					graphics.text(font, mode, 82 - font.width(mode) / 2, 6, TEXT, false);
+					SeparatorScreen.arrow(graphics, 82, 25, condense ? 1 : -1, TEXT);
+				} else {
+					SeparatorScreen.arrow(graphics, 53, 21, 1, TEXT);
+					SeparatorScreen.arrow(graphics, 111, 21, -1, TEXT);
+				}
+				String cost = machine.block() == Juganism.activator.asItem() ? "Requires daylight"
+						: machine.block() == Juganism.pigmentMixer.asItem() || machine.block() == Juganism.chemicalInfuser.asItem()
+						? "JE per batch  200 / 100 large" : recipe.energyPerTick() + " JE per batch";
+				graphics.text(font, cost, 82 - font.width(cost) / 2, 48, TEXT, false);
+				return;
+			}
+			if (separator()) {
+				var inlet = recipe.fluids().getFirst().fluid();
+				for (int i = 0; i < 3; i++) {
+					int x = i == 0 ? 82 : i == 1 ? 24 : 140;
+					String name = SeparatorScreen.gaugeName(i, inlet);
+					String amount = (i == 0 ? recipe.fluids().getFirst() : recipe.fluidResults().get(i - 1)).mb() + " mB";
+					graphics.text(font, name, x - font.width(name) / 2, 1, TEXT, false);
+					graphics.text(font, amount, x - font.width(amount) / 2, 33, TEXT, false);
+				}
+				SeparatorScreen.arrow(graphics, 53, 21, -1, TEXT);
+				SeparatorScreen.arrow(graphics, 111, 21, 1, TEXT);
+				String cost = recipe.energyPerTick() + " JE per split";
+				graphics.text(font, cost, 82 - font.width(cost) / 2, 48, TEXT, false);
+				return;
+			}
 			boolean chance = recipe.independentResults();
 			if (chance) {
 				for (int i = 0; i < recipe.results().size(); i++) {

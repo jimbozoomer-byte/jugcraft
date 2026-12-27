@@ -1,0 +1,898 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "deep_sky_glass": "jugcraft:block/deep_sky_glass",
+    "gilded_sail_pearl": "jugcraft:block/gilded_sail_pearl",
+    "gilt_stem": "jugcraft:block/gilt_stem",
+    "sail_pearl": "jugcraft:block/sail_pearl",
+    "skiff_enamel": "jugcraft:block/skiff_enamel",
+    "sounder_tile": "jugcraft:block/sounder_tile",
+    "particle": "jugcraft:block/skiff_enamel"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        3
+      ],
+      "to": [
+        14,
+        2,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#skiff_enamel",
+          "uv": [
+            2,
+            14,
+            14,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#skiff_enamel",
+          "uv": [
+            2,
+            14,
+            14,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#skiff_enamel",
+          "uv": [
+            3,
+            14,
+            13,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#skiff_enamel",
+          "uv": [
+            3,
+            14,
+            13,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#gilded_sail_pearl",
+          "uv": [
+            2,
+            3,
+            14,
+            13
+          ]
+        },
+        "down": {
+          "texture": "#skiff_enamel",
+          "uv": [
+            2,
+            3,
+            14,
+            13
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        2,
+        7
+      ],
+      "to": [
+        9,
+        5,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gilt_stem",
+          "uv": [
+            7,
+            11,
+            9,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#gilt_stem",
+          "uv": [
+            7,
+            11,
+            9,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#gilt_stem",
+          "uv": [
+            7,
+            11,
+            9,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#gilt_stem",
+          "uv": [
+            7,
+            11,
+            9,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#gilt_stem",
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ]
+        },
+        "down": {
+          "texture": "#gilt_stem",
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        5,
+        5
+      ],
+      "to": [
+        12,
+        7,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sounder_tile",
+          "uv": [
+            4,
+            9,
+            12,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#sounder_tile",
+          "uv": [
+            4,
+            9,
+            12,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#sounder_tile",
+          "uv": [
+            5,
+            9,
+            11,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#sounder_tile",
+          "uv": [
+            5,
+            9,
+            11,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#sail_pearl",
+          "uv": [
+            4,
+            5,
+            12,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#sounder_tile",
+          "uv": [
+            4,
+            5,
+            12,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        6,
+        6
+      ],
+      "to": [
+        4,
+        8,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gilded_sail_pearl",
+          "uv": [
+            12,
+            8,
+            14,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#gilded_sail_pearl",
+          "uv": [
+            2,
+            8,
+            4,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#gilded_sail_pearl",
+          "uv": [
+            6,
+            8,
+            10,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#gilded_sail_pearl",
+          "uv": [
+            6,
+            8,
+            10,
+            10
+          ]
+        },
+        "up": {
+          "texture": "#gilded_sail_pearl",
+          "uv": [
+            2,
+            6,
+            4,
+            10
+          ]
+        },
+        "down": {
+          "texture": "#gilded_sail_pearl",
+          "uv": [
+            2,
+            6,
+            4,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        12,
+        6,
+        6
+      ],
+      "to": [
+        14,
+        8,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gilded_sail_pearl",
+          "uv": [
+            2,
+            8,
+            4,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#gilded_sail_pearl",
+          "uv": [
+            12,
+            8,
+            14,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#gilded_sail_pearl",
+          "uv": [
+            6,
+            8,
+            10,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#gilded_sail_pearl",
+          "uv": [
+            6,
+            8,
+            10,
+            10
+          ]
+        },
+        "up": {
+          "texture": "#gilded_sail_pearl",
+          "uv": [
+            12,
+            6,
+            14,
+            10
+          ]
+        },
+        "down": {
+          "texture": "#gilded_sail_pearl",
+          "uv": [
+            12,
+            6,
+            14,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        7,
+        6
+      ],
+      "to": [
+        11,
+        9,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#deep_sky_glass",
+          "uv": [
+            5,
+            7,
+            11,
+            9
+          ]
+        },
+        "south": {
+          "texture": "#deep_sky_glass",
+          "uv": [
+            5,
+            7,
+            11,
+            9
+          ]
+        },
+        "west": {
+          "texture": "#deep_sky_glass",
+          "uv": [
+            6,
+            7,
+            10,
+            9
+          ]
+        },
+        "east": {
+          "texture": "#deep_sky_glass",
+          "uv": [
+            6,
+            7,
+            10,
+            9
+          ]
+        },
+        "up": {
+          "texture": "#deep_sky_glass",
+          "uv": [
+            5,
+            6,
+            11,
+            10
+          ]
+        },
+        "down": {
+          "texture": "#deep_sky_glass",
+          "uv": [
+            5,
+            6,
+            11,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1.5899999999999999,
+        8,
+        6.9
+      ],
+      "to": [
+        2.59,
+        10.5,
+        7.9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sail_pearl",
+          "uv": [
+            13.41,
+            5.5,
+            14.41,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#sail_pearl",
+          "uv": [
+            1.5899999999999999,
+            5.5,
+            2.59,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#sail_pearl",
+          "uv": [
+            6.9,
+            5.5,
+            7.9,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#sail_pearl",
+          "uv": [
+            8.1,
+            5.5,
+            9.1,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#gilt_stem",
+          "uv": [
+            1.5899999999999999,
+            6.9,
+            2.59,
+            7.9
+          ]
+        },
+        "down": {
+          "texture": "#sail_pearl",
+          "uv": [
+            1.5899999999999999,
+            8.1,
+            2.59,
+            9.1
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3.56,
+        7,
+        7.6
+      ],
+      "to": [
+        4.5600000000000005,
+        12.0,
+        8.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sail_pearl",
+          "uv": [
+            11.44,
+            4.0,
+            12.44,
+            9
+          ]
+        },
+        "south": {
+          "texture": "#sail_pearl",
+          "uv": [
+            3.56,
+            4.0,
+            4.5600000000000005,
+            9
+          ]
+        },
+        "west": {
+          "texture": "#sail_pearl",
+          "uv": [
+            7.6,
+            4.0,
+            8.6,
+            9
+          ]
+        },
+        "east": {
+          "texture": "#sail_pearl",
+          "uv": [
+            7.4,
+            4.0,
+            8.4,
+            9
+          ]
+        },
+        "up": {
+          "texture": "#gilt_stem",
+          "uv": [
+            3.56,
+            7.6,
+            4.5600000000000005,
+            8.6
+          ]
+        },
+        "down": {
+          "texture": "#sail_pearl",
+          "uv": [
+            3.56,
+            7.4,
+            4.5600000000000005,
+            8.4
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5.53,
+        6.9,
+        8.3
+      ],
+      "to": [
+        6.53,
+        13.5,
+        9.3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sail_pearl",
+          "uv": [
+            9.469999999999999,
+            2.5,
+            10.469999999999999,
+            9
+          ]
+        },
+        "south": {
+          "texture": "#sail_pearl",
+          "uv": [
+            5.53,
+            2.5,
+            6.53,
+            9
+          ]
+        },
+        "west": {
+          "texture": "#sail_pearl",
+          "uv": [
+            8.3,
+            2.5,
+            9.3,
+            9
+          ]
+        },
+        "east": {
+          "texture": "#sail_pearl",
+          "uv": [
+            6.699999999999999,
+            2.5,
+            7.699999999999999,
+            9
+          ]
+        },
+        "up": {
+          "texture": "#gilt_stem",
+          "uv": [
+            5.53,
+            8.3,
+            6.53,
+            9.3
+          ]
+        },
+        "down": {
+          "texture": "#sail_pearl",
+          "uv": [
+            5.53,
+            6.699999999999999,
+            6.53,
+            7.699999999999999
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.5,
+        6.9,
+        9.0
+      ],
+      "to": [
+        8.5,
+        15.0,
+        10.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sail_pearl",
+          "uv": [
+            7.5,
+            1.0,
+            8.5,
+            9
+          ]
+        },
+        "south": {
+          "texture": "#sail_pearl",
+          "uv": [
+            7.5,
+            1.0,
+            8.5,
+            9
+          ]
+        },
+        "west": {
+          "texture": "#sail_pearl",
+          "uv": [
+            9.0,
+            1.0,
+            10.0,
+            9
+          ]
+        },
+        "east": {
+          "texture": "#sail_pearl",
+          "uv": [
+            6.0,
+            1.0,
+            7.0,
+            9
+          ]
+        },
+        "up": {
+          "texture": "#gilt_stem",
+          "uv": [
+            7.5,
+            9.0,
+            8.5,
+            10.0
+          ]
+        },
+        "down": {
+          "texture": "#sail_pearl",
+          "uv": [
+            7.5,
+            6.0,
+            8.5,
+            7.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        9.47,
+        6.9,
+        8.3
+      ],
+      "to": [
+        10.47,
+        13.5,
+        9.3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sail_pearl",
+          "uv": [
+            5.529999999999999,
+            2.5,
+            6.529999999999999,
+            9
+          ]
+        },
+        "south": {
+          "texture": "#sail_pearl",
+          "uv": [
+            9.47,
+            2.5,
+            10.47,
+            9
+          ]
+        },
+        "west": {
+          "texture": "#sail_pearl",
+          "uv": [
+            8.3,
+            2.5,
+            9.3,
+            9
+          ]
+        },
+        "east": {
+          "texture": "#sail_pearl",
+          "uv": [
+            6.699999999999999,
+            2.5,
+            7.699999999999999,
+            9
+          ]
+        },
+        "up": {
+          "texture": "#gilt_stem",
+          "uv": [
+            9.47,
+            8.3,
+            10.47,
+            9.3
+          ]
+        },
+        "down": {
+          "texture": "#sail_pearl",
+          "uv": [
+            9.47,
+            6.699999999999999,
+            10.47,
+            7.699999999999999
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        11.44,
+        7,
+        7.6
+      ],
+      "to": [
+        12.44,
+        12.0,
+        8.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sail_pearl",
+          "uv": [
+            3.5600000000000005,
+            4.0,
+            4.5600000000000005,
+            9
+          ]
+        },
+        "south": {
+          "texture": "#sail_pearl",
+          "uv": [
+            11.44,
+            4.0,
+            12.44,
+            9
+          ]
+        },
+        "west": {
+          "texture": "#sail_pearl",
+          "uv": [
+            7.6,
+            4.0,
+            8.6,
+            9
+          ]
+        },
+        "east": {
+          "texture": "#sail_pearl",
+          "uv": [
+            7.4,
+            4.0,
+            8.4,
+            9
+          ]
+        },
+        "up": {
+          "texture": "#gilt_stem",
+          "uv": [
+            11.44,
+            7.6,
+            12.44,
+            8.6
+          ]
+        },
+        "down": {
+          "texture": "#sail_pearl",
+          "uv": [
+            11.44,
+            7.4,
+            12.44,
+            8.4
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        13.41,
+        8,
+        6.9
+      ],
+      "to": [
+        14.41,
+        10.5,
+        7.9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sail_pearl",
+          "uv": [
+            1.5899999999999999,
+            5.5,
+            2.59,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#sail_pearl",
+          "uv": [
+            13.41,
+            5.5,
+            14.41,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#sail_pearl",
+          "uv": [
+            6.9,
+            5.5,
+            7.9,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#sail_pearl",
+          "uv": [
+            8.1,
+            5.5,
+            9.1,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#gilt_stem",
+          "uv": [
+            13.41,
+            6.9,
+            14.41,
+            7.9
+          ]
+        },
+        "down": {
+          "texture": "#sail_pearl",
+          "uv": [
+            13.41,
+            8.1,
+            14.41,
+            9.1
+          ]
+        }
+      }
+    }
+  ]
+}

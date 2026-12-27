@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "jugcraft:block/ore_refinery/conveyor"
+    },
+    "axis=z": {
+      "model": "jugcraft:block/ore_refinery/conveyor",
+      "y": 270
+    }
+  }
+}

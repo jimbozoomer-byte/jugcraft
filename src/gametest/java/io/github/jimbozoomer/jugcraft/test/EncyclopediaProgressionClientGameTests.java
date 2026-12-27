@@ -4,6 +4,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import io.github.jimbozoomer.jugcraft.client.EncyclopediaClient;
 import io.github.jimbozoomer.jugcraft.client.EncyclopediaRoutesScreen;
 import io.github.jimbozoomer.jugcraft.client.EncyclopediaScreen;
+import io.github.jimbozoomer.jugcraft.client.GuideAtlas;
 import io.github.jimbozoomer.jugcraft.client.HandbookScreen;
 import io.github.jimbozoomer.jugcraft.guide.encyclopedia.EncyclopediaPayload;
 import io.github.jimbozoomer.jugcraft.guide.encyclopedia.ProgressionRoutes;
@@ -73,35 +74,27 @@ public final class EncyclopediaProgressionClientGameTests implements FabricClien
 			check(technology != null && magic != null, "Both route maps are on the client");
 
 			context.getInput().pressKey(EncyclopediaClient.key());
-			context.waitForScreen(EncyclopediaScreen.class);
+            context.waitForScreen(GuideAtlas.class);
 			int requested = context.computeOnClient(client -> EncyclopediaClient.sequence());
 			context.waitFor(client -> EncyclopediaClient.navigator().applied() >= requested
 					&& EncyclopediaClient.navigator().pages().stream().anyMatch(page -> page.id().equals("route_technology"))
 					&& EncyclopediaClient.navigator().pages().stream().anyMatch(page -> page.id().equals("route_magic")));
-			context.clickScreenButton("ui.jugcraft.contents");
-			context.waitTicks(2);
-
-			// Technology: the Map tab shows a tile for every step.
-			context.runOnClient(mc -> ((EncyclopediaScreen)mc.gui.screen()).pressChapter("technology"));
-			context.waitForScreen(EncyclopediaRoutesScreen.class);
-			context.clickScreenButton("ui.jugcraft.book.route_map");
-			context.waitFor(client -> routes(client).mapShown());
-			int tiles = context.computeOnClient(client -> routes(client).mapNodes().size());
+            context.runOnClient(client -> ((GuideAtlas)client.gui.screen()).open("technology", "osmium_ingot"));
+            int tiles = context.computeOnClient(mc -> ((GuideAtlas)mc.gui.screen()).nodeCount());
 			check(tiles == technology.steps().size(), "Every technology step is a tile: " + tiles);
 			shot(context, "encyclopedia_route_map_technology");
 
-			// The keyboard selects the second step (smelting tin); Enter follows it to its handbook page; Esc comes back.
-			context.getInput().pressKey(InputConstants.KEY_DOWN);
-			context.getInput().pressKey(InputConstants.KEY_DOWN);
+            context.getInput().pressKey(InputConstants.KEY_RETURN);
+            context.waitForScreen(EncyclopediaRoutesScreen.class);
 			context.waitTicks(2);
 			String selected = context.computeOnClient(client -> routes(client).selectedStep());
-			check(selected.equals(technology.steps().get(1).id()), "Down twice selects the second step: " + selected);
+            check(selected.equals(technology.steps().get(1).id()), "Enter traces the selected osmium recipe: " + selected);
 			boolean live = context.computeOnClient(client -> client.gui.screen().children().stream().anyMatch(child -> child instanceof Button button
 					&& button.getMessage().getString().equals(Component.translatable("ui.jugcraft.book.recipe_page").getString()) && button.active));
 			check(live, "A made step offers this server's live recipe");
 			shot(context, "encyclopedia_route_map_step");
-			check(technology.steps().get(1).entry().type().equals("handbook"), "The tin ingot's entry is a handbook page");
-			context.getInput().pressKey(InputConstants.KEY_RETURN);
+            check(technology.steps().get(1).entry().type().equals("handbook"), "Osmium's entry is a handbook page");
+            context.clickScreenButton("ui.jugcraft.book.open_entry");
 			context.waitForScreen(HandbookScreen.class);
 			shot(context, "encyclopedia_route_map_handbook_entry");
 			context.getInput().pressKey(InputConstants.KEY_ESCAPE);
@@ -125,13 +118,16 @@ public final class EncyclopediaProgressionClientGameTests implements FabricClien
 
 			// Magic: its own map; an item's Encyclopedia lesson and back.
 			context.getInput().pressKey(InputConstants.KEY_BACKSPACE);
-			context.waitFor(client -> routes(client).route() < 0);
-			context.runOnClient(client -> routes(client).showMap(1));
-			context.waitFor(client -> routes(client).mapShown() && routes(client).mapNodes().size() == magic.steps().size());
+            context.waitForScreen(GuideAtlas.class);
+            context.runOnClient(client -> {
+                var atlas = (GuideAtlas)client.gui.screen();
+                check(atlas.open("magic", "assayers_scale") && atlas.nodeCount() == magic.steps().size(), "All magic nodes are present");
+            });
 			shot(context, "encyclopedia_route_map_magic");
 			int scale = indexOf(magic, "assayers_scale");
 			check(magic.steps().get(scale).entry().type().equals("page"), "The Assayer's Scale opens an Encyclopedia lesson");
-			context.runOnClient(client -> routes(client).selectStep(scale));
+            context.getInput().pressKey(InputConstants.KEY_RETURN);
+            context.waitForScreen(EncyclopediaRoutesScreen.class);
 			context.waitTicks(2);
 			context.clickScreenButton("ui.jugcraft.book.open_entry");
 			context.waitForScreen(EncyclopediaScreen.class);

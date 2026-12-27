@@ -1,0 +1,523 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "falling_cup": "jugcraft:block/falling_cup",
+    "roused_curd": "jugcraft:block/roused_curd",
+    "sail_pearl": "jugcraft:block/sail_pearl",
+    "signal_opal": "jugcraft:block/signal_opal",
+    "sounder_tile": "jugcraft:block/sounder_tile",
+    "whey_rind": "jugcraft:block/whey_rind",
+    "particle": "jugcraft:block/sounder_tile"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        13,
+        2,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sounder_tile",
+          "uv": [
+            3,
+            14,
+            13,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#sounder_tile",
+          "uv": [
+            3,
+            14,
+            13,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#sounder_tile",
+          "uv": [
+            3,
+            14,
+            13,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#sounder_tile",
+          "uv": [
+            3,
+            14,
+            13,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#sounder_tile",
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ]
+        },
+        "down": {
+          "texture": "#sounder_tile",
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        2,
+        6
+      ],
+      "to": [
+        10,
+        8,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#signal_opal",
+          "uv": [
+            6,
+            8,
+            10,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#signal_opal",
+          "uv": [
+            6,
+            8,
+            10,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#signal_opal",
+          "uv": [
+            6,
+            8,
+            10,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#signal_opal",
+          "uv": [
+            6,
+            8,
+            10,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#signal_opal",
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ]
+        },
+        "down": {
+          "texture": "#signal_opal",
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        8,
+        1
+      ],
+      "to": [
+        14,
+        10,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sounder_tile",
+          "uv": [
+            2,
+            6,
+            14,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#sounder_tile",
+          "uv": [
+            2,
+            6,
+            14,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#sounder_tile",
+          "uv": [
+            1,
+            6,
+            15,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#sounder_tile",
+          "uv": [
+            1,
+            6,
+            15,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#signal_opal",
+          "uv": [
+            2,
+            1,
+            14,
+            15
+          ]
+        },
+        "down": {
+          "texture": "#sounder_tile",
+          "uv": [
+            2,
+            1,
+            14,
+            15
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        10,
+        3
+      ],
+      "to": [
+        12,
+        11,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sail_pearl",
+          "uv": [
+            4,
+            5,
+            12,
+            6
+          ]
+        },
+        "south": {
+          "texture": "#sail_pearl",
+          "uv": [
+            4,
+            5,
+            12,
+            6
+          ]
+        },
+        "west": {
+          "texture": "#sail_pearl",
+          "uv": [
+            3,
+            5,
+            11,
+            6
+          ]
+        },
+        "east": {
+          "texture": "#sail_pearl",
+          "uv": [
+            5,
+            5,
+            13,
+            6
+          ]
+        },
+        "up": {
+          "texture": "#sail_pearl",
+          "uv": [
+            4,
+            3,
+            12,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#sail_pearl",
+          "uv": [
+            4,
+            5,
+            12,
+            13
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        11,
+        4
+      ],
+      "to": [
+        11,
+        14,
+        7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#whey_rind",
+          "uv": [
+            5,
+            2,
+            11,
+            5
+          ]
+        },
+        "south": {
+          "texture": "#whey_rind",
+          "uv": [
+            5,
+            2,
+            11,
+            5
+          ]
+        },
+        "west": {
+          "texture": "#whey_rind",
+          "uv": [
+            4,
+            2,
+            7,
+            5
+          ]
+        },
+        "east": {
+          "texture": "#whey_rind",
+          "uv": [
+            9,
+            2,
+            12,
+            5
+          ]
+        },
+        "up": {
+          "texture": "#roused_curd",
+          "uv": [
+            5,
+            4,
+            11,
+            7
+          ]
+        },
+        "down": {
+          "texture": "#whey_rind",
+          "uv": [
+            5,
+            9,
+            11,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        11,
+        7
+      ],
+      "to": [
+        8,
+        14,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#whey_rind",
+          "uv": [
+            8,
+            2,
+            11,
+            5
+          ]
+        },
+        "south": {
+          "texture": "#whey_rind",
+          "uv": [
+            5,
+            2,
+            8,
+            5
+          ]
+        },
+        "west": {
+          "texture": "#whey_rind",
+          "uv": [
+            7,
+            2,
+            10,
+            5
+          ]
+        },
+        "east": {
+          "texture": "#whey_rind",
+          "uv": [
+            6,
+            2,
+            9,
+            5
+          ]
+        },
+        "up": {
+          "texture": "#roused_curd",
+          "uv": [
+            5,
+            7,
+            8,
+            10
+          ]
+        },
+        "down": {
+          "texture": "#whey_rind",
+          "uv": [
+            5,
+            6,
+            8,
+            9
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        8,
+        11,
+        7
+      ],
+      "to": [
+        11,
+        14,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#whey_rind",
+          "uv": [
+            5,
+            2,
+            8,
+            5
+          ]
+        },
+        "south": {
+          "texture": "#whey_rind",
+          "uv": [
+            8,
+            2,
+            11,
+            5
+          ]
+        },
+        "west": {
+          "texture": "#whey_rind",
+          "uv": [
+            7,
+            2,
+            10,
+            5
+          ]
+        },
+        "east": {
+          "texture": "#whey_rind",
+          "uv": [
+            6,
+            2,
+            9,
+            5
+          ]
+        },
+        "up": {
+          "texture": "#roused_curd",
+          "uv": [
+            8,
+            7,
+            11,
+            10
+          ]
+        },
+        "down": {
+          "texture": "#whey_rind",
+          "uv": [
+            8,
+            6,
+            11,
+            9
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1.8,
+        0,
+        0
+      ],
+      "to": [
+        1.8,
+        16,
+        16
+      ],
+      "faces": {
+        "west": {
+          "texture": "#falling_cup",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#falling_cup",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "light_emission": 12
+    }
+  ]
+}

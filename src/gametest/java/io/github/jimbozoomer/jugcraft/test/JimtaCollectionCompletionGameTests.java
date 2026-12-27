@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.util.ProblemReporter;
 
-/** Authored for the final combined batch; not executed during implementation. */
+/** Combined industrial collection acceptance checks. */
 public final class JimtaCollectionCompletionGameTests {
     @GameTest public void ironFurnaceKeepsNativeInventoryState(GameTestHelper h){
         var pos=new BlockPos(2,2,2);h.setBlock(pos,IndustrialConstruction.BLOCKS.get("iron_furnace"));
@@ -66,6 +66,16 @@ public final class JimtaCollectionCompletionGameTests {
         h.setBlock(pos.east(),Blocks.STONE);
         h.assertTrue(!h.getBlockState(pos).getValue(FactoryDecor.Frame.CONNECTIONS.get(Direction.EAST)),"Solid decoration is not mistaken for another frame");h.succeed();
     }
+    @GameTest public void shardRecipeCanActuallyGiveThePair(GameTestHelper h) {
+        var input = CraftingInput.of(2, 1, java.util.List.of(new ItemStack(Items.GLASS_PANE), new ItemStack(Items.PAPER)));
+        var recipe = h.getLevel().getServer().getRecipeManager()
+                .getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING, input, h.getLevel()).orElseThrow();
+        var output = recipe.value().assemble(input);
+        h.assertTrue(output.is(IndustrialProduction.ITEMS.get("jimta_fragile_fluid_shard"))
+                && output.getCount() == 2 && output.getMaxStackSize() >= 2, "The recipe should give two empty shells");
+        h.succeed();
+    }
+
     @GameTest public void fragileShardSealsAndConsumesOnlyOnCommittedFinalDrain(GameTestHelper h){
         var inventory=new net.minecraft.world.SimpleContainer(new ItemStack(IndustrialProduction.ITEMS.get("jimta_fragile_fluid_shard")));
         var slot=net.fabricmc.fabric.api.transfer.v1.item.ContainerStorage.of(inventory,null).getSlot(0);
@@ -75,6 +85,7 @@ public final class JimtaCollectionCompletionGameTests {
         try(var tx=net.fabricmc.fabric.api.transfer.v1.transaction.Transaction.openOuter()){
             h.assertTrue(storage.insert(water,FragileFluidShard.CAPACITY*2,tx)==FragileFluidShard.CAPACITY,"Shell accepts at most 500 mB");tx.commit();
         }
+        h.assertTrue(inventory.getItem(0).getMaxStackSize() == 1, "Each filled shell is separate");
         long half=FragileFluidShard.CAPACITY/2;
         try(var tx=net.fabricmc.fabric.api.transfer.v1.transaction.Transaction.openOuter()){
             h.assertTrue(storage.extract(lava,half,tx)==0,"Wrong fluid cannot drain");

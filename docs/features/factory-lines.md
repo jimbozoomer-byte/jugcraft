@@ -11,6 +11,14 @@ See [Pump house and machine sockets](factory-utilities.md) for direct controls, 
 3. Put a copper ingot into the press. Follow its plate into the drawer and look for three wires in the barrel. For a shorter line, feed the drawer ingots directly. The plate route uses spare material at the same yield.
 4. If nothing arrives, use the Workshop Diagnostic Probe on the exact touching faces. Check the JE socket, item direction, push setting, redstone and free output space. For a formed installation, open **Factory lines → Port map**, choose a socket and count from the front left at the bottom. The front is the near edge of the drawing. Installed machines show compass directions. In a catalog preview, **Turn** changes the hypothetical orientation.
 
+## Plan a JUGANISM batch
+
+Search **electric furnace raw iron** in **All jobs** to find the Energized Smelter. One ingot takes 200 ticks at 50 JE per tick. For a solar line, open the **Sun furnace** drawing below. To compare infusion supplies, search **metallurgic infuser redstone**.
+
+* Choose **Feed** to run a batch with a solid ingredient or **Pipe** to supply the same batch in mB. Pick one route. A 20 mB redstone job takes two dust on the solid route. The worksheet assumes an empty machine and uses the base recipe without upgrades.
+* The Presser consumes its listed parts. The CNC Stamper holds the die through the entire batch. The Precision Sawmill may drop sawdust, and the Recycler can finish without producing scrap. Only guaranteed output can cover the next job.
+* The planner shows one base lane. Multiply capacity by the lanes you can keep supplied. An upgraded factory changes throughput and power demand.
+
 ## Plan before building
 
 Open **Factory lines** from a machine, starter workshop, formed installation or the Technology section of the Field Guide. Search by station, recipe, item or fluid. Selecting the station header lists that machine's jobs. Select an input for sources and an output for uses. **Makes** and **Uses** reverse the lookup. Hover for tank numbers, alternatives and chances. **Back** retraces a route. **Done** returns to the original menu. Powered work can continue. Leaving manual bench work pauses your input.
@@ -22,7 +30,7 @@ Pick 1, 4, 16 or 64 batches. **Plan** starts a worksheet. Select an ingredient o
 - For interchangeable ingredients, choose a producer or select **Exact only** in the stock panel to use one particular variant. An assignment also fixes the variant so the rest of the stack will match. To reopen the choice, release the assignment, select Any match and switch the source to Gather this. Item and fluid stores stay separate.
 - **Gather** totals the remaining shortages. **Balance** lists assigned versus available material and leftover production. **Copy list** includes allocation by step. Stocks and choices are worksheet estimates. Check physical access, item condition and the right fluid grade.
 - Time and JE assume sequential base batches on one lane. Reserve tools and retained tank stock once per step. Allow for wear, fuel, startup, upgrades, availability and pauses. The worksheet never moves inventory or queues production.
-- The index covers standard single and multi-input recipes, ordinary electric smelting, fluid jobs, formed recipes and the three starter stations. Special simulations, generation and world gathering can have no rows. Use the ordinary Field Guide or Build list for crafting. Reopen after a data reload. Large custom packs may hit the transfer limit. The panel reports an incomplete index.
+- The index covers standard single and multi-input recipes, [JUGANISM workshop jobs](#plan-a-juganism-batch), fluid jobs, formed recipes and the three starter stations. Special simulations, generation and world gathering can have no rows. Use the ordinary Field Guide or Build list for crafting. Reopen after a data reload. Large custom packs may hit the transfer limit. The panel reports an incomplete index.
 
 ### Start from a Field Guide build list
 
@@ -42,7 +50,7 @@ This edits the existing companion product filter. It selects a possible product,
 
 | Equipment | Shared work | Reason to keep both |
 | --- | --- | --- |
-| Crusher and Pulverizer | The larger mill adds 42 missing breaking jobs from the shipped packs. | The Crusher is still useful early. Existing mill outputs, ore routes and bonus chances win on overlapping inputs. |
+| Crusher and Pulverizer | The larger mill adds 42 missing breaking jobs from the shipped packs. | Build the JUGANISM Crusher for new workshops. The original Crusher still works in existing factories. Mill outputs, ore routes and bonus chances stay intact. |
 | Compressor and Metal Press | The press takes 18 plate jobs, including forming, laminating seven materials and reclaiming pairs of metal casings. | The Compressor retains high compression, storage packing and dense lead and steel. Those two plates already have press uses. |
 | Press, drawer and construction | Draw copper or aluminum plate into wire. Press steel into siding, plate flooring into tread, concrete into pavers and board cast into fluting. Fire red kiln brick into clinker in the arc furnace. | Hand crafting remains available for builders. The starter bench keeps its original costs. |
 | Small workshop and powered line | Compare hand, fuel, bellows and electric jobs in one browser. | Hand work still provides a low infrastructure start. |
@@ -56,10 +64,10 @@ Open **Factory lines → Build guides**, or hold the **Workshop Diagnostic Probe
 
 | Guide | Build and check |
 | --- | --- |
-| Sun furnace | Leave sky above the solar panel. Point the battery at the electric furnace. Wait for daylight and try raw iron. |
+| Sun furnace | Leave sky above the Solar Generator. Place a Basic Energy Cube beside it. Sneak and use the empty output face with an empty hand, then place the Energized Smelter there. In daylight, try one raw iron. |
 | Spring tank | Line a one-block hole and add still water. Put the pump over the spring, the tank over the pump, and feed the pump from a solar battery. The source stays. |
 | Coal to wire | Point the heater and Stirling at each other. Feed its power through a battery and two cables. Follow the press, drawer and barrel instructions above. |
-| Steam cascade | Stack a tank, two turbines and a boiler. Use a separate iron shaft and load on each turbine. Connect a coal heater to the boiler's front. Select Superheated with an empty outlet, enable Auto down on all three stages, then add water and fuel. In a test with free capacity, 100 mB came back as 100 mB of water and the two loads received 400 and 200 JE. Keep both loads working. |
+| Steam cascade | Stack a tank, two turbines and a boiler. Give each turbine its own iron shaft and Tree Farm. Feed both farms oak saplings. Connect a coal heater to the boiler's front. Select Superheated with an empty outlet, enable Auto down on all three stages, then add water and fuel. In a test with free capacity, 100 mB came back as 100 mB of water and the two loads received 400 and 200 JE. Keep both loads working. |
 
 These four basic drawings share controls with the four [drive drawings](factory-utilities.md#measure-a-conversion) and four [alert circuits](factory-utilities.md#shift-change). All twelve can be pinned.
 

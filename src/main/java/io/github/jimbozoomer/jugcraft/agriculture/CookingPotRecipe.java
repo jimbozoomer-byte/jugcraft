@@ -217,6 +217,12 @@ public class CookingPotRecipe implements Recipe<CookingPotRecipe.Input> {
 		return JugcraftAgriculture.POT_COOKING;
 	}
 
+	/** The pot consumes counted stacks from its own ingredient slots. */
+	@Override
+	public boolean isSpecial() {
+		return true;
+	}
+
 	@Override
 	public PlacementInfo placementInfo() {
 		return PlacementInfo.NOT_PLACEABLE;

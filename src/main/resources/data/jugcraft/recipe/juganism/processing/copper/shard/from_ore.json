@@ -1,0 +1,20 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:injecting",
+  "ingredient": [
+    "minecraft:copper_ore",
+    "minecraft:deepslate_copper_ore"
+  ],
+  "result": {
+    "count": 4,
+    "id": "jugcraft:copper_shard"
+  },
+  "time": 200,
+  "infusion": "hydrogen_chloride",
+  "units": 200
+}

@@ -106,6 +106,51 @@ public class ExchangeGuideScreen extends Screen implements ScreenKit.Fitted {
 				Plate.Kind.WOOD, b -> onClose()));
 	}
 
+    static void addTrees(GuideAtlas atlas) {
+        var book=new ExchangeGuideScreen(atlas);
+        // Entries refer to the guide's existing page indices. Each table follows actual market activities.
+        book.chapter(atlas,"exchange","Exchange",0, new int[][]{
+                {1,0},{2,1},{3,2},{4,3},{5,4},{6,4},{7,1},{8,7},{9,7},{10,7},{20,8},
+                {11,0},{12,11},{13,11},{14,13},{15,0},{16,15},{17,15},{18,17},{19,15},
+                {21,0},{35,2},{36,35},{37,35}});
+        book.chapter(atlas,"games","Tables & arcade",21, new int[][]{
+                {22,21},{23,21},{24,23},{25,23},{26,23},{27,23},{28,27},
+                {29,21},{30,29},{31,23},{32,29},{33,29},{34,29}});
+    }
+
+    private void chapter(GuideAtlas atlas,String id,String label,int root,int[][] links) {
+        if(root>=pages.size()) return;
+        var tree=atlas.tree(id,"Town life",label,FieldTrees.icon(pages.get(root).get("icon").getAsString()));
+        pageNode(atlas,tree,root,-1);
+        for(int[] link:links) if(link[0]<pages.size()) pageNode(atlas,tree,link[0],link[1]);
+        if(root==0) tree.place("0",0,0).place("1",52,-43).place("2",116,-43).place("3",173,-43)
+                .place("4",231,-43).place("5",281,-76).place("6",281,-11)
+                .place("35",116,-102).place("36",173,-102).place("37",65,-138)
+                .place("7",52,17).place("8",110,17).place("20",169,17).place("9",99,64).place("10",52,82)
+                .place("11",-51,-42).place("12",-108,-42).place("13",-51,-102).place("14",-108,-102)
+                .place("15",-51,30).place("16",-51,88).place("17",-108,30).place("18",-166,30)
+                .place("19",-103,84).place("21",0,58);
+        else tree.place("21",0,0).place("22",0,-52).place("23",-67,0)
+                .place("24",-96,-57).place("25",-133,-22).place("26",-132,28)
+                .place("27",-94,64).place("28",-146,81).place("31",-46,75)
+                .place("29",66,0).place("30",103,-56).place("32",131,-10)
+                .place("33",117,47).place("34",60,66);
+    }
+
+    private void pageNode(GuideAtlas atlas,GuideAtlas.Tree tree,int i,int from) {
+        var entry=pages.get(i);
+        var text=entry.getAsJsonArray("text");
+        tree.node(""+i,FieldTrees.icon(entry.get("icon").getAsString()),entry.get("title").getAsString(),
+                text.isEmpty() ? "" : text.get(0).getAsString(),null,()->{
+                    if(i==21 && from>=0) atlas.open("games","");
+                    else {
+                        var paragraphs=new ArrayList<String>();
+                        for(var line:text) paragraphs.add(line.getAsString());
+                        Minecraft.getInstance().gui.setScreen(new AtlasLesson(atlas,""+i,paragraphs,null));
+                    }
+                },from<0 ? new String[0] : new String[]{""+from});
+    }
+
 	private void open(int index) {
 		if (index < 0 || index >= pages.size()) {
 			return;

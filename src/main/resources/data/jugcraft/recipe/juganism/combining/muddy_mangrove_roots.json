@@ -1,0 +1,19 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:combining",
+  "ingredient": "minecraft:mangrove_roots",
+  "result": {
+    "count": 1,
+    "id": "minecraft:muddy_mangrove_roots"
+  },
+  "time": 200,
+  "extra_input": {
+    "ingredient": "minecraft:mud",
+    "count": 1
+  }
+}

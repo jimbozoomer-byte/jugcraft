@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "minecraft:furnace",
+    "C": "#c:circuits/basic",
+    "S": "#c:ingots/steel",
+    "X": "jugcraft:steel_casing"
+  },
+  "pattern": [
+    "SCS",
+    "#X#",
+    "SSS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:fuelwood_heater"
+  }
+}

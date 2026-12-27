@@ -13,7 +13,7 @@ MARKS = {
     "red": ("...++++...","..++..++..",".++....++.",".+..##..+.","++.+@@+.++",
             "++.+@@+.++",".+..##..+.",".++....++.","..++..++..","...++++..."),
 }
-ROLES = dict(shellkeeper="Bellwater Shell Keeper", rancher="Milkglass Ranch Hand", charter="Lunaryan Chart Keeper", porter="Lunaryan Air Porter", tuner="Open Chime Tuner",
+ROLES = dict(shorehand="Bellwater Shorehand", shellkeeper="Bellwater Shell Keeper", rancher="Milkglass Ranch Hand", charter="Lunaryan Chart Keeper", porter="Lunaryan Air Porter", tuner="Open Chime Tuner",
              dairy="Milkglass Herdkeeper", warden="Pale Warden")
 BLOCKS = dict(guild_floor="Guild Parquet",crescent_chime="Crescent Chime Lamp",
               eclipse_beacon="Eclipse Beacon",inspection_west="West Inspection Seal",
@@ -26,6 +26,15 @@ for key,(name,_) in CITIES.items():
     ITEMS[key+"_chart"]=name+" Chart"
 
 TEXT = {k:v[0] for k,v in CITIES.items()} | {
+    "shore_tally":"Skiff tally  %s  •  Full loads aboard %s",
+    "shore_sell":"I marked the Shell Keeper in the red hat. Show one sample from your hand to sell one matching load for a selenite.",
+    "shore_beds":"Bellwater baskets  •  %s ripe, %s growing, %s short of water, %s need seed.",
+    "shore_north":"North row, X %s Z %s. See the sparks? Gather with an empty hand. Leave the young shells in place.",
+    "shore_south":"South row, X %s Z %s. See the sparks across the slip? Gather with an empty hand.",
+    "shore_water":"Keep each basket under water with an open water block beside it.",
+    "shore_seed":"Plant a Bellwater Mussel in an empty wet basket. The Shell Keeper sells starters.",
+    "shore_growing":"The shells are still growing. When the valves open, come back with an empty hand.",
+    "shore_closed":"I need the willow jetty and the basket rows to call the catch.",
     "pens_west":"West pen, by the sparks. %s of %s cows ready, %s calves. Use an Empty Moon Milk Can on the marked cow.",
     "pens_east":"East pen, by the sparks. %s of %s cows ready, %s calves. Use an Empty Moon Milk Can on the marked cow.",
     "pens_wait":"All %s cows are resting. %s calves in the pens. Try an Empty Moon Milk Can again in %s seconds.",

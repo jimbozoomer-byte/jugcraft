@@ -1,0 +1,6 @@
+{
+  "parent": "jugcraft:block/personal_barrel",
+  "textures": {
+    "top": "jugcraft:block/juganism/personal_barrel/top_open"
+  }
+}

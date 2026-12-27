@@ -87,7 +87,13 @@ def recipe_parts(data):
         return [(accepts(part["ingredient"]), part.get("count", 1)) for part in data["ingredients"]]
     if kind == "imbuement":
         return [(accepts(data["input"]), 1)]
-    return [(accepts(data["ingredient"]), data.get("input_count", 1))]
+    parts = [(accepts(data["ingredient"]), data.get("input_count", 1))]
+    if "infusion" in data:
+        # WorkshopRecipe.feedExample and feedCount show the first solid fuel for a fresh batch.
+        conversions = load(RES / "jugcraft/juganism_conversions.json")
+        item, credit = conversions[data["infusion"]][0]
+        parts.append(({item}, (data["units"] + credit - 1) // credit))
+    return parts
 
 
 def recipe_data(step_source, rid):
@@ -98,13 +104,20 @@ def recipe_data(step_source, rid):
 
 
 def machine_stations():
-    """jugcraft:<recipe type> -> jugcraft:<machine item>, read from MachineKind.java (its enum ids and recipeType())."""
+    """Resolve legacy machine types and compact workshop types from their Java registrations."""
     source = (JAVA / "machine/MachineKind.java").read_text(encoding="utf-8")
     ids = dict(re.findall(r'^\t([A-Z_]+)\("([a-z_]+)"', source, re.M))
     body = source[source.index("public String recipeType()"):]
     body = body[:body.index("default -> null;")]
     types = dict(re.findall(r'case ([A-Z_]+) -> "([a-z_]+)";', body))
-    return {f"jugcraft:{kind}": f"jugcraft:{ids[name]}" for name, kind in types.items() if name in ids}
+    stations = {f"jugcraft:{kind}": f"jugcraft:{ids[name]}" for name, kind in types.items() if name in ids}
+
+    workshop = (JAVA / "juganism/WorkshopRecipe.java").read_text(encoding="utf-8")
+    enum = (JAVA / "juganism/Juganism.java").read_text(encoding="utf-8").split("public enum Station {", 1)[1].split(";", 1)[0]
+    blocks = dict(re.findall(r'([A-Z_]+)\("([a-z_]+)",', enum))
+    for kind, station in re.findall(r'type\("([a-z_]+)", Juganism\.Station\.([A-Z_]+)\)', workshop):
+        stations[f"jugcraft:{kind}"] = f"jugcraft:{blocks[station]}"
+    return stations
 
 
 def workshop_stations():
@@ -121,6 +134,9 @@ def station_of(source, data):
         return "jugcraft:nouveau_imbuement_chamber" if kind == "imbuement" else None
     if kind == "jugcraft:starter_working":
         return workshop_stations()[data["station"]]
+    if kind == "jugcraft:crushing" and not data.get("byproducts") and not data.get("minimum_heat"):
+        # WorkshopEntity also accepts ordinary legacy crushing jobs in the JUGANISM Crusher.
+        return machine_stations()["jugcraft:juganism_crushing"]
     return VANILLA_STATIONS.get(kind) or machine_stations().get(kind)
 
 
@@ -165,6 +181,12 @@ class ProgressionRouteDataTests(unittest.TestCase):
             for ref in filter(None, refs):
                 with self.subTest(route=route["id"], step=step["id"], item=ref):
                     self.assertIn(ref, self.registry)
+
+    def test_compact_crusher_accepts_only_simple_legacy_jobs(self):
+        legacy = recipe_data("recipe", "jugcraft:crushing/iron_ore")
+        self.assertEqual(station_of("recipe", legacy), "jugcraft:juganism_crusher")
+        for restriction in ({"byproducts": [{"id": "minecraft:gravel"}]}, {"minimum_heat": 1}):
+            self.assertEqual(station_of("recipe", {**legacy, **restriction}), "jugcraft:crusher")
 
     def test_every_recipe_exists_and_matches_the_step(self):
         for route, step in self.steps:

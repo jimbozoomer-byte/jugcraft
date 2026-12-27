@@ -1,0 +1,24 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "silver"
+    }
+  ],
+  "type": "jugcraft:combining",
+  "ingredient": "#c:raw_materials/silver",
+  "result": {
+    "count": 1,
+    "id": "jugcraft:deepslate_silver_ore"
+  },
+  "time": 200,
+  "extra_input": {
+    "ingredient": "minecraft:cobbled_deepslate",
+    "count": 1
+  },
+  "input_count": 8
+}

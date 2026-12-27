@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:empty_parts",
+  "category": "misc",
+  "pattern": [
+    "ACA",
+    "#X#",
+    "ACA"
+  ],
+  "key": {
+    "#": "jugcraft:robit",
+    "A": "minecraft:redstone",
+    "C": "#c:circuits/basic",
+    "X": "jugcraft:steel_casing"
+  },
+  "result": {
+    "id": "jugcraft:cnc_lathe",
+    "count": 1
+  }
+}

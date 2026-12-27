@@ -7,9 +7,11 @@ Target milestone and tier: Workshops (technology), first powered tier
 Primary specialty and supported player role: engineering
 
 ## Player experience
-Burn coal in a **Coal Generator**, run **Copper Cable** to your machines, and store surplus in a **Battery Box**. Every machine has its own internal battery that holds charge, so machines keep working briefly after the power stops, and a generator placed directly against a machine powers it without cable.
+Start with the [JUGANISM workshop](juganism.md). Put the Heat Generator beside a Metallurgic Infuser. Power can cross a shared face. Extend the line with Universal Cable and an Energy Cube when the factory grows. Both families use Jugcraft Energy (JE).
 
-Machines look steampunk by default. The original look is a built-in resource pack, **Jugcraft: Classic Machines**; see [machine looks](../TECH_TREE.md#machine-looks-steampunk-and-classic).
+### Earlier machines and expansion equipment
+
+The following table describes older hardware, including blocks already in saves. The normal Coal Generator, Electric Furnace and Crusher crafts have retired. See [machine retirement](../plans/juganism.md#retiring-machine-recipes) for replacements. The steampunk and [classic appearance options](../TECH_TREE.md#machine-looks-steampunk-and-classic) apply to the earlier machines.
 
 | Block | What it does | Energy (JE) |
 | --- | --- | --- |

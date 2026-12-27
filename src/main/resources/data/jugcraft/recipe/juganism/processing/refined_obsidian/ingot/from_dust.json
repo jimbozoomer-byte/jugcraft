@@ -1,0 +1,17 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:compressing",
+  "ingredient": "#c:dusts/refined_obsidian",
+  "result": {
+    "count": 1,
+    "id": "jugcraft:refined_obsidian_ingot"
+  },
+  "time": 200,
+  "infusion": "osmium",
+  "units": 200
+}

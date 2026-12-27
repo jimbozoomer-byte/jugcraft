@@ -34,6 +34,7 @@ public final class JugcraftWorldgen {
 
 		// Metal and mineral ores: placed feature name, feature switch.
 		String[][] ores = {
+				{"osmium_upper", "machines"}, {"osmium_middle", "machines"}, {"osmium_small", "machines"},
 				{"tin", "tin"}, {"zinc", "zinc"}, {"lead", "lead"}, {"silver", "silver"},
 				{"nickel", "nickel"}, {"tungsten", "tungsten"}, {"uranium", "uranium"}, {"titanium", "titanium"},
 				{"thallite", "thallite"},

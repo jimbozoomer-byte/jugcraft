@@ -12,6 +12,7 @@ public final class FlightMenu extends AbstractContainerMenu {
     public static final int WIDTH=306, HEIGHT=242, GO=3, ANCHOR=4, CANCEL=5;
     private final Lander ship;
     private final ContainerData data;
+    private final Container cargo;
     private static final int FIELDS=12;
 
     public FlightMenu(int id, Inventory inventory) { this(id,inventory,null); }
@@ -19,7 +20,7 @@ public final class FlightMenu extends AbstractContainerMenu {
         super(Spaceflight.CHART,id);
         this.ship=ship;
         var p=inventory.player;
-        Container cargo=ship==null ? new SimpleContainer(9) : ship.hold;
+        cargo=ship==null ? new SimpleContainer(9) : ship.hold;
         for (int i=0;i<9;i++) {
             addSlot(new Slot(cargo,i,132+18*i,113) {
                 @Override public boolean mayPlace(ItemStack stack) {
@@ -70,6 +71,7 @@ public final class FlightMenu extends AbstractContainerMenu {
     public int countdown() { return data.get(3)-1; }
     public Lander.Check check() { return Lander.Check.values()[data.get(4)]; }
     public boolean ready() { return data.get(7)!=0; }
+    public Lander.FuelPlan fuelPlan() { return Lander.FuelPlan.read(cargo,target()); }
     public int altitude() { return data.get(8); }
     public boolean approaching() { return data.get(9)!=0; }
     public int confirmAction() { return GO+16*(data.get(11)+1); }

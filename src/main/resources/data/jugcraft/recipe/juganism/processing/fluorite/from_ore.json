@@ -1,0 +1,19 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "fluorite"
+    }
+  ],
+  "type": "jugcraft:enriching",
+  "ingredient": "#c:ores/fluorite",
+  "result": {
+    "count": 6,
+    "id": "jugcraft:fluorite"
+  },
+  "time": 200
+}

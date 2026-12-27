@@ -27,6 +27,8 @@
     "jugcraft:banana_chestplate",
     "jugcraft:scarab_chestplate",
     "jugcraft:scuba_tank",
+    "jugcraft:jetpack",
+    "jugcraft:jetpack_armored",
     "jugcraft:hazmat_coverall",
     "jugcraft:pyromaniacs_tunic",
     "jugcraft:pyromancers_robes",
@@ -43,6 +45,10 @@
     "jugcraft:jugtania_elementium_chestplate",
     "jugcraft:jugtania_manasteel_chestplate",
     "jugcraft:jugtania_manaweave_chestplate",
-    "jugcraft:jugtania_terrasteel_chestplate"
+    "jugcraft:jugtania_terrasteel_chestplate",
+    "jugcraft:lapis_lazuli_chestplate",
+    "jugcraft:osmium_chestplate",
+    "jugcraft:refined_glowstone_chestplate",
+    "jugcraft:refined_obsidian_chestplate"
   ]
 }

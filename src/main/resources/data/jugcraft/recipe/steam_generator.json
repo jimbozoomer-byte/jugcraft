@@ -20,7 +20,7 @@
     "B": "#c:ingots/bronze",
     "U": "minecraft:bucket",
     "C": "jugcraft:copper_cable",
-    "G": "jugcraft:coal_generator",
+    "G": "jugcraft:heat_generator",
     "M": "jugcraft:machine_casing"
   },
   "result": {

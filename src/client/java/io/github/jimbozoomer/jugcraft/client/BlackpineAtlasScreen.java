@@ -17,8 +17,8 @@ import net.minecraft.world.item.ItemStack;
 
 /** The Long Night. The page data lives in the jar. Only the reader's advancement counts cross the wire. */
 public final class BlackpineAtlasScreen extends Screen {
-    private static final int COVER=0xff16282d, PINE=0xff235249, GOLD=0xffedba64, PAPER=0xfff4e6c6,
-        IVORY=0xfffff8df, INK=0xff30252c, MUTED=0xff64483f, BERRY=0xff842c42;
+    private static final int PINE=0xff30505b, GOLD=0xffedba64, PAPER=0xff202936,
+        IVORY=0xfff4f6fa, INK=0xffeff3fa, MUTED=0xffbac6d7, BERRY=0xff83e9e9;
     private final BlackpineAtlas.Contents data=BlackpineAtlas.contents();
     private final BlackpineAtlas.Read personal;
     private final Map<String,ItemStack> icons=new HashMap<>();
@@ -60,7 +60,9 @@ public final class BlackpineAtlasScreen extends Screen {
     static void register() {
         ClientPlayNetworking.registerGlobalReceiver(BlackpineAtlas.Read.TYPE,(read,ctx)->{
             var mc=ctx.client();
-            if(mc.level!=null && mc.player!=null)mc.gui.setScreen(new BlackpineAtlasScreen(read));
+            if(mc.level==null || mc.player==null)return;
+            FieldJournalClient.readHollow(read.counts());
+            GuideAtlas.show(null,"blackpine",BlackpineAtlas.contents().stops().get(read.page()).trail());
         });
     }
 
@@ -86,6 +88,7 @@ public final class BlackpineAtlasScreen extends Screen {
     }
 
     @Override protected void init() {
+        AtlasArt.prepare();
         w=Math.min(506,width-8);
         h=Math.min(294,height-8);
         x=(width-w)/2;y=(height-h)/2;
@@ -129,7 +132,7 @@ public final class BlackpineAtlasScreen extends Screen {
                 return;
             }
             minecraft.player.connection.sendCommand("krampus trail "+page.trail());
-            onClose();
+            minecraft.gui.setScreen(null);
         });
         related=key(rx+rw-69,top+27,69,15,"View item",()->{
             if(tab==1)data.stops().stream().filter(p->p.trail().equals(page.trail())).findFirst().ifPresent(this::follow);
@@ -234,8 +237,7 @@ public final class BlackpineAtlasScreen extends Screen {
         g.fill(0,0,width,height,0x99101621);
     }
     @Override public void extractRenderState(GuiGraphicsExtractor g,int mx,int my,float delta) {
-        g.fill(x-2,y-2,x+w+2,y+h+2,INK);
-        g.fill(x,y,x+w,y+h,COVER);
+        FieldTrees.panel(parent,g,width,height,x,y,w,h,27,27);
         g.fill(x+left+5,top-2,x+w-5,foot-4,PAPER);
         g.fill(x+left+5,top-2,x+left+7,foot-4,GOLD);
         String range=matches.isEmpty()?"0":(first+1)+"–"+Math.min(matches.size(),first+capacity);
@@ -280,7 +282,7 @@ public final class BlackpineAtlasScreen extends Screen {
             boolean hover=isHoveredOrFocused();
             if(cell>=0){
                 String id=page.cells().get(cell);
-                g.fill(a,b,a+w,b+h,active?PINE:0xffd1be9d);
+                g.fill(a,b,a+w,b+h,active?PINE:0xff3b4656);
                 if(active)g.outline(a,b,w,h,hover?IVORY:GOLD);
                 if(!id.isEmpty())g.item(icon(id),a+1,b+1);
                 return;
@@ -290,15 +292,15 @@ public final class BlackpineAtlasScreen extends Screen {
                 boolean chosen=p==page;
                 g.fill(a,b,a+w,b+h,chosen?GOLD:hover?PINE:0xff303c40);
                 g.item(icon(p.icon()),a+2,b+2);
-                label(g,title(p),a+21,b+6,chosen?INK:IVORY,w-24);
+                label(g,title(p),a+21,b+6,chosen?PAPER:IVORY,w-24);
                 if(p.goal()!=null && progress(p)>=p.count())g.fill(a,b,a+2,b+h,0xff7cc8a3);
                 return;
             }
             boolean selected=chapter==tab;
-            int bg=!active?0xff434649:selected?GOLD:hover?BERRY:PINE;
+            int bg=!active?0xff434649:selected?GOLD:hover?0xff446679:PINE;
             g.fill(a,b,a+w,b+h,bg);
             String label=fit(getMessage().getString(),w-5);
-            g.text(font,label,a+(w-font.width(label))/2,b+(h-8)/2,selected?INK:IVORY,false);
+            g.text(font,label,a+(w-font.width(label))/2,b+(h-8)/2,selected?PAPER:IVORY,false);
         }
     }
 }

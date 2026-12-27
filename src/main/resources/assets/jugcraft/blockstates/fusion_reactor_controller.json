@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "jugcraft:block/fusion_reactor_controller"
+    },
+    "lit=true": {
+      "model": "jugcraft:block/fusion_reactor_controller_on"
+    }
+  }
+}

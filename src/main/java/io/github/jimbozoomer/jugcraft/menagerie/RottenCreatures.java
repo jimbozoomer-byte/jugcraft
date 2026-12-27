@@ -89,6 +89,8 @@ public final class RottenCreatures {
         }
     }
     public static final class Undead extends MenagerieAnimal implements Enemy {
+        private static final AttributeModifier IMMORTAL_PLAYER_MELEE = new AttributeModifier(
+                Jugcraft.id("immortal_player_melee"), -1, AttributeModifier.Operation.ADD_VALUE);
         private int cooldown=100,casting,limitedLife=-1,dashCooldown=100;
         private UUID summoner;
         private boolean wolfCalled;
@@ -164,8 +166,23 @@ public final class RottenCreatures {
             if(bolt!=null){bolt.setVisualOnly(true);bolt.setPos(target.position());level.addFreshEntity(bolt);}
             target.hurtServer(level,damageSources().mobAttack(this),5);target.addEffect(new MobEffectInstance(CHANNELLED,140),this);
         }
+        private boolean melee(ServerLevel level, Entity target) {
+            if (!(target instanceof Player) || !species().source().equals("immortal")) {
+                return super.doHurtTarget(level, target);
+            }
+            // Keep the normal hit pipeline, including weapon effects, knockback and the Channelled mark.
+            // Only this swing uses 9 instead of 10 base damage. Thunder strikes and other targets are unchanged.
+            var attack = getAttribute(Attributes.ATTACK_DAMAGE);
+            if (attack.hasModifier(IMMORTAL_PLAYER_MELEE.id())) return super.doHurtTarget(level, target);
+            attack.addTransientModifier(IMMORTAL_PLAYER_MELEE);
+            try {
+                return super.doHurtTarget(level, target);
+            } finally {
+                attack.removeModifier(IMMORTAL_PLAYER_MELEE.id());
+            }
+        }
         @Override public boolean doHurtTarget(ServerLevel level,Entity target){
-            boolean hit=super.doHurtTarget(level,target);if(!hit||!(target instanceof LivingEntity living))return hit;
+            boolean hit=melee(level,target);if(!hit||!(target instanceof LivingEntity living))return hit;
             switch(species().source()){
                 case "burned" -> {if(variant()!=2)living.igniteForSeconds(3);}
                 case "frostbitten" -> living.addEffect(new MobEffectInstance(FREEZE,140),this);

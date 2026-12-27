@@ -346,6 +346,17 @@ def _turner(rotation):
     """(point, normal) functions for a block model element rotation (right-handed, rescale stretching across the axis)."""
     if not rotation:
         return (lambda p: tuple(p)), (lambda n: tuple(n))
+    if "axis" not in rotation and all(k in rotation for k in "xyz"):
+        # CuboidRotation.EulerXYZRotation uses Matrix4f.rotationZYX. Apply X first.
+        steps = [_turner({"axis": k, "angle": rotation[k], "origin": rotation.get("origin", (8, 8, 8))})
+                 for k in "xyz"]
+        def compose(slot):
+            def apply(value):
+                for step in steps:
+                    value = step[slot](value)
+                return value
+            return apply
+        return compose(0), compose(1)
     ox, oy, oz = rotation.get("origin", (8, 8, 8))
     a = math.radians(rotation["angle"])
     c, s = math.cos(a), math.sin(a)

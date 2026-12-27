@@ -1145,7 +1145,8 @@ def pixel_hollows_assets(lang):
     import concordance
     import guns
     # The diesel generators' start, run and stop, and the Geiger counter's clicks (made in game, GeigerSound.java).
-    write(ASSETS / "sounds.json", {**santa_flight.SOUNDS, **drone_sounds.SOUNDS, **ph.SOUNDS, **choir_sounds.SOUNDS, **diesel_sounds.SOUNDS,
+    import juganism
+    write(ASSETS / "sounds.json", {**juganism.SOUNDS, **santa_flight.SOUNDS, **drone_sounds.SOUNDS, **ph.SOUNDS, **choir_sounds.SOUNDS, **diesel_sounds.SOUNDS,
                                    **nuclear.sound_events(), **concordance.sounds(), **guns.SOUNDS})
 
 
@@ -1914,7 +1915,7 @@ def main():
     # Run the owner-data adapter after shared tags/worldgen so neither pass overwrites the other.
     import nouveau_data
     language = json.loads((ASSETS / "lang/en_us.json").read_text(encoding="utf-8"))
-    nouveau_data.write_all(write, ASSETS, DATA / MOD, language)
+    nouveau_data.write_all(write, ASSETS, DATA / MOD, language, condition)
     import starter_workshop
     starter_workshop.write_all(write, ASSETS, DATA / MOD, language)
     import storage_crates
@@ -2104,10 +2105,15 @@ def main():
     ice_circuit.generate(write, ASSETS, RES / "data/jugcraft")
     import bulk_furnaces
     bulk_furnaces.integrate(write, ASSETS, RES / "data/jugcraft")
+    langpath = ASSETS / "lang/en_us.json"
+    labels = json.loads(langpath.read_bytes())
+    import juganism
+    juganism.shared(write, DATA, labels)
+    write(langpath, dict(sorted(labels.items())))
+    # Canonicalize the shared tags after HDPE fences and machines have joined them.
     import wayfarer_registry
     wayfarer_registry.merge_resources(RES, write)
-    # Imported food names can arrive after the serving models are built.
-    langpath = ASSETS / "lang/en_us.json"
+    # Use the final item names, including the Wayfarer foods added above.
     labels = json.loads(langpath.read_bytes())
     food_servings.serving_names(labels, json.loads((food_servings.ROOT / "tools/food_servings_catalog.json").read_bytes()))
     write(langpath, dict(sorted(labels.items())))

@@ -1,0 +1,26 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "category": "misc",
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RER",
+    "TXT",
+    "RSR"
+  ],
+  "key": {
+    "E": "#c:circuits/elite",
+    "R": "jugcraft:reinforced_alloy",
+    "S": "jugcraft:logistical_sorter",
+    "T": "jugcraft:elite_logistical_transporter",
+    "X": "jugcraft:steel_casing"
+  },
+  "result": {
+    "id": "jugcraft:precision_logistical_distributor",
+    "count": 1
+  }
+}

@@ -25,10 +25,19 @@ public final class AlchemyValues {
         for(var item:BuiltInRegistries.ITEM){
             if(item==Items.AIR)continue;
             String id=BuiltInRegistries.ITEM.getKey(item).toString();long n=1,d=1;String source="fallback (balance pending)";
+            // A salvage price can exist without teaching its pattern. Preserve
+            // the normal behavior for legacy entries and optional registry items.
+            boolean formable=true;
             try{
-                if(values.has(id)){var v=values.getAsJsonObject(id);n=v.get("numerator").getAsLong();d=v.get("denominator").getAsLong();source=v.get("source").getAsString();}
+                if(values.has(id)){
+                    var v=values.getAsJsonObject(id);
+                    n=v.get("numerator").getAsLong();
+                    d=v.get("denominator").getAsLong();
+                    source=v.get("source").getAsString();
+                    formable=!v.has("formable") || v.get("formable").getAsBoolean();
+                }
                 if(n<=0||d<=0||n/d>1_000_000_000L)throw new IllegalArgumentException("Invalid price for "+id);
-                materials.put(id,new Material(id,new PrimaValue(n,d),true,true));sources.put(id,source);
+                materials.put(id,new Material(id,new PrimaValue(n,d),true,formable));sources.put(id,source);
             }catch(Exception e){errors.add(e.getMessage());}
         }
         catalogue=new EquivalenceCatalog(materials,Map.of(),errors);return catalogue;

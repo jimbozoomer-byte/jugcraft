@@ -27,6 +27,8 @@ public class ItemPipeBlock extends PipeBlock implements ItemConnectable {
 	/** Shared routing hooks; ordinary brass tubing remains unrestricted. */
 	public boolean joins(BlockState own, BlockState other) { return true; }
 	public boolean routesTo(BlockState own, Direction direction, BlockState other) { return true; }
+    public boolean allowsTravel(Level level, BlockPos pos, Direction side) { return true; }
+    public boolean overflowOnly() { return false; }
 	public long transferLimit() { return Long.MAX_VALUE; }
 	public boolean directionalRouting() { return false; }
 	public boolean prefersAdjacentInventory() { return false; }
@@ -87,7 +89,10 @@ public class ItemPipeBlock extends PipeBlock implements ItemConnectable {
 	private static BlockState connections(BlockGetter level, BlockPos pos, BlockState state) {
 		for (Map.Entry<Direction, BooleanProperty> entry : PROPERTY_BY_DIRECTION.entrySet()) {
 			Direction direction = entry.getKey();
-			BlockState neighbor = level.getBlockState(pos.relative(direction));
+			BlockPos next = pos.relative(direction);
+			// Keep the existing arm until the neighbor can be checked without loading terrain.
+			if (level instanceof LevelReader reader && !reader.hasChunkAt(next)) continue;
+			BlockState neighbor = level.getBlockState(next);
 			state = state.setValue(entry.getValue(), connectsTo(level, pos, direction, neighbor));
 		}
 		return state;
@@ -105,6 +110,8 @@ public class ItemPipeBlock extends PipeBlock implements ItemConnectable {
 		BlockState own = level.getBlockState(pos);
 		if (own.getBlock() instanceof ItemPipeBlock pipe && neighbor.getBlock() instanceof ItemPipeBlock next
 				&& (!pipe.joins(own, neighbor) || !next.joins(neighbor, own))) return false;
+        if (neighbor.getBlock() instanceof ItemConnectable.Sided outlet)
+            return outlet.connectsItemPipe(neighbor, direction.getOpposite());
 		if (neighbor.getBlock() instanceof ItemConnectable) {
 			return true;
 		}

@@ -1,0 +1,287 @@
+{
+  "credit": "MekaCannon turret part. Editable in Blockbench (Java Block/Item); pivots are applied in BlueprintBuilderRenderer.",
+  "textures": {
+    "plate": "jugcraft:block/juganism/builder/turret_plate",
+    "dark": "jugcraft:block/juganism/builder/turret_dark",
+    "particle": "jugcraft:block/juganism/builder/turret_plate"
+  },
+  "elements": [
+    {
+      "name": "inner_tube",
+      "from": [
+        6.75,
+        4.75,
+        12
+      ],
+      "to": [
+        9.25,
+        7.25,
+        17
+      ],
+      "faces": {
+        "north": {
+          "texture": "#plate",
+          "uv": [
+            6.75,
+            8.75,
+            9.25,
+            11.25
+          ]
+        },
+        "east": {
+          "texture": "#plate",
+          "uv": [
+            0,
+            8.75,
+            4,
+            11.25
+          ]
+        },
+        "south": {
+          "texture": "#plate",
+          "uv": [
+            6.75,
+            8.75,
+            9.25,
+            11.25
+          ]
+        },
+        "west": {
+          "texture": "#plate",
+          "uv": [
+            12,
+            8.75,
+            16,
+            11.25
+          ]
+        },
+        "up": {
+          "texture": "#plate",
+          "uv": [
+            6.75,
+            12,
+            9.25,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#plate",
+          "uv": [
+            6.75,
+            0,
+            9.25,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "name": "muzzle_brake",
+      "from": [
+        5.75,
+        3.75,
+        17
+      ],
+      "to": [
+        10.25,
+        8.25,
+        19.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#dark",
+          "uv": [
+            5.75,
+            7.75,
+            10.25,
+            12.25
+          ]
+        },
+        "east": {
+          "texture": "#dark",
+          "uv": [
+            12.5,
+            7.75,
+            15,
+            12.25
+          ]
+        },
+        "south": {
+          "texture": "#dark",
+          "uv": [
+            5.75,
+            7.75,
+            10.25,
+            12.25
+          ]
+        },
+        "west": {
+          "texture": "#dark",
+          "uv": [
+            1,
+            7.75,
+            3.5,
+            12.25
+          ]
+        },
+        "up": {
+          "texture": "#dark",
+          "uv": [
+            5.75,
+            1,
+            10.25,
+            3.5
+          ]
+        },
+        "down": {
+          "texture": "#dark",
+          "uv": [
+            5.75,
+            12.5,
+            10.25,
+            15
+          ]
+        }
+      }
+    },
+    {
+      "name": "brake_vents",
+      "from": [
+        5.5,
+        4.5,
+        17.75
+      ],
+      "to": [
+        10.5,
+        7.5,
+        18.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#plate",
+          "uv": [
+            5.5,
+            8.5,
+            10.5,
+            11.5
+          ]
+        },
+        "east": {
+          "texture": "#plate",
+          "uv": [
+            13.25,
+            8.5,
+            14.25,
+            11.5
+          ]
+        },
+        "south": {
+          "texture": "#plate",
+          "uv": [
+            5.5,
+            8.5,
+            10.5,
+            11.5
+          ]
+        },
+        "west": {
+          "texture": "#plate",
+          "uv": [
+            1.75,
+            8.5,
+            2.75,
+            11.5
+          ]
+        },
+        "up": {
+          "texture": "#plate",
+          "uv": [
+            5.5,
+            1.75,
+            10.5,
+            2.75
+          ]
+        },
+        "down": {
+          "texture": "#plate",
+          "uv": [
+            5.5,
+            13.25,
+            10.5,
+            14.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "muzzle_ring",
+      "from": [
+        6.25,
+        4.25,
+        19.5
+      ],
+      "to": [
+        9.75,
+        7.75,
+        19.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#plate",
+          "uv": [
+            6.25,
+            8.25,
+            9.75,
+            11.75
+          ]
+        },
+        "east": {
+          "texture": "#plate",
+          "uv": [
+            12.25,
+            8.25,
+            12.5,
+            11.75
+          ]
+        },
+        "south": {
+          "texture": "#plate",
+          "uv": [
+            6.25,
+            8.25,
+            9.75,
+            11.75
+          ]
+        },
+        "west": {
+          "texture": "#plate",
+          "uv": [
+            3.5,
+            8.25,
+            3.75,
+            11.75
+          ]
+        },
+        "up": {
+          "texture": "#plate",
+          "uv": [
+            6.25,
+            3.5,
+            9.75,
+            3.75
+          ]
+        },
+        "down": {
+          "texture": "#plate",
+          "uv": [
+            6.25,
+            12.25,
+            9.75,
+            12.5
+          ]
+        }
+      }
+    }
+  ],
+  "parent": "minecraft:block/block"
+}

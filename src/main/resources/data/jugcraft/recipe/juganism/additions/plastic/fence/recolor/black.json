@@ -1,0 +1,41 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": [
+      "jugcraft:blue_hdpe_fence",
+      "jugcraft:green_hdpe_fence",
+      "jugcraft:cyan_hdpe_fence",
+      "jugcraft:dark_red_hdpe_fence",
+      "jugcraft:purple_hdpe_fence",
+      "jugcraft:orange_hdpe_fence",
+      "jugcraft:light_gray_hdpe_fence",
+      "jugcraft:gray_hdpe_fence",
+      "jugcraft:light_blue_hdpe_fence",
+      "jugcraft:lime_hdpe_fence",
+      "jugcraft:aqua_hdpe_fence",
+      "jugcraft:red_hdpe_fence",
+      "jugcraft:magenta_hdpe_fence",
+      "jugcraft:yellow_hdpe_fence",
+      "jugcraft:white_hdpe_fence",
+      "jugcraft:brown_hdpe_fence",
+      "jugcraft:pink_hdpe_fence"
+    ],
+    "D": "minecraft:black_dye"
+  },
+  "pattern": [
+    " # ",
+    "#D#",
+    " # "
+  ],
+  "result": {
+    "count": 4,
+    "id": "jugcraft:black_hdpe_fence"
+  }
+}

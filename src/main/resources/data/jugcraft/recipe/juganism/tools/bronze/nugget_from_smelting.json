@@ -1,0 +1,32 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "tin"
+    }
+  ],
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": [
+    "jugcraft:bronze_helmet",
+    "jugcraft:bronze_chestplate",
+    "jugcraft:bronze_leggings",
+    "jugcraft:bronze_boots",
+    "jugcraft:bronze_sword",
+    "jugcraft:bronze_pickaxe",
+    "jugcraft:bronze_axe",
+    "jugcraft:bronze_shovel",
+    "jugcraft:bronze_hoe",
+    "jugcraft:bronze_paxel"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:bronze_nugget"
+  }
+}

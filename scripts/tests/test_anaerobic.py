@@ -6,14 +6,38 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'tools'))
 import anaerobic as a
 
 class AnaerobicBalanceTests(unittest.TestCase):
-    def test_every_station_has_a_discoverable_guide_with_its_crafting_bill(self):
+    def test_guides_show_current_builds_and_redirect_saved_machines(self):
         import handbook
+        import industrial_forms as forms
+
         pages = [page for chapter in handbook.build()['chapters'] for page in chapter['pages']]
+
+        def guide(name):
+            matches = [page for page in pages if page.get('icon') == 'jugcraft:' + name]
+            self.assertEqual(len(matches), 1, name)
+            self.assertTrue(matches[0].get('text'), name)
+            return matches[0]
+
+        replacements = {
+            'biogas_cleaner': ('gas_cleaning_rack', 'Gas Scrubber'),
+            'digestate_separator': ('aluminate_filter_press', 'Filter Press'),
+            'bio_generator': ('juganism_bio_generator', 'Bio Generator (JUGANISM)'),
+        }
         for name in a.FORMS:
-            matches = [page for page in pages if page.get('icon') == 'jugcraft:'+name]
-            self.assertEqual(len(matches),1,name)
-            self.assertTrue(matches[0].get('craft'),name)
-            self.assertTrue(matches[0].get('text'),name)
+            with self.subTest(machine=name):
+                page = guide(name)
+                if name in replacements:
+                    current, label = replacements[name]
+                    self.assertNotIn('craft', page)
+                    self.assertIn('Existing units still work', page['text'][0])
+                    self.assertIn(label, page['text'][0])
+                    page = guide(current)
+                    if name != 'bio_generator':
+                        jobs = forms.recipes_for_form(name)
+                        self.assertTrue(jobs)
+                        for job in jobs:
+                            self.assertIn(job, forms.recipes_for_form(current))
+                self.assertTrue(page['craft']['grid'])
 
     def test_complete_plant_closes_its_residue_but_needs_external_feed_and_water(self):
         dig=a.RECIPES['anaerobic_digester'][0];clean=a.RECIPES['biogas_cleaner'][0];press=a.RECIPES['digestate_separator'][0]

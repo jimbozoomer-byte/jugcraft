@@ -1,0 +1,41 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": [
+      "jugcraft:black_hdpe_road",
+      "jugcraft:blue_hdpe_road",
+      "jugcraft:green_hdpe_road",
+      "jugcraft:cyan_hdpe_road",
+      "jugcraft:dark_red_hdpe_road",
+      "jugcraft:purple_hdpe_road",
+      "jugcraft:light_gray_hdpe_road",
+      "jugcraft:gray_hdpe_road",
+      "jugcraft:light_blue_hdpe_road",
+      "jugcraft:lime_hdpe_road",
+      "jugcraft:aqua_hdpe_road",
+      "jugcraft:red_hdpe_road",
+      "jugcraft:magenta_hdpe_road",
+      "jugcraft:yellow_hdpe_road",
+      "jugcraft:white_hdpe_road",
+      "jugcraft:brown_hdpe_road",
+      "jugcraft:pink_hdpe_road"
+    ],
+    "D": "minecraft:orange_dye"
+  },
+  "pattern": [
+    " # ",
+    "#D#",
+    " # "
+  ],
+  "result": {
+    "count": 4,
+    "id": "jugcraft:orange_hdpe_road"
+  }
+}

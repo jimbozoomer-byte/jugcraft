@@ -35,7 +35,7 @@ public final class IndustrialProduction {
         for(String id:List.of("scrap","scrapbox","plant_ball","biochaff","fluid_cell","fragile_fluid_shard","tin_can","filled_tin_can")){
             var key=ResourceKey.create(Registries.ITEM,Jugcraft.id("jimta_"+id));var properties=new Item.Properties().setId(key);
             if(id.equals("filled_tin_can"))properties.food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(2).saturationModifier(0.1F).build()).usingConvertsTo(ITEMS.get("jimta_tin_can"));
-            Item item=id.equals("fragile_fluid_shard")?new FragileFluidShard(properties.stacksTo(1)):id.equals("fluid_cell")?new Cell(properties.stacksTo(1)):id.equals("scrapbox")?new Scrapbox(properties):new Item(properties);
+            Item item=id.equals("fragile_fluid_shard")?new FragileFluidShard(properties.stacksTo(2)):id.equals("fluid_cell")?new Cell(properties.stacksTo(1)):id.equals("scrapbox")?new Scrapbox(properties):new Item(properties);
             ITEMS.put("jimta_"+id,Registry.register(BuiltInRegistries.ITEM,key,item));
         }
         FluidStorage.ITEM.registerForItems((stack,context)->Cell.storage(context),ITEMS.get("jimta_fluid_cell"));

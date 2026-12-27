@@ -101,3 +101,15 @@ The owner confirmed that the existing production routes are intentional. The aud
 OpenAI Codex (GPT-6) compared the 19 sawmill log recipes named in the November 14 economy audit with the current full mod package. Each takes one 32-essence log and 100 ticks. Each returns six planks at eight essence apiece and has a 50% chance to return one sawdust worth one essence. That gives an expected return of 48.5 and a maximum of 49, within the November 18 approved budget for this powered machine.
 
 All 19 recipe IDs matched. All three `TransmutationOutputConversionTests` passed against the packaged resources, including the full list of 109 approved gains. The audit required no recipe or price edits.
+
+### December 25 workshop and building review
+
+OpenAI Codex (GPT-6) checked a local dedicated server export. The 605 newly priced [JUGANISM](juganism.md) entries can be dissolved but cannot be learned or formed. Of these, 582 use recipe costs. Twenty-two use local resource, fluid and container rules. The remaining osmium reference uses the shared tag. The audit compares exact fractions across 1,654 routes, including the 75 affected results reachable from tested supplies. Run `tools/juganism_alchemy.py --minecraft-jar <common.jar> --tablet <tablet.json>` to repeat it. The tool can also export the evidence with `--report`.
+
+- Six Twigworks flowers from one flowering leaf now dissolve for one essence in total. The planted grave includes the same 1/6 flower price. The flowering leaves remain learnable. The loose flowers remain salvage only. If a stack is too small to earn a whole unit, the tablet keeps it available.
+- Galena, its slab and its packed form cost 5, 5/2 and 45. Eighty-one galena alone now cost 405 against the 384 steel return. All the affected building patterns remain available.
+- The Crusher still returns four string from one wool. The General Store no longer buys string. Its other 27 offers are unchanged.
+
+**Deferred wood balance.** Two 32-essence oak logs can still become 12 planks, 72 sticks, 72 sawdust and ultimately nine charcoal worth 288. This requires powered production. The owner deferred this change. Wood prices and machine yields remain unchanged.
+
+The economy test preserves the November ledger and checks the two closed flower routes separately. It records 30 additional powered conversions at their measured costs and maximum outputs. It also checks the unchanged coal and leather recovery jobs and their store rates. These checks detect changes to the recorded behavior. They do not establish that all powered chains break even.

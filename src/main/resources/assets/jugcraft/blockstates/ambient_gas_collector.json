@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jugcraft:block/ambient_gas_collector",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "jugcraft:block/ambient_gas_collector",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "jugcraft:block/ambient_gas_collector",
+      "y": 270
+    },
+    "facing=west": {
+      "model": "jugcraft:block/ambient_gas_collector",
+      "y": 90
+    }
+  }
+}

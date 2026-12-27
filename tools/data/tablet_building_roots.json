@@ -7,6 +7,10 @@
     "1",
     "local renewable farm harvest salvage (retain existing one essence per ingredient)"
   ],
+  "jugcraft:amber_deck": [
+    "1",
+    "local salvage from the public lunar freight pier"
+  ],
   "jugcraft:amethyst_mourningbell": [
     "1",
     "local renewable plant credit (retain one essence per harvest)"
@@ -87,6 +91,10 @@
     "2",
     "local Cap may drop two fungi"
   ],
+  "jugcraft:breakfast_projection": [
+    "1",
+    "local keepsake after the lunar convoy rescue"
+  ],
   "jugcraft:buoyant_fleece": [
     "1",
     "local renewable shorn fleece"
@@ -119,9 +127,21 @@
     "4",
     "pilot exchange after all three original recordings"
   ],
+  "jugcraft:cavern_galena": [
+    "5",
+    "local packed galena to iron nugget to steel"
+  ],
+  "jugcraft:cavern_galena_slab": [
+    "5/2",
+    "local two slabs return one galena"
+  ],
   "jugcraft:cavern_limestone": [
     "1",
     "local terrain, one essence per raw block"
+  ],
+  "jugcraft:cavern_packed_galena": [
+    "45",
+    "local nine galena before smelting"
   ],
   "jugcraft:chart_keepers_desk_set": [
     "32",
@@ -223,6 +243,10 @@
     "1",
     "local reserved Lunaryan discovery salvage"
   ],
+  "jugcraft:dawn_drop": [
+    "1",
+    "local renewable fruit harvested from Pendant Orchards"
+  ],
   "jugcraft:deep_sea_tile": [
     "1",
     "local glass market salvage and repeatable trade"
@@ -238,6 +262,10 @@
   "jugcraft:dill": [
     "1",
     "local renewable farm harvest salvage (retain existing one essence per ingredient)"
+  ],
+  "jugcraft:draco_scales": [
+    "1",
+    "local salvage from the public lunar freight pier"
   ],
   "jugcraft:drained_moon_curds": [
     "4",
@@ -455,6 +483,14 @@
     "1",
     "local renewable shed shell"
   ],
+  "jugcraft:grip_down": [
+    "1",
+    "local renewable Grip Down harvest"
+  ],
+  "jugcraft:grip_hare_spawn_egg": [
+    "1",
+    "local creative-only egg salvage"
+  ],
   "jugcraft:groundfall_print": [
     "4",
     "local contact print from one sheet of paper"
@@ -544,6 +580,10 @@
     "local reserved Lunaryan discovery salvage"
   ],
   "jugcraft:inspection_west": [
+    "1",
+    "local reserved Lunaryan discovery salvage"
+  ],
+  "jugcraft:inverted_skyline": [
     "1",
     "local reserved Lunaryan discovery salvage"
   ],
@@ -787,6 +827,10 @@
     "1",
     "local canal market salvage for bulk goods traded for crops"
   ],
+  "jugcraft:memory_glass": [
+    "1",
+    "local salvage from the public lunar freight pier"
+  ],
   "jugcraft:memory_of_the_sea": [
     "1",
     "local reserved river temple salvage"
@@ -1023,6 +1067,10 @@
     "1",
     "local glass market salvage and repeatable trade"
   ],
+  "jugcraft:pendant_orchard": [
+    "1",
+    "local cutting from a gardener for one Dawn Drop"
+  ],
   "jugcraft:perfume_orchid_basket": [
     "1",
     "local renewable orchid harvest"
@@ -1095,6 +1143,10 @@
     "1/9",
     "local Nine rice panicles pack into the existing one-essence bale"
   ],
+  "jugcraft:rift_basalt": [
+    "1",
+    "local salvage from the public lunar freight pier"
+  ],
   "jugcraft:rift_spire_leaves": [
     "1",
     "local lunar foliage"
@@ -1159,6 +1211,10 @@
     "1",
     "local Station Zero salvage"
   ],
+  "jugcraft:seven_sails": [
+    "1",
+    "local keepsake from the pilot after three relief jobs"
+  ],
   "jugcraft:shadow_clock": [
     "1",
     "local temple salvage and repeatable trade"
@@ -1170,6 +1226,10 @@
   "jugcraft:shore_projector": [
     "1",
     "local Station Zero salvage"
+  ],
+  "jugcraft:signal_opal": [
+    "1",
+    "local salvage from the public lunar freight pier"
   ],
   "jugcraft:silk_cave_print": [
     "4",
@@ -1367,6 +1427,10 @@
     "1",
     "local Station Zero salvage"
   ],
+  "jugcraft:twigworks_azalea_flowers": [
+    "1/6",
+    "local six flowers per flowering azalea leaves"
+  ],
   "jugcraft:twigworks_bamboo_leaves": [
     "1",
     "local ordinary foliage"
@@ -1386,6 +1450,10 @@
   "jugcraft:twin_sails_loom": [
     "1",
     "local canal weaving salvage"
+  ],
+  "jugcraft:undertone_stone": [
+    "1",
+    "local reserved Lunaryan discovery salvage"
   ],
   "jugcraft:venus_scoria": [
     "4",

@@ -1,0 +1,20 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "jugcraft:white_hdpe_block",
+    "jugcraft:white_hdpe_block",
+    "jugcraft:white_hdpe_block",
+    "minecraft:glowstone_dust"
+  ],
+  "result": {
+    "count": 3,
+    "id": "jugcraft:white_glowing_hdpe_block"
+  }
+}

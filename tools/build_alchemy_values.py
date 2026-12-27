@@ -47,6 +47,9 @@ def limit_recalculation(existing, records, edges, roots):
     for item in affected & existing.keys() & records.keys():
         before,after=existing[item],records[item]
         if Fraction(after['numerator'],after['denominator']) <= Fraction(before['numerator'],before['denominator']):
+            # Repricing a component cannot grant a salvage-only pattern.
+            if before.get("formable") is False:
+                after = {**after, "formable": False}
             result[item]=after
     return result
 
@@ -85,8 +88,9 @@ def recipe_data(jar):
     return recipes,expand
 
 
-RETURN_BUCKET={'minecraft:water_bucket','minecraft:lava_bucket','minecraft:milk_bucket'}
-BUCKET_CRAFTS={'jugcraft:college_rain_glass','jugcraft:bobbing_tub','jugcraft:eyewash_station','jugcraft:planter_box',
+RETURN_BUCKET={'minecraft:water_bucket','minecraft:lava_bucket','minecraft:milk_bucket','jugcraft:liquid_hydrogen_bucket'}
+BUCKET_CRAFTS={'jugcraft:juganism/crusher','jugcraft:juganism/upgrade/stone_generator',
+               'jugcraft:juganism/module_frost_walker_unit','jugcraft:college_rain_glass','jugcraft:bobbing_tub','jugcraft:eyewash_station','jugcraft:planter_box',
                'jugcraft:simmer_pot','jugcraft:water_cooler','jugcraft:sugartea_cupcake','jugcraft:concrete','jugcraft:stable_water','jugcraft:newest/lightworks/lava_lamp',
                'jugcraft:chocolate_shop_white','jugcraft:chocolate_shop_white_from_cavern'}
 
@@ -100,6 +104,7 @@ def credit(rid,inputs,values):
 
 
 def building_roots():
+    import juganism_additions
     # Podzol and nylium return the underlying soil/rock. Cavity chocolate is
     # ordinary cave terrain. Four silt balls make the existing four-essence silt.
     # Keep the existing one-essence salvage value on earned materials.
@@ -108,7 +113,7 @@ def building_roots():
     earned.update({'jugcraft:fair_'+k:(1,'local brushing bundle salvage')
                    for k in ('hearth_fleece','pearl_flake','sunny_down','winter_velvet')})
     reviewed=json.loads((Path(__file__).with_name('data')/'tablet_building_roots.json').read_text(encoding='utf-8'))
-    return {**earned,**reviewed,'minecraft:lilac':(16,'local double flower accounting'),
+    return {**earned,**reviewed,**juganism_additions.building_values(),'minecraft:lilac':(16,'local double flower accounting'),
             'minecraft:peony':(16,'local double flower accounting'),
             'minecraft:rose_bush':(16,'local double flower accounting'),
             'minecraft:podzol':(1,'local dirt accounting'),
@@ -130,12 +135,25 @@ def press_patterns():
             yield 'jugcraft:meridian_'+output,'jugcraft:meridian_'+material,"local Clockmaker's Press "+material
 
 
+# These serializers copy machine components while consuming a shaped grid.
+JUGANISM_SHAPED = {'jugcraft:' + name for name in (
+    'empty_parts', 'energy_cube', 'tank_upgrade', 'meka_equipment', 'tool_assembly',
+    'forge_upgrade', 'overclocker_upgrade', 'quantum_charger', 'workshop_gear',
+    'bin_upgrade', 'miner_upgrade', 'pump_upgrade', 'wing_upgrade', 'teleporter_upgrade',
+)}
+
+# These item models are selected by component on an existing item stack.
+DISPLAY_MODELS = {'jugcraft:' + name for name in (
+    'ice_course_wand', 'robit2', 'seismic_piston',
+    'qio_bay_empty', 'qio_bay_partial', 'qio_bay_full', 'qio_bay_offline',
+)}
+
 def recipe_edges(recipes,expand):
     edges=[]
     counted_outputs=set()
     for rid,r in recipes.items():
         typ=r.get('type',''); ingredients=[]; out=r.get('result')
-        if typ in ('minecraft:crafting_shaped','jugcraft:botanical_armor_upgrade','jugcraft:botanical_water_shaped','jugcraft:botanical_water_crafting','jugcraft:packworks_tier_upgrade'):
+        if typ in ('minecraft:crafting_shaped','jugcraft:botanical_armor_upgrade','jugcraft:botanical_water_shaped','jugcraft:botanical_water_crafting','jugcraft:packworks_tier_upgrade') or typ in JUGANISM_SHAPED:
             for c,n in Counter(''.join(r['pattern'])).items():
                 if c!=' ':ingredients.extend([expand(r['key'][c])]*n)
         elif typ=='minecraft:crafting_shapeless': ingredients=[expand(x) for x in r['ingredients']]
@@ -268,8 +286,7 @@ def build(jar, affected_items=None, output_path=None):
     # Replace stale pre-batch machine estimates with their actual recipe yields.
     locked -= counted_outputs
     local_items={'jugcraft:'+p.stem for p in (ROOT/'src/main/resources/assets/jugcraft/items').glob('*.json')}
-    # RaceSurvey puts this model on a marked vanilla blaze rod. It has no item ID.
-    local_items.discard('jugcraft:ice_course_wand')
+    local_items -= DISPLAY_MODELS
     target=ROOT/'src/main/resources/data/jugcraft/alchemy/values.json'
     if affected_items:
         existing=json.loads(target.read_text(encoding='utf-8'))['items']
@@ -397,6 +414,12 @@ def build(jar, affected_items=None, output_path=None):
     if affected_items:
         records=limit_recalculation(existing,records,edges,affected_items)
         print(f'Scoped recalculation: {sum(records[k] != existing[k] for k in existing)} existing records updated; catalogue membership unchanged')
+    else:
+        # Apply the finite salvage policy last. Its machine batches and
+        # returned containers are not part of generic crafting propagation.
+        import juganism_alchemy
+        salvage, _, _ = juganism_alchemy.calculate(records, edges, expand)
+        records.update(salvage)
     if output_path is not None:
         target=Path(output_path)
     target.parent.mkdir(parents=True,exist_ok=True)

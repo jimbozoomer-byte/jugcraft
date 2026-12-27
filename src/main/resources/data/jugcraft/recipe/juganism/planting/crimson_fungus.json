@@ -1,0 +1,17 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:juganism_planting",
+  "ingredient": "minecraft:crimson_fungus",
+  "result": {
+    "count": 9,
+    "id": "minecraft:crimson_fungus"
+  },
+  "time": 200,
+  "infusion": "nutrient_solution_gas",
+  "units": 200
+}

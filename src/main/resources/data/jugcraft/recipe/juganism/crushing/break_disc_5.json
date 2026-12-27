@@ -1,0 +1,15 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:juganism_crushing",
+  "ingredient": "minecraft:music_disc_5",
+  "result": {
+    "count": 9,
+    "id": "minecraft:disc_fragment_5"
+  },
+  "time": 200
+}

@@ -1,0 +1,26 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "category": "misc",
+  "type": "jugcraft:quantum_charger",
+  "pattern": [
+    "RTR",
+    "EBE",
+    "RIR"
+  ],
+  "key": {
+    "R": "minecraft:redstone",
+    "T": "jugcraft:teleportation_core",
+    "E": "jugcraft:energy_tablet",
+    "B": "jugcraft:basic_energy_cube",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "jugcraft:basic_quantum_energy_receiver",
+    "count": 1
+  }
+}

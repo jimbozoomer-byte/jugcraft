@@ -1,0 +1,24 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:energy_cube",
+  "category": "misc",
+  "key": {
+    "#": "minecraft:lapis_lazuli",
+    "E": "jugcraft:energy_tablet",
+    "S": "#c:ingots/steel"
+  },
+  "pattern": [
+    "S#S",
+    "SES",
+    "SSS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "jugcraft:seismic_reader"
+  }
+}

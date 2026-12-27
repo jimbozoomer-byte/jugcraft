@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "mode=fuel": {
+      "model": "jugcraft:block/fission_port_input"
+    },
+    "mode=water": {
+      "model": "jugcraft:block/fission_port_input"
+    },
+    "mode=steam": {
+      "model": "jugcraft:block/fission_port_output_coolant"
+    },
+    "mode=waste": {
+      "model": "jugcraft:block/fission_port_output_waste"
+    }
+  }
+}

@@ -13,6 +13,7 @@ import net.minecraft.core.registries.*;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.*;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.gamerules.GameRules;
@@ -22,7 +23,8 @@ import net.minecraft.world.level.material.PushReaction;
 public final class DeathGraves {
     public static GraveMarkerBlock MARKER;
     private static final ThreadLocal<Capture> ACTIVE = new ThreadLocal<>();
-    private record Capture(ServerPlayer player, UUID id, GlobalPos location, boolean bossLair) {}
+    private record Capture(ServerPlayer player, UUID id, GlobalPos location, boolean bossLair,
+                           IdentityHashMap<ItemStack, EquipmentSlot> equipped) {}
     private DeathGraves() {}
 
     public static boolean eligible(ServerPlayer player) {
@@ -36,8 +38,15 @@ public final class DeathGraves {
         if (player.isSpectator() || !bossLair && (player.level().getGameRules().get(GameRules.KEEP_INVENTORY)
             || PlayerRules.keeps(player))) { nativeDrops.run(); return; }
         Capture previous = ACTIVE.get();
+        // Native death processing passes each original stack to the drop hook. An identical
+        // helmet in a backpack must never inherit the worn helmet's slot or retention rules.
+        var equipped = new IdentityHashMap<ItemStack, EquipmentSlot>();
+        if (!bossLair) for (var slot : GraveStore.ARMOR) {
+            var stack = player.getItemBySlot(slot);
+            if (!stack.isEmpty()) equipped.put(stack, slot);
+        }
         var capture = new Capture(player, UUID.randomUUID(), GlobalPos.of(player.level().dimension(),
-            bossLair ? player.blockPosition() : findPosition(player)), bossLair);
+            bossLair ? player.blockPosition() : findPosition(player)), bossLair, equipped);
         ACTIVE.set(capture);
         try { nativeDrops.run(); }
         finally {
@@ -51,7 +60,7 @@ public final class DeathGraves {
                 if (canPlaceTerrain(player, pos) && store.at(grave.location()).id().equals(grave.id())
                     && level.setBlockAndUpdate(pos, MARKER.defaultBlockState())) {
                     GraveMarkers.label(level, pos, grave.id().toString());
-                    store.put(new GraveStore.Grave(grave.id(), grave.owner(), grave.location(), grave.items(), true));
+                    store.put(grave.marked(true));
                 }
                 player.sendSystemMessage(Component.literal("Your belongings are safe in a grave at " + pos.toShortString()
                     + ". Use /jugcraft graves to find or recover them."));
@@ -63,6 +72,7 @@ public final class DeathGraves {
     public static boolean capture(net.minecraft.world.entity.LivingEntity entity, ItemStack stack) {
         Capture c = ACTIVE.get();
         if (c == null || c.player() != entity || stack.isEmpty()) return false;
+        var slot = c.equipped().remove(stack);
         if (io.github.jimbozoomer.jugcraft.arcane.ArcaneModifiers.capture(c.player(), stack)) return true;
         if (io.github.jimbozoomer.jugcraft.botany.BotanicalIvy.capture(c.player(), stack)) return true;
         if (c.bossLair()) { Lairs.retainDeathItem(c.player(), stack); return true; }
@@ -70,8 +80,11 @@ public final class DeathGraves {
         var old = store.get(c.id());
         var items = new ArrayList<ItemStack>();
         if (old != null) items.addAll(old.items());
+        var worn = new EnumMap<EquipmentSlot, Integer>(EquipmentSlot.class);
+        if (old != null) worn.putAll(old.worn());
+        if (slot != null) worn.put(slot, items.size());
         items.add(stack.copy());
-        store.put(new GraveStore.Grave(c.id(), c.player().getUUID(), c.location(), List.copyOf(items), false));
+        store.put(new GraveStore.Grave(c.id(), c.player().getUUID(), c.location(), List.copyOf(items), false, worn));
         return true;
     }
 

@@ -16,6 +16,7 @@ import net.minecraft.nbt.NbtIo;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 
 /** Server-thread settlement shared by graves, the recovery command and the office.
@@ -47,13 +48,14 @@ public final class GraveClaims {
     }
 
     /** Held server-side by one open menu. The client can select a row but cannot supply goods or a price. */
-    public record Quote(UUID id, long fee, List<ItemStack> stacks) {
+    public record Quote(UUID id, long fee, List<ItemStack> stacks, Map<EquipmentSlot, Integer> worn) {
         public static Quote of(GraveStore.Grave grave) {
-            return new Quote(grave.id(), GraveClaims.fee(grave), grave.items().stream().map(ItemStack::copy).toList());
+            return new Quote(grave.id(), GraveClaims.fee(grave), grave.items().stream().map(ItemStack::copy).toList(), grave.worn());
         }
 
         boolean matches(GraveStore.Grave current) {
-            if (!id.equals(current.id()) || fee != GraveClaims.fee(current) || stacks.size() != current.items().size()) return false;
+            if (!id.equals(current.id()) || fee != GraveClaims.fee(current) || stacks.size() != current.items().size()
+                    || !worn.equals(current.worn())) return false;
             for (int i = 0; i < stacks.size(); i++) {
                 if (!ItemStack.matches(stacks.get(i), current.items().get(i))) return false;
             }
@@ -63,8 +65,10 @@ public final class GraveClaims {
 
     /** Simulate on copies, merging identical components before filling vacant main slots. Extra slots
      * are virtual so the shortfall includes partial stacks, unusual stack limits and multiple identical drops. */
-    private record Plan(List<ItemStack> slots, List<Integer> counts, int missing) {
-        static Plan fit(ServerPlayer player, List<ItemStack> goods, List<Integer> limits) {
+    private record Plan(List<ItemStack> slots, Map<EquipmentSlot, ItemStack> armor, List<Integer> counts, int missing) {
+        static Plan fit(ServerPlayer player, GraveStore.Grave grave, List<Integer> limits) {
+            var goods = grave.items();
+            var armor = new EnumMap<EquipmentSlot, ItemStack>(EquipmentSlot.class);
             var inventory = player.getInventory();
             List<ItemStack> slots = new ArrayList<>();
             for (ItemStack item : inventory.getNonEquipmentItems()) slots.add(item.copy());
@@ -75,6 +79,13 @@ public final class GraveClaims {
                 int left = limits == null ? item.getCount() : limits.get(i);
                 if (left < 0 || left > item.getCount()) throw new IllegalStateException("Invalid grave receipt");
                 int delivered = 0;
+                var worn = grave.slotAt(i);
+                if (left > 0 && worn != null && player.canUseSlot(worn) && !player.hasItemInSlot(worn)
+                        && player.isEquippableInSlot(item, worn)) {
+                    armor.put(worn, item.copyWithCount(1));
+                    left--;
+                    delivered++;
+                }
                 for (int j = 0; j < slots.size() && left > 0; j++) {
                     ItemStack slot = slots.get(j);
                     if (slot.isEmpty() || !ItemStack.isSameItemSameComponents(item, slot)) continue;
@@ -93,7 +104,7 @@ public final class GraveClaims {
                 }
                 counts.add(delivered);
             }
-            return new Plan(slots.subList(0, real), List.copyOf(counts), slots.size() - real);
+            return new Plan(slots.subList(0, real), armor, List.copyOf(counts), slots.size() - real);
         }
 
         void give(ServerPlayer player) {
@@ -101,6 +112,7 @@ public final class GraveClaims {
             for (int i = 0; i < slots.size(); i++) {
                 if (!ItemStack.matches(inventory.getItem(i), slots.get(i))) inventory.setItem(i, slots.get(i));
             }
+            armor.forEach(player::setItemSlot);
             inventory.setChanged();
             player.inventoryMenu.broadcastChanges();
             player.containerMenu.broadcastChanges();
@@ -108,7 +120,7 @@ public final class GraveClaims {
     }
 
     public static int missingSlots(ServerPlayer player, GraveStore.Grave grave) {
-        return Plan.fit(player, grave.items(), null).missing();
+        return Plan.fit(player, grave, null).missing();
     }
 
     private static Result space(int missing) {
@@ -146,7 +158,7 @@ public final class GraveClaims {
             fee = quote.fee();
             if (Jugs.balance(server, owner) < fee) return Result.error("You need " + fee + " Jugs for this recovery.");
         }
-        Plan plan = Plan.fit(player, grave.items(), null);
+        Plan plan = Plan.fit(player, grave, null);
         if (quote != null && plan.missing() > 0) return space(plan.missing());
         if (plan.counts().stream().noneMatch(n -> n > 0)) return space(plan.missing());
         store.claims.put(owner, new GraveStore.Claim(UUID.randomUUID(), id, fee, plan.counts()));
@@ -194,7 +206,7 @@ public final class GraveClaims {
                 return Result.error(RETRY);
         }
         if (!receipt.equals(player.getAttached(RECEIVED))) {
-            Plan plan = Plan.fit(player, grave.items(), claim.counts());
+            Plan plan = Plan.fit(player, grave, claim.counts());
             if (plan.missing() > 0) return space(plan.missing());
             plan.give(player);
             player.setAttached(RECEIVED, receipt);
@@ -202,12 +214,17 @@ public final class GraveClaims {
         if (!savePlayer(player, receipt)) return Result.error(RETRY);
 
         List<ItemStack> left = new ArrayList<>();
+        var worn = new EnumMap<EquipmentSlot, Integer>(EquipmentSlot.class);
         int count = 0;
         for (int i = 0; i < claim.counts().size(); i++) {
             ItemStack original = grave.items().get(i);
             int moved = claim.counts().get(i);
             count += moved;
-            if (moved < original.getCount()) left.add(original.copyWithCount(original.getCount() - moved));
+            if (moved < original.getCount()) {
+                var slot = grave.slotAt(i);
+                if (slot != null && moved == 0) worn.put(slot, left.size());
+                left.add(original.copyWithCount(original.getCount() - moved));
+            }
         }
         store.claims.remove(owner);
         GraveStore.Retired retired = null;
@@ -218,7 +235,7 @@ public final class GraveClaims {
                 store.retire(retired);
             }
         } else {
-            store.put(new GraveStore.Grave(grave.id(), owner, grave.location(), List.copyOf(left), grave.marked()));
+            store.put(new GraveStore.Grave(grave.id(), owner, grave.location(), List.copyOf(left), grave.marked(), worn));
         }
         if (!checkpoint(server, store)) {
             // Keep the lock and original stacks until a later save acknowledges closure. The receipt prevents redelivery.

@@ -53,7 +53,7 @@ Sneak and use the Workshop Diagnostic Probe. **Conversion** reports one real exc
 
 | Converter | Supply and load | Exchange |
 | --- | --- | --- |
-| Electric Motor | Battery on any face, shaft in front to furnace | Up to 96 KE/t at 75% |
+| Electric Motor | Battery on any face, shaft in front to a Tree Farm supplied with oak saplings | Up to 96 KE/t at 75% |
 | Magnet Motor | Battery, front shaft to magnet dynamo | Up to 384 KE/t at 95% |
 | Dynamo | Stirling rear shaft, empty battery input on another face | Up to 128 KE/t in at 75% |
 | Magnet Dynamo | Magnet shaft, second battery | Up to 512 KE/t in at 95% |

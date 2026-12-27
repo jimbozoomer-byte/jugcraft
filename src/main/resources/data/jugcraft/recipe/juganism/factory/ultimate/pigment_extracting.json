@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ACA",
+    "IPI",
+    "ACA"
+  ],
+  "key": {
+    "A": "jugcraft:atomic_alloy",
+    "C": "#c:circuits/ultimate",
+    "I": "minecraft:diamond",
+    "P": "jugcraft:elite_pigment_extracting_factory"
+  },
+  "result": {
+    "id": "jugcraft:ultimate_pigment_extracting_factory",
+    "count": 1
+  }
+}

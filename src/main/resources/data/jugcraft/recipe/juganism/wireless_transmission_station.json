@@ -1,0 +1,30 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    },
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "uranium"
+    }
+  ],
+  "type": "jugcraft:energy_cube",
+  "category": "misc",
+  "pattern": [
+    "H#H",
+    "HRH",
+    "PQP"
+  ],
+  "key": {
+    "#": "jugcraft:supercharged_coil",
+    "H": "jugcraft:hdpe_sheet",
+    "P": "#c:pellets/plutonium",
+    "Q": "jugcraft:quantum_entangloporter",
+    "R": "jugcraft:robit"
+  },
+  "result": {
+    "id": "jugcraft:wireless_transmission_station",
+    "count": 1
+  }
+}

@@ -75,9 +75,7 @@ final class GuideProjects {
             var node=route.step(target.substring(4));
             if (node==null) return null;
             return new Reading("Open map",EncyclopediaRouteMap.name(node).getString(),()->{
-                var map=new EncyclopediaRoutesScreen(parent);
-                mc.gui.setScreen(map);
-                map.openStep(project.route(),node.id());
+                GuideAtlas.show(parent,project.route(),node.id());
             });
         }
         if (!target.startsWith("page/")) return null;

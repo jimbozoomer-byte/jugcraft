@@ -1,0 +1,16 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "jugcraft:feature_enabled",
+      "feature": "machines"
+    }
+  ],
+  "type": "jugcraft:juganism_rolling_mill",
+  "ingredient": "jugcraft:aluminum_ingot",
+  "input_count": 1,
+  "result": {
+    "id": "jugcraft:aluminum_wire",
+    "count": 2
+  },
+  "time": 200
+}

@@ -82,20 +82,16 @@ public final class ProjectReview implements FabricClientGameTest {
         }).create()) {
             session.getConnection().waitForChunksRender();
             session.getServer().runCommand("recipe give @p jugcraft:steel_foundry");
-            c.runOnClient(mc->EncyclopediaClient.open(mc, EncyclopediaScreen.Back.GAME));
-            c.waitFor(mc->EncyclopediaClient.navigator().received());
-            c.runOnClient(mc->{
-                var book=(EncyclopediaScreen)mc.gui.screen();
-                book.showContents();
-                var directory=new EncyclopediaRoutesScreen(book);
-                mc.gui.setScreen(directory);directory.showRoute(0);
-            });
-            press(c,"Projects");shot(c,"bench");
+            QuestReview.open(c);
+            c.runOnClient(mc->((GuideAtlas)mc.gui.screen()).open("technology","steel_foundry"));
+            QuestReview.node(c,"steel_foundry");
+            press(c,"Projects");QuestReview.chart(c,"projects_technology");shot(c,"tree");
+            QuestReview.node(c,"bench/0");shot(c,"bench");
             either(c,"Run a separate foundry","Steel foundry");press(c,"2. Leave room above");shot(c,"steel");
             press(c,"Factory jobs");
             c.waitFor(mc->mc.gui.screen() instanceof FactoryScreen && has(mc,"Plan"),160);
             shot(c,"jobs");back(c);
-            press(c,"Open map");c.waitFor(mc->mc.gui.screen() instanceof EncyclopediaRoutesScreen m && m.mapShown());
+            press(c,"Open map");QuestReview.chart(c,"technology");
             shot(c,"foundry_map");back(c);
             press(c,"Recipes");c.waitFor(mc->mc.gui.screen() instanceof BuildListScreen);c.waitTicks(12);
             shot(c,"recipe");back(c);
@@ -111,13 +107,11 @@ public final class ProjectReview implements FabricClientGameTest {
             c.waitFor(mc->has(mc,"Read"),160);
             shot(c,"spell");press(c,"Read");
             c.waitFor(mc->mc.gui.screen() instanceof EncyclopediaScreen b && b.page().equals("spellcraft"));
-            press(c,"Back to project");press(c,"Back");press(c,"Back");back(c);
-            c.waitTicks(2);
-            c.runOnClient(mc->{
-                if (!(mc.gui.screen() instanceof EncyclopediaScreen book)) throw new AssertionError("Return ended on "+mc.gui.screen());
-                book.showContents();
-            });
-            either(c,"Search all guides","Search guides");
+            press(c,"Back to project");press(c,"Back");press(c,"Back");
+            QuestReview.chart(c,"projects_technology");back(c);QuestReview.step(c,"steel_foundry");back(c);
+            QuestReview.chart(c,"technology");
+            c.runOnClient(mc->((GuideAtlas)mc.gui.screen()).open("start","search"));
+            QuestReview.node(c,"search");
             c.runOnClient(mc->mc.gui.screen().children().stream().filter(EditBox.class::isInstance).map(EditBox.class::cast)
                     .findFirst().orElseThrow().setValue("keep a tank topped up"));
             press(c,"Save");press(c,"Remove");press(c,"Open page");press(c,"4. Test the return");shot(c,"refill");

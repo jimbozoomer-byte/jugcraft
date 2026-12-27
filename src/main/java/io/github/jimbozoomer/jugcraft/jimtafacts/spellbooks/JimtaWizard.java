@@ -36,11 +36,12 @@ public final class JimtaWizard extends PathfinderMob implements GeoEntity,Mercha
     private static final EntityDataAccessor<Integer> CAST=SynchedEntityData.defineId(JimtaWizard.class,EntityDataSerializers.INT),PHASE=SynchedEntityData.defineId(JimtaWizard.class,EntityDataSerializers.INT);
     private final String kind;private int cooldown=40,castTicks,spellCycle,transition;private Player trading;private MerchantOffers offers;private boolean outfitted;private long restockDay=-1;
     private final Set<UUID> servants=new HashSet<>();
+    private final Map<UUID, Long> missingServants = new HashMap<>();
     private final net.minecraft.server.level.ServerBossEvent bossBar=new ServerBossEvent(java.util.UUID.randomUUID(),net.minecraft.network.chat.Component.empty(),BossEvent.BossBarColor.PURPLE,BossEvent.BossBarOverlay.PROGRESS);
     private final AnimatableInstanceCache cache=GeckoLibUtil.createInstanceCache(this);
     public JimtaWizard(EntityType<? extends PathfinderMob> type,Level level,String kind){super(type,level);this.kind=kind;this.xpReward=boss()?150:15;}
     public String kind(){return kind;}public int castPose(){return entityData.get(CAST);}public int phase(){return entityData.get(PHASE);}public boolean boss(){return kind.equals("dead_king")||kind.equals("fire_boss");}
-    public static void register(){JimtaWizardBolt.register();for(var kind:KINDS){var key=ResourceKey.create(Registries.ENTITY_TYPE,Jugcraft.id("jimtafacts_"+kind));var type=Registry.register(BuiltInRegistries.ENTITY_TYPE,key,EntityType.Builder.<JimtaWizard>of((t,l)->new JimtaWizard(t,l,kind),MobCategory.CREATURE).sized(.6F,kind.equals("dead_king")?2.3F:1.95F).clientTrackingRange(12).build(key));TYPES.put(kind,type);var eggKey=ResourceKey.create(Registries.ITEM,Jugcraft.id(JimtaSpellbooks.PREFIX+kind+"_spawn_egg"));JimtaSpellbooks.ITEMS.put(kind+"_spawn_egg",Registry.register(BuiltInRegistries.ITEM,eggKey,new SpawnEggItem(new Item.Properties().setId(eggKey).spawnEgg(type))));boolean boss=kind.equals("dead_king")||kind.equals("fire_boss");FabricDefaultAttributeRegistry.register(type,Mob.createMobAttributes().add(Attributes.MAX_HEALTH,kind.equals("dead_king")?500:kind.equals("fire_boss")?1000:60).add(Attributes.MOVEMENT_SPEED,boss?.21:.25).add(Attributes.ATTACK_DAMAGE,boss?10:3).add(Attributes.FOLLOW_RANGE,boss?48:24).add(Attributes.ARMOR,boss?15:0).add(Attributes.KNOCKBACK_RESISTANCE,boss?.8:0));}}
+    public static void register(){JimtaWizardBolt.register();JimtaServants.register();for(var kind:KINDS){var key=ResourceKey.create(Registries.ENTITY_TYPE,Jugcraft.id("jimtafacts_"+kind));var type=Registry.register(BuiltInRegistries.ENTITY_TYPE,key,EntityType.Builder.<JimtaWizard>of((t,l)->new JimtaWizard(t,l,kind),MobCategory.CREATURE).sized(.6F,kind.equals("dead_king")?2.3F:1.95F).clientTrackingRange(12).build(key));TYPES.put(kind,type);var eggKey=ResourceKey.create(Registries.ITEM,Jugcraft.id(JimtaSpellbooks.PREFIX+kind+"_spawn_egg"));JimtaSpellbooks.ITEMS.put(kind+"_spawn_egg",Registry.register(BuiltInRegistries.ITEM,eggKey,new SpawnEggItem(new Item.Properties().setId(eggKey).spawnEgg(type))));boolean boss=kind.equals("dead_king")||kind.equals("fire_boss");FabricDefaultAttributeRegistry.register(type,Mob.createMobAttributes().add(Attributes.MAX_HEALTH,kind.equals("dead_king")?500:kind.equals("fire_boss")?1000:60).add(Attributes.MOVEMENT_SPEED,boss?.21:.25).add(Attributes.ATTACK_DAMAGE,boss?10:3).add(Attributes.FOLLOW_RANGE,boss?48:24).add(Attributes.ARMOR,boss?15:0).add(Attributes.KNOCKBACK_RESISTANCE,boss?.8:0));}}
     @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(CAST,0);b.define(PHASE,0);}
     @Override protected void registerGoals(){goalSelector.addGoal(0,new FloatGoal(this));goalSelector.addGoal(7,new RandomStrollGoal(this,.7));goalSelector.addGoal(8,new LookAtPlayerGoal(this,Player.class,8));targetSelector.addGoal(1,new HurtByTargetGoal(this));}
     @Override public void tick(){super.tick();if(!(level() instanceof ServerLevel level)||!JimtaSpellbooks.enabled())return;
@@ -48,7 +49,10 @@ public final class JimtaWizard extends PathfinderMob implements GeoEntity,Mercha
         if(kind.equals("dead_king_corpse")){getNavigation().stop();setDeltaMovement(Vec3.ZERO);if(transition>0&&--transition==0){var king=TYPES.get("dead_king").create(level,EntitySpawnReason.TRIGGERED);if(king!=null){king.snapTo(getX(),getY()+1,getZ(),getYRot(),0);king.setPersistenceRequired();if(level.addFreshEntity(king))discard();}}return;}
         if(offers!=null&&level.getDefaultClockTime()/24000>restockDay){restockDay=level.getDefaultClockTime()/24000;for(var offer:offers)offer.resetUses();}
         if(boss()){bossBar.setName(getDisplayName());bossBar.setProgress(getHealth()/getMaxHealth());if(getHealth()<=getMaxHealth()*.5&&phase()==0){entityData.set(PHASE,1);transition=60;entityData.set(CAST,3);getNavigation().stop();}if(transition>0){transition--;if(transition==0){entityData.set(PHASE,2);entityData.set(CAST,0);}return;}}
-        if(tickCount%20==0){servants.removeIf(id->!(level.getEntity(id) instanceof LivingEntity living)||!living.isAlive());if(trading!=null&&(!trading.isAlive()||distanceToSqr(trading)>64))trading=null;}
+        if (tickCount % 20 == 0) {
+            servants.removeIf(id -> releaseServant(level, id));
+            if (trading != null && (!trading.isAlive() || distanceToSqr(trading) > 64)) trading = null;
+        }
         if(kind.equals("priest")&&tickCount%80==0)for(var ally:level.getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(8),e->e.isAlive()&&(e instanceof JimtaWizard||e instanceof net.minecraft.world.entity.npc.villager.AbstractVillager)).stream().limit(8).toList())ally.heal(3);
         if(getTarget()==null&&(boss()||kind.equals("necromancer")||kind.equals("archevoker")||kind.equals("cultist"))&&tickCount%20==0){var p=level.getNearestPlayer(this,24);if(p!=null&&!p.isCreative()&&!p.isSpectator())setTarget(p);}
         var target=getTarget();if(target==null||!target.isAlive()||target instanceof Player player&&(player.isCreative()||player.isSpectator())||distanceToSqr(target)>64*64){setTarget(null);if(tickCount%100==0&&getHealth()<getMaxHealth())heal(2);return;}
@@ -73,7 +77,40 @@ public final class JimtaWizard extends PathfinderMob implements GeoEntity,Mercha
         case "apothecarist"->JimtaWizardBolt.launch(this,target,"poison",4,0);
         case "cursed_armor_stand"->{getNavigation().moveTo(target,1.3);if(distanceToSqr(target)<9)target.hurtServer(level,damageSources().mobAttack(this),6);else JimtaWizardBolt.launch(this,target,"evocation",3,0);}
     }}
-    private void summon(ServerLevel level,LivingEntity target,EntityType<? extends Mob> type){if(servants.size()>=4)return;var mob=type.create(level,EntitySpawnReason.MOB_SUMMONED);if(mob==null)return;Vec3 at=position().add(getRandom().nextBoolean()?2:-2,0,getRandom().nextBoolean()?2:-2);mob.snapTo(at.x,at.y,at.z,0,0);if(!level.noCollision(mob))return;mob.setTarget(target);mob.setDropChance(EquipmentSlot.MAINHAND,0);mob.setDropChance(EquipmentSlot.OFFHAND,0);if(level.addFreshEntity(mob))servants.add(mob.getUUID());}
+    boolean keepsServant(UUID id) {
+        return isAlive() && !boss() && servants.contains(id);
+    }
+
+    private boolean releaseServant(ServerLevel level, UUID id) {
+        var entity = level.getEntity(id);
+        if (boss()) return !(entity instanceof LivingEntity living) || !living.isAlive();
+        if (entity == null) {
+            // A neighboring chunk may still be loading. Keep the slot briefly, then let
+            // a future summon use it. Late returns validate against this same roster.
+            long until = missingServants.computeIfAbsent(id, unused -> level.getGameTime() + JimtaServants.LOAD_GRACE);
+            if (level.getGameTime() < until) return false;
+        }
+        missingServants.remove(id);
+        return !(entity instanceof Mob mob) || !mob.isAlive() || !JimtaServants.bind(this, mob);
+    }
+
+    private void summon(ServerLevel level, LivingEntity target, EntityType<? extends Mob> type) {
+        if (servants.size() >= 4) return;
+        var mob = type.create(level, EntitySpawnReason.MOB_SUMMONED);
+        if (mob == null) return;
+        Vec3 at = position().add(getRandom().nextBoolean() ? 2 : -2, 0, getRandom().nextBoolean() ? 2 : -2);
+        mob.snapTo(at.x, at.y, at.z, 0, 0);
+        if (!boss()) {
+            var box = mob.getBoundingBox();
+            if (!level.hasChunksAt(BlockPos.containing(box.getMinPosition()), BlockPos.containing(box.getMaxPosition()))
+                    || !JimtaServants.bind(this, mob)) return;
+        }
+        if (!level.noCollision(mob)) return;
+        mob.setTarget(target);
+        mob.setDropChance(EquipmentSlot.MAINHAND, 0);
+        mob.setDropChance(EquipmentSlot.OFFHAND, 0);
+        if (level.addFreshEntity(mob)) servants.add(mob.getUUID());
+    }
     private final Set<UUID> participants=new HashSet<>();
     private boolean ominous;
     public void makeOminous(){ominous=true;}
