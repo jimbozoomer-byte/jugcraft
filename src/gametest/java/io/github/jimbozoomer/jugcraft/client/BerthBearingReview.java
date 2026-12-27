@@ -49,6 +49,8 @@ public final class BerthBearingReview implements FabricClientGameTest {
     }
 
     @Override public void runTest(ClientGameTestContext ctx){
+        // Client reviews share one HUD across their separate test worlds.
+        boolean hidden=ctx.computeOnClient(mc->mc.gui.hud.isHidden());
         try(var world=ctx.worldBuilder().adjustSettings(settings->{
             for(var preset:settings.getNormalPresetList())
                 if(preset.preset().is(WorldPresets.NORMAL))settings.setWorldType(preset);
@@ -57,7 +59,10 @@ public final class BerthBearingReview implements FabricClientGameTest {
             var host=world.getServer();
             world.getConnection().waitForChunksRender();
             host.runCommand("gamemode creative @p");
-            ctx.runOnClient(mc->mc.gui.setScreen(null));
+            ctx.runOnClient(mc->{
+                mc.gui.setScreen(null);
+                if(mc.gui.hud.isHidden())mc.gui.hud.toggle();
+            });
             host.runOnServer(server->{
                 var p=server.getPlayerList().getPlayers().getFirst();
                 var at=p.blockPosition().atY(175);
@@ -101,6 +106,10 @@ public final class BerthBearingReview implements FabricClientGameTest {
             });
             ctx.waitFor(mc->mc.player.getOffhandItem().isEmpty() && FlightHud.guideTop()<=baseline+13,160);
             photo(ctx,"stowed");
+        }finally{
+            ctx.runOnClient(mc->{
+                if(mc.gui.hud.isHidden()!=hidden)mc.gui.hud.toggle();
+            });
         }
     }
 }

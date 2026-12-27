@@ -222,6 +222,8 @@ class ClientTestSelectionTests(unittest.TestCase):
         self.assertCountEqual(classes, assigned)
         self.assertFalse(any({"NuclearClientGameTests", "PeepoProductionStockClientTests"} <= set(names)
                              for _, names in jobs))
+        self.assertFalse(any({"PeepoStockStationsClientTests", "PeepoRemainingStockClientTests"} <= set(names)
+                             for _, names in jobs))
         for name in ("MineralSandClientGameTests", "BiomeClientGameTests", "ConcordancePactNetworkTests"):
             with self.subTest(isolated=name):
                 isolated_job = next(names for _, names in jobs if name in names)

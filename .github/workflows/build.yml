@@ -272,6 +272,9 @@ jobs:
         shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
     env:
       CLASSES: ${{ needs.plan.outputs[format('shard{0}', matrix.shard)] }}
+      # Headless runners have no ALSA card. Keep Minecraft's sound engine
+      # and event listeners active using OpenAL Soft's silent output device.
+      ALSOFT_DRIVERS: 'null'
       LIBGL_ALWAYS_SOFTWARE: 'true'
       # SDL 3 uses EGL for the software OpenGL context; Xvfb's GLX visual selection fails here.
       # https://wiki.libsdl.org/SDL3/SDL_HINT_VIDEO_FORCE_EGL

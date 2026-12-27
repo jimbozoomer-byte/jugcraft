@@ -174,6 +174,10 @@ WEIGHTS = {
     "MineralSandClientGameTests": 1500,
     "NuclearClientGameTests": 1000,
     "PeepoProductionStockClientTests": 660,
+    # Run 52079355247, shard 14. The two stock rooms shared one job
+    # and used 7m14s and 10m14s respectively before the hour ran out.
+    "PeepoStockStationsClientTests": 435,
+    "PeepoRemainingStockClientTests": 615,
     "PeepoKitchenAnimationClientTests": 120,
     "PeepoGardenExpansionClientTests": 60,  # focused local runs: about 55 seconds
     "PeepoSuppliesClientTests": 60,
