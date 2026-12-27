@@ -206,7 +206,7 @@ jobs:
             **/screenshots/*.png
             **/owner-network-evidence/**/peer.log
 
-  # Which client game test classes to run, shared out between twenty client jobs (tools/select_client_tests.py).
+  # Which client game test classes to run, shared out between 28 client jobs (tools/select_client_tests.py).
   # A pull request runs the classes that show what it changed; main and a manual run of this workflow run them all.
   plan:
     name: choose client tests
@@ -239,6 +239,10 @@ jobs:
       shard21: ${{ steps.choose.outputs.shard21 }}
       shard22: ${{ steps.choose.outputs.shard22 }}
       shard23: ${{ steps.choose.outputs.shard23 }}
+      shard24: ${{ steps.choose.outputs.shard24 }}
+      shard25: ${{ steps.choose.outputs.shard25 }}
+      shard26: ${{ steps.choose.outputs.shard26 }}
+      shard27: ${{ steps.choose.outputs.shard27 }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -251,17 +255,17 @@ jobs:
         run: |
           if [ "$EVENT" = pull_request ]; then
             # The pull request's merge commit against its first parent, the base branch.
-            python3 tools/select_client_tests.py --base HEAD^1 --shards 24 --github-output "$GITHUB_OUTPUT"
+            python3 tools/select_client_tests.py --base HEAD^1 --shards 28 --github-output "$GITHUB_OUTPUT"
           else
-            python3 tools/select_client_tests.py --all --shards 24 --github-output "$GITHUB_OUTPUT"
+            python3 tools/select_client_tests.py --all --shards 28 --github-output "$GITHUB_OUTPUT"
           fi
 
   # A real game client with software rendering (Mesa): runs the chosen client game tests in src/gametest
-  # (JugcraftClientGameTests and the rest), which build showrooms and worlds and take screenshots. Twenty-four jobs share
+  # (JugcraftClientGameTests and the rest), which build showrooms and worlds and take screenshots. Twenty-eight jobs share
   # them out (the plan job above), so every chosen class runs once; the "client" job below passes only when the plan
-  # and all twenty-four do. A job with no classes passes at once.
+  # and all twenty-eight do. A job with no classes passes at once.
   client-shard:
-    name: client (shard ${{ matrix.shard }} of 24)
+    name: client (shard ${{ matrix.shard }} of 28)
     needs: plan
     runs-on: ubuntu-24.04
     # Keep the 60-minute limit; the expanded gun gallery has its own measured weight.
@@ -269,7 +273,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]
     env:
       CLASSES: ${{ needs.plan.outputs[format('shard{0}', matrix.shard)] }}
       # Headless runners have no ALSA card. Keep Minecraft's sound engine
@@ -308,7 +312,7 @@ jobs:
           # Test options are written by runClientGameTest after Loom cleans its run directory.
           mkdir -p run
           echo "eula=true" > run/eula.txt
-      - name: Run client game tests (shard ${{ matrix.shard }} of 24)
+      - name: Run client game tests (shard ${{ matrix.shard }} of 28)
         if: env.CLASSES != ''
         run: |
           # Keep the native output and periodic thread dumps in the artifact;
