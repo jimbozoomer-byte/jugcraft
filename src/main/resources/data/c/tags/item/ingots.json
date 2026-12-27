@@ -24,8 +24,8 @@
     "#c:ingots/pyrium",
     "jugcraft:jimta_spellbooks_arcane_ingot",
     "jugcraft:aquatic_neptunium_ingot",
-    "#c:ingots/osmium",
     "#c:ingots/refined_glowstone",
-    "#c:ingots/refined_obsidian"
+    "#c:ingots/refined_obsidian",
+    "#c:ingots/osmium"
   ]
 }

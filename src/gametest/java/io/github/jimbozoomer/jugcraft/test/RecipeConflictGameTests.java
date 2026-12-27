@@ -21,6 +21,22 @@ import net.minecraft.world.level.material.Fluids;
 
 /** Compare the repaired routes and their old competitors with every loaded crafting recipe. */
 public class RecipeConflictGameTests {
+    // Exercise every concrete combination when a recipe accepts alternative items.
+    private static List<List<ItemStack>> grids(com.google.gson.JsonArray cells) {
+        List<List<ItemStack>> grids = List.of(List.of());
+        for (var cell : cells) {
+            var options = cell.isJsonArray() ? cell.getAsJsonArray().asList() : List.of(cell);
+            var next = new ArrayList<List<ItemStack>>();
+            for (var grid : grids) for (var option : options) {
+                var copy = new ArrayList<>(grid);
+                copy.add(stack(option.getAsString()));
+                next.add(copy);
+            }
+            grids = next;
+        }
+        return grids;
+    }
+
     private static CraftingRecipe recipe(GameTestHelper h, String id) {
         return (CraftingRecipe) h.getLevel().getServer().getRecipeManager().getRecipes().stream()
                 .filter(r -> r.id().identifier().toString().equals(id)).findFirst().orElseThrow().value();
@@ -80,33 +96,33 @@ public class RecipeConflictGameTests {
             h.assertTrue(cases.size() >= 80, "The complete conflict fixture must be loaded");
             for (var element : cases) {
                 var row = element.getAsJsonObject();
-                var base = new ArrayList<ItemStack>();
-                for (var ingredient : row.getAsJsonArray("grid")) base.add(stack(ingredient.getAsString()));
-                // Horizontal mirroring and translating the grid are part of actual vanilla matching.
-                for (boolean mirror : List.of(false, true)) for (int dx = 0; dx < 3; dx++) for (int dy = 0; dy < 3; dy++) {
-                    var grid = new ArrayList<ItemStack>();
-                    for (int i = 0; i < 9; i++) grid.add(ItemStack.EMPTY);
-                    boolean fits = true;
-                    for (int y = 0; y < 3; y++) for (int x = 0; x < 3; x++) {
-                        var value = base.get(y * 3 + x);
-                        if (value.isEmpty()) continue;
-                        if (x + dx >= 3 || y + dy >= 3) { fits = false; continue; }
-                        grid.set((y + dy) * 3 + (mirror ? 2 - x - dx : x + dx), value);
-                    }
-                    if (!fits) continue;
-                    var input = CraftingInput.of(3, 3, grid);
-                    var matches = new ArrayList<String>();
-                    for (var holder : h.getLevel().getServer().getRecipeManager().getRecipes()) {
-                        if (holder.value() instanceof CraftingRecipe recipe && recipe.matches(input, h.getLevel())) {
-                            var output = recipe.assemble(input);
-                            matches.add(holder.id().identifier().toString());
-                            h.assertTrue(output.is(stack(row.get("output").getAsString()).getItem())
-                                    && output.getCount() == row.get("count").getAsInt(),
-                                    row.get("recipe") + " unexpectedly also makes " + output + " via " + holder.id());
+                for (var base : grids(row.getAsJsonArray("grid"))) {
+                    // Horizontal mirroring and translating the grid are part of actual vanilla matching.
+                    for (boolean mirror : List.of(false, true)) for (int dx = 0; dx < 3; dx++) for (int dy = 0; dy < 3; dy++) {
+                        var grid = new ArrayList<ItemStack>();
+                        for (int i = 0; i < 9; i++) grid.add(ItemStack.EMPTY);
+                        boolean fits = true;
+                        for (int y = 0; y < 3; y++) for (int x = 0; x < 3; x++) {
+                            var value = base.get(y * 3 + x);
+                            if (value.isEmpty()) continue;
+                            if (x + dx >= 3 || y + dy >= 3) { fits = false; continue; }
+                            grid.set((y + dy) * 3 + (mirror ? 2 - x - dx : x + dx), value);
                         }
+                        if (!fits) continue;
+                        var input = CraftingInput.of(3, 3, grid);
+                        var matches = new ArrayList<String>();
+                        for (var holder : h.getLevel().getServer().getRecipeManager().getRecipes()) {
+                            if (holder.value() instanceof CraftingRecipe recipe && recipe.matches(input, h.getLevel())) {
+                                var output = recipe.assemble(input);
+                                matches.add(holder.id().identifier().toString());
+                                h.assertTrue(output.is(stack(row.get("output").getAsString()).getItem())
+                                        && output.getCount() == row.get("count").getAsInt(),
+                                        row.get("recipe") + " unexpectedly also makes " + output + " via " + holder.id());
+                            }
+                        }
+                        h.assertTrue(matches.size() == 1 && matches.contains(row.get("recipe").getAsString()),
+                                row.get("recipe") + " must uniquely match, got " + matches);
                     }
-                    h.assertTrue(matches.size() == 1 && matches.contains(row.get("recipe").getAsString()),
-                            row.get("recipe") + " must uniquely match, got " + matches);
                 }
             }
         }

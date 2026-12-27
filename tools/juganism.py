@@ -1784,6 +1784,9 @@ class Importer:
                     conditions += condition('lead')
             if name in ('electric_bow', 'flamethrower') or (name in juganism_gear.PIECES and name != 'scuba_mask'):
                 recipe['type'] = 'jugcraft:workshop_gear'
+            # Dry dust splits into nine small piles. Water distinguishes the dye recipe.
+            if name == 'sulfur_dye':
+                recipe['ingredients'].append('minecraft:water_bucket')
             self.put(DATA / folder / f'{name}.json', {'fabric:load_conditions': conditions, **recipe})
 
         for part in BOILER:

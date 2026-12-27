@@ -20,17 +20,17 @@
     "#c:dusts/borax",
     "jugcraft:supps_ash",
     "#c:dusts/osmium",
-    "#c:dusts/steel",
-    "#c:dusts/diamond",
-    "#c:dusts/obsidian",
-    "#c:dusts/refined_obsidian",
+    "#c:dusts/charcoal",
     "#c:dusts/coal",
     "#c:dusts/emerald",
     "#c:dusts/lapis",
     "#c:dusts/fluorite",
     "#c:dusts/netherite",
     "#c:dusts/quartz",
-    "#c:dusts/charcoal",
-    "#c:dusts/lithium"
+    "#c:dusts/lithium",
+    "#c:dusts/steel",
+    "#c:dusts/diamond",
+    "#c:dusts/obsidian",
+    "#c:dusts/refined_obsidian"
   ]
 }

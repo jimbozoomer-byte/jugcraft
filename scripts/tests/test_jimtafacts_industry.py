@@ -33,7 +33,15 @@ class IndustryAssets(unittest.TestCase):
    if row[3]:
     extras = {'jimta_induction_furnace': ['jugcraft:copper_wire'], 'jimta_advanced_crafting_table': ['jugcraft:advanced_circuit'],
               'jimta_integration_table': ['jugcraft:basic_circuit']}
-    self.assertEqual(recipes[id+'_housing']['ingredients'],['jugcraft:'+row[3]] + extras.get(id, []))
-    self.assertEqual(recipes[id+'_restore']['result'],{'id':'jugcraft:'+row[3],'count':1})
+    housing = 'jugcraft:'+row[3]
+    restore = housing
+    if id == 'jimta_integration_table':
+     restore = 'jugcraft:jimta_assembly_table'
+     housing = [restore, housing]
+    self.assertEqual(recipes[id+'_housing']['ingredients'],[housing] + extras.get(id, []))
+    if id == 'jimta_assembly_table':
+     self.assertNotIn(id+'_restore',recipes)
+    else:
+     self.assertEqual(recipes[id+'_restore']['result'],{'id':restore,'count':1})
 
 if __name__=='__main__':unittest.main()

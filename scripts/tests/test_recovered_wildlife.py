@@ -13,7 +13,37 @@ ASSET = ROOT / 'src/main/resources/assets/jugcraft'
 MODELS = ASSET / 'wildlife_models'
 
 
+# getChild paths used by the alien renderers in setupAnim. These poses live in Java.
+CONVOY_RIGS = {
+    'draco_jailer': ('JailerRenderer', [
+        'body/head', 'body/tail/end', 'body/arm0/hand0', 'body/arm1', 'leg0', 'leg1',
+    ]),
+    'grey_observer': ('ConvoyRenderer', [
+        'cloak/skull/lid0', 'cloak/skull/lid1', 'cloak/reach0', 'cloak/reach1/wrist1',
+    ]),
+    'pleiadian': ('PleiadianRenderer', [
+        'coat/head/sweep', 'coat/head/queue', 'coat/head/halo', 'coat/head/beard', 'coat/mantle',
+        'coat/arm0/fore0/hand0', 'coat/arm1/fore1/hand1',
+    ]),
+}
+
+
 class RecoveredWildlifeTests(unittest.TestCase):
+    def test_convoy_renderer_bone_paths(self):
+        client = ROOT / 'src/client/java/io/github/jimbozoomer/jugcraft/client'
+        for name, (renderer, paths) in CONVOY_RIGS.items():
+            with self.subTest(model=name):
+                java = (client / (renderer + '.java')).read_text(encoding='utf-8')
+                self.assertIn(f'RecoveredWildlifeModel.read("{name}")', java)
+                self.assertIn('void setupAnim(', java)
+                model = json.loads((MODELS / (name + '.json')).read_bytes())
+                edges = {(p['parent'], p['name']) for p in model['parts']}
+                for path in paths:
+                    parent = '$mesh'
+                    for child in path.split('/'):
+                        self.assertIn((parent, child), edges, path)
+                        parent = child
+
     def test_archived_gestures_use_their_own_layers(self):
         from wildlife_gestures import ARCHIVE, selected
         archive = json.loads(ARCHIVE.read_bytes())
@@ -101,7 +131,7 @@ class RecoveredWildlifeTests(unittest.TestCase):
                 names.add(name)
             # These bespoke rigs animate in Java. Keep the list explicit so a
             # missing animation table on an imported animal still fails here.
-            if path.stem in {
+            if path.stem in CONVOY_RIGS or path.stem in {
                 'balloon_sheep', 'bell_below', 'bell_moth', 'burrowbee', 'canal_chicken',
                 'canal_chicken_iris', 'crew_snowcat', 'expedition_snowcoach', 'festive_wardrobe',
                 'grim_reaper', 'grip_hare', 'harbor_salvager', 'hover_freight_cart', 'keeper_of_tides',
@@ -118,6 +148,7 @@ class RecoveredWildlifeTests(unittest.TestCase):
                 self.assertTrue(model['parts'])
                 self.assertNotIn('actions', model)
                 continue
+            self.assertIn('actions', model, path.name)
             for clip in model['actions'].values():
                 self.assertGreaterEqual(clip['length'], 0, path.name)
                 for channel in clip['channels']:

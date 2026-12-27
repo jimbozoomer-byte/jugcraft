@@ -12,7 +12,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "jugcraft:sulfur_dust"
+    "jugcraft:sulfur_dust",
+    "minecraft:water_bucket"
   ],
   "result": {
     "count": 1,
