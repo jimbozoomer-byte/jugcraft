@@ -1,5 +1,7 @@
 package io.github.jimbozoomer.jugcraft.juganism;
 
+import io.github.jimbozoomer.jugcraft.client.GuideAtlas;
+import io.github.jimbozoomer.jugcraft.client.HandbookScreen;
 import io.github.jimbozoomer.jugcraft.client.juganism.DistributorScreen;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
@@ -86,17 +88,35 @@ public final class JuganismDistributorReview implements FabricClientGameTest {
             context.waitTicks(8);
             context.runOnClient(mc -> Juganism.engineeringGuide.use(mc.level, mc.player,
                     net.minecraft.world.InteractionHand.MAIN_HAND));
+            context.waitForScreen(GuideAtlas.class);
             context.waitTicks(8);
+            var atlas = context.computeOnClient(mc -> (GuideAtlas)mc.gui.screen());
             context.runOnClient(mc -> {
-                if (!(mc.gui.screen() instanceof io.github.jimbozoomer.jugcraft.client.HandbookScreen)
-                        || !mc.gui.screen().getTitle().getString().contains("Engineering"))
-                    throw new AssertionError("Engineering guide did not open");
+                if (!atlas.currentTree().equals("juganism"))
+                    throw new AssertionError("Engineering Guide opened " + atlas.currentTree());
             });
             context.takeScreenshot("engineering_guide");
-            context.clickScreenButton(">");
+            context.runOnClient(mc -> {
+                if (!atlas.activate("First steps") || !atlas.currentTree().equals("juganism_start"))
+                    throw new AssertionError("Could not reach the first machines");
+                if (!atlas.activate("First steps/Your First Power"))
+                    throw new AssertionError("Missing introductory power lesson");
+            });
+            context.waitForScreen(HandbookScreen.class);
             context.waitTicks(4);
+            context.runOnClient(mc -> {
+                var lesson = (HandbookScreen)mc.gui.screen();
+                if (!lesson.getTitle().getString().contains("Engineering")
+                        || !lesson.getNarrationMessage().getString().contains("Your First Power"))
+                    throw new AssertionError("Unexpected lesson: " + lesson.getNarrationMessage().getString());
+            });
             context.takeScreenshot("engineering_start");
-            context.runOnClient(mc -> mc.gui.screen().onClose());
+            context.runOnClient(mc -> {
+                mc.gui.screen().onClose();
+                if (mc.gui.screen() != atlas || !atlas.currentTree().equals("juganism_start"))
+                    throw new AssertionError("Lost the first machines branch when closing the lesson");
+                atlas.onClose();
+            });
         }
     }
 }

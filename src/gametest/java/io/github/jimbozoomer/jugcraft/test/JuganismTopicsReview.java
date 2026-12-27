@@ -71,7 +71,14 @@ public final class JuganismTopicsReview implements FabricClientGameTest {
                         if (!atlas.open("juganism", "") || !atlas.activate(title)
                                 || !atlas.currentTree().startsWith("juganism_"))
                             throw new AssertionError("Broken workshop topic " + title);
-                        if (visited.add(atlas.currentTree())) actual += atlas.nodeCount();
+                        if (!visited.add(atlas.currentTree())) continue;
+                        actual += atlas.nodeCount();
+                        if (atlas.currentTree().equals("juganism_start")) {
+                            // The circuit diagram is a live link in addition to the handbook pages.
+                            if (!atlas.activate("diagram") || !atlas.currentTree().equals("tech_first"))
+                                throw new AssertionError("Missing first circuit diagram");
+                            actual--;
+                        }
                     }
                     if (visited.size() != 6 || actual != expected)
                         throw new AssertionError("Expected " + expected + " workshop pages, got " + actual);

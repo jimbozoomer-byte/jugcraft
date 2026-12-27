@@ -61,10 +61,14 @@ final class InvertedPlan {
         return true;
     }
     private static boolean inGate(int x,int z){return x*x+(z-NORTH)*(z-NORTH)<=RADIUS*RADIUS;}
-    static BlockState threshold(int x,int y,int gateZ,BlockState original){
-        int z=gateZ+NORTH;
-        if(y<0 || y>5 || z>ENTRY)return original;
-        return Hall.PLAN.column(x,z)[y-BASE];
+    // The arch replaces part of the orchard. Compose it before joining the
+    // district's edges so placement, walkable paths and fittings all agree.
+    static void connect(LunarPlan gate){
+        for(int z=-RADIUS;z<=ENTRY-NORTH;z++)for(int x=11;x<=15;x++){
+            if(gate.column(x,z)==null)continue;
+            var col=Hall.PLAN.column(x,z+NORTH);
+            for(int y=0;y<=5;y++)gate.put(x,y,z,col[y-BASE]);
+        }
     }
     private int index(int x,int z){return (z+EDGE)*WIDTH+x+EDGE;}
     private BlockState[] column(int x,int z){

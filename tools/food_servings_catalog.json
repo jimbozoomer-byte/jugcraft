@@ -2945,5 +2945,12 @@
     "native_geometry": false,
     "source_model": "jugcraft:item/orchid_nectar",
     "source_texture": "jugcraft:item/orchid_nectar"
+  },
+  {
+    "id": "jugcraft:dawn_drop",
+    "family": "fruit",
+    "native_geometry": false,
+    "source_model": "jugcraft:item/dawn_drop",
+    "source_texture": "jugcraft:item/dawn_drop"
   }
 ]

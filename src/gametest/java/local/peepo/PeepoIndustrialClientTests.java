@@ -213,19 +213,29 @@ public final class PeepoIndustrialClientTests implements FabricClientGameTest {
             check(Math.abs(start[3]-second.getEnergy()-ticks*64)<=128,"Jughead reserve scales to four lanes");
         });
         // Emulate independently escrowed recipes with different draw; production must bill each lane's own price.
+        // Water yields 500 mB hydrogen in 800 ticks. Each lane must cover 200 JE/mB, even with
+        // the bulk discount. Keep one price below the floor and three distinct rates above it.
+        int[] draws={64,192,256,512};
         long[] weighted=server.computeOnServer(s->{
             try {
                 var field=FormMachineBlockEntity.class.getDeclaredField("lanes");field.setAccessible(true);
                 var lanes=(WorkLane[])field.get(machine);
-                for(int i=0;i<4;i++) {var old=lanes[i];lanes[i]=new WorkLane(old.recipe(),old.inputs(),old.fluids(),old.itemResults(),old.fluidResults(),old.duration(),old.tool(),old.cold(),old.progress(),64<<i,old.drainWater(),old.emissions());}
+                for(int i=0;i<4;i++) {var old=lanes[i];lanes[i]=new WorkLane(old.recipe(),old.inputs(),old.fluids(),old.itemResults(),old.fluidResults(),old.duration(),old.tool(),old.cold(),old.progress(),draws[i],old.drainWater(),old.emissions());}
             } catch(ReflectiveOperationException e){throw new AssertionError(e);}
             ((SimpleEnergyStorage)machine.energy()).setAmount(machine.energy().getCapacity());
             return new long[]{s.overworld().getGameTime(),machine.energy().getAmount(),machine.lane(0).progress(),machine.lane(1).progress(),machine.lane(2).progress(),machine.lane(3).progress()};
         });
         server.waitFor(s->s.overworld().getGameTime()>=weighted[0]+20,100);
         server.runOnServer(s->{long expected=0;
-            for(int i=0;i<4;i++)expected+=(machine.lane(i).progress()-weighted[i+2])*machine.form().profile().lanePerTick(64<<i);
-            check(weighted[1]-machine.energy().getAmount()==expected,"mixed-price lanes pay exactly their own native price for ordinary and assisted work");
+            long hydrogenFloor=Math.ceilDiv(500L*200,800);
+            for(int i=0;i<draws.length;i++) {
+                long ticks=machine.lane(i).progress()-weighted[i+2];
+                long rate=Math.max(hydrogenFloor,machine.form().profile().lanePerTick(draws[i]));
+                check(ticks>0,"mixed-price lane "+i+" must advance");
+                expected+=ticks*rate;
+            }
+            long paid=weighted[1]-machine.energy().getAmount();
+            check(paid==expected,"mixed-price lanes pay exactly their own native price for ordinary and assisted work: expected "+expected+" JE, paid "+paid+" JE");
             machine.togglePause();
         });
         long[] pause=server.computeOnServer(s->new long[]{s.overworld().getGameTime(),machine.lane(0).progress(),npc.getEnergy()});

@@ -88,7 +88,7 @@ public record LunarDistricts(int schema,boolean enabled,int spacing,boolean choi
         if(x0>center.getX()+RADIUS || x0+15<center.getX()-RADIUS ||
            z0>center.getZ()+RADIUS || z0+15<center.getZ()-RADIUS) return extended;
 
-        LunarPlan plan=LunarPlan.forKind(site.kind());
+        LunarPlan plan=LunarPlan.forKind(site.kind(),choir);
         // Do a full local preflight before excavation. A missing or obstructed
         // column never permits a partial write to that column or another chunk.
         var cursor=new BlockPos.MutableBlockPos();
@@ -110,9 +110,7 @@ public record LunarDistricts(int schema,boolean enabled,int spacing,boolean choi
             if(column==null) return;
             for(int i=0;i<column.length;i++){
                 var pos=new BlockPos(wx,STREET+LunarPlan.BASE+i,wz);
-                var state=choir && site.kind()==Kind.GATE && z<=-20 && x>=11 && x<=15
-                        ? InvertedPlan.threshold(x,i+LunarPlan.BASE,z,column[i]) : column[i];
-                if(!world.setBlock(pos,state,Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE))continue;
+                if(!world.setBlock(pos,column[i],Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE))continue;
                 // WorldGenRegion queues a block entity for every machine part.
                 // Only the controller can load one. Drop the other pending tags
                 // while this is still our generating chunk, keeping the blocks.

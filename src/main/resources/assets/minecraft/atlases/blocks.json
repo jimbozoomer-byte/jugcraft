@@ -2305,6 +2305,11 @@
     },
     {
       "type": "minecraft:single",
+      "resource": "jugcraft:item/dawn_drop",
+      "sprite": "jugcraft:block/food_serving_material/jugcraft/dawn_drop"
+    },
+    {
+      "type": "minecraft:single",
       "resource": "minecraft:entity/chest/normal"
     },
     {
